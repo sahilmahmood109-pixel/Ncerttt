@@ -405,7 +405,6 @@ export default function App() {
         const res = await SocialLogin.login({
           provider: 'google',
           options: {
-            scopes: ['email', 'profile'],
             style: 'standard',
           },
         });
