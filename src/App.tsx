@@ -5,10 +5,14 @@ import { SocialLogin } from '@capgo/capacitor-social-login';
 import {
   GoogleAuthProvider,
   User,
+  createUserWithEmailAndPassword,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithCredential,
+  signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
+  updateProfile,
 } from 'firebase/auth';
 import {
   Bookmark,
@@ -136,6 +140,12 @@ export default function App() {
   const [sessionConfig, setSessionConfig] = useState<PracticeSessionConfig | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showResetModal, setShowResetModal] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [authModalMode, setAuthModalMode] = useState<'signin' | 'signup'>('signin');
+  const [authEmail, setAuthEmail] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [authName, setAuthName] = useState('');
+  const [authFormError, setAuthFormError] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Clean shortcut ?view= parameter after applying initial route
@@ -418,6 +428,8 @@ export default function App() {
       } else {
         await signInWithPopup(auth, googleProvider);
       }
+      setShowAuthModal(false);
+      setAuthFormError(null);
       setToastMessage('Signed in — cloud sync is active.');
     } catch (err) {
       const code = String((err as { code?: string })?.code ?? '');
@@ -429,14 +441,82 @@ export default function App() {
         message.includes('cancel');
       if (!wasCancelled) {
         if (Capacitor.isNativePlatform()) {
-          const rawReason =
-            (err instanceof Error ? err.message : String(err)) || code || 'Unknown error';
-          const shortReason = rawReason.slice(0, 140);
-          setToastMessage(`Google Sign-In failed: ${shortReason}`);
+          setShowAuthModal(true);
+          setAuthFormError(
+            'Native Google Sign-In is restricted on Starter Tier projects. Sign in with your email & password below to sync across devices!'
+          );
         } else {
           setToastMessage('Sign-in could not be completed. Please allow popups and try again.');
         }
       }
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const handleEmailAuth = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmedEmail = authEmail.trim();
+    if (!trimmedEmail || !authPassword) {
+      setAuthFormError('Please enter both your email and password.');
+      return;
+    }
+    if (authPassword.length < 6) {
+      setAuthFormError('Password must be at least 6 characters.');
+      return;
+    }
+    setAuthBusy(true);
+    setAuthFormError(null);
+    try {
+      if (authModalMode === 'signup') {
+        const cred = await createUserWithEmailAndPassword(auth, trimmedEmail, authPassword);
+        if (authName.trim()) {
+          await updateProfile(cred.user, { displayName: authName.trim() }).catch(() => undefined);
+        }
+        setToastMessage('Account created — cloud sync is active.');
+      } else {
+        await signInWithEmailAndPassword(auth, trimmedEmail, authPassword);
+        setToastMessage('Signed in — cloud sync is active.');
+      }
+      setShowAuthModal(false);
+      setAuthPassword('');
+    } catch (err) {
+      const code = String((err as { code?: string })?.code ?? '');
+      if (code === 'auth/email-already-in-use') {
+        setAuthFormError('This email already has an account. Switch to "Sign in" below.');
+      } else if (
+        code === 'auth/invalid-credential' ||
+        code === 'auth/wrong-password' ||
+        code === 'auth/user-not-found'
+      ) {
+        setAuthFormError('Incorrect email or password (or tap "Create account" if new).');
+      } else if (code === 'auth/operation-not-allowed') {
+        setAuthFormError(
+          'Please enable Email/Password in Firebase Console → Authentication → Sign-in method → Add new provider → Email/Password.'
+        );
+      } else if (code === 'auth/invalid-email') {
+        setAuthFormError('Please enter a valid email address.');
+      } else {
+        setAuthFormError(err instanceof Error ? err.message : 'Could not sign in right now.');
+      }
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const handlePasswordReset = async () => {
+    const trimmedEmail = authEmail.trim();
+    if (!trimmedEmail) {
+      setAuthFormError('Enter your email address above first, then tap "Forgot password?".');
+      return;
+    }
+    setAuthBusy(true);
+    setAuthFormError(null);
+    try {
+      await sendPasswordResetEmail(auth, trimmedEmail);
+      setToastMessage(`Password reset link sent to ${trimmedEmail}.`);
+    } catch {
+      setAuthFormError('Could not send reset email. Check the email address and try again.');
     } finally {
       setAuthBusy(false);
     }
@@ -1341,7 +1421,10 @@ export default function App() {
         ) : (
           <div className="space-y-1.5">
             <button
-              onClick={handleSignIn}
+              onClick={() => {
+                setAuthFormError(null);
+                setShowAuthModal(true);
+              }}
               disabled={authBusy || !authReady}
               className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#151519] hover:bg-zinc-50 dark:hover:bg-[#1B1B20] text-xs font-medium text-zinc-800 dark:text-zinc-100 transition-colors flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-50"
             >
@@ -1350,7 +1433,7 @@ export default function App() {
               ) : (
                 <LogIn className="w-3.5 h-3.5" />
               )}
-              <span>Sign in with Google</span>
+              <span>Sign in / Sync</span>
             </button>
             <p className="text-[11px] text-center text-zinc-500 dark:text-zinc-400">
               Sync progress across devices
@@ -1490,7 +1573,10 @@ export default function App() {
 
               {!authUser && authReady && (
                 <button
-                  onClick={handleSignIn}
+                  onClick={() => {
+                    setAuthFormError(null);
+                    setShowAuthModal(true);
+                  }}
                   disabled={authBusy}
                   className="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
@@ -1660,6 +1746,154 @@ export default function App() {
               className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#19191D] text-xs font-medium text-zinc-900 dark:text-zinc-100 shadow-lg"
             >
               {toastMessage}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* In-App Sign-In / Sign-Up Modal (Email + Password & Google) */}
+        <AnimatePresence>
+          {showAuthModal && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[1px]"
+              onClick={() => !authBusy && setShowAuthModal(false)}
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 6 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="w-full max-w-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-6 space-y-4"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                      {authModalMode === 'signup' ? 'Create cloud sync account' : 'Sign in to Know Your NCERT'}
+                    </h2>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                      Sync your NEET progress, bookmarks &amp; mistakes across devices
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowAuthModal(false)}
+                    className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {authFormError && (
+                  <div className="p-3 rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">
+                    {authFormError}
+                  </div>
+                )}
+
+                <form onSubmit={handleEmailAuth} className="space-y-3">
+                  {authModalMode === 'signup' && (
+                    <div>
+                      <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                        Your Name
+                      </label>
+                      <input
+                        type="text"
+                        value={authName}
+                        onChange={(e) => setAuthName(e.target.value)}
+                        placeholder="Sahil"
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181C] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600"
+                      />
+                    </div>
+                  )}
+
+                  <div>
+                    <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                      Email address
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={authEmail}
+                      onChange={(e) => setAuthEmail(e.target.value)}
+                      placeholder="you@gmail.com"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181C] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600"
+                    />
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                        Password
+                      </label>
+                      {authModalMode === 'signin' && (
+                        <button
+                          type="button"
+                          onClick={handlePasswordReset}
+                          className="text-[11px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-pointer"
+                        >
+                          Forgot password?
+                        </button>
+                      )}
+                    </div>
+                    <input
+                      type="password"
+                      required
+                      minLength={6}
+                      value={authPassword}
+                      onChange={(e) => setAuthPassword(e.target.value)}
+                      placeholder="At least 6 characters"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181C] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={authBusy}
+                    className="w-full py-2.5 rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  >
+                    {authBusy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                    <span>{authModalMode === 'signup' ? 'Create Account & Sync' : 'Sign In with Email'}</span>
+                  </button>
+                </form>
+
+                <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 pt-1">
+                  <span>
+                    {authModalMode === 'signup' ? 'Already have an account?' : 'New here?'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuthFormError(null);
+                      setAuthModalMode((m) => (m === 'signin' ? 'signup' : 'signin'));
+                    }}
+                    className="font-medium text-zinc-900 dark:text-zinc-100 hover:underline cursor-pointer"
+                  >
+                    {authModalMode === 'signup' ? 'Sign in instead' : 'Create free account'}
+                  </button>
+                </div>
+
+                <div className="relative py-1">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-zinc-200 dark:border-zinc-800" />
+                  </div>
+                  <div className="relative flex justify-center text-[11px]">
+                    <span className="px-2 bg-white dark:bg-[#131316] text-zinc-400">or</span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleSignIn}
+                  disabled={authBusy}
+                  className="w-full py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#18181C] hover:bg-zinc-50 dark:hover:bg-[#1F1F24] text-xs font-medium text-zinc-800 dark:text-zinc-200 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span>Continue with Google</span>
+                </button>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
