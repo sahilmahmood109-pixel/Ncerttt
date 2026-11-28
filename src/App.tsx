@@ -1,8 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { Capacitor } from '@capacitor/core';
+import { SocialLogin } from '@capgo/capacitor-social-login';
 import {
+  GoogleAuthProvider,
   User,
   onAuthStateChanged,
+  signInWithCredential,
   signInWithPopup,
   signOut,
 } from 'firebase/auth';
@@ -29,6 +33,7 @@ import {
 import { ALL_QUESTIONS, CHAPTERS, CHAPTER_BY_ID, QUESTION_BY_ID } from './data';
 import {
   auth,
+  firebaseOAuthClientId,
   googleProvider,
   isQuotaExceededError,
   isTransientNetworkError,
@@ -149,6 +154,7 @@ export default function App() {
   const inFlightWritesRef = useRef(0);
   const deferredCloudStateRef = useRef<UserProgressState | null>(null);
   const autoRetryCountRef = useRef(0);
+  const nativeSocialInitRef = useRef(false);
   const [syncRetryNonce, setSyncRetryNonce] = useState(0);
   const [resumeCursorVersion, setResumeCursorVersion] = useState(0);
 
@@ -385,12 +391,49 @@ export default function App() {
   const handleSignIn = async () => {
     setAuthBusy(true);
     try {
-      await signInWithPopup(auth, googleProvider);
+      if (Capacitor.isNativePlatform()) {
+        if (!nativeSocialInitRef.current) {
+          await SocialLogin.initialize({
+            google: {
+              webClientId: firebaseOAuthClientId,
+              mode: 'online',
+              skipAuthOnlyAuthorizationAfterSignIn: true,
+            },
+          });
+          nativeSocialInitRef.current = true;
+        }
+        const res = await SocialLogin.login({
+          provider: 'google',
+          options: {
+            scopes: ['email', 'profile'],
+            style: 'standard',
+          },
+        });
+        const idToken =
+          res.result.responseType === 'online' ? res.result.idToken : null;
+        if (!idToken) {
+          throw new Error('Missing Google ID token from native sign-in.');
+        }
+        const credential = GoogleAuthProvider.credential(idToken);
+        await signInWithCredential(auth, credential);
+      } else {
+        await signInWithPopup(auth, googleProvider);
+      }
       setToastMessage('Signed in — cloud sync is active.');
     } catch (err) {
-      const code = (err as { code?: string })?.code ?? '';
-      if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
-        setToastMessage('Sign-in could not be completed. Please allow popups and try again.');
+      const code = String((err as { code?: string })?.code ?? '');
+      const message = String(err instanceof Error ? err.message : err).toLowerCase();
+      const wasCancelled =
+        code === 'auth/popup-closed-by-user' ||
+        code === 'auth/cancelled-popup-request' ||
+        code === 'USER_CANCELLED' ||
+        message.includes('cancel');
+      if (!wasCancelled) {
+        setToastMessage(
+          Capacitor.isNativePlatform()
+            ? 'Google Sign-In needs the app SHA-1 added in Firebase Console. Local progress still works offline!'
+            : 'Sign-in could not be completed. Please allow popups and try again.'
+        );
       }
     } finally {
       setAuthBusy(false);
@@ -402,7 +445,10 @@ export default function App() {
     try {
       await flushPendingCloudBuffers();
       await signOut(auth);
-      setToastMessage('Signed out. Practicing in local browser mode.');
+      if (Capacitor.isNativePlatform()) {
+        await SocialLogin.logout({ provider: 'google' }).catch(() => undefined);
+      }
+      setToastMessage('Signed out. Practicing in local mode.');
     } catch {
       setToastMessage('Could not sign out right now.');
     } finally {

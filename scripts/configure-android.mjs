@@ -84,4 +84,16 @@ const stylesXml = `<?xml version="1.0" encoding="utf-8"?>
 `;
 fs.writeFileSync(stylesPath, stylesXml);
 
+// 5. Disable unused Facebook SDK in @capgo/capacitor-social-login to keep APK lightweight
+const gradlePropsPath = path.join(root, 'android', 'gradle.properties');
+if (fs.existsSync(gradlePropsPath)) {
+  const existing = fs.readFileSync(gradlePropsPath, 'utf8');
+  if (!existing.includes('socialLogin.facebook.include=')) {
+    fs.appendFileSync(
+      gradlePropsPath,
+      '\n# Keep only Google Sign-In enabled in @capgo/capacitor-social-login\nsocialLogin.facebook.include=false\n'
+    );
+  }
+}
+
 console.log('Configured Android launcher icons, dark splash screen, and theme colors successfully.');
