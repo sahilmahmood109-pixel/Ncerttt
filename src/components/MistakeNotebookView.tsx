@@ -1,0 +1,478 @@
+import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  Bookmark,
+  BookOpen,
+  CheckCircle2,
+  NotebookPen,
+  Play,
+  Search,
+  Trash2,
+  XCircle,
+} from 'lucide-react';
+import {
+  BOTANY_CHAPTERS,
+  CHAPTER_BY_ID,
+  CHEMISTRY_CHAPTERS,
+  QUESTION_BY_ID,
+  ZOOLOGY_CHAPTERS,
+} from '../data';
+import {
+  MistakeStatus,
+  Question,
+  SECTION_SHORT_LABELS,
+  SUBJECT_LABELS,
+  SectionType,
+  SubjectId,
+  UserProgressState,
+} from '../types/ncert';
+import { formatShortDate } from '../utils/storage';
+import { QuestionDiagram } from './QuestionDiagram';
+
+interface MistakeNotebookViewProps {
+  progress: UserProgressState;
+  onStartMistakeDrill: (chapterId?: string, scope?: 'active' | 'all') => void;
+  onUpdateMistakeStatus: (questionId: string, status: MistakeStatus) => void;
+  onRemoveMistake: (questionId: string) => void;
+  onToggleBookmark: (questionId: string) => void;
+  onUpdateNote: (questionId: string, note: string) => void;
+  onBrowseChapters: () => void;
+}
+
+const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+function formatOption(q: Question, idx: number): string {
+  if (q.section === 'liners') return q.options[idx] ?? '';
+  return `(${OPTION_LETTERS[idx] ?? idx + 1}) ${q.options[idx] ?? ''}`;
+}
+
+export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
+  progress,
+  onStartMistakeDrill,
+  onUpdateMistakeStatus,
+  onRemoveMistake,
+  onToggleBookmark,
+  onUpdateNote,
+  onBrowseChapters,
+}) => {
+  const [statusFilter, setStatusFilter] = useState<'all' | MistakeStatus>('all');
+  const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
+  const [chapterFilter, setChapterFilter] = useState<string>('all');
+  const [sectionFilter, setSectionFilter] = useState<'all' | SectionType>('all');
+  const [query, setQuery] = useState('');
+
+  const allEntries = useMemo(() => {
+    return Object.values(progress.mistakes)
+      .map((entry) => ({
+        entry,
+        question: QUESTION_BY_ID[entry.questionId],
+        chapter: CHAPTER_BY_ID[entry.chapterId],
+        attempt: progress.attempts[entry.questionId],
+      }))
+      .filter((item): item is {
+        entry: typeof item.entry;
+        question: Question;
+        chapter: NonNullable<typeof item.chapter>;
+        attempt: typeof item.attempt;
+      } => Boolean(item.question && item.chapter))
+      .sort((a, b) => b.entry.addedAt.localeCompare(a.entry.addedAt));
+  }, [progress.mistakes, progress.attempts]);
+
+  const counts = useMemo(() => {
+    const needsReview = allEntries.filter((e) => e.entry.status === 'needs-review').length;
+    const practicing = allEntries.filter((e) => e.entry.status === 'practicing').length;
+    const mastered = allEntries.filter((e) => e.entry.status === 'mastered').length;
+    return {
+      total: allEntries.length,
+      needsReview,
+      practicing,
+      mastered,
+      active: needsReview + practicing,
+    };
+  }, [allEntries]);
+
+  const filteredEntries = useMemo(() => {
+    const qLower = query.trim().toLowerCase();
+    return allEntries.filter(({ entry, question, chapter }) => {
+      const subj: SubjectId = chapter.subject ?? 'zoology';
+      if (statusFilter !== 'all' && entry.status !== statusFilter) return false;
+      if (subjectFilter !== 'all' && subj !== subjectFilter) return false;
+      if (chapterFilter !== 'all' && entry.chapterId !== chapterFilter) return false;
+      if (sectionFilter !== 'all' && question.section !== sectionFilter) return false;
+      if (!qLower) return true;
+      const noteText = (progress.notes[question.id] ?? entry.note ?? '').toLowerCase();
+      return (
+        question.prompt.toLowerCase().includes(qLower) ||
+        (question.assertion?.toLowerCase().includes(qLower) ?? false) ||
+        (question.reason?.toLowerCase().includes(qLower) ?? false) ||
+        chapter.title.toLowerCase().includes(qLower) ||
+        SUBJECT_LABELS[subj].toLowerCase().includes(qLower) ||
+        noteText.includes(qLower)
+      );
+    });
+  }, [
+    allEntries,
+    statusFilter,
+    subjectFilter,
+    chapterFilter,
+    sectionFilter,
+    query,
+    progress.notes,
+  ]);
+
+  return (
+    <div className="space-y-8">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            Error Log &amp; Mastery Tracker · Auto-captured Wrong Answers &amp; Flagged Questions
+          </p>
+          <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+            Mistake Notebook
+          </h1>
+        </div>
+
+        {counts.active > 0 && (
+          <button
+            onClick={() =>
+              onStartMistakeDrill(
+                chapterFilter === 'all' ? undefined : chapterFilter,
+                'active'
+              )
+            }
+            className="px-4 py-2 text-sm font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer"
+          >
+            <Play className="w-4 h-4" />
+            <span>Drill Active Mistakes ({counts.active})</span>
+          </button>
+        )}
+      </div>
+
+      {/* Summary Strip */}
+      <div className="grid grid-cols-3 gap-4">
+        <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Needs Review</p>
+          <p className="mt-1.5 text-2xl font-semibold font-mono tabular-nums text-red-600 dark:text-red-400">
+            {counts.needsReview}
+          </p>
+        </div>
+        <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Practicing</p>
+          <p className="mt-1.5 text-2xl font-semibold font-mono tabular-nums text-amber-600 dark:text-amber-400">
+            {counts.practicing}
+          </p>
+        </div>
+        <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Mastered</p>
+          <p className="mt-1.5 text-2xl font-semibold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+            {counts.mastered}
+          </p>
+        </div>
+      </div>
+
+      {/* Filters */}
+      {allEntries.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+            {(
+              [
+                ['all', `All (${counts.total})`],
+                ['needs-review', `Needs Review (${counts.needsReview})`],
+                ['practicing', `Practicing (${counts.practicing})`],
+                ['mastered', `Mastered (${counts.mastered})`],
+              ] as const
+            ).map(([status, label]) => (
+              <button
+                key={status}
+                onClick={() => setStatusFilter(status)}
+                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  statusFilter === status
+                    ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <select
+              value={subjectFilter}
+              onChange={(e) => {
+                const next = e.target.value as 'all' | SubjectId;
+                setSubjectFilter(next);
+                setChapterFilter('all');
+              }}
+              className="px-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-300 focus:outline-none"
+            >
+              <option value="all">All Subjects</option>
+              <option value="zoology">Zoology</option>
+              <option value="botany">Botany</option>
+              <option value="chemistry">Chemistry</option>
+            </select>
+
+            <select
+              value={chapterFilter}
+              onChange={(e) => setChapterFilter(e.target.value)}
+              className="px-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-300 focus:outline-none"
+            >
+              <option value="all">All Chapters</option>
+              {(subjectFilter === 'all' || subjectFilter === 'zoology') && (
+                <optgroup label="Zoology">
+                  {ZOOLOGY_CHAPTERS.map((ch) => (
+                    <option key={ch.id} value={ch.id}>
+                      Zoo Ch. {ch.code} · {ch.shortTitle}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              {(subjectFilter === 'all' || subjectFilter === 'botany') && (
+                <optgroup label="Botany">
+                  {BOTANY_CHAPTERS.map((ch) => (
+                    <option key={ch.id} value={ch.id}>
+                      Bot Ch. {ch.code} · {ch.shortTitle}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              {(subjectFilter === 'all' || subjectFilter === 'chemistry') && (
+                <optgroup label="Chemistry">
+                  {CHEMISTRY_CHAPTERS.map((ch) => (
+                    <option key={ch.id} value={ch.id}>
+                      Chem Ch. {ch.code} · {ch.shortTitle}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+            </select>
+
+            <select
+              value={sectionFilter}
+              onChange={(e) => setSectionFilter(e.target.value as 'all' | SectionType)}
+              className="px-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-300 focus:outline-none"
+            >
+              <option value="all">All Sections</option>
+              <option value="liners">NCERT Liners</option>
+              <option value="ar">Assertion-Reason</option>
+              <option value="mcq">MCQs</option>
+            </select>
+
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search mistakes or notes..."
+                className="w-48 sm:w-56 pl-8 pr-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Empty State or Mistake Cards */}
+      {allEntries.length === 0 ? (
+        <div className="p-12 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] text-center space-y-4">
+          <div className="w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center mx-auto">
+            <NotebookPen className="w-5 h-5 text-zinc-500 dark:text-zinc-400" />
+          </div>
+          <div className="max-w-md mx-auto space-y-1.5">
+            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Your Mistake Notebook is empty
+            </h2>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+              Any question you miss during Study or Timed Tests is automatically stored here—or you can manually flag tricky NCERT lines while practicing.
+            </p>
+          </div>
+          <button
+            onClick={onBrowseChapters}
+            className="px-4 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors cursor-pointer"
+          >
+            Start Practicing Chapters
+          </button>
+        </div>
+      ) : filteredEntries.length === 0 ? (
+        <div className="p-10 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-center text-sm text-zinc-500 dark:text-zinc-400">
+          No mistake entries match your current filters.
+        </div>
+      ) : (
+        <div className="space-y-4">
+          <AnimatePresence initial={false}>
+            {filteredEntries.map(({ entry, question, chapter, attempt }, idx) => {
+              const isBookmarked = progress.bookmarks.includes(question.id);
+              const noteVal = progress.notes[question.id] ?? entry.note ?? '';
+              const lastWrong =
+                attempt && !attempt.isCorrect ? attempt.selectedIndex : undefined;
+
+              return (
+                <motion.div
+                  key={question.id}
+                  layout
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{
+                    duration: 0.2,
+                    delay: Math.min(0.18, idx * 0.025),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-4"
+                >
+                {/* Top Metadata Row */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                      {SUBJECT_LABELS[chapter.subject ?? 'zoology']} · Ch. {chapter.code} · {chapter.shortTitle}
+                    </span>
+                    <span>·</span>
+                    <span>
+                      {SECTION_SHORT_LABELS[question.section]} Q.{question.number}
+                    </span>
+                    <span>·</span>
+                    <span>
+                      {entry.source === 'auto'
+                        ? `Missed ${Math.max(1, attempt?.wrongCount ?? entry.wrongStreak)}x`
+                        : 'Flagged manually'}
+                    </span>
+                    <span>·</span>
+                    <span>Added {formatShortDate(entry.addedAt)}</span>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      onClick={() => onToggleBookmark(question.id)}
+                      title="Bookmark"
+                      className={`p-1.5 rounded-md border transition-colors cursor-pointer ${
+                        isBookmarked
+                          ? 'border-amber-500/40 bg-amber-500/10 text-amber-500'
+                          : 'border-zinc-200 dark:border-zinc-800 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200'
+                      }`}
+                    >
+                      <Bookmark
+                        className="w-3.5 h-3.5"
+                        fill={isBookmarked ? 'currentColor' : 'none'}
+                      />
+                    </button>
+                    <button
+                      onClick={() => onRemoveMistake(question.id)}
+                      title="Remove from Mistake Notebook"
+                      className="p-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-400 hover:text-red-500 hover:border-red-500/40 transition-colors cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Question Content */}
+                {question.section === 'ar' && question.assertion && question.reason ? (
+                  <div className="space-y-2 text-sm sm:text-[15px] leading-relaxed text-zinc-900 dark:text-zinc-100">
+                    <p>
+                      <span className="font-semibold text-zinc-500 dark:text-zinc-400 mr-1.5">
+                        Assertion (A):
+                      </span>
+                      {question.assertion}
+                    </p>
+                    <p>
+                      <span className="font-semibold text-zinc-500 dark:text-zinc-400 mr-1.5">
+                        Reason (R):
+                      </span>
+                      {question.reason}
+                    </p>
+                  </div>
+                ) : (
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-900 dark:text-zinc-100 whitespace-pre-line">
+                    {question.prompt}
+                  </p>
+                )}
+
+                {question.diagramKey && (
+                  <QuestionDiagram diagramKey={question.diagramKey} />
+                )}
+
+                {/* Answer Comparison */}
+                <div className="p-4 rounded-lg bg-zinc-50 dark:bg-[#18181C] border border-zinc-200/70 dark:border-zinc-800/80 space-y-2 text-sm">
+                  {lastWrong !== undefined && (
+                    <div className="flex items-start gap-2 text-red-600 dark:text-red-400">
+                      <XCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                      <span>
+                        <strong className="font-medium">Your Last Choice:</strong>{' '}
+                        {formatOption(question, lastWrong)}
+                      </span>
+                    </div>
+                  )}
+                  <div className="flex items-start gap-2 text-emerald-700 dark:text-emerald-400">
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>
+                      <strong className="font-medium">Correct Answer:</strong>{' '}
+                      {formatOption(question, question.correctIndex)}
+                    </span>
+                  </div>
+                  {question.ncertRef && (
+                    <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-500 dark:text-zinc-400 pt-1">
+                      <BookOpen className="w-3.5 h-3.5" />
+                      <span>{question.ncertRef}</span>
+                    </div>
+                  )}
+                  {question.explanation && (
+                    <p className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 pt-1">
+                      <strong className="font-medium text-zinc-800 dark:text-zinc-200">
+                        NCERT Explanation:
+                      </strong>{' '}
+                      {question.explanation}
+                    </p>
+                  )}
+                </div>
+
+                {/* Personal Note + Mastery Status Switcher */}
+                <div className="space-y-3 pt-1">
+                  <textarea
+                    value={noteVal}
+                    onChange={(e) => onUpdateNote(question.id, e.target.value)}
+                    rows={2}
+                    placeholder="Add a personal takeaway or NCERT line reminder for future revision..."
+                    className="w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent px-3 py-2 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 resize-y"
+                  />
+
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                      Mastery status:
+                    </span>
+                    <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+                      {(
+                        [
+                          ['needs-review', 'Needs Review'],
+                          ['practicing', 'Practicing'],
+                          ['mastered', 'Mastered'],
+                        ] as const
+                      ).map(([st, label]) => (
+                        <button
+                          key={st}
+                          onClick={() => onUpdateMistakeStatus(question.id, st)}
+                          className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                            entry.status === st
+                              ? st === 'mastered'
+                                ? 'bg-emerald-600 text-white'
+                                : st === 'practicing'
+                                ? 'bg-amber-600 text-white'
+                                : 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950'
+                              : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+          </AnimatePresence>
+        </div>
+      )}
+    </div>
+  );
+};

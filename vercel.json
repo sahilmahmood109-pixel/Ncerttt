@@ -1,0 +1,32 @@
+{
+  "headers": [
+    {
+      "source": "/manifest.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!assets/|screenshots/|manifest\\.json|sw\\.js|registerSW\\.js|workbox-.*|pwa-.*|apple-touch-icon\\.png|icon\\.svg).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+import { ChapterMeta, Question } from '../types/ncert';
+import { ch01 } from './chapters/ch01';
+import { ch02a } from './chapters/ch02a';
+import { ch02b } from './chapters/ch02b';
+import { ch03 } from './chapters/ch03';
+import { ch05 } from './chapters/ch05';
+import { ch06 } from './chapters/ch06';
+import { ch07 } from './chapters/ch07';
+import { ch08 } from './chapters/ch08';
+import { ch09 } from './chapters/ch09';
+import { ch10 } from './chapters/ch10';
+import { ch12 } from './chapters/ch12';
+import { ch13 } from './chapters/ch13';
+import { ch14 } from './chapters/ch14';
+import { ch15 } from './chapters/ch15';
+import { ch17 } from './chapters/ch17';
+import { ch18 } from './chapters/ch18';
+
+import { bot01 } from './botany/bot01';
+import { bot02 } from './botany/bot02';
+import { bot03 } from './botany/bot03';
+import { bot04 } from './botany/bot04';
+import { bot05 } from './botany/bot05';
+import { bot06 } from './botany/bot06';
+import { bot07 } from './botany/bot07';
+import { bot10 } from './botany/bot10';
+import { bot11 } from './botany/bot11';
+import { bot12 } from './botany/bot12';
+import { bot14 } from './botany/bot14';
+import { bot15 } from './botany/bot15';
+import { bot16 } from './botany/bot16';
+import { bot18 } from './botany/bot18';
+import { bot19 } from './botany/bot19';
+import { bot20 } from './botany/bot20';
+import { bot21 } from './botany/bot21';
+
+import { chem01 } from './chemistry/chem01';
+import { chem02 } from './chemistry/chem02';
+import { chem03 } from './chemistry/chem03';
+import { chem04 } from './chemistry/chem04';
+import { chem06 } from './chemistry/chem06';
+import { chem07 } from './chemistry/chem07';
+import { chem08 } from './chemistry/chem08';
+import { chem11 } from './chemistry/chem11';
+import { chem12 } from './chemistry/chem12';
+import { chem13 } from './chemistry/chem13';
+import { chem16 } from './chemistry/chem16';
+import { chem17 } from './chemistry/chem17';
+import { chem18 } from './chemistry/chem18';
+import { chem21 } from './chemistry/chem21';
+import { chem22 } from './chemistry/chem22';
+import { chem23 } from './chemistry/chem23';
+import { chem24 } from './chemistry/chem24';
+import { chem25 } from './chemistry/chem25';
+import { chem26 } from './chemistry/chem26';
+import { chem27 } from './chemistry/chem27';
+import { chem28 } from './chemistry/chem28';
+
+/**
+ * Active NCERT Zoology chapters (16 chapters; Chapters 4, 11, and 16 intentionally skipped).
+ */
+export const ZOOLOGY_CHAPTERS: ChapterMeta[] = [
+  ch01,
+  ch02a,
+  ch02b,
+  ch03,
+  ch05,
+  ch06,
+  ch07,
+  ch08,
+  ch09,
+  ch10,
+  ch12,
+  ch13,
+  ch14,
+  ch15,
+  ch17,
+  ch18,
+].map((ch) => ({ ...ch, subject: 'zoology' as const }));
+
+/**
+ * Active NCERT Botany chapters (17 chapters: 10 Class XI + 7 Class XII).
+ */
+export const BOTANY_CHAPTERS: ChapterMeta[] = [
+  bot01,
+  bot02,
+  bot03,
+  bot04,
+  bot05,
+  bot06,
+  bot07,
+  bot10,
+  bot11,
+  bot12,
+  bot14,
+  bot15,
+  bot16,
+  bot18,
+  bot19,
+  bot20,
+  bot21,
+].map((ch) => ({ ...ch, subject: 'botany' as const }));
+
+/**
+ * Active NCERT Chemistry chapters (21 chapters: 10 Class XI + 11 Class XII).
+ * Deleted NEET chapters intentionally skipped:
+ * Class XI: States of Matter (5), Hydrogen (9), s-Block Elements (10), Environmental Chemistry (14)
+ * Class XII: Solid State (15), Surface Chemistry (19), Metallurgy (20), Polymers (29), Chemistry in Everyday Life (30)
+ */
+export const CHEMISTRY_CHAPTERS: ChapterMeta[] = [
+  chem01,
+  chem02,
+  chem03,
+  chem04,
+  chem06,
+  chem07,
+  chem08,
+  chem11,
+  chem12,
+  chem13,
+  chem16,
+  chem17,
+  chem18,
+  chem21,
+  chem22,
+  chem23,
+  chem24,
+  chem25,
+  chem26,
+  chem27,
+  chem28,
+].map((ch) => ({ ...ch, subject: 'chemistry' as const }));
+
+/**
+ * Combined multi-subject chapterwise NCERT dataset (54 active chapters).
+ */
+export const CHAPTERS: ChapterMeta[] = [
+  ...ZOOLOGY_CHAPTERS,
+  ...BOTANY_CHAPTERS,
+  ...CHEMISTRY_CHAPTERS,
+];
+
+export const SKIPPED_ZOOLOGY_CHAPTERS = [
+  { code: '4', title: 'Digestion and Absorption', classLevel: 'Class XI' as const, subject: 'zoology' as const },
+  { code: '11', title: 'Reproduction in Organisms', classLevel: 'Class XII' as const, subject: 'zoology' as const },
+  { code: '16', title: 'Strategies for Enhancement in Food Production', classLevel: 'Class XII' as const, subject: 'zoology' as const },
+];
+
+export const SKIPPED_CHEMISTRY_CHAPTERS = [
+  { code: '5', title: 'States of Matter', classLevel: 'Class XI' as const, subject: 'chemistry' as const },
+  { code: '9', title: 'Hydrogen', classLevel: 'Class XI' as const, subject: 'chemistry' as const },
+  { code: '10', title: 'The s-Block Elements', classLevel: 'Class XI' as const, subject: 'chemistry' as const },
+  { code: '14', title: 'Environmental Chemistry', classLevel: 'Class XI' as const, subject: 'chemistry' as const },
+  { code: '15', title: 'The Solid State', classLevel: 'Class XII' as const, subject: 'chemistry' as const },
+  { code: '19', title: 'Surface Chemistry', classLevel: 'Class XII' as const, subject: 'chemistry' as const },
+  { code: '20', title: 'General Principles and Processes of Isolation of Elements (Metallurgy)', classLevel: 'Class XII' as const, subject: 'chemistry' as const },
+  { code: '29', title: 'Polymers', classLevel: 'Class XII' as const, subject: 'chemistry' as const },
+  { code: '30', title: 'Chemistry in Everyday Life', classLevel: 'Class XII' as const, subject: 'chemistry' as const },
+];
+
+export const SKIPPED_CHAPTERS = [
+  ...SKIPPED_ZOOLOGY_CHAPTERS,
+  ...SKIPPED_CHEMISTRY_CHAPTERS,
+];
+
+export const ALL_QUESTIONS: Question[] = CHAPTERS.flatMap((c) => c.questions);
+
+export const QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(
+  ALL_QUESTIONS.map((q) => [q.id, q])
+);
+
+export const CHAPTER_BY_ID: Record<string, ChapterMeta> = Object.fromEntries(
+  CHAPTERS.map((c) => [c.id, c])
+);

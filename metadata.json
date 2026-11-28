@@ -1,0 +1,6 @@
+{
+  "name": "Know Your NCERT",
+  "description": "Minimalist dark-mode chapterwise NCERT Zoology practice, real-time feedback, bookmarks, mistake notebook, and performance analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

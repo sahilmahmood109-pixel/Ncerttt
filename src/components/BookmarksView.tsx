@@ -1,0 +1,404 @@
+import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  Bookmark,
+  BookOpen,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  NotebookPen,
+  Play,
+  Search,
+} from 'lucide-react';
+import {
+  BOTANY_CHAPTERS,
+  CHAPTER_BY_ID,
+  CHEMISTRY_CHAPTERS,
+  QUESTION_BY_ID,
+  ZOOLOGY_CHAPTERS,
+} from '../data';
+import {
+  Question,
+  SECTION_SHORT_LABELS,
+  SUBJECT_LABELS,
+  SectionType,
+  SubjectId,
+  UserProgressState,
+} from '../types/ncert';
+import { QuestionDiagram } from './QuestionDiagram';
+
+interface BookmarksViewProps {
+  progress: UserProgressState;
+  onStartBookmarkDrill: (chapterId?: string) => void;
+  onToggleBookmark: (questionId: string) => void;
+  onToggleMistake: (questionId: string) => void;
+  onUpdateNote: (questionId: string, note: string) => void;
+  onBrowseChapters: () => void;
+}
+
+const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+function formatOption(q: Question, idx: number): string {
+  if (q.section === 'liners') return q.options[idx] ?? '';
+  return `(${OPTION_LETTERS[idx] ?? idx + 1}) ${q.options[idx] ?? ''}`;
+}
+
+export const BookmarksView: React.FC<BookmarksViewProps> = ({
+  progress,
+  onStartBookmarkDrill,
+  onToggleBookmark,
+  onToggleMistake,
+  onUpdateNote,
+  onBrowseChapters,
+}) => {
+  const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
+  const [chapterFilter, setChapterFilter] = useState<string>('all');
+  const [sectionFilter, setSectionFilter] = useState<'all' | SectionType>('all');
+  const [query, setQuery] = useState('');
+  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
+  const [revealAll, setRevealAll] = useState(false);
+
+  const bookmarkedItems = useMemo(() => {
+    return progress.bookmarks
+      .map((id) => {
+        const question = QUESTION_BY_ID[id];
+        if (!question) return null;
+        const chapter = CHAPTER_BY_ID[question.chapterId];
+        if (!chapter) return null;
+        return { question, chapter };
+      })
+      .filter((item): item is { question: Question; chapter: NonNullable<typeof CHAPTER_BY_ID[string]> } =>
+        Boolean(item)
+      );
+  }, [progress.bookmarks]);
+
+  const filteredItems = useMemo(() => {
+    const qLower = query.trim().toLowerCase();
+    return bookmarkedItems.filter(({ question, chapter }) => {
+      const subj: SubjectId = chapter.subject ?? 'zoology';
+      if (subjectFilter !== 'all' && subj !== subjectFilter) return false;
+      if (chapterFilter !== 'all' && question.chapterId !== chapterFilter) return false;
+      if (sectionFilter !== 'all' && question.section !== sectionFilter) return false;
+      if (!qLower) return true;
+      const noteText = (progress.notes[question.id] ?? '').toLowerCase();
+      return (
+        question.prompt.toLowerCase().includes(qLower) ||
+        (question.assertion?.toLowerCase().includes(qLower) ?? false) ||
+        (question.reason?.toLowerCase().includes(qLower) ?? false) ||
+        chapter.title.toLowerCase().includes(qLower) ||
+        SUBJECT_LABELS[subj].toLowerCase().includes(qLower) ||
+        noteText.includes(qLower)
+      );
+    });
+  }, [bookmarkedItems, subjectFilter, chapterFilter, sectionFilter, query, progress.notes]);
+
+  const toggleRevealAll = () => {
+    const next = !revealAll;
+    setRevealAll(next);
+    const map: Record<string, boolean> = {};
+    if (next) {
+      for (const item of bookmarkedItems) {
+        map[item.question.id] = true;
+      }
+    }
+    setRevealedIds(map);
+  };
+
+  return (
+    <div className="space-y-8">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            Saved High-Yield Questions · Active Recall &amp; Rapid Revision
+          </p>
+          <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+            Bookmarks
+          </h1>
+        </div>
+
+        {bookmarkedItems.length > 0 && (
+          <div className="flex items-center gap-2.5">
+            <button
+              onClick={toggleRevealAll}
+              className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
+            >
+              {revealAll ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+              <span>{revealAll ? 'Hide All Answers' : 'Reveal All Answers'}</span>
+            </button>
+            <button
+              onClick={() =>
+                onStartBookmarkDrill(
+                  chapterFilter === 'all' ? undefined : chapterFilter
+                )
+              }
+              className="px-4 py-2 text-sm font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer"
+            >
+              <Play className="w-4 h-4" />
+              <span>Practice Bookmarked ({filteredItems.length})</span>
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Filters */}
+      {bookmarkedItems.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2.5">
+          <select
+            value={subjectFilter}
+            onChange={(e) => {
+              const next = e.target.value as 'all' | SubjectId;
+              setSubjectFilter(next);
+              setChapterFilter('all');
+            }}
+            className="px-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-300 focus:outline-none"
+          >
+            <option value="all">All Subjects</option>
+            <option value="zoology">Zoology</option>
+            <option value="botany">Botany</option>
+            <option value="chemistry">Chemistry</option>
+          </select>
+
+          <select
+            value={chapterFilter}
+            onChange={(e) => setChapterFilter(e.target.value)}
+            className="px-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-300 focus:outline-none"
+          >
+            <option value="all">All Chapters ({bookmarkedItems.length})</option>
+            {(subjectFilter === 'all' || subjectFilter === 'zoology') && (
+              <optgroup label="Zoology">
+                {ZOOLOGY_CHAPTERS.map((ch) => (
+                  <option key={ch.id} value={ch.id}>
+                    Zoo Ch. {ch.code} · {ch.shortTitle}
+                  </option>
+                ))}
+              </optgroup>
+            )}
+            {(subjectFilter === 'all' || subjectFilter === 'botany') && (
+              <optgroup label="Botany">
+                {BOTANY_CHAPTERS.map((ch) => (
+                  <option key={ch.id} value={ch.id}>
+                    Bot Ch. {ch.code} · {ch.shortTitle}
+                  </option>
+                ))}
+              </optgroup>
+            )}
+            {(subjectFilter === 'all' || subjectFilter === 'chemistry') && (
+              <optgroup label="Chemistry">
+                {CHEMISTRY_CHAPTERS.map((ch) => (
+                  <option key={ch.id} value={ch.id}>
+                    Chem Ch. {ch.code} · {ch.shortTitle}
+                  </option>
+                ))}
+              </optgroup>
+            )}
+          </select>
+
+          <select
+            value={sectionFilter}
+            onChange={(e) => setSectionFilter(e.target.value as 'all' | SectionType)}
+            className="px-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-300 focus:outline-none"
+          >
+            <option value="all">All Sections</option>
+            <option value="liners">NCERT Liners</option>
+            <option value="ar">Assertion-Reason</option>
+            <option value="mcq">MCQs</option>
+          </select>
+
+          <div className="relative flex-1 sm:flex-none">
+            <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search bookmarked questions..."
+              className="w-full sm:w-64 pl-8 pr-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Empty State or List */}
+      {bookmarkedItems.length === 0 ? (
+        <div className="p-12 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] text-center space-y-4">
+          <div className="w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center mx-auto">
+            <Bookmark className="w-5 h-5 text-zinc-500 dark:text-zinc-400" />
+          </div>
+          <div className="max-w-md mx-auto space-y-1.5">
+            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              No bookmarked questions yet
+            </h2>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+              Bookmark important NCERT lines, Assertion-Reason pairs, or tricky diagrams while practicing (or press B) to build a focused revision deck.
+            </p>
+          </div>
+          <button
+            onClick={onBrowseChapters}
+            className="px-4 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors cursor-pointer"
+          >
+            Browse Chapters
+          </button>
+        </div>
+      ) : filteredItems.length === 0 ? (
+        <div className="p-10 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-center text-sm text-zinc-500 dark:text-zinc-400">
+          No bookmarked questions match your current filters.
+        </div>
+      ) : (
+        <div className="space-y-4">
+          <AnimatePresence initial={false}>
+            {filteredItems.map(({ question, chapter }, idx) => {
+              const isRevealed = Boolean(revealedIds[question.id]);
+              const inMistakes = Boolean(
+                progress.mistakes[question.id] &&
+                  progress.mistakes[question.id].status !== 'mastered'
+              );
+              const noteVal = progress.notes[question.id] ?? '';
+
+              return (
+                <motion.div
+                  key={question.id}
+                  layout
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{
+                    duration: 0.2,
+                    delay: Math.min(0.18, idx * 0.025),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-4"
+                >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                    <strong className="font-medium text-zinc-800 dark:text-zinc-200">
+                      {SUBJECT_LABELS[chapter.subject ?? 'zoology']} · Ch. {chapter.code} · {chapter.shortTitle}
+                    </strong>{' '}
+                    · {SECTION_SHORT_LABELS[question.section]} Q.{question.number}
+                  </span>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => onToggleMistake(question.id)}
+                      className={`px-2.5 py-1 rounded-md border text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
+                        inMistakes
+                          ? 'border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400'
+                          : 'border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                      }`}
+                    >
+                      <NotebookPen className="w-3.5 h-3.5" />
+                      <span>{inMistakes ? 'In Mistakes' : 'Add to Mistakes'}</span>
+                    </button>
+                    <button
+                      onClick={() => onToggleBookmark(question.id)}
+                      title="Remove bookmark"
+                      className="p-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20 transition-colors cursor-pointer"
+                    >
+                      <Bookmark className="w-3.5 h-3.5" fill="currentColor" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Question Prompt */}
+                {question.section === 'ar' && question.assertion && question.reason ? (
+                  <div className="space-y-2 text-sm sm:text-[15px] leading-relaxed text-zinc-900 dark:text-zinc-100">
+                    <p>
+                      <span className="font-semibold text-zinc-500 dark:text-zinc-400 mr-1.5">
+                        Assertion (A):
+                      </span>
+                      {question.assertion}
+                    </p>
+                    <p>
+                      <span className="font-semibold text-zinc-500 dark:text-zinc-400 mr-1.5">
+                        Reason (R):
+                      </span>
+                      {question.reason}
+                    </p>
+                  </div>
+                ) : (
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-900 dark:text-zinc-100 whitespace-pre-line">
+                    {question.prompt}
+                  </p>
+                )}
+
+                {question.diagramKey && (
+                  <QuestionDiagram diagramKey={question.diagramKey} />
+                )}
+
+                {/* Active Recall Answer Toggle */}
+                <div>
+                  <button
+                    onClick={() =>
+                      setRevealedIds((prev) => ({
+                        ...prev,
+                        [question.id]: !prev[question.id],
+                      }))
+                    }
+                    className="text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    {isRevealed ? (
+                      <>
+                        <EyeOff className="w-3.5 h-3.5" />
+                        <span>Hide Answer &amp; Explanation</span>
+                      </>
+                    ) : (
+                      <>
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>Show Answer &amp; Explanation</span>
+                      </>
+                    )}
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isRevealed && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="mt-3 p-4 rounded-lg bg-zinc-50 dark:bg-[#18181C] border border-zinc-200/70 dark:border-zinc-800/80 space-y-2 text-sm">
+                          <div className="flex items-start gap-2 text-emerald-700 dark:text-emerald-400">
+                            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                            <span>
+                              <strong className="font-medium">Correct Answer:</strong>{' '}
+                              {formatOption(question, question.correctIndex)}
+                            </span>
+                          </div>
+                          {question.ncertRef && (
+                            <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                              <BookOpen className="w-3.5 h-3.5" />
+                              <span>{question.ncertRef}</span>
+                            </div>
+                          )}
+                          {question.explanation && (
+                            <p className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                              <strong className="font-medium text-zinc-800 dark:text-zinc-200">
+                                NCERT Explanation:
+                              </strong>{' '}
+                              {question.explanation}
+                            </p>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {/* Note Editor */}
+                <textarea
+                  value={noteVal}
+                  onChange={(e) => onUpdateNote(question.id, e.target.value)}
+                  rows={1}
+                  placeholder="Add a personal revision note..."
+                  className="w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent px-3 py-2 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 resize-y"
+                />
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+        </div>
+      )}
+    </div>
+  );
+};

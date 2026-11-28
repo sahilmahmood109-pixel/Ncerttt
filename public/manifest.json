@@ -1,0 +1,113 @@
+{
+  "id": "/",
+  "name": "Know Your NCERT",
+  "short_name": "NCERT Prep",
+  "description": "Chapterwise NCERT Zoology, Botany & Chemistry practice with real-time feedback, mistake notebook, and performance analytics.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "theme_color": "#0A0A0B",
+  "background_color": "#0A0A0B",
+  "categories": [
+    "education",
+    "books"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/mobile-practice.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Chapterwise NCERT Question Practice with Real-Time Explanations"
+    },
+    {
+      "src": "/screenshots/desktop-dashboard.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Performance Analytics, Resume Checkpoint, and Mastery Overview"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Browse Chapters",
+      "short_name": "Chapters",
+      "description": "Open chapterwise Zoology, Botany, and Chemistry practice",
+      "url": "/?view=chapters",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Mock Test Builder",
+      "short_name": "Mock Builder",
+      "description": "Build a custom timed NEET mock test",
+      "url": "/?view=builder",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Mistake Notebook",
+      "short_name": "Mistakes",
+      "description": "Review and drill previously missed NCERT questions",
+      "url": "/?view=mistakes",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Saved Bookmarks",
+      "short_name": "Bookmarks",
+      "description": "Practice your bookmarked NCERT questions",
+      "url": "/?view=bookmarks",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

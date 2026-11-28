@@ -1,0 +1,1665 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import {
+  User,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut,
+} from 'firebase/auth';
+import {
+  Bookmark,
+  BookOpen,
+  Cloud,
+  CloudOff,
+  Download,
+  LayoutDashboard,
+  Loader2,
+  LogIn,
+  LogOut,
+  Menu,
+  Moon,
+  NotebookPen,
+  Play,
+  RotateCcw,
+  SlidersHorizontal,
+  Sun,
+  Upload,
+  X,
+} from 'lucide-react';
+import { ALL_QUESTIONS, CHAPTERS, CHAPTER_BY_ID, QUESTION_BY_ID } from './data';
+import {
+  auth,
+  googleProvider,
+  isQuotaExceededError,
+  isTransientNetworkError,
+} from './firebase';
+import {
+  MistakeEntry,
+  MistakeStatus,
+  Question,
+  SectionType,
+  StudySession,
+  UserProgressState,
+} from './types/ncert';
+import {
+  clearProfileReadyCache,
+  deleteMistakeInCloud,
+  ensureProfileReady,
+  flushPendingCloudBuffers,
+  hasAnyProgress,
+  hasPendingCloudBuffers,
+  incrementDailyActivityInCloud,
+  mergeProgressToCloud,
+  queueDailyActivityDelta,
+  queueUserCheckpoint,
+  resetCloudProgress,
+  saveSessionInCloud,
+  subscribeToUserProgress,
+  syncBookmarkInCloud,
+  updateDailyGoalInCloud,
+  updateUserCheckpoint,
+  upsertAttemptInCloud,
+  upsertMistakeInCloud,
+  upsertNoteInCloud,
+} from './utils/cloudSync';
+import {
+  EMPTY_PROGRESS,
+  clearResumeCursors,
+  getChapterResumePreview,
+  getTodayKey,
+  loadProgress,
+  loadResumeCursors,
+  loadTheme,
+  makeResumeCursorKey,
+  removeResumeCursor,
+  saveProgress,
+  saveTheme,
+} from './utils/storage';
+import { DashboardView } from './components/DashboardView';
+import { ChaptersView } from './components/ChaptersView';
+import {
+  CustomMockLaunchPayload,
+  MockTestBuilderView,
+} from './components/MockTestBuilderView';
+import {
+  PracticeSessionConfig,
+  PracticeSessionView,
+} from './components/PracticeSessionView';
+import { MistakeNotebookView } from './components/MistakeNotebookView';
+import { BookmarksView } from './components/BookmarksView';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
+
+type AppView =
+  | 'dashboard'
+  | 'chapters'
+  | 'builder'
+  | 'mistakes'
+  | 'bookmarks'
+  | 'practice';
+type SyncState = 'local' | 'connecting' | 'syncing' | 'synced' | 'offline' | 'error';
+
+export default function App() {
+  const [progress, setProgress] = useState<UserProgressState>(() => loadProgress());
+  const progressRef = useRef<UserProgressState>(progress);
+  progressRef.current = progress;
+
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [authBusy, setAuthBusy] = useState(false);
+  const [syncState, setSyncState] = useState<SyncState>('local');
+  const [fatalSyncError, setFatalSyncError] = useState<Error | null>(null);
+
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => loadTheme());
+  const initialShortcutView = useMemo<Exclude<AppView, 'practice'>>(() => {
+    if (typeof window === 'undefined') return 'dashboard';
+    const param = new URLSearchParams(window.location.search).get('view');
+    if (
+      param === 'chapters' ||
+      param === 'builder' ||
+      param === 'mistakes' ||
+      param === 'bookmarks' ||
+      param === 'dashboard'
+    ) {
+      return param;
+    }
+    return 'dashboard';
+  }, []);
+  const [activeView, setActiveView] = useState<AppView>(initialShortcutView);
+  const [previousView, setPreviousView] =
+    useState<Exclude<AppView, 'practice'>>(initialShortcutView);
+  const [sessionConfig, setSessionConfig] = useState<PracticeSessionConfig | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showResetModal, setShowResetModal] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  // Clean shortcut ?view= parameter after applying initial route
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('view')) {
+      url.searchParams.delete('view');
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+    }
+  }, []);
+
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const noteTimersRef = useRef<Record<string, number>>({});
+  const cloudSubscribedRef = useRef(false);
+  const inFlightWritesRef = useRef(0);
+  const deferredCloudStateRef = useRef<UserProgressState | null>(null);
+  const autoRetryCountRef = useRef(0);
+  const [syncRetryNonce, setSyncRetryNonce] = useState(0);
+  const [resumeCursorVersion, setResumeCursorVersion] = useState(0);
+
+  const resumeScopeKey = authUser ? authUser.uid : 'guest';
+  const resumeCursors = useMemo(
+    () => loadResumeCursors(resumeScopeKey),
+    // Re-read local cursors whenever scope, visit version, or checkpoint updates
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [resumeScopeKey, resumeCursorVersion, progress.lastVisitedQuestionId]
+  );
+
+  // Re-throw fatal permission/config errors so ErrorBoundary catches cleanly
+  if (fatalSyncError) {
+    throw fatalSyncError;
+  }
+
+  const flushDeferredCloudStateIfIdle = useCallback(() => {
+    if (
+      inFlightWritesRef.current === 0 &&
+      !hasPendingCloudBuffers() &&
+      deferredCloudStateRef.current
+    ) {
+      const latest = deferredCloudStateRef.current;
+      deferredCloudStateRef.current = null;
+      progressRef.current = latest;
+      setProgress(latest);
+    }
+  }, []);
+
+  const handleSyncFailure = useCallback((err: unknown) => {
+    const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
+    if (isQuotaExceededError(err)) {
+      setSyncState('error');
+      setToastMessage('Daily Firestore quota reached. Changes will resume tomorrow.');
+    } else if (isTransientNetworkError(err)) {
+      setSyncState('offline');
+    } else if (
+      msg.includes('permission-denied') ||
+      msg.includes('missing or insufficient permissions')
+    ) {
+      setFatalSyncError(err instanceof Error ? err : new Error(String(err)));
+    } else {
+      // Keep active study session uninterrupted on unexpected transient sync glitches
+      setSyncState('offline');
+      setToastMessage('Cloud sync paused briefly. Your local answers are safe.');
+    }
+  }, []);
+
+  // Sync dark/light class on <html> and PWA status-bar theme-color
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', theme === 'dark' ? '#0A0A0B' : '#FAFAFA');
+    }
+    saveTheme(theme);
+  }, [theme]);
+
+  // Persist local guest progress ONLY when signed out (prevents cross-account bleed on shared browsers)
+  useEffect(() => {
+    if (!authUser && authReady) {
+      saveProgress(progress);
+    }
+  }, [progress, authUser, authReady]);
+
+  // Clear pending debounced note timers & flush cloud buffers on page hide/unmount
+  useEffect(() => {
+    const onVisibilityOrHide = () => {
+      if (document.visibilityState === 'hidden') {
+        void flushPendingCloudBuffers();
+      }
+    };
+    const onPageHide = () => {
+      void flushPendingCloudBuffers();
+    };
+    document.addEventListener('visibilitychange', onVisibilityOrHide);
+    window.addEventListener('pagehide', onPageHide);
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityOrHide);
+      window.removeEventListener('pagehide', onPageHide);
+      for (const timer of Object.values(noteTimersRef.current)) {
+        window.clearTimeout(timer);
+      }
+      void flushPendingCloudBuffers();
+    };
+  }, []);
+
+  // Auto-dismiss subtle toast message
+  useEffect(() => {
+    if (!toastMessage) return;
+    const t = window.setTimeout(() => setToastMessage(null), 3600);
+    return () => window.clearTimeout(t);
+  }, [toastMessage]);
+
+  // Retry cloud sync automatically when browser regains network connectivity or after a transient timeout
+  useEffect(() => {
+    const onOnline = () => {
+      autoRetryCountRef.current = 0;
+      if (authUser && !cloudSubscribedRef.current) {
+        setSyncRetryNonce((n) => n + 1);
+      }
+    };
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
+  }, [authUser]);
+
+  useEffect(() => {
+    if (!authUser || syncState !== 'offline' || cloudSubscribedRef.current) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    const delays = [6000, 12000, 20000, 30000];
+    if (autoRetryCountRef.current >= delays.length) return;
+
+    const delayMs = delays[autoRetryCountRef.current];
+    const timer = window.setTimeout(() => {
+      autoRetryCountRef.current += 1;
+      setSyncRetryNonce((n) => n + 1);
+    }, delayMs);
+    return () => window.clearTimeout(timer);
+  }, [authUser, syncState, syncRetryNonce]);
+
+  // Firebase Auth listener
+  useEffect(() => {
+    const unsubAuth = onAuthStateChanged(auth, (user) => {
+      setAuthUser(user);
+      setAuthReady(true);
+
+      if (!user) {
+        clearProfileReadyCache();
+        cloudSubscribedRef.current = false;
+        deferredCloudStateRef.current = null;
+        inFlightWritesRef.current = 0;
+        setSyncState('local');
+        const guestState = loadProgress();
+        progressRef.current = guestState;
+        setProgress(guestState);
+      }
+    });
+
+    return () => unsubAuth();
+  }, []);
+
+  // Real-time Firestore Cross-Device Sync tied to signed-in user
+  useEffect(() => {
+    if (!authUser) return;
+    let unsubscribeCloud: (() => void) | null = null;
+    let cancelled = false;
+    cloudSubscribedRef.current = false;
+
+    const bootstrapSync = async () => {
+      setSyncState('connecting');
+
+      try {
+        await ensureProfileReady(authUser);
+        if (cancelled) return;
+
+        // Merge any pre-sign-in local guest progress seamlessly into the user's cloud account
+        const localGuest = loadProgress();
+        if (hasAnyProgress(localGuest)) {
+          setSyncState('syncing');
+          await mergeProgressToCloud(authUser, localGuest);
+          if (cancelled) return;
+          saveProgress(EMPTY_PROGRESS);
+          setToastMessage('Local progress merged and synced to your account.');
+        }
+
+        // Subscribe live across all subcollections for instant cross-device updates
+        unsubscribeCloud = subscribeToUserProgress(
+          authUser.uid,
+          (cloudState) => {
+            if (cancelled) return;
+            cloudSubscribedRef.current = true;
+            // During rapid speed-drilling bursts, defer applying intermediate echoes until local writes settle
+            if (inFlightWritesRef.current > 0 || hasPendingCloudBuffers()) {
+              deferredCloudStateRef.current = cloudState;
+              return;
+            }
+            deferredCloudStateRef.current = null;
+            autoRetryCountRef.current = 0;
+            progressRef.current = cloudState;
+            setProgress(cloudState);
+            setSyncState('synced');
+          },
+          (err) => {
+            if (cancelled) return;
+            handleSyncFailure(err);
+          }
+        );
+      } catch (err) {
+        if (cancelled) return;
+        handleSyncFailure(err);
+      }
+    };
+
+    void bootstrapSync();
+
+    return () => {
+      cancelled = true;
+      cloudSubscribedRef.current = false;
+      if (unsubscribeCloud) unsubscribeCloud();
+    };
+  }, [authUser, syncRetryNonce, handleSyncFailure]);
+
+  const runCloudWrite = useCallback(
+    async (task: (user: User) => Promise<void>) => {
+      if (!authUser) return;
+      inFlightWritesRef.current += 1;
+      setSyncState('syncing');
+      try {
+        // Guarantee /users/{uid} exists on Firestore before any subcollection read/write
+        await ensureProfileReady(authUser);
+        await task(authUser);
+        if (inFlightWritesRef.current <= 1 && !hasPendingCloudBuffers()) {
+          setSyncState('synced');
+        }
+        if (!cloudSubscribedRef.current) {
+          setSyncRetryNonce((n) => n + 1);
+        }
+      } catch (err) {
+        handleSyncFailure(err);
+      } finally {
+        inFlightWritesRef.current = Math.max(0, inFlightWritesRef.current - 1);
+        flushDeferredCloudStateIfIdle();
+      }
+    },
+    [authUser, handleSyncFailure, flushDeferredCloudStateIfIdle]
+  );
+
+  const handleSignIn = async () => {
+    setAuthBusy(true);
+    try {
+      await signInWithPopup(auth, googleProvider);
+      setToastMessage('Signed in — cloud sync is active.');
+    } catch (err) {
+      const code = (err as { code?: string })?.code ?? '';
+      if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
+        setToastMessage('Sign-in could not be completed. Please allow popups and try again.');
+      }
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const handleSignOut = async () => {
+    setAuthBusy(true);
+    try {
+      await flushPendingCloudBuffers();
+      await signOut(auth);
+      setToastMessage('Signed out. Practicing in local browser mode.');
+    } catch {
+      setToastMessage('Could not sign out right now.');
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const activeMistakeCount = useMemo(
+    () =>
+      Object.values(progress.mistakes).filter((m) => m.status !== 'mastered').length,
+    [progress.mistakes]
+  );
+
+  const totalAttempted = useMemo(
+    () => Object.keys(progress.attempts).length,
+    [progress.attempts]
+  );
+
+  const navigateTo = useCallback((view: Exclude<AppView, 'practice'>) => {
+    setActiveView(view);
+    setPreviousView(view);
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const startChapterPractice = useCallback(
+    (
+      chapterId: string,
+      mode: 'study' | 'test',
+      section: SectionType | 'all' = 'all',
+      options?: { startFromBeginning?: boolean; resumeQuestionId?: string }
+    ) => {
+      if (activeView !== 'practice') {
+        setPreviousView(activeView);
+      }
+      if (options?.startFromBeginning) {
+        removeResumeCursor(
+          resumeScopeKey,
+          makeResumeCursorKey('chapter', chapterId, section)
+        );
+        setResumeCursorVersion((v) => v + 1);
+      }
+      setSessionConfig({
+        id: `ch-${chapterId}-${mode}-${section}-${Date.now()}`,
+        source: 'chapter',
+        chapterId,
+        mode,
+        initialSection: section,
+        resumeFromLast: mode === 'study' && !options?.startFromBeginning,
+        resumeQuestionId: options?.startFromBeginning
+          ? undefined
+          : options?.resumeQuestionId,
+      });
+      setActiveView('practice');
+      setMobileMenuOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [activeView, resumeScopeKey]
+  );
+
+  const handleVisitQuestion = useCallback(
+    (chapterId: string, questionId: string) => {
+      setResumeCursorVersion((v) => v + 1);
+      const prev = progressRef.current;
+      if (
+        prev.lastVisitedChapterId === chapterId &&
+        prev.lastVisitedQuestionId === questionId
+      ) {
+        return;
+      }
+
+      const nextProgress: UserProgressState = {
+        ...prev,
+        lastVisitedChapterId: chapterId,
+        lastVisitedQuestionId: questionId,
+      };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+
+      if (authUser) {
+        queueUserCheckpoint(authUser, chapterId, questionId, {
+          onSuccess: () => {
+            if (inFlightWritesRef.current === 0 && !hasPendingCloudBuffers()) {
+              setSyncState('synced');
+            }
+            flushDeferredCloudStateIfIdle();
+          },
+          onError: handleSyncFailure,
+        });
+      }
+    },
+    [authUser, handleSyncFailure, flushDeferredCloudStateIfIdle]
+  );
+
+  const startMistakeDrill = useCallback(
+    (chapterId?: string, scope: 'active' | 'all' = 'active') => {
+      if (activeView !== 'practice') {
+        setPreviousView(activeView);
+      }
+      setSessionConfig({
+        id: `mistakes-${chapterId ?? 'all'}-${scope}-${Date.now()}`,
+        source: 'mistakes',
+        chapterId,
+        mode: 'study',
+        initialSection: 'all',
+        mistakeStatusScope: scope,
+      });
+      setActiveView('practice');
+      setMobileMenuOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [activeView]
+  );
+
+  const startBookmarkDrill = useCallback(
+    (chapterId?: string) => {
+      if (activeView !== 'practice') {
+        setPreviousView(activeView);
+      }
+      setSessionConfig({
+        id: `bookmarks-${chapterId ?? 'all'}-${Date.now()}`,
+        source: 'bookmarks',
+        chapterId,
+        mode: 'study',
+        initialSection: 'all',
+      });
+      setActiveView('practice');
+      setMobileMenuOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [activeView]
+  );
+
+  const startCustomMock = useCallback(
+    (payload: CustomMockLaunchPayload) => {
+      if (payload.questions.length === 0) return;
+      if (activeView !== 'practice') {
+        setPreviousView(activeView);
+      }
+      setSessionConfig({
+        id: `custom-${payload.mode}-${Date.now()}`,
+        source: 'custom',
+        customQuestions: payload.questions,
+        customTitle: payload.title,
+        timeLimitSec: payload.mode === 'test' ? payload.timeLimitSec : undefined,
+        mode: payload.mode,
+        initialSection: 'all',
+      });
+      setActiveView('practice');
+      setMobileMenuOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [activeView]
+  );
+
+  const handleUpdateDailyGoal = useCallback(
+    (goal: number) => {
+      const safeGoal = Math.min(500, Math.max(5, Math.round(goal)));
+      const prev = progressRef.current;
+      if (prev.dailyGoal === safeGoal) return;
+
+      const nextProgress: UserProgressState = {
+        ...prev,
+        dailyGoal: safeGoal,
+      };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+      setToastMessage(`Daily goal set to ${safeGoal} questions.`);
+
+      if (authUser) {
+        void runCloudWrite((user) => updateDailyGoalInCloud(user, safeGoal));
+      }
+    },
+    [authUser, runCloudWrite]
+  );
+
+  const handleRecordAttempt = useCallback(
+    (question: Question, selectedIndex: number) => {
+      const isCorrect = selectedIndex === question.correctIndex;
+      const nowIso = new Date().toISOString();
+      const todayKey = getTodayKey();
+      const prev = progressRef.current;
+
+      const existingAttempt = prev.attempts[question.id];
+      const nextAttempt = {
+        questionId: question.id,
+        chapterId: question.chapterId,
+        section: question.section,
+        selectedIndex,
+        isCorrect,
+        attemptsCount: (existingAttempt?.attemptsCount ?? 0) + 1,
+        wrongCount: (existingAttempt?.wrongCount ?? 0) + (isCorrect ? 0 : 1),
+        lastAttemptedAt: nowIso,
+      };
+
+      const existingDay = prev.dailyActivity[todayKey] ?? {
+        date: todayKey,
+        attempted: 0,
+        correct: 0,
+        incorrect: 0,
+        scoreDelta: 0,
+      };
+      const nextDay = {
+        ...existingDay,
+        attempted: existingDay.attempted + 1,
+        correct: existingDay.correct + (isCorrect ? 1 : 0),
+        incorrect: existingDay.incorrect + (isCorrect ? 0 : 1),
+        scoreDelta: existingDay.scoreDelta + (isCorrect ? 4 : -1),
+      };
+
+      const nextMistakes = { ...prev.mistakes };
+      const existingMistake = nextMistakes[question.id];
+      let updatedMistake: MistakeEntry | null = null;
+
+      if (!isCorrect) {
+        updatedMistake = {
+          questionId: question.id,
+          chapterId: question.chapterId,
+          addedAt: existingMistake?.addedAt ?? nowIso,
+          lastReviewedAt: nowIso,
+          status: 'needs-review',
+          note: existingMistake?.note ?? prev.notes[question.id] ?? '',
+          source: existingMistake?.source ?? 'auto',
+          wrongStreak: (existingMistake?.wrongStreak ?? 0) + 1,
+          correctStreak: 0,
+        };
+        nextMistakes[question.id] = updatedMistake;
+      } else if (existingMistake && existingMistake.status !== 'mastered') {
+        const nextCorrectStreak = existingMistake.correctStreak + 1;
+        const nextStatus: MistakeStatus =
+          nextCorrectStreak >= 2 ? 'mastered' : 'practicing';
+        updatedMistake = {
+          ...existingMistake,
+          lastReviewedAt: nowIso,
+          status: nextStatus,
+          correctStreak: nextCorrectStreak,
+          wrongStreak: 0,
+        };
+        nextMistakes[question.id] = updatedMistake;
+      }
+
+      const nextProgress: UserProgressState = {
+        ...prev,
+        attempts: {
+          ...prev.attempts,
+          [question.id]: nextAttempt,
+        },
+        dailyActivity: {
+          ...prev.dailyActivity,
+          [todayKey]: nextDay,
+        },
+        mistakes: nextMistakes,
+        lastVisitedChapterId: question.chapterId,
+        lastVisitedQuestionId: question.id,
+      };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+
+      if (authUser) {
+        const mistakeToSync = updatedMistake;
+
+        // Coalesce hot shared-document writes (dailyActivity & user checkpoint) to prevent transaction contention during speed drills
+        queueDailyActivityDelta(
+          authUser,
+          todayKey,
+          {
+            attempted: 1,
+            correct: isCorrect ? 1 : 0,
+            incorrect: isCorrect ? 0 : 1,
+            scoreDelta: isCorrect ? 4 : -1,
+          },
+          {
+            onSuccess: () => {
+              if (inFlightWritesRef.current === 0 && !hasPendingCloudBuffers()) {
+                setSyncState('synced');
+              }
+              flushDeferredCloudStateIfIdle();
+            },
+            onError: handleSyncFailure,
+          }
+        );
+
+        queueUserCheckpoint(authUser, question.chapterId, question.id, {
+          onSuccess: () => {
+            if (inFlightWritesRef.current === 0 && !hasPendingCloudBuffers()) {
+              setSyncState('synced');
+            }
+            flushDeferredCloudStateIfIdle();
+          },
+          onError: handleSyncFailure,
+        });
+
+        void runCloudWrite(async (user) => {
+          const writes: Promise<void>[] = [
+            upsertAttemptInCloud(user.uid, nextAttempt),
+          ];
+          if (mistakeToSync) {
+            writes.push(upsertMistakeInCloud(user.uid, mistakeToSync));
+          }
+          await Promise.all(writes);
+        });
+      }
+    },
+    [authUser, runCloudWrite, handleSyncFailure, flushDeferredCloudStateIfIdle]
+  );
+
+  const handleRecordBatchAttempts = useCallback(
+    (entries: { question: Question; selectedIndex: number }[]) => {
+      if (entries.length === 0) return;
+      const nowIso = new Date().toISOString();
+      const todayKey = getTodayKey();
+      const prev = progressRef.current;
+
+      const nextAttempts = { ...prev.attempts };
+      const nextMistakes = { ...prev.mistakes };
+      const attemptsToSync = new Map<string, (typeof nextAttempts)[string]>();
+      const mistakesToSync = new Map<string, MistakeEntry>();
+
+      let deltaAttempted = 0;
+      let deltaCorrect = 0;
+      let deltaIncorrect = 0;
+      let deltaScore = 0;
+      let lastQuestion: Question = entries[entries.length - 1].question;
+
+      for (const { question, selectedIndex } of entries) {
+        const isCorrect = selectedIndex === question.correctIndex;
+        const existingAttempt = nextAttempts[question.id];
+        const nextAttempt = {
+          questionId: question.id,
+          chapterId: question.chapterId,
+          section: question.section,
+          selectedIndex,
+          isCorrect,
+          attemptsCount: (existingAttempt?.attemptsCount ?? 0) + 1,
+          wrongCount: (existingAttempt?.wrongCount ?? 0) + (isCorrect ? 0 : 1),
+          lastAttemptedAt: nowIso,
+        };
+        nextAttempts[question.id] = nextAttempt;
+        attemptsToSync.set(question.id, nextAttempt);
+
+        deltaAttempted += 1;
+        if (isCorrect) {
+          deltaCorrect += 1;
+          deltaScore += 4;
+        } else {
+          deltaIncorrect += 1;
+          deltaScore -= 1;
+        }
+
+        const existingMistake = nextMistakes[question.id];
+        if (!isCorrect) {
+          const updatedMistake: MistakeEntry = {
+            questionId: question.id,
+            chapterId: question.chapterId,
+            addedAt: existingMistake?.addedAt ?? nowIso,
+            lastReviewedAt: nowIso,
+            status: 'needs-review',
+            note: existingMistake?.note ?? prev.notes[question.id] ?? '',
+            source: existingMistake?.source ?? 'auto',
+            wrongStreak: (existingMistake?.wrongStreak ?? 0) + 1,
+            correctStreak: 0,
+          };
+          nextMistakes[question.id] = updatedMistake;
+          mistakesToSync.set(question.id, updatedMistake);
+        } else if (existingMistake && existingMistake.status !== 'mastered') {
+          const nextCorrectStreak = existingMistake.correctStreak + 1;
+          const nextStatus: MistakeStatus =
+            nextCorrectStreak >= 2 ? 'mastered' : 'practicing';
+          const updatedMistake: MistakeEntry = {
+            ...existingMistake,
+            lastReviewedAt: nowIso,
+            status: nextStatus,
+            correctStreak: nextCorrectStreak,
+            wrongStreak: 0,
+          };
+          nextMistakes[question.id] = updatedMistake;
+          mistakesToSync.set(question.id, updatedMistake);
+        }
+
+        lastQuestion = question;
+      }
+
+      const existingDay = prev.dailyActivity[todayKey] ?? {
+        date: todayKey,
+        attempted: 0,
+        correct: 0,
+        incorrect: 0,
+        scoreDelta: 0,
+      };
+      const nextDay = {
+        ...existingDay,
+        attempted: existingDay.attempted + deltaAttempted,
+        correct: existingDay.correct + deltaCorrect,
+        incorrect: existingDay.incorrect + deltaIncorrect,
+        scoreDelta: existingDay.scoreDelta + deltaScore,
+      };
+
+      const nextProgress: UserProgressState = {
+        ...prev,
+        attempts: nextAttempts,
+        dailyActivity: {
+          ...prev.dailyActivity,
+          [todayKey]: nextDay,
+        },
+        mistakes: nextMistakes,
+        lastVisitedChapterId: lastQuestion.chapterId,
+        lastVisitedQuestionId: lastQuestion.id,
+      };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+
+      if (authUser) {
+        const attemptsList = Array.from(attemptsToSync.values());
+        const mistakesList = Array.from(mistakesToSync.values());
+        const checkpointChapter = lastQuestion.chapterId;
+        const checkpointQuestion = lastQuestion.id;
+
+        void runCloudWrite(async (user) => {
+          await Promise.all([
+            incrementDailyActivityInCloud(user.uid, todayKey, {
+              attempted: deltaAttempted,
+              correct: deltaCorrect,
+              incorrect: deltaIncorrect,
+              scoreDelta: deltaScore,
+            }),
+            updateUserCheckpoint(user, checkpointChapter, checkpointQuestion),
+          ]);
+
+          const taskFactories: (() => Promise<void>)[] = [
+            ...attemptsList.map((a) => () => upsertAttemptInCloud(user.uid, a)),
+            ...mistakesList.map((m) => () => upsertMistakeInCloud(user.uid, m)),
+          ];
+          const CHUNK_SIZE = 10;
+          for (let i = 0; i < taskFactories.length; i += CHUNK_SIZE) {
+            await Promise.all(
+              taskFactories.slice(i, i + CHUNK_SIZE).map((fn) => fn())
+            );
+          }
+        });
+      }
+    },
+    [authUser, runCloudWrite]
+  );
+
+  const handleToggleBookmark = useCallback(
+    (questionId: string) => {
+      const prev = progressRef.current;
+      const exists = prev.bookmarks.includes(questionId);
+      const nextBookmarks = exists
+        ? prev.bookmarks.filter((id) => id !== questionId)
+        : [questionId, ...prev.bookmarks];
+
+      const nextProgress: UserProgressState = { ...prev, bookmarks: nextBookmarks };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+
+      if (authUser) {
+        void runCloudWrite((user) =>
+          syncBookmarkInCloud(user.uid, questionId, !exists)
+        );
+      }
+    },
+    [authUser, runCloudWrite]
+  );
+
+  const handleToggleMistake = useCallback(
+    (questionId: string) => {
+      const q = QUESTION_BY_ID[questionId];
+      if (!q) return;
+      const prev = progressRef.current;
+      const existing = prev.mistakes[questionId];
+      const nextMistakes = { ...prev.mistakes };
+      const shouldRemove = Boolean(existing && existing.status !== 'mastered');
+      let createdEntry: MistakeEntry | null = null;
+
+      if (shouldRemove) {
+        delete nextMistakes[questionId];
+      } else {
+        createdEntry = {
+          questionId,
+          chapterId: q.chapterId,
+          addedAt: existing?.addedAt ?? new Date().toISOString(),
+          lastReviewedAt: new Date().toISOString(),
+          status: 'needs-review',
+          note: existing?.note ?? prev.notes[questionId] ?? '',
+          source: existing?.source ?? 'manual',
+          wrongStreak: existing?.wrongStreak ?? 0,
+          correctStreak: 0,
+        };
+        nextMistakes[questionId] = createdEntry;
+      }
+
+      const nextProgress: UserProgressState = { ...prev, mistakes: nextMistakes };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+
+      if (authUser) {
+        if (shouldRemove) {
+          void runCloudWrite((user) => deleteMistakeInCloud(user.uid, questionId));
+        } else if (createdEntry) {
+          const entryToSave = createdEntry;
+          void runCloudWrite((user) => upsertMistakeInCloud(user.uid, entryToSave));
+        }
+      }
+    },
+    [authUser, runCloudWrite]
+  );
+
+  const handleUpdateMistakeStatus = useCallback(
+    (questionId: string, status: MistakeStatus) => {
+      const prev = progressRef.current;
+      const existing = prev.mistakes[questionId];
+      if (!existing) return;
+
+      const updated: MistakeEntry = {
+        ...existing,
+        status,
+        lastReviewedAt: new Date().toISOString(),
+      };
+
+      const nextProgress: UserProgressState = {
+        ...prev,
+        mistakes: {
+          ...prev.mistakes,
+          [questionId]: updated,
+        },
+      };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+
+      if (authUser) {
+        void runCloudWrite((user) => upsertMistakeInCloud(user.uid, updated));
+      }
+    },
+    [authUser, runCloudWrite]
+  );
+
+  const handleRemoveMistake = useCallback(
+    (questionId: string) => {
+      const prev = progressRef.current;
+      const nextMistakes = { ...prev.mistakes };
+      delete nextMistakes[questionId];
+      const nextProgress: UserProgressState = { ...prev, mistakes: nextMistakes };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+
+      if (authUser) {
+        void runCloudWrite((user) => deleteMistakeInCloud(user.uid, questionId));
+      }
+    },
+    [authUser, runCloudWrite]
+  );
+
+  const handleUpdateNote = useCallback(
+    (questionId: string, note: string) => {
+      const clipped = note.slice(0, 2000);
+      const prev = progressRef.current;
+      const hasMistake = Boolean(prev.mistakes[questionId]);
+
+      const nextNotes = { ...prev.notes, [questionId]: clipped };
+      const nextMistakes = { ...prev.mistakes };
+      if (nextMistakes[questionId]) {
+        nextMistakes[questionId] = { ...nextMistakes[questionId], note: clipped };
+      }
+      const nextProgress: UserProgressState = {
+        ...prev,
+        notes: nextNotes,
+        mistakes: nextMistakes,
+      };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+
+      if (authUser) {
+        if (noteTimersRef.current[questionId]) {
+          window.clearTimeout(noteTimersRef.current[questionId]);
+        }
+        noteTimersRef.current[questionId] = window.setTimeout(() => {
+          delete noteTimersRef.current[questionId];
+          void runCloudWrite((user) =>
+            upsertNoteInCloud(user.uid, questionId, clipped, hasMistake)
+          );
+        }, 600);
+      }
+    },
+    [authUser, runCloudWrite]
+  );
+
+  const handleSaveSession = useCallback(
+    (session: StudySession) => {
+      const prev = progressRef.current;
+      const nextProgress: UserProgressState = {
+        ...prev,
+        sessions: [...prev.sessions, session],
+      };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+      setToastMessage('Session recorded to your performance trends.');
+
+      if (authUser) {
+        void runCloudWrite((user) => saveSessionInCloud(user.uid, session));
+      }
+    },
+    [authUser, runCloudWrite]
+  );
+
+  const handleExportProgress = () => {
+    const blob = new Blob([JSON.stringify(progress, null, 2)], {
+      type: 'application/json',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `know-your-ncert-backup-${getTodayKey()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setToastMessage('Progress backup exported.');
+  };
+
+  const handleImportFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result)) as Partial<UserProgressState>;
+        if (!parsed || typeof parsed !== 'object') {
+          setToastMessage('Invalid backup file format.');
+          return;
+        }
+        const restored: UserProgressState = {
+          attempts: parsed.attempts ?? {},
+          bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+          mistakes: parsed.mistakes ?? {},
+          notes: parsed.notes ?? {},
+          sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+          dailyActivity: parsed.dailyActivity ?? {},
+          dailyGoal:
+            typeof parsed.dailyGoal === 'number' &&
+            Number.isFinite(parsed.dailyGoal) &&
+            parsed.dailyGoal >= 5 &&
+            parsed.dailyGoal <= 500
+              ? Math.round(parsed.dailyGoal)
+              : undefined,
+          lastVisitedChapterId: parsed.lastVisitedChapterId,
+          lastVisitedQuestionId: parsed.lastVisitedQuestionId,
+        };
+        progressRef.current = restored;
+        setProgress(restored);
+        if (authUser) {
+          void runCloudWrite((user) => mergeProgressToCloud(user, restored));
+          setToastMessage('Backup imported and synced to your account.');
+        } else {
+          setToastMessage('Progress restored successfully.');
+        }
+      } catch {
+        setToastMessage('Could not parse backup file.');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  const handleConfirmReset = () => {
+    progressRef.current = EMPTY_PROGRESS;
+    setProgress(EMPTY_PROGRESS);
+    clearResumeCursors(resumeScopeKey);
+    setResumeCursorVersion((v) => v + 1);
+    setShowResetModal(false);
+    if (authUser) {
+      void runCloudWrite((user) => resetCloudProgress(user));
+      setToastMessage('Cloud and local study progress have been reset.');
+    } else {
+      saveProgress(EMPTY_PROGRESS);
+      setToastMessage('All study progress has been reset.');
+    }
+  };
+
+  const resumeChapterId =
+    progress.lastVisitedChapterId && CHAPTER_BY_ID[progress.lastVisitedChapterId]
+      ? progress.lastVisitedChapterId
+      : 'ch1';
+  const resumeChapter = CHAPTER_BY_ID[resumeChapterId];
+  const resumeChapterPreview = useMemo(
+    () =>
+      resumeChapter
+        ? getChapterResumePreview(resumeChapter, progress, resumeCursors, 'all')
+        : null,
+    [resumeChapter, progress, resumeCursors]
+  );
+
+  const navItems: {
+    id: Exclude<AppView, 'practice'>;
+    label: string;
+    icon: React.ReactNode;
+    count?: number;
+  }[] = [
+    {
+      id: 'dashboard',
+      label: 'Dashboard',
+      icon: <LayoutDashboard className="w-4 h-4" />,
+    },
+    {
+      id: 'chapters',
+      label: 'Chapters',
+      icon: <BookOpen className="w-4 h-4" />,
+      count: CHAPTERS.length,
+    },
+    {
+      id: 'builder',
+      label: 'Mock Builder',
+      icon: <SlidersHorizontal className="w-4 h-4" />,
+    },
+    {
+      id: 'mistakes',
+      label: 'Mistake Notebook',
+      icon: <NotebookPen className="w-4 h-4" />,
+      count: activeMistakeCount > 0 ? activeMistakeCount : undefined,
+    },
+    {
+      id: 'bookmarks',
+      label: 'Bookmarks',
+      icon: <Bookmark className="w-4 h-4" />,
+      count: progress.bookmarks.length > 0 ? progress.bookmarks.length : undefined,
+    },
+  ];
+
+  const topBarTitle =
+    activeView === 'dashboard'
+      ? 'Dashboard'
+      : activeView === 'chapters'
+      ? 'Chapters'
+      : activeView === 'builder'
+      ? 'Mock Test Builder'
+      : activeView === 'mistakes'
+      ? 'Mistake Notebook'
+      : activeView === 'bookmarks'
+      ? 'Bookmarks'
+      : 'Practice Session';
+
+  const userInitials = useMemo(() => {
+    if (!authUser) return '';
+    const src = authUser.displayName || authUser.email || 'U';
+    return src
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((s) => s[0]?.toUpperCase() ?? '')
+      .join('');
+  }, [authUser]);
+
+  const sidebarContent = (
+    <div className="flex flex-col h-full">
+      {/* Brand Header */}
+      <div className="h-14 px-5 flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800/90 shrink-0">
+        <button
+          onClick={() => navigateTo('dashboard')}
+          className="flex items-center gap-2.5 text-left cursor-pointer"
+        >
+          <span className="w-7 h-7 rounded-lg bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950 flex items-center justify-center text-xs font-mono font-semibold shrink-0">
+            KN
+          </span>
+          <div className="leading-tight">
+            <div className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+              Know Your NCERT
+            </div>
+            <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              Zoo · Bot · Chem · {CHAPTERS.length} Ch.
+            </div>
+          </div>
+        </button>
+
+        <button
+          onClick={() => setMobileMenuOpen(false)}
+          className="lg:hidden p-1.5 rounded-md text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+          aria-label="Close navigation"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Main Navigation */}
+      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+        {navItems.map((item) => {
+          const isActive =
+            activeView === item.id ||
+            (activeView === 'practice' && previousView === item.id);
+          return (
+            <button
+              key={item.id}
+              onClick={() => navigateTo(item.id)}
+              className={`relative w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-between gap-2 whitespace-nowrap cursor-pointer ${
+                isActive
+                  ? 'text-zinc-950 dark:text-zinc-50'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100/70 dark:hover:bg-[#19191D]/70 hover:text-zinc-900 dark:hover:text-zinc-100'
+              }`}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="sidebar-active-bg"
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  className="absolute inset-0 rounded-lg bg-zinc-900/[0.06] dark:bg-zinc-800/90"
+                />
+              )}
+              <span className="relative z-10 flex items-center gap-2.5">
+                {item.icon}
+                <span>{item.label}</span>
+              </span>
+              {item.count !== undefined && (
+                <span className="relative z-10 text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                  {item.count}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Bottom Account, Progress & Utility Footer */}
+      <div className="p-4 border-t border-zinc-200 dark:border-zinc-800/90 space-y-3.5 shrink-0">
+        {/* Account & Cross-Device Sync Block */}
+        {authUser ? (
+          <div className="p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#151519] space-y-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              {authUser.photoURL ? (
+                <img
+                  src={authUser.photoURL}
+                  alt={authUser.displayName ?? 'Profile'}
+                  referrerPolicy="no-referrer"
+                  className="w-7 h-7 rounded-full border border-zinc-200 dark:border-zinc-700 object-cover shrink-0"
+                />
+              ) : (
+                <span className="w-7 h-7 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 text-[11px] font-mono font-medium flex items-center justify-center shrink-0">
+                  {userInitials}
+                </span>
+              )}
+              <div className="min-w-0 flex-1 leading-tight">
+                <p className="text-xs font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                  {authUser.displayName || 'Student'}
+                </p>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+                  {authUser.email}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-1.5 border-t border-zinc-200/70 dark:border-zinc-800/80 text-[11px]">
+              <span className="inline-flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+                {syncState === 'syncing' || syncState === 'connecting' ? (
+                  <>
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                    <span>Syncing...</span>
+                  </>
+                ) : syncState === 'offline' ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      autoRetryCountRef.current = 0;
+                      setSyncRetryNonce((n) => n + 1);
+                    }}
+                    className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400 hover:underline cursor-pointer"
+                    title="Retry cloud sync"
+                  >
+                    <CloudOff className="w-3 h-3 text-amber-500" />
+                    <span>Offline · Retry</span>
+                  </button>
+                ) : syncState === 'error' ? (
+                  <>
+                    <CloudOff className="w-3 h-3 text-amber-500" />
+                    <span className="text-amber-600 dark:text-amber-400">Sync paused</span>
+                  </>
+                ) : (
+                  <>
+                    <Cloud className="w-3 h-3 text-emerald-500" />
+                    <span className="text-emerald-600 dark:text-emerald-400">Cloud synced</span>
+                  </>
+                )}
+              </span>
+
+              <button
+                onClick={handleSignOut}
+                disabled={authBusy}
+                className="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors cursor-pointer disabled:opacity-50"
+              >
+                <LogOut className="w-3 h-3" />
+                <span>Sign out</span>
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-1.5">
+            <button
+              onClick={handleSignIn}
+              disabled={authBusy || !authReady}
+              className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#151519] hover:bg-zinc-50 dark:hover:bg-[#1B1B20] text-xs font-medium text-zinc-800 dark:text-zinc-100 transition-colors flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-50"
+            >
+              {authBusy ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <LogIn className="w-3.5 h-3.5" />
+              )}
+              <span>Sign in with Google</span>
+            </button>
+            <p className="text-[11px] text-center text-zinc-500 dark:text-zinc-400">
+              Sync progress across devices
+            </p>
+          </div>
+        )}
+
+        <PWAInstallButton
+          variant="sidebar"
+          onInstalled={() =>
+            setToastMessage('Know Your NCERT installed! Launch it anytime from your home screen.')
+          }
+        />
+
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+            <span>Syllabus Progress</span>
+            <span>
+              {totalAttempted}/{ALL_QUESTIONS.length}
+            </span>
+          </div>
+          <div className="h-1 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+            <div
+              className="h-full bg-zinc-900 dark:bg-zinc-100 transition-all duration-300"
+              style={{
+                width: `${Math.min(
+                  100,
+                  (totalAttempted / ALL_QUESTIONS.length) * 100
+                )}%`,
+              }}
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-4 gap-1.5 pt-1">
+          <button
+            onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-[#1A1A1F] flex items-center justify-center transition-colors cursor-pointer"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          <button
+            onClick={handleExportProgress}
+            title="Export Progress Backup (JSON)"
+            className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-[#1A1A1F] flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <Download className="w-4 h-4" />
+          </button>
+
+          <button
+            onClick={() => fileInputRef.current?.click()}
+            title="Import Progress Backup (JSON)"
+            className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-[#1A1A1F] flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <Upload className="w-4 h-4" />
+          </button>
+
+          <button
+            onClick={() => setShowResetModal(true)}
+            title="Reset All Progress"
+            className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-red-500 hover:border-red-500/40 flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" />
+          </button>
+        </div>
+
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="application/json"
+          onChange={handleImportFile}
+          className="hidden"
+        />
+      </div>
+    </div>
+  );
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#0A0A0B] text-zinc-900 dark:text-zinc-100 flex">
+        {/* Desktop Sidebar */}
+        <aside className="hidden lg:flex lg:flex-col w-60 fixed inset-y-0 left-0 border-r border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#101013] z-30">
+          {sidebarContent}
+        </aside>
+
+        {/* Mobile Slide-Over Sidebar */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <div className="fixed inset-0 z-50 lg:hidden flex">
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                className="fixed inset-0 bg-black/60 backdrop-blur-[1px]"
+                onClick={() => setMobileMenuOpen(false)}
+              />
+              <motion.aside
+                initial={{ x: '-100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '-100%' }}
+                transition={{ type: 'spring', stiffness: 380, damping: 36 }}
+                className="relative w-64 max-w-[80vw] bg-white dark:bg-[#101013] border-r border-zinc-200 dark:border-zinc-800 h-full z-10"
+              >
+                {sidebarContent}
+              </motion.aside>
+            </div>
+          )}
+        </AnimatePresence>
+
+        {/* Main Content Shell */}
+        <div className="flex-1 lg:pl-60 flex flex-col min-w-0">
+          {/* Top Utility Header */}
+          <header className="sticky top-0 z-20 h-14 px-4 sm:px-8 border-b border-zinc-200 dark:border-zinc-800/90 bg-[#FAFAFA]/90 dark:bg-[#0A0A0B]/90 backdrop-blur-md flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <button
+                onClick={() => setMobileMenuOpen(true)}
+                className="lg:hidden p-2 -ml-2 rounded-lg text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 cursor-pointer"
+                aria-label="Open menu"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+              <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300 truncate">
+                {topBarTitle}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5 shrink-0">
+              <PWAInstallButton
+                variant="header"
+                onInstalled={() =>
+                  setToastMessage('Know Your NCERT installed! Launch it anytime from your home screen.')
+                }
+              />
+
+              {!authUser && authReady && (
+                <button
+                  onClick={handleSignIn}
+                  disabled={authBusy}
+                  className="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span>Sign in</span>
+                </button>
+              )}
+
+              <button
+                onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+                className="lg:hidden p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 cursor-pointer"
+                aria-label="Toggle theme"
+              >
+                {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
+
+              {activeView !== 'practice' && resumeChapter && (
+                <motion.button
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() =>
+                    startChapterPractice(resumeChapter.id, 'study', 'all', {
+                      resumeQuestionId: resumeChapterPreview?.questionId,
+                    })
+                  }
+                  className="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Play className="w-3.5 h-3.5" />
+                  <span>
+                    {progress.lastVisitedChapterId || resumeChapterPreview?.canResume
+                      ? `Resume ${
+                          resumeChapter.subject === 'chemistry'
+                            ? 'Chem'
+                            : resumeChapter.subject === 'botany'
+                            ? 'Bot'
+                            : 'Zoo'
+                        } Ch. ${resumeChapter.code}${
+                          resumeChapterPreview?.canResume
+                            ? ` · Q.${resumeChapterPreview.questionNumber}`
+                            : ''
+                        }`
+                      : 'Start Ch. 1'}
+                  </span>
+                </motion.button>
+              )}
+            </div>
+          </header>
+
+          {/* Main Workspace Container */}
+          <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 py-8">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeView === 'practice' ? sessionConfig?.id ?? 'practice' : activeView}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {activeView === 'dashboard' && (
+                  <DashboardView
+                    progress={progress}
+                    resumeCursors={resumeCursors}
+                    onStartChapter={startChapterPractice}
+                    onStartMistakeDrill={() => startMistakeDrill()}
+                    onOpenView={navigateTo}
+                    onUpdateDailyGoal={handleUpdateDailyGoal}
+                  />
+                )}
+
+                {activeView === 'chapters' && (
+                  <ChaptersView
+                    progress={progress}
+                    resumeCursors={resumeCursors}
+                    onStartChapter={startChapterPractice}
+                  />
+                )}
+
+                {activeView === 'builder' && (
+                  <MockTestBuilderView
+                    progress={progress}
+                    onStartCustomMock={startCustomMock}
+                  />
+                )}
+
+                {activeView === 'mistakes' && (
+                  <MistakeNotebookView
+                    progress={progress}
+                    onStartMistakeDrill={startMistakeDrill}
+                    onUpdateMistakeStatus={handleUpdateMistakeStatus}
+                    onRemoveMistake={handleRemoveMistake}
+                    onToggleBookmark={handleToggleBookmark}
+                    onUpdateNote={handleUpdateNote}
+                    onBrowseChapters={() => navigateTo('chapters')}
+                  />
+                )}
+
+                {activeView === 'bookmarks' && (
+                  <BookmarksView
+                    progress={progress}
+                    onStartBookmarkDrill={startBookmarkDrill}
+                    onToggleBookmark={handleToggleBookmark}
+                    onToggleMistake={handleToggleMistake}
+                    onUpdateNote={handleUpdateNote}
+                    onBrowseChapters={() => navigateTo('chapters')}
+                  />
+                )}
+
+                {activeView === 'practice' && sessionConfig && (
+                  <PracticeSessionView
+                    key={sessionConfig.id}
+                    config={sessionConfig}
+                    progress={progress}
+                    resumeScopeKey={resumeScopeKey}
+                    onExit={() => navigateTo(previousView)}
+                    onRecordAttempt={handleRecordAttempt}
+                    onRecordBatchAttempts={handleRecordBatchAttempts}
+                    onVisitQuestion={handleVisitQuestion}
+                    onToggleBookmark={handleToggleBookmark}
+                    onToggleMistake={handleToggleMistake}
+                    onUpdateNote={handleUpdateNote}
+                    onSaveSession={handleSaveSession}
+                    onSwitchMode={(newMode) =>
+                      setSessionConfig((prev) =>
+                        prev
+                          ? {
+                              ...prev,
+                              id: `${prev.source}-${newMode}-${Date.now()}`,
+                              mode: newMode,
+                              resumeFromLast: newMode === 'study',
+                              timeLimitSec:
+                                newMode === 'test' ? prev.timeLimitSec : undefined,
+                            }
+                          : prev
+                      )
+                    }
+                  />
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </main>
+
+          {/* Website Footer */}
+          <motion.footer
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3, delay: 0.1 }}
+            className="w-full max-w-6xl mx-auto px-4 sm:px-8 py-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400"
+          >
+            <span>Know Your NCERT · Zoology, Botany &amp; Chemistry</span>
+            <span className="font-medium text-zinc-700 dark:text-zinc-300">
+              Made by Sahil
+            </span>
+          </motion.footer>
+        </div>
+
+        {/* Offline Mode Indicator */}
+        <OfflineIndicator />
+
+        {/* Subtle Toast Banner */}
+        <AnimatePresence>
+          {toastMessage && (
+            <motion.div
+              initial={{ opacity: 0, y: 14, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.97 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#19191D] text-xs font-medium text-zinc-900 dark:text-zinc-100 shadow-lg"
+            >
+              {toastMessage}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* In-App Reset Confirmation Modal */}
+        <AnimatePresence>
+          {showResetModal && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[1px]"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 6 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="w-full max-w-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-6 space-y-4"
+              >
+                <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                  Reset all study progress?
+                </h2>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  {authUser
+                    ? 'This will clear your synced attempts, performance trends, bookmarks, personal notes, and mistake notebook across all devices for this account. Export a JSON backup first if you want to keep your history.'
+                    : 'This will clear your attempted answers, performance trends, bookmarks, personal notes, and mistake notebook from this browser. Export a JSON backup first if you want to keep your history.'}
+                </p>
+                <div className="flex items-center justify-end gap-2.5 pt-2">
+                  <button
+                    onClick={() => setShowResetModal(false)}
+                    className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    onClick={handleConfirmReset}
+                    className="px-3.5 py-2 text-xs font-medium rounded-lg bg-red-600 text-white hover:bg-red-700 cursor-pointer"
+                  >
+                    Reset Progress
+                  </button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
+  );
+}
