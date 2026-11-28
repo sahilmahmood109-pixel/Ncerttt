@@ -54,6 +54,7 @@ import {
   clearProfileReadyCache,
   deleteMistakeInCloud,
   ensureProfileReady,
+  ensureUserProfile,
   flushPendingCloudBuffers,
   hasAnyProgress,
   hasPendingCloudBuffers,
@@ -74,15 +75,18 @@ import {
 import {
   EMPTY_PROGRESS,
   clearResumeCursors,
+  clearUserBackup,
   getChapterResumePreview,
   getTodayKey,
   loadProgress,
   loadResumeCursors,
   loadTheme,
+  loadUserBackup,
   makeResumeCursorKey,
   removeResumeCursor,
   saveProgress,
   saveTheme,
+  saveUserBackup,
 } from './utils/storage';
 import { DashboardView } from './components/DashboardView';
 import { ChaptersView } from './components/ChaptersView';
@@ -228,12 +232,54 @@ export default function App() {
     saveTheme(theme);
   }, [theme]);
 
-  // Persist local guest progress ONLY when signed out (prevents cross-account bleed on shared browsers)
+  // Persist local guest progress when signed out, and mirror per-user offline backup when signed in
   useEffect(() => {
-    if (!authUser && authReady) {
+    if (!authReady) return;
+    if (!authUser) {
       saveProgress(progress);
+    } else if (syncState === 'offline' || syncState === 'syncing' || hasPendingCloudBuffers()) {
+      saveUserBackup(authUser.uid, progress);
     }
-  }, [progress, authUser, authReady]);
+  }, [progress, authUser, authReady, syncState]);
+
+  // Android hardware back button & browser history back navigation handler
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const isModalOpen = showAuthModal || showResetModal || mobileMenuOpen;
+    if (activeView !== 'dashboard' || isModalOpen) {
+      window.history.pushState({ knowYourNcertGuard: true }, '');
+    }
+  }, [activeView, showAuthModal, showResetModal, mobileMenuOpen]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onPopState = () => {
+      if (showAuthModal) {
+        setShowAuthModal(false);
+        return;
+      }
+      if (showResetModal) {
+        setShowResetModal(false);
+        return;
+      }
+      if (mobileMenuOpen) {
+        setMobileMenuOpen(false);
+        return;
+      }
+      if (activeView === 'practice') {
+        setActiveView(previousView);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (activeView !== 'dashboard') {
+        setActiveView('dashboard');
+        setPreviousView('dashboard');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [activeView, previousView, showAuthModal, showResetModal, mobileMenuOpen]);
 
   // Clear pending debounced note timers & flush cloud buffers on page hide/unmount
   useEffect(() => {
@@ -326,7 +372,7 @@ export default function App() {
         await ensureProfileReady(authUser);
         if (cancelled) return;
 
-        // Merge any pre-sign-in local guest progress seamlessly into the user's cloud account
+        // Merge any pre-sign-in local guest progress or offline user backup seamlessly into the user's cloud account
         const localGuest = loadProgress();
         if (hasAnyProgress(localGuest)) {
           setSyncState('syncing');
@@ -334,6 +380,14 @@ export default function App() {
           if (cancelled) return;
           saveProgress(EMPTY_PROGRESS);
           setToastMessage('Local progress merged and synced to your account.');
+        }
+
+        const offlineUserBackup = loadUserBackup(authUser.uid);
+        if (hasAnyProgress(offlineUserBackup)) {
+          setSyncState('syncing');
+          await mergeProgressToCloud(authUser, offlineUserBackup);
+          if (cancelled) return;
+          clearUserBackup(authUser.uid);
         }
 
         // Subscribe live across all subcollections for instant cross-device updates
@@ -349,6 +403,7 @@ export default function App() {
             }
             deferredCloudStateRef.current = null;
             autoRetryCountRef.current = 0;
+            clearUserBackup(authUser.uid);
             progressRef.current = cloudState;
             setProgress(cloudState);
             setSyncState('synced');
@@ -472,6 +527,11 @@ export default function App() {
         const cred = await createUserWithEmailAndPassword(auth, trimmedEmail, authPassword);
         if (authName.trim()) {
           await updateProfile(cred.user, { displayName: authName.trim() }).catch(() => undefined);
+          await cred.user.reload().catch(() => undefined);
+          if (auth.currentUser) {
+            setAuthUser(auth.currentUser);
+            await ensureUserProfile(auth.currentUser).catch(() => undefined);
+          }
         }
         setToastMessage('Account created — cloud sync is active.');
       } else {
@@ -1200,6 +1260,7 @@ export default function App() {
     setResumeCursorVersion((v) => v + 1);
     setShowResetModal(false);
     if (authUser) {
+      clearUserBackup(authUser.uid);
       void runCloudWrite((user) => resetCloudProgress(user));
       setToastMessage('Cloud and local study progress have been reset.');
     } else {

@@ -83,6 +83,53 @@ export function saveProgress(state: UserProgressState): void {
   }
 }
 
+const USER_BACKUP_KEY_PREFIX = 'know-your-ncert-user-backup-v1';
+
+export function loadUserBackup(uid: string): UserProgressState {
+  if (!uid) return EMPTY_PROGRESS;
+  try {
+    const raw = localStorage.getItem(`${USER_BACKUP_KEY_PREFIX}:${uid}`);
+    if (!raw) return EMPTY_PROGRESS;
+    const parsed = JSON.parse(raw) as Partial<UserProgressState>;
+    const rawGoal = parsed.dailyGoal;
+    const validGoal =
+      typeof rawGoal === 'number' && Number.isFinite(rawGoal)
+        ? Math.max(5, Math.min(500, Math.round(rawGoal)))
+        : undefined;
+    return {
+      attempts: parsed.attempts ?? {},
+      bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+      mistakes: parsed.mistakes ?? {},
+      notes: parsed.notes ?? {},
+      sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+      dailyActivity: parsed.dailyActivity ?? {},
+      lastVisitedChapterId: parsed.lastVisitedChapterId,
+      lastVisitedQuestionId: parsed.lastVisitedQuestionId,
+      dailyGoal: validGoal,
+    };
+  } catch {
+    return EMPTY_PROGRESS;
+  }
+}
+
+export function saveUserBackup(uid: string, state: UserProgressState): void {
+  if (!uid) return;
+  try {
+    localStorage.setItem(`${USER_BACKUP_KEY_PREFIX}:${uid}`, JSON.stringify(state));
+  } catch {
+    // Ignore storage quota errors cleanly
+  }
+}
+
+export function clearUserBackup(uid: string): void {
+  if (!uid) return;
+  try {
+    localStorage.removeItem(`${USER_BACKUP_KEY_PREFIX}:${uid}`);
+  } catch {
+    // Ignore
+  }
+}
+
 function getCursorStorageKey(scopeKey: string): string {
   return `${RESUME_CURSORS_KEY_PREFIX}:${scopeKey || 'guest'}`;
 }
