@@ -429,11 +429,14 @@ export default function App() {
         code === 'USER_CANCELLED' ||
         message.includes('cancel');
       if (!wasCancelled) {
-        setToastMessage(
-          Capacitor.isNativePlatform()
-            ? 'Google Sign-In needs the app SHA-1 added in Firebase Console. Local progress still works offline!'
-            : 'Sign-in could not be completed. Please allow popups and try again.'
-        );
+        if (Capacitor.isNativePlatform()) {
+          const rawReason =
+            (err instanceof Error ? err.message : String(err)) || code || 'Unknown error';
+          const shortReason = rawReason.slice(0, 140);
+          setToastMessage(`Google Sign-In failed: ${shortReason}`);
+        } else {
+          setToastMessage('Sign-in could not be completed. Please allow popups and try again.');
+        }
       }
     } finally {
       setAuthBusy(false);

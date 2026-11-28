@@ -88,11 +88,11 @@ jobs:
       - name: Prepare APK artifact
         run: |
           mkdir -p release-apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/Know-Your-NCERT.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release-apk/Know-Your-NCERT-v${{ github.run_number }}.apk"
 
       - name: Upload Know Your NCERT APK
         uses: actions/upload-artifact@v4
         with:
-          name: Know-Your-NCERT-APK
-          path: release-apk/Know-Your-NCERT.apk
+          name: Know-Your-NCERT-APK-v${{ github.run_number }}
+          path: release-apk/Know-Your-NCERT-v${{ github.run_number }}.apk
           retention-days: 90

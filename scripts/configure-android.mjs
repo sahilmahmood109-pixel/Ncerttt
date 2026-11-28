@@ -96,4 +96,30 @@ if (fs.existsSync(gradlePropsPath)) {
   }
 }
 
+// 6. Strip PWA service worker files from native APK assets (prevents stale cached bundles across APK updates)
+const androidPublicDir = path.join(root, 'android', 'app', 'src', 'main', 'assets', 'public');
+if (fs.existsSync(androidPublicDir)) {
+  for (const entry of fs.readdirSync(androidPublicDir)) {
+    if (entry === 'sw.js' || entry === 'registerSW.js' || entry.startsWith('workbox-')) {
+      fs.rmSync(path.join(androidPublicDir, entry), { force: true });
+    }
+  }
+  const androidIndexPath = path.join(androidPublicDir, 'index.html');
+  if (fs.existsSync(androidIndexPath)) {
+    const html = fs.readFileSync(androidIndexPath, 'utf8');
+    const cleaned = html.replace(/<script[^>]*registerSW\.js[^>]*><\/script>\s*/gi, '');
+    fs.writeFileSync(androidIndexPath, cleaned);
+  }
+}
+
+// 7. Bump versionCode & versionName from CI run number so Android recognizes new APK updates
+const runNumber = Number.parseInt(process.env.GITHUB_RUN_NUMBER || '', 10);
+const appGradlePath = path.join(root, 'android', 'app', 'build.gradle');
+if (Number.isFinite(runNumber) && runNumber > 0 && fs.existsSync(appGradlePath)) {
+  let gradle = fs.readFileSync(appGradlePath, 'utf8');
+  gradle = gradle.replace(/versionCode\s+\d+/, `versionCode ${runNumber}`);
+  gradle = gradle.replace(/versionName\s+"[^"]+"/, `versionName "1.0.${runNumber}"`);
+  fs.writeFileSync(appGradlePath, gradle);
+}
+
 console.log('Configured Android launcher icons, dark splash screen, and theme colors successfully.');
