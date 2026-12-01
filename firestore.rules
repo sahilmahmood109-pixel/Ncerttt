@@ -36,6 +36,17 @@ service cloud.firestore {
       return exists(/databases/$(database)/documents/users/$(userId));
     }
 
+    function isBootstrappedAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'sahilmahmood109@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin()
+        || (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
     // Entity Validators (aligned verbatim with firebase-blueprint.json)
     function isValidUserProfile(data, userId) {
       return data.keys().hasAll([
@@ -66,7 +77,7 @@ service cloud.firestore {
         && data.uid is string && data.uid == request.auth.uid && data.uid == userId
         && data.questionId is string && data.questionId == questionId && data.questionId.size() <= 64 && isValidId(data.questionId)
         && data.chapterId is string && data.chapterId.size() >= 1 && data.chapterId.size() <= 32 && isValidId(data.chapterId)
-        && data.section is string && data.section in ['liners', 'ar', 'mcq']
+        && data.section is string && data.section in ['liners', 'ar', 'mcq', 'pyq']
         && data.selectedIndex is int && data.selectedIndex >= 0 && data.selectedIndex <= 3
         && data.isCorrect is bool
         && data.attemptsCount is int && data.attemptsCount >= 1 && data.attemptsCount <= 10000
@@ -158,6 +169,168 @@ service cloud.firestore {
         && data.correct is int && data.correct >= 0 && data.correct <= 10000
         && data.incorrect is int && data.incorrect >= 0 && data.incorrect <= 10000
         && data.scoreDelta is int && data.scoreDelta >= -10000 && data.scoreDelta <= 40000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data, adminId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'createdAt'])
+        && data.uid is string && data.uid == request.auth.uid && data.uid == adminId && data.uid.size() <= 128 && isValidId(data.uid)
+        && data.email is string && data.email == 'sahilmahmood109@gmail.com' && data.email.size() <= 64
+        && data.createdAt is timestamp;
+    }
+
+    function isValidQuestionReport(data, reportId) {
+      return data.keys().hasAll([
+          'id', 'adminEmail', 'questionId', 'chapterId', 'chapterTitle', 'section',
+          'questionNumber', 'questionPrompt', 'currentAnswerText', 'issueType',
+          'suggestedOptionIndex', 'suggestion', 'reporterUid', 'reporterName',
+          'reporterEmail', 'status', 'adminNote', 'reportedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'adminEmail', 'questionId', 'chapterId', 'chapterTitle', 'section',
+          'questionNumber', 'questionPrompt', 'currentAnswerText', 'issueType',
+          'suggestedOptionIndex', 'suggestion', 'reporterUid', 'reporterName',
+          'reporterEmail', 'status', 'adminNote', 'reportedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == reportId && data.id.size() <= 64 && isValidId(data.id)
+        && data.adminEmail is string && data.adminEmail == 'sahilmahmood109@gmail.com' && data.adminEmail.size() <= 64
+        && data.questionId is string && data.questionId.size() <= 64 && isValidId(data.questionId)
+        && data.chapterId is string && data.chapterId.size() <= 32 && isValidId(data.chapterId)
+        && data.chapterTitle is string && data.chapterTitle.size() >= 1 && data.chapterTitle.size() <= 160
+        && data.section is string && data.section in ['liners', 'ar', 'mcq', 'pyq']
+        && data.questionNumber is int && data.questionNumber >= 0 && data.questionNumber <= 10000
+        && data.questionPrompt is string && data.questionPrompt.size() >= 1 && data.questionPrompt.size() <= 2000
+        && data.currentAnswerText is string && data.currentAnswerText.size() <= 500
+        && data.issueType is string && data.issueType in ['wrong-answer', 'typo-prompt', 'typo-options', 'wrong-explanation', 'other']
+        && data.suggestedOptionIndex is int && data.suggestedOptionIndex >= -1 && data.suggestedOptionIndex <= 3
+        && data.suggestion is string && data.suggestion.size() >= 3 && data.suggestion.size() <= 1500
+        && data.reporterUid is string && data.reporterUid.size() <= 128 && isValidId(data.reporterUid)
+        && data.reporterName is string && data.reporterName.size() >= 1 && data.reporterName.size() <= 120
+        && data.reporterEmail is string && data.reporterEmail.size() <= 160
+        && data.status is string && data.status in ['pending', 'reviewed', 'resolved', 'dismissed']
+        && data.adminNote is string && data.adminNote.size() <= 1500
+        && data.reportedAt is string && data.reportedAt.size() >= 1 && data.reportedAt.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQuestionOverride(data, questionId) {
+      return data.keys().hasAll([
+          'questionId', 'chapterId', 'section', 'prompt', 'assertion', 'reason',
+          'options', 'correctIndex', 'ncertRef', 'explanation', 'status',
+          'updatedByUid', 'updatedAtIso', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'questionId', 'chapterId', 'section', 'prompt', 'assertion', 'reason',
+          'options', 'correctIndex', 'ncertRef', 'explanation', 'status',
+          'updatedByUid', 'updatedByEmail', 'updatedAtIso', 'createdAt', 'updatedAt'
+        ])
+        && data.questionId is string && data.questionId == questionId && data.questionId.size() <= 64 && isValidId(data.questionId)
+        && data.chapterId is string && data.chapterId.size() >= 1 && data.chapterId.size() <= 32 && isValidId(data.chapterId)
+        && data.section is string && data.section in ['liners', 'ar', 'mcq', 'pyq']
+        && data.prompt is string && data.prompt.size() >= 1 && data.prompt.size() <= 2000
+        && data.assertion is string && data.assertion.size() <= 1000
+        && data.reason is string && data.reason.size() <= 1000
+        && data.options is list && data.options.size() >= 2 && data.options.size() <= 4
+        && data.options[0] is string && data.options[0].size() >= 1 && data.options[0].size() <= 600
+        && data.options[1] is string && data.options[1].size() >= 1 && data.options[1].size() <= 600
+        && data.correctIndex is int && data.correctIndex >= 0 && data.correctIndex < data.options.size()
+        && data.ncertRef is string && data.ncertRef.size() <= 240
+        && data.explanation is string && data.explanation.size() <= 3000
+        && data.status is string && data.status == 'published'
+        && data.updatedByUid is string && data.updatedByUid == request.auth.uid && data.updatedByUid.size() <= 128 && isValidId(data.updatedByUid)
+        && (!('updatedByEmail' in data) || (data.updatedByEmail is string && data.updatedByEmail == 'sahilmahmood109@gmail.com' && data.updatedByEmail.size() <= 64))
+        && data.updatedAtIso is string && data.updatedAtIso.size() >= 1 && data.updatedAtIso.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidShortNotePdfMeta(data, noteId) {
+      return data.keys().hasAll([
+          'noteId', 'code', 'title', 'subject', 'branch', 'classLevel', 'neetUnit',
+          'linkedChapterId', 'fileName', 'fileSizeBytes', 'chunkCount', 'status',
+          'updatedByUid', 'updatedAtIso', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'noteId', 'code', 'title', 'subject', 'branch', 'classLevel', 'neetUnit',
+          'linkedChapterId', 'fileName', 'fileSizeBytes', 'chunkCount', 'status',
+          'updatedByUid', 'updatedAtIso', 'createdAt', 'updatedAt'
+        ])
+        && data.noteId is string && data.noteId == noteId && data.noteId.size() <= 64 && isValidId(data.noteId)
+        && data.code is string && data.code.size() >= 1 && data.code.size() <= 16
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && data.subject is string && data.subject in ['physics', 'chemistry', 'biology']
+        && data.branch is string && data.branch.size() >= 1 && data.branch.size() <= 64
+        && data.classLevel is string && data.classLevel in ['Class XI', 'Class XII']
+        && data.neetUnit is string && data.neetUnit.size() >= 1 && data.neetUnit.size() <= 120
+        && data.linkedChapterId is string && data.linkedChapterId.size() <= 32
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 180
+        && data.fileSizeBytes is int && data.fileSizeBytes >= 1 && data.fileSizeBytes <= 50000000
+        && data.chunkCount is int && data.chunkCount >= 1 && data.chunkCount <= 200
+        && data.status is string && data.status == 'published'
+        && data.updatedByUid is string && data.updatedByUid == request.auth.uid && data.updatedByUid.size() <= 128 && isValidId(data.updatedByUid)
+        && data.updatedAtIso is string && data.updatedAtIso.size() >= 1 && data.updatedAtIso.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidShortNotePdfChunk(data, noteId, chunkId) {
+      return data.keys().hasAll([
+          'noteId', 'chunkId', 'chunkIndex', 'dataBase64', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'noteId', 'chunkId', 'chunkIndex', 'dataBase64', 'createdAt', 'updatedAt'
+        ])
+        && data.noteId is string && data.noteId == noteId && data.noteId.size() <= 64 && isValidId(data.noteId)
+        && data.chunkId is string && data.chunkId == chunkId && data.chunkId.size() <= 64 && isValidId(data.chunkId)
+        && data.chunkIndex is int && data.chunkIndex >= 0 && data.chunkIndex <= 200
+        && data.dataBase64 is string && data.dataBase64.size() >= 1 && data.dataBase64.size() <= 800000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserSignup(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'adminEmail', 'email', 'displayName', 'photoURL',
+          'authProvider', 'emailVerified', 'signedUpAt', 'lastSeenAt',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'adminEmail', 'email', 'displayName', 'photoURL',
+          'authProvider', 'emailVerified', 'signedUpAt', 'lastSeenAt',
+          'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == request.auth.uid && data.uid == userId && data.uid.size() <= 128 && isValidId(data.uid)
+        && data.adminEmail is string && data.adminEmail == 'sahilmahmood109@gmail.com' && data.adminEmail.size() <= 64
+        && data.email is string && data.email.size() <= 160
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.photoURL is string && data.photoURL.size() <= 500
+        && data.authProvider is string && data.authProvider in ['google', 'password', 'other']
+        && data.emailVerified is bool
+        && data.signedUpAt is string && data.signedUpAt.size() >= 1 && data.signedUpAt.size() <= 40
+        && data.lastSeenAt is string && data.lastSeenAt.size() >= 1 && data.lastSeenAt.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAppAnnouncement(data, announcementId) {
+      return data.keys().hasAll([
+          'id', 'title', 'message', 'questionId', 'status',
+          'updatedByUid', 'updatedAtIso', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'message', 'questionId', 'status',
+          'updatedByUid', 'updatedAtIso', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == announcementId && data.id.size() <= 64 && isValidId(data.id)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.message is string && data.message.size() <= 1000
+        && data.questionId is string && data.questionId.size() <= 64
+        && data.status is string && data.status == 'published'
+        && data.updatedByUid is string && data.updatedByUid == request.auth.uid && data.updatedByUid.size() <= 128 && isValidId(data.updatedByUid)
+        && data.updatedAtIso is string && data.updatedAtIso.size() >= 1 && data.updatedAtIso.size() <= 40
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -323,6 +496,182 @@ service cloud.firestore {
           && hasParentUser(userId);
         allow delete: if isOwner(userId) && isValidDateKey(dateKey) && hasParentUser(userId);
       }
+    }
+
+    // 8. Verified Admin UID Registry
+    match /admins/{adminId} {
+      allow get: if isOwner(adminId) && isValidId(adminId);
+      allow list: if false;
+      allow create: if isOwner(adminId)
+        && isValidId(adminId)
+        && isBootstrappedAdmin()
+        && isValidAdminRecord(incoming(), adminId)
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // 9. Student Question Error Reports & Suggestions (Admin-only visibility)
+    match /questionReports/{reportId} {
+      allow get: if isAdmin() && isValidId(reportId);
+      allow list: if isBootstrappedAdmin() && existing().adminEmail == request.auth.token.email;
+      allow create: if isSignedIn()
+        && isValidId(reportId)
+        && isValidQuestionReport(incoming(), reportId)
+        && incoming().reporterUid == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().adminNote == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && hasParentUser(request.auth.uid);
+      allow update: if isAdmin()
+        && isValidId(reportId)
+        && isValidQuestionReport(incoming(), reportId)
+        && incoming().id == existing().id
+        && incoming().adminEmail == existing().adminEmail
+        && incoming().questionId == existing().questionId
+        && incoming().chapterId == existing().chapterId
+        && incoming().chapterTitle == existing().chapterTitle
+        && incoming().section == existing().section
+        && incoming().questionNumber == existing().questionNumber
+        && incoming().questionPrompt == existing().questionPrompt
+        && incoming().currentAnswerText == existing().currentAnswerText
+        && incoming().issueType == existing().issueType
+        && incoming().suggestedOptionIndex == existing().suggestedOptionIndex
+        && incoming().suggestion == existing().suggestion
+        && incoming().reporterUid == existing().reporterUid
+        && incoming().reporterName == existing().reporterName
+        && incoming().reporterEmail == existing().reporterEmail
+        && incoming().reportedAt == existing().reportedAt
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Admin updates report status and review note
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt']) ||
+          // Action: Admin updates report status only
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
+          // Action: Admin updates review note only
+          incoming().diff(existing()).affectedKeys().hasOnly(['adminNote', 'updatedAt'])
+        );
+      allow delete: if isAdmin() && isValidId(reportId);
+    }
+
+    // 10. Admin-Authored Live Question Overrides (Admin-only writes; published overrides readable by all students)
+    match /questionOverrides/{questionId} {
+      allow get: if isValidId(questionId);
+      allow list: if existing().status == 'published';
+      allow create: if isAdmin()
+        && isValidId(questionId)
+        && isValidQuestionOverride(incoming(), questionId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(questionId)
+        && isValidQuestionOverride(incoming(), questionId)
+        && incoming().questionId == existing().questionId
+        && incoming().chapterId == existing().chapterId
+        && incoming().section == existing().section
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'prompt', 'assertion', 'reason', 'options', 'correctIndex',
+          'ncertRef', 'explanation', 'status', 'updatedByUid',
+          'updatedByEmail', 'updatedAtIso', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(questionId);
+    }
+
+    // 11. Admin-Uploaded Short Note PDFs (Admin-only writes; published PDFs readable by all students)
+    match /shortNotePdfs/{noteId} {
+      allow get: if isValidId(noteId);
+      allow list: if existing().status == 'published';
+      allow create: if isAdmin()
+        && isValidId(noteId)
+        && isValidShortNotePdfMeta(incoming(), noteId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(noteId)
+        && isValidShortNotePdfMeta(incoming(), noteId)
+        && incoming().noteId == existing().noteId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'code', 'title', 'subject', 'branch', 'classLevel', 'neetUnit',
+          'linkedChapterId', 'fileName', 'fileSizeBytes', 'chunkCount',
+          'status', 'updatedByUid', 'updatedAtIso', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(noteId);
+
+      // 12. Short Note PDF Binary Chunks Subcollection
+      match /chunks/{chunkId} {
+        allow get: if isValidId(noteId) && isValidId(chunkId);
+        allow list: if existing().noteId == noteId;
+        allow create: if isAdmin()
+          && isValidId(noteId)
+          && isValidId(chunkId)
+          && isValidShortNotePdfChunk(incoming(), noteId, chunkId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isAdmin()
+          && isValidId(noteId)
+          && isValidId(chunkId)
+          && isValidShortNotePdfChunk(incoming(), noteId, chunkId)
+          && incoming().noteId == existing().noteId
+          && incoming().chunkId == existing().chunkId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'chunkIndex', 'dataBase64', 'updatedAt'
+          ]);
+        allow delete: if isAdmin() && isValidId(noteId) && isValidId(chunkId);
+      }
+    }
+
+    // 13. Admin-Only User Sign-Up Directory (PII isolated from study subcollections; readable only by owner & admin)
+    match /userSignups/{userId} {
+      allow get: if (isOwner(userId) || isAdmin()) && isValidId(userId);
+      allow list: if isBootstrappedAdmin() && existing().adminEmail == request.auth.token.email;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserSignup(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserSignup(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().adminEmail == existing().adminEmail
+        && incoming().signedUpAt == existing().signedUpAt
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'email', 'displayName', 'photoURL', 'authProvider',
+          'emailVerified', 'lastSeenAt', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // 14. Admin Live Announcements & Question of the Day (Admin-only writes; published announcements readable by all students)
+    match /appAnnouncements/{announcementId} {
+      allow get: if isValidId(announcementId);
+      allow list: if existing().status == 'published';
+      allow create: if isAdmin()
+        && isValidId(announcementId)
+        && isValidAppAnnouncement(incoming(), announcementId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(announcementId)
+        && isValidAppAnnouncement(incoming(), announcementId)
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'message', 'questionId', 'status',
+          'updatedByUid', 'updatedAtIso', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(announcementId);
     }
   }
 }

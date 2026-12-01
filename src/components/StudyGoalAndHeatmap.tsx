@@ -8,6 +8,7 @@ interface StudyGoalAndHeatmapProps {
   dailyActivity: Record<string, DailyActivity>;
   dailyGoal?: number;
   onUpdateDailyGoal: (goal: number) => void;
+  mode?: 'both' | 'goal-only' | 'heatmap-only';
 }
 
 const GOAL_PRESETS = [20, 30, 50, 75, 100] as const;
@@ -46,6 +47,7 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
   dailyActivity,
   dailyGoal,
   onUpdateDailyGoal,
+  mode = 'both',
 }) => {
   const goal = dailyGoal ?? DEFAULT_DAILY_GOAL;
   const todayKey = getTodayKey();
@@ -212,9 +214,17 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
     }
   };
 
+  const showGoal = mode === 'both' || mode === 'goal-only';
+  const showHeatmap = mode === 'both' || mode === 'heatmap-only';
+
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div
+      className={
+        mode === 'both' ? 'grid grid-cols-1 lg:grid-cols-3 gap-6' : 'w-full'
+      }
+    >
       {/* Daily Study Goal Panel */}
+      {showGoal && (
       <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] flex flex-col justify-between gap-5">
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -343,9 +353,11 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
           </div>
         </div>
       </div>
+      )}
 
       {/* 16-Week Activity Heatmap Panel */}
-      <div className="lg:col-span-2 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] flex flex-col justify-between gap-5">
+      {showHeatmap && (
+      <div className={`${mode === 'both' ? 'lg:col-span-2 ' : ''}p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] flex flex-col justify-between gap-5`}>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
@@ -474,6 +486,7 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
           )}
         </div>
       </div>
+      )}
     </div>
   );
 };

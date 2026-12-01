@@ -8,9 +8,11 @@ import {
   CheckCircle2,
   ChevronLeft,
   Clock,
+  Flag,
   Grid,
   History,
   NotebookPen,
+  Pencil,
   RotateCcw,
   Save,
   StickyNote,
@@ -55,6 +57,7 @@ interface PracticeSessionViewProps {
   config: PracticeSessionConfig;
   progress: UserProgressState;
   resumeScopeKey: string;
+  overrideVersion?: number;
   onExit: () => void;
   onRecordAttempt: (question: Question, selectedIndex: number) => void;
   onRecordBatchAttempts?: (entries: { question: Question; selectedIndex: number }[]) => void;
@@ -64,6 +67,8 @@ interface PracticeSessionViewProps {
   onUpdateNote: (questionId: string, note: string) => void;
   onSaveSession: (session: StudySession) => void;
   onSwitchMode: (mode: 'study' | 'test') => void;
+  onReportQuestion?: (question: Question) => void;
+  onAdminEditQuestion?: (question: Question) => void;
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
@@ -79,6 +84,7 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
   config,
   progress,
   resumeScopeKey,
+  overrideVersion = 0,
   onExit,
   onRecordAttempt,
   onRecordBatchAttempts,
@@ -88,14 +94,21 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
   onUpdateNote,
   onSaveSession,
   onSwitchMode,
+  onReportQuestion,
+  onAdminEditQuestion,
 }) => {
   // Snapshot initial question list for mistake/bookmark drills so items don't vanish mid-session
   const baseQuestions = useMemo(() => {
+    void overrideVersion;
+    const resolveFresh = (q: Question): Question => {
+      const live = QUESTION_BY_ID[q.id] ?? q;
+      return { ...live, options: [...live.options] };
+    };
     if (config.source === 'custom') {
-      return config.customQuestions ?? [];
+      return (config.customQuestions ?? []).map(resolveFresh);
     }
     if (config.source === 'chapter' && config.chapterId) {
-      return CHAPTER_BY_ID[config.chapterId]?.questions ?? [];
+      return (CHAPTER_BY_ID[config.chapterId]?.questions ?? []).map(resolveFresh);
     }
     if (config.source === 'mistakes') {
       const entries = Object.values(progress.mistakes).filter((m) => {
@@ -107,7 +120,8 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
       });
       return entries
         .map((m) => QUESTION_BY_ID[m.questionId])
-        .filter((q): q is Question => Boolean(q));
+        .filter((q): q is Question => Boolean(q))
+        .map(resolveFresh);
     }
     if (config.source === 'bookmarks') {
       return progress.bookmarks
@@ -116,12 +130,13 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
           if (!q) return false;
           if (config.chapterId && q.chapterId !== config.chapterId) return false;
           return true;
-        });
+        })
+        .map(resolveFresh);
     }
-    return ALL_QUESTIONS;
-    // Intentionally scoped to config.id so active drills stay stable while answering
+    return ALL_QUESTIONS.map(resolveFresh);
+    // Intentionally scoped to config.id and overrideVersion so active drills stay stable while immediately reflecting live question fixes
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [config.id]);
+  }, [config.id, overrideVersion]);
 
   const initialSectionValue: SectionType | 'all' = config.initialSection ?? 'all';
 
@@ -778,6 +793,26 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
                     >
                       <NotebookPen className="w-3.5 h-3.5" />
                     </button>
+                    {onReportQuestion && (
+                      <button
+                        type="button"
+                        onClick={() => onReportQuestion(q)}
+                        title="Report Misprint / Suggest Correction"
+                        className="p-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-500/40 transition-colors cursor-pointer"
+                      >
+                        <Flag className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                    {onAdminEditQuestion && (
+                      <button
+                        type="button"
+                        onClick={() => onAdminEditQuestion(q)}
+                        title="Admin: Edit & Fix Question Live"
+                        className="p-1.5 rounded-md border border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition-colors cursor-pointer"
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -964,6 +999,7 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
                 ['liners', 'Liners'],
                 ['ar', 'A/R'],
                 ['mcq', 'MCQs'],
+                ['pyq', 'PYQs'],
               ] as const
             ).map(([sec, label]) => (
               <button
@@ -1232,7 +1268,19 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
               <span>·</span>
               <span>{SECTION_LABELS[currentQuestion.section]}</span>
               <span>·</span>
-              <span>Book Q.{currentQuestion.number}</span>
+              <span>
+                {currentQuestion.section === 'pyq'
+                  ? `PYQ #${currentQuestion.number}`
+                  : `Book Q.${currentQuestion.number}`}
+              </span>
+              {currentQuestion.section === 'pyq' && currentQuestion.ncertRef && (
+                <>
+                  <span>·</span>
+                  <span className="px-2 py-0.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-medium">
+                    {currentQuestion.ncertRef}
+                  </span>
+                </>
+              )}
               {currentChapter && config.source !== 'chapter' && (
                 <>
                   <span>·</span>
@@ -1289,6 +1337,30 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
                 <StickyNote className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Note</span>
               </button>
+
+              {onReportQuestion && (
+                <button
+                  type="button"
+                  onClick={() => onReportQuestion(currentQuestion)}
+                  title="Report Misprint / Suggest Correction"
+                  className="px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-500/40 text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Flag className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Report</span>
+                </button>
+              )}
+
+              {onAdminEditQuestion && (
+                <button
+                  type="button"
+                  onClick={() => onAdminEditQuestion(currentQuestion)}
+                  title="Admin: Edit & Fix Question Live"
+                  className="px-2.5 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Pencil className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Fix Live</span>
+                </button>
+              )}
             </div>
           </div>
 

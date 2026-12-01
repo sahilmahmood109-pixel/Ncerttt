@@ -5,11 +5,16 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
+  getDocFromServer,
   getDocs,
+  getDocsFromServer,
   onSnapshot,
   query,
   runTransaction,
   serverTimestamp,
+  setDoc,
+  updateDoc,
   where,
   writeBatch,
 } from 'firebase/firestore';
@@ -20,13 +25,21 @@ import {
   isContentionError,
 } from '../firebase';
 import {
+  ADMIN_EMAIL,
+  AppAnnouncement,
+  AuthProviderType,
   DailyActivity,
   MistakeEntry,
   MistakeStatus,
   QuestionAttempt,
+  QuestionIssueType,
+  QuestionOverride,
+  QuestionReport,
+  QuestionReportStatus,
   SectionType,
   StudySession,
   UserProgressState,
+  UserSignupRecord,
 } from '../types/ncert';
 
 // Volumetric & format constraints synchronized verbatim with firebase-blueprint.json & firestore.rules
@@ -43,6 +56,10 @@ const DATE_REGEX = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
 // Tracks UIDs whose root /users/{uid} document has been confirmed on Firestore
 const confirmedProfileUids = new Set<string>();
 const inFlightProfilePromises = new Map<string, Promise<void>>();
+
+// Tracks UIDs whose /userSignups/{uid} directory record has been confirmed on Firestore
+const confirmedSignupUids = new Set<string>();
+const inFlightSignupPromises = new Map<string, Promise<void>>();
 
 // Concurrency limiter (caps simultaneous Firestore writes so speed-drilling never floods mobile connections)
 const MAX_CONCURRENT_WRITES = 4;
@@ -289,10 +306,20 @@ export function clearProfileReadyCache(uid?: string): void {
   if (uid) {
     confirmedProfileUids.delete(uid);
     inFlightProfilePromises.delete(uid);
+    confirmedSignupUids.delete(uid);
+    inFlightSignupPromises.delete(uid);
   } else {
     confirmedProfileUids.clear();
     inFlightProfilePromises.clear();
+    confirmedSignupUids.clear();
+    inFlightSignupPromises.clear();
   }
+}
+
+export async function waitForPendingSignupRegistrations(): Promise<void> {
+  const pending = Array.from(inFlightSignupPromises.values());
+  if (pending.length === 0) return;
+  await Promise.allSettled(pending);
 }
 
 function clampInt(val: number, min: number, max: number): number {
@@ -313,7 +340,12 @@ function isValidDateKey(dateKey: string): boolean {
 }
 
 function sanitizeSection(section: unknown): SectionType {
-  if (section === 'liners' || section === 'ar' || section === 'mcq') {
+  if (
+    section === 'liners' ||
+    section === 'ar' ||
+    section === 'mcq' ||
+    section === 'pyq'
+  ) {
     return section;
   }
   return 'mcq';
@@ -330,52 +362,302 @@ function sanitizeMistakeSource(source: unknown): 'auto' | 'manual' {
   return source === 'manual' ? 'manual' : 'auto';
 }
 
-function getProfileMeta(user: User) {
+export interface UserSyncOptions {
+  providerHint?: AuthProviderType;
+  displayNameOverride?: string;
+}
+
+function getProfileMeta(user: User, displayNameOverride?: string) {
+  const candidateName = (
+    displayNameOverride ||
+    user.displayName ||
+    user.email?.split('@')[0] ||
+    'Student'
+  ).trim();
   return {
-    displayName: cleanStr(
-      user.displayName || user.email?.split('@')[0] || 'Student',
-      MAX_DISPLAY_NAME
-    ),
+    displayName: cleanStr(candidateName || 'Student', MAX_DISPLAY_NAME),
     photoURL: cleanStr(user.photoURL, MAX_PHOTO_URL),
   };
 }
 
-export async function ensureUserProfile(user: User): Promise<void> {
+function detectAuthProvider(
+  user: User,
+  providerHint?: AuthProviderType
+): AuthProviderType {
+  if (providerHint === 'google' || providerHint === 'password') {
+    return providerHint;
+  }
+  const providers = user.providerData || [];
+  if (providers.some((p) => p?.providerId === 'google.com')) {
+    return 'google';
+  }
+  if (providers.some((p) => p?.providerId === 'password')) {
+    return 'password';
+  }
+  // In Know Your NCERT, non-Google email accounts are Email & Password sign-ins
+  if (user.email && !user.isAnonymous) {
+    return 'password';
+  }
+  return 'other';
+}
+
+function getCreationIso(user: User): string {
+  try {
+    if (user.metadata?.creationTime) {
+      const parsed = new Date(user.metadata.creationTime);
+      if (!Number.isNaN(parsed.getTime())) {
+        return cleanStr(parsed.toISOString(), MAX_ISO);
+      }
+    }
+  } catch {
+    // ignore invalid date parsing
+  }
+  return cleanStr(new Date().toISOString(), MAX_ISO);
+}
+
+export async function syncUserSignupDirectoryRecord(
+  user: User,
+  options?: UserSyncOptions
+): Promise<void> {
+  const uid = user.uid;
+  if (!isValidId(uid, 128)) return;
+  const path = `userSignups/${uid}`;
+  const ref = doc(db, 'userSignups', uid);
+  const { displayName, photoURL } = getProfileMeta(
+    user,
+    options?.displayNameOverride
+  );
+  const safeDisplayName = displayName || 'Student';
+  const email = cleanStr((user.email || '').trim(), 160);
+  const authProvider = detectAuthProvider(user, options?.providerHint);
+  const emailVerified = Boolean(user.emailVerified);
+  const nowIso = cleanStr(new Date().toISOString(), MAX_ISO);
+  const signedUpAt = getCreationIso(user) || nowIso;
+
+  const createPayload = {
+    uid,
+    adminEmail: ADMIN_EMAIL,
+    email,
+    displayName: safeDisplayName,
+    photoURL,
+    authProvider,
+    emailVerified,
+    signedUpAt,
+    lastSeenAt: nowIso,
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  };
+
+  const updatePayload = {
+    email,
+    displayName: safeDisplayName,
+    photoURL,
+    authProvider,
+    emailVerified,
+    lastSeenAt: nowIso,
+    updatedAt: serverTimestamp(),
+  };
+
+  const task = enqueueByKey(path, async () => {
+    let lastError: unknown = null;
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      let op = OperationType.GET;
+      try {
+        // Ensure fresh Firebase Auth ID token is ready (especially right after Email/Password creation or sign-in)
+        if (typeof user.getIdToken === 'function') {
+          await user.getIdToken(attempt > 1).catch(() => undefined);
+        }
+
+        let docExists = false;
+        try {
+          op = OperationType.GET;
+          const snap = await getDocFromServer(ref);
+          docExists = snap.exists();
+        } catch {
+          try {
+            const cachedSnap = await getDoc(ref);
+            docExists = cachedSnap.exists();
+          } catch {
+            docExists = false;
+          }
+        }
+
+        if (!docExists) {
+          try {
+            op = OperationType.CREATE;
+            await setDoc(ref, createPayload);
+          } catch (createErr) {
+            // If the doc already exists on the server, allow create does not apply; retry as updateDoc
+            op = OperationType.UPDATE;
+            try {
+              await updateDoc(ref, updatePayload);
+            } catch {
+              throw createErr;
+            }
+          }
+        } else {
+          try {
+            op = OperationType.UPDATE;
+            await updateDoc(ref, updatePayload);
+          } catch (updateErr) {
+            const code = String((updateErr as { code?: string })?.code ?? '').toLowerCase();
+            const msg = (
+              updateErr instanceof Error ? updateErr.message : String(updateErr)
+            ).toLowerCase();
+            if (
+              code === 'not-found' ||
+              msg.includes('no document to update') ||
+              msg.includes('not-found')
+            ) {
+              op = OperationType.CREATE;
+              await setDoc(ref, createPayload);
+            } else {
+              throw updateErr;
+            }
+          }
+        }
+
+        confirmedSignupUids.add(uid);
+        return;
+      } catch (error) {
+        lastError = error;
+        if (attempt < 4) {
+          await new Promise((r) => window.setTimeout(r, 300 * attempt));
+          continue;
+        }
+        handleFirestoreError(error, op, path);
+      }
+    }
+    if (lastError) {
+      throw lastError;
+    }
+  });
+
+  inFlightSignupPromises.set(uid, task);
+  try {
+    await task;
+  } finally {
+    if (inFlightSignupPromises.get(uid) === task) {
+      inFlightSignupPromises.delete(uid);
+    }
+  }
+}
+
+export async function ensureUserSignupRegistered(
+  user: User,
+  options?: UserSyncOptions
+): Promise<void> {
+  const uid = user.uid;
+  if (!isValidId(uid, 128)) return;
+  if (
+    confirmedSignupUids.has(uid) &&
+    !options?.providerHint &&
+    !options?.displayNameOverride
+  ) {
+    return;
+  }
+  const existingPromise = inFlightSignupPromises.get(uid);
+  if (
+    existingPromise &&
+    !options?.providerHint &&
+    !options?.displayNameOverride
+  ) {
+    await existingPromise;
+    return;
+  }
+  await syncUserSignupDirectoryRecord(user, options);
+}
+
+export async function ensureUserProfile(
+  user: User,
+  options?: UserSyncOptions
+): Promise<void> {
   const uid = user.uid;
   const path = `users/${uid}`;
   const ref = doc(db, 'users', uid);
-  const { displayName, photoURL } = getProfileMeta(user);
+  const { displayName, photoURL } = getProfileMeta(
+    user,
+    options?.displayNameOverride
+  );
 
-  return enqueueByKey(path, async () => {
+  const createProfilePayload = {
+    uid,
+    displayName,
+    photoURL,
+    lastVisitedChapterId: '',
+    lastVisitedQuestionId: '',
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  };
+
+  const updateProfilePayload = {
+    displayName,
+    photoURL,
+    updatedAt: serverTimestamp(),
+  };
+
+  await enqueueByKey(path, async () => {
     let op = OperationType.GET;
     try {
-      await runTransactionWithRetry(async (tx) => {
+      if (typeof user.getIdToken === 'function') {
+        await user.getIdToken(false).catch(() => undefined);
+      }
+      let docExists = false;
+      try {
         op = OperationType.GET;
-        const snap = await tx.get(ref);
-        if (!snap.exists()) {
-          op = OperationType.CREATE;
-          tx.set(ref, {
-            uid,
-            displayName,
-            photoURL,
-            lastVisitedChapterId: '',
-            lastVisitedQuestionId: '',
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
-          });
-        } else {
-          op = OperationType.UPDATE;
-          tx.update(ref, {
-            displayName,
-            photoURL,
-            updatedAt: serverTimestamp(),
-          });
+        const snap = await getDocFromServer(ref);
+        docExists = snap.exists();
+      } catch {
+        try {
+          const cachedSnap = await getDoc(ref);
+          docExists = cachedSnap.exists();
+        } catch {
+          docExists = false;
         }
-      });
+      }
+
+      if (!docExists) {
+        try {
+          op = OperationType.CREATE;
+          await setDoc(ref, createProfilePayload);
+        } catch (createErr) {
+          op = OperationType.UPDATE;
+          try {
+            await updateDoc(ref, updateProfilePayload);
+          } catch {
+            throw createErr;
+          }
+        }
+      } else {
+        try {
+          op = OperationType.UPDATE;
+          await updateDoc(ref, updateProfilePayload);
+        } catch (updateErr) {
+          const code = String((updateErr as { code?: string })?.code ?? '').toLowerCase();
+          const msg = (
+            updateErr instanceof Error ? updateErr.message : String(updateErr)
+          ).toLowerCase();
+          if (
+            code === 'not-found' ||
+            msg.includes('no document to update') ||
+            msg.includes('not-found')
+          ) {
+            op = OperationType.CREATE;
+            await setDoc(ref, createProfilePayload);
+          } else {
+            throw updateErr;
+          }
+        }
+      }
       confirmedProfileUids.add(uid);
     } catch (error) {
       handleFirestoreError(error, op, path);
     }
+  });
+
+  // Also register/refresh basic sign-up entry in /userSignups/{uid} for the Admin User Directory
+  await syncUserSignupDirectoryRecord(user, options).catch((err) => {
+    console.error('Could not sync /userSignups record:', err);
   });
 }
 
@@ -386,6 +668,11 @@ export async function ensureUserProfile(user: User): Promise<void> {
 export async function ensureProfileReady(user: User): Promise<void> {
   const uid = user.uid;
   if (confirmedProfileUids.has(uid)) {
+    if (!confirmedSignupUids.has(uid)) {
+      void ensureUserSignupRegistered(user).catch((err) => {
+        console.error('Retry /userSignups sync failed:', err);
+      });
+    }
     return;
   }
   const existingPromise = inFlightProfilePromises.get(uid);
@@ -1191,4 +1478,741 @@ export function subscribeToUserProgress(
       unsub();
     }
   };
+}
+
+// ============================================================================
+// QUESTION ERROR REPORTING & ADMIN INBOX (exclusively visible to admin)
+// ============================================================================
+
+const MAX_REPORT_ID = 64;
+const MAX_CHAPTER_TITLE = 160;
+const MAX_QUESTION_PROMPT = 2000;
+const MAX_CURRENT_ANSWER = 500;
+const MAX_SUGGESTION = 1500;
+const MAX_REPORTER_EMAIL = 160;
+
+export function isAdminUser(user: User | null | undefined): boolean {
+  if (!user || !user.email) return false;
+  return user.email.trim().toLowerCase() === ADMIN_EMAIL;
+}
+
+function sanitizeIssueType(val: unknown): QuestionIssueType {
+  if (
+    val === 'wrong-answer' ||
+    val === 'typo-prompt' ||
+    val === 'typo-options' ||
+    val === 'wrong-explanation' ||
+    val === 'other'
+  ) {
+    return val;
+  }
+  return 'other';
+}
+
+function sanitizeReportStatus(val: unknown): QuestionReportStatus {
+  if (
+    val === 'pending' ||
+    val === 'reviewed' ||
+    val === 'resolved' ||
+    val === 'dismissed'
+  ) {
+    return val;
+  }
+  return 'pending';
+}
+
+export async function ensureAdminRecordInCloud(user: User): Promise<void> {
+  if (!isAdminUser(user) || !user.emailVerified) return;
+  const uid = user.uid;
+  const path = `admins/${uid}`;
+  const ref = doc(db, 'admins', uid);
+
+  return enqueueByKey(path, async () => {
+    let op = OperationType.GET;
+    try {
+      await runTransactionWithRetry(async (tx) => {
+        op = OperationType.GET;
+        const snap = await tx.get(ref);
+        if (!snap.exists()) {
+          op = OperationType.CREATE;
+          tx.set(ref, {
+            uid,
+            email: ADMIN_EMAIL,
+            createdAt: serverTimestamp(),
+          });
+        }
+      });
+    } catch (error) {
+      handleFirestoreError(error, op, path);
+    }
+  });
+}
+
+export interface SubmitQuestionReportInput {
+  questionId: string;
+  chapterId: string;
+  chapterTitle: string;
+  section: SectionType;
+  questionNumber: number;
+  questionPrompt: string;
+  currentAnswerText: string;
+  issueType: QuestionIssueType;
+  suggestedOptionIndex: number;
+  suggestion: string;
+}
+
+export async function submitQuestionReportInCloud(
+  user: User,
+  input: SubmitQuestionReportInput
+): Promise<void> {
+  await ensureProfileReady(user);
+
+  const safeQuestionId = cleanStr(
+    input.questionId.replace(/[^a-zA-Z0-9_-]/g, '-'),
+    MAX_QUESTION_ID
+  );
+  const safeChapterId = cleanStr(
+    input.chapterId.replace(/[^a-zA-Z0-9_-]/g, '-'),
+    MAX_CHAPTER_ID
+  );
+  if (!isValidId(safeQuestionId, MAX_QUESTION_ID) || !isValidId(safeChapterId, MAX_CHAPTER_ID)) {
+    throw new Error('Invalid question or chapter identifier.');
+  }
+
+  const rawSuggestion = input.suggestion.trim();
+  if (rawSuggestion.length < 3) {
+    throw new Error('Please write at least 3 characters describing the correction.');
+  }
+
+  const randSuffix = Math.random().toString(36).slice(2, 8);
+  const reportId = cleanStr(
+    `rep_${Date.now()}_${user.uid.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 10)}_${randSuffix}`,
+    MAX_REPORT_ID
+  );
+  const path = `questionReports/${reportId}`;
+  const ref = doc(db, 'questionReports', reportId);
+
+  const reporterName =
+    cleanStr(
+      user.displayName || user.email?.split('@')[0] || 'Student',
+      MAX_DISPLAY_NAME
+    ) || 'Student';
+  const reporterEmail = cleanStr(user.email || '', MAX_REPORTER_EMAIL);
+  const chapterTitle =
+    cleanStr(input.chapterTitle.trim(), MAX_CHAPTER_TITLE) || 'NCERT Chapter';
+  const questionPrompt =
+    cleanStr(input.questionPrompt.trim(), MAX_QUESTION_PROMPT) || 'Question';
+  const currentAnswerText = cleanStr(
+    input.currentAnswerText.trim(),
+    MAX_CURRENT_ANSWER
+  );
+
+  await enqueueByKey(path, async () => {
+    try {
+      await setDoc(ref, {
+        id: reportId,
+        adminEmail: ADMIN_EMAIL,
+        questionId: safeQuestionId,
+        chapterId: safeChapterId,
+        chapterTitle,
+        section: sanitizeSection(input.section),
+        questionNumber: clampInt(input.questionNumber, 0, 10000),
+        questionPrompt,
+        currentAnswerText,
+        issueType: sanitizeIssueType(input.issueType),
+        suggestedOptionIndex: clampInt(input.suggestedOptionIndex, -1, 3),
+        suggestion: cleanStr(rawSuggestion, MAX_SUGGESTION),
+        reporterUid: user.uid,
+        reporterName,
+        reporterEmail,
+        status: 'pending',
+        adminNote: '',
+        reportedAt: cleanStr(new Date().toISOString(), MAX_ISO),
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    } catch (error) {
+      handleFirestoreError(error, OperationType.CREATE, path);
+    }
+  });
+}
+
+export function subscribeToAdminQuestionReports(
+  user: User,
+  onReports: (reports: QuestionReport[]) => void,
+  onError: (err: Error) => void
+): () => void {
+  if (!isAdminUser(user) || !user.emailVerified) {
+    onReports([]);
+    return () => undefined;
+  }
+
+  const colPath = 'questionReports';
+  const q = query(
+    collection(db, 'questionReports'),
+    where('adminEmail', '==', ADMIN_EMAIL)
+  );
+
+  return onSnapshot(
+    q,
+    (snap) => {
+      const list: QuestionReport[] = [];
+      snap.forEach((docSnap) => {
+        const d = docSnap.data();
+        list.push({
+          id: String(d.id || docSnap.id),
+          adminEmail: String(d.adminEmail || ADMIN_EMAIL),
+          questionId: String(d.questionId || ''),
+          chapterId: String(d.chapterId || ''),
+          chapterTitle: String(d.chapterTitle || ''),
+          section: sanitizeSection(d.section),
+          questionNumber: Number(d.questionNumber) || 0,
+          questionPrompt: String(d.questionPrompt || ''),
+          currentAnswerText: String(d.currentAnswerText || ''),
+          issueType: sanitizeIssueType(d.issueType),
+          suggestedOptionIndex:
+            typeof d.suggestedOptionIndex === 'number'
+              ? clampInt(d.suggestedOptionIndex, -1, 3)
+              : -1,
+          suggestion: String(d.suggestion || ''),
+          reporterUid: String(d.reporterUid || ''),
+          reporterName: String(d.reporterName || 'Student'),
+          reporterEmail: String(d.reporterEmail || ''),
+          status: sanitizeReportStatus(d.status),
+          adminNote: String(d.adminNote || ''),
+          reportedAt: String(d.reportedAt || ''),
+        });
+      });
+      list.sort((a, b) => b.reportedAt.localeCompare(a.reportedAt));
+      onReports(list);
+    },
+    (err) => {
+      try {
+        handleFirestoreError(err, OperationType.LIST, colPath);
+      } catch (wrapped) {
+        onError(wrapped instanceof Error ? wrapped : new Error(String(wrapped)));
+      }
+    }
+  );
+}
+
+export async function updateQuestionReportByAdmin(
+  reportId: string,
+  updates: { status?: QuestionReportStatus; adminNote?: string }
+): Promise<void> {
+  if (!isValidId(reportId, MAX_REPORT_ID)) return;
+  const path = `questionReports/${reportId}`;
+  const ref = doc(db, 'questionReports', reportId);
+
+  const payload: Record<string, unknown> = {
+    updatedAt: serverTimestamp(),
+  };
+  if (updates.status !== undefined) {
+    payload.status = sanitizeReportStatus(updates.status);
+  }
+  if (updates.adminNote !== undefined) {
+    payload.adminNote = cleanStr(updates.adminNote, MAX_SUGGESTION);
+  }
+
+  await enqueueByKey(path, async () => {
+    try {
+      await updateDoc(ref, payload);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.UPDATE, path);
+    }
+  });
+}
+
+export async function deleteQuestionReportByAdmin(
+  reportId: string
+): Promise<void> {
+  if (!isValidId(reportId, MAX_REPORT_ID)) return;
+  const path = `questionReports/${reportId}`;
+  const ref = doc(db, 'questionReports', reportId);
+
+  await enqueueByKey(path, async () => {
+    try {
+      await deleteDoc(ref);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, path);
+    }
+  });
+}
+
+// ============================================================================
+// ADMIN LIVE QUESTION OVERRIDES (/questionOverrides/{questionId})
+// ============================================================================
+
+const MAX_ASSERTION_REASON = 1000;
+const MAX_OPTION_TEXT = 600;
+const MAX_NCERT_REF = 240;
+const MAX_EXPLANATION = 3000;
+
+export interface SaveQuestionOverrideInput {
+  questionId: string;
+  chapterId: string;
+  section: SectionType;
+  prompt: string;
+  assertion?: string;
+  reason?: string;
+  options: string[];
+  correctIndex: number;
+  ncertRef?: string;
+  explanation?: string;
+}
+
+export async function refreshAdminVerificationIfNeeded(
+  user: User
+): Promise<boolean> {
+  if (!isAdminUser(user)) return false;
+  if (user.emailVerified) return true;
+  try {
+    await user.reload();
+    await user.getIdToken(true);
+  } catch {
+    // ignore transient token reload error
+  }
+  return Boolean(user.emailVerified);
+}
+
+export async function saveQuestionOverrideInCloud(
+  user: User,
+  input: SaveQuestionOverrideInput
+): Promise<QuestionOverride> {
+  const isVerifiedAdmin = await refreshAdminVerificationIfNeeded(user);
+  if (!isVerifiedAdmin) {
+    throw new Error(
+      'Your admin email (sahilmahmood109@gmail.com) is not verified yet on Firebase Auth. Please click "Send Verification Link" above (or sign in via "Continue with Google") so your live fix can be published online.'
+    );
+  }
+
+  await ensureAdminRecordInCloud(user).catch(() => undefined);
+
+  const safeQuestionId = cleanStr(
+    input.questionId.replace(/[^a-zA-Z0-9_-]/g, '-'),
+    MAX_QUESTION_ID
+  );
+  const safeChapterId = cleanStr(
+    input.chapterId.replace(/[^a-zA-Z0-9_-]/g, '-'),
+    MAX_CHAPTER_ID
+  );
+  if (
+    !isValidId(safeQuestionId, MAX_QUESTION_ID) ||
+    !isValidId(safeChapterId, MAX_CHAPTER_ID)
+  ) {
+    throw new Error('Invalid question or chapter identifier.');
+  }
+
+  const safeSection = sanitizeSection(input.section);
+  const safeAssertion = cleanStr((input.assertion ?? '').trim(), MAX_ASSERTION_REASON);
+  const safeReason = cleanStr((input.reason ?? '').trim(), MAX_ASSERTION_REASON);
+
+  let safePrompt = cleanStr(input.prompt.trim(), MAX_QUESTION_PROMPT);
+  if (!safePrompt && safeSection === 'ar' && (safeAssertion || safeReason)) {
+    safePrompt = cleanStr(
+      `Assertion (A): ${safeAssertion}\nReason (R): ${safeReason}`,
+      MAX_QUESTION_PROMPT
+    );
+  }
+  if (!safePrompt) {
+    throw new Error('Question prompt cannot be empty.');
+  }
+
+  const sanitizedOptions = (input.options || [])
+    .slice(0, 4)
+    .map((o, idx) => cleanStr(String(o ?? '').trim(), MAX_OPTION_TEXT) || `Option ${idx + 1}`);
+  if (sanitizedOptions.length < 2) {
+    throw new Error('A question must have between 2 and 4 options.');
+  }
+
+  const safeCorrectIndex = clampInt(
+    input.correctIndex,
+    0,
+    sanitizedOptions.length - 1
+  );
+  const safeNcertRef = cleanStr((input.ncertRef ?? '').trim(), MAX_NCERT_REF);
+  const safeExplanation = cleanStr(
+    (input.explanation ?? '').trim(),
+    MAX_EXPLANATION
+  );
+  const updatedAtIso = cleanStr(new Date().toISOString(), MAX_ISO);
+
+  const overrideRecord: QuestionOverride = {
+    questionId: safeQuestionId,
+    chapterId: safeChapterId,
+    section: safeSection,
+    prompt: safePrompt,
+    assertion: safeAssertion,
+    reason: safeReason,
+    options: sanitizedOptions,
+    correctIndex: safeCorrectIndex,
+    ncertRef: safeNcertRef,
+    explanation: safeExplanation,
+    status: 'published',
+    updatedByUid: user.uid,
+    updatedAtIso,
+  };
+
+  const path = `questionOverrides/${safeQuestionId}`;
+  const ref = doc(db, 'questionOverrides', safeQuestionId);
+
+  await enqueueByKey(path, async () => {
+    let op = OperationType.GET;
+    try {
+      await runTransactionWithRetry(async (tx) => {
+        op = OperationType.GET;
+        const snap = await tx.get(ref);
+        if (snap.exists()) {
+          const existingCreatedAt = snap.data()?.createdAt ?? serverTimestamp();
+          op = OperationType.UPDATE;
+          tx.set(ref, {
+            ...overrideRecord,
+            createdAt: existingCreatedAt,
+            updatedAt: serverTimestamp(),
+          });
+        } else {
+          op = OperationType.CREATE;
+          tx.set(ref, {
+            ...overrideRecord,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        }
+      });
+    } catch (error) {
+      handleFirestoreError(error, op, path);
+    }
+  });
+
+  return overrideRecord;
+}
+
+export async function deleteQuestionOverrideInCloud(
+  user: User,
+  questionId: string
+): Promise<void> {
+  const isVerifiedAdmin = await refreshAdminVerificationIfNeeded(user);
+  if (!isVerifiedAdmin) {
+    throw new Error(
+      'Your admin email (sahilmahmood109@gmail.com) must be verified to revert question overrides.'
+    );
+  }
+  const safeQuestionId = cleanStr(
+    questionId.replace(/[^a-zA-Z0-9_-]/g, '-'),
+    MAX_QUESTION_ID
+  );
+  if (!isValidId(safeQuestionId, MAX_QUESTION_ID)) return;
+
+  const path = `questionOverrides/${safeQuestionId}`;
+  const ref = doc(db, 'questionOverrides', safeQuestionId);
+
+  await enqueueByKey(path, async () => {
+    try {
+      await deleteDoc(ref);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, path);
+    }
+  });
+}
+
+export function subscribeToQuestionOverrides(
+  onOverrides: (overridesMap: Record<string, QuestionOverride>) => void,
+  onError: (err: Error) => void
+): () => void {
+  const colPath = 'questionOverrides';
+  const q = query(
+    collection(db, 'questionOverrides'),
+    where('status', '==', 'published')
+  );
+
+  return onSnapshot(
+    q,
+    (snap) => {
+      const map: Record<string, QuestionOverride> = {};
+      snap.forEach((docSnap) => {
+        const d = docSnap.data();
+        const qId = String(d.questionId || docSnap.id);
+        const rawOptions = Array.isArray(d.options)
+          ? d.options.map((x: unknown) => String(x ?? ''))
+          : [];
+        if (qId && rawOptions.length >= 2) {
+          map[qId] = {
+            questionId: qId,
+            chapterId: String(d.chapterId || ''),
+            section: sanitizeSection(d.section),
+            prompt: String(d.prompt || ''),
+            assertion: String(d.assertion || ''),
+            reason: String(d.reason || ''),
+            options: rawOptions,
+            correctIndex:
+              typeof d.correctIndex === 'number'
+                ? clampInt(d.correctIndex, 0, rawOptions.length - 1)
+                : 0,
+            ncertRef: String(d.ncertRef || ''),
+            explanation: String(d.explanation || ''),
+            status: 'published',
+            updatedByUid: String(d.updatedByUid || ''),
+            updatedAtIso: String(d.updatedAtIso || ''),
+          };
+        }
+      });
+      onOverrides(map);
+    },
+    (err) => {
+      try {
+        handleFirestoreError(err, OperationType.LIST, colPath);
+      } catch (wrapped) {
+        onError(wrapped instanceof Error ? wrapped : new Error(String(wrapped)));
+      }
+    }
+  );
+}
+
+// ============================================================================
+// ADMIN USER SIGN-UPS DIRECTORY (/userSignups/{userId})
+// ============================================================================
+
+function sanitizeAuthProvider(val: unknown): AuthProviderType {
+  if (val === 'google' || val === 'password') return val;
+  return 'other';
+}
+
+function parseUserSignupSnapshot(
+  snap: { forEach: (cb: (docSnap: { id: string; data: () => Record<string, unknown> }) => void) => void }
+): UserSignupRecord[] {
+  const list: UserSignupRecord[] = [];
+  snap.forEach((docSnap) => {
+    const d = docSnap.data();
+    const email = String(d.email || '');
+    const rawProvider = sanitizeAuthProvider(d.authProvider);
+    // Normalize legacy 'other' records with an email address (non-Google) to 'password' when appropriate
+    const normalizedProvider: AuthProviderType =
+      rawProvider === 'other' && email && !String(d.photoURL || '')
+        ? 'password'
+        : rawProvider;
+    list.push({
+      uid: String(d.uid || docSnap.id),
+      adminEmail: String(d.adminEmail || ADMIN_EMAIL),
+      email,
+      displayName: String(d.displayName || 'Student'),
+      photoURL: String(d.photoURL || ''),
+      authProvider: normalizedProvider,
+      emailVerified: Boolean(d.emailVerified),
+      signedUpAt: String(d.signedUpAt || ''),
+      lastSeenAt: String(d.lastSeenAt || d.signedUpAt || ''),
+    });
+  });
+  list.sort((a, b) => b.signedUpAt.localeCompare(a.signedUpAt));
+  return list;
+}
+
+export async function fetchAdminUserSignups(
+  user: User
+): Promise<UserSignupRecord[]> {
+  if (!isAdminUser(user) || !user.emailVerified) {
+    return [];
+  }
+  const colPath = 'userSignups';
+  const q = query(
+    collection(db, 'userSignups'),
+    where('adminEmail', '==', ADMIN_EMAIL)
+  );
+  try {
+    const snap = await getDocsFromServer(q).catch(() => getDocs(q));
+    return parseUserSignupSnapshot(snap);
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, colPath);
+  }
+}
+
+export function subscribeToAdminUserSignups(
+  user: User,
+  onUsers: (users: UserSignupRecord[]) => void,
+  onError: (err: Error) => void
+): () => void {
+  if (!isAdminUser(user) || !user.emailVerified) {
+    onUsers([]);
+    return () => undefined;
+  }
+
+  const colPath = 'userSignups';
+  const q = query(
+    collection(db, 'userSignups'),
+    where('adminEmail', '==', ADMIN_EMAIL)
+  );
+
+  return onSnapshot(
+    q,
+    (snap) => {
+      onUsers(parseUserSignupSnapshot(snap));
+    },
+    (err) => {
+      try {
+        handleFirestoreError(err, OperationType.LIST, colPath);
+      } catch (wrapped) {
+        onError(wrapped instanceof Error ? wrapped : new Error(String(wrapped)));
+      }
+    }
+  );
+}
+
+// ============================================================================
+// ADMIN LIVE ANNOUNCEMENTS & QUESTION OF THE DAY (/appAnnouncements/current)
+// ============================================================================
+
+const ANNOUNCEMENT_STORAGE_KEY = 'knowyourncert_app_announcement_v1';
+
+export function loadCachedAppAnnouncement(): AppAnnouncement | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(ANNOUNCEMENT_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as AppAnnouncement;
+    return parsed && typeof parsed.id === 'string' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveCachedAppAnnouncement(ann: AppAnnouncement | null): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (!ann) {
+      window.localStorage.removeItem(ANNOUNCEMENT_STORAGE_KEY);
+    } else {
+      window.localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify(ann));
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function subscribeToAppAnnouncement(
+  onAnnouncement: (ann: AppAnnouncement | null) => void,
+  onError?: (err: Error) => void
+): () => void {
+  onAnnouncement(loadCachedAppAnnouncement());
+
+  const docPath = 'appAnnouncements/current';
+  const ref = doc(db, 'appAnnouncements', 'current');
+
+  return onSnapshot(
+    ref,
+    (snap) => {
+      if (!snap.exists()) {
+        saveCachedAppAnnouncement(null);
+        onAnnouncement(null);
+        return;
+      }
+      const d = snap.data();
+      const ann: AppAnnouncement = {
+        id: String(d.id || 'current'),
+        title: String(d.title || 'Daily NEET Target'),
+        message: String(d.message || ''),
+        questionId: String(d.questionId || ''),
+        status: 'published',
+        updatedByUid: String(d.updatedByUid || ''),
+        updatedAtIso: String(d.updatedAtIso || ''),
+      };
+      saveCachedAppAnnouncement(ann);
+      onAnnouncement(ann);
+    },
+    (err) => {
+      if (onError) {
+        onError(err instanceof Error ? err : new Error(String(err)));
+      }
+    }
+  );
+}
+
+export async function saveAppAnnouncementInCloud(
+  user: User,
+  input: {
+    title: string;
+    message: string;
+    questionId: string;
+  }
+): Promise<AppAnnouncement> {
+  const isVerifiedAdmin = await refreshAdminVerificationIfNeeded(user);
+  if (!isVerifiedAdmin) {
+    throw new Error(
+      'Your admin email (sahilmahmood109@gmail.com) must be verified to publish announcements.'
+    );
+  }
+
+  await ensureAdminRecordInCloud(user).catch(() => undefined);
+
+  const safeTitle = cleanStr(input.title.trim() || 'Daily NEET Notice', 160);
+  const safeMessage = cleanStr(input.message.trim(), 1000);
+  const safeQuestionId = cleanStr(
+    input.questionId.trim().replace(/[^a-zA-Z0-9_-]/g, ''),
+    64
+  );
+  const updatedAtIso = cleanStr(new Date().toISOString(), MAX_ISO);
+
+  const record: AppAnnouncement = {
+    id: 'current',
+    title: safeTitle,
+    message: safeMessage,
+    questionId: safeQuestionId,
+    status: 'published',
+    updatedByUid: user.uid,
+    updatedAtIso,
+  };
+
+  const path = 'appAnnouncements/current';
+  const ref = doc(db, 'appAnnouncements', 'current');
+
+  await enqueueByKey(path, async () => {
+    let op = OperationType.GET;
+    try {
+      await runTransactionWithRetry(async (tx) => {
+        op = OperationType.GET;
+        const snap = await tx.get(ref);
+        if (snap.exists()) {
+          const existingCreatedAt = snap.data()?.createdAt ?? serverTimestamp();
+          op = OperationType.UPDATE;
+          tx.set(ref, {
+            ...record,
+            createdAt: existingCreatedAt,
+            updatedAt: serverTimestamp(),
+          });
+        } else {
+          op = OperationType.CREATE;
+          tx.set(ref, {
+            ...record,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        }
+      });
+    } catch (error) {
+      handleFirestoreError(error, op, path);
+    }
+  });
+
+  saveCachedAppAnnouncement(record);
+  return record;
+}
+
+export async function deleteAppAnnouncementInCloud(user: User): Promise<void> {
+  const isVerifiedAdmin = await refreshAdminVerificationIfNeeded(user);
+  if (!isVerifiedAdmin) {
+    throw new Error(
+      'Your admin email (sahilmahmood109@gmail.com) must be verified to remove announcements.'
+    );
+  }
+
+  const path = 'appAnnouncements/current';
+  const ref = doc(db, 'appAnnouncements', 'current');
+
+  await enqueueByKey(path, async () => {
+    try {
+      await deleteDoc(ref);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, path);
+    }
+  });
+
+  saveCachedAppAnnouncement(null);
 }

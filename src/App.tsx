@@ -15,11 +15,14 @@ import {
   updateProfile,
 } from 'firebase/auth';
 import {
+  BarChart3,
   Bookmark,
   BookOpen,
   Cloud,
   CloudOff,
   Download,
+  FileCheck2,
+  FileText,
   LayoutDashboard,
   Loader2,
   LogIn,
@@ -29,12 +32,22 @@ import {
   NotebookPen,
   Play,
   RotateCcw,
+  ShieldCheck,
   SlidersHorizontal,
   Sun,
   Upload,
+  Users,
   X,
+  Zap,
 } from 'lucide-react';
-import { ALL_QUESTIONS, CHAPTERS, CHAPTER_BY_ID, QUESTION_BY_ID } from './data';
+import {
+  ALL_QUESTIONS,
+  CHAPTERS,
+  CHAPTER_BY_ID,
+  QUESTION_BY_ID,
+  applyQuestionOverrides,
+  getActiveQuestionOverrides,
+} from './data';
 import {
   auth,
   firebaseOAuthClientId,
@@ -46,31 +59,52 @@ import {
   MistakeEntry,
   MistakeStatus,
   Question,
+  QuestionOverride,
+  QuestionReport,
+  QuestionReportStatus,
   SectionType,
   StudySession,
   UserProgressState,
+  UserSignupRecord,
 } from './types/ncert';
 import {
+  SaveQuestionOverrideInput,
+  SubmitQuestionReportInput,
   clearProfileReadyCache,
   deleteMistakeInCloud,
+  deleteQuestionOverrideInCloud,
+  deleteQuestionReportByAdmin,
+  ensureAdminRecordInCloud,
   ensureProfileReady,
   ensureUserProfile,
+  ensureUserSignupRegistered,
+  fetchAdminUserSignups,
   flushPendingCloudBuffers,
   hasAnyProgress,
   hasPendingCloudBuffers,
   incrementDailyActivityInCloud,
+  isAdminUser,
   mergeProgressToCloud,
   queueDailyActivityDelta,
   queueUserCheckpoint,
+  refreshAdminVerificationIfNeeded,
   resetCloudProgress,
+  saveQuestionOverrideInCloud,
   saveSessionInCloud,
+  submitQuestionReportInCloud,
+  subscribeToAdminQuestionReports,
+  subscribeToAdminUserSignups,
+  subscribeToQuestionOverrides,
   subscribeToUserProgress,
   syncBookmarkInCloud,
+  syncUserSignupDirectoryRecord,
   updateDailyGoalInCloud,
+  updateQuestionReportByAdmin,
   updateUserCheckpoint,
   upsertAttemptInCloud,
   upsertMistakeInCloud,
   upsertNoteInCloud,
+  waitForPendingSignupRegistrations,
 } from './utils/cloudSync';
 import {
   EMPTY_PROGRESS,
@@ -100,15 +134,30 @@ import {
 } from './components/PracticeSessionView';
 import { MistakeNotebookView } from './components/MistakeNotebookView';
 import { BookmarksView } from './components/BookmarksView';
+import { PyqView } from './components/PyqView';
+import { ShortNotesView } from './components/ShortNotesView';
+import { RevisionHubView } from './components/RevisionHubView';
+import { AnalysisView } from './components/AnalysisView';
+import { CURATED_NCERT_FLASHCARDS } from './data/flashcards';
+import { AdminReportsView } from './components/AdminReportsView';
+import { AdminUsersView } from './components/AdminUsersView';
+import { AdminQuestionEditorModal } from './components/AdminQuestionEditorModal';
+import { ReportQuestionModal } from './components/ReportQuestionModal';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
 
 type AppView =
   | 'dashboard'
+  | 'analysis'
   | 'chapters'
+  | 'notes'
+  | 'revision'
+  | 'pyq'
   | 'builder'
   | 'mistakes'
   | 'bookmarks'
+  | 'admin-users'
+  | 'admin-reports'
   | 'practice';
 type SyncState = 'local' | 'connecting' | 'syncing' | 'synced' | 'offline' | 'error';
 
@@ -128,10 +177,15 @@ export default function App() {
     if (typeof window === 'undefined') return 'dashboard';
     const param = new URLSearchParams(window.location.search).get('view');
     if (
+      param === 'analysis' ||
       param === 'chapters' ||
+      param === 'notes' ||
+      param === 'revision' ||
+      param === 'pyq' ||
       param === 'builder' ||
       param === 'mistakes' ||
       param === 'bookmarks' ||
+      param === 'admin-reports' ||
       param === 'dashboard'
     ) {
       return param;
@@ -141,6 +195,7 @@ export default function App() {
   const [activeView, setActiveView] = useState<AppView>(initialShortcutView);
   const [previousView, setPreviousView] =
     useState<Exclude<AppView, 'practice'>>(initialShortcutView);
+  const [revisionTab, setRevisionTab] = useState<'flashcards' | 'blitz'>('flashcards');
   const [sessionConfig, setSessionConfig] = useState<PracticeSessionConfig | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showResetModal, setShowResetModal] = useState(false);
@@ -151,6 +206,14 @@ export default function App() {
   const [authName, setAuthName] = useState('');
   const [authFormError, setAuthFormError] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [reportingQuestion, setReportingQuestion] = useState<Question | null>(null);
+  const [adminReports, setAdminReports] = useState<QuestionReport[]>([]);
+  const [adminUsers, setAdminUsers] = useState<UserSignupRecord[]>([]);
+  const [overrideVersion, setOverrideVersion] = useState(0);
+  const [editingQuestionTarget, setEditingQuestionTarget] = useState<{
+    question: Question;
+    report?: QuestionReport | null;
+  } | null>(null);
 
   // Clean shortcut ?view= parameter after applying initial route
   useEffect(() => {
@@ -197,7 +260,6 @@ export default function App() {
       setProgress(latest);
     }
   }, []);
-
   const handleSyncFailure = useCallback((err: unknown) => {
     const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
     if (isQuotaExceededError(err)) {
@@ -371,6 +433,10 @@ export default function App() {
       try {
         await ensureProfileReady(authUser);
         if (cancelled) return;
+        // Guarantee /userSignups/{uid} is registered even on returning Email/Password logins or after reconnect
+        void ensureUserSignupRegistered(authUser).catch((err) => {
+          console.error('Could not register user signup record:', err);
+        });
 
         // Merge any pre-sign-in local guest progress or offline user backup seamlessly into the user's cloud account
         const localGuest = loadProgress();
@@ -428,6 +494,162 @@ export default function App() {
     };
   }, [authUser, syncRetryNonce, handleSyncFailure]);
 
+  // Reconciles local & cloud student attempts/mistakes when a live override changes a question's answer key
+  const reconcileAttemptsWithOverrides = useCallback(
+    (overridesMap: Record<string, QuestionOverride>) => {
+      const prev = progressRef.current;
+      let changed = false;
+      const nextAttempts = { ...prev.attempts };
+      const nextMistakes = { ...prev.mistakes };
+      const updatedAttemptIds: string[] = [];
+      const removedMistakeIds: string[] = [];
+
+      for (const qId of Object.keys(overridesMap)) {
+        const liveQ = QUESTION_BY_ID[qId];
+        const existingAttempt = nextAttempts[qId];
+        if (!liveQ || !existingAttempt) continue;
+
+        const nowCorrect = existingAttempt.selectedIndex === liveQ.correctIndex;
+        if (existingAttempt.isCorrect !== nowCorrect) {
+          changed = true;
+          nextAttempts[qId] = {
+            ...existingAttempt,
+            isCorrect: nowCorrect,
+            wrongCount: nowCorrect
+              ? Math.max(0, existingAttempt.wrongCount - 1)
+              : existingAttempt.wrongCount + 1,
+          };
+          updatedAttemptIds.push(qId);
+
+          // If the student's previous choice matches the newly fixed answer key and was auto-logged as a mistake, clear it
+          if (nowCorrect && nextMistakes[qId]?.source === 'auto') {
+            delete nextMistakes[qId];
+            removedMistakeIds.push(qId);
+          }
+        }
+      }
+
+      if (changed) {
+        const nextProgress: UserProgressState = {
+          ...prev,
+          attempts: nextAttempts,
+          mistakes: nextMistakes,
+        };
+        progressRef.current = nextProgress;
+        setProgress(nextProgress);
+
+        if (authUser) {
+          const uid = authUser.uid;
+          void ensureProfileReady(authUser)
+            .then(async () => {
+              await Promise.all([
+                ...updatedAttemptIds.map((id) =>
+                  upsertAttemptInCloud(uid, nextAttempts[id])
+                ),
+                ...removedMistakeIds.map((id) => deleteMistakeInCloud(uid, id)),
+              ]);
+            })
+            .catch(() => undefined);
+        }
+      }
+    },
+    [authUser]
+  );
+
+  // Real-time Admin Question Reports & User Sign-Ups listeners (exclusively active for admin sahilmahmood109@gmail.com)
+  useEffect(() => {
+    if (!authUser || !isAdminUser(authUser)) {
+      setAdminReports([]);
+      setAdminUsers([]);
+      return;
+    }
+    if (!authUser.emailVerified) {
+      setAdminReports([]);
+      setAdminUsers([]);
+      void refreshAdminVerificationIfNeeded(authUser).then((verified) => {
+        if (verified && auth.currentUser) {
+          setAuthUser(auth.currentUser);
+          setSyncRetryNonce((n) => n + 1);
+        }
+      });
+      return;
+    }
+
+    void ensureAdminRecordInCloud(authUser).catch(() => undefined);
+
+    const unsubReports = subscribeToAdminQuestionReports(
+      authUser,
+      (list) => {
+        setAdminReports(list);
+      },
+      (err) => {
+        handleSyncFailure(err);
+      }
+    );
+
+    const unsubUsers = subscribeToAdminUserSignups(
+      authUser,
+      (list) => {
+        setAdminUsers(list);
+      },
+      (err) => {
+        handleSyncFailure(err);
+      }
+    );
+
+    return () => {
+      unsubReports();
+      unsubUsers();
+    };
+  }, [authUser, authUser?.emailVerified, syncRetryNonce, handleSyncFailure]);
+
+  // Pull fresh /userSignups directly from Firestore whenever the verified admin opens Admin Users
+  useEffect(() => {
+    if (
+      activeView !== 'admin-users' ||
+      !authUser ||
+      !isAdminUser(authUser) ||
+      !authUser.emailVerified
+    ) {
+      return;
+    }
+    let cancelled = false;
+    void fetchAdminUserSignups(authUser)
+      .then((latest) => {
+        if (!cancelled) {
+          setAdminUsers(latest);
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          handleSyncFailure(err);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeView, authUser, authUser?.emailVerified, handleSyncFailure]);
+
+  // Real-time Question Overrides listener (syncs admin's live question corrections to ALL devices, including guest & signed-in students)
+  useEffect(() => {
+    const unsubOverrides = subscribeToQuestionOverrides(
+      (overridesMap) => {
+        applyQuestionOverrides(overridesMap);
+        reconcileAttemptsWithOverrides(overridesMap);
+        setOverrideVersion((v) => v + 1);
+      },
+      (err) => {
+        // Non-fatal on transient offline state; localStorage cache keeps overrides active
+        if (!isTransientNetworkError(err)) {
+          handleSyncFailure(err);
+        }
+      }
+    );
+    return () => {
+      unsubOverrides();
+    };
+  }, [syncRetryNonce, reconcileAttemptsWithOverrides, handleSyncFailure]);
+
   const runCloudWrite = useCallback(
     async (task: (user: User) => Promise<void>) => {
       if (!authUser) return;
@@ -456,6 +678,7 @@ export default function App() {
   const handleSignIn = async () => {
     setAuthBusy(true);
     try {
+      let signedInUser: User | null = null;
       if (Capacitor.isNativePlatform()) {
         if (!nativeSocialInitRef.current) {
           await SocialLogin.initialize({
@@ -479,9 +702,18 @@ export default function App() {
           throw new Error('Missing Google ID token from native sign-in.');
         }
         const credential = GoogleAuthProvider.credential(idToken);
-        await signInWithCredential(auth, credential);
+        const cred = await signInWithCredential(auth, credential);
+        signedInUser = cred.user;
       } else {
-        await signInWithPopup(auth, googleProvider);
+        const cred = await signInWithPopup(auth, googleProvider);
+        signedInUser = cred.user;
+      }
+      if (signedInUser) {
+        await syncUserSignupDirectoryRecord(signedInUser, {
+          providerHint: 'google',
+        }).catch((err) => {
+          console.error('Google signup directory sync failed:', err);
+        });
       }
       setShowAuthModal(false);
       setAuthFormError(null);
@@ -512,6 +744,7 @@ export default function App() {
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedEmail = authEmail.trim();
+    const trimmedName = authName.trim();
     if (!trimmedEmail || !authPassword) {
       setAuthFormError('Please enter both your email and password.');
       return;
@@ -525,21 +758,68 @@ export default function App() {
     try {
       if (authModalMode === 'signup') {
         const cred = await createUserWithEmailAndPassword(auth, trimmedEmail, authPassword);
-        if (authName.trim()) {
-          await updateProfile(cred.user, { displayName: authName.trim() }).catch(() => undefined);
+        if (trimmedName) {
+          await updateProfile(cred.user, { displayName: trimmedName }).catch(() => undefined);
           await cred.user.reload().catch(() => undefined);
-          if (auth.currentUser) {
-            setAuthUser(auth.currentUser);
-            await ensureUserProfile(auth.currentUser).catch(() => undefined);
-          }
         }
-        setToastMessage('Account created — cloud sync is active.');
+        if (typeof auth.authStateReady === 'function') {
+          await auth.authStateReady().catch(() => undefined);
+        }
+        const activeUser = auth.currentUser ?? cred.user;
+        await activeUser.getIdToken(true).catch(() => undefined);
+        setAuthUser(activeUser);
+
+        let registrationError: unknown = null;
+        await syncUserSignupDirectoryRecord(activeUser, {
+          providerHint: 'password',
+          displayNameOverride: trimmedName || undefined,
+        }).catch((err) => {
+          registrationError = err;
+          console.error('Email signup directory registration failed:', err);
+        });
+        await ensureUserProfile(activeUser, {
+          providerHint: 'password',
+          displayNameOverride: trimmedName || undefined,
+        }).catch((err) => {
+          console.error('Email signup profile sync failed:', err);
+        });
+
+        if (registrationError) {
+          handleSyncFailure(registrationError);
+        } else {
+          setToastMessage('Account created — cloud sync is active.');
+        }
       } else {
-        await signInWithEmailAndPassword(auth, trimmedEmail, authPassword);
-        setToastMessage('Signed in — cloud sync is active.');
+        const cred = await signInWithEmailAndPassword(auth, trimmedEmail, authPassword);
+        if (typeof auth.authStateReady === 'function') {
+          await auth.authStateReady().catch(() => undefined);
+        }
+        const activeUser = auth.currentUser ?? cred.user;
+        await activeUser.getIdToken(true).catch(() => undefined);
+        setAuthUser(activeUser);
+
+        let registrationError: unknown = null;
+        await syncUserSignupDirectoryRecord(activeUser, {
+          providerHint: 'password',
+        }).catch((err) => {
+          registrationError = err;
+          console.error('Email sign-in directory registration failed:', err);
+        });
+        await ensureUserProfile(activeUser, {
+          providerHint: 'password',
+        }).catch((err) => {
+          console.error('Email sign-in profile sync failed:', err);
+        });
+
+        if (registrationError) {
+          handleSyncFailure(registrationError);
+        } else {
+          setToastMessage('Signed in — cloud sync is active.');
+        }
       }
       setShowAuthModal(false);
       setAuthPassword('');
+      setAuthName('');
     } catch (err) {
       const code = String((err as { code?: string })?.code ?? '');
       if (code === 'auth/email-already-in-use') {
@@ -585,7 +865,10 @@ export default function App() {
   const handleSignOut = async () => {
     setAuthBusy(true);
     try {
-      await flushPendingCloudBuffers();
+      await Promise.all([
+        flushPendingCloudBuffers(),
+        waitForPendingSignupRegistrations(),
+      ]);
       await signOut(auth);
       if (Capacitor.isNativePlatform()) {
         await SocialLogin.logout({ provider: 'google' }).catch(() => undefined);
@@ -1282,6 +1565,178 @@ export default function App() {
     [resumeChapter, progress, resumeCursors]
   );
 
+  const totalPyqCount = useMemo(
+    () => ALL_QUESTIONS.filter((q) => q.section === 'pyq').length,
+    []
+  );
+
+  const isAdmin = isAdminUser(authUser);
+  const pendingAdminReportCount = useMemo(
+    () => adminReports.filter((r) => r.status === 'pending').length,
+    [adminReports]
+  );
+
+  const handleSubmitQuestionReport = useCallback(
+    async (input: SubmitQuestionReportInput) => {
+      if (!authUser) {
+        setShowAuthModal(true);
+        return;
+      }
+      await submitQuestionReportInCloud(authUser, input);
+      setToastMessage('Report sent to Admin! Thank you for suggesting the correction.');
+    },
+    [authUser]
+  );
+
+  const handleUpdateReportStatus = useCallback(
+    async (reportId: string, status: QuestionReportStatus) => {
+      try {
+        await updateQuestionReportByAdmin(reportId, { status });
+        setToastMessage(`Report marked as ${status}.`);
+      } catch (err) {
+        handleSyncFailure(err);
+      }
+    },
+    [handleSyncFailure]
+  );
+
+  const handleUpdateReportAdminNote = useCallback(
+    async (reportId: string, adminNote: string) => {
+      try {
+        await updateQuestionReportByAdmin(reportId, { adminNote });
+      } catch (err) {
+        handleSyncFailure(err);
+      }
+    },
+    [handleSyncFailure]
+  );
+
+  const handleDeleteReport = useCallback(
+    async (reportId: string) => {
+      try {
+        await deleteQuestionReportByAdmin(reportId);
+        setToastMessage('Question report deleted.');
+      } catch (err) {
+        handleSyncFailure(err);
+      }
+    },
+    [handleSyncFailure]
+  );
+
+  const handleRefreshAuthUser = useCallback(async () => {
+    if (!auth.currentUser) return;
+    await auth.currentUser.reload();
+    await auth.currentUser.getIdToken(true);
+    setAuthUser(auth.currentUser);
+    setSyncRetryNonce((n) => n + 1);
+    if (auth.currentUser.emailVerified) {
+      setToastMessage('Admin email verified! Loading admin directory...');
+    } else {
+      setToastMessage('Email not verified yet. Please click the link in your inbox first.');
+    }
+  }, []);
+
+  const handleRefreshAdminUsers = useCallback(async () => {
+    const activeUser = auth.currentUser ?? authUser;
+    if (!activeUser || !isAdminUser(activeUser)) return;
+    if (!activeUser.emailVerified) {
+      await handleRefreshAuthUser();
+      return;
+    }
+    try {
+      const latest = await fetchAdminUserSignups(activeUser);
+      setAdminUsers(latest);
+      setSyncRetryNonce((n) => n + 1);
+      setToastMessage(`Synced ${latest.length} registered user(s) from Firestore.`);
+    } catch (err) {
+      handleSyncFailure(err);
+    }
+  }, [authUser, handleRefreshAuthUser, handleSyncFailure]);
+
+  const handleSaveQuestionOverride = useCallback(
+    async (input: SaveQuestionOverrideInput, linkedReportId?: string) => {
+      if (!authUser) return;
+      const saved = await saveQuestionOverrideInCloud(authUser, input);
+      if (auth.currentUser && auth.currentUser.emailVerified && !authUser.emailVerified) {
+        setAuthUser(auth.currentUser);
+        setSyncRetryNonce((n) => n + 1);
+      }
+      const nextOverrides = {
+        ...getActiveQuestionOverrides(),
+        [saved.questionId]: saved,
+      };
+      applyQuestionOverrides(nextOverrides);
+      reconcileAttemptsWithOverrides(nextOverrides);
+      setOverrideVersion((v) => v + 1);
+
+      if (linkedReportId) {
+        await updateQuestionReportByAdmin(linkedReportId, {
+          status: 'resolved',
+        }).catch(() => undefined);
+      }
+      setToastMessage(
+        linkedReportId
+          ? 'Live question fix published online & student report marked as Resolved!'
+          : 'Live question fix published online for all students!'
+      );
+    },
+    [authUser, reconcileAttemptsWithOverrides]
+  );
+
+  const handleRevertQuestionOverride = useCallback(
+    async (questionId: string) => {
+      if (!authUser) return;
+      await deleteQuestionOverrideInCloud(authUser, questionId);
+      const next = { ...getActiveQuestionOverrides() };
+      delete next[questionId];
+      applyQuestionOverrides(next);
+      setOverrideVersion((v) => v + 1);
+      setToastMessage('Question reverted to its factory NCERT original.');
+    },
+    [authUser]
+  );
+
+  const handleQuickApplySuggestedOption = useCallback(
+    async (report: QuestionReport) => {
+      if (!authUser) return;
+      const liveQ = QUESTION_BY_ID[report.questionId];
+      if (!liveQ) {
+        setToastMessage('Could not locate question in memory.');
+        return;
+      }
+      if (
+        report.suggestedOptionIndex < 0 ||
+        report.suggestedOptionIndex >= liveQ.options.length
+      ) {
+        return;
+      }
+      try {
+        await handleSaveQuestionOverride(
+          {
+            questionId: liveQ.id,
+            chapterId: liveQ.chapterId,
+            section: liveQ.section,
+            prompt: liveQ.prompt,
+            assertion: liveQ.assertion ?? '',
+            reason: liveQ.reason ?? '',
+            options: [...liveQ.options],
+            correctIndex: report.suggestedOptionIndex,
+            ncertRef: liveQ.ncertRef ?? '',
+            explanation: liveQ.explanation ?? '',
+          },
+          report.id
+        );
+      } catch (err) {
+        setToastMessage(
+          err instanceof Error
+            ? err.message
+            : 'Could not publish question fix right now.'
+        );
+      }
+    },
+    [authUser, handleSaveQuestionOverride]
+  );
+
   const navItems: {
     id: Exclude<AppView, 'practice'>;
     label: string;
@@ -1294,10 +1749,32 @@ export default function App() {
       icon: <LayoutDashboard className="w-4 h-4" />,
     },
     {
+      id: 'analysis',
+      label: 'Analysis',
+      icon: <BarChart3 className="w-4 h-4" />,
+    },
+    {
       id: 'chapters',
       label: 'Chapters',
       icon: <BookOpen className="w-4 h-4" />,
       count: CHAPTERS.length,
+    },
+    {
+      id: 'notes',
+      label: 'Short Notes',
+      icon: <FileText className="w-4 h-4" />,
+    },
+    {
+      id: 'revision',
+      label: 'Flashcards & Blitz',
+      icon: <Zap className="w-4 h-4" />,
+      count: CURATED_NCERT_FLASHCARDS.length,
+    },
+    {
+      id: 'pyq',
+      label: 'NEET PYQs',
+      icon: <FileCheck2 className="w-4 h-4" />,
+      count: totalPyqCount,
     },
     {
       id: 'builder',
@@ -1316,19 +1793,52 @@ export default function App() {
       icon: <Bookmark className="w-4 h-4" />,
       count: progress.bookmarks.length > 0 ? progress.bookmarks.length : undefined,
     },
+    ...(isAdmin
+      ? [
+          {
+            id: 'admin-users' as const,
+            label: 'Admin Users',
+            icon: <Users className="w-4 h-4 text-emerald-500" />,
+            count: adminUsers.length > 0 ? adminUsers.length : undefined,
+          },
+          {
+            id: 'admin-reports' as const,
+            label: 'Admin Reports',
+            icon: <ShieldCheck className="w-4 h-4 text-emerald-500" />,
+            count:
+              pendingAdminReportCount > 0
+                ? pendingAdminReportCount
+                : adminReports.length > 0
+                ? adminReports.length
+                : undefined,
+          },
+        ]
+      : []),
   ];
 
   const topBarTitle =
     activeView === 'dashboard'
       ? 'Dashboard'
+      : activeView === 'analysis'
+      ? 'Performance Analysis'
       : activeView === 'chapters'
       ? 'Chapters'
+      : activeView === 'notes'
+      ? 'Short Notes (PCB)'
+      : activeView === 'revision'
+      ? 'Flashcards & 60s NCERT Blitz'
+      : activeView === 'pyq'
+      ? 'NEET PYQs (37 Years)'
       : activeView === 'builder'
       ? 'Mock Test Builder'
       : activeView === 'mistakes'
       ? 'Mistake Notebook'
       : activeView === 'bookmarks'
       ? 'Bookmarks'
+      : activeView === 'admin-users'
+      ? 'Admin · Registered Users'
+      : activeView === 'admin-reports'
+      ? 'Admin · Question Reports'
       : 'Practice Session';
 
   const userInitials = useMemo(() => {
@@ -1688,95 +2198,186 @@ export default function App() {
 
           {/* Main Workspace Container */}
           <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 py-8">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeView === 'practice' ? sessionConfig?.id ?? 'practice' : activeView}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {activeView === 'dashboard' && (
-                  <DashboardView
-                    progress={progress}
-                    resumeCursors={resumeCursors}
-                    onStartChapter={startChapterPractice}
-                    onStartMistakeDrill={() => startMistakeDrill()}
-                    onOpenView={navigateTo}
-                    onUpdateDailyGoal={handleUpdateDailyGoal}
-                  />
-                )}
+            <div>
+              {activeView === 'dashboard' && (
+                <DashboardView
+                  progress={progress}
+                  resumeCursors={resumeCursors}
+                  isAdmin={isAdmin}
+                  authUser={authUser}
+                  onStartChapter={startChapterPractice}
+                  onStartMistakeDrill={() => startMistakeDrill()}
+                  onOpenView={navigateTo}
+                  onOpenRevisionHub={(tab) => {
+                    setRevisionTab(tab);
+                    navigateTo('revision');
+                  }}
+                  onRecordAttempt={handleRecordAttempt}
+                  onUpdateDailyGoal={handleUpdateDailyGoal}
+                  onNotify={(msg) => setToastMessage(msg)}
+                />
+              )}
 
-                {activeView === 'chapters' && (
-                  <ChaptersView
-                    progress={progress}
-                    resumeCursors={resumeCursors}
-                    onStartChapter={startChapterPractice}
-                  />
-                )}
+              {activeView === 'analysis' && (
+                <AnalysisView
+                  progress={progress}
+                  onStartChapter={startChapterPractice}
+                  onStartMistakeDrill={() => startMistakeDrill()}
+                  onUpdateDailyGoal={handleUpdateDailyGoal}
+                />
+              )}
 
-                {activeView === 'builder' && (
-                  <MockTestBuilderView
-                    progress={progress}
-                    onStartCustomMock={startCustomMock}
-                  />
-                )}
+              {activeView === 'chapters' && (
+                <ChaptersView
+                  progress={progress}
+                  resumeCursors={resumeCursors}
+                  onStartChapter={startChapterPractice}
+                />
+              )}
 
-                {activeView === 'mistakes' && (
-                  <MistakeNotebookView
-                    progress={progress}
-                    onStartMistakeDrill={startMistakeDrill}
-                    onUpdateMistakeStatus={handleUpdateMistakeStatus}
-                    onRemoveMistake={handleRemoveMistake}
-                    onToggleBookmark={handleToggleBookmark}
-                    onUpdateNote={handleUpdateNote}
-                    onBrowseChapters={() => navigateTo('chapters')}
-                  />
-                )}
+              {activeView === 'notes' && (
+                <ShortNotesView
+                  isAdmin={isAdmin}
+                  authUser={authUser}
+                  onStartChapter={startChapterPractice}
+                  onNotify={(msg) => setToastMessage(msg)}
+                />
+              )}
 
-                {activeView === 'bookmarks' && (
-                  <BookmarksView
-                    progress={progress}
-                    onStartBookmarkDrill={startBookmarkDrill}
-                    onToggleBookmark={handleToggleBookmark}
-                    onToggleMistake={handleToggleMistake}
-                    onUpdateNote={handleUpdateNote}
-                    onBrowseChapters={() => navigateTo('chapters')}
-                  />
-                )}
+              {activeView === 'revision' && (
+                <RevisionHubView
+                  progress={progress}
+                  initialTab={revisionTab}
+                  onStartChapter={startChapterPractice}
+                  onRecordAttempt={handleRecordAttempt}
+                  onNotify={(msg) => setToastMessage(msg)}
+                />
+              )}
 
-                {activeView === 'practice' && sessionConfig && (
-                  <PracticeSessionView
-                    key={sessionConfig.id}
-                    config={sessionConfig}
-                    progress={progress}
-                    resumeScopeKey={resumeScopeKey}
-                    onExit={() => navigateTo(previousView)}
-                    onRecordAttempt={handleRecordAttempt}
-                    onRecordBatchAttempts={handleRecordBatchAttempts}
-                    onVisitQuestion={handleVisitQuestion}
-                    onToggleBookmark={handleToggleBookmark}
-                    onToggleMistake={handleToggleMistake}
-                    onUpdateNote={handleUpdateNote}
-                    onSaveSession={handleSaveSession}
-                    onSwitchMode={(newMode) =>
-                      setSessionConfig((prev) =>
-                        prev
-                          ? {
-                              ...prev,
-                              id: `${prev.source}-${newMode}-${Date.now()}`,
-                              mode: newMode,
-                              resumeFromLast: newMode === 'study',
-                              timeLimitSec:
-                                newMode === 'test' ? prev.timeLimitSec : undefined,
-                            }
-                          : prev
-                      )
-                    }
-                  />
-                )}
-              </motion.div>
-            </AnimatePresence>
+              {activeView === 'pyq' && (
+                <PyqView
+                  progress={progress}
+                  resumeCursors={resumeCursors}
+                  onStartChapter={startChapterPractice}
+                  onStartCustomMock={startCustomMock}
+                />
+              )}
+
+              {activeView === 'builder' && (
+                <MockTestBuilderView
+                  progress={progress}
+                  onStartCustomMock={startCustomMock}
+                />
+              )}
+
+              {activeView === 'mistakes' && (
+                <MistakeNotebookView
+                  progress={progress}
+                  overrideVersion={overrideVersion}
+                  onStartMistakeDrill={startMistakeDrill}
+                  onUpdateMistakeStatus={handleUpdateMistakeStatus}
+                  onRemoveMistake={handleRemoveMistake}
+                  onToggleBookmark={handleToggleBookmark}
+                  onUpdateNote={handleUpdateNote}
+                  onBrowseChapters={() => navigateTo('chapters')}
+                  onReportQuestion={(q) => setReportingQuestion(q)}
+                  onAdminEditQuestion={
+                    isAdmin
+                      ? (q) => setEditingQuestionTarget({ question: q })
+                      : undefined
+                  }
+                />
+              )}
+
+              {activeView === 'bookmarks' && (
+                <BookmarksView
+                  progress={progress}
+                  overrideVersion={overrideVersion}
+                  onStartBookmarkDrill={startBookmarkDrill}
+                  onToggleBookmark={handleToggleBookmark}
+                  onToggleMistake={handleToggleMistake}
+                  onUpdateNote={handleUpdateNote}
+                  onBrowseChapters={() => navigateTo('chapters')}
+                  onReportQuestion={(q) => setReportingQuestion(q)}
+                  onAdminEditQuestion={
+                    isAdmin
+                      ? (q) => setEditingQuestionTarget({ question: q })
+                      : undefined
+                  }
+                />
+              )}
+
+              {activeView === 'admin-users' && (
+                <AdminUsersView
+                  authUser={authUser}
+                  users={adminUsers}
+                  reports={adminReports}
+                  onRefreshUsers={handleRefreshAdminUsers}
+                  onRefreshAuthUser={handleRefreshAuthUser}
+                  onNotify={(msg) => setToastMessage(msg)}
+                />
+              )}
+
+              {activeView === 'admin-reports' && (
+                <AdminReportsView
+                  authUser={authUser}
+                  reports={adminReports}
+                  overrideVersion={overrideVersion}
+                  onUpdateStatus={handleUpdateReportStatus}
+                  onUpdateAdminNote={handleUpdateReportAdminNote}
+                  onDeleteReport={handleDeleteReport}
+                  onEditQuestion={(q, rep) =>
+                    setEditingQuestionTarget({ question: q, report: rep })
+                  }
+                  onQuickApplySuggestedOption={handleQuickApplySuggestedOption}
+                  onOpenQuestionInPractice={(chId, sec, qId) =>
+                    startChapterPractice(chId, 'study', sec, {
+                      resumeQuestionId: qId,
+                    })
+                  }
+                  onRefreshAuthUser={handleRefreshAuthUser}
+                  onNotify={(msg) => setToastMessage(msg)}
+                />
+              )}
+
+              {activeView === 'practice' && sessionConfig && (
+                <PracticeSessionView
+                  key={sessionConfig.id}
+                  config={sessionConfig}
+                  progress={progress}
+                  resumeScopeKey={resumeScopeKey}
+                  overrideVersion={overrideVersion}
+                  onExit={() => navigateTo(previousView)}
+                  onRecordAttempt={handleRecordAttempt}
+                  onRecordBatchAttempts={handleRecordBatchAttempts}
+                  onVisitQuestion={handleVisitQuestion}
+                  onToggleBookmark={handleToggleBookmark}
+                  onToggleMistake={handleToggleMistake}
+                  onUpdateNote={handleUpdateNote}
+                  onSaveSession={handleSaveSession}
+                  onReportQuestion={(q) => setReportingQuestion(q)}
+                  onAdminEditQuestion={
+                    isAdmin
+                      ? (q) => setEditingQuestionTarget({ question: q })
+                      : undefined
+                  }
+                  onSwitchMode={(newMode) =>
+                    setSessionConfig((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            id: `${prev.source}-${newMode}-${Date.now()}`,
+                            mode: newMode,
+                            resumeFromLast: newMode === 'study',
+                            timeLimitSec:
+                              newMode === 'test' ? prev.timeLimitSec : undefined,
+                          }
+                        : prev
+                    )
+                  }
+                />
+              )}
+            </div>
           </main>
 
           {/* Website Footer */}
@@ -1792,6 +2393,29 @@ export default function App() {
             </span>
           </motion.footer>
         </div>
+
+        {/* Question Error Report & Suggestion Modal */}
+        <ReportQuestionModal
+          question={reportingQuestion}
+          authUser={authUser}
+          onClose={() => setReportingQuestion(null)}
+          onRequestSignIn={() => {
+            setAuthFormError(null);
+            setShowAuthModal(true);
+          }}
+          onSubmitReport={handleSubmitQuestionReport}
+        />
+
+        {/* Admin Live Question Editor Modal */}
+        <AdminQuestionEditorModal
+          question={editingQuestionTarget?.question ?? null}
+          report={editingQuestionTarget?.report ?? null}
+          authUser={authUser}
+          onRefreshAuthUser={handleRefreshAuthUser}
+          onClose={() => setEditingQuestionTarget(null)}
+          onSaveOverride={handleSaveQuestionOverride}
+          onRevertOverride={handleRevertQuestionOverride}
+        />
 
         {/* Offline Mode Indicator */}
         <OfflineIndicator />

@@ -76,3 +76,28 @@ export function mcq(
     diagramKey,
   };
 }
+
+export function pyq(
+  chapterId: string,
+  number: number,
+  prompt: string,
+  options: [string, string, string, string],
+  answerNumber: 1 | 2 | 3 | 4,
+  examYearAndTopic: string,
+  explanation: string,
+  diagramKey?: string
+): Question {
+  return {
+    id: `${chapterId}-pyq-${number}`,
+    chapterId,
+    section: 'pyq',
+    number,
+    prompt,
+    options,
+    correctIndex: answerNumber - 1,
+    ncertRef: examYearAndTopic,
+    explanation,
+    diagramKey,
+  };
+}
+

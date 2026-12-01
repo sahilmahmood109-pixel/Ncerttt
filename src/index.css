@@ -48,3 +48,31 @@
 .dark ::-webkit-scrollbar-thumb:hover {
   background: #3f3f46;
 }
+
+.flashcard-scene {
+  perspective: 1400px;
+}
+
+.flashcard-inner {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-front {
+  transform: rotateY(0deg) translateZ(0.5px);
+}
+
+.flashcard-back {
+  transform: rotateY(180deg) translateZ(0.5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-inner {
+    transition-duration: 0.01ms !important;
+  }
+}

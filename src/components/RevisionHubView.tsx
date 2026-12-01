@@ -1,0 +1,1311 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'motion/react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  Flame,
+  Layers,
+  Play,
+  RotateCcw,
+  RotateCw,
+  Shuffle,
+  Trophy,
+  XCircle,
+  Zap,
+} from 'lucide-react';
+import { ALL_QUESTIONS, CHAPTER_BY_ID } from '../data';
+import {
+  CURATED_NCERT_FLASHCARDS,
+  FlashcardDeckSubject,
+  FlashcardItem,
+  buildPersonalFlashcards,
+} from '../data/flashcards';
+import {
+  ClassLevel,
+  Question,
+  SUBJECT_LABELS,
+  SectionType,
+  SubjectId,
+  UserProgressState,
+} from '../types/ncert';
+
+interface RevisionHubViewProps {
+  progress: UserProgressState;
+  initialTab?: 'flashcards' | 'blitz';
+  onStartChapter: (
+    chapterId: string,
+    mode: 'study' | 'test',
+    section?: SectionType | 'all',
+    options?: { startFromBeginning?: boolean; resumeQuestionId?: string }
+  ) => void;
+  onRecordAttempt?: (question: Question, selectedIndex: number) => void;
+  onNotify?: (message: string) => void;
+}
+
+interface RevisionLocalState {
+  masteredCardIds: string[];
+  reviewCardIds: string[];
+  blitzHighScore: number;
+  blitzBestStreak: number;
+  blitzGamesPlayed: number;
+}
+
+const REVISION_STORAGE_KEY = 'knowyourncert_revision_hub_v1';
+
+interface FlashcardTheme {
+  frontSurface: string;
+  frontBand: string;
+  backSurface: string;
+  backBand: string;
+  accentText: string;
+  progressFill: string;
+  divider: string;
+  formulaBox: string;
+}
+
+const FLASHCARD_SUBJECT_THEMES: Record<SubjectId, FlashcardTheme> = {
+  physics: {
+    frontSurface:
+      'bg-gradient-to-br from-[#F0F9FF] via-[#E8F4FE] to-[#E0F2FE] dark:from-[#0C192A] dark:via-[#0F2035] dark:to-[#11243C] border-sky-200 dark:border-sky-500/35 hover:border-sky-300 dark:hover:border-sky-400/50',
+    frontBand: 'bg-[#E6F4FE] dark:bg-[#0A1524]',
+    backSurface:
+      'bg-gradient-to-br from-[#ECFDF5] via-[#E6FAF3] to-[#DFF7EE] dark:from-[#0B211C] dark:via-[#0E2620] dark:to-[#102B24] border-emerald-200 dark:border-emerald-500/35',
+    backBand: 'bg-[#E2F8EE] dark:bg-[#091B17]',
+    accentText: 'text-sky-700 dark:text-sky-300',
+    progressFill: 'bg-sky-500 dark:bg-sky-400',
+    divider: 'border-sky-200 dark:border-sky-500/25',
+    formulaBox:
+      'border-emerald-200 dark:border-emerald-500/30 bg-white dark:bg-[#091815]',
+  },
+  chemistry: {
+    frontSurface:
+      'bg-gradient-to-br from-[#FFFBEB] via-[#FEF6D8] to-[#FEF0C3] dark:from-[#21180C] dark:via-[#281C0E] dark:to-[#2D2010] border-amber-200 dark:border-amber-500/35 hover:border-amber-300 dark:hover:border-amber-400/50',
+    frontBand: 'bg-[#FEF3C7] dark:bg-[#1B1309]',
+    backSurface:
+      'bg-gradient-to-br from-[#ECFDF5] via-[#E6FAF3] to-[#DFF7EE] dark:from-[#0B211C] dark:via-[#0E2620] dark:to-[#102B24] border-emerald-200 dark:border-emerald-500/35',
+    backBand: 'bg-[#E2F8EE] dark:bg-[#091B17]',
+    accentText: 'text-amber-700 dark:text-amber-300',
+    progressFill: 'bg-amber-500 dark:bg-amber-400',
+    divider: 'border-amber-200 dark:border-amber-500/25',
+    formulaBox:
+      'border-emerald-200 dark:border-emerald-500/30 bg-white dark:bg-[#091815]',
+  },
+  botany: {
+    frontSurface:
+      'bg-gradient-to-br from-[#ECFDF5] via-[#E3FAEF] to-[#D8F6E8] dark:from-[#0A1F18] dark:via-[#0E261E] dark:to-[#112C23] border-emerald-200 dark:border-emerald-500/35 hover:border-emerald-300 dark:hover:border-emerald-400/50',
+    frontBand: 'bg-[#DCF7EA] dark:bg-[#081913]',
+    backSurface:
+      'bg-gradient-to-br from-[#F0FDFA] via-[#E6FAF7] to-[#DAF6F2] dark:from-[#0A2221] dark:via-[#0D2826] dark:to-[#0F2D2B] border-teal-200 dark:border-teal-500/35',
+    backBand: 'bg-[#DFF8F4] dark:bg-[#081B1A]',
+    accentText: 'text-emerald-700 dark:text-emerald-300',
+    progressFill: 'bg-emerald-500 dark:bg-emerald-400',
+    divider: 'border-emerald-200 dark:border-emerald-500/25',
+    formulaBox:
+      'border-teal-200 dark:border-teal-500/30 bg-white dark:bg-[#081A18]',
+  },
+  zoology: {
+    frontSurface:
+      'bg-gradient-to-br from-[#FFF1F2] via-[#FFE9EC] to-[#FFE0E5] dark:from-[#241016] dark:via-[#2B131B] dark:to-[#31161F] border-rose-200 dark:border-rose-500/35 hover:border-rose-300 dark:hover:border-rose-400/50',
+    frontBand: 'bg-[#FFE4E8] dark:bg-[#1D0C12]',
+    backSurface:
+      'bg-gradient-to-br from-[#ECFDF5] via-[#E6FAF3] to-[#DFF7EE] dark:from-[#0B211C] dark:via-[#0E2620] dark:to-[#102B24] border-emerald-200 dark:border-emerald-500/35',
+    backBand: 'bg-[#E2F8EE] dark:bg-[#091B17]',
+    accentText: 'text-rose-700 dark:text-rose-300',
+    progressFill: 'bg-rose-500 dark:bg-rose-400',
+    divider: 'border-rose-200 dark:border-rose-500/25',
+    formulaBox:
+      'border-emerald-200 dark:border-emerald-500/30 bg-white dark:bg-[#091815]',
+  },
+};
+
+function loadRevisionLocalState(): RevisionLocalState {
+  if (typeof window === 'undefined') {
+    return {
+      masteredCardIds: [],
+      reviewCardIds: [],
+      blitzHighScore: 0,
+      blitzBestStreak: 0,
+      blitzGamesPlayed: 0,
+    };
+  }
+  try {
+    const raw = window.localStorage.getItem(REVISION_STORAGE_KEY);
+    if (!raw) {
+      return {
+        masteredCardIds: [],
+        reviewCardIds: [],
+        blitzHighScore: 0,
+        blitzBestStreak: 0,
+        blitzGamesPlayed: 0,
+      };
+    }
+    const parsed = JSON.parse(raw) as Partial<RevisionLocalState>;
+    return {
+      masteredCardIds: Array.isArray(parsed.masteredCardIds)
+        ? parsed.masteredCardIds
+        : [],
+      reviewCardIds: Array.isArray(parsed.reviewCardIds)
+        ? parsed.reviewCardIds
+        : [],
+      blitzHighScore:
+        typeof parsed.blitzHighScore === 'number' ? parsed.blitzHighScore : 0,
+      blitzBestStreak:
+        typeof parsed.blitzBestStreak === 'number' ? parsed.blitzBestStreak : 0,
+      blitzGamesPlayed:
+        typeof parsed.blitzGamesPlayed === 'number' ? parsed.blitzGamesPlayed : 0,
+    };
+  } catch {
+    return {
+      masteredCardIds: [],
+      reviewCardIds: [],
+      blitzHighScore: 0,
+      blitzBestStreak: 0,
+      blitzGamesPlayed: 0,
+    };
+  }
+}
+
+export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
+  ({
+    progress,
+    initialTab = 'flashcards',
+    onStartChapter,
+    onRecordAttempt,
+    onNotify,
+  }) => {
+    const [activeMode, setActiveMode] = useState<'flashcards' | 'blitz'>(
+      initialTab
+    );
+    const [revState, setRevState] = useState<RevisionLocalState>(() =>
+      loadRevisionLocalState()
+    );
+
+    useEffect(() => {
+      setActiveMode(initialTab);
+    }, [initialTab]);
+
+    useEffect(() => {
+      try {
+        window.localStorage.setItem(
+          REVISION_STORAGE_KEY,
+          JSON.stringify(revState)
+        );
+      } catch {
+        // ignore quota errors
+      }
+    }, [revState]);
+
+    // =========================================================================
+    // MODE 1: FLASHCARDS STATE & DECK ENGINE
+    // =========================================================================
+    const [deckSubject, setDeckSubject] = useState<'all' | FlashcardDeckSubject>(
+      'all'
+    );
+    const [deckClass, setDeckClass] = useState<'all' | ClassLevel>('all');
+    const [statusFilter, setStatusFilter] = useState<
+      'all' | 'review' | 'mastered'
+    >('all');
+    const [cardIndex, setCardIndex] = useState(0);
+    const [isFlipped, setIsFlipped] = useState(false);
+    const [shuffleSeed, setShuffleSeed] = useState(0);
+
+    const { mistakeCards, bookmarkCards } = useMemo(
+      () => buildPersonalFlashcards(progress),
+      [progress.mistakes, progress.bookmarks, progress.notes]
+    );
+
+    const allFlashcards = useMemo(() => {
+      return [...CURATED_NCERT_FLASHCARDS, ...mistakeCards, ...bookmarkCards];
+    }, [mistakeCards, bookmarkCards]);
+
+    const masteredSet = useMemo(
+      () => new Set(revState.masteredCardIds),
+      [revState.masteredCardIds]
+    );
+    const reviewSet = useMemo(
+      () => new Set(revState.reviewCardIds),
+      [revState.reviewCardIds]
+    );
+
+    const filteredCards = useMemo(() => {
+      let base: FlashcardItem[];
+      if (deckSubject === 'mistakes') {
+        base = mistakeCards;
+      } else if (deckSubject === 'bookmarks') {
+        base = bookmarkCards;
+      } else if (deckSubject === 'all') {
+        base = allFlashcards;
+      } else {
+        base = CURATED_NCERT_FLASHCARDS.filter((c) => c.subject === deckSubject);
+      }
+
+      const byClassAndStatus = base.filter((card) => {
+        if (deckClass !== 'all' && card.classLevel !== deckClass) return false;
+        if (statusFilter === 'mastered' && !masteredSet.has(card.id))
+          return false;
+        if (statusFilter === 'review' && masteredSet.has(card.id)) return false;
+        return true;
+      });
+
+      if (shuffleSeed === 0) return byClassAndStatus;
+      const copy = [...byClassAndStatus];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = (i * 17 + shuffleSeed * 31) % (i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }, [
+      deckSubject,
+      deckClass,
+      statusFilter,
+      mistakeCards,
+      bookmarkCards,
+      allFlashcards,
+      masteredSet,
+      shuffleSeed,
+    ]);
+
+    useEffect(() => {
+      setCardIndex(0);
+      setIsFlipped(false);
+    }, [deckSubject, deckClass, statusFilter, shuffleSeed]);
+
+    const currentCard =
+      filteredCards.length > 0
+        ? filteredCards[Math.min(cardIndex, filteredCards.length - 1)]
+        : null;
+
+    const handleMarkCard = useCallback(
+      (cardId: string, outcome: 'mastered' | 'review') => {
+        setRevState((prev) => {
+          const nextMastered = new Set(prev.masteredCardIds);
+          const nextReview = new Set(prev.reviewCardIds);
+          if (outcome === 'mastered') {
+            nextMastered.add(cardId);
+            nextReview.delete(cardId);
+          } else {
+            nextReview.add(cardId);
+            nextMastered.delete(cardId);
+          }
+          return {
+            ...prev,
+            masteredCardIds: Array.from(nextMastered),
+            reviewCardIds: Array.from(nextReview),
+          };
+        });
+        setIsFlipped(false);
+        if (filteredCards.length > 1) {
+          setCardIndex((prev) => (prev + 1) % filteredCards.length);
+        }
+      },
+      [filteredCards.length]
+    );
+
+    // =========================================================================
+    // MODE 2: 60-SECOND RAPID FIRE NCERT BLITZ ENGINE
+    // =========================================================================
+    const [blitzSubject, setBlitzSubject] = useState<'all' | SubjectId>('all');
+    const [blitzState, setBlitzState] = useState<'idle' | 'running' | 'finished'>(
+      'idle'
+    );
+    const [timeLeftSec, setTimeLeftSec] = useState(60);
+    const [blitzDeck, setBlitzDeck] = useState<Question[]>([]);
+    const [blitzIndex, setBlitzIndex] = useState(0);
+    const [blitzScore, setBlitzScore] = useState(0);
+    const [blitzCorrect, setBlitzCorrect] = useState(0);
+    const [blitzWrong, setBlitzWrong] = useState(0);
+    const [blitzStreak, setBlitzStreak] = useState(0);
+    const [blitzMaxStreak, setBlitzMaxStreak] = useState(0);
+    const [lastAnswerFeedback, setLastAnswerFeedback] = useState<{
+      isCorrect: boolean;
+      correctOption: string;
+    } | null>(null);
+    const [missedBlitzQuestions, setMissedBlitzQuestions] = useState<
+      { question: Question; selectedIndex: number }[]
+    >([]);
+
+    const blitzPool = useMemo(() => {
+      // Prioritize crisp NCERT Liners (True/False & 1-liners) and concise MCQs for 60s Rapid Fire
+      return ALL_QUESTIONS.filter((q) => {
+        const ch = CHAPTER_BY_ID[q.chapterId];
+        if (blitzSubject !== 'all' && ch?.subject !== blitzSubject) return false;
+        return q.section === 'liners' || (q.section === 'mcq' && q.prompt.length <= 165);
+      });
+    }, [blitzSubject]);
+
+    const startBlitzGame = useCallback(() => {
+      const pool = blitzPool.length > 0 ? [...blitzPool] : [...ALL_QUESTIONS];
+      // Fisher-Yates shuffle
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      setBlitzDeck(pool.slice(0, 80));
+      setBlitzIndex(0);
+      setBlitzScore(0);
+      setBlitzCorrect(0);
+      setBlitzWrong(0);
+      setBlitzStreak(0);
+      setBlitzMaxStreak(0);
+      setLastAnswerFeedback(null);
+      setMissedBlitzQuestions([]);
+      setTimeLeftSec(60);
+      setBlitzState('running');
+    }, [blitzPool]);
+
+    const finishBlitzRef = useRef<() => void>(() => undefined);
+    finishBlitzRef.current = () => {
+      setBlitzState('finished');
+      setRevState((prev) => {
+        const isNewHigh = blitzScore > prev.blitzHighScore;
+        if (isNewHigh && blitzScore > 0) {
+          onNotify?.(`New 60s Rapid Fire Personal Best: +${blitzScore} pts!`);
+        }
+        return {
+          ...prev,
+          blitzHighScore: Math.max(prev.blitzHighScore, blitzScore),
+          blitzBestStreak: Math.max(prev.blitzBestStreak, blitzMaxStreak),
+          blitzGamesPlayed: prev.blitzGamesPlayed + 1,
+        };
+      });
+    };
+
+    useEffect(() => {
+      if (blitzState !== 'running') return;
+      const timer = window.setInterval(() => {
+        setTimeLeftSec((prev) => {
+          if (prev <= 1) {
+            window.clearInterval(timer);
+            window.setTimeout(() => finishBlitzRef.current(), 0);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+      return () => window.clearInterval(timer);
+    }, [blitzState]);
+
+    const currentBlitzQuestion =
+      blitzState === 'running' && blitzDeck.length > 0
+        ? blitzDeck[blitzIndex % blitzDeck.length]
+        : null;
+
+    const handleBlitzAnswer = useCallback(
+      (selectedIndex: number) => {
+        if (blitzState !== 'running' || !currentBlitzQuestion) return;
+        if (selectedIndex < 0 || selectedIndex >= currentBlitzQuestion.options.length) {
+          return;
+        }
+
+        const isCorrect = selectedIndex === currentBlitzQuestion.correctIndex;
+        const delta = isCorrect ? 4 : -1;
+        const nextStreak = isCorrect ? blitzStreak + 1 : 0;
+
+        setBlitzScore((s) => s + delta);
+        if (isCorrect) {
+          setBlitzCorrect((c) => c + 1);
+        } else {
+          setBlitzWrong((w) => w + 1);
+          setMissedBlitzQuestions((prev) => [
+            ...prev,
+            { question: currentBlitzQuestion, selectedIndex },
+          ]);
+        }
+        setBlitzStreak(nextStreak);
+        setBlitzMaxStreak((m) => Math.max(m, nextStreak));
+        setLastAnswerFeedback({
+          isCorrect,
+          correctOption:
+            currentBlitzQuestion.options[currentBlitzQuestion.correctIndex] ?? '',
+        });
+
+        onRecordAttempt?.(currentBlitzQuestion, selectedIndex);
+        setBlitzIndex((idx) => idx + 1);
+      },
+      [blitzState, currentBlitzQuestion, blitzStreak, onRecordAttempt]
+    );
+
+    // Keyboard Shortcuts for Flashcards & Blitz
+    useEffect(() => {
+      const onKeyDown = (e: KeyboardEvent) => {
+        const target = e.target as HTMLElement | null;
+        if (
+          target &&
+          (target.tagName === 'INPUT' ||
+            target.tagName === 'TEXTAREA' ||
+            target.tagName === 'SELECT')
+        ) {
+          return;
+        }
+
+        if (activeMode === 'flashcards' && currentCard) {
+          if (e.code === 'Space') {
+            e.preventDefault();
+            setIsFlipped((f) => !f);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            setIsFlipped(false);
+            setCardIndex((prev) => (prev + 1) % filteredCards.length);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            setIsFlipped(false);
+            setCardIndex(
+              (prev) => (prev - 1 + filteredCards.length) % filteredCards.length
+            );
+          } else if (e.key.toLowerCase() === 'm') {
+            e.preventDefault();
+            handleMarkCard(currentCard.id, 'mastered');
+          } else if (e.key.toLowerCase() === 'r') {
+            e.preventDefault();
+            handleMarkCard(currentCard.id, 'review');
+          }
+        } else if (activeMode === 'blitz' && blitzState === 'running' && currentBlitzQuestion) {
+          if (['1', '2', '3', '4'].includes(e.key)) {
+            const idx = Number(e.key) - 1;
+            if (idx < currentBlitzQuestion.options.length) {
+              e.preventDefault();
+              handleBlitzAnswer(idx);
+            }
+          }
+        }
+      };
+
+      window.addEventListener('keydown', onKeyDown);
+      return () => window.removeEventListener('keydown', onKeyDown);
+    }, [
+      activeMode,
+      currentCard,
+      filteredCards.length,
+      handleMarkCard,
+      blitzState,
+      currentBlitzQuestion,
+      handleBlitzAnswer,
+    ]);
+
+    return (
+      <div className="space-y-6">
+        {/* Top Header & Mode Switcher */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              Active Recall Decks · Personal Mistake Cards · 60-Second Rapid Fire
+            </p>
+            <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+              Flashcards &amp; 60s NCERT Blitz
+            </h1>
+          </div>
+
+          {/* Segmented Mode Control */}
+          <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 self-start md:self-auto">
+            <button
+              type="button"
+              onClick={() => setActiveMode('flashcards')}
+              className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                activeMode === 'flashcards'
+                  ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+              }`}
+            >
+              <Layers className="w-3.5 h-3.5" />
+              <span>NCERT Flashcards ({allFlashcards.length})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveMode('blitz')}
+              className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                activeMode === 'blitz'
+                  ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+              }`}
+            >
+              <Zap className="w-3.5 h-3.5 text-amber-500" />
+              <span>60s Rapid Fire Blitz</span>
+            </button>
+          </div>
+        </div>
+
+        {/* =====================================================================
+            MODE 1: NCERT FACT & FORMULA FLASHCARDS
+            ===================================================================== */}
+        {activeMode === 'flashcards' && (
+          <div className="space-y-5">
+            {/* Deck Filter Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+                {(
+                  [
+                    ['all', `All Cards (${allFlashcards.length})`],
+                    ['chemistry', 'Chemistry'],
+                    ['physics', 'Physics'],
+                    ['botany', 'Botany'],
+                    ['zoology', 'Zoology'],
+                    ['mistakes', `My Mistakes (${mistakeCards.length})`],
+                    ['bookmarks', `Bookmarks (${bookmarkCards.length})`],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setDeckSubject(key)}
+                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                      deckSubject === key
+                        ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+                  {(['all', 'Class XI', 'Class XII'] as const).map((lvl) => (
+                    <button
+                      key={lvl}
+                      type="button"
+                      onClick={() => setDeckClass(lvl)}
+                      className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                        deckClass === lvl
+                          ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                          : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                      }`}
+                    >
+                      {lvl === 'all' ? 'All Classes' : lvl}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+                  {(
+                    [
+                      ['all', 'All'],
+                      ['review', 'Unmastered'],
+                      ['mastered', 'Mastered'],
+                    ] as const
+                  ).map(([st, label]) => (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() => setStatusFilter(st)}
+                      className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                        statusFilter === st
+                          ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                          : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Two-Zone Sandbox Layout (65% Interactive Flashcard Stage, 35% Control & Mastery Deck) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* Left Zone: Interactive Flashcard Stage */}
+              <div className="lg:col-span-8 space-y-4">
+                {!currentCard ? (
+                  <div className="p-12 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] text-center space-y-3">
+                    <Layers className="w-7 h-7 mx-auto text-zinc-400" />
+                    <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                      No flashcards in this filter
+                    </h2>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto">
+                      {deckSubject === 'mistakes'
+                        ? 'Your active Mistake Notebook is currently clear! Practice any chapter to auto-build personal mistake flashcards.'
+                        : deckSubject === 'bookmarks'
+                        ? 'Bookmark any NCERT question during practice to automatically add it to your Bookmarked Flashcards deck.'
+                        : 'Try switching the class or mastery status filter above.'}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDeckSubject('all');
+                        setDeckClass('all');
+                        setStatusFilter('all');
+                      }}
+                      className="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                    >
+                      Reset Deck Filters
+                    </button>
+                  </div>
+                ) : (
+                  (() => {
+                    const cardTheme =
+                      FLASHCARD_SUBJECT_THEMES[currentCard.subject] ??
+                      FLASHCARD_SUBJECT_THEMES.botany;
+                    const clampedCardPosition = Math.min(
+                      cardIndex + 1,
+                      filteredCards.length
+                    );
+                    const deckPct =
+                      filteredCards.length > 0
+                        ? Math.round(
+                            (clampedCardPosition / filteredCards.length) * 100
+                          )
+                        : 0;
+
+                    return (
+                      <div className="p-4 sm:p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] shadow-xs space-y-5">
+                        {/* Framed Deck Box Top Header + Progress Rail */}
+                        <div className="space-y-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                              <span className={`font-semibold ${cardTheme.accentText}`}>
+                                {SUBJECT_LABELS[currentCard.subject]}
+                              </span>
+                              <span aria-hidden="true">·</span>
+                              <span>{currentCard.classLevel}</span>
+                              <span aria-hidden="true">·</span>
+                              <span>Ch. {currentCard.chapterCode}</span>
+                              <span aria-hidden="true">·</span>
+                              <span className="text-zinc-800 dark:text-zinc-200 font-medium">
+                                {currentCard.category}
+                              </span>
+                            </div>
+
+                            <div className="tabular-nums flex items-center gap-2">
+                              <span>
+                                Card {clampedCardPosition} / {filteredCards.length}
+                              </span>
+                              {masteredSet.has(currentCard.id) && (
+                                <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+                                  · Mastered
+                                </span>
+                              )}
+                              {reviewSet.has(currentCard.id) && (
+                                <span className="text-amber-600 dark:text-amber-400 font-medium">
+                                  · Needs Review
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="h-1.5 w-full rounded-full bg-zinc-100 dark:bg-zinc-800/90 overflow-hidden">
+                            <div
+                              className={`h-full rounded-full transition-all duration-300 ${cardTheme.progressFill}`}
+                              style={{ width: `${deckPct}%` }}
+                            />
+                          </div>
+                        </div>
+
+                        {/* Single Crisp 3D Flip Card Stage (zero ghost/bleed layers) */}
+                        <motion.div
+                          key={currentCard.id}
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                          className="flashcard-scene"
+                        >
+                          <motion.div
+                            onClick={() => setIsFlipped((f) => !f)}
+                            role="button"
+                            tabIndex={0}
+                            aria-pressed={isFlipped}
+                            aria-label={
+                              isFlipped
+                                ? 'Flashcard answer revealed. Press Space or click to flip back to question.'
+                                : 'Flashcard question. Press Space or click to flip and reveal answer.'
+                            }
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                e.preventDefault();
+                                setIsFlipped((f) => !f);
+                              }
+                            }}
+                            animate={{ rotateY: isFlipped ? 180 : 0 }}
+                            transition={{
+                              duration: 0.5,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                            className="flashcard-inner grid cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-500 rounded-xl"
+                          >
+                            {/* FRONT FACE: QUESTION / PROMPT */}
+                            <div
+                              className={`flashcard-face flashcard-front col-start-1 row-start-1 min-h-[340px] sm:min-h-[370px] rounded-xl border overflow-hidden shadow-xs transition-colors flex flex-col justify-between ${cardTheme.frontSurface} ${
+                                isFlipped ? 'pointer-events-none' : ''
+                              }`}
+                            >
+                              {/* Aligned Full-Width Header Strip */}
+                              <div
+                                className={`px-5 sm:px-7 py-3.5 border-b flex items-center justify-between gap-2 text-xs font-mono ${cardTheme.frontBand} ${cardTheme.divider}`}
+                              >
+                                <span className={`font-semibold ${cardTheme.accentText}`}>
+                                  Question Prompt
+                                </span>
+                                <span className="text-zinc-500 dark:text-zinc-400">
+                                  Tap card or press Space
+                                </span>
+                              </div>
+
+                              {/* Centered Question Body */}
+                              <div className="px-5 sm:px-7 py-7 sm:py-9 flex-1 flex flex-col justify-center space-y-3.5">
+                                <h2 className="text-lg sm:text-2xl font-semibold text-zinc-900 dark:text-zinc-50 leading-relaxed whitespace-pre-line">
+                                  {currentCard.frontPrompt}
+                                </h2>
+                                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+                                  Chapter: {currentCard.chapterTitle}
+                                </p>
+                              </div>
+
+                              {/* Aligned Full-Width Footer Strip */}
+                              <div
+                                className={`px-5 sm:px-7 py-3.5 border-t flex items-center justify-between gap-2 text-xs ${cardTheme.frontBand} ${cardTheme.divider}`}
+                              >
+                                <span className="font-mono text-zinc-600 dark:text-zinc-400 truncate">
+                                  {currentCard.ncertRef}
+                                </span>
+                                <span
+                                  className={`inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0 ${cardTheme.accentText}`}
+                                >
+                                  <RotateCw className="w-3.5 h-3.5" />
+                                  <span>Flip for Answer</span>
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* BACK FACE: REVEALED ANSWER */}
+                            <div
+                              className={`flashcard-face flashcard-back col-start-1 row-start-1 min-h-[340px] sm:min-h-[370px] rounded-xl border overflow-hidden shadow-xs transition-colors flex flex-col justify-between ${cardTheme.backSurface} ${
+                                !isFlipped ? 'pointer-events-none' : ''
+                              }`}
+                            >
+                              {/* Aligned Full-Width Header Strip */}
+                              <div
+                                className={`px-5 sm:px-7 py-3.5 border-b border-emerald-200 dark:border-emerald-500/25 flex items-center justify-between gap-2 text-xs font-mono ${cardTheme.backBand}`}
+                              >
+                                <span className="font-semibold text-emerald-700 dark:text-emerald-300">
+                                  NCERT Answer &amp; Key Formula
+                                </span>
+                                <span className="text-zinc-500 dark:text-zinc-400">
+                                  Answer Side
+                                </span>
+                              </div>
+
+                              {/* Centered Answer Body */}
+                              <div className="px-5 sm:px-7 py-6 sm:py-8 flex-1 flex flex-col justify-center space-y-4">
+                                <div className="text-sm sm:text-base font-medium text-zinc-900 dark:text-zinc-50 leading-relaxed whitespace-pre-line">
+                                  {currentCard.backAnswer}
+                                </div>
+
+                                {currentCard.formulaOrEquation && (
+                                  <div
+                                    className={`p-3.5 rounded-lg border font-mono text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 leading-relaxed ${cardTheme.formulaBox}`}
+                                  >
+                                    {currentCard.formulaOrEquation}
+                                  </div>
+                                )}
+
+                                {currentCard.memoryTip && (
+                                  <div className="pt-3 border-t border-emerald-200/80 dark:border-emerald-500/20 text-xs sm:text-sm text-amber-800 dark:text-amber-200 leading-relaxed">
+                                    <span className="font-semibold">Memory Tip: </span>
+                                    <span>{currentCard.memoryTip}</span>
+                                  </div>
+                                )}
+                              </div>
+
+                              {/* Aligned Full-Width Footer Strip */}
+                              <div
+                                className={`px-5 sm:px-7 py-3.5 border-t border-emerald-200 dark:border-emerald-500/25 flex items-center justify-between gap-2 text-xs ${cardTheme.backBand}`}
+                              >
+                                <span className="font-mono text-zinc-600 dark:text-zinc-400 truncate">
+                                  {currentCard.ncertRef}
+                                </span>
+                                <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-300 whitespace-nowrap shrink-0">
+                                  <RotateCw className="w-3.5 h-3.5" />
+                                  <span>Flip to Question</span>
+                                </span>
+                              </div>
+                            </div>
+                          </motion.div>
+                        </motion.div>
+
+                        {/* Action Controls Bar Inside Framed Deck Box */}
+                        <div className="pt-4 border-t border-zinc-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setIsFlipped(false);
+                                setCardIndex(
+                                  (prev) =>
+                                    (prev - 1 + filteredCards.length) %
+                                    filteredCards.length
+                                );
+                              }}
+                              className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181D] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-[#1F1F26] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                            >
+                              <ArrowLeft className="w-3.5 h-3.5" />
+                              <span>Previous</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => setIsFlipped((f) => !f)}
+                              className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#1C1C22] text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-[#23232B] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                            >
+                              <RotateCw className="w-3.5 h-3.5" />
+                              <span>{isFlipped ? 'Show Question' : 'Flip Answer'}</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setIsFlipped(false);
+                                setCardIndex(
+                                  (prev) => (prev + 1) % filteredCards.length
+                                );
+                              }}
+                              className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181D] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-[#1F1F26] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                            >
+                              <span>Next</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => setShuffleSeed((s) => s + 1)}
+                              title="Shuffle deck order"
+                              className="px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181D] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-[#1F1F26] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                            >
+                              <Shuffle className="w-3.5 h-3.5" />
+                              <span>Shuffle</span>
+                            </button>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => handleMarkCard(currentCard.id, 'review')}
+                              className="px-4 py-2 text-xs font-medium rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300 hover:bg-amber-500/20 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                            >
+                              <RotateCcw className="w-3.5 h-3.5" />
+                              <span>Review Again (R)</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => handleMarkCard(currentCard.id, 'mastered')}
+                              className="px-4 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              <span>Got It · Mastered (M)</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })()
+                )}
+              </div>
+
+              {/* Right Zone: Mastery Summary & Chapter Practice Link */}
+              <div className="lg:col-span-4 space-y-4">
+                <div className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                      Deck Mastery Progress
+                    </h3>
+                    <span className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                      {revState.masteredCardIds.length} / {allFlashcards.length} Mastered
+                    </span>
+                  </div>
+
+                  <div className="h-2 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                    <div
+                      className="h-full bg-emerald-500 transition-all duration-300"
+                      style={{
+                        width: `${
+                          allFlashcards.length > 0
+                            ? Math.min(
+                                100,
+                                Math.round(
+                                  (revState.masteredCardIds.length /
+                                    allFlashcards.length) *
+                                    100
+                                )
+                              )
+                            : 0
+                        }%`,
+                      }}
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5 text-xs">
+                    <div className="p-3 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#18181D]">
+                      <div className="text-zinc-500 dark:text-zinc-400">
+                        Mastered Cards
+                      </div>
+                      <div className="mt-1 text-lg font-mono font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">
+                        {revState.masteredCardIds.length}
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#18181D]">
+                      <div className="text-zinc-500 dark:text-zinc-400">
+                        Needs Review
+                      </div>
+                      <div className="mt-1 text-lg font-mono font-semibold tabular-nums text-amber-600 dark:text-amber-400">
+                        {revState.reviewCardIds.length}
+                      </div>
+                    </div>
+                  </div>
+
+                  {currentCard?.linkedChapterId && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onStartChapter(
+                          currentCard.linkedChapterId!,
+                          'study',
+                          'all'
+                        )
+                      }
+                      className="w-full px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <BookOpen className="w-3.5 h-3.5" />
+                      <span>
+                        Practice {currentCard.chapterTitle} MCQs
+                      </span>
+                    </button>
+                  )}
+
+                  <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 space-y-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+                    <div className="font-medium text-zinc-700 dark:text-zinc-300">
+                      Keyboard Shortcuts
+                    </div>
+                    <div className="flex justify-between font-mono text-[11px]">
+                      <span>Flip Card</span>
+                      <span>Space / Enter</span>
+                    </div>
+                    <div className="flex justify-between font-mono text-[11px]">
+                      <span>Mark Mastered</span>
+                      <span>M</span>
+                    </div>
+                    <div className="flex justify-between font-mono text-[11px]">
+                      <span>Mark Review Again</span>
+                      <span>R</span>
+                    </div>
+                    <div className="flex justify-between font-mono text-[11px]">
+                      <span>Prev / Next Card</span>
+                      <span>← / →</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* =====================================================================
+            MODE 2: 60-SECOND RAPID FIRE NCERT BLITZ
+            ===================================================================== */}
+        {activeMode === 'blitz' && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left Stage: 60s Rapid Fire Arena */}
+            <div className="lg:col-span-8 space-y-4">
+              {blitzState === 'idle' && (
+                <div className="p-6 sm:p-8 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-6">
+                  <div className="space-y-2">
+                    <div className="text-xs font-mono text-amber-600 dark:text-amber-400">
+                      60-SECOND NCERT REFLEX DRILL · +4 / −1 NEET SCORING
+                    </div>
+                    <h2 className="text-xl sm:text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
+                      Test Your NCERT Line-by-Line Speed in 60 Seconds
+                    </h2>
+                    <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                      Answer as many rapid NCERT True/False statements and high-yield one-liners as you can before the 60-second clock hits zero. Every wrong answer is automatically synced to your Mistake Notebook.
+                    </p>
+                  </div>
+
+                  {/* Subject Filter for Blitz */}
+                  <div className="space-y-2">
+                    <div className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                      Choose Blitz Subject Pool
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {(
+                        [
+                          ['all', 'All NCERT Subjects'],
+                          ['zoology', 'Zoology'],
+                          ['botany', 'Botany'],
+                          ['chemistry', 'Chemistry'],
+                          ['physics', 'Physics'],
+                        ] as const
+                      ).map(([subj, label]) => (
+                        <button
+                          key={subj}
+                          type="button"
+                          onClick={() => setBlitzSubject(subj)}
+                          className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
+                            blitzSubject === subj
+                              ? 'border-zinc-900 bg-zinc-900 text-zinc-50 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
+                              : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={startBlitzGame}
+                      className="px-5 py-2.5 text-xs sm:text-sm font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors inline-flex items-center gap-2 cursor-pointer"
+                    >
+                      <Play className="w-4 h-4" />
+                      <span>Start 60-Second Blitz</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {blitzState === 'running' && currentBlitzQuestion && (
+                <div className="p-6 sm:p-8 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-6">
+                  {/* Live Timer, Score & Streak Bar */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-100 dark:border-zinc-800">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`inline-flex items-center gap-1.5 font-mono text-lg font-semibold tabular-nums ${
+                          timeLeftSec <= 10
+                            ? 'text-red-600 dark:text-red-400'
+                            : 'text-zinc-900 dark:text-zinc-50'
+                        }`}
+                      >
+                        <Clock className="w-4 h-4" />
+                        <span>00:{String(timeLeftSec).padStart(2, '0')}</span>
+                      </div>
+
+                      <span className="text-zinc-300 dark:text-zinc-700">·</span>
+
+                      <div className="text-xs font-mono tabular-nums text-zinc-600 dark:text-zinc-300">
+                        Score:{' '}
+                        <span className="font-semibold text-zinc-900 dark:text-zinc-50">
+                          {blitzScore >= 0 ? `+${blitzScore}` : blitzScore}
+                        </span>
+                      </div>
+
+                      {blitzStreak >= 2 && (
+                        <>
+                          <span className="text-zinc-300 dark:text-zinc-700">·</span>
+                          <div className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-amber-600 dark:text-amber-400">
+                            <Flame className="w-3.5 h-3.5" />
+                            <span>{blitzStreak}x Streak</span>
+                          </div>
+                        </>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => finishBlitzRef.current()}
+                      className="text-xs font-mono text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+                    >
+                      End Early
+                    </button>
+                  </div>
+
+                  {/* Last Answer Instant Feedback Line */}
+                  {lastAnswerFeedback && (
+                    <div
+                      className={`text-xs font-mono flex items-center gap-1.5 ${
+                        lastAnswerFeedback.isCorrect
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : 'text-red-600 dark:text-red-400'
+                      }`}
+                    >
+                      {lastAnswerFeedback.isCorrect ? (
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      ) : (
+                        <XCircle className="w-3.5 h-3.5 shrink-0" />
+                      )}
+                      <span className="truncate">
+                        {lastAnswerFeedback.isCorrect
+                          ? 'Correct (+4 pts)'
+                          : `Incorrect (−1 pt) · Ans: ${lastAnswerFeedback.correctOption}`}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Active Rapid Question */}
+                  <div className="space-y-2">
+                    <div className="text-xs font-mono text-zinc-400 dark:text-zinc-500">
+                      {CHAPTER_BY_ID[currentBlitzQuestion.chapterId]?.shortTitle ??
+                        'NCERT'}{' '}
+                      · Q#{blitzIndex + 1}
+                    </div>
+                    <h3 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-50 leading-snug">
+                      {currentBlitzQuestion.prompt}
+                    </h3>
+                  </div>
+
+                  {/* Options Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {currentBlitzQuestion.options.map((opt, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => handleBlitzAnswer(idx)}
+                        className="p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 bg-zinc-50/70 dark:bg-[#18181D] text-left transition-colors flex items-start gap-2.5 cursor-pointer"
+                      >
+                        <span className="w-5 h-5 rounded bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-mono text-xs flex items-center justify-center shrink-0">
+                          {idx + 1}
+                        </span>
+                        <span className="text-xs sm:text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                          {opt}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {blitzState === 'finished' && (
+                <div className="p-6 sm:p-8 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <div className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
+                        60-SECOND BLITZ COMPLETE
+                      </div>
+                      <h2 className="mt-1 text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
+                        Net Score:{' '}
+                        <span className="font-mono">
+                          {blitzScore >= 0 ? `+${blitzScore}` : blitzScore} pts
+                        </span>
+                      </h2>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={startBlitzGame}
+                      className="px-4 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Play Another 60s Blitz</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    <div className="p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#18181D]">
+                      <div className="text-zinc-500 dark:text-zinc-400">
+                        Answered (QPM)
+                      </div>
+                      <div className="mt-1 text-lg font-mono font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+                        {blitzCorrect + blitzWrong} Q/min
+                      </div>
+                    </div>
+
+                    <div className="p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#18181D]">
+                      <div className="text-zinc-500 dark:text-zinc-400">
+                        Correct (+4)
+                      </div>
+                      <div className="mt-1 text-lg font-mono font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">
+                        {blitzCorrect}
+                      </div>
+                    </div>
+
+                    <div className="p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#18181D]">
+                      <div className="text-zinc-500 dark:text-zinc-400">
+                        Incorrect (−1)
+                      </div>
+                      <div className="mt-1 text-lg font-mono font-semibold tabular-nums text-red-600 dark:text-red-400">
+                        {blitzWrong}
+                      </div>
+                    </div>
+
+                    <div className="p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#18181D]">
+                      <div className="text-zinc-500 dark:text-zinc-400">
+                        Best Streak
+                      </div>
+                      <div className="mt-1 text-lg font-mono font-semibold tabular-nums text-amber-600 dark:text-amber-400">
+                        {blitzMaxStreak}x
+                      </div>
+                    </div>
+                  </div>
+
+                  {missedBlitzQuestions.length > 0 && (
+                    <div className="space-y-2.5 pt-2">
+                      <h3 className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                        Missed Statements in This Sprint ({missedBlitzQuestions.length})
+                      </h3>
+                      <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+                        {missedBlitzQuestions.map(({ question }, i) => (
+                          <div
+                            key={`${question.id}-${i}`}
+                            className="p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#17171C] text-xs space-y-1"
+                          >
+                            <div className="font-medium text-zinc-900 dark:text-zinc-100">
+                              {question.prompt}
+                            </div>
+                            <div className="font-mono text-emerald-600 dark:text-emerald-400">
+                              Correct Answer: {question.options[question.correctIndex]}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Right Zone: Blitz Personal Bests */}
+            <div className="lg:col-span-4 space-y-4">
+              <div className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    Your 60s Blitz Records
+                  </h3>
+                  <Trophy className="w-4 h-4 text-amber-500" />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5 text-xs">
+                  <div className="p-3 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#18181D]">
+                    <div className="text-zinc-500 dark:text-zinc-400">
+                      High Score
+                    </div>
+                    <div className="mt-1 text-lg font-mono font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+                      +{revState.blitzHighScore} pts
+                    </div>
+                  </div>
+
+                  <div className="p-3 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#18181D]">
+                    <div className="text-zinc-500 dark:text-zinc-400">
+                      Longest Streak
+                    </div>
+                    <div className="mt-1 text-lg font-mono font-semibold tabular-nums text-amber-600 dark:text-amber-400">
+                      {revState.blitzBestStreak}x
+                    </div>
+                  </div>
+                </div>
+
+                <div className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
+                  Sprints Completed: {revState.blitzGamesPlayed}
+                </div>
+
+                <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 space-y-1 text-xs text-zinc-500 dark:text-zinc-400">
+                  <div className="font-medium text-zinc-700 dark:text-zinc-300">
+                    Speed Tip
+                  </div>
+                  <p>
+                    On desktop, press number keys <span className="font-mono">1</span>,{' '}
+                    <span className="font-mono">2</span>,{' '}
+                    <span className="font-mono">3</span>, or{' '}
+                    <span className="font-mono">4</span> to answer immediately without moving your mouse.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+);

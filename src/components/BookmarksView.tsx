@@ -6,7 +6,9 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
+  Flag,
   NotebookPen,
+  Pencil,
   Play,
   Search,
 } from 'lucide-react';
@@ -29,11 +31,14 @@ import { QuestionDiagram } from './QuestionDiagram';
 
 interface BookmarksViewProps {
   progress: UserProgressState;
+  overrideVersion?: number;
   onStartBookmarkDrill: (chapterId?: string) => void;
   onToggleBookmark: (questionId: string) => void;
   onToggleMistake: (questionId: string) => void;
   onUpdateNote: (questionId: string, note: string) => void;
   onBrowseChapters: () => void;
+  onReportQuestion?: (question: Question) => void;
+  onAdminEditQuestion?: (question: Question) => void;
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
@@ -45,11 +50,14 @@ function formatOption(q: Question, idx: number): string {
 
 export const BookmarksView: React.FC<BookmarksViewProps> = ({
   progress,
+  overrideVersion = 0,
   onStartBookmarkDrill,
   onToggleBookmark,
   onToggleMistake,
   onUpdateNote,
   onBrowseChapters,
+  onReportQuestion,
+  onAdminEditQuestion,
 }) => {
   const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
   const [chapterFilter, setChapterFilter] = useState<string>('all');
@@ -59,18 +67,22 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
   const [revealAll, setRevealAll] = useState(false);
 
   const bookmarkedItems = useMemo(() => {
+    void overrideVersion;
     return progress.bookmarks
       .map((id) => {
-        const question = QUESTION_BY_ID[id];
-        if (!question) return null;
-        const chapter = CHAPTER_BY_ID[question.chapterId];
+        const rawQ = QUESTION_BY_ID[id];
+        if (!rawQ) return null;
+        const chapter = CHAPTER_BY_ID[rawQ.chapterId];
         if (!chapter) return null;
-        return { question, chapter };
+        return {
+          question: { ...rawQ, options: [...rawQ.options] },
+          chapter,
+        };
       })
       .filter((item): item is { question: Question; chapter: NonNullable<typeof CHAPTER_BY_ID[string]> } =>
         Boolean(item)
       );
-  }, [progress.bookmarks]);
+  }, [progress.bookmarks, overrideVersion]);
 
   const filteredItems = useMemo(() => {
     const qLower = query.trim().toLowerCase();
@@ -203,6 +215,7 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
             <option value="liners">NCERT Liners</option>
             <option value="ar">Assertion-Reason</option>
             <option value="mcq">MCQs</option>
+            <option value="pyq">NEET PYQs</option>
           </select>
 
           <div className="relative flex-1 sm:flex-none">
@@ -295,6 +308,27 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
                     >
                       <Bookmark className="w-3.5 h-3.5" fill="currentColor" />
                     </button>
+                    {onReportQuestion && (
+                      <button
+                        type="button"
+                        onClick={() => onReportQuestion(question)}
+                        title="Report Misprint / Suggest Correction"
+                        className="p-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-500/40 transition-colors cursor-pointer"
+                      >
+                        <Flag className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                    {onAdminEditQuestion && (
+                      <button
+                        type="button"
+                        onClick={() => onAdminEditQuestion(question)}
+                        title="Admin: Fix Question Live for All Students"
+                        className="px-2.5 py-1 rounded-md border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/20 text-xs font-medium transition-colors inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <Pencil className="w-3 h-3" />
+                        <span>Fix Live</span>
+                      </button>
+                    )}
                   </div>
                 </div>
 

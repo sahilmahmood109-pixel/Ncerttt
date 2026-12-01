@@ -1,13 +1,14 @@
-export type SectionType = 'liners' | 'ar' | 'mcq';
+export type SectionType = 'liners' | 'ar' | 'mcq' | 'pyq';
 
 export type ClassLevel = 'Class XI' | 'Class XII';
 
-export type SubjectId = 'zoology' | 'botany' | 'chemistry';
+export type SubjectId = 'zoology' | 'botany' | 'chemistry' | 'physics';
 
 export const SUBJECT_LABELS: Record<SubjectId, string> = {
   zoology: 'Zoology',
   botany: 'Botany',
   chemistry: 'Chemistry',
+  physics: 'Physics',
 };
 
 export interface Question {
@@ -111,10 +112,97 @@ export const SECTION_LABELS: Record<SectionType, string> = {
   liners: 'Section I · NCERT Liners',
   ar: 'Section II · Assertion-Reason',
   mcq: 'Section III · Check Your Understanding',
+  pyq: 'Section IV · NEET PYQs (37 Years)',
 };
 
 export const SECTION_SHORT_LABELS: Record<SectionType, string> = {
   liners: 'NCERT Liners',
   ar: 'Assertion-Reason',
   mcq: 'MCQs',
+  pyq: 'NEET PYQs',
 };
+
+export const ADMIN_EMAIL = 'sahilmahmood109@gmail.com';
+
+export type QuestionIssueType =
+  | 'wrong-answer'
+  | 'typo-prompt'
+  | 'typo-options'
+  | 'wrong-explanation'
+  | 'other';
+
+export type QuestionReportStatus =
+  | 'pending'
+  | 'reviewed'
+  | 'resolved'
+  | 'dismissed';
+
+export const QUESTION_ISSUE_LABELS: Record<QuestionIssueType, string> = {
+  'wrong-answer': 'Wrong Answer Key / Option',
+  'typo-prompt': 'Misprint in Question / Statement',
+  'typo-options': 'Misprint in Options (A/B/C/D)',
+  'wrong-explanation': 'Error in NCERT Explanation / Ref',
+  other: 'Other Printing Issue',
+};
+
+export interface QuestionReport {
+  id: string;
+  adminEmail: string;
+  questionId: string;
+  chapterId: string;
+  chapterTitle: string;
+  section: SectionType;
+  questionNumber: number;
+  questionPrompt: string;
+  currentAnswerText: string;
+  issueType: QuestionIssueType;
+  /** -1 when no option change is suggested; 0..3 when a specific option is suggested */
+  suggestedOptionIndex: number;
+  suggestion: string;
+  reporterUid: string;
+  reporterName: string;
+  reporterEmail: string;
+  status: QuestionReportStatus;
+  adminNote: string;
+  reportedAt: string;
+}
+
+export interface QuestionOverride {
+  questionId: string;
+  chapterId: string;
+  section: SectionType;
+  prompt: string;
+  assertion: string;
+  reason: string;
+  options: string[];
+  correctIndex: number;
+  ncertRef: string;
+  explanation: string;
+  status: 'published';
+  updatedByUid: string;
+  updatedAtIso: string;
+}
+
+export type AuthProviderType = 'google' | 'password' | 'other';
+
+export interface UserSignupRecord {
+  uid: string;
+  adminEmail: string;
+  email: string;
+  displayName: string;
+  photoURL: string;
+  authProvider: AuthProviderType;
+  emailVerified: boolean;
+  signedUpAt: string;
+  lastSeenAt: string;
+}
+
+export interface AppAnnouncement {
+  id: string;
+  title: string;
+  message: string;
+  questionId: string;
+  status: 'published';
+  updatedByUid: string;
+  updatedAtIso: string;
+}

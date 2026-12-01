@@ -2,7 +2,10 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   Check,
+  CheckCircle2,
   Clock,
+  FileDown,
+  Monitor,
   Play,
   Shuffle,
   SlidersHorizontal,
@@ -55,6 +58,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
     'liners',
     'ar',
     'mcq',
+    'pyq',
   ]);
   const [poolFilter, setPoolFilter] = useState<PoolFilter>('all');
   const [questionCount, setQuestionCount] = useState<number>(45);
@@ -63,6 +67,12 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
   const [chapterListSubject, setChapterListSubject] = useState<'all' | SubjectId>('all');
   const [shuffleOrder, setShuffleOrder] = useState<boolean>(true);
   const [customName, setCustomName] = useState<string>('');
+  const [deliveryOption, setDeliveryOption] = useState<'online' | 'pdf'>('online');
+  const [pdfIncludeOmr, setPdfIncludeOmr] = useState<boolean>(true);
+  const [pdfIncludeAnswerKey, setPdfIncludeAnswerKey] = useState<boolean>(true);
+  const [pdfIncludeExplanations, setPdfIncludeExplanations] = useState<boolean>(false);
+  const [pdfStatus, setPdfStatus] = useState<'idle' | 'generating' | 'done' | 'error'>('idle');
+  const [lastPdfName, setLastPdfName] = useState<string>('');
 
   const visibleChapters = useMemo(() => {
     if (chapterListSubject === 'all') return CHAPTERS;
@@ -121,7 +131,12 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
   const effectiveCount = Math.min(questionCount, matchingPool.length);
 
   const poolSectionBreakdown = useMemo(() => {
-    const counts: Record<SectionType, number> = { liners: 0, ar: 0, mcq: 0 };
+    const counts: Record<SectionType, number> = {
+      liners: 0,
+      ar: 0,
+      mcq: 0,
+      pyq: 0,
+    };
     for (const q of matchingPool) {
       counts[q.section]++;
     }
@@ -182,7 +197,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
     if (preset === 'neet45Zoo') {
       setSelectedChapterIds(ZOOLOGY_CHAPTERS.map((c) => c.id));
       setChapterListSubject('zoology');
-      setSelectedSections(['liners', 'ar', 'mcq']);
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
       setPoolFilter('all');
       setQuestionCount(45);
       setMode('test');
@@ -192,7 +207,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
     } else if (preset === 'neet45Bot') {
       setSelectedChapterIds(BOTANY_CHAPTERS.map((c) => c.id));
       setChapterListSubject('botany');
-      setSelectedSections(['liners', 'ar', 'mcq']);
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
       setPoolFilter('all');
       setQuestionCount(45);
       setMode('test');
@@ -202,7 +217,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
     } else if (preset === 'neet45Chem') {
       setSelectedChapterIds(CHEMISTRY_CHAPTERS.map((c) => c.id));
       setChapterListSubject('chemistry');
-      setSelectedSections(['liners', 'ar', 'mcq']);
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
       setPoolFilter('all');
       setQuestionCount(45);
       setMode('test');
@@ -212,7 +227,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
     } else if (preset === 'sprint20') {
       setSelectedChapterIds(CHAPTERS.map((c) => c.id));
       setChapterListSubject('all');
-      setSelectedSections(['liners', 'ar', 'mcq']);
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
       setPoolFilter('unattempted');
       setQuestionCount(20);
       setMode('test');
@@ -222,7 +237,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
     } else if (preset === 'mistakes') {
       setSelectedChapterIds(CHAPTERS.map((c) => c.id));
       setChapterListSubject('all');
-      setSelectedSections(['liners', 'ar', 'mcq']);
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
       setPoolFilter('mistakes');
       setQuestionCount(30);
       setMode('study');
@@ -234,7 +249,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
         CHAPTERS.filter((c) => c.classLevel === 'Class XI').map((c) => c.id)
       );
       setChapterListSubject('all');
-      setSelectedSections(['liners', 'ar', 'mcq']);
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
       setPoolFilter('all');
       setQuestionCount(45);
       setMode('test');
@@ -246,7 +261,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
         CHAPTERS.filter((c) => c.classLevel === 'Class XII').map((c) => c.id)
       );
       setChapterListSubject('all');
-      setSelectedSections(['liners', 'ar', 'mcq']);
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
       setPoolFilter('all');
       setQuestionCount(45);
       setMode('test');
@@ -256,19 +271,52 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
     }
   };
 
-  const handleLaunch = () => {
-    if (effectiveCount === 0) return;
+  const assembleSelectedPaper = () => {
     const ordered = shuffleOrder ? shuffleQuestions(matchingPool) : matchingPool;
     const chosen = ordered.slice(0, effectiveCount);
     const defaultTitle = `Custom ${mode === 'test' ? 'Mock' : 'Drill'} · ${
       chosen.length
     } Qs · ${selectedChapterIds.length} Ch.`;
-    onStartCustomMock({
+    return {
       title: customName.trim() || defaultTitle,
       questions: chosen,
+    };
+  };
+
+  const handleLaunch = () => {
+    if (effectiveCount === 0) return;
+    const { title, questions } = assembleSelectedPaper();
+    onStartCustomMock({
+      title,
+      questions,
       mode,
       timeLimitSec: computedTimeLimitSec,
     });
+  };
+
+  const handleCreatePdf = async () => {
+    if (effectiveCount === 0 || pdfStatus === 'generating') return;
+    setPdfStatus('generating');
+    try {
+      const { generateCustomMockPdf } = await import('../utils/mockPdfGenerator');
+      const { title, questions } = assembleSelectedPaper();
+      const filename = await generateCustomMockPdf({
+        title,
+        questions,
+        timeLimitSec: computedTimeLimitSec,
+        selectedChapterIds,
+        includeOmrSheet: pdfIncludeOmr,
+        includeAnswerKey: pdfIncludeAnswerKey,
+        includeExplanations: pdfIncludeExplanations,
+      });
+      setLastPdfName(filename);
+      setPdfStatus('done');
+      window.setTimeout(() => {
+        setPdfStatus((curr) => (curr === 'done' ? 'idle' : curr));
+      }, 3500);
+    } catch {
+      setPdfStatus('error');
+    }
   };
 
   const formatMinutes = (sec?: number) => {
@@ -485,8 +533,8 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
               <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">
                 Question Formats
               </label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                {(['liners', 'ar', 'mcq'] as const).map((sec) => {
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {(['liners', 'ar', 'mcq', 'pyq'] as const).map((sec) => {
                   const active = selectedSections.includes(sec);
                   return (
                     <button
@@ -736,28 +784,155 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
               No questions match your current selection. Select at least one chapter or broaden the Question Pool filter.
             </div>
           ) : (
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-              {mode === 'test'
-                ? computedTimeLimitSec
-                  ? 'Test auto-submits when time expires. Incorrect answers are saved to your Mistake Notebook and results are logged to Performance Trends.'
-                  : 'Answers are evaluated on submit (+4 / -1). Incorrect answers are saved to your Mistake Notebook.'
-                : 'Study Mode reveals the correct NCERT answer and explanation immediately after each question.'}
-            </p>
+            <div className="space-y-4">
+              {/* Two-option Delivery Selector: Attempt Online vs Create PDF */}
+              <div className="space-y-2">
+                <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                  Choose Test Option
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setDeliveryOption('online')}
+                    className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
+                      deliveryOption === 'online'
+                        ? 'border-zinc-900 dark:border-zinc-200 bg-zinc-900/[0.05] dark:bg-zinc-100/[0.08]'
+                        : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
+                    }`}
+                  >
+                    <Monitor
+                      className={`w-4 h-4 ${
+                        deliveryOption === 'online'
+                          ? 'text-zinc-900 dark:text-zinc-100'
+                          : 'text-zinc-400 dark:text-zinc-500'
+                      }`}
+                    />
+                    <p className="mt-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                      Attempt Online
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400 leading-tight">
+                      Live timer &amp; analytics
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setDeliveryOption('pdf')}
+                    className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
+                      deliveryOption === 'pdf'
+                        ? 'border-zinc-900 dark:border-zinc-200 bg-zinc-900/[0.05] dark:bg-zinc-100/[0.08]'
+                        : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
+                    }`}
+                  >
+                    <FileDown
+                      className={`w-4 h-4 ${
+                        deliveryOption === 'pdf'
+                          ? 'text-zinc-900 dark:text-zinc-100'
+                          : 'text-zinc-400 dark:text-zinc-500'
+                      }`}
+                    />
+                    <p className="mt-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                      Create PDF
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400 leading-tight">
+                      Printable A4 test paper
+                    </p>
+                  </button>
+                </div>
+              </div>
+
+              {deliveryOption === 'online' ? (
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                  {mode === 'test'
+                    ? computedTimeLimitSec
+                      ? 'Test auto-submits when time expires. Incorrect answers are saved to your Mistake Notebook and results are logged to Performance Trends.'
+                      : 'Answers are evaluated on submit (+4 / -1). Incorrect answers are saved to your Mistake Notebook.'
+                    : 'Study Mode reveals the correct NCERT answer and explanation immediately after each question.'}
+                </p>
+              ) : (
+                <div className="space-y-2 p-3 rounded-lg border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-[#16161A]">
+                  <p className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400">
+                    PDF Paper Includes
+                  </p>
+                  {(
+                    [
+                      ['omr', 'Printable OMR Bubble Sheet', pdfIncludeOmr, setPdfIncludeOmr],
+                      ['key', 'Official Answer Key Grid', pdfIncludeAnswerKey, setPdfIncludeAnswerKey],
+                      [
+                        'exp',
+                        'Detailed NCERT Explanations',
+                        pdfIncludeExplanations,
+                        setPdfIncludeExplanations,
+                      ],
+                    ] as const
+                  ).map(([id, label, checked, setter]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setter((v) => !v)}
+                      className="w-full flex items-center justify-between gap-2 py-1 text-xs text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 cursor-pointer"
+                    >
+                      <span>{label}</span>
+                      <span
+                        className={`w-4 h-4 rounded-[4px] border flex items-center justify-center shrink-0 transition-colors ${
+                          checked
+                            ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
+                            : 'border-zinc-300 dark:border-zinc-700'
+                        }`}
+                      >
+                        {checked && <Check className="w-3 h-3 stroke-[2.5]" />}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {pdfStatus === 'done' && (
+                <div className="p-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span className="truncate">Downloaded {lastPdfName}</span>
+                </div>
+              )}
+
+              {pdfStatus === 'error' && (
+                <div className="p-2.5 rounded-lg border border-red-500/30 bg-red-500/10 text-xs text-red-700 dark:text-red-300">
+                  Could not generate PDF. Please try again.
+                </div>
+              )}
+            </div>
           )}
 
-          <motion.button
-            type="button"
-            whileHover={effectiveCount > 0 ? { y: -1 } : undefined}
-            whileTap={effectiveCount > 0 ? { scale: 0.99 } : undefined}
-            onClick={handleLaunch}
-            disabled={effectiveCount === 0}
-            className="w-full py-2.5 px-4 rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <Play className="w-4 h-4" />
-            <span>
-              {mode === 'test' ? 'Start Custom Mock Test' : 'Start Custom Study Drill'}
-            </span>
-          </motion.button>
+          {deliveryOption === 'online' ? (
+            <motion.button
+              type="button"
+              whileHover={effectiveCount > 0 ? { y: -1 } : undefined}
+              whileTap={effectiveCount > 0 ? { scale: 0.99 } : undefined}
+              onClick={handleLaunch}
+              disabled={effectiveCount === 0}
+              className="w-full py-2.5 px-4 rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Play className="w-4 h-4" />
+              <span>
+                {mode === 'test' ? 'Attempt Online (Start Mock)' : 'Attempt Online (Study Drill)'}
+              </span>
+            </motion.button>
+          ) : (
+            <motion.button
+              type="button"
+              whileHover={effectiveCount > 0 ? { y: -1 } : undefined}
+              whileTap={effectiveCount > 0 ? { scale: 0.99 } : undefined}
+              onClick={handleCreatePdf}
+              disabled={effectiveCount === 0 || pdfStatus === 'generating'}
+              className="w-full py-2.5 px-4 rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <FileDown className="w-4 h-4" />
+              <span>
+                {pdfStatus === 'generating'
+                  ? 'Creating Test PDF...'
+                  : 'Create & Download Test PDF'}
+              </span>
+            </motion.button>
+          )}
         </motion.div>
       </div>
     </div>

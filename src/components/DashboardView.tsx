@@ -1,11 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
+import { User } from 'firebase/auth';
 import {
   ArrowRight,
   Bookmark,
   BookOpen,
   CheckCircle2,
   Clock,
+  FileCheck2,
+  FileText,
   Flame,
   History,
   NotebookPen,
@@ -13,7 +16,7 @@ import {
   RotateCcw,
   SlidersHorizontal,
   Target,
-  TrendingUp,
+  Zap,
 } from 'lucide-react';
 import {
   ALL_QUESTIONS,
@@ -26,6 +29,7 @@ import {
 import {
   ChapterMeta,
   ClassLevel,
+  Question,
   SECTION_SHORT_LABELS,
   SUBJECT_LABELS,
   SectionType,
@@ -38,13 +42,14 @@ import {
   formatShortDate,
   getChapterResumePreview,
 } from '../utils/storage';
-import { MasteryBadges } from './MasteryBadges';
-import { PerformanceTrendChart, TrendPoint } from './PerformanceTrendChart';
+import { DashboardRevisionWidgets } from './DashboardRevisionWidgets';
 import { StudyGoalAndHeatmap } from './StudyGoalAndHeatmap';
 
 interface DashboardViewProps {
   progress: UserProgressState;
   resumeCursors: Record<string, ResumeCursorEntry>;
+  isAdmin?: boolean;
+  authUser?: User | null;
   onStartChapter: (
     chapterId: string,
     mode: 'study' | 'test',
@@ -52,19 +57,33 @@ interface DashboardViewProps {
     options?: { startFromBeginning?: boolean; resumeQuestionId?: string }
   ) => void;
   onStartMistakeDrill: () => void;
-  onOpenView: (view: 'chapters' | 'builder' | 'mistakes' | 'bookmarks') => void;
+  onOpenView: (
+    view:
+      | 'chapters'
+      | 'notes'
+      | 'revision'
+      | 'analysis'
+      | 'pyq'
+      | 'builder'
+      | 'mistakes'
+      | 'bookmarks'
+  ) => void;
+  onOpenRevisionHub?: (tab: 'flashcards' | 'blitz') => void;
+  onRecordAttempt?: (question: Question, selectedIndex: number) => void;
   onUpdateDailyGoal: (goal: number) => void;
+  onNotify?: (message: string) => void;
 }
 
-export const DashboardView: React.FC<DashboardViewProps> = ({
-  progress,
-  resumeCursors,
-  onStartChapter,
-  onStartMistakeDrill,
-  onOpenView,
-  onUpdateDailyGoal,
-}) => {
-  const [trendMode, setTrendMode] = useState<'daily' | 'sessions'>('daily');
+export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardViewProps>(
+  ({
+    progress,
+    resumeCursors,
+    onStartChapter,
+    onStartMistakeDrill,
+    onOpenView,
+    onOpenRevisionHub,
+    onUpdateDailyGoal,
+  }) => {
   const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
   const [classFilter, setClassFilter] = useState<'all' | ClassLevel>('all');
 
@@ -119,7 +138,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   }, [progress]);
 
   const sectionStats = useMemo(() => {
-    const sections: SectionType[] = ['liners', 'ar', 'mcq'];
+    const sections: SectionType[] = ['liners', 'ar', 'mcq', 'pyq'];
     return sections.map((sec) => {
       const secQs = ALL_QUESTIONS.filter((q) => q.section === sec);
       const secAttempts = secQs
@@ -229,37 +248,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     return [...attemptedChapters].sort((a, b) => a.accuracy - b.accuracy)[0];
   }, [chapterRows]);
 
-  const trendPoints: TrendPoint[] = useMemo(() => {
-    if (trendMode === 'sessions') {
-      return [...progress.sessions]
-        .slice(-14)
-        .map((s, idx) => ({
-          id: s.id,
-          label: `#${idx + 1} · ${formatShortDate(s.timestamp)}`,
-          sublabel: `${s.chapterLabel} (${s.mode === 'test' ? 'Timed Test' : 'Study'})`,
-          accuracy: s.accuracy,
-          attempted: s.attempted,
-          scoreLabel: `${s.score >= 0 ? '+' : ''}${s.score} pts`,
-        }));
-    }
-
-    return Object.values(progress.dailyActivity)
-      .filter((d) => d.attempted > 0)
-      .sort((a, b) => a.date.localeCompare(b.date))
-      .slice(-14)
-      .map((d) => {
-        const acc = Math.round((d.correct / d.attempted) * 100);
-        return {
-          id: d.date,
-          label: formatShortDate(`${d.date}T12:00:00`),
-          sublabel: `${d.correct} correct, ${d.incorrect} wrong`,
-          accuracy: acc,
-          attempted: d.attempted,
-          scoreLabel: `${d.scoreDelta >= 0 ? '+' : ''}${d.scoreDelta} pts`,
-        };
-      });
-  }, [progress.dailyActivity, progress.sessions, trendMode]);
-
   return (
     <div className="space-y-8">
       {/* Header Intro */}
@@ -282,6 +270,29 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <span>Drill {stats.activeMistakes} Mistakes</span>
             </button>
           )}
+          <button
+            onClick={() =>
+              onOpenRevisionHub ? onOpenRevisionHub('flashcards') : onOpenView('revision')
+            }
+            className="px-3.5 py-2 text-sm font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer"
+          >
+            <Zap className="w-4 h-4 text-amber-500" />
+            <span>Flashcards &amp; Blitz</span>
+          </button>
+          <button
+            onClick={() => onOpenView('notes')}
+            className="px-3.5 py-2 text-sm font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer"
+          >
+            <FileText className="w-4 h-4 text-sky-500" />
+            <span>Short Notes</span>
+          </button>
+          <button
+            onClick={() => onOpenView('pyq')}
+            className="px-3.5 py-2 text-sm font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer"
+          >
+            <FileCheck2 className="w-4 h-4 text-emerald-500" />
+            <span>NEET PYQs</span>
+          </button>
           <button
             onClick={() => onOpenView('builder')}
             className="px-3.5 py-2 text-sm font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer"
@@ -500,64 +511,22 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </motion.button>
       </div>
 
-      {/* Daily Study Goal & 16-Week Activity Heatmap */}
-      <StudyGoalAndHeatmap
-        dailyActivity={progress.dailyActivity}
-        dailyGoal={progress.dailyGoal}
-        onUpdateDailyGoal={onUpdateDailyGoal}
+      {/* Flashcards & 60s Blitz Quick Launch */}
+      <DashboardRevisionWidgets
+        progress={progress}
+        onOpenRevisionHub={(tab) =>
+          onOpenRevisionHub ? onOpenRevisionHub(tab) : onOpenView('revision')
+        }
       />
 
-      {/* Main Analytics Split: Performance Trends + Section Breakdown */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <div>
-              <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-zinc-500" />
-                <span>Performance Trends Over Time</span>
-              </h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                Track accuracy progression across daily study logs and timed test sessions
-              </p>
-            </div>
-            <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
-              {(
-                [
-                  ['daily', 'Daily Accuracy'],
-                  ['sessions', `Sessions (${progress.sessions.length})`],
-                ] as const
-              ).map(([mode, label]) => (
-                <button
-                  key={mode}
-                  onClick={() => setTrendMode(mode)}
-                  className={`relative px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    trendMode === mode
-                      ? 'text-zinc-900 dark:text-zinc-100'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                  }`}
-                >
-                  {trendMode === mode && (
-                    <motion.span
-                      layoutId="dashboard-trend-indicator"
-                      transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                      className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
-                    />
-                  )}
-                  <span className="relative z-10">{label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <PerformanceTrendChart
-            points={trendPoints}
-            emptyMessage={
-              trendMode === 'daily'
-                ? 'Attempt your first NCERT question to start tracking daily accuracy trends.'
-                : 'Finish a Timed Test or log a Study session to plot session-by-session performance trends.'
-            }
-          />
-        </div>
+      {/* Daily Study Goal & Section-wise Breakdown */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <StudyGoalAndHeatmap
+          mode="goal-only"
+          dailyActivity={progress.dailyActivity}
+          dailyGoal={progress.dailyGoal}
+          onUpdateDailyGoal={onUpdateDailyGoal}
+        />
 
         {/* Section-wise Breakdown & Focus Card */}
         <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] flex flex-col justify-between gap-6">
@@ -566,7 +535,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               Section Accuracy
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-              Compare mastery across all three NCERT book formats
+              Compare mastery across NCERT Liners, A&amp;R, MCQs &amp; 37 Years PYQs
             </p>
 
             <div className="mt-5 space-y-5">
@@ -637,15 +606,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
       </div>
-
-      {/* Mastery Badges */}
-      <MasteryBadges
-        totalCorrect={stats.totalCorrect}
-        totalAttempted={stats.totalAttempted}
-        accuracy={stats.accuracy}
-        activeDays={stats.activeDays}
-        streak={stats.streak}
-      />
 
       {/* Chapterwise Mastery Table */}
       <div className="rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] overflow-hidden">
@@ -825,4 +785,5 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       )}
     </div>
   );
-};
+  }
+);

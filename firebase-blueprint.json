@@ -70,7 +70,7 @@
         },
         "section": {
           "type": "string",
-          "enum": ["liners", "ar", "mcq"]
+          "enum": ["liners", "ar", "mcq", "pyq"]
         },
         "selectedIndex": {
           "type": "integer"
@@ -357,6 +357,483 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Verified administrator UID registry entry.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 64,
+          "enum": ["sahilmahmood109@gmail.com"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "QuestionReport": {
+      "title": "QuestionReport",
+      "description": "Student-submitted report for a misprinted or incorrect question with suggested correction, visible only to the admin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "adminEmail": {
+          "type": "string",
+          "maxLength": 64,
+          "enum": ["sahilmahmood109@gmail.com"]
+        },
+        "questionId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "chapterId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "chapterTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "section": {
+          "type": "string",
+          "enum": ["liners", "ar", "mcq", "pyq"]
+        },
+        "questionNumber": {
+          "type": "integer"
+        },
+        "questionPrompt": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "currentAnswerText": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "issueType": {
+          "type": "string",
+          "enum": [
+            "wrong-answer",
+            "typo-prompt",
+            "typo-options",
+            "wrong-explanation",
+            "other"
+          ]
+        },
+        "suggestedOptionIndex": {
+          "type": "integer"
+        },
+        "suggestion": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 1500
+        },
+        "reporterUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "reporterName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "reporterEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "reviewed", "resolved", "dismissed"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "reportedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "adminEmail",
+        "questionId",
+        "chapterId",
+        "chapterTitle",
+        "section",
+        "questionNumber",
+        "questionPrompt",
+        "currentAnswerText",
+        "issueType",
+        "suggestedOptionIndex",
+        "suggestion",
+        "reporterUid",
+        "reporterName",
+        "reporterEmail",
+        "status",
+        "adminNote",
+        "reportedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuestionOverride": {
+      "title": "QuestionOverride",
+      "description": "Admin-published live correction overriding a factory NCERT question prompt, options, answer key, or explanation across all devices.",
+      "type": "object",
+      "properties": {
+        "questionId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "chapterId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "section": {
+          "type": "string",
+          "enum": ["liners", "ar", "mcq", "pyq"]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "assertion": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "options": {
+          "type": "array"
+        },
+        "correctIndex": {
+          "type": "integer"
+        },
+        "ncertRef": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "explanation": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published"]
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "updatedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "questionId",
+        "chapterId",
+        "section",
+        "prompt",
+        "assertion",
+        "reason",
+        "options",
+        "correctIndex",
+        "ncertRef",
+        "explanation",
+        "status",
+        "updatedByUid",
+        "updatedAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShortNotePdfMeta": {
+      "title": "ShortNotePdfMeta",
+      "description": "Admin-uploaded Short Note PDF metadata for direct viewing and downloading by students.",
+      "type": "object",
+      "properties": {
+        "noteId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["physics", "chemistry", "biology"]
+        },
+        "branch": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "classLevel": {
+          "type": "string",
+          "enum": ["Class XI", "Class XII"]
+        },
+        "neetUnit": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "linkedChapterId": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "fileSizeBytes": {
+          "type": "integer"
+        },
+        "chunkCount": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published"]
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "updatedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "noteId",
+        "code",
+        "title",
+        "subject",
+        "branch",
+        "classLevel",
+        "neetUnit",
+        "linkedChapterId",
+        "fileName",
+        "fileSizeBytes",
+        "chunkCount",
+        "status",
+        "updatedByUid",
+        "updatedAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShortNotePdfChunk": {
+      "title": "ShortNotePdfChunk",
+      "description": "Base64-encoded binary chunk of an admin-uploaded Short Note PDF.",
+      "type": "object",
+      "properties": {
+        "noteId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "chunkId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "chunkIndex": {
+          "type": "integer"
+        },
+        "dataBase64": {
+          "type": "string",
+          "maxLength": 800000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "noteId",
+        "chunkId",
+        "chunkIndex",
+        "dataBase64",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserSignup": {
+      "title": "UserSignup",
+      "description": "Basic user registration metadata (name, email, sign-up timestamp, provider) readable only by the owner and the verified administrator.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "adminEmail": {
+          "type": "string",
+          "maxLength": 64,
+          "enum": ["sahilmahmood109@gmail.com"]
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["google", "password", "other"]
+        },
+        "emailVerified": {
+          "type": "boolean"
+        },
+        "signedUpAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "adminEmail",
+        "email",
+        "displayName",
+        "photoURL",
+        "authProvider",
+        "emailVerified",
+        "signedUpAt",
+        "lastSeenAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppAnnouncement": {
+      "title": "AppAnnouncement",
+      "description": "Admin-published daily notice and featured Question of the Day visible on all students' dashboards.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "questionId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published"]
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "updatedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "message",
+        "questionId",
+        "status",
+        "updatedByUid",
+        "updatedAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -387,6 +864,34 @@
     "/users/{userId}/dailyActivity/{dateKey}": {
       "schema": { "$ref": "#/entities/DailyActivity" },
       "description": "Daily practice summary keyed by YYYY-MM-DD."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Verified administrator UID registry."
+    },
+    "/questionReports/{reportId}": {
+      "schema": { "$ref": "#/entities/QuestionReport" },
+      "description": "Student question error reports and correction suggestions readable and manageable exclusively by the admin."
+    },
+    "/questionOverrides/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionOverride" },
+      "description": "Admin-only writeable live question fixes readable by all students."
+    },
+    "/shortNotePdfs/{noteId}": {
+      "schema": { "$ref": "#/entities/ShortNotePdfMeta" },
+      "description": "Admin-uploaded Short Note PDF metadata readable by all students."
+    },
+    "/shortNotePdfs/{noteId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/ShortNotePdfChunk" },
+      "description": "Binary base64 chunks for an admin-uploaded Short Note PDF."
+    },
+    "/userSignups/{userId}": {
+      "schema": { "$ref": "#/entities/UserSignup" },
+      "description": "Basic user sign-up directory readable by the owner and the verified administrator."
+    },
+    "/appAnnouncements/{announcementId}": {
+      "schema": { "$ref": "#/entities/AppAnnouncement" },
+      "description": "Admin-published daily announcement and Question of the Day readable by all students."
     }
   }
 }

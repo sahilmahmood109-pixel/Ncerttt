@@ -1,4 +1,4 @@
-import { ChapterMeta, Question } from '../types/ncert';
+import { ChapterMeta, Question, QuestionOverride } from '../types/ncert';
 import { ch01 } from './chapters/ch01';
 import { ch02a } from './chapters/ch02a';
 import { ch02b } from './chapters/ch02b';
@@ -55,6 +55,7 @@ import { chem25 } from './chemistry/chem25';
 import { chem26 } from './chemistry/chem26';
 import { chem27 } from './chemistry/chem27';
 import { chem28 } from './chemistry/chem28';
+import { chem29 } from './chemistry/chem29';
 
 /**
  * Active NCERT Zoology chapters (16 chapters; Chapters 4, 11, and 16 intentionally skipped).
@@ -102,10 +103,10 @@ export const BOTANY_CHAPTERS: ChapterMeta[] = [
 ].map((ch) => ({ ...ch, subject: 'botany' as const }));
 
 /**
- * Active NCERT Chemistry chapters (21 chapters: 10 Class XI + 11 Class XII).
+ * Active NCERT Chemistry chapters (22 chapters: 10 Class XI + 11 Class XII + Practical Chemistry).
  * Deleted NEET chapters intentionally skipped:
  * Class XI: States of Matter (5), Hydrogen (9), s-Block Elements (10), Environmental Chemistry (14)
- * Class XII: Solid State (15), Surface Chemistry (19), Metallurgy (20), Polymers (29), Chemistry in Everyday Life (30)
+ * Class XII: Solid State (15), Surface Chemistry (19), Metallurgy (20), Polymers (29-old), Chemistry in Everyday Life (30)
  */
 export const CHEMISTRY_CHAPTERS: ChapterMeta[] = [
   chem01,
@@ -129,15 +130,22 @@ export const CHEMISTRY_CHAPTERS: ChapterMeta[] = [
   chem26,
   chem27,
   chem28,
+  chem29,
 ].map((ch) => ({ ...ch, subject: 'chemistry' as const }));
 
 /**
- * Combined multi-subject chapterwise NCERT dataset (54 active chapters).
+ * Physics chapters array (ready for upcoming Physics PYQ & chapterwise uploads).
+ */
+export const PHYSICS_CHAPTERS: ChapterMeta[] = [];
+
+/**
+ * Combined multi-subject chapterwise NCERT dataset (55 active chapters).
  */
 export const CHAPTERS: ChapterMeta[] = [
   ...ZOOLOGY_CHAPTERS,
   ...BOTANY_CHAPTERS,
   ...CHEMISTRY_CHAPTERS,
+  ...PHYSICS_CHAPTERS,
 ];
 
 export const SKIPPED_ZOOLOGY_CHAPTERS = [
@@ -172,3 +180,129 @@ export const QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(
 export const CHAPTER_BY_ID: Record<string, ChapterMeta> = Object.fromEntries(
   CHAPTERS.map((c) => [c.id, c])
 );
+
+// ============================================================================
+// LIVE QUESTION OVERRIDE ENGINE (Applies Admin Fixes to In-Memory Questions)
+// ============================================================================
+
+const QUESTION_OVERRIDES_STORAGE_KEY = 'knowyourncert_question_overrides_v1';
+
+const ORIGINAL_QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(
+  ALL_QUESTIONS.map((q) => [
+    q.id,
+    {
+      ...q,
+      options: [...q.options],
+    },
+  ])
+);
+
+let activeQuestionOverrides: Record<string, QuestionOverride> = {};
+
+function patchSingleQuestionInMemory(
+  questionId: string,
+  override: QuestionOverride | undefined
+): void {
+  const target = QUESTION_BY_ID[questionId];
+  const original = ORIGINAL_QUESTION_BY_ID[questionId];
+  if (!target || !original) return;
+
+  if (!override) {
+    target.prompt = original.prompt;
+    target.assertion = original.assertion;
+    target.reason = original.reason;
+    target.options = [...original.options];
+    target.correctIndex = original.correctIndex;
+    target.ncertRef = original.ncertRef;
+    target.explanation = original.explanation;
+    return;
+  }
+
+  target.prompt = override.prompt || original.prompt;
+  if (target.section === 'ar') {
+    target.assertion = override.assertion || original.assertion;
+    target.reason = override.reason || original.reason;
+  } else {
+    target.assertion = original.assertion;
+    target.reason = original.reason;
+  }
+  if (Array.isArray(override.options) && override.options.length >= 2) {
+    target.options = [...override.options];
+  } else {
+    target.options = [...original.options];
+  }
+  target.correctIndex =
+    typeof override.correctIndex === 'number' &&
+    override.correctIndex >= 0 &&
+    override.correctIndex < target.options.length
+      ? override.correctIndex
+      : original.correctIndex;
+  target.ncertRef =
+    override.ncertRef !== undefined ? override.ncertRef : original.ncertRef;
+  target.explanation =
+    override.explanation !== undefined
+      ? override.explanation
+      : original.explanation;
+}
+
+export function applyQuestionOverrides(
+  overridesMap: Record<string, QuestionOverride>,
+  persistLocal = true
+): void {
+  const previousIds = new Set(Object.keys(activeQuestionOverrides));
+  activeQuestionOverrides = { ...overridesMap };
+
+  for (const prevId of previousIds) {
+    if (!activeQuestionOverrides[prevId]) {
+      patchSingleQuestionInMemory(prevId, undefined);
+    }
+  }
+
+  for (const [qId, ov] of Object.entries(activeQuestionOverrides)) {
+    patchSingleQuestionInMemory(qId, ov);
+  }
+
+  if (persistLocal && typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(
+        QUESTION_OVERRIDES_STORAGE_KEY,
+        JSON.stringify(activeQuestionOverrides)
+      );
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+}
+
+export function getOriginalQuestion(questionId: string): Question | undefined {
+  const orig = ORIGINAL_QUESTION_BY_ID[questionId];
+  if (!orig) return undefined;
+  return {
+    ...orig,
+    options: [...orig.options],
+  };
+}
+
+export function getActiveQuestionOverrides(): Record<string, QuestionOverride> {
+  return activeQuestionOverrides;
+}
+
+export function hasQuestionOverride(questionId: string): boolean {
+  return Boolean(activeQuestionOverrides[questionId]);
+}
+
+// Hydrate any cached question overrides from localStorage on module startup
+if (typeof window !== 'undefined') {
+  try {
+    const raw = window.localStorage.getItem(QUESTION_OVERRIDES_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Record<string, QuestionOverride>;
+      if (parsed && typeof parsed === 'object') {
+        applyQuestionOverrides(parsed, false);
+      }
+    }
+  } catch {
+    // ignore corrupt cache
+  }
+}
+

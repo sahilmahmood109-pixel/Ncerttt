@@ -4,7 +4,9 @@ import {
   Bookmark,
   BookOpen,
   CheckCircle2,
+  Flag,
   NotebookPen,
+  Pencil,
   Play,
   Search,
   Trash2,
@@ -31,12 +33,15 @@ import { QuestionDiagram } from './QuestionDiagram';
 
 interface MistakeNotebookViewProps {
   progress: UserProgressState;
+  overrideVersion?: number;
   onStartMistakeDrill: (chapterId?: string, scope?: 'active' | 'all') => void;
   onUpdateMistakeStatus: (questionId: string, status: MistakeStatus) => void;
   onRemoveMistake: (questionId: string) => void;
   onToggleBookmark: (questionId: string) => void;
   onUpdateNote: (questionId: string, note: string) => void;
   onBrowseChapters: () => void;
+  onReportQuestion?: (question: Question) => void;
+  onAdminEditQuestion?: (question: Question) => void;
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
@@ -48,12 +53,15 @@ function formatOption(q: Question, idx: number): string {
 
 export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
   progress,
+  overrideVersion = 0,
   onStartMistakeDrill,
   onUpdateMistakeStatus,
   onRemoveMistake,
   onToggleBookmark,
   onUpdateNote,
   onBrowseChapters,
+  onReportQuestion,
+  onAdminEditQuestion,
 }) => {
   const [statusFilter, setStatusFilter] = useState<'all' | MistakeStatus>('all');
   const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
@@ -62,13 +70,17 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
   const [query, setQuery] = useState('');
 
   const allEntries = useMemo(() => {
+    void overrideVersion;
     return Object.values(progress.mistakes)
-      .map((entry) => ({
-        entry,
-        question: QUESTION_BY_ID[entry.questionId],
-        chapter: CHAPTER_BY_ID[entry.chapterId],
-        attempt: progress.attempts[entry.questionId],
-      }))
+      .map((entry) => {
+        const rawQ = QUESTION_BY_ID[entry.questionId];
+        return {
+          entry,
+          question: rawQ ? { ...rawQ, options: [...rawQ.options] } : undefined,
+          chapter: CHAPTER_BY_ID[entry.chapterId],
+          attempt: progress.attempts[entry.questionId],
+        };
+      })
       .filter((item): item is {
         entry: typeof item.entry;
         question: Question;
@@ -76,7 +88,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
         attempt: typeof item.attempt;
       } => Boolean(item.question && item.chapter))
       .sort((a, b) => b.entry.addedAt.localeCompare(a.entry.addedAt));
-  }, [progress.mistakes, progress.attempts]);
+  }, [progress.mistakes, progress.attempts, overrideVersion]);
 
   const counts = useMemo(() => {
     const needsReview = allEntries.filter((e) => e.entry.status === 'needs-review').length;
@@ -257,6 +269,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
               <option value="liners">NCERT Liners</option>
               <option value="ar">Assertion-Reason</option>
               <option value="mcq">MCQs</option>
+              <option value="pyq">NEET PYQs</option>
             </select>
 
             <div className="relative">
@@ -356,6 +369,27 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
                         fill={isBookmarked ? 'currentColor' : 'none'}
                       />
                     </button>
+                    {onReportQuestion && (
+                      <button
+                        type="button"
+                        onClick={() => onReportQuestion(question)}
+                        title="Report Misprint / Suggest Correction"
+                        className="p-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-500/40 transition-colors cursor-pointer"
+                      >
+                        <Flag className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                    {onAdminEditQuestion && (
+                      <button
+                        type="button"
+                        onClick={() => onAdminEditQuestion(question)}
+                        title="Admin: Fix Question Live for All Students"
+                        className="px-2.5 py-1 rounded-md border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/20 text-xs font-medium transition-colors inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <Pencil className="w-3 h-3" />
+                        <span>Fix Live</span>
+                      </button>
+                    )}
                     <button
                       onClick={() => onRemoveMistake(question.id)}
                       title="Remove from Mistake Notebook"
