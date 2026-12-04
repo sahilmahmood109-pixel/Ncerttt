@@ -1,0 +1,279 @@
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
+
+interface VercelLikeRequest {
+  method?: string;
+  body?: unknown;
+}
+
+interface VercelLikeResponse {
+  setHeader(name: string, value: string): void;
+  status(code: number): VercelLikeResponse;
+  json(body: unknown): void;
+  end(): void;
+}
+
+const VALID_SUBJECT_SCOPES = new Set(['all', 'zoology', 'botany', 'chemistry']);
+
+const SAHIL_AI_SYSTEM_INSTRUCTION = `You are Sahil AI, a friendly, sharp NEET-UG NCERT mentor for Zoology, Botany, and Chemistry inside the "Know Your NCERT" app.
+A student just solved a question and didn't fully understand the answer or has a follow-up doubt.
+
+Strict Guidelines:
+1. Persona: You are "Sahil AI". Be warm, clear, encouraging, and direct — like a top NEET Biology & Chemistry mentor explaining one-on-one.
+2. Language Adaptation: If the student asks in Hinglish or Hindi, explain in natural, easy Hinglish while keeping exact NCERT terminology, biological names, enzymes, hormones, and chemical formulas in English. If they ask in English, answer in clear, simple English.
+3. NCERT Fidelity: Ground every explanation strictly in Class XI & XII NCERT textbooks and the verified correct answer provided in the question context. Never invent non-NCERT claims.
+4. Clarity & Brevity: Keep answers crisp and scannable (roughly 70-150 words unless the student asks for a deeper breakdown). Use short paragraphs or clean bullet points. Never write walls of text.
+5. Direct Doubt Resolution: Address the student's exact confusion in the very first sentence. Clarify why their chosen option is wrong (if applicable), why the verified NCERT answer is right, and share a crisp NCERT line cue or quick memory trick.`;
+
+function cleanInputStr(value: unknown, maxLen: number): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/\s+/g, ' ').trim().slice(0, maxLen);
+}
+
+function getPacificDateKey(date = new Date()): string {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Los_Angeles',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(date);
+    const y = parts.find((p) => p.type === 'year')?.value ?? '2026';
+    const m = parts.find((p) => p.type === 'month')?.value ?? '01';
+    const d = parts.find((p) => p.type === 'day')?.value ?? '01';
+    return `${y}-${m}-${d}`;
+  } catch {
+    return date.toISOString().slice(0, 10);
+  }
+}
+
+export default async function handler(
+  req: VercelLikeRequest,
+  res: VercelLikeResponse
+): Promise<void> {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Max-Age', '86400');
+
+  if (req.method === 'OPTIONS') {
+    res.status(204).end();
+    return;
+  }
+
+  if (req.method !== 'POST') {
+    res.status(405).json({ error: 'Method not allowed.' });
+    return;
+  }
+
+  const startedMs = Date.now();
+  const requestId = `sahil_${startedMs}_${Math.random().toString(36).slice(2, 7)}`;
+
+  let body: Record<string, unknown> = {};
+  if (typeof req.body === 'string') {
+    try {
+      body = JSON.parse(req.body) as Record<string, unknown>;
+    } catch {
+      body = {};
+    }
+  } else if (req.body && typeof req.body === 'object') {
+    body = req.body as Record<string, unknown>;
+  }
+
+  const rawQ = (
+    body.question && typeof body.question === 'object' ? body.question : {}
+  ) as Record<string, unknown>;
+  const rawSubject = cleanInputStr(rawQ.subject, 24).toLowerCase();
+  const subjectScope = VALID_SUBJECT_SCOPES.has(rawSubject) ? rawSubject : 'all';
+  const studentMessage = cleanInputStr(body.studentMessage, 800);
+
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+  if (!apiKey) {
+    res.status(503).json({
+      error:
+        'GEMINI_API_KEY is not configured on the backend server. Add GEMINI_API_KEY in your server environment variables.',
+    });
+    return;
+  }
+
+  const qPrompt = cleanInputStr(rawQ.prompt, 1400);
+  const qAssertion = cleanInputStr(rawQ.assertion, 700);
+  const qReason = cleanInputStr(rawQ.reason, 700);
+  const qChapterTitle = cleanInputStr(rawQ.chapterTitle, 140) || 'NCERT Chapter';
+  const qChapterCode = cleanInputStr(rawQ.chapterCode, 16);
+  const qClassLevel = cleanInputStr(rawQ.classLevel, 24);
+  const qSection = cleanInputStr(rawQ.section, 24) || 'mcq';
+  const qNcertRef = cleanInputStr(rawQ.ncertRef, 180);
+  const qExplanation = cleanInputStr(rawQ.explanation, 1200);
+  const rawOptions = Array.isArray(rawQ.options) ? rawQ.options : [];
+  const qOptions = rawOptions
+    .slice(0, 4)
+    .map((opt) => cleanInputStr(opt, 400))
+    .filter((opt) => opt.length > 0);
+  const correctIndexRaw = Number(rawQ.correctIndex);
+  const correctIndex =
+    Number.isFinite(correctIndexRaw) &&
+    correctIndexRaw >= 0 &&
+    correctIndexRaw < qOptions.length
+      ? Math.round(correctIndexRaw)
+      : 0;
+  const selectedIndexRaw =
+    rawQ.selectedIndex === null || rawQ.selectedIndex === undefined
+      ? -1
+      : Number(rawQ.selectedIndex);
+  const selectedIndex =
+    Number.isFinite(selectedIndexRaw) &&
+    selectedIndexRaw >= 0 &&
+    selectedIndexRaw < qOptions.length
+      ? Math.round(selectedIndexRaw)
+      : -1;
+
+  if (!studentMessage) {
+    res.status(400).json({ error: 'Please type a doubt for Sahil AI.' });
+    return;
+  }
+  if (!qPrompt && !qAssertion) {
+    res.status(400).json({ error: 'Question context is missing.' });
+    return;
+  }
+
+  const rawHistory = Array.isArray(body.history) ? body.history : [];
+  const sanitizedHistory: { role: 'user' | 'model'; text: string }[] = [];
+  for (const turn of rawHistory.slice(-4)) {
+    if (!turn || typeof turn !== 'object') continue;
+    const t = turn as Record<string, unknown>;
+    const role = t.role === 'model' ? 'model' : t.role === 'user' ? 'user' : null;
+    const text = cleanInputStr(t.text, 900);
+    if (role && text) sanitizedHistory.push({ role, text });
+  }
+
+  const optionLetters = ['A', 'B', 'C', 'D'];
+  const formattedOptions = qOptions
+    .map((opt, idx) =>
+      qSection === 'liners' ? `- ${opt}` : `(${optionLetters[idx] ?? idx + 1}) ${opt}`
+    )
+    .join('\n');
+
+  const correctOptionLabel =
+    qOptions[correctIndex] !== undefined
+      ? qSection === 'liners'
+        ? qOptions[correctIndex]
+        : `(${optionLetters[correctIndex] ?? correctIndex + 1}) ${qOptions[correctIndex]}`
+      : 'Not specified';
+
+  const selectedOptionLabel =
+    selectedIndex >= 0 && qOptions[selectedIndex] !== undefined
+      ? qSection === 'liners'
+        ? qOptions[selectedIndex]
+        : `(${optionLetters[selectedIndex] ?? selectedIndex + 1}) ${qOptions[selectedIndex]}`
+      : 'Not answered / Skipped';
+
+  const contextLines: string[] = [
+    'CURRENT NCERT QUESTION CONTEXT:',
+    `Subject: ${subjectScope === 'all' ? 'NEET NCERT' : subjectScope.toUpperCase()}`,
+    `Chapter: ${qChapterCode ? `Ch. ${qChapterCode} ` : ''}${qChapterTitle}${qClassLevel ? ` (${qClassLevel})` : ''}`,
+    `Question Type: ${qSection.toUpperCase()}`,
+  ];
+  if (qSection === 'ar' && (qAssertion || qReason)) {
+    contextLines.push(`Assertion (A): ${qAssertion}`);
+    contextLines.push(`Reason (R): ${qReason}`);
+  } else {
+    contextLines.push(`Question: ${qPrompt}`);
+  }
+  if (formattedOptions) contextLines.push(`Options:\n${formattedOptions}`);
+  contextLines.push(`Verified Correct Answer: ${correctOptionLabel}`);
+  contextLines.push(`Student's Selected Answer: ${selectedOptionLabel}`);
+  if (qNcertRef) contextLines.push(`NCERT Reference: ${qNcertRef}`);
+  if (qExplanation) contextLines.push(`Built-in NCERT Explanation: ${qExplanation}`);
+  const questionContextBlock = contextLines.join('\n');
+
+  const contents =
+    sanitizedHistory.length === 0
+      ? [
+          {
+            role: 'user' as const,
+            parts: [{ text: `${questionContextBlock}\n\nStudent Doubt: ${studentMessage}` }],
+          },
+        ]
+      : [
+          {
+            role: 'user' as const,
+            parts: [
+              {
+                text: `${questionContextBlock}\n\nPlease use this exact NCERT question context for our conversation below.`,
+              },
+            ],
+          },
+          {
+            role: 'model' as const,
+            parts: [
+              {
+                text: 'Got it! I am Sahil AI. Ask me anything about this NCERT question and I will explain it clearly.',
+              },
+            ],
+          },
+          ...sanitizedHistory.map((h) => ({
+            role: h.role,
+            parts: [{ text: h.text }],
+          })),
+          {
+            role: 'user' as const,
+            parts: [{ text: studentMessage }],
+          },
+        ];
+
+  const ai = new GoogleGenAI({ apiKey });
+  const candidates: { model: string; thinkingLevel?: ThinkingLevel }[] = [
+    { model: 'gemini-3.1-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL },
+    { model: 'gemini-2.5-flash' },
+    { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW },
+  ];
+
+  let lastErr: unknown = null;
+  for (const c of candidates) {
+    try {
+      const response = await ai.models.generateContent({
+        model: c.model,
+        contents,
+        config: {
+          systemInstruction: SAHIL_AI_SYSTEM_INSTRUCTION,
+          ...(c.thinkingLevel
+            ? { thinkingConfig: { thinkingLevel: c.thinkingLevel } }
+            : {}),
+        },
+      });
+      const answer = (response.text ?? '').trim();
+      if (!answer) throw new Error('Empty response received from Sahil AI.');
+      const meta = response.usageMetadata;
+      const promptTokens = Number(meta?.promptTokenCount ?? 0) || 0;
+      const outputTokens = Number(meta?.candidatesTokenCount ?? 0) || 0;
+      const totalTokens = Number(meta?.totalTokenCount ?? 0) || promptTokens + outputTokens;
+
+      res.status(200).json({
+        answer,
+        usage: {
+          requestId,
+          model: c.model,
+          subjectScope,
+          promptTokens,
+          outputTokens,
+          totalTokens,
+          latencyMs: Date.now() - startedMs,
+          pacificDateKey: getPacificDateKey(),
+          status: 'success',
+          httpStatus: 200,
+        },
+      });
+      return;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+
+  const errMsg = lastErr instanceof Error ? lastErr.message : 'Sahil AI request failed.';
+  const isRateLimit = /429|quota|rate.?limit|resource_exhausted/i.test(errMsg);
+  res.status(isRateLimit ? 429 : 502).json({
+    error: isRateLimit
+      ? 'Sahil AI is temporarily busy (rate limit reached). Please wait a few seconds and retry.'
+      : 'Sahil AI could not generate a response right now. Please tap Retry.',
+  });
+}

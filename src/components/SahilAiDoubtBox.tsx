@@ -13,7 +13,12 @@ import {
 } from 'lucide-react';
 import { CHAPTER_BY_ID } from '../data';
 import { AiMistakeSubjectScope, Question, SUBJECT_LABELS } from '../types/ncert';
-import { resolveApiUrl } from '../utils/apiUrl';
+import {
+  NATIVE_AUTH_PROXY_HINT,
+  isNativeApp,
+  postApiJson,
+  resolveApiUrl,
+} from '../utils/apiUrl';
 import { RecordAiUsageLogInput } from '../utils/cloudSync';
 import { MOTION_EASE, SahilThinkingIndicator } from './MotionPrimitives';
 import { AiMarkdownText } from './TextbookText';
@@ -219,38 +224,81 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
       });
     };
 
+    const requestBody = {
+      stream: !isNativeApp(),
+      question: {
+        questionId: question.id,
+        subject: subjectRaw,
+        chapterTitle: chapter?.title ?? 'NCERT Chapter',
+        chapterCode: chapter?.code ?? '',
+        classLevel: chapter?.classLevel ?? '',
+        section: question.section,
+        prompt: question.prompt,
+        assertion: question.assertion ?? '',
+        reason: question.reason ?? '',
+        options: question.options,
+        correctIndex: question.correctIndex,
+        selectedIndex,
+        ncertRef: question.ncertRef ?? '',
+        explanation: question.explanation ?? '',
+      },
+      studentMessage: trimmed,
+      history: nextHistoryBeforeSend.slice(-6).map((m) => ({
+        role: m.role,
+        text: m.text,
+      })),
+    };
+
     try {
-      const response = await fetch(resolveApiUrl('/api/sahil-ai/ask'), {
+      // Capacitor Android APK path: use native CapacitorHttp (bypasses WebView CORS & SSE issues)
+      if (isNativeApp()) {
+        const nativeResult = await postApiJson<{
+          answer?: string;
+          error?: string;
+          usage?: SahilUsagePayload;
+        }>('/api/sahil-ai/ask', requestBody, {
+          signal: controller.signal,
+          timeoutMs: 22000,
+        });
+
+        recordUsageHelper(nativeResult.data.usage, nativeResult.status, nativeResult.ok);
+
+        if (!nativeResult.ok || !nativeResult.data.answer) {
+          throw new Error(
+            nativeResult.data.error ||
+              'Sahil AI could not answer right now. Please try again.'
+          );
+        }
+
+        const aiMsg: SahilChatMessage = {
+          id: aiMsgId,
+          role: 'model',
+          text: nativeResult.data.answer,
+          streaming: false,
+        };
+        const updated = [...optimisticMessages, aiMsg];
+        setWaitingFirstToken(false);
+        setMessages(updated);
+        saveThreadToCache(question.id, updated);
+        return;
+      }
+
+      const targetUrl = resolveApiUrl('/api/sahil-ai/ask');
+      const response = await fetch(targetUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: /^https?:\/\//i.test(targetUrl) ? 'omit' : 'same-origin',
         signal: controller.signal,
-        body: JSON.stringify({
-          stream: true,
-          question: {
-            questionId: question.id,
-            subject: subjectRaw,
-            chapterTitle: chapter?.title ?? 'NCERT Chapter',
-            chapterCode: chapter?.code ?? '',
-            classLevel: chapter?.classLevel ?? '',
-            section: question.section,
-            prompt: question.prompt,
-            assertion: question.assertion ?? '',
-            reason: question.reason ?? '',
-            options: question.options,
-            correctIndex: question.correctIndex,
-            selectedIndex,
-            ncertRef: question.ncertRef ?? '',
-            explanation: question.explanation ?? '',
-          },
-          studentMessage: trimmed,
-          history: nextHistoryBeforeSend.slice(-6).map((m) => ({
-            role: m.role,
-            text: m.text,
-          })),
-        }),
+        body: JSON.stringify(requestBody),
       });
 
       const contentType = (response.headers.get('content-type') || '').toLowerCase();
+
+      if (contentType.includes('text/html') || response.redirected) {
+        throw new Error(
+          'Your session expired or the AI endpoint redirected. Please reload the app and try again.'
+        );
+      }
 
       // Handle SSE streaming response
       if (response.ok && contentType.includes('text/event-stream') && response.body) {
@@ -395,11 +443,14 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
       } else if (isAbort) {
         setErrorMsg('Sahil AI took too long or was stopped. Tap Retry for an instant answer.');
       } else {
-        setErrorMsg(
-          err instanceof Error
-            ? err.message
-            : 'Could not reach Sahil AI right now. Please try again.'
-        );
+        const rawMessage = err instanceof Error ? err.message : '';
+        if (/failed to fetch|networkerror|load failed/i.test(rawMessage) && isNativeApp()) {
+          setErrorMsg(NATIVE_AUTH_PROXY_HINT);
+        } else {
+          setErrorMsg(
+            rawMessage || 'Could not reach Sahil AI right now. Please try again.'
+          );
+        }
       }
     } finally {
       window.clearTimeout(timeoutId);

@@ -27,7 +27,11 @@ import {
   SUBJECT_LABELS,
   UserProgressState,
 } from '../types/ncert';
-import { resolveApiUrl } from '../utils/apiUrl';
+import {
+  NATIVE_AUTH_PROXY_HINT,
+  isNativeApp,
+  postApiJson,
+} from '../utils/apiUrl';
 import { RecordAiUsageLogInput } from '../utils/cloudSync';
 import { generateMistakeNotePdf } from '../utils/mistakeNotePdfGenerator';
 import { getMistakeFingerprint } from '../utils/storage';
@@ -294,15 +298,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
         })),
       };
 
-      const res = await fetch(resolveApiUrl('/api/mistake-notes/generate'), {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(payload),
-      });
-
-      const data = (await res.json().catch(() => ({}))) as {
+      const apiRes = await postApiJson<{
         note?: {
           title: string;
           executiveSummary: string;
@@ -320,12 +316,14 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
           httpStatus?: number;
         };
         error?: string;
-      };
+      }>('/api/mistake-notes/generate', payload, { timeoutMs: 55000 });
 
-      if (!res.ok || !data.note) {
+      const data = apiRes.data;
+
+      if (!apiRes.ok || !data.note) {
         if (onRecordApiUsage) {
           const errStatus =
-            res.status === 429 || data.usage?.status === 'rate_limited'
+            apiRes.status === 429 || data.usage?.status === 'rate_limited'
               ? 'rate_limited'
               : 'error';
           onRecordApiUsage({
@@ -338,7 +336,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
             totalTokens: 0,
             latencyMs: data.usage?.latencyMs ?? 0,
             status: errStatus,
-            httpStatus: res.status || 502,
+            httpStatus: apiRes.status || 502,
             pacificDateKey: data.usage?.pacificDateKey,
           });
         }
@@ -394,10 +392,12 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
       onNotify('Personalized NCERT revision note generated and archived.');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
+      const rawMsg = err instanceof Error ? err.message : '';
       const msg =
-        err instanceof Error
-          ? err.message
-          : 'Could not reach the AI note service. Please check your connection and retry.';
+        /failed to fetch|networkerror|load failed/i.test(rawMsg) && isNativeApp()
+          ? NATIVE_AUTH_PROXY_HINT
+          : rawMsg ||
+            'Could not reach the AI note service. Please check your connection and retry.';
       setGenerationError(msg);
     } finally {
       setIsGenerating(false);

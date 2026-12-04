@@ -1,0 +1,271 @@
+import { GoogleGenAI, Type } from '@google/genai';
+
+interface VercelLikeRequest {
+  method?: string;
+  body?: unknown;
+}
+
+interface VercelLikeResponse {
+  setHeader(name: string, value: string): void;
+  status(code: number): VercelLikeResponse;
+  json(body: unknown): void;
+  end(): void;
+}
+
+const VALID_SUBJECT_SCOPES = new Set(['all', 'zoology', 'botany', 'chemistry']);
+const VALID_SUBJECT_NAMES = new Set(['Zoology', 'Botany', 'Chemistry']);
+
+interface IncomingMistake {
+  subject: 'Zoology' | 'Botany' | 'Chemistry';
+  chapterTitle: string;
+  chapterCode: string;
+  classLevel: string;
+  section: string;
+  prompt: string;
+  assertion: string;
+  reason: string;
+  selectedOption: string;
+  correctOption: string;
+  ncertRef: string;
+  explanation: string;
+  wrongCount: number;
+}
+
+function cleanStr(value: unknown, maxLen: number): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/\s+/g, ' ').trim().slice(0, maxLen);
+}
+
+function getPacificDateKey(date = new Date()): string {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Los_Angeles',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(date);
+    const y = parts.find((p) => p.type === 'year')?.value ?? '2026';
+    const m = parts.find((p) => p.type === 'month')?.value ?? '01';
+    const d = parts.find((p) => p.type === 'day')?.value ?? '01';
+    return `${y}-${m}-${d}`;
+  } catch {
+    return date.toISOString().slice(0, 10);
+  }
+}
+
+const NOTE_RESPONSE_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    title: { type: Type.STRING },
+    executiveSummary: { type: Type.STRING },
+    chapterSections: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          subject: { type: Type.STRING, enum: ['Zoology', 'Botany', 'Chemistry'] },
+          chapter: { type: Type.STRING },
+          correctedFacts: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                statement: { type: Type.STRING },
+                ncertRef: { type: Type.STRING },
+              },
+              required: ['statement', 'ncertRef'],
+            },
+          },
+          extraNcertPoints: {
+            type: Type.ARRAY,
+            items: { type: Type.STRING },
+          },
+          trapAlert: { type: Type.STRING },
+        },
+        required: ['subject', 'chapter', 'correctedFacts', 'extraNcertPoints', 'trapAlert'],
+      },
+    },
+  },
+  required: ['title', 'executiveSummary', 'chapterSections'],
+};
+
+const SYSTEM_INSTRUCTION = `You are a senior NEET-UG NCERT Biology (Zoology & Botany) and Chemistry faculty author creating crisp, exam-ready revision sheets.
+
+Strict Rules:
+1. Language: PURE NCERT ENGLISH ONLY. Use exact Class XI & XII NCERT textbook terminology, scientific names, chemical equations/formulas, and standard NEET phrasing. Never use Hinglish, slang, emojis, or conversational filler.
+2. Complete Mistake Coverage: Convert EVERY single student mistake provided into a sharp, standalone, memorizable NCERT statement inside "correctedFacts". Never leave out a mistake. Never write "Question 1 asks..." — directly state the exact NCERT truth.
+3. Simultaneous High-Yield NCERT Enrichment: For each chapter section, add 2 to 4 closely related high-yield NCERT lines inside "extraNcertPoints" drawn strictly from the same NCERT topic/paragraph.
+4. Crispness & Formatting: Keep every bullet punchy, scannable, and dense with facts (1-2 sentences max per bullet).
+5. Trap Alert: For each chapter section, write 1 crisp sentence in "trapAlert" exposing the exact conceptual mix-up or NCERT wording trap.
+6. Accuracy: Stay 100% faithful to NCERT textbooks and the provided verified correct answers & explanations.`;
+
+export default async function handler(
+  req: VercelLikeRequest,
+  res: VercelLikeResponse
+): Promise<void> {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Max-Age', '86400');
+
+  if (req.method === 'OPTIONS') {
+    res.status(204).end();
+    return;
+  }
+
+  if (req.method !== 'POST') {
+    res.status(405).json({ error: 'Method not allowed.' });
+    return;
+  }
+
+  const startedMs = Date.now();
+  const requestId = `api_${startedMs}_${Math.random().toString(36).slice(2, 7)}`;
+
+  let body: Record<string, unknown> = {};
+  if (typeof req.body === 'string') {
+    try {
+      body = JSON.parse(req.body) as Record<string, unknown>;
+    } catch {
+      body = {};
+    }
+  } else if (req.body && typeof req.body === 'object') {
+    body = req.body as Record<string, unknown>;
+  }
+
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+  if (!apiKey) {
+    res.status(503).json({
+      error:
+        'GEMINI_API_KEY is not configured on the backend server. Add GEMINI_API_KEY in your server environment variables.',
+    });
+    return;
+  }
+
+  const rawScope = cleanStr(body.subjectScope, 24).toLowerCase();
+  const subjectScope = VALID_SUBJECT_SCOPES.has(rawScope) ? rawScope : 'all';
+
+  const rawList = Array.isArray(body.mistakes) ? body.mistakes.slice(0, 45) : [];
+  const mistakes: IncomingMistake[] = [];
+  for (const item of rawList) {
+    if (!item || typeof item !== 'object') continue;
+    const m = item as Record<string, unknown>;
+    const rawSub = cleanStr(m.subject, 24);
+    const subject = VALID_SUBJECT_NAMES.has(rawSub)
+      ? (rawSub as 'Zoology' | 'Botany' | 'Chemistry')
+      : 'Zoology';
+    const prompt = cleanStr(m.prompt, 500);
+    const assertion = cleanStr(m.assertion, 350);
+    if (!prompt && !assertion) continue;
+    mistakes.push({
+      subject,
+      chapterTitle: cleanStr(m.chapterTitle, 140) || 'NCERT Chapter',
+      chapterCode: cleanStr(m.chapterCode, 16),
+      classLevel: cleanStr(m.classLevel, 24) || 'Class XI/XII',
+      section: cleanStr(m.section, 24) || 'mcq',
+      prompt,
+      assertion,
+      reason: cleanStr(m.reason, 350),
+      selectedOption: cleanStr(m.selectedOption, 260) || 'Incorrect option',
+      correctOption: cleanStr(m.correctOption, 260) || 'Refer to NCERT statement',
+      ncertRef: cleanStr(m.ncertRef, 140),
+      explanation: cleanStr(m.explanation, 550),
+      wrongCount: Math.max(1, Math.min(99, Number(m.wrongCount) || 1)),
+    });
+  }
+
+  if (mistakes.length === 0) {
+    res.status(400).json({
+      error: 'No valid unanalyzed mistakes were provided for note generation.',
+    });
+    return;
+  }
+
+  const byChapter = new Map<string, IncomingMistake[]>();
+  for (const m of mistakes) {
+    const key = `${m.subject} :: ${m.chapterCode ? `Ch. ${m.chapterCode} ` : ''}${m.chapterTitle} (${m.classLevel})`;
+    const list = byChapter.get(key) ?? [];
+    list.push(m);
+    byChapter.set(key, list);
+  }
+
+  const lines: string[] = [
+    'Generate a personalized pure NCERT English revision sheet for a NEET-UG student.',
+    `Subject Scope: ${subjectScope === 'all' ? 'All Subjects' : subjectScope.toUpperCase()}`,
+    `Total Unanalyzed Mistakes Included: ${mistakes.length}`,
+    '',
+    'MISTAKES TO ANALYZE (grouped by chapter):',
+  ];
+
+  for (const [chapterHeader, items] of byChapter.entries()) {
+    lines.push('');
+    lines.push(`=== ${chapterHeader} ===`);
+    items.forEach((m, idx) => {
+      lines.push(`${idx + 1}. [Missed ${m.wrongCount}x | ${m.section.toUpperCase()}]`);
+      if (m.assertion && m.reason) {
+        lines.push(`   Assertion: ${m.assertion}`);
+        lines.push(`   Reason: ${m.reason}`);
+      } else {
+        lines.push(`   Question: ${m.prompt}`);
+      }
+      lines.push(`   Student's Wrong Choice: ${m.selectedOption}`);
+      lines.push(`   Verified NCERT Correct Answer: ${m.correctOption}`);
+      if (m.ncertRef) lines.push(`   NCERT Reference: ${m.ncertRef}`);
+      if (m.explanation) lines.push(`   NCERT Explanation: ${m.explanation}`);
+    });
+  }
+
+  const ai = new GoogleGenAI({ apiKey });
+  const models = ['gemini-2.5-flash', 'gemini-4-hydrogen'];
+  let lastErr: unknown = null;
+
+  for (const model of models) {
+    try {
+      const response = await ai.models.generateContent({
+        model,
+        contents: lines.join('\n'),
+        config: {
+          systemInstruction: SYSTEM_INSTRUCTION,
+          responseMimeType: 'application/json',
+          responseSchema: NOTE_RESPONSE_SCHEMA,
+        },
+      });
+      const text = (response.text ?? '').trim();
+      if (!text) throw new Error('Model returned empty note.');
+      const stripped = text
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/\s*```$/i, '')
+        .trim();
+      const note = JSON.parse(stripped) as Record<string, unknown>;
+      const meta = response.usageMetadata;
+      const promptTokens = Number(meta?.promptTokenCount ?? 0) || 0;
+      const outputTokens = Number(meta?.candidatesTokenCount ?? 0) || 0;
+      const totalTokens = Number(meta?.totalTokenCount ?? 0) || promptTokens + outputTokens;
+
+      res.status(200).json({
+        note,
+        usage: {
+          requestId,
+          model,
+          promptTokens,
+          outputTokens,
+          totalTokens,
+          latencyMs: Date.now() - startedMs,
+          pacificDateKey: getPacificDateKey(),
+          status: 'success',
+          httpStatus: 200,
+        },
+      });
+      return;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+
+  const errMsg = lastErr instanceof Error ? lastErr.message : 'Mistake note generation failed.';
+  const isRateLimit = /429|quota|rate.?limit|resource_exhausted/i.test(errMsg);
+  res.status(isRateLimit ? 429 : 502).json({
+    error: isRateLimit
+      ? 'AI service is temporarily rate-limited. Please wait a few seconds and retry.'
+      : 'Could not generate your NCERT revision notes right now. Please try again.',
+  });
+}
