@@ -23,6 +23,7 @@ import {
   Download,
   FileCheck2,
   FileText,
+  Gauge,
   LayoutDashboard,
   Loader2,
   LogIn,
@@ -31,10 +32,14 @@ import {
   Moon,
   NotebookPen,
   Play,
+  PlusCircle,
   RotateCcw,
+  Search,
   ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
   Sun,
+  Target,
   Upload,
   Users,
   X,
@@ -45,8 +50,11 @@ import {
   CHAPTERS,
   CHAPTER_BY_ID,
   QUESTION_BY_ID,
+  applyCustomQuestions,
   applyQuestionOverrides,
+  getActiveCustomQuestions,
   getActiveQuestionOverrides,
+  isCustomQuestion,
 } from './data';
 import {
   auth,
@@ -56,6 +64,10 @@ import {
   isTransientNetworkError,
 } from './firebase';
 import {
+  AiMistakeNote,
+  AiUsageLogRecord,
+  CustomQuestionRecord,
+  FlashcardStatus,
   MistakeEntry,
   MistakeStatus,
   Question,
@@ -68,9 +80,14 @@ import {
   UserSignupRecord,
 } from './types/ncert';
 import {
+  RecordAiUsageLogInput,
+  SaveCustomQuestionInput,
   SaveQuestionOverrideInput,
   SubmitQuestionReportInput,
   clearProfileReadyCache,
+  deleteAiMistakeNoteInCloud,
+  deleteAiUsageLogByAdmin,
+  deleteCustomQuestionInCloud,
   deleteMistakeInCloud,
   deleteQuestionOverrideInCloud,
   deleteQuestionReportByAdmin,
@@ -78,6 +95,7 @@ import {
   ensureProfileReady,
   ensureUserProfile,
   ensureUserSignupRegistered,
+  fetchAdminAiUsageLogs,
   fetchAdminUserSignups,
   flushPendingCloudBuffers,
   hasAnyProgress,
@@ -87,30 +105,42 @@ import {
   mergeProgressToCloud,
   queueDailyActivityDelta,
   queueUserCheckpoint,
+  recordAiUsageLogInCloud,
   refreshAdminVerificationIfNeeded,
   resetCloudProgress,
+  saveAiMistakeNoteInCloud,
+  saveCustomQuestionInCloud,
   saveQuestionOverrideInCloud,
   saveSessionInCloud,
   submitQuestionReportInCloud,
+  subscribeToAdminAiUsageLogs,
   subscribeToAdminQuestionReports,
   subscribeToAdminUserSignups,
+  subscribeToCustomQuestions,
   subscribeToQuestionOverrides,
   subscribeToUserProgress,
   syncBookmarkInCloud,
   syncUserSignupDirectoryRecord,
+  updateAiMistakeNoteTimestampsInCloud,
+  updateBlitzStatsInCloud,
   updateDailyGoalInCloud,
   updateQuestionReportByAdmin,
   updateUserCheckpoint,
+  upsertAiAnalyzedMistakesInCloud,
   upsertAttemptInCloud,
+  upsertFlashcardStatusInCloud,
   upsertMistakeInCloud,
   upsertNoteInCloud,
   waitForPendingSignupRegistrations,
 } from './utils/cloudSync';
 import {
+  DEFAULT_DAILY_GOAL,
   EMPTY_PROGRESS,
+  clearLegacyRevisionState,
   clearResumeCursors,
   clearUserBackup,
   getChapterResumePreview,
+  getMistakeFingerprint,
   getTodayKey,
   loadProgress,
   loadResumeCursors,
@@ -133,6 +163,7 @@ import {
   PracticeSessionView,
 } from './components/PracticeSessionView';
 import { MistakeNotebookView } from './components/MistakeNotebookView';
+import { AiMistakeAnalysisView } from './components/AiMistakeAnalysisView';
 import { BookmarksView } from './components/BookmarksView';
 import { PyqView } from './components/PyqView';
 import { ShortNotesView } from './components/ShortNotesView';
@@ -141,10 +172,18 @@ import { AnalysisView } from './components/AnalysisView';
 import { CURATED_NCERT_FLASHCARDS } from './data/flashcards';
 import { AdminReportsView } from './components/AdminReportsView';
 import { AdminUsersView } from './components/AdminUsersView';
+import { AdminApiUsageView } from './components/AdminApiUsageView';
+import { AdminAddQuestionsView } from './components/AdminAddQuestionsView';
 import { AdminQuestionEditorModal } from './components/AdminQuestionEditorModal';
 import { ReportQuestionModal } from './components/ReportQuestionModal';
+import { GlobalSearchModal } from './components/GlobalSearchModal';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import {
+  ConfettiBurst,
+  MOTION_EASE,
+  SyncCheckIcon,
+} from './components/MotionPrimitives';
 
 type AppView =
   | 'dashboard'
@@ -155,9 +194,12 @@ type AppView =
   | 'pyq'
   | 'builder'
   | 'mistakes'
+  | 'ai-notes'
   | 'bookmarks'
+  | 'admin-add-questions'
   | 'admin-users'
   | 'admin-reports'
+  | 'admin-api'
   | 'practice';
 type SyncState = 'local' | 'connecting' | 'syncing' | 'synced' | 'offline' | 'error';
 
@@ -184,8 +226,12 @@ export default function App() {
       param === 'pyq' ||
       param === 'builder' ||
       param === 'mistakes' ||
+      param === 'ai-notes' ||
       param === 'bookmarks' ||
+      param === 'admin-add-questions' ||
       param === 'admin-reports' ||
+      param === 'admin-users' ||
+      param === 'admin-api' ||
       param === 'dashboard'
     ) {
       return param;
@@ -196,6 +242,9 @@ export default function App() {
   const [previousView, setPreviousView] =
     useState<Exclude<AppView, 'practice'>>(initialShortcutView);
   const [revisionTab, setRevisionTab] = useState<'flashcards' | 'blitz'>('flashcards');
+  const [revisionInitialCardId, setRevisionInitialCardId] = useState<string | null>(null);
+  const [shortNotesInitialQuery, setShortNotesInitialQuery] = useState<string>('');
+  const [showGlobalSearch, setShowGlobalSearch] = useState(false);
   const [sessionConfig, setSessionConfig] = useState<PracticeSessionConfig | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showResetModal, setShowResetModal] = useState(false);
@@ -206,9 +255,16 @@ export default function App() {
   const [authName, setAuthName] = useState('');
   const [authFormError, setAuthFormError] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [dailyGoalBanner, setDailyGoalBanner] = useState<{ goal: number } | null>(
+    null
+  );
   const [reportingQuestion, setReportingQuestion] = useState<Question | null>(null);
   const [adminReports, setAdminReports] = useState<QuestionReport[]>([]);
   const [adminUsers, setAdminUsers] = useState<UserSignupRecord[]>([]);
+  const [adminAiUsageLogs, setAdminAiUsageLogs] = useState<AiUsageLogRecord[]>([]);
+  const [customQuestions, setCustomQuestions] = useState<CustomQuestionRecord[]>(() =>
+    getActiveCustomQuestions()
+  );
   const [overrideVersion, setOverrideVersion] = useState(0);
   const [editingQuestionTarget, setEditingQuestionTarget] = useState<{
     question: Question;
@@ -294,6 +350,64 @@ export default function App() {
     saveTheme(theme);
   }, [theme]);
 
+  // Circular View Transitions API theme toggle anchored to the button click point
+  const handleToggleTheme = useCallback(
+    (e?: React.MouseEvent<HTMLButtonElement>) => {
+      const nextTheme: 'dark' | 'light' = theme === 'dark' ? 'light' : 'dark';
+      const prefersReduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const docWithTransition = document as Document & {
+        startViewTransition?: (cb: () => void) => unknown;
+      };
+
+      if (
+        !prefersReduced &&
+        typeof docWithTransition.startViewTransition === 'function'
+      ) {
+        let x = window.innerWidth / 2;
+        let y = 28;
+        if (e) {
+          const rect = e.currentTarget.getBoundingClientRect();
+          x = e.clientX || rect.left + rect.width / 2;
+          y = e.clientY || rect.top + rect.height / 2;
+        }
+        document.documentElement.style.setProperty('--theme-reveal-x', `${x}px`);
+        document.documentElement.style.setProperty('--theme-reveal-y', `${y}px`);
+        docWithTransition.startViewTransition(() => {
+          document.documentElement.classList.toggle('dark', nextTheme === 'dark');
+          setTheme(nextTheme);
+        });
+      } else {
+        setTheme(nextTheme);
+      }
+    },
+    [theme]
+  );
+
+  // Trigger non-blocking Daily Goal celebration banner once per calendar day
+  const triggerDailyGoalCelebrationIfFirst = useCallback(
+    (todayKey: string, prevAttempted: number, nextAttempted: number, goal: number) => {
+      if (prevAttempted >= goal || nextAttempted < goal) return;
+      try {
+        const storageKey = 'knowyourncert_goal_celebrated_date';
+        if (window.localStorage.getItem(storageKey) === todayKey) return;
+        window.localStorage.setItem(storageKey, todayKey);
+      } catch {
+        // ignore storage errors
+      }
+      setDailyGoalBanner({ goal });
+    },
+    []
+  );
+
+  // Auto-dismiss Daily Goal Hit banner cleanly after 4.5s
+  useEffect(() => {
+    if (!dailyGoalBanner) return;
+    const t = window.setTimeout(() => setDailyGoalBanner(null), 4500);
+    return () => window.clearTimeout(t);
+  }, [dailyGoalBanner]);
+
   // Persist local guest progress when signed out, and mirror per-user offline backup when signed in
   useEffect(() => {
     if (!authReady) return;
@@ -304,18 +418,59 @@ export default function App() {
     }
   }, [progress, authUser, authReady, syncState]);
 
+  // Global Ctrl+K / Cmd+K shortcut to open NCERT Search
+  useEffect(() => {
+    const onGlobalKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setShowGlobalSearch((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', onGlobalKeyDown);
+    return () => window.removeEventListener('keydown', onGlobalKeyDown);
+  }, []);
+
   // Android hardware back button & browser history back navigation handler
+  const prevHistoryDepthRef = useRef(0);
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const isModalOpen = showAuthModal || showResetModal || mobileMenuOpen;
-    if (activeView !== 'dashboard' || isModalOpen) {
+    const isModalOpen =
+      showAuthModal ||
+      showResetModal ||
+      mobileMenuOpen ||
+      showGlobalSearch ||
+      Boolean(reportingQuestion) ||
+      Boolean(editingQuestionTarget);
+    const depth = (activeView !== 'dashboard' ? 1 : 0) + (isModalOpen ? 1 : 0);
+    if (depth > prevHistoryDepthRef.current) {
       window.history.pushState({ knowYourNcertGuard: true }, '');
     }
-  }, [activeView, showAuthModal, showResetModal, mobileMenuOpen]);
+    prevHistoryDepthRef.current = depth;
+  }, [
+    activeView,
+    showAuthModal,
+    showResetModal,
+    mobileMenuOpen,
+    showGlobalSearch,
+    reportingQuestion,
+    editingQuestionTarget,
+  ]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const onPopState = () => {
+      if (editingQuestionTarget) {
+        setEditingQuestionTarget(null);
+        return;
+      }
+      if (reportingQuestion) {
+        setReportingQuestion(null);
+        return;
+      }
+      if (showGlobalSearch) {
+        setShowGlobalSearch(false);
+        return;
+      }
       if (showAuthModal) {
         setShowAuthModal(false);
         return;
@@ -341,7 +496,16 @@ export default function App() {
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [activeView, previousView, showAuthModal, showResetModal, mobileMenuOpen]);
+  }, [
+    activeView,
+    previousView,
+    showAuthModal,
+    showResetModal,
+    mobileMenuOpen,
+    showGlobalSearch,
+    reportingQuestion,
+    editingQuestionTarget,
+  ]);
 
   // Clear pending debounced note timers & flush cloud buffers on page hide/unmount
   useEffect(() => {
@@ -445,6 +609,7 @@ export default function App() {
           await mergeProgressToCloud(authUser, localGuest);
           if (cancelled) return;
           saveProgress(EMPTY_PROGRESS);
+          clearLegacyRevisionState();
           setToastMessage('Local progress merged and synced to your account.');
         }
 
@@ -556,16 +721,18 @@ export default function App() {
     [authUser]
   );
 
-  // Real-time Admin Question Reports & User Sign-Ups listeners (exclusively active for admin sahilmahmood109@gmail.com)
+  // Real-time Admin Question Reports, User Sign-Ups & AI API Usage Logs listeners (exclusively active for admin sahilmahmood109@gmail.com)
   useEffect(() => {
     if (!authUser || !isAdminUser(authUser)) {
       setAdminReports([]);
       setAdminUsers([]);
+      setAdminAiUsageLogs([]);
       return;
     }
     if (!authUser.emailVerified) {
       setAdminReports([]);
       setAdminUsers([]);
+      setAdminAiUsageLogs([]);
       void refreshAdminVerificationIfNeeded(authUser).then((verified) => {
         if (verified && auth.currentUser) {
           setAuthUser(auth.currentUser);
@@ -597,9 +764,20 @@ export default function App() {
       }
     );
 
+    const unsubAiLogs = subscribeToAdminAiUsageLogs(
+      authUser,
+      (list) => {
+        setAdminAiUsageLogs(list);
+      },
+      (err) => {
+        handleSyncFailure(err);
+      }
+    );
+
     return () => {
       unsubReports();
       unsubUsers();
+      unsubAiLogs();
     };
   }, [authUser, authUser?.emailVerified, syncRetryNonce, handleSyncFailure]);
 
@@ -649,6 +827,25 @@ export default function App() {
       unsubOverrides();
     };
   }, [syncRetryNonce, reconcileAttemptsWithOverrides, handleSyncFailure]);
+
+  // Real-time Custom Questions listener (syncs admin-typed new questions live to ALL students)
+  useEffect(() => {
+    const unsubCustom = subscribeToCustomQuestions(
+      (records) => {
+        applyCustomQuestions(records);
+        setCustomQuestions(records);
+        setOverrideVersion((v) => v + 1);
+      },
+      (err) => {
+        if (!isTransientNetworkError(err)) {
+          handleSyncFailure(err);
+        }
+      }
+    );
+    return () => {
+      unsubCustom();
+    };
+  }, [syncRetryNonce, handleSyncFailure]);
 
   const runCloudWrite = useCallback(
     async (task: (user: User) => Promise<void>) => {
@@ -887,6 +1084,20 @@ export default function App() {
     [progress.mistakes]
   );
 
+  const unanalyzedMistakeCount = useMemo(() => {
+    const analyzed = progress.aiAnalyzedMistakes ?? {};
+    let count = 0;
+    for (const entry of Object.values(progress.mistakes)) {
+      if (entry.status === 'mastered') continue;
+      if (!QUESTION_BY_ID[entry.questionId]) continue;
+      const fp = getMistakeFingerprint(entry, progress.attempts[entry.questionId]);
+      if (analyzed[entry.questionId] !== fp) {
+        count += 1;
+      }
+    }
+    return count;
+  }, [progress.mistakes, progress.attempts, progress.aiAnalyzedMistakes]);
+
   const totalAttempted = useMemo(
     () => Object.keys(progress.attempts).length,
     [progress.attempts]
@@ -904,7 +1115,11 @@ export default function App() {
       chapterId: string,
       mode: 'study' | 'test',
       section: SectionType | 'all' = 'all',
-      options?: { startFromBeginning?: boolean; resumeQuestionId?: string }
+      options?: {
+        startFromBeginning?: boolean;
+        resumeQuestionId?: string;
+        exactQuestionJump?: boolean;
+      }
     ) => {
       if (activeView !== 'practice') {
         setPreviousView(activeView);
@@ -926,6 +1141,7 @@ export default function App() {
         resumeQuestionId: options?.startFromBeginning
           ? undefined
           : options?.resumeQuestionId,
+        exactQuestionJump: Boolean(options?.exactQuestionJump),
       });
       setActiveView('practice');
       setMobileMenuOpen(false);
@@ -969,18 +1185,33 @@ export default function App() {
   );
 
   const startMistakeDrill = useCallback(
-    (chapterId?: string, scope: 'active' | 'all' = 'active') => {
+    (
+      chapterId?: string,
+      scope: 'active' | 'all' = 'active',
+      customQuestions?: Question[]
+    ) => {
       if (activeView !== 'practice') {
         setPreviousView(activeView);
       }
-      setSessionConfig({
-        id: `mistakes-${chapterId ?? 'all'}-${scope}-${Date.now()}`,
-        source: 'mistakes',
-        chapterId,
-        mode: 'study',
-        initialSection: 'all',
-        mistakeStatusScope: scope,
-      });
+      if (customQuestions && customQuestions.length > 0) {
+        setSessionConfig({
+          id: `mistakes-filtered-${Date.now()}`,
+          source: 'custom',
+          customQuestions,
+          customTitle: `Filtered Mistake Drill (${customQuestions.length} Qs)`,
+          mode: 'study',
+          initialSection: 'all',
+        });
+      } else {
+        setSessionConfig({
+          id: `mistakes-${chapterId ?? 'all'}-${scope}-${Date.now()}`,
+          source: 'mistakes',
+          chapterId,
+          mode: 'study',
+          initialSection: 'all',
+          mistakeStatusScope: scope,
+        });
+      }
       setActiveView('practice');
       setMobileMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -989,17 +1220,28 @@ export default function App() {
   );
 
   const startBookmarkDrill = useCallback(
-    (chapterId?: string) => {
+    (chapterId?: string, customQuestions?: Question[]) => {
       if (activeView !== 'practice') {
         setPreviousView(activeView);
       }
-      setSessionConfig({
-        id: `bookmarks-${chapterId ?? 'all'}-${Date.now()}`,
-        source: 'bookmarks',
-        chapterId,
-        mode: 'study',
-        initialSection: 'all',
-      });
+      if (customQuestions && customQuestions.length > 0) {
+        setSessionConfig({
+          id: `bookmarks-filtered-${Date.now()}`,
+          source: 'custom',
+          customQuestions,
+          customTitle: `Filtered Bookmarks Drill (${customQuestions.length} Qs)`,
+          mode: 'study',
+          initialSection: 'all',
+        });
+      } else {
+        setSessionConfig({
+          id: `bookmarks-${chapterId ?? 'all'}-${Date.now()}`,
+          source: 'bookmarks',
+          chapterId,
+          mode: 'study',
+          initialSection: 'all',
+        });
+      }
       setActiveView('practice');
       setMobileMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1045,6 +1287,64 @@ export default function App() {
 
       if (authUser) {
         void runCloudWrite((user) => updateDailyGoalInCloud(user, safeGoal));
+      }
+    },
+    [authUser, runCloudWrite]
+  );
+
+  const handleUpdateFlashcardStatus = useCallback(
+    (cardId: string, status: FlashcardStatus) => {
+      const prev = progressRef.current;
+      const nextStatuses: Record<string, FlashcardStatus> = {
+        ...(prev.flashcardStatuses ?? {}),
+        [cardId]: status,
+      };
+      const nextProgress: UserProgressState = {
+        ...prev,
+        flashcardStatuses: nextStatuses,
+      };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+      clearLegacyRevisionState();
+
+      if (authUser) {
+        void runCloudWrite((user) =>
+          upsertFlashcardStatusInCloud(user.uid, cardId, status)
+        );
+      }
+    },
+    [authUser, runCloudWrite]
+  );
+
+  const handleRecordBlitzFinish = useCallback(
+    (score: number, maxStreak: number) => {
+      const prev = progressRef.current;
+      const nextHigh = Math.max(prev.blitzHighScore ?? 0, Math.round(score));
+      const nextStreak = Math.max(prev.blitzBestStreak ?? 0, Math.max(0, Math.round(maxStreak)));
+      const nextGames = (prev.blitzGamesPlayed ?? 0) + 1;
+
+      const nextProgress: UserProgressState = {
+        ...prev,
+        blitzHighScore: nextHigh,
+        blitzBestStreak: nextStreak,
+        blitzGamesPlayed: nextGames,
+      };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+      clearLegacyRevisionState();
+
+      if (authUser) {
+        void runCloudWrite((user) =>
+          updateBlitzStatsInCloud(
+            user,
+            {
+              blitzHighScore: nextHigh,
+              blitzBestStreak: nextStreak,
+              blitzGamesPlayed: nextGames,
+            },
+            'merge'
+          )
+        );
       }
     },
     [authUser, runCloudWrite]
@@ -1132,6 +1432,14 @@ export default function App() {
       progressRef.current = nextProgress;
       setProgress(nextProgress);
 
+      const activeDailyGoal = prev.dailyGoal ?? DEFAULT_DAILY_GOAL;
+      triggerDailyGoalCelebrationIfFirst(
+        todayKey,
+        existingDay.attempted,
+        nextDay.attempted,
+        activeDailyGoal
+      );
+
       if (authUser) {
         const mistakeToSync = updatedMistake;
 
@@ -1177,7 +1485,13 @@ export default function App() {
         });
       }
     },
-    [authUser, runCloudWrite, handleSyncFailure, flushDeferredCloudStateIfIdle]
+    [
+      authUser,
+      runCloudWrite,
+      handleSyncFailure,
+      flushDeferredCloudStateIfIdle,
+      triggerDailyGoalCelebrationIfFirst,
+    ]
   );
 
   const handleRecordBatchAttempts = useCallback(
@@ -1285,6 +1599,14 @@ export default function App() {
       progressRef.current = nextProgress;
       setProgress(nextProgress);
 
+      const activeDailyGoal = prev.dailyGoal ?? DEFAULT_DAILY_GOAL;
+      triggerDailyGoalCelebrationIfFirst(
+        todayKey,
+        existingDay.attempted,
+        nextDay.attempted,
+        activeDailyGoal
+      );
+
       if (authUser) {
         const attemptsList = Array.from(attemptsToSync.values());
         const mistakesList = Array.from(mistakesToSync.values());
@@ -1315,7 +1637,7 @@ export default function App() {
         });
       }
     },
-    [authUser, runCloudWrite]
+    [authUser, runCloudWrite, triggerDailyGoalCelebrationIfFirst]
   );
 
   const handleToggleBookmark = useCallback(
@@ -1479,6 +1801,136 @@ export default function App() {
     [authUser, runCloudWrite]
   );
 
+  const handleSaveAiMistakeNote = useCallback(
+    (note: AiMistakeNote) => {
+      const prev = progressRef.current;
+      const existingNotes = (prev.aiMistakeNotes ?? []).filter((n) => n.id !== note.id);
+      const nextNotes = [note, ...existingNotes].sort((a, b) =>
+        b.generatedAtIso.localeCompare(a.generatedAtIso)
+      );
+      const nextAnalyzed: Record<string, string> = {
+        ...(prev.aiAnalyzedMistakes ?? {}),
+        ...note.coveredMistakeVersions,
+      };
+      const nextProgress: UserProgressState = {
+        ...prev,
+        aiMistakeNotes: nextNotes,
+        aiAnalyzedMistakes: nextAnalyzed,
+      };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+
+      if (authUser) {
+        void runCloudWrite(async (user) => {
+          await Promise.all([
+            saveAiMistakeNoteInCloud(user.uid, note),
+            upsertAiAnalyzedMistakesInCloud(
+              user.uid,
+              note.coveredMistakeVersions,
+              note.id,
+              note.viewedAtIso || note.generatedAtIso
+            ),
+          ]);
+        });
+      }
+    },
+    [authUser, runCloudWrite]
+  );
+
+  const handleMarkAiMistakeNoteAction = useCallback(
+    (noteId: string, action: 'viewed' | 'downloaded') => {
+      const prev = progressRef.current;
+      const nowIso = new Date().toISOString();
+      const target = (prev.aiMistakeNotes ?? []).find((n) => n.id === noteId);
+      if (!target) return;
+
+      const patch =
+        action === 'downloaded'
+          ? { downloadedAtIso: nowIso, viewedAtIso: target.viewedAtIso || nowIso }
+          : { viewedAtIso: nowIso };
+
+      const nextNotes = (prev.aiMistakeNotes ?? []).map((n) =>
+        n.id === noteId ? { ...n, ...patch } : n
+      );
+      const nextAnalyzed: Record<string, string> = {
+        ...(prev.aiAnalyzedMistakes ?? {}),
+        ...target.coveredMistakeVersions,
+      };
+      const nextProgress: UserProgressState = {
+        ...prev,
+        aiMistakeNotes: nextNotes,
+        aiAnalyzedMistakes: nextAnalyzed,
+      };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+
+      if (authUser) {
+        void runCloudWrite(async (user) => {
+          await Promise.all([
+            updateAiMistakeNoteTimestampsInCloud(user.uid, noteId, patch),
+            upsertAiAnalyzedMistakesInCloud(
+              user.uid,
+              target.coveredMistakeVersions,
+              noteId,
+              nowIso
+            ),
+          ]);
+        });
+      }
+    },
+    [authUser, runCloudWrite]
+  );
+
+  const handleDeleteAiMistakeNote = useCallback(
+    (noteId: string) => {
+      const prev = progressRef.current;
+      const nextNotes = (prev.aiMistakeNotes ?? []).filter((n) => n.id !== noteId);
+      const nextProgress: UserProgressState = {
+        ...prev,
+        aiMistakeNotes: nextNotes,
+      };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+      setToastMessage('Archived note deleted.');
+
+      if (authUser) {
+        void runCloudWrite((user) => deleteAiMistakeNoteInCloud(user.uid, noteId));
+      }
+    },
+    [authUser, runCloudWrite]
+  );
+
+  const handleRecordAiApiUsage = useCallback(
+    (usage: RecordAiUsageLogInput) => {
+      if (!authUser) return;
+      void recordAiUsageLogInCloud(authUser, usage).catch(() => undefined);
+    },
+    [authUser]
+  );
+
+  const handleRefreshAdminAiUsageLogs = useCallback(async () => {
+    const activeUser = auth.currentUser ?? authUser;
+    if (!activeUser || !isAdminUser(activeUser) || !activeUser.emailVerified) return;
+    try {
+      const latest = await fetchAdminAiUsageLogs(activeUser);
+      setAdminAiUsageLogs(latest);
+    } catch (err) {
+      handleSyncFailure(err);
+    }
+  }, [authUser, handleSyncFailure]);
+
+  const handleDeleteAdminAiUsageLog = useCallback(
+    async (logId: string) => {
+      try {
+        await deleteAiUsageLogByAdmin(logId);
+        setToastMessage('API usage log deleted.');
+      } catch (err) {
+        handleSyncFailure(err);
+      }
+    },
+    [handleSyncFailure]
+  );
+
   const handleExportProgress = () => {
     const blob = new Blob([JSON.stringify(progress, null, 2)], {
       type: 'application/json',
@@ -1510,6 +1962,29 @@ export default function App() {
           notes: parsed.notes ?? {},
           sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
           dailyActivity: parsed.dailyActivity ?? {},
+          flashcardStatuses:
+            parsed.flashcardStatuses && typeof parsed.flashcardStatuses === 'object'
+              ? parsed.flashcardStatuses
+              : {},
+          aiMistakeNotes: Array.isArray(parsed.aiMistakeNotes)
+            ? parsed.aiMistakeNotes
+            : [],
+          aiAnalyzedMistakes:
+            parsed.aiAnalyzedMistakes && typeof parsed.aiAnalyzedMistakes === 'object'
+              ? parsed.aiAnalyzedMistakes
+              : {},
+          blitzHighScore:
+            typeof parsed.blitzHighScore === 'number' && Number.isFinite(parsed.blitzHighScore)
+              ? Math.round(parsed.blitzHighScore)
+              : 0,
+          blitzBestStreak:
+            typeof parsed.blitzBestStreak === 'number' && Number.isFinite(parsed.blitzBestStreak)
+              ? Math.max(0, Math.round(parsed.blitzBestStreak))
+              : 0,
+          blitzGamesPlayed:
+            typeof parsed.blitzGamesPlayed === 'number' && Number.isFinite(parsed.blitzGamesPlayed)
+              ? Math.max(0, Math.round(parsed.blitzGamesPlayed))
+              : 0,
           dailyGoal:
             typeof parsed.dailyGoal === 'number' &&
             Number.isFinite(parsed.dailyGoal) &&
@@ -1540,6 +2015,7 @@ export default function App() {
     progressRef.current = EMPTY_PROGRESS;
     setProgress(EMPTY_PROGRESS);
     clearResumeCursors(resumeScopeKey);
+    clearLegacyRevisionState();
     setResumeCursorVersion((v) => v + 1);
     setShowResetModal(false);
     if (authUser) {
@@ -1567,7 +2043,7 @@ export default function App() {
 
   const totalPyqCount = useMemo(
     () => ALL_QUESTIONS.filter((q) => q.section === 'pyq').length,
-    []
+    [overrideVersion]
   );
 
   const isAdmin = isAdminUser(authUser);
@@ -1653,9 +2129,82 @@ export default function App() {
     }
   }, [authUser, handleRefreshAuthUser, handleSyncFailure]);
 
+  const handleSaveCustomQuestion = useCallback(
+    async (input: SaveCustomQuestionInput): Promise<CustomQuestionRecord> => {
+      if (!authUser) {
+        throw new Error('Please sign in as admin to add or update questions.');
+      }
+      const saved = await saveCustomQuestionInCloud(authUser, input);
+      if (auth.currentUser && auth.currentUser.emailVerified && !authUser.emailVerified) {
+        setAuthUser(auth.currentUser);
+        setSyncRetryNonce((n) => n + 1);
+      }
+      const nextList = [
+        saved,
+        ...getActiveCustomQuestions().filter((q) => q.questionId !== saved.questionId),
+      ].sort((a, b) => b.createdAtIso.localeCompare(a.createdAtIso));
+      applyCustomQuestions(nextList);
+      setCustomQuestions(nextList);
+      setOverrideVersion((v) => v + 1);
+      return saved;
+    },
+    [authUser]
+  );
+
+  const handleDeleteCustomQuestion = useCallback(
+    async (questionId: string): Promise<void> => {
+      if (!authUser) {
+        throw new Error('Please sign in as admin to delete custom questions.');
+      }
+      await deleteCustomQuestionInCloud(authUser, questionId);
+      const nextList = getActiveCustomQuestions().filter(
+        (q) => q.questionId !== questionId
+      );
+      applyCustomQuestions(nextList);
+      setCustomQuestions(nextList);
+      setOverrideVersion((v) => v + 1);
+      setToastMessage('Custom question deleted from live question bank.');
+    },
+    [authUser]
+  );
+
   const handleSaveQuestionOverride = useCallback(
     async (input: SaveQuestionOverrideInput, linkedReportId?: string) => {
       if (!authUser) return;
+
+      // If admin uses "Fix Live" on an admin-created custom question, update the custom question directly
+      if (isCustomQuestion(input.questionId)) {
+        const existing = getActiveCustomQuestions().find(
+          (q) => q.questionId === input.questionId
+        );
+        if (existing) {
+          await handleSaveCustomQuestion({
+            questionId: existing.questionId,
+            chapterId: input.chapterId,
+            section: input.section,
+            number: existing.number,
+            prompt: input.prompt,
+            assertion: input.assertion,
+            reason: input.reason,
+            options: input.options,
+            correctIndex: input.correctIndex,
+            ncertRef: input.ncertRef,
+            explanation: input.explanation,
+          });
+          if (linkedReportId) {
+            await updateQuestionReportByAdmin(linkedReportId, {
+              status: 'resolved',
+            }).catch(() => undefined);
+          }
+          setToastMessage(
+            linkedReportId
+              ? 'Custom question updated live & student report marked as Resolved!'
+              : 'Custom question updated live for all students!'
+          );
+          return;
+        }
+      }
+
       const saved = await saveQuestionOverrideInCloud(authUser, input);
       if (auth.currentUser && auth.currentUser.emailVerified && !authUser.emailVerified) {
         setAuthUser(auth.currentUser);
@@ -1680,7 +2229,7 @@ export default function App() {
           : 'Live question fix published online for all students!'
       );
     },
-    [authUser, reconcileAttemptsWithOverrides]
+    [authUser, handleSaveCustomQuestion, reconcileAttemptsWithOverrides]
   );
 
   const handleRevertQuestionOverride = useCallback(
@@ -1788,6 +2337,12 @@ export default function App() {
       count: activeMistakeCount > 0 ? activeMistakeCount : undefined,
     },
     {
+      id: 'ai-notes',
+      label: 'AI Mistake Notes',
+      icon: <Sparkles className="w-4 h-4" />,
+      count: unanalyzedMistakeCount > 0 ? unanalyzedMistakeCount : undefined,
+    },
+    {
       id: 'bookmarks',
       label: 'Bookmarks',
       icon: <Bookmark className="w-4 h-4" />,
@@ -1795,6 +2350,12 @@ export default function App() {
     },
     ...(isAdmin
       ? [
+          {
+            id: 'admin-add-questions' as const,
+            label: 'Admin Add Questions',
+            icon: <PlusCircle className="w-4 h-4 text-emerald-500" />,
+            count: customQuestions.length > 0 ? customQuestions.length : undefined,
+          },
           {
             id: 'admin-users' as const,
             label: 'Admin Users',
@@ -1811,6 +2372,12 @@ export default function App() {
                 : adminReports.length > 0
                 ? adminReports.length
                 : undefined,
+          },
+          {
+            id: 'admin-api' as const,
+            label: 'Admin API Limits',
+            icon: <Gauge className="w-4 h-4 text-emerald-500" />,
+            count: adminAiUsageLogs.length > 0 ? adminAiUsageLogs.length : undefined,
           },
         ]
       : []),
@@ -1833,12 +2400,18 @@ export default function App() {
       ? 'Mock Test Builder'
       : activeView === 'mistakes'
       ? 'Mistake Notebook'
+      : activeView === 'ai-notes'
+      ? 'AI Mistake Analysis'
       : activeView === 'bookmarks'
       ? 'Bookmarks'
+      : activeView === 'admin-add-questions'
+      ? 'Admin · Add Questions'
       : activeView === 'admin-users'
       ? 'Admin · Registered Users'
       : activeView === 'admin-reports'
       ? 'Admin · Question Reports'
+      : activeView === 'admin-api'
+      ? 'Admin · Gemini API Limits'
       : 'Practice Session';
 
   const userInitials = useMemo(() => {
@@ -1851,7 +2424,7 @@ export default function App() {
       .join('');
   }, [authUser]);
 
-  const sidebarContent = (
+  const renderSidebarContent = (layoutPrefix: 'desktop' | 'mobile') => (
     <div className="flex flex-col h-full">
       {/* Brand Header */}
       <div className="h-14 px-5 flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800/90 shrink-0">
@@ -1899,10 +2472,12 @@ export default function App() {
             >
               {isActive && (
                 <motion.span
-                  layoutId="sidebar-active-bg"
-                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  layoutId={`${layoutPrefix}-sidebar-active-bg`}
+                  transition={{ type: 'spring', stiffness: 460, damping: 36 }}
                   className="absolute inset-0 rounded-lg bg-zinc-900/[0.06] dark:bg-zinc-800/90"
-                />
+                >
+                  <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-emerald-500 dark:bg-emerald-400" />
+                </motion.span>
               )}
               <span className="relative z-10 flex items-center gap-2.5">
                 {item.icon}
@@ -1947,14 +2522,26 @@ export default function App() {
             </div>
 
             <div className="flex items-center justify-between pt-1.5 border-t border-zinc-200/70 dark:border-zinc-800/80 text-[11px]">
-              <span className="inline-flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+              <AnimatePresence mode="wait" initial={false}>
                 {syncState === 'syncing' || syncState === 'connecting' ? (
-                  <>
+                  <motion.span
+                    key="syncing"
+                    initial={{ opacity: 0, y: 2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -2 }}
+                    transition={{ duration: 0.14 }}
+                    className="inline-flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400"
+                  >
                     <Loader2 className="w-3 h-3 animate-spin" />
                     <span>Syncing...</span>
-                  </>
+                  </motion.span>
                 ) : syncState === 'offline' ? (
-                  <button
+                  <motion.button
+                    key="offline"
+                    initial={{ opacity: 0, y: 2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -2 }}
+                    transition={{ duration: 0.14 }}
                     type="button"
                     onClick={() => {
                       autoRetryCountRef.current = 0;
@@ -1965,19 +2552,33 @@ export default function App() {
                   >
                     <CloudOff className="w-3 h-3 text-amber-500" />
                     <span>Offline · Retry</span>
-                  </button>
+                  </motion.button>
                 ) : syncState === 'error' ? (
-                  <>
+                  <motion.span
+                    key="error"
+                    initial={{ opacity: 0, y: 2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -2 }}
+                    transition={{ duration: 0.14 }}
+                    className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400"
+                  >
                     <CloudOff className="w-3 h-3 text-amber-500" />
-                    <span className="text-amber-600 dark:text-amber-400">Sync paused</span>
-                  </>
+                    <span>Sync paused</span>
+                  </motion.span>
                 ) : (
-                  <>
-                    <Cloud className="w-3 h-3 text-emerald-500" />
-                    <span className="text-emerald-600 dark:text-emerald-400">Cloud synced</span>
-                  </>
+                  <motion.span
+                    key="synced"
+                    initial={{ opacity: 0, y: 2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -2 }}
+                    transition={{ duration: 0.16 }}
+                    className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400"
+                  >
+                    <SyncCheckIcon className="w-3.5 h-3.5 text-emerald-500" />
+                    <span>Cloud synced</span>
+                  </motion.span>
                 )}
-              </span>
+              </AnimatePresence>
 
               <button
                 onClick={handleSignOut}
@@ -2041,7 +2642,7 @@ export default function App() {
 
         <div className="grid grid-cols-4 gap-1.5 pt-1">
           <button
-            onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+            onClick={handleToggleTheme}
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-[#1A1A1F] flex items-center justify-center transition-colors cursor-pointer"
           >
@@ -2089,7 +2690,7 @@ export default function App() {
       <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#0A0A0B] text-zinc-900 dark:text-zinc-100 flex">
         {/* Desktop Sidebar */}
         <aside className="hidden lg:flex lg:flex-col w-60 fixed inset-y-0 left-0 border-r border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#101013] z-30">
-          {sidebarContent}
+          {renderSidebarContent('desktop')}
         </aside>
 
         {/* Mobile Slide-Over Sidebar */}
@@ -2111,7 +2712,7 @@ export default function App() {
                 transition={{ type: 'spring', stiffness: 380, damping: 36 }}
                 className="relative w-64 max-w-[80vw] bg-white dark:bg-[#101013] border-r border-zinc-200 dark:border-zinc-800 h-full z-10"
               >
-                {sidebarContent}
+                {renderSidebarContent('mobile')}
               </motion.aside>
             </div>
           )}
@@ -2134,7 +2735,20 @@ export default function App() {
               </span>
             </div>
 
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowGlobalSearch(true)}
+                aria-label="Search NCERT (Ctrl+K)"
+                className="h-9 px-2.5 sm:px-3 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Search className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden md:inline">Search NCERT...</span>
+                <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400">
+                  Ctrl K
+                </kbd>
+              </button>
+
               <PWAInstallButton
                 variant="header"
                 onInstalled={() =>
@@ -2157,7 +2771,7 @@ export default function App() {
               )}
 
               <button
-                onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+                onClick={handleToggleTheme}
                 className="lg:hidden p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 cursor-pointer"
                 aria-label="Toggle theme"
               >
@@ -2198,7 +2812,12 @@ export default function App() {
 
           {/* Main Workspace Container */}
           <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 py-8">
-            <div>
+            <motion.div
+              key={activeView}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18, ease: MOTION_EASE }}
+            >
               {activeView === 'dashboard' && (
                 <DashboardView
                   progress={progress}
@@ -2239,6 +2858,8 @@ export default function App() {
                 <ShortNotesView
                   isAdmin={isAdmin}
                   authUser={authUser}
+                  initialSearchQuery={shortNotesInitialQuery}
+                  onClearInitialSearchQuery={() => setShortNotesInitialQuery('')}
                   onStartChapter={startChapterPractice}
                   onNotify={(msg) => setToastMessage(msg)}
                 />
@@ -2248,8 +2869,12 @@ export default function App() {
                 <RevisionHubView
                   progress={progress}
                   initialTab={revisionTab}
+                  initialCardId={revisionInitialCardId}
+                  onClearInitialCardId={() => setRevisionInitialCardId(null)}
                   onStartChapter={startChapterPractice}
                   onRecordAttempt={handleRecordAttempt}
+                  onUpdateFlashcardStatus={handleUpdateFlashcardStatus}
+                  onRecordBlitzFinish={handleRecordBlitzFinish}
                   onNotify={(msg) => setToastMessage(msg)}
                 />
               )}
@@ -2289,6 +2914,19 @@ export default function App() {
                 />
               )}
 
+              {activeView === 'ai-notes' && (
+                <AiMistakeAnalysisView
+                  progress={progress}
+                  overrideVersion={overrideVersion}
+                  onSaveGeneratedNote={handleSaveAiMistakeNote}
+                  onMarkNoteAction={handleMarkAiMistakeNoteAction}
+                  onDeleteNote={handleDeleteAiMistakeNote}
+                  onRecordApiUsage={handleRecordAiApiUsage}
+                  onBrowseChapters={() => navigateTo('chapters')}
+                  onNotify={(msg) => setToastMessage(msg)}
+                />
+              )}
+
               {activeView === 'bookmarks' && (
                 <BookmarksView
                   progress={progress}
@@ -2304,6 +2942,24 @@ export default function App() {
                       ? (q) => setEditingQuestionTarget({ question: q })
                       : undefined
                   }
+                />
+              )}
+
+              {activeView === 'admin-add-questions' && (
+                <AdminAddQuestionsView
+                  authUser={authUser}
+                  customQuestions={customQuestions}
+                  overrideVersion={overrideVersion}
+                  onSaveCustomQuestion={handleSaveCustomQuestion}
+                  onDeleteCustomQuestion={handleDeleteCustomQuestion}
+                  onOpenQuestionInPractice={(chId, sec, qId) =>
+                    startChapterPractice(chId, 'study', sec, {
+                      resumeQuestionId: qId,
+                      exactQuestionJump: true,
+                    })
+                  }
+                  onRefreshAuthUser={handleRefreshAuthUser}
+                  onNotify={(msg) => setToastMessage(msg)}
                 />
               )}
 
@@ -2333,8 +2989,20 @@ export default function App() {
                   onOpenQuestionInPractice={(chId, sec, qId) =>
                     startChapterPractice(chId, 'study', sec, {
                       resumeQuestionId: qId,
+                      exactQuestionJump: true,
                     })
                   }
+                  onRefreshAuthUser={handleRefreshAuthUser}
+                  onNotify={(msg) => setToastMessage(msg)}
+                />
+              )}
+
+              {activeView === 'admin-api' && (
+                <AdminApiUsageView
+                  authUser={authUser}
+                  usageLogs={adminAiUsageLogs}
+                  onRefreshLogs={handleRefreshAdminAiUsageLogs}
+                  onDeleteLog={handleDeleteAdminAiUsageLog}
                   onRefreshAuthUser={handleRefreshAuthUser}
                   onNotify={(msg) => setToastMessage(msg)}
                 />
@@ -2361,6 +3029,7 @@ export default function App() {
                       ? (q) => setEditingQuestionTarget({ question: q })
                       : undefined
                   }
+                  onRecordApiUsage={handleRecordAiApiUsage}
                   onSwitchMode={(newMode) =>
                     setSessionConfig((prev) =>
                       prev
@@ -2377,7 +3046,7 @@ export default function App() {
                   }
                 />
               )}
-            </div>
+            </motion.div>
           </main>
 
           {/* Website Footer */}
@@ -2420,17 +3089,55 @@ export default function App() {
         {/* Offline Mode Indicator */}
         <OfflineIndicator />
 
-        {/* Subtle Toast Banner */}
+        {/* First-Time Daily Goal Hit Non-Blocking Top Celebration Banner */}
         <AnimatePresence>
+          {dailyGoalBanner && (
+            <motion.div
+              initial={{ opacity: 0, y: -18, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.96 }}
+              transition={{ duration: 0.24, ease: MOTION_EASE }}
+              className="fixed top-16 left-1/2 -translate-x-1/2 z-40 pointer-events-auto"
+            >
+              <div className="relative px-4 py-2.5 rounded-xl border border-emerald-500/40 bg-white/95 dark:bg-[#141716]/95 backdrop-blur-md shadow-xl flex items-center gap-3 overflow-visible">
+                <ConfettiBurst active count={18} />
+                <div className="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                  <Target className="w-4 h-4" />
+                </div>
+                <div className="pr-1">
+                  <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-50 whitespace-nowrap">
+                    Daily Goal Hit!
+                  </p>
+                  <p className="text-[11px] font-mono tabular-nums text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                    {dailyGoalBanner.goal} NCERT Qs completed today
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDailyGoalBanner(null)}
+                  aria-label="Dismiss goal celebration"
+                  className="p-1 rounded-md text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer shrink-0"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Subtle Toast Banner with Slide & Progress Drain */}
+        <AnimatePresence mode="wait">
           {toastMessage && (
             <motion.div
-              initial={{ opacity: 0, y: 14, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.97 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#19191D] text-xs font-medium text-zinc-900 dark:text-zinc-100 shadow-lg"
+              key={toastMessage}
+              initial={{ opacity: 0, x: 24, y: 8, scale: 0.98 }}
+              animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+              exit={{ opacity: 0, x: 16, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: MOTION_EASE }}
+              className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#19191D] text-xs font-medium text-zinc-900 dark:text-zinc-100 shadow-lg overflow-hidden"
             >
-              {toastMessage}
+              <span>{toastMessage}</span>
+              <span className="animate-toast-drain absolute left-0 right-0 bottom-0 h-[2px] bg-emerald-500/80 dark:bg-emerald-400/80" />
             </motion.div>
           )}
         </AnimatePresence>
@@ -2626,6 +3333,24 @@ export default function App() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Global NCERT Search Modal (Ctrl+K) */}
+        <GlobalSearchModal
+          isOpen={showGlobalSearch}
+          progress={progress}
+          overrideVersion={overrideVersion}
+          onClose={() => setShowGlobalSearch(false)}
+          onSelectChapter={startChapterPractice}
+          onSelectFlashcard={(cardId) => {
+            setRevisionTab('flashcards');
+            setRevisionInitialCardId(cardId);
+            navigateTo('revision');
+          }}
+          onSelectShortNote={(noteTitle) => {
+            setShortNotesInitialQuery(noteTitle);
+            navigateTo('notes');
+          }}
+        />
       </div>
     </MotionConfig>
   );

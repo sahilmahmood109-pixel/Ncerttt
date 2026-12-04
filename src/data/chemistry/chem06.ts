@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem06Pyqs } from '../pyq/chem06Pyq';
 
 const ID = 'chem-ch6';
 
@@ -10,7 +11,7 @@ export const chem06: ChapterMeta = {
   shortTitle: 'Thermodynamics',
   classLevel: 'Class XI',
   subject: 'chemistry',
-  maxMarks: 160,
+  maxMarks: 560,
   questions: [
     // SECTION-I: NCERT Liners (1-20)
     tf(ID, 1, 'For one mole of ideal gas, Cᵥ = Cₚ – R.', true, 'NCERT-XI, Pg. 169'),
@@ -132,5 +133,8 @@ export const chem06: ChapterMeta = {
       1,
       'Breaking H–H bond is endothermic (ΔH > 0) and increases the number of gaseous particles from 1 to 2, increasing randomness (ΔS > 0).'
     ),
+
+    // SECTION-IV: NEET PYQs (1990–2026)
+    ...chem06Pyqs,
   ],
 };

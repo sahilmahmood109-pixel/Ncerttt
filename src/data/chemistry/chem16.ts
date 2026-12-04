@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem16Pyqs } from '../pyq/chem16Pyq';
 
 const ID = 'chem-ch16';
 
@@ -10,7 +11,7 @@ export const chem16: ChapterMeta = {
   shortTitle: 'Solutions',
   classLevel: 'Class XII',
   subject: 'chemistry',
-  maxMarks: 204,
+  maxMarks: 484,
   questions: [
     // SECTION-I: NCERT Liners (1-30)
     tf(ID, 1, 'Solutions are homogeneous mixtures of two or more than two components.', true, 'NCERT-XII, Pg. 35'),
@@ -150,5 +151,8 @@ export const chem16: ChapterMeta = {
       1,
       'Statements A and B are correct; statement C is false because solubility of solids in liquids is significantly affected by temperature changes.'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026)
+    ...chem16Pyqs,
   ],
 };

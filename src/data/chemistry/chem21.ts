@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem21Pyqs } from '../pyq/chem21Pyq';
 
 const ID = 'chem-ch21';
 
@@ -10,7 +11,7 @@ export const chem21: ChapterMeta = {
   shortTitle: 'p-Block (XII)',
   classLevel: 'Class XII',
   subject: 'chemistry',
-  maxMarks: 340,
+  maxMarks: 760,
   questions: [
     // SECTION-I: NCERT Liners (1-59)
     tf(ID, 1, 'Arsenic and antimony are metalloids.', true, 'NCERT-XII, Pg. 172'),
@@ -189,5 +190,8 @@ export const chem21: ChapterMeta = {
       3,
       'Dilution of oleum with water in the Contact process yields sulphuric acid that is 96–98% pure.'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026)
+    ...chem21Pyqs,
   ],
 };

@@ -20,6 +20,7 @@ import {
   SubjectId,
   UserProgressState,
 } from '../types/ncert';
+import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
 
 export interface CustomMockLaunchPayload {
   title: string;
@@ -459,20 +460,30 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                   ['botany', `Botany (${BOTANY_CHAPTERS.length})`],
                   ['chemistry', `Chemistry (${CHEMISTRY_CHAPTERS.length})`],
                 ] as const
-              ).map(([subj, label]) => (
-                <button
-                  key={subj}
-                  type="button"
-                  onClick={() => setChapterListSubject(subj)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    chapterListSubject === subj
-                      ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
+              ).map(([subj, label]) => {
+                const active = chapterListSubject === subj;
+                return (
+                  <button
+                    key={subj}
+                    type="button"
+                    onClick={() => setChapterListSubject(subj)}
+                    className={`relative px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      active
+                        ? 'text-zinc-900 dark:text-zinc-100'
+                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="mock-subject-pill"
+                        transition={{ duration: 0.2, ease: MOTION_EASE }}
+                        className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">{label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-96 overflow-y-auto pr-1">
@@ -570,20 +581,30 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                     ['mistakes', 'Mistakes & Weak'],
                     ['bookmarked', 'Bookmarked'],
                   ] as const
-                ).map(([val, label]) => (
-                  <button
-                    key={val}
-                    type="button"
-                    onClick={() => setPoolFilter(val)}
-                    className={`py-2 px-2.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                      poolFilter === val
-                        ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
-                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
+                ).map(([val, label]) => {
+                  const active = poolFilter === val;
+                  return (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => setPoolFilter(val)}
+                      className={`relative py-2 px-2.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                        active
+                          ? 'text-zinc-900 dark:text-zinc-100'
+                          : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="mock-pool-pill"
+                          transition={{ duration: 0.2, ease: MOTION_EASE }}
+                          className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                        />
+                      )}
+                      <span className="relative z-10">{label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -594,7 +615,8 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                   Number of Questions
                 </label>
                 <span className="font-mono tabular-nums text-zinc-900 dark:text-zinc-100 font-medium">
-                  {effectiveCount} selected (of {matchingPool.length} available)
+                  <AnimatedNumber value={effectiveCount} duration={0.28} /> selected (of{' '}
+                  <AnimatedNumber value={matchingPool.length} duration={0.28} /> available)
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -646,28 +668,35 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                   Session Mode
                 </label>
                 <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
-                  <button
-                    type="button"
-                    onClick={() => setMode('test')}
-                    className={`py-2 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                      mode === 'test'
-                        ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
-                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                    }`}
-                  >
-                    Timed Test
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMode('study')}
-                    className={`py-2 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                      mode === 'study'
-                        ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
-                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                    }`}
-                  >
-                    Study Mode
-                  </button>
+                  {(
+                    [
+                      ['test', 'Timed Test'],
+                      ['study', 'Study Mode'],
+                    ] as const
+                  ).map(([m, label]) => {
+                    const active = mode === m;
+                    return (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => setMode(m)}
+                        className={`relative py-2 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                          active
+                            ? 'text-zinc-900 dark:text-zinc-100'
+                            : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                        }`}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="mock-mode-pill"
+                            transition={{ duration: 0.2, ease: MOTION_EASE }}
+                            className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                          />
+                        )}
+                        <span className="relative z-10">{label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -747,19 +776,19 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
             <div className="py-2.5 flex items-center justify-between">
               <span className="text-zinc-500 dark:text-zinc-400">Questions</span>
               <span className="font-mono tabular-nums font-semibold text-zinc-900 dark:text-zinc-100">
-                {effectiveCount}
+                <AnimatedNumber value={effectiveCount} duration={0.28} />
               </span>
             </div>
             <div className="py-2.5 flex items-center justify-between">
               <span className="text-zinc-500 dark:text-zinc-400">Max NEET Score</span>
               <span className="font-mono tabular-nums font-semibold text-zinc-900 dark:text-zinc-100">
-                {effectiveCount * 4} marks
+                <AnimatedNumber value={effectiveCount * 4} duration={0.28} suffix=" marks" />
               </span>
             </div>
             <div className="py-2.5 flex items-center justify-between">
               <span className="text-zinc-500 dark:text-zinc-400">Chapters Included</span>
               <span className="font-mono tabular-nums text-zinc-800 dark:text-zinc-200">
-                {selectedChapterIds.length} / {CHAPTERS.length}
+                <AnimatedNumber value={selectedChapterIds.length} duration={0.25} /> / {CHAPTERS.length}
               </span>
             </div>
             <div className="py-2.5 flex items-center justify-between">
@@ -774,7 +803,15 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                 <span>Timer</span>
               </span>
               <span className="font-mono tabular-nums text-zinc-800 dark:text-zinc-200">
-                {formatMinutes(computedTimeLimitSec)}
+                {computedTimeLimitSec ? (
+                  <AnimatedNumber
+                    value={Math.round(computedTimeLimitSec / 60)}
+                    duration={0.28}
+                    suffix=" min countdown"
+                  />
+                ) : (
+                  formatMinutes(computedTimeLimitSec)
+                )}
               </span>
             </div>
           </div>

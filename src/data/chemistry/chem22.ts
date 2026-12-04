@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem22Pyqs } from '../pyq/chem22Pyq';
 
 const ID = 'chem-ch22';
 
@@ -10,7 +11,7 @@ export const chem22: ChapterMeta = {
   shortTitle: 'd- and f-Block',
   classLevel: 'Class XII',
   subject: 'chemistry',
-  maxMarks: 228,
+  maxMarks: 648,
   questions: [
     // SECTION-I: NCERT Liners (1-40)
     tf(ID, 1, 'General outer orbitals electronic configuration of d-block elements: (n–1)d¹⁻¹⁰ ns¹⁻².', true, 'NCERT-XII, Pg. 216'),
@@ -154,5 +155,8 @@ export const chem22: ChapterMeta = {
       1,
       'Scandium (3d¹ 4s²) exhibits only +3 oxidation state in its compounds.'
     ),
+
+    // SECTION-IV: NEET PYQs (1989–2026)
+    ...chem22Pyqs,
   ],
 };

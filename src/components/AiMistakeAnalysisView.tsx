@@ -1,0 +1,1003 @@
+import React, { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  Download,
+  FileText,
+  History,
+  Loader2,
+  RefreshCw,
+  Sparkles,
+  Trash2,
+} from 'lucide-react';
+import { CHAPTER_BY_ID, QUESTION_BY_ID } from '../data';
+import {
+  AiMistakeChapterSection,
+  AiMistakeNote,
+  AiMistakeSubjectScope,
+  MistakeEntry,
+  Question,
+  SUBJECT_LABELS,
+  UserProgressState,
+} from '../types/ncert';
+import { resolveApiUrl } from '../utils/apiUrl';
+import { RecordAiUsageLogInput } from '../utils/cloudSync';
+import { generateMistakeNotePdf } from '../utils/mistakeNotePdfGenerator';
+import { getMistakeFingerprint } from '../utils/storage';
+import {
+  MOTION_EASE,
+  MistakeFreeSparkles,
+  NcertPageScanBar,
+} from './MotionPrimitives';
+import { AiMarkdownText } from './TextbookText';
+
+interface AiMistakeAnalysisViewProps {
+  progress: UserProgressState;
+  overrideVersion?: number;
+  onSaveGeneratedNote: (note: AiMistakeNote) => void;
+  onMarkNoteAction: (noteId: string, action: 'viewed' | 'downloaded') => void;
+  onDeleteNote: (noteId: string) => void;
+  onRecordApiUsage?: (usage: RecordAiUsageLogInput) => void;
+  onBrowseChapters: () => void;
+  onNotify: (msg: string) => void;
+}
+
+interface UnanalyzedMistakeItem {
+  questionId: string;
+  question: Question;
+  entry: MistakeEntry;
+  fingerprint: string;
+  subjectKey: 'zoology' | 'botany' | 'chemistry';
+  subjectLabel: 'Zoology' | 'Botany' | 'Chemistry';
+  chapterTitle: string;
+  chapterCode: string;
+  classLevel: string;
+  wrongCount: number;
+  selectedOption: string;
+  correctOption: string;
+  sortTime: string;
+}
+
+const MAX_MISTAKES_PER_BATCH = 45;
+
+const SCOPE_OPTIONS: { id: AiMistakeSubjectScope; label: string }[] = [
+  { id: 'all', label: 'All Subjects' },
+  { id: 'zoology', label: 'Zoology' },
+  { id: 'botany', label: 'Botany' },
+  { id: 'chemistry', label: 'Chemistry' },
+];
+
+function formatNoteDate(iso: string): string {
+  try {
+    return new Date(iso).toLocaleDateString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
+  } catch {
+    return 'Recent';
+  }
+}
+
+function formatScopeLabel(scope: AiMistakeSubjectScope): string {
+  if (scope === 'zoology') return 'Zoology';
+  if (scope === 'botany') return 'Botany';
+  if (scope === 'chemistry') return 'Chemistry';
+  return 'All Subjects';
+}
+
+function buildPlainTextNote(note: AiMistakeNote): string {
+  const lines: string[] = [
+    note.title,
+    `Know Your NCERT · ${formatScopeLabel(note.subjectScope)} · ${note.mistakeCount} Mistakes Analyzed · ${formatNoteDate(note.generatedAtIso)}`,
+    '',
+    'REVISION FOCUS BRIEF',
+    note.executiveSummary,
+    '',
+  ];
+
+  note.chapterSections.forEach((sec, idx) => {
+    lines.push(`${idx + 1}. ${sec.chapter} (${sec.subject})`);
+    lines.push('Corrected NCERT Facts:');
+    sec.correctedFacts.forEach((fact) => {
+      const ref = fact.ncertRef ? ` [${fact.ncertRef}]` : '';
+      lines.push(`  • ${fact.statement}${ref}`);
+    });
+    if (sec.extraNcertPoints.length > 0) {
+      lines.push('Extra High-Yield NCERT Points:');
+      sec.extraNcertPoints.forEach((pt) => {
+        lines.push(`  - ${pt}`);
+      });
+    }
+    if (sec.trapAlert) {
+      lines.push(`NEET Trap Alert: ${sec.trapAlert}`);
+    }
+    lines.push('');
+  });
+
+  return lines.join('\n').trim();
+}
+
+export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
+  progress,
+  overrideVersion = 0,
+  onSaveGeneratedNote,
+  onMarkNoteAction,
+  onDeleteNote,
+  onRecordApiUsage,
+  onBrowseChapters,
+  onNotify,
+}) => {
+  const [subjectScope, setSubjectScope] = useState<AiMistakeSubjectScope>('all');
+  const [activeNoteId, setActiveNoteId] = useState<string | null>(null);
+  const [justGeneratedNote, setJustGeneratedNote] = useState<AiMistakeNote | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [generationError, setGenerationError] = useState<string | null>(null);
+  const [showPreviewList, setShowPreviewList] = useState(false);
+  const [pdfBusyNoteId, setPdfBusyNoteId] = useState<string | null>(null);
+  const [copiedNoteId, setCopiedNoteId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+
+  const pastNotes = useMemo(
+    () =>
+      [...(progress.aiMistakeNotes ?? [])].sort((a, b) =>
+        b.generatedAtIso.localeCompare(a.generatedAtIso)
+      ),
+    [progress.aiMistakeNotes]
+  );
+
+  // Build live list of unanalyzed mistakes across all subjects
+  const allUnanalyzedMistakes = useMemo<UnanalyzedMistakeItem[]>(() => {
+    void overrideVersion;
+    const analyzedMap = progress.aiAnalyzedMistakes ?? {};
+    const items: UnanalyzedMistakeItem[] = [];
+
+    for (const entry of Object.values(progress.mistakes)) {
+      if (entry.status === 'mastered') continue;
+      const question = QUESTION_BY_ID[entry.questionId];
+      if (!question) continue;
+
+      const attempt = progress.attempts[entry.questionId];
+      const fingerprint = getMistakeFingerprint(entry, attempt);
+      if (analyzedMap[entry.questionId] === fingerprint) {
+        continue;
+      }
+
+      const chapter = CHAPTER_BY_ID[question.chapterId];
+      const rawSubject = chapter?.subject;
+      const subjectKey: 'zoology' | 'botany' | 'chemistry' =
+        rawSubject === 'botany' || rawSubject === 'chemistry' ? rawSubject : 'zoology';
+      const subjectLabel = SUBJECT_LABELS[subjectKey] as
+        | 'Zoology'
+        | 'Botany'
+        | 'Chemistry';
+
+      const wrongCount = Math.max(attempt?.wrongCount ?? 0, entry.wrongStreak ?? 0, 1);
+      const selectedIdx = attempt?.selectedIndex;
+      const selectedOption =
+        typeof selectedIdx === 'number' &&
+        selectedIdx >= 0 &&
+        selectedIdx < question.options.length &&
+        selectedIdx !== question.correctIndex
+          ? question.options[selectedIdx]
+          : 'Incorrect option selected';
+      const correctOption =
+        question.options[question.correctIndex] ?? 'Refer to NCERT textbook statement';
+
+      items.push({
+        questionId: entry.questionId,
+        question,
+        entry,
+        fingerprint,
+        subjectKey,
+        subjectLabel,
+        chapterTitle: chapter?.title ?? 'NCERT Chapter',
+        chapterCode: chapter?.code ?? '',
+        classLevel: chapter?.classLevel ?? 'Class XI/XII',
+        wrongCount,
+        selectedOption,
+        correctOption,
+        sortTime: entry.lastReviewedAt || entry.addedAt || '',
+      });
+    }
+
+    return items.sort((a, b) => {
+      if (b.wrongCount !== a.wrongCount) return b.wrongCount - a.wrongCount;
+      return b.sortTime.localeCompare(a.sortTime);
+    });
+  }, [progress.mistakes, progress.attempts, progress.aiAnalyzedMistakes, overrideVersion]);
+
+  const countsByScope = useMemo(() => {
+    const counts: Record<AiMistakeSubjectScope, number> = {
+      all: allUnanalyzedMistakes.length,
+      zoology: 0,
+      botany: 0,
+      chemistry: 0,
+    };
+    for (const item of allUnanalyzedMistakes) {
+      counts[item.subjectKey] += 1;
+    }
+    return counts;
+  }, [allUnanalyzedMistakes]);
+
+  const scopedMistakes = useMemo(() => {
+    if (subjectScope === 'all') return allUnanalyzedMistakes;
+    return allUnanalyzedMistakes.filter((item) => item.subjectKey === subjectScope);
+  }, [allUnanalyzedMistakes, subjectScope]);
+
+  const batchMistakes = useMemo(
+    () => scopedMistakes.slice(0, MAX_MISTAKES_PER_BATCH),
+    [scopedMistakes]
+  );
+
+  const chapterPreviewGroups = useMemo(() => {
+    const map = new Map<
+      string,
+      { chapterTitle: string; subjectLabel: string; count: number }
+    >();
+    for (const item of batchMistakes) {
+      const key = `${item.subjectLabel}::${item.chapterTitle}`;
+      const existing = map.get(key);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        map.set(key, {
+          chapterTitle: item.chapterTitle,
+          subjectLabel: item.subjectLabel,
+          count: 1,
+        });
+      }
+    }
+    return Array.from(map.values()).sort((a, b) => b.count - a.count);
+  }, [batchMistakes]);
+
+  const activeNote = useMemo<AiMistakeNote | null>(() => {
+    if (!activeNoteId) return null;
+    const fromArchive = pastNotes.find((n) => n.id === activeNoteId);
+    if (fromArchive) return fromArchive;
+    if (justGeneratedNote && justGeneratedNote.id === activeNoteId) {
+      return justGeneratedNote;
+    }
+    return null;
+  }, [activeNoteId, pastNotes, justGeneratedNote]);
+
+  const handleGenerateNote = async () => {
+    if (isGenerating || batchMistakes.length === 0) return;
+    setIsGenerating(true);
+    setGenerationError(null);
+
+    try {
+      const payload = {
+        subjectScope,
+        mistakes: batchMistakes.map((item) => ({
+          questionId: item.questionId,
+          subject: item.subjectLabel,
+          chapterTitle: item.chapterTitle,
+          chapterCode: item.chapterCode,
+          classLevel: item.classLevel,
+          section: item.question.section,
+          prompt: item.question.prompt,
+          assertion: item.question.assertion,
+          reason: item.question.reason,
+          selectedOption: item.selectedOption,
+          correctOption: item.correctOption,
+          ncertRef: item.question.ncertRef,
+          explanation: item.question.explanation,
+          wrongCount: item.wrongCount,
+        })),
+      };
+
+      const res = await fetch(resolveApiUrl('/api/mistake-notes/generate'), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        note?: {
+          title: string;
+          executiveSummary: string;
+          chapterSections: AiMistakeChapterSection[];
+        };
+        usage?: {
+          requestId?: string;
+          model?: string;
+          promptTokens?: number;
+          outputTokens?: number;
+          totalTokens?: number;
+          latencyMs?: number;
+          pacificDateKey?: string;
+          status?: 'success' | 'rate_limited' | 'error';
+          httpStatus?: number;
+        };
+        error?: string;
+      };
+
+      if (!res.ok || !data.note) {
+        if (onRecordApiUsage) {
+          const errStatus =
+            res.status === 429 || data.usage?.status === 'rate_limited'
+              ? 'rate_limited'
+              : 'error';
+          onRecordApiUsage({
+            id: data.usage?.requestId,
+            model: data.usage?.model || 'gemini-4-hydrogen',
+            subjectScope,
+            mistakesCount: batchMistakes.length,
+            promptTokens: 0,
+            outputTokens: 0,
+            totalTokens: 0,
+            latencyMs: data.usage?.latencyMs ?? 0,
+            status: errStatus,
+            httpStatus: res.status || 502,
+            pacificDateKey: data.usage?.pacificDateKey,
+          });
+        }
+        throw new Error(
+          data.error ||
+            'Could not generate your NCERT revision notes right now. Please try again.'
+        );
+      }
+
+      if (onRecordApiUsage) {
+        onRecordApiUsage({
+          id: data.usage?.requestId,
+          model: data.usage?.model || 'gemini-4-hydrogen',
+          subjectScope,
+          mistakesCount: batchMistakes.length,
+          promptTokens: data.usage?.promptTokens ?? 0,
+          outputTokens: data.usage?.outputTokens ?? 0,
+          totalTokens: data.usage?.totalTokens ?? 0,
+          latencyMs: data.usage?.latencyMs ?? 0,
+          status: 'success',
+          httpStatus: 200,
+          pacificDateKey: data.usage?.pacificDateKey,
+        });
+      }
+
+      const nowIso = new Date().toISOString();
+      const coveredMistakeVersions: Record<string, string> = {};
+      const chaptersSet = new Set<string>();
+      for (const item of batchMistakes) {
+        coveredMistakeVersions[item.questionId] = item.fingerprint;
+        chaptersSet.add(item.chapterTitle);
+      }
+
+      const noteId = `ainote_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const newNote: AiMistakeNote = {
+        id: noteId,
+        title: data.note.title,
+        subjectScope,
+        mistakeCount: batchMistakes.length,
+        chaptersCovered: Array.from(chaptersSet),
+        executiveSummary: data.note.executiveSummary,
+        chapterSections: data.note.chapterSections,
+        coveredMistakeVersions,
+        generatedAtIso: nowIso,
+        // Viewed immediately upon opening in the interactive reader
+        viewedAtIso: nowIso,
+        downloadedAtIso: '',
+      };
+
+      setJustGeneratedNote(newNote);
+      setActiveNoteId(newNote.id);
+      onSaveGeneratedNote(newNote);
+      onNotify('Personalized NCERT revision note generated and archived.');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : 'Could not reach the AI note service. Please check your connection and retry.';
+      setGenerationError(msg);
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const handleOpenArchivedNote = (note: AiMistakeNote) => {
+    setActiveNoteId(note.id);
+    if (!note.viewedAtIso) {
+      onMarkNoteAction(note.id, 'viewed');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleDownloadPdf = async (note: AiMistakeNote) => {
+    if (pdfBusyNoteId) return;
+    setPdfBusyNoteId(note.id);
+    try {
+      await generateMistakeNotePdf(note);
+      onMarkNoteAction(note.id, 'downloaded');
+      onNotify('NCERT revision PDF downloaded.');
+    } catch {
+      onNotify('Could not export PDF right now. Please try again.');
+    } finally {
+      setPdfBusyNoteId(null);
+    }
+  };
+
+  const handleCopyText = async (note: AiMistakeNote) => {
+    try {
+      await navigator.clipboard.writeText(buildPlainTextNote(note));
+      setCopiedNoteId(note.id);
+      onNotify('Revision notes copied to clipboard.');
+      window.setTimeout(() => {
+        setCopiedNoteId((prev) => (prev === note.id ? null : prev));
+      }, 2200);
+    } catch {
+      onNotify('Could not copy notes to clipboard.');
+    }
+  };
+
+  const handleBackToOverview = () => {
+    setActiveNoteId(null);
+    setJustGeneratedNote(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const totalEverMistakes = Object.keys(progress.mistakes).length;
+
+  // =========================================================================
+  // INTERACTIVE NOTE READER VIEW
+  // =========================================================================
+  if (activeNote) {
+    return (
+      <div className="space-y-6 max-w-4xl mx-auto">
+        {/* Top Action Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-200 dark:border-zinc-800/90">
+          <button
+            type="button"
+            onClick={handleBackToOverview}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Analysis</span>
+          </button>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => void handleCopyText(activeNote)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {copiedNoteId === activeNote.id ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-500" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5" />
+                  <span>Copy Text</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => void handleDownloadPdf(activeNote)}
+              disabled={pdfBusyNoteId === activeNote.id}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+            >
+              {pdfBusyNoteId === activeNote.id ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Download className="w-3.5 h-3.5" />
+              )}
+              <span>Download PDF</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Document Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22 }}
+          className="space-y-4"
+        >
+          <div className="space-y-1.5">
+            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400 tabular-nums">
+              {formatNoteDate(activeNote.generatedAtIso)} ·{' '}
+              {formatScopeLabel(activeNote.subjectScope)} · {activeNote.mistakeCount}{' '}
+              {activeNote.mistakeCount === 1 ? 'mistake' : 'mistakes'} ·{' '}
+              {activeNote.chapterSections.length}{' '}
+              {activeNote.chapterSections.length === 1 ? 'chapter' : 'chapters'}
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+              {activeNote.title}
+            </h1>
+          </div>
+
+          {activeNote.executiveSummary && (
+            <div className="p-4 sm:p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-1.5">
+              <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                Revision Focus Brief
+              </div>
+              <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                <AiMarkdownText inline text={activeNote.executiveSummary} />
+              </p>
+            </div>
+          )}
+        </motion.div>
+
+        {/* Chapter-Grouped NCERT Modules */}
+        <div className="space-y-5">
+          {activeNote.chapterSections.map((section, idx) => (
+            <motion.section
+              key={`${section.subject}-${section.chapter}-${idx}`}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, delay: Math.min(idx * 0.04, 0.24) }}
+              className="rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] overflow-hidden"
+            >
+              {/* Chapter Header */}
+              <div className="px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800/90 bg-zinc-50/70 dark:bg-[#16161A] flex items-center justify-between gap-3">
+                <div className="flex items-baseline gap-2.5 min-w-0">
+                  <span className="text-xs font-mono tabular-nums text-zinc-400 dark:text-zinc-500 shrink-0">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <h2 className="text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 truncate">
+                    {section.chapter}
+                  </h2>
+                </div>
+                <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shrink-0">
+                  {section.subject}
+                </span>
+              </div>
+
+              <div className="p-5 space-y-5">
+                {/* 1. Corrected NCERT Facts */}
+                {section.correctedFacts.length > 0 && (
+                  <div className="space-y-2.5">
+                    <h3 className="text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      Corrected NCERT Facts
+                    </h3>
+                    <ul className="space-y-2.5">
+                      {section.correctedFacts.map((fact, fIdx) => (
+                        <li
+                          key={fIdx}
+                          className="flex items-start gap-2.5 text-sm text-zinc-800 dark:text-zinc-200 leading-relaxed"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
+                          <div className="min-w-0">
+                            <AiMarkdownText inline text={fact.statement} />
+                            {fact.ncertRef && (
+                              <span className="ml-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+                                ({fact.ncertRef})
+                              </span>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* 2. Extra High-Yield NCERT Points */}
+                {section.extraNcertPoints.length > 0 && (
+                  <div className="p-4 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/80 dark:bg-[#0E0E11] space-y-2.5">
+                    <h3 className="text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                      Extra High-Yield NCERT Points
+                    </h3>
+                    <ul className="space-y-2">
+                      {section.extraNcertPoints.map((point, pIdx) => (
+                        <li
+                          key={pIdx}
+                          className="flex items-start gap-2.5 text-[13.5px] text-zinc-700 dark:text-zinc-300 leading-relaxed"
+                        >
+                          <span className="text-zinc-400 dark:text-zinc-500 font-mono text-xs mt-0.5 shrink-0">
+                            —
+                          </span>
+                          <span>
+                            <AiMarkdownText inline text={point} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* 3. NEET Trap Alert */}
+                {section.trapAlert && (
+                  <div className="p-3.5 rounded-lg border border-amber-500/25 bg-amber-500/[0.06] flex items-start gap-2.5">
+                    <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                    <p className="text-xs sm:text-[13px] text-amber-900 dark:text-amber-200/95 leading-relaxed">
+                      <span className="font-semibold">NEET Trap Alert: </span>
+                      <AiMarkdownText inline text={section.trapAlert} />
+                    </p>
+                  </div>
+                )}
+              </div>
+            </motion.section>
+          ))}
+        </div>
+
+        {/* Bottom Download Reminder */}
+        <div className="pt-2 pb-4 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+          <span>
+            Saved automatically to your Past Notes archive · Covered mistakes marked reviewed
+          </span>
+          <button
+            type="button"
+            onClick={() => void handleDownloadPdf(activeNote)}
+            disabled={pdfBusyNoteId === activeNote.id}
+            className="inline-flex items-center gap-1.5 text-zinc-900 dark:text-zinc-100 font-medium hover:underline cursor-pointer disabled:opacity-50"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Save A4 PDF Copy</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // MAIN WORKSPACE: GENERATOR OR "U are mistake free cutie" + PAST NOTES
+  // =========================================================================
+  return (
+    <div className="space-y-8 max-w-4xl mx-auto">
+      {/* Page Header */}
+      <div className="space-y-1.5">
+        <div className="flex items-center gap-2 text-xs font-mono text-emerald-600 dark:text-emerald-400">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Pure NCERT English · Personalized Revision</span>
+        </div>
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+          AI Mistake Analysis
+        </h1>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-2xl">
+          Converts your recent mistakes into crisp, chapter-wise NCERT revision notes with
+          closely related high-yield NCERT lines ready to read or export as PDF.
+        </p>
+      </div>
+
+      {/* Primary Workspace Card */}
+      {allUnanalyzedMistakes.length === 0 ? (
+        <motion.div
+          initial={{ opacity: 0, y: 8, scale: 0.99 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.28, ease: MOTION_EASE }}
+          className="relative overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] px-6 py-12 sm:px-10 sm:py-14 text-center space-y-4"
+        >
+          <MistakeFreeSparkles />
+          <motion.div
+            initial={{ scale: 0.72, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 22 }}
+            className="relative z-10 w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center"
+          >
+            <CheckCircle2 className="w-6 h-6" />
+          </motion.div>
+
+          <div className="relative z-10 space-y-2 max-w-md mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+              U are mistake free cutie
+            </h2>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              {pastNotes.length > 0
+                ? 'All of your recent mistakes have already been analyzed and turned into revision notes. Next time you make new mistakes in practice or mocks, fresh NCERT notes will unlock here automatically.'
+                : totalEverMistakes > 0
+                ? 'Every active mistake in your notebook has been cleared or mastered. Keep practicing — any new mistake will unlock fresh personalized NCERT notes here.'
+                : 'You have zero mistakes logged right now. Solve chapter drills or mock tests, and any mistakes you make will appear here for personalized NCERT note generation.'}
+            </p>
+          </div>
+
+          <div className="relative z-10 pt-2 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={onBrowseChapters}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Practice Chapters</span>
+            </button>
+          </div>
+        </motion.div>
+      ) : (
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22 }}
+          className="rounded-2xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] p-5 sm:p-6 space-y-5"
+        >
+          {/* Subject Filter Tabs */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div
+              role="tablist"
+              aria-label="Filter mistakes by subject"
+              className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-[#0D0D10] border border-zinc-200/80 dark:border-zinc-800"
+            >
+              {SCOPE_OPTIONS.map((opt) => {
+                const count = countsByScope[opt.id];
+                const active = subjectScope === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      setSubjectScope(opt.id);
+                      setGenerationError(null);
+                    }}
+                    className={`relative px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                      active
+                        ? 'text-zinc-950 dark:text-zinc-50'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="ai-notes-scope-pill"
+                        transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                        className="absolute inset-0 rounded-md bg-white dark:bg-[#1B1B20] shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">{opt.label}</span>
+                    <span className="relative z-10 font-mono text-[11px] tabular-nums text-zinc-400 dark:text-zinc-500">
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+              {batchMistakes.length} ready · {chapterPreviewGroups.length}{' '}
+              {chapterPreviewGroups.length === 1 ? 'chapter' : 'chapters'}
+            </div>
+          </div>
+
+          {scopedMistakes.length === 0 ? (
+            <div className="py-8 text-center space-y-3 border-t border-zinc-200/80 dark:border-zinc-800/80">
+              <p className="text-sm text-zinc-600 dark:text-zinc-300">
+                No unanalyzed mistakes in {formatScopeLabel(subjectScope)} right now.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSubjectScope('all')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#19191E] transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <span>View All Subjects ({countsByScope.all})</span>
+              </button>
+            </div>
+          ) : (
+            <>
+              {/* Overview & Action Row */}
+              <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-zinc-200/80 dark:border-zinc-800/80">
+                <div className="space-y-1 pt-3 sm:pt-4">
+                  <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    {scopedMistakes.length} new{' '}
+                    {scopedMistakes.length === 1 ? 'mistake' : 'mistakes'} queued for NCERT
+                    analysis
+                  </div>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                    {scopedMistakes.length > MAX_MISTAKES_PER_BATCH
+                      ? `Generating a crisp sheet from your top ${MAX_MISTAKES_PER_BATCH} highest-priority mistakes first; the remaining ${scopedMistakes.length - MAX_MISTAKES_PER_BATCH} stay queued.`
+                      : 'Includes exact NCERT corrections, closely related high-yield NCERT lines, and chapter-wise NEET trap alerts.'}
+                  </p>
+                </div>
+
+                <div className="pt-1 sm:pt-4 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => void handleGenerateNote()}
+                    disabled={isGenerating}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+                  >
+                    {isGenerating ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Generating NCERT Notes...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
+                        <span>Generate NCERT Revision Note</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Generating Progress Feedback with NCERT Page-Scanning Bar */}
+              {isGenerating && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2, ease: MOTION_EASE }}
+                  className="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.05] space-y-2.5"
+                >
+                  <NcertPageScanBar
+                    label={`Scanning NCERT lines across ${batchMistakes.length} mistakes in ${chapterPreviewGroups.length} ${
+                      chapterPreviewGroups.length === 1 ? 'chapter' : 'chapters'
+                    }...`}
+                  />
+                  <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                    Compiling pure NCERT English corrections, high-yield lines, and NEET trap alerts.
+                  </div>
+                </motion.div>
+              )}
+
+              {/* Error Banner with Retry */}
+              {generationError && !isGenerating && (
+                <div className="p-4 rounded-xl border border-red-500/25 bg-red-500/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-start gap-2.5 text-xs text-red-700 dark:text-red-300 leading-relaxed">
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{generationError}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void handleGenerateNote()}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-500/30 text-xs font-medium text-red-700 dark:text-red-200 hover:bg-red-500/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span>Retry</span>
+                  </button>
+                </div>
+              )}
+
+              {/* Collapsible Included Chapters Preview */}
+              <div className="border-t border-zinc-200/80 dark:border-zinc-800/80 pt-3">
+                <button
+                  type="button"
+                  onClick={() => setShowPreviewList((v) => !v)}
+                  className="w-full flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
+                >
+                  <span>
+                    Preview included chapters ({chapterPreviewGroups.length})
+                  </span>
+                  {showPreviewList ? (
+                    <ChevronUp className="w-4 h-4" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4" />
+                  )}
+                </button>
+
+                {showPreviewList && (
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {chapterPreviewGroups.map((grp) => (
+                      <div
+                        key={`${grp.subjectLabel}-${grp.chapterTitle}`}
+                        className="px-3 py-2 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#0E0E11] flex items-center justify-between gap-2 text-xs"
+                      >
+                        <div className="min-w-0">
+                          <div className="font-medium text-zinc-800 dark:text-zinc-200 truncate">
+                            {grp.chapterTitle}
+                          </div>
+                          <div className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+                            {grp.subjectLabel}
+                          </div>
+                        </div>
+                        <span className="font-mono tabular-nums text-zinc-600 dark:text-zinc-300 shrink-0">
+                          {grp.count} {grp.count === 1 ? 'Q' : 'Qs'}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+        </motion.div>
+      )}
+
+      {/* Past Notes Archive */}
+      <section className="space-y-3.5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <History className="w-4 h-4 text-zinc-400" />
+            <h2 className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+              Past Notes Archive
+            </h2>
+          </div>
+          <span className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+            {pastNotes.length} saved
+          </span>
+        </div>
+
+        {pastNotes.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 p-6 text-center text-xs text-zinc-500 dark:text-zinc-400">
+            Your generated NCERT revision sheets will stay archived here for re-reading and PDF
+            download anytime.
+          </div>
+        ) : (
+          <div className="divide-y divide-zinc-200 dark:divide-zinc-800/90 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] overflow-hidden">
+            {pastNotes.map((note) => (
+              <div
+                key={note.id}
+                className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-zinc-50/70 dark:hover:bg-[#17171B] transition-colors"
+              >
+                <div className="min-w-0 space-y-1">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenArchivedNote(note)}
+                    className="text-left text-sm font-medium text-zinc-900 dark:text-zinc-100 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors line-clamp-1 cursor-pointer"
+                  >
+                    {note.title}
+                  </button>
+                  <div className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                    {formatNoteDate(note.generatedAtIso)} · {formatScopeLabel(note.subjectScope)}{' '}
+                    · {note.mistakeCount}{' '}
+                    {note.mistakeCount === 1 ? 'mistake' : 'mistakes'} ·{' '}
+                    {note.chapterSections.length}{' '}
+                    {note.chapterSections.length === 1 ? 'ch.' : 'chs.'}
+                    {note.downloadedAtIso ? ' · PDF saved' : ''}
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenArchivedNote(note)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#18181C] text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#202026] transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>View</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => void handleDownloadPdf(note)}
+                    disabled={pdfBusyNoteId === note.id}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#18181C] text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#202026] transition-colors whitespace-nowrap cursor-pointer disabled:opacity-50"
+                  >
+                    {pdfBusyNoteId === note.id ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Download className="w-3.5 h-3.5" />
+                    )}
+                    <span>PDF</span>
+                  </button>
+
+                  {confirmDeleteId === note.id ? (
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onDeleteNote(note.id);
+                          setConfirmDeleteId(null);
+                        }}
+                        className="px-2.5 py-1.5 rounded-lg bg-red-600 text-white text-xs font-medium hover:bg-red-700 transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        Delete
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteId(null)}
+                        className="px-2 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteId(note.id)}
+                      title="Delete archived note"
+                      aria-label="Delete archived note"
+                      className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-400 hover:text-red-500 hover:border-red-500/40 transition-colors cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+};

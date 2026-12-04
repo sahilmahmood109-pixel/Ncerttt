@@ -28,6 +28,31 @@ import {
 } from '../types/ncert';
 import { ResumeCursorEntry, getChapterResumePreview } from '../utils/storage';
 import { CustomMockLaunchPayload } from './MockTestBuilderView';
+import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
+
+type PyqYearFilter = 'all' | '2024' | '2023' | '2022' | '2021' | '2020' | '2015-2019' | 'pre-2015';
+
+const PYQ_YEAR_TABS: { id: PyqYearFilter; label: string }[] = [
+  { id: 'all', label: 'All Years' },
+  { id: '2024', label: '2024' },
+  { id: '2023', label: '2023' },
+  { id: '2022', label: '2022' },
+  { id: '2021', label: '2021' },
+  { id: '2020', label: '2020' },
+  { id: '2015-2019', label: '2015–19' },
+  { id: 'pre-2015', label: 'Pre-2015' },
+];
+
+function matchesPyqYear(ref: string | undefined, filter: PyqYearFilter): boolean {
+  if (filter === 'all') return true;
+  const text = ref ?? '';
+  const match = text.match(/(19\d{2}|20\d{2})/);
+  if (!match) return false;
+  const yr = Number(match[1]);
+  if (filter === '2015-2019') return yr >= 2015 && yr <= 2019;
+  if (filter === 'pre-2015') return yr < 2015;
+  return yr === Number(filter);
+}
 
 interface PyqViewProps {
   progress: UserProgressState;
@@ -89,6 +114,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
   ({ progress, resumeCursors, onStartChapter, onStartCustomMock }) => {
     const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
     const [classFilter, setClassFilter] = useState<'all' | ClassLevel>('all');
+    const [yearFilter, setYearFilter] = useState<PyqYearFilter>('all');
     const [query, setQuery] = useState('');
 
     const allPyqQuestions = STATIC_ALL_PYQ_QUESTIONS;
@@ -179,6 +205,12 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
         if (classFilter !== 'all' && item.chapter.classLevel !== classFilter) {
           return false;
         }
+        if (
+          yearFilter !== 'all' &&
+          !item.pyqQs.some((q) => matchesPyqYear(q.ncertRef, yearFilter))
+        ) {
+          return false;
+        }
         if (!qLower) return true;
         return (
           item.chapter.title.toLowerCase().includes(qLower) ||
@@ -191,7 +223,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
           )
         );
       });
-    }, [allChapterPyqStats, subjectFilter, classFilter, query]);
+    }, [allChapterPyqStats, subjectFilter, classFilter, yearFilter, query]);
 
     const handleLaunchPyqSprint = (
       mode: 'study' | 'test',
@@ -205,7 +237,10 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
         if (year2024Only && !(q.ncertRef ?? '').includes('2024')) return false;
         return true;
       });
-      const pool = activeSubjPool.length > 0 ? activeSubjPool : allPyqQuestions;
+      const fallbackPool = year2024Only
+        ? allPyqQuestions.filter((q) => (q.ncertRef ?? '').includes('2024'))
+        : allPyqQuestions;
+      const pool = activeSubjPool.length > 0 ? activeSubjPool : fallbackPool;
       if (pool.length === 0) return;
 
       const chosen = shuffleQuestions(pool).slice(
@@ -231,7 +266,10 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
       (d) => d.chapter.classLevel === 'Class XII'
     );
 
-    const renderPyqChapterCard = (item: (typeof chapterItems)[number]) => {
+    const renderPyqChapterCard = (
+      item: (typeof chapterItems)[number],
+      cardIdx: number
+    ) => {
       const {
         chapter,
         pyqCount,
@@ -245,8 +283,16 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
       } = item;
 
       return (
-        <div
-          key={chapter.id}
+        <motion.div
+          key={`${subjectFilter}-${classFilter}-${yearFilter}-${chapter.id}`}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.22,
+            delay: Math.min(0.24, cardIdx * 0.025),
+            ease: MOTION_EASE,
+          }}
+          whileHover={{ y: -2 }}
           className="group p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 bg-white dark:bg-[#131316] transition-colors flex flex-col justify-between gap-4"
         >
         <div>
@@ -315,9 +361,15 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
               <span>{completion}%</span>
             </div>
             <div className="h-1 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-              <div
-                className="h-full bg-zinc-900 dark:bg-zinc-100 transition-all duration-300"
-                style={{ width: `${completion}%` }}
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: completion / 100 }}
+                transition={{
+                  duration: 0.45,
+                  delay: Math.min(0.22, cardIdx * 0.02) + 0.06,
+                  ease: MOTION_EASE,
+                }}
+                className="h-full w-full origin-left bg-zinc-900 dark:bg-zinc-100"
               />
             </div>
           </div>
@@ -351,7 +403,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
             <span>Timed PYQ</span>
           </button>
         </div>
-      </div>
+      </motion.div>
     );
   };
 
@@ -387,14 +439,14 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
             <div>
               <span className="text-zinc-500 dark:text-zinc-400 block">Total PYQs</span>
               <span className="mt-0.5 text-lg font-semibold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
-                {pyqSummary.total}
+                <AnimatedNumber value={pyqSummary.total} />
               </span>
             </div>
             <div className="h-8 w-px bg-zinc-200 dark:bg-zinc-800" />
             <div>
               <span className="text-zinc-500 dark:text-zinc-400 block">Attempted</span>
               <span className="mt-0.5 text-lg font-semibold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
-                {pyqSummary.attempted}{' '}
+                <AnimatedNumber value={pyqSummary.attempted} />{' '}
                 <span className="text-xs font-normal text-zinc-500">
                   ({pyqSummary.completion}%)
                 </span>
@@ -414,7 +466,11 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
                     : 'text-red-600 dark:text-red-400'
                 }`}
               >
-                {pyqSummary.attempted > 0 ? `${pyqSummary.accuracy}%` : '—'}
+                {pyqSummary.attempted > 0 ? (
+                  <AnimatedNumber value={pyqSummary.accuracy} suffix="%" />
+                ) : (
+                  '—'
+                )}
               </span>
             </div>
           </div>
@@ -455,13 +511,15 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
           <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
             {(
               [
-                ['all', `All PYQs (${pyqSummary.total})`],
-                ['chemistry', `Chemistry (${subjectPyqCounts.chemistry})`],
-                ['zoology', `Zoology (${subjectPyqCounts.zoology})`],
-                ['botany', `Botany (${subjectPyqCounts.botany})`],
-                ['physics', `Physics (${subjectPyqCounts.physics})`],
+                ['all', `All PYQs (${pyqSummary.total})`, pyqSummary.total],
+                ['chemistry', `Chemistry (${subjectPyqCounts.chemistry})`, subjectPyqCounts.chemistry],
+                ['zoology', `Zoology (${subjectPyqCounts.zoology})`, subjectPyqCounts.zoology],
+                ['botany', `Botany (${subjectPyqCounts.botany})`, subjectPyqCounts.botany],
+                ['physics', `Physics (${subjectPyqCounts.physics})`, subjectPyqCounts.physics],
               ] as const
-            ).map(([subj, label]) => (
+            )
+              .filter(([subj, , count]) => subj === 'all' || count > 0)
+              .map(([subj, label]) => (
               <button
                 key={subj}
                 onClick={() => setSubjectFilter(subj)}
@@ -507,6 +565,34 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
               </button>
             ))}
           </div>
+        </div>
+
+        {/* NEET PYQ Year Timeline Glide */}
+        <div className="flex items-center gap-1 overflow-x-auto pb-1 border-b border-zinc-200/80 dark:border-zinc-800/80">
+          {PYQ_YEAR_TABS.map((tab) => {
+            const active = yearFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setYearFilter(tab.id)}
+                className={`relative px-3 py-2 text-xs font-mono font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  active
+                    ? 'text-zinc-900 dark:text-zinc-100'
+                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                }`}
+              >
+                <span>{tab.label}</span>
+                {active && (
+                  <motion.span
+                    layoutId="pyq-year-underline"
+                    transition={{ type: 'spring', stiffness: 480, damping: 36 }}
+                    className="absolute left-1.5 right-1.5 bottom-0 h-0.5 rounded-full bg-emerald-500 dark:bg-emerald-400"
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -554,8 +640,8 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
                 </span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {classXIChapters.map((item) =>
-                  renderPyqChapterCard(item)
+                {classXIChapters.map((item, idx) =>
+                  renderPyqChapterCard(item, idx)
                 )}
               </div>
             </section>
@@ -573,8 +659,8 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
                 </span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {classXIIChapters.map((item) =>
-                  renderPyqChapterCard(item)
+                {classXIIChapters.map((item, idx) =>
+                  renderPyqChapterCard(item, idx)
                 )}
               </div>
             </section>

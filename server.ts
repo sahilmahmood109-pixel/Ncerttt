@@ -1,0 +1,1390 @@
+import 'dotenv/config';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import express from 'express';
+import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const PORT = Number(process.env.PORT) || 3000;
+const IS_PROD = process.env.NODE_ENV === 'production';
+const ACTIVE_GEMINI_MODEL = 'gemini-4-hydrogen';
+const ADMIN_EMAIL = 'sahilmahmood109@gmail.com';
+const SERVER_STARTED_AT_ISO = new Date().toISOString();
+
+const VALID_SUBJECT_SCOPES = new Set(['all', 'zoology', 'botany', 'chemistry']);
+const VALID_SUBJECT_NAMES = new Set(['Zoology', 'Botany', 'Chemistry']);
+
+// Read Firebase projectId from firebase-applet-config.json for cryptographic ID-token verification
+function loadFirebaseProjectId(): string {
+  try {
+    const raw = fs.readFileSync(path.resolve(__dirname, 'firebase-applet-config.json'), 'utf8');
+    const parsed = JSON.parse(raw) as { projectId?: string };
+    return typeof parsed.projectId === 'string' ? parsed.projectId.trim() : '';
+  } catch {
+    return '';
+  }
+}
+
+const FIREBASE_PROJECT_ID = loadFirebaseProjectId();
+const FIREBASE_CERTS_URL =
+  'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
+
+let cachedFirebaseCerts: Record<string, string> | null = null;
+let cachedFirebaseCertsExpiresAt = 0;
+
+async function getFirebasePublicCerts(): Promise<Record<string, string>> {
+  const now = Date.now();
+  if (cachedFirebaseCerts && now < cachedFirebaseCertsExpiresAt) {
+    return cachedFirebaseCerts;
+  }
+
+  const res = await fetch(FIREBASE_CERTS_URL);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch Firebase public certificates (${res.status}).`);
+  }
+  const certs = (await res.json()) as Record<string, string>;
+  const cacheControl = res.headers.get('cache-control') || '';
+  const maxAgeMatch = cacheControl.match(/max-age=(\d+)/i);
+  const maxAgeSec = maxAgeMatch ? Math.max(60, Number(maxAgeMatch[1])) : 3600;
+  cachedFirebaseCerts = certs;
+  cachedFirebaseCertsExpiresAt = now + maxAgeSec * 1000;
+  return certs;
+}
+
+function decodeBase64UrlJson<T>(segment: string): T | null {
+  try {
+    const normalized = segment.replace(/-/g, '+').replace(/_/g, '/');
+    const padded = normalized + '='.repeat((4 - (normalized.length % 4)) % 4);
+    const decoded = Buffer.from(padded, 'base64').toString('utf8');
+    return JSON.parse(decoded) as T;
+  } catch {
+    return null;
+  }
+}
+
+async function verifyAdminFirebaseToken(
+  authHeader: string | undefined
+): Promise<{ ok: true; uid: string; email: string } | { ok: false; status: number; error: string }> {
+  if (!FIREBASE_PROJECT_ID) {
+    return { ok: false, status: 503, error: 'Firebase project configuration is unavailable.' };
+  }
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return { ok: false, status: 401, error: 'Missing admin authentication token.' };
+  }
+  const token = authHeader.slice('Bearer '.length).trim();
+  const parts = token.split('.');
+  if (parts.length !== 3) {
+    return { ok: false, status: 401, error: 'Invalid authentication token format.' };
+  }
+
+  const [headerB64, payloadB64, signatureB64] = parts;
+  const header = decodeBase64UrlJson<{ alg?: string; kid?: string }>(headerB64);
+  const payload = decodeBase64UrlJson<{
+    aud?: string;
+    iss?: string;
+    sub?: string;
+    exp?: number;
+    iat?: number;
+    email?: string;
+    email_verified?: boolean;
+  }>(payloadB64);
+
+  if (!header || !payload || header.alg !== 'RS256' || !header.kid) {
+    return { ok: false, status: 401, error: 'Unsupported or malformed token header.' };
+  }
+
+  try {
+    const certs = await getFirebasePublicCerts();
+    const cert = certs[header.kid];
+    if (!cert) {
+      return { ok: false, status: 401, error: 'Signing key not recognized.' };
+    }
+
+    const verifier = crypto.createVerify('RSA-SHA256');
+    verifier.update(`${headerB64}.${payloadB64}`);
+    verifier.end();
+    const sigNorm = signatureB64.replace(/-/g, '+').replace(/_/g, '/');
+    const sigPad = sigNorm + '='.repeat((4 - (sigNorm.length % 4)) % 4);
+    const sigBuf = Buffer.from(sigPad, 'base64');
+    const validSig = verifier.verify(cert, sigBuf);
+    if (!validSig) {
+      return { ok: false, status: 401, error: 'Invalid token signature.' };
+    }
+
+    const nowSec = Math.floor(Date.now() / 1000);
+    const expectedIss = `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`;
+    if (
+      payload.aud !== FIREBASE_PROJECT_ID ||
+      payload.iss !== expectedIss ||
+      !payload.sub ||
+      typeof payload.exp !== 'number' ||
+      payload.exp <= nowSec ||
+      typeof payload.iat !== 'number' ||
+      payload.iat > nowSec + 300
+    ) {
+      return { ok: false, status: 401, error: 'Authentication token is expired or invalid.' };
+    }
+
+    const email = String(payload.email || '').trim().toLowerCase();
+    if (email !== ADMIN_EMAIL || payload.email_verified !== true) {
+      return { ok: false, status: 403, error: 'Verified administrator access required.' };
+    }
+
+    return { ok: true, uid: payload.sub, email };
+  } catch {
+    return { ok: false, status: 503, error: 'Could not verify admin session right now.' };
+  }
+}
+
+// ============================================================================
+// PACIFIC TIME WINDOW & LIVE API USAGE TELEMETRY
+// ============================================================================
+
+interface ServerApiUsageEvent {
+  id: string;
+  timestampMs: number;
+  timestampIso: string;
+  pacificDateKey: string;
+  model: string;
+  subjectScope: string;
+  mistakesCount: number;
+  status: 'success' | 'rate_limited' | 'error';
+  httpStatus: number;
+  promptTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+  latencyMs: number;
+  errorMessage?: string;
+}
+
+const MAX_IN_MEMORY_EVENTS = 500;
+const apiUsageEvents: ServerApiUsageEvent[] = [];
+
+interface DailyServerBucket {
+  requests: number;
+  successCount: number;
+  errorCount: number;
+  rateLimitHits: number;
+  promptTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+  totalLatencyMs: number;
+  latencySamples: number;
+}
+
+const dailyServerBuckets = new Map<string, DailyServerBucket>();
+let lastRateLimitEvent: { timestampIso: string; message: string } | null = null;
+const sinceBootTotals = {
+  requests: 0,
+  successCount: 0,
+  errorCount: 0,
+  rateLimitHits: 0,
+  totalTokens: 0,
+};
+
+function getPacificDateKey(date = new Date()): string {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Los_Angeles',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(date);
+  const y = parts.find((p) => p.type === 'year')?.value ?? '2026';
+  const m = parts.find((p) => p.type === 'month')?.value ?? '01';
+  const d = parts.find((p) => p.type === 'day')?.value ?? '01';
+  return `${y}-${m}-${d}`;
+}
+
+function getNextPacificMidnightInfo(now = new Date()): {
+  nextResetIso: string;
+  secondsUntilReset: number;
+} {
+  // Find the exact UTC timestamp of the next midnight in America/Los_Angeles
+  const todayKey = getPacificDateKey(now);
+  let low = now.getTime();
+  let high = low + 26 * 60 * 60 * 1000;
+  // Binary search down to minute precision
+  while (high - low > 60 * 1000) {
+    const mid = Math.floor((low + high) / 2);
+    if (getPacificDateKey(new Date(mid)) === todayKey) {
+      low = mid;
+    } else {
+      high = mid;
+    }
+  }
+  const nextResetMs = high;
+  return {
+    nextResetIso: new Date(nextResetMs).toISOString(),
+    secondsUntilReset: Math.max(0, Math.round((nextResetMs - now.getTime()) / 1000)),
+  };
+}
+
+function recordServerApiUsage(event: ServerApiUsageEvent): void {
+  apiUsageEvents.unshift(event);
+  if (apiUsageEvents.length > MAX_IN_MEMORY_EVENTS) {
+    apiUsageEvents.length = MAX_IN_MEMORY_EVENTS;
+  }
+
+  sinceBootTotals.requests += 1;
+  sinceBootTotals.totalTokens += event.totalTokens;
+  if (event.status === 'success') sinceBootTotals.successCount += 1;
+  else if (event.status === 'rate_limited') {
+    sinceBootTotals.rateLimitHits += 1;
+    sinceBootTotals.errorCount += 1;
+    lastRateLimitEvent = {
+      timestampIso: event.timestampIso,
+      message: event.errorMessage || 'HTTP 429 rate limit reached',
+    };
+  } else {
+    sinceBootTotals.errorCount += 1;
+  }
+
+  const bucket = dailyServerBuckets.get(event.pacificDateKey) ?? {
+    requests: 0,
+    successCount: 0,
+    errorCount: 0,
+    rateLimitHits: 0,
+    promptTokens: 0,
+    outputTokens: 0,
+    totalTokens: 0,
+    totalLatencyMs: 0,
+    latencySamples: 0,
+  };
+  bucket.requests += 1;
+  bucket.promptTokens += event.promptTokens;
+  bucket.outputTokens += event.outputTokens;
+  bucket.totalTokens += event.totalTokens;
+  if (event.status === 'success') {
+    bucket.successCount += 1;
+    bucket.totalLatencyMs += event.latencyMs;
+    bucket.latencySamples += 1;
+  } else if (event.status === 'rate_limited') {
+    bucket.rateLimitHits += 1;
+    bucket.errorCount += 1;
+  } else {
+    bucket.errorCount += 1;
+  }
+  dailyServerBuckets.set(event.pacificDateKey, bucket);
+
+  // Prune buckets older than 30 days
+  if (dailyServerBuckets.size > 35) {
+    const sortedKeys = Array.from(dailyServerBuckets.keys()).sort();
+    for (const oldKey of sortedKeys.slice(0, sortedKeys.length - 30)) {
+      dailyServerBuckets.delete(oldKey);
+    }
+  }
+}
+
+function buildAdminApiUsageSnapshot() {
+  const now = new Date();
+  const nowMs = now.getTime();
+  const oneMinuteAgoMs = nowMs - 60_000;
+  const pacificDateKey = getPacificDateKey(now);
+  const { nextResetIso, secondsUntilReset } = getNextPacificMidnightInfo(now);
+
+  let minuteRequests = 0;
+  let minuteTokens = 0;
+  let minuteErrors = 0;
+  let minuteRateLimited = 0;
+
+  for (const ev of apiUsageEvents) {
+    if (ev.timestampMs < oneMinuteAgoMs) break;
+    minuteRequests += 1;
+    minuteTokens += ev.totalTokens;
+    if (ev.status === 'rate_limited') {
+      minuteRateLimited += 1;
+      minuteErrors += 1;
+    } else if (ev.status === 'error') {
+      minuteErrors += 1;
+    }
+  }
+
+  const todayBucket = dailyServerBuckets.get(pacificDateKey) ?? {
+    requests: 0,
+    successCount: 0,
+    errorCount: 0,
+    rateLimitHits: 0,
+    promptTokens: 0,
+    outputTokens: 0,
+    totalTokens: 0,
+    totalLatencyMs: 0,
+    latencySamples: 0,
+  };
+
+  return {
+    apiKeyConfigured: Boolean((process.env.GEMINI_API_KEY || '').trim()),
+    activeModel: ACTIVE_GEMINI_MODEL,
+    serverStartedAtIso: SERVER_STARTED_AT_ISO,
+    pacificDateKey,
+    nextDailyResetIso: nextResetIso,
+    secondsUntilReset,
+    liveMinute: {
+      requests: minuteRequests,
+      tokens: minuteTokens,
+      errors: minuteErrors,
+      rateLimited: minuteRateLimited,
+    },
+    today: {
+      requests: todayBucket.requests,
+      successCount: todayBucket.successCount,
+      errorCount: todayBucket.errorCount,
+      rateLimitHits: todayBucket.rateLimitHits,
+      promptTokens: todayBucket.promptTokens,
+      outputTokens: todayBucket.outputTokens,
+      totalTokens: todayBucket.totalTokens,
+      avgLatencyMs:
+        todayBucket.latencySamples > 0
+          ? Math.round(todayBucket.totalLatencyMs / todayBucket.latencySamples)
+          : 0,
+    },
+    sinceBoot: { ...sinceBootTotals },
+    lastRateLimit: lastRateLimitEvent,
+    recentCalls: apiUsageEvents.slice(0, 30).map((ev) => ({
+      id: ev.id,
+      timestampIso: ev.timestampIso,
+      pacificDateKey: ev.pacificDateKey,
+      model: ev.model,
+      subjectScope: ev.subjectScope,
+      mistakesCount: ev.mistakesCount,
+      status: ev.status,
+      httpStatus: ev.httpStatus,
+      promptTokens: ev.promptTokens,
+      outputTokens: ev.outputTokens,
+      totalTokens: ev.totalTokens,
+      latencyMs: ev.latencyMs,
+      errorMessage: ev.errorMessage ?? '',
+    })),
+    referenceLimits: {
+      freeTierRpm: 15,
+      freeTierRpd: 1500,
+      freeTierTpm: 250000,
+    },
+  };
+}
+
+// ============================================================================
+// MISTAKE ANALYSIS GENERATION
+// ============================================================================
+
+interface IncomingMistakePayload {
+  questionId: string;
+  subject: string;
+  chapterTitle: string;
+  chapterCode: string;
+  classLevel: string;
+  section: string;
+  prompt: string;
+  assertion?: string;
+  reason?: string;
+  selectedOption: string;
+  correctOption: string;
+  ncertRef?: string;
+  explanation?: string;
+  wrongCount: number;
+}
+
+interface GeneratedFact {
+  statement: string;
+  ncertRef: string;
+}
+
+interface GeneratedChapterSection {
+  subject: 'Zoology' | 'Botany' | 'Chemistry';
+  chapter: string;
+  correctedFacts: GeneratedFact[];
+  extraNcertPoints: string[];
+  trapAlert: string;
+}
+
+interface GeneratedMistakeNoteResponse {
+  title: string;
+  executiveSummary: string;
+  chapterSections: GeneratedChapterSection[];
+}
+
+function cleanInputStr(value: unknown, maxLen: number): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/\s+/g, ' ').trim().slice(0, maxLen);
+}
+
+function sanitizeMistakes(raw: unknown): IncomingMistakePayload[] {
+  if (!Array.isArray(raw)) return [];
+  const cleaned: IncomingMistakePayload[] = [];
+  const seenIds = new Set<string>();
+
+  for (const item of raw.slice(0, 45)) {
+    if (!item || typeof item !== 'object') continue;
+    const obj = item as Record<string, unknown>;
+    const questionId = cleanInputStr(obj.questionId, 64);
+    const prompt = cleanInputStr(obj.prompt, 900);
+    const correctOption = cleanInputStr(obj.correctOption, 400);
+    if (!questionId || seenIds.has(questionId) || !prompt || !correctOption) continue;
+
+    seenIds.add(questionId);
+    const rawSubject = cleanInputStr(obj.subject, 32);
+    const subject = VALID_SUBJECT_NAMES.has(rawSubject) ? rawSubject : 'Zoology';
+    const wrongCountRaw = Number(obj.wrongCount);
+    const wrongCount = Number.isFinite(wrongCountRaw)
+      ? Math.max(1, Math.min(999, Math.round(wrongCountRaw)))
+      : 1;
+
+    cleaned.push({
+      questionId,
+      subject,
+      chapterTitle: cleanInputStr(obj.chapterTitle, 140) || 'NCERT Chapter',
+      chapterCode: cleanInputStr(obj.chapterCode, 16) || '',
+      classLevel: cleanInputStr(obj.classLevel, 24) || 'Class XI/XII',
+      section: cleanInputStr(obj.section, 32) || 'mcq',
+      prompt,
+      assertion: cleanInputStr(obj.assertion, 500) || undefined,
+      reason: cleanInputStr(obj.reason, 500) || undefined,
+      selectedOption: cleanInputStr(obj.selectedOption, 400) || 'Marked incorrectly',
+      correctOption,
+      ncertRef: cleanInputStr(obj.ncertRef, 160) || undefined,
+      explanation: cleanInputStr(obj.explanation, 900) || undefined,
+      wrongCount,
+    });
+  }
+
+  return cleaned;
+}
+
+function isRetryableGeminiError(err: unknown): boolean {
+  const status = Number((err as { status?: number })?.status ?? 0);
+  if (status === 429 || status === 500 || status === 502 || status === 503 || status === 504) {
+    return true;
+  }
+  const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
+  return (
+    msg.includes('503') ||
+    msg.includes('500') ||
+    msg.includes('unavailable') ||
+    msg.includes('overloaded') ||
+    msg.includes('timeout') ||
+    msg.includes('econnreset') ||
+    msg.includes('fetch failed')
+  );
+}
+
+function getHttpStatusForGeminiError(err: unknown): {
+  status: number;
+  message: string;
+  isRateLimit: boolean;
+} {
+  const rawStatus = Number((err as { status?: number })?.status ?? 0);
+  const rawMsg = err instanceof Error ? err.message : String(err);
+  const lower = rawMsg.toLowerCase();
+
+  if (rawStatus === 401 || rawStatus === 403 || lower.includes('api key')) {
+    return {
+      status: 503,
+      message: 'AI service configuration is invalid or unauthorized. Please verify GEMINI_API_KEY on the server.',
+      isRateLimit: false,
+    };
+  }
+  if (
+    rawStatus === 429 ||
+    lower.includes('quota') ||
+    lower.includes('rate limit') ||
+    lower.includes('resource_exhausted')
+  ) {
+    return {
+      status: 429,
+      message: 'AI rate limit reached temporarily. Please wait a few seconds and try again.',
+      isRateLimit: true,
+    };
+  }
+  if (rawStatus >= 500 || lower.includes('unavailable') || lower.includes('overloaded')) {
+    return {
+      status: 503,
+      message: 'AI service is temporarily busy. Please try again in a moment.',
+      isRateLimit: false,
+    };
+  }
+  return {
+    status: 502,
+    message: 'Could not generate NCERT revision notes right now. Please try again.',
+    isRateLimit: false,
+  };
+}
+
+function normalizeGeneratedNote(
+  parsed: unknown,
+  mistakes: IncomingMistakePayload[],
+  subjectScope: string
+): GeneratedMistakeNoteResponse {
+  const raw = (parsed && typeof parsed === 'object' ? parsed : {}) as Record<string, unknown>;
+
+  const fallbackChapters = Array.from(new Set(mistakes.map((m) => m.chapterTitle)));
+  const fallbackTitle =
+    subjectScope !== 'all'
+      ? `NCERT Mistake Revision Sheet — ${subjectScope.charAt(0).toUpperCase() + subjectScope.slice(1)}`
+      : fallbackChapters.length === 1
+      ? `NCERT Revision Sheet — ${fallbackChapters[0]}`
+      : `Personal NCERT Mistake Revision Sheet (${fallbackChapters.length} Chapters)`;
+
+  const title = cleanInputStr(raw.title, 180) || fallbackTitle;
+  const executiveSummary =
+    cleanInputStr(raw.executiveSummary, 1600) ||
+    `Focused NCERT revision sheet covering ${mistakes.length} recent mistake${mistakes.length === 1 ? '' : 's'} across ${fallbackChapters.length} chapter${fallbackChapters.length === 1 ? '' : 's'}.`;
+
+  const rawSections = Array.isArray(raw.chapterSections) ? raw.chapterSections : [];
+  const chapterSections: GeneratedChapterSection[] = [];
+
+  for (const sec of rawSections.slice(0, 35)) {
+    if (!sec || typeof sec !== 'object') continue;
+    const s = sec as Record<string, unknown>;
+    const rawSubj = cleanInputStr(s.subject, 32);
+    const subject: 'Zoology' | 'Botany' | 'Chemistry' =
+      rawSubj === 'Botany' || rawSubj === 'Chemistry' || rawSubj === 'Zoology'
+        ? rawSubj
+        : 'Zoology';
+    const chapter = cleanInputStr(s.chapter, 150);
+    if (!chapter) continue;
+
+    const rawFacts = Array.isArray(s.correctedFacts) ? s.correctedFacts : [];
+    const correctedFacts: GeneratedFact[] = [];
+    for (const f of rawFacts.slice(0, 25)) {
+      if (!f || typeof f !== 'object') continue;
+      const fo = f as Record<string, unknown>;
+      const statement = cleanInputStr(fo.statement, 600);
+      if (!statement) continue;
+      correctedFacts.push({
+        statement,
+        ncertRef: cleanInputStr(fo.ncertRef, 140),
+      });
+    }
+
+    const rawExtras = Array.isArray(s.extraNcertPoints) ? s.extraNcertPoints : [];
+    const extraNcertPoints: string[] = [];
+    for (const ep of rawExtras.slice(0, 8)) {
+      const text = cleanInputStr(ep, 450);
+      if (text) extraNcertPoints.push(text);
+    }
+
+    const trapAlert =
+      cleanInputStr(s.trapAlert, 360) ||
+      'Watch closely for exact NCERT wording, exceptions, and numerical qualifiers in this chapter.';
+
+    if (correctedFacts.length > 0 || extraNcertPoints.length > 0) {
+      chapterSections.push({
+        subject,
+        chapter,
+        correctedFacts,
+        extraNcertPoints,
+        trapAlert,
+      });
+    }
+  }
+
+  if (chapterSections.length === 0) {
+    throw new Error('Model returned empty chapter sections.');
+  }
+
+  return {
+    title,
+    executiveSummary,
+    chapterSections,
+  };
+}
+
+const NOTE_RESPONSE_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    title: {
+      type: Type.STRING,
+      description: 'Concise, academic NCERT revision note title (under 110 characters).',
+    },
+    executiveSummary: {
+      type: Type.STRING,
+      description:
+        'Crisp 2-3 sentence summary in pure NCERT English identifying the student weak themes and key revision priorities.',
+    },
+    chapterSections: {
+      type: Type.ARRAY,
+      description: 'Chapter-by-chapter structured NCERT revision blocks covering every mistake provided.',
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          subject: {
+            type: Type.STRING,
+            enum: ['Zoology', 'Botany', 'Chemistry'],
+          },
+          chapter: {
+            type: Type.STRING,
+            description: 'Exact NCERT chapter name.',
+          },
+          correctedFacts: {
+            type: Type.ARRAY,
+            description:
+              'Every missed question converted into a crisp, standalone, exam-ready pure NCERT English factual statement.',
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                statement: {
+                  type: Type.STRING,
+                  description:
+                    'Crisp, direct NCERT fact fixing the mistake. Do not phrase as a question; write as a clean high-yield revision line.',
+                },
+                ncertRef: {
+                  type: Type.STRING,
+                  description:
+                    'Short NCERT reference such as Class XI/XII chapter topic or page cue if known, otherwise empty string.',
+                },
+              },
+              required: ['statement', 'ncertRef'],
+            },
+          },
+          extraNcertPoints: {
+            type: Type.ARRAY,
+            description:
+              '2 to 4 closely related high-yield NCERT textbook lines (exceptions, numerical values, examples, mechanisms, or table facts) from the same micro-topic for simultaneous revision.',
+            items: {
+              type: Type.STRING,
+            },
+          },
+          trapAlert: {
+            type: Type.STRING,
+            description:
+              'One concise sentence warning about the exact NEET distractor or misconception from the mistakes in this chapter.',
+          },
+        },
+        required: ['subject', 'chapter', 'correctedFacts', 'extraNcertPoints', 'trapAlert'],
+      },
+    },
+  },
+  required: ['title', 'executiveSummary', 'chapterSections'],
+};
+
+const SYSTEM_INSTRUCTION = `You are a senior NEET-UG NCERT Biology (Zoology & Botany) and Chemistry faculty author creating crisp, exam-ready revision sheets.
+
+Strict Rules:
+1. Language: PURE NCERT ENGLISH ONLY. Use exact Class XI & XII NCERT textbook terminology, scientific names, chemical equations/formulas, and standard NEET phrasing. Never use Hinglish, slang, emojis, or conversational filler.
+2. Complete Mistake Coverage: Convert EVERY single student mistake provided into a sharp, standalone, memorizable NCERT statement inside "correctedFacts". Never leave out a mistake. Never write "Question 1 asks..." — directly state the exact NCERT truth.
+3. Simultaneous High-Yield NCERT Enrichment: For each chapter section, add 2 to 4 closely related high-yield NCERT lines inside "extraNcertPoints" drawn strictly from the same NCERT topic/paragraph (such as NCERT exceptions, exact numerical constants, enzyme/hormone names, classic examples, scientist/year facts, or parallel reactions) so the student revises the entire surrounding micro-topic at once.
+4. Crispness & Formatting: Keep every bullet punchy, scannable, and dense with facts (1-2 sentences max per bullet). Do not use markdown asterisks (**) or raw bullet prefixes (- or •) inside strings.
+5. Trap Alert: For each chapter section, write 1 crisp sentence in "trapAlert" exposing the exact conceptual mix-up or NCERT wording trap that caused the student's wrong option.
+6. Accuracy: Stay 100% faithful to NCERT textbooks and the provided verified correct answers & explanations. Never invent non-NCERT claims.`;
+
+function buildUserPrompt(mistakes: IncomingMistakePayload[], subjectScope: string): string {
+  const byChapter = new Map<string, IncomingMistakePayload[]>();
+  for (const m of mistakes) {
+    const key = `${m.subject} :: ${m.chapterCode ? `Ch. ${m.chapterCode} ` : ''}${m.chapterTitle} (${m.classLevel})`;
+    const list = byChapter.get(key) ?? [];
+    list.push(m);
+    byChapter.set(key, list);
+  }
+
+  const lines: string[] = [
+    `Generate a personalized pure NCERT English revision sheet for a NEET-UG student.`,
+    `Subject Scope: ${subjectScope === 'all' ? 'All Subjects' : subjectScope.toUpperCase()}`,
+    `Total Unanalyzed Mistakes Included: ${mistakes.length}`,
+    '',
+    'MISTAKES TO ANALYZE (grouped by chapter):',
+  ];
+
+  for (const [chapterHeader, items] of byChapter.entries()) {
+    lines.push('');
+    lines.push(`=== ${chapterHeader} ===`);
+    items.forEach((m, idx) => {
+      lines.push(`${idx + 1}. [Missed ${m.wrongCount}x | ${m.section.toUpperCase()}]`);
+      if (m.assertion && m.reason) {
+        lines.push(`   Assertion: ${m.assertion}`);
+        lines.push(`   Reason: ${m.reason}`);
+      } else {
+        lines.push(`   Question: ${m.prompt}`);
+      }
+      lines.push(`   Student's Wrong Choice: ${m.selectedOption}`);
+      lines.push(`   Verified NCERT Correct Answer: ${m.correctOption}`);
+      if (m.ncertRef) {
+        lines.push(`   NCERT Reference: ${m.ncertRef}`);
+      }
+      if (m.explanation) {
+        lines.push(`   NCERT Explanation: ${m.explanation}`);
+      }
+    });
+  }
+
+  return lines.join('\n');
+}
+
+interface GeminiGenerationResult {
+  text: string;
+  promptTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+}
+
+async function generateWithRetry(
+  ai: GoogleGenAI,
+  userPrompt: string
+): Promise<GeminiGenerationResult> {
+  let lastError: unknown = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const response = await ai.models.generateContent({
+        model: ACTIVE_GEMINI_MODEL,
+        contents: userPrompt,
+        config: {
+          systemInstruction: SYSTEM_INSTRUCTION,
+          responseMimeType: 'application/json',
+          responseSchema: NOTE_RESPONSE_SCHEMA,
+          thinkingConfig: {
+            thinkingLevel: ThinkingLevel.LOW,
+          },
+        },
+      });
+      const text = response.text;
+      if (!text || !text.trim()) {
+        throw new Error('Empty response received from Gemini.');
+      }
+      const meta = response.usageMetadata;
+      const promptTokens = Number(meta?.promptTokenCount ?? 0) || 0;
+      const outputTokens = Number(meta?.candidatesTokenCount ?? 0) || 0;
+      const totalTokens =
+        Number(meta?.totalTokenCount ?? 0) || promptTokens + outputTokens;
+      return {
+        text,
+        promptTokens,
+        outputTokens,
+        totalTokens,
+      };
+    } catch (err) {
+      lastError = err;
+      if (attempt < 3 && isRetryableGeminiError(err)) {
+        const delayMs = 800 * Math.pow(2, attempt - 1) + Math.floor(Math.random() * 250);
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastError;
+}
+
+const FALLBACK_FAST_GEMINI_MODEL = 'gemini-3.1-flash-lite';
+
+function withTimeout<T>(promise: Promise<T>, timeoutMs: number, label: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error(`${label} timed out after ${Math.round(timeoutMs / 1000)}s`));
+    }, timeoutMs);
+    promise
+      .then((val) => {
+        clearTimeout(timer);
+        resolve(val);
+      })
+      .catch((err) => {
+        clearTimeout(timer);
+        reject(err);
+      });
+  });
+}
+
+async function startServer() {
+  const app = express();
+  app.disable('x-powered-by');
+
+  // Allow cross-origin API calls from Capacitor Android WebView (https://localhost) and web clients
+  app.use('/api', (req, res, next) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    if (req.method === 'OPTIONS') {
+      res.status(204).end();
+      return;
+    }
+    next();
+  });
+
+  app.use(express.json({ limit: '1mb' }));
+
+  app.get('/api/health', (_req, res) => {
+    res.json({ ok: true });
+  });
+
+  // Admin-only live Gemini API usage & rate-limit telemetry endpoint
+  app.get('/api/admin/api-usage', async (req, res) => {
+    const authResult = await verifyAdminFirebaseToken(req.headers.authorization);
+    if (!authResult.ok) {
+      res.status(authResult.status).json({ error: authResult.error });
+      return;
+    }
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(buildAdminApiUsageSnapshot());
+  });
+
+  app.post('/api/mistake-notes/generate', async (req, res) => {
+    const startedMs = Date.now();
+    const requestId = `api_${startedMs}_${Math.random().toString(36).slice(2, 7)}`;
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
+      string,
+      unknown
+    >;
+    const rawScope = cleanInputStr(body.subjectScope, 24).toLowerCase();
+    const subjectScope = VALID_SUBJECT_SCOPES.has(rawScope) ? rawScope : 'all';
+    const mistakes = sanitizeMistakes(body.mistakes);
+
+    try {
+      const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+      if (!apiKey) {
+        const msg =
+          'GEMINI_API_KEY is not configured on the server yet. Please add GEMINI_API_KEY in AI Studio Secrets.';
+        recordServerApiUsage({
+          id: requestId,
+          timestampMs: Date.now(),
+          timestampIso: new Date().toISOString(),
+          pacificDateKey: getPacificDateKey(),
+          model: ACTIVE_GEMINI_MODEL,
+          subjectScope,
+          mistakesCount: mistakes.length,
+          status: 'error',
+          httpStatus: 503,
+          promptTokens: 0,
+          outputTokens: 0,
+          totalTokens: 0,
+          latencyMs: Date.now() - startedMs,
+          errorMessage: msg,
+        });
+        res.status(503).json({ error: msg });
+        return;
+      }
+
+      if (mistakes.length === 0) {
+        res.status(400).json({
+          error: 'No valid unanalyzed mistakes were provided for note generation.',
+        });
+        return;
+      }
+
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: {
+          headers: {
+            'User-Agent': 'aistudio-build',
+          },
+        },
+      });
+
+      const userPrompt = buildUserPrompt(mistakes, subjectScope);
+      const genResult = await generateWithRetry(ai, userPrompt);
+
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(genResult.text);
+      } catch {
+        const stripped = genResult.text
+          .replace(/^```(?:json)?\s*/i, '')
+          .replace(/\s*```$/i, '')
+          .trim();
+        parsed = JSON.parse(stripped);
+      }
+
+      const note = normalizeGeneratedNote(parsed, mistakes, subjectScope);
+      const latencyMs = Date.now() - startedMs;
+      const pacificDateKey = getPacificDateKey();
+
+      recordServerApiUsage({
+        id: requestId,
+        timestampMs: Date.now(),
+        timestampIso: new Date().toISOString(),
+        pacificDateKey,
+        model: ACTIVE_GEMINI_MODEL,
+        subjectScope,
+        mistakesCount: mistakes.length,
+        status: 'success',
+        httpStatus: 200,
+        promptTokens: genResult.promptTokens,
+        outputTokens: genResult.outputTokens,
+        totalTokens: genResult.totalTokens,
+        latencyMs,
+      });
+
+      res.json({
+        note,
+        usage: {
+          requestId,
+          model: ACTIVE_GEMINI_MODEL,
+          promptTokens: genResult.promptTokens,
+          outputTokens: genResult.outputTokens,
+          totalTokens: genResult.totalTokens,
+          latencyMs,
+          pacificDateKey,
+        },
+      });
+    } catch (err) {
+      console.error('Error generating AI NCERT mistake note:', err);
+      const mapped = getHttpStatusForGeminiError(err);
+      const latencyMs = Date.now() - startedMs;
+      const pacificDateKey = getPacificDateKey();
+
+      recordServerApiUsage({
+        id: requestId,
+        timestampMs: Date.now(),
+        timestampIso: new Date().toISOString(),
+        pacificDateKey,
+        model: ACTIVE_GEMINI_MODEL,
+        subjectScope,
+        mistakesCount: mistakes.length,
+        status: mapped.isRateLimit ? 'rate_limited' : 'error',
+        httpStatus: mapped.status,
+        promptTokens: 0,
+        outputTokens: 0,
+        totalTokens: 0,
+        latencyMs,
+        errorMessage: mapped.message,
+      });
+
+      res.status(mapped.status).json({
+        error: mapped.message,
+        usage: {
+          requestId,
+          model: ACTIVE_GEMINI_MODEL,
+          promptTokens: 0,
+          outputTokens: 0,
+          totalTokens: 0,
+          latencyMs,
+          pacificDateKey,
+          status: mapped.isRateLimit ? 'rate_limited' : 'error',
+          httpStatus: mapped.status,
+        },
+      });
+    }
+  });
+
+  // ============================================================================
+  // SAHIL AI — PER-QUESTION INSTANT NCERT DOUBT SOLVER (STREAMING + FAST FALLBACK)
+  // ============================================================================
+
+  const SAHIL_AI_SYSTEM_INSTRUCTION = `You are Sahil AI, a friendly, sharp NEET-UG NCERT mentor for Zoology, Botany, and Chemistry inside the "Know Your NCERT" app.
+A student just solved a question and didn't fully understand the answer or has a follow-up doubt.
+
+Strict Guidelines:
+1. Persona: You are "Sahil AI". Be warm, clear, encouraging, and direct — like a top NEET Biology & Chemistry mentor explaining one-on-one.
+2. Language Adaptation: If the student asks in Hinglish or Hindi, explain in natural, easy Hinglish while keeping exact NCERT terminology, biological names, enzymes, hormones, and chemical formulas in English. If they ask in English, answer in clear, simple English.
+3. NCERT Fidelity: Ground every explanation strictly in Class XI & XII NCERT textbooks and the verified correct answer provided in the question context. Never invent non-NCERT claims.
+4. Clarity & Brevity: Keep answers crisp and scannable (roughly 70-150 words unless the student asks for a deeper breakdown). Use short paragraphs or clean bullet points. Never write walls of text.
+5. Direct Doubt Resolution: Address the student's exact confusion in the very first sentence. Clarify why their chosen option is wrong (if applicable), why the verified NCERT answer is right, and share a crisp NCERT line cue or quick memory trick.`;
+
+  // In-memory LRU cache for instant (<10ms) responses on repeated quick-prompts on the same question
+  const SAHIL_AI_CACHE_MAX = 150;
+  const sahilAiAnswerCache = new Map<string, string>();
+
+  app.post('/api/sahil-ai/ask', async (req, res) => {
+    const startedMs = Date.now();
+    const requestId = `sahil_${startedMs}_${Math.random().toString(36).slice(2, 7)}`;
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
+      string,
+      unknown
+    >;
+
+    const wantsStream = body.stream === true;
+    const rawQ = (body.question && typeof body.question === 'object'
+      ? body.question
+      : {}) as Record<string, unknown>;
+    const rawSubject = cleanInputStr(rawQ.subject, 24).toLowerCase();
+    const subjectScope = VALID_SUBJECT_SCOPES.has(rawSubject) ? rawSubject : 'all';
+    const studentMessage = cleanInputStr(body.studentMessage, 800);
+    let usedModel = ACTIVE_GEMINI_MODEL;
+
+    try {
+      const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+      if (!apiKey) {
+        const msg =
+          'GEMINI_API_KEY is not configured on the server yet. Please add GEMINI_API_KEY in AI Studio Secrets.';
+        recordServerApiUsage({
+          id: requestId,
+          timestampMs: Date.now(),
+          timestampIso: new Date().toISOString(),
+          pacificDateKey: getPacificDateKey(),
+          model: ACTIVE_GEMINI_MODEL,
+          subjectScope,
+          mistakesCount: 0,
+          status: 'error',
+          httpStatus: 503,
+          promptTokens: 0,
+          outputTokens: 0,
+          totalTokens: 0,
+          latencyMs: Date.now() - startedMs,
+          errorMessage: msg,
+        });
+        res.status(503).json({ error: msg });
+        return;
+      }
+
+      const qId = cleanInputStr(rawQ.questionId, 80);
+      const qPrompt = cleanInputStr(rawQ.prompt, 1400);
+      const qAssertion = cleanInputStr(rawQ.assertion, 700);
+      const qReason = cleanInputStr(rawQ.reason, 700);
+      const qChapterTitle = cleanInputStr(rawQ.chapterTitle, 140) || 'NCERT Chapter';
+      const qChapterCode = cleanInputStr(rawQ.chapterCode, 16);
+      const qClassLevel = cleanInputStr(rawQ.classLevel, 24);
+      const qSection = cleanInputStr(rawQ.section, 24) || 'mcq';
+      const qNcertRef = cleanInputStr(rawQ.ncertRef, 180);
+      const qExplanation = cleanInputStr(rawQ.explanation, 1200);
+      const rawOptions = Array.isArray(rawQ.options) ? rawQ.options : [];
+      const qOptions = rawOptions
+        .slice(0, 4)
+        .map((opt) => cleanInputStr(opt, 400))
+        .filter((opt) => opt.length > 0);
+      const correctIndexRaw = Number(rawQ.correctIndex);
+      const correctIndex =
+        Number.isFinite(correctIndexRaw) &&
+        correctIndexRaw >= 0 &&
+        correctIndexRaw < qOptions.length
+          ? Math.round(correctIndexRaw)
+          : 0;
+      const selectedIndexRaw =
+        rawQ.selectedIndex === null || rawQ.selectedIndex === undefined
+          ? -1
+          : Number(rawQ.selectedIndex);
+      const selectedIndex =
+        Number.isFinite(selectedIndexRaw) &&
+        selectedIndexRaw >= 0 &&
+        selectedIndexRaw < qOptions.length
+          ? Math.round(selectedIndexRaw)
+          : -1;
+
+      if (!studentMessage) {
+        res.status(400).json({ error: 'Please type a doubt for Sahil AI.' });
+        return;
+      }
+      if (!qPrompt && !qAssertion) {
+        res.status(400).json({ error: 'Question context is missing.' });
+        return;
+      }
+
+      // Sanitize bounded conversation history (max 4 previous turns for lowest latency)
+      const rawHistory = Array.isArray(body.history) ? body.history : [];
+      const sanitizedHistory: { role: 'user' | 'model'; text: string }[] = [];
+      for (const turn of rawHistory.slice(-4)) {
+        if (!turn || typeof turn !== 'object') continue;
+        const t = turn as Record<string, unknown>;
+        const role = t.role === 'model' ? 'model' : t.role === 'user' ? 'user' : null;
+        const text = cleanInputStr(t.text, 900);
+        if (role && text) {
+          sanitizedHistory.push({ role, text });
+        }
+      }
+
+      // Check fast cache for first-turn doubts on a specific question
+      const cacheKey =
+        sanitizedHistory.length === 0
+          ? `${qId || qPrompt.slice(0, 80)}::${selectedIndex}::${studentMessage.toLowerCase()}`
+          : '';
+      const cachedAnswer = cacheKey ? sahilAiAnswerCache.get(cacheKey) : undefined;
+
+      const sendAnswerResponse = (
+        answerText: string,
+        promptTokens: number,
+        outputTokens: number,
+        totalTokens: number,
+        fromCache = false
+      ) => {
+        const latencyMs = Date.now() - startedMs;
+        const pacificDateKey = getPacificDateKey();
+
+        if (!fromCache) {
+          recordServerApiUsage({
+            id: requestId,
+            timestampMs: Date.now(),
+            timestampIso: new Date().toISOString(),
+            pacificDateKey,
+            model: usedModel,
+            subjectScope,
+            mistakesCount: 0,
+            status: 'success',
+            httpStatus: 200,
+            promptTokens,
+            outputTokens,
+            totalTokens,
+            latencyMs,
+          });
+        }
+
+        const usagePayload = {
+          requestId,
+          model: usedModel,
+          subjectScope,
+          promptTokens,
+          outputTokens,
+          totalTokens,
+          latencyMs,
+          pacificDateKey,
+          status: 'success' as const,
+          httpStatus: 200,
+        };
+
+        if (wantsStream) {
+          if (!res.headersSent) {
+            res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+            res.setHeader('Cache-Control', 'no-cache, no-transform');
+            res.setHeader('Connection', 'keep-alive');
+            res.setHeader('X-Accel-Buffering', 'no');
+            res.flushHeaders?.();
+          }
+          res.write(`data: ${JSON.stringify({ delta: answerText })}\n\n`);
+          res.write(
+            `data: ${JSON.stringify({
+              done: true,
+              answer: answerText,
+              usage: usagePayload,
+            })}\n\n`
+          );
+          if (!res.writableEnded) {
+            res.end();
+          }
+          return;
+        }
+
+        res.json({
+          answer: answerText,
+          usage: usagePayload,
+        });
+      };
+
+      if (cachedAnswer) {
+        sendAnswerResponse(cachedAnswer, 0, 0, 0, true);
+        return;
+      }
+
+      const optionLetters = ['A', 'B', 'C', 'D'];
+      const formattedOptions = qOptions
+        .map((opt, idx) =>
+          qSection === 'liners'
+            ? `- ${opt}`
+            : `(${optionLetters[idx] ?? idx + 1}) ${opt}`
+        )
+        .join('\n');
+
+      const correctOptionLabel =
+        qOptions[correctIndex] !== undefined
+          ? qSection === 'liners'
+            ? qOptions[correctIndex]
+            : `(${optionLetters[correctIndex] ?? correctIndex + 1}) ${qOptions[correctIndex]}`
+          : 'Not specified';
+
+      const selectedOptionLabel =
+        selectedIndex >= 0 && qOptions[selectedIndex] !== undefined
+          ? qSection === 'liners'
+            ? qOptions[selectedIndex]
+            : `(${optionLetters[selectedIndex] ?? selectedIndex + 1}) ${qOptions[selectedIndex]}`
+          : 'Not answered / Skipped';
+
+      const contextLines: string[] = [
+        'CURRENT NCERT QUESTION CONTEXT:',
+        `Subject: ${subjectScope === 'all' ? 'NEET NCERT' : subjectScope.toUpperCase()}`,
+        `Chapter: ${qChapterCode ? `Ch. ${qChapterCode} ` : ''}${qChapterTitle}${qClassLevel ? ` (${qClassLevel})` : ''}`,
+        `Question Type: ${qSection.toUpperCase()}`,
+      ];
+      if (qSection === 'ar' && (qAssertion || qReason)) {
+        contextLines.push(`Assertion (A): ${qAssertion}`);
+        contextLines.push(`Reason (R): ${qReason}`);
+      } else {
+        contextLines.push(`Question: ${qPrompt}`);
+      }
+      if (formattedOptions) {
+        contextLines.push(`Options:\n${formattedOptions}`);
+      }
+      contextLines.push(`Verified Correct Answer: ${correctOptionLabel}`);
+      contextLines.push(`Student's Selected Answer: ${selectedOptionLabel}`);
+      if (qNcertRef) {
+        contextLines.push(`NCERT Reference: ${qNcertRef}`);
+      }
+      if (qExplanation) {
+        contextLines.push(`Built-in NCERT Explanation: ${qExplanation}`);
+      }
+      const questionContextBlock = contextLines.join('\n');
+
+      const contents: { role: 'user' | 'model'; parts: { text: string }[] }[] =
+        sanitizedHistory.length === 0
+          ? [
+              {
+                role: 'user',
+                parts: [
+                  {
+                    text: `${questionContextBlock}\n\nStudent Doubt: ${studentMessage}`,
+                  },
+                ],
+              },
+            ]
+          : [
+              {
+                role: 'user',
+                parts: [
+                  {
+                    text: `${questionContextBlock}\n\nPlease use this exact NCERT question context for our conversation below.`,
+                  },
+                ],
+              },
+              {
+                role: 'model',
+                parts: [
+                  {
+                    text: 'Got it! I am Sahil AI. Ask me anything about this NCERT question and I will explain it clearly.',
+                  },
+                ],
+              },
+              ...sanitizedHistory.map((h) => ({
+                role: h.role,
+                parts: [{ text: h.text }],
+              })),
+              {
+                role: 'user',
+                parts: [{ text: studentMessage }],
+              },
+            ];
+
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: {
+          headers: {
+            'User-Agent': 'aistudio-build',
+          },
+        },
+      });
+
+      // Use gemini-3.1-flash-lite with MINIMAL thinking for <1s interactive doubt resolution,
+      // with gemini-4-hydrogen (LOW thinking) as automatic fallback
+      const modelCandidates: { model: string; thinkingLevel: ThinkingLevel; timeoutMs: number }[] = [
+        {
+          model: FALLBACK_FAST_GEMINI_MODEL,
+          thinkingLevel: ThinkingLevel.MINIMAL,
+          timeoutMs: 9000,
+        },
+        {
+          model: ACTIVE_GEMINI_MODEL,
+          thinkingLevel: ThinkingLevel.LOW,
+          timeoutMs: 11000,
+        },
+      ];
+
+      let lastErr: unknown = null;
+      let answerText = '';
+      let promptTokens = 0;
+      let outputTokens = 0;
+      let totalTokens = 0;
+
+      for (const candidate of modelCandidates) {
+        usedModel = candidate.model;
+        try {
+          const response = await withTimeout(
+            ai.models.generateContent({
+              model: candidate.model,
+              contents,
+              config: {
+                systemInstruction: SAHIL_AI_SYSTEM_INSTRUCTION,
+                thinkingConfig: {
+                  thinkingLevel: candidate.thinkingLevel,
+                },
+              },
+            }),
+            candidate.timeoutMs,
+            `Sahil AI (${candidate.model})`
+          );
+          const text = (response.text ?? '').trim();
+          if (!text) {
+            throw new Error('Empty response received from Sahil AI.');
+          }
+          answerText = text;
+          const meta = response.usageMetadata;
+          promptTokens = Number(meta?.promptTokenCount ?? 0) || 0;
+          outputTokens = Number(meta?.candidatesTokenCount ?? 0) || 0;
+          totalTokens = Number(meta?.totalTokenCount ?? 0) || promptTokens + outputTokens;
+          lastErr = null;
+          break;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+
+      if (lastErr) throw lastErr;
+
+      if (cacheKey && answerText) {
+        if (sahilAiAnswerCache.size >= SAHIL_AI_CACHE_MAX) {
+          const oldestKey = sahilAiAnswerCache.keys().next().value;
+          if (oldestKey) sahilAiAnswerCache.delete(oldestKey);
+        }
+        sahilAiAnswerCache.set(cacheKey, answerText);
+      }
+
+      sendAnswerResponse(answerText, promptTokens, outputTokens, totalTokens, false);
+    } catch (err) {
+      console.error('Error in Sahil AI doubt solver:', err);
+      const mapped = getHttpStatusForGeminiError(err);
+      const latencyMs = Date.now() - startedMs;
+      const pacificDateKey = getPacificDateKey();
+
+      recordServerApiUsage({
+        id: requestId,
+        timestampMs: Date.now(),
+        timestampIso: new Date().toISOString(),
+        pacificDateKey,
+        model: usedModel,
+        subjectScope,
+        mistakesCount: 0,
+        status: mapped.isRateLimit ? 'rate_limited' : 'error',
+        httpStatus: mapped.status,
+        promptTokens: 0,
+        outputTokens: 0,
+        totalTokens: 0,
+        latencyMs,
+        errorMessage: mapped.message,
+      });
+
+      res.status(mapped.status).json({
+        error: mapped.message,
+        usage: {
+          requestId,
+          model: usedModel,
+          subjectScope,
+          promptTokens: 0,
+          outputTokens: 0,
+          totalTokens: 0,
+          latencyMs,
+          pacificDateKey,
+          status: mapped.isRateLimit ? 'rate_limited' : 'error',
+          httpStatus: mapped.status,
+        },
+      });
+    }
+  });
+
+  const httpServer = http.createServer(app);
+
+  if (!IS_PROD) {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: {
+        middlewareMode: true,
+        ws: { server: httpServer },
+      },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distDir = path.resolve(__dirname, 'dist');
+    app.use(express.static(distDir, { index: false }));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api/')) {
+        next();
+        return;
+      }
+      res.sendFile(path.join(distDir, 'index.html'));
+    });
+  }
+
+  httpServer.listen(PORT, '0.0.0.0', () => {
+    console.log(`Know Your NCERT server listening on http://0.0.0.0:${PORT}`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Failed to start Know Your NCERT server:', err);
+  process.exit(1);
+});

@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { CalendarDays, CheckCircle2, Minus, Plus, Target } from 'lucide-react';
 import { DailyActivity } from '../types/ncert';
 import { DEFAULT_DAILY_GOAL, getTodayKey } from '../utils/storage';
+import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
 
 interface StudyGoalAndHeatmapProps {
   dailyActivity: Record<string, DailyActivity>;
@@ -52,6 +53,11 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
   const goal = dailyGoal ?? DEFAULT_DAILY_GOAL;
   const todayKey = getTodayKey();
   const [selectedDateKey, setSelectedDateKey] = useState<string>(todayKey);
+  const [hoveredCell, setHoveredCell] = useState<{
+    day: HeatmapDay;
+    wIdx: number;
+    dIdx: number;
+  } | null>(null);
 
   const todayStats = useMemo(() => {
     const entry = dailyActivity[todayKey];
@@ -290,7 +296,7 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
               <span className="text-lg font-semibold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 leading-none">
-                {todayStats.attempted}
+                <AnimatedNumber value={todayStats.attempted} />
               </span>
               <span className="text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400 mt-1">
                 / {goal}
@@ -340,13 +346,20 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
                   key={preset}
                   type="button"
                   onClick={() => onUpdateDailyGoal(preset)}
-                  className={`py-1.5 text-xs font-mono font-medium rounded-md transition-colors cursor-pointer ${
+                  className={`relative py-1.5 text-xs font-mono font-medium rounded-md transition-colors cursor-pointer ${
                     active
-                      ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                      ? 'text-zinc-900 dark:text-zinc-100'
                       : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                   }`}
                 >
-                  {preset}
+                  {active && (
+                    <motion.span
+                      layoutId="goal-preset-pill"
+                      transition={{ duration: 0.2, ease: MOTION_EASE }}
+                      className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10">{preset}</span>
                 </button>
               );
             })}
@@ -408,32 +421,45 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
                 <span className="h-[18px] leading-[18px]">Sun</span>
               </div>
 
-              <div className="flex gap-[4px]">
+              <div
+                className="relative flex gap-[4px]"
+                onMouseLeave={() => setHoveredCell(null)}
+              >
                 {heatmapData.weeks.map((week, wIdx) => (
                   <div key={wIdx} className="grid grid-rows-7 gap-[4px]">
-                    {week.map((day) => {
+                    {week.map((day, dIdx) => {
                       const isSelected = inspectedDay?.dateKey === day.dateKey;
+                      const isHovered = hoveredCell?.day.dateKey === day.dateKey;
                       return (
                         <button
                           key={day.dateKey}
                           type="button"
                           disabled={day.isFuture}
                           onMouseEnter={() => {
-                            if (!day.isFuture) setSelectedDateKey(day.dateKey);
+                            if (!day.isFuture) {
+                              setSelectedDateKey(day.dateKey);
+                              setHoveredCell({ day, wIdx, dIdx });
+                            }
                           }}
                           onFocus={() => {
-                            if (!day.isFuture) setSelectedDateKey(day.dateKey);
+                            if (!day.isFuture) {
+                              setSelectedDateKey(day.dateKey);
+                              setHoveredCell({ day, wIdx, dIdx });
+                            }
                           }}
+                          onBlur={() => setHoveredCell(null)}
                           onClick={() => {
                             if (!day.isFuture) setSelectedDateKey(day.dateKey);
                           }}
                           aria-label={`${day.label}: ${day.attempted} questions attempted`}
-                          className={`w-[18px] h-[18px] rounded-[4px] transition-transform ${cellTone(
+                          className={`relative w-[18px] h-[18px] rounded-[4px] transition-all duration-150 ${cellTone(
                             day
                           )} ${
                             day.isFuture
                               ? 'cursor-default opacity-50'
-                              : 'cursor-pointer hover:scale-110'
+                              : 'cursor-pointer hover:scale-125 hover:z-20 hover:shadow-sm'
+                          } ${
+                            isHovered && !day.isFuture ? 'scale-125 z-20 shadow-sm' : ''
                           } ${
                             isSelected && !day.isFuture
                               ? 'ring-2 ring-zinc-900 dark:ring-zinc-100 ring-offset-1 dark:ring-offset-[#131316]'
@@ -444,6 +470,40 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
                     })}
                   </div>
                 ))}
+
+                {/* Floating Heatmap Ripple Tooltip */}
+                <AnimatePresence>
+                  {hoveredCell && (
+                    <motion.div
+                      key={hoveredCell.day.dateKey}
+                      initial={{ opacity: 0, y: 4, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 2, scale: 0.96 }}
+                      transition={{ duration: 0.14, ease: MOTION_EASE }}
+                      style={{
+                        left: `${Math.min(
+                          Math.max(hoveredCell.wIdx * 22 + 9, 64),
+                          WEEKS_TO_SHOW * 22 - 74
+                        )}px`,
+                        top:
+                          hoveredCell.dIdx <= 1
+                            ? `${(hoveredCell.dIdx + 1) * 22 + 6}px`
+                            : `${hoveredCell.dIdx * 22 - 44}px`,
+                      }}
+                      className="pointer-events-none hidden sm:block absolute -translate-x-1/2 z-30 px-2.5 py-1.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-950 shadow-lg border border-zinc-800 dark:border-zinc-200 whitespace-nowrap"
+                    >
+                      <div className="text-[10px] font-medium leading-tight">
+                        {hoveredCell.day.label}
+                        {hoveredCell.day.isToday ? ' · Today' : ''}
+                      </div>
+                      <div className="text-[10px] font-mono tabular-nums opacity-85 mt-0.5">
+                        {hoveredCell.day.attempted > 0
+                          ? `${hoveredCell.day.attempted} Qs · ${hoveredCell.day.accuracy}% acc`
+                          : 'No questions solved'}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
           </div>

@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem27Pyqs } from '../pyq/chem27Pyq';
 
 const ID = 'chem-ch27';
 
@@ -10,7 +11,7 @@ export const chem27: ChapterMeta = {
   shortTitle: 'Amines',
   classLevel: 'Class XII',
   subject: 'chemistry',
-  maxMarks: 176,
+  maxMarks: 480,
   questions: [
     // SECTION-I: NCERT Liners (1-24)
     tf(ID, 1, 'Adrenaline and ephedrine contain secondary amino group.', true, 'NCERT-XII, Pg. 389'),
@@ -146,5 +147,8 @@ export const chem27: ChapterMeta = {
       1,
       'Strong +R effect of p-OCH₃ makes (ii) most basic; p-methylaniline (iii) has hyperconjugation stabilisation making it more basic than N-methylaniline (i) in aqueous phase: (ii) > (iii) > (i).'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026)
+    ...chem27Pyqs,
   ],
 };

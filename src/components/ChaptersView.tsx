@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   ArrowRight,
   Bookmark,
@@ -24,6 +25,7 @@ import {
   UserProgressState,
 } from '../types/ncert';
 import { ResumeCursorEntry, getChapterResumePreview } from '../utils/storage';
+import { MOTION_EASE } from './MotionPrimitives';
 
 interface ChaptersViewProps {
   progress: UserProgressState;
@@ -167,7 +169,10 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
       };
     }, [chapterData]);
 
-    const renderChapterCard = (item: (typeof chapterData)[number]) => {
+    const renderChapterCard = (
+      item: (typeof chapterData)[number],
+      cardIdx: number
+    ) => {
       const {
         chapter,
         linersCount,
@@ -184,8 +189,16 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
       } = item;
 
       return (
-        <div
-          key={chapter.id}
+        <motion.div
+          key={`${subjectFilter}-${classFilter}-${chapter.id}`}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.22,
+            delay: Math.min(0.24, cardIdx * 0.025),
+            ease: MOTION_EASE,
+          }}
+          whileHover={{ y: -2 }}
           className={`group p-5 rounded-xl border bg-white dark:bg-[#131316] transition-colors flex flex-col justify-between gap-4 ${
             isLastVisited && resumePreview.canResume
               ? 'border-emerald-500/40 dark:border-emerald-500/35 hover:border-emerald-500/60'
@@ -234,46 +247,77 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
                 <span>{completion}%</span>
               </div>
               <div className="h-1 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-                <div
-                  className="h-full bg-zinc-900 dark:bg-zinc-100 transition-all duration-300"
-                  style={{ width: `${completion}%` }}
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: completion / 100 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: Math.min(0.22, cardIdx * 0.02) + 0.06,
+                    ease: MOTION_EASE,
+                  }}
+                  className="h-full w-full origin-left bg-zinc-900 dark:bg-zinc-100"
                 />
               </div>
             </div>
 
             {/* Quick section launch links */}
             <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
-              <button
-                onClick={() => onStartChapter(chapter.id, 'study', 'liners')}
-                className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
-              >
-                Liners ({linersCount})
-              </button>
-              <span className="text-zinc-300 dark:text-zinc-700">·</span>
-              <button
-                onClick={() => onStartChapter(chapter.id, 'study', 'ar')}
-                className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
-              >
-                A/R ({arCount})
-              </button>
-              <span className="text-zinc-300 dark:text-zinc-700">·</span>
-              <button
-                onClick={() => onStartChapter(chapter.id, 'study', 'mcq')}
-                className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
-              >
-                MCQs ({mcqCount})
-              </button>
-              {pyqCount > 0 && (
-                <>
-                  <span className="text-zinc-300 dark:text-zinc-700">·</span>
+              {(
+                [
+                  linersCount > 0
+                    ? {
+                        sec: 'liners' as const,
+                        label: `Liners (${linersCount})`,
+                        highlight: false,
+                      }
+                    : null,
+                  arCount > 0
+                    ? {
+                        sec: 'ar' as const,
+                        label: `A/R (${arCount})`,
+                        highlight: false,
+                      }
+                    : null,
+                  mcqCount > 0
+                    ? {
+                        sec: 'mcq' as const,
+                        label: `MCQs (${mcqCount})`,
+                        highlight: false,
+                      }
+                    : null,
+                  pyqCount > 0
+                    ? {
+                        sec: 'pyq' as const,
+                        label: `PYQs (${pyqCount})`,
+                        highlight: true,
+                      }
+                    : null,
+                ].filter(
+                  (
+                    item
+                  ): item is {
+                    sec: SectionType;
+                    label: string;
+                    highlight: boolean;
+                  } => item !== null
+                )
+              ).map((item, idx) => (
+                <React.Fragment key={item.sec}>
+                  {idx > 0 && (
+                    <span className="text-zinc-300 dark:text-zinc-700">·</span>
+                  )}
                   <button
-                    onClick={() => onStartChapter(chapter.id, 'study', 'pyq')}
-                    className="font-medium text-emerald-600 dark:text-emerald-400 hover:underline transition-colors cursor-pointer"
+                    onClick={() => onStartChapter(chapter.id, 'study', item.sec)}
+                    className={
+                      item.highlight
+                        ? 'font-medium text-emerald-600 dark:text-emerald-400 hover:underline transition-colors cursor-pointer'
+                        : 'hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer'
+                    }
                   >
-                    PYQs ({pyqCount})
+                    {item.label}
                   </button>
-                </>
-              )}
+                </React.Fragment>
+              ))}
 
               {(activeMistakes > 0 || bookmarksCount > 0) && (
                 <>
@@ -323,7 +367,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
               <span>Timed Test</span>
             </button>
           </div>
-        </div>
+        </motion.div>
       );
     };
 
@@ -344,7 +388,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
             </span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {items.map((item) => renderChapterCard(item))}
+            {items.map((item, idx) => renderChapterCard(item, idx))}
           </div>
         </section>
       );
@@ -387,35 +431,57 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
                   ['botany', `Botany (${BOTANY_CHAPTERS.length})`],
                   ['chemistry', `Chemistry (${CHEMISTRY_CHAPTERS.length})`],
                 ] as const
-              ).map(([subj, label]) => (
-                <button
-                  key={subj}
-                  onClick={() => setSubjectFilter(subj)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    subjectFilter === subj
-                      ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
+              ).map(([subj, label]) => {
+                const active = subjectFilter === subj;
+                return (
+                  <button
+                    key={subj}
+                    onClick={() => setSubjectFilter(subj)}
+                    className={`relative px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      active
+                        ? 'text-zinc-900 dark:text-zinc-100'
+                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="chapters-subject-pill"
+                        transition={{ duration: 0.22, ease: MOTION_EASE }}
+                        className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">{label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
-              {(['all', 'Class XI', 'Class XII'] as const).map((lvl) => (
-                <button
-                  key={lvl}
-                  onClick={() => setClassFilter(lvl)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    classFilter === lvl
-                      ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                  }`}
-                >
-                  {lvl === 'all' ? 'All Classes' : lvl}
-                </button>
-              ))}
+              {(['all', 'Class XI', 'Class XII'] as const).map((lvl) => {
+                const active = classFilter === lvl;
+                return (
+                  <button
+                    key={lvl}
+                    onClick={() => setClassFilter(lvl)}
+                    className={`relative px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      active
+                        ? 'text-zinc-900 dark:text-zinc-100'
+                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="chapters-class-pill"
+                        transition={{ duration: 0.22, ease: MOTION_EASE }}
+                        className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {lvl === 'all' ? 'All Classes' : lvl}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

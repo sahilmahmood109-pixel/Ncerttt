@@ -1,4 +1,4 @@
-import { ChapterMeta, Question, QuestionOverride } from '../types/ncert';
+import { ChapterMeta, CustomQuestionRecord, Question, QuestionOverride, SectionType } from '../types/ncert';
 import { ch01 } from './chapters/ch01';
 import { ch02a } from './chapters/ch02a';
 import { ch02b } from './chapters/ch02b';
@@ -291,7 +291,135 @@ export function hasQuestionOverride(questionId: string): boolean {
   return Boolean(activeQuestionOverrides[questionId]);
 }
 
-// Hydrate any cached question overrides from localStorage on module startup
+// ============================================================================
+// LIVE CUSTOM QUESTIONS ENGINE (Injects Admin-Typed Questions into Catalog)
+// ============================================================================
+
+const CUSTOM_QUESTIONS_STORAGE_KEY = 'knowyourncert_custom_questions_v1';
+
+const FACTORY_QUESTIONS_BY_CHAPTER: Record<string, Question[]> = Object.fromEntries(
+  CHAPTERS.map((c) => [c.id, [...c.questions]])
+);
+
+const FACTORY_QUESTION_IDS = new Set<string>(ALL_QUESTIONS.map((q) => q.id));
+
+let activeCustomQuestions: CustomQuestionRecord[] = [];
+let activeCustomQuestionMap: Record<string, CustomQuestionRecord> = {};
+
+function customRecordToQuestion(rec: CustomQuestionRecord): Question {
+  return {
+    id: rec.questionId,
+    chapterId: rec.chapterId,
+    section: rec.section,
+    number: rec.number,
+    prompt: rec.prompt,
+    assertion: rec.section === 'ar' && rec.assertion ? rec.assertion : undefined,
+    reason: rec.section === 'ar' && rec.reason ? rec.reason : undefined,
+    options: [...rec.options],
+    correctIndex: rec.correctIndex,
+    ncertRef: rec.ncertRef || undefined,
+    explanation: rec.explanation || undefined,
+    isCustom: true,
+  };
+}
+
+export function applyCustomQuestions(
+  records: CustomQuestionRecord[],
+  persistLocal = true
+): void {
+  // Remove previously injected custom questions from QUESTION_BY_ID
+  for (const prevId of Object.keys(activeCustomQuestionMap)) {
+    if (!FACTORY_QUESTION_IDS.has(prevId)) {
+      delete QUESTION_BY_ID[prevId];
+    }
+  }
+
+  // Deduplicate & sort chronologically (oldest first so question numbers stay natural)
+  const dedupMap = new Map<string, CustomQuestionRecord>();
+  for (const rec of records) {
+    if (!rec || !rec.questionId || !CHAPTER_BY_ID[rec.chapterId]) continue;
+    dedupMap.set(rec.questionId, {
+      ...rec,
+      options: [...rec.options],
+    });
+  }
+
+  activeCustomQuestions = Array.from(dedupMap.values()).sort((a, b) =>
+    (a.createdAtIso || '').localeCompare(b.createdAtIso || '')
+  );
+  activeCustomQuestionMap = Object.fromEntries(
+    activeCustomQuestions.map((r) => [r.questionId, r])
+  );
+
+  // Group custom questions by chapterId
+  const customByChapter = new Map<string, Question[]>();
+  for (const rec of activeCustomQuestions) {
+    const q = customRecordToQuestion(rec);
+    const list = customByChapter.get(rec.chapterId) ?? [];
+    list.push(q);
+    customByChapter.set(rec.chapterId, list);
+  }
+
+  // Rebuild each chapter's questions array in-place and refresh ALL_QUESTIONS & QUESTION_BY_ID
+  ALL_QUESTIONS.length = 0;
+  for (const chapter of CHAPTERS) {
+    const factoryList = FACTORY_QUESTIONS_BY_CHAPTER[chapter.id] ?? [];
+    const extras = customByChapter.get(chapter.id) ?? [];
+    chapter.questions.length = 0;
+    for (const fq of factoryList) {
+      chapter.questions.push(fq);
+      ALL_QUESTIONS.push(fq);
+      QUESTION_BY_ID[fq.id] = fq;
+    }
+    for (const cq of extras) {
+      chapter.questions.push(cq);
+      ALL_QUESTIONS.push(cq);
+      QUESTION_BY_ID[cq.id] = cq;
+    }
+    chapter.maxMarks = chapter.questions.length * 4;
+  }
+
+  // Re-apply active overrides onto any factory questions
+  for (const [qId, ov] of Object.entries(activeQuestionOverrides)) {
+    patchSingleQuestionInMemory(qId, ov);
+  }
+
+  if (persistLocal && typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(
+        CUSTOM_QUESTIONS_STORAGE_KEY,
+        JSON.stringify(activeCustomQuestions)
+      );
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+}
+
+export function getActiveCustomQuestions(): CustomQuestionRecord[] {
+  return activeCustomQuestions;
+}
+
+export function isCustomQuestion(questionId: string): boolean {
+  return Boolean(activeCustomQuestionMap[questionId]);
+}
+
+export function getNextQuestionNumberForSection(
+  chapterId: string,
+  section: SectionType
+): number {
+  const chapter = CHAPTER_BY_ID[chapterId];
+  if (!chapter) return 1;
+  let maxNum = 0;
+  for (const q of chapter.questions) {
+    if (q.section === section && q.number > maxNum) {
+      maxNum = q.number;
+    }
+  }
+  return maxNum + 1;
+}
+
+// Hydrate any cached question overrides and custom questions from localStorage on module startup
 if (typeof window !== 'undefined') {
   try {
     const raw = window.localStorage.getItem(QUESTION_OVERRIDES_STORAGE_KEY);
@@ -299,6 +427,17 @@ if (typeof window !== 'undefined') {
       const parsed = JSON.parse(raw) as Record<string, QuestionOverride>;
       if (parsed && typeof parsed === 'object') {
         applyQuestionOverrides(parsed, false);
+      }
+    }
+  } catch {
+    // ignore corrupt cache
+  }
+  try {
+    const rawCustom = window.localStorage.getItem(CUSTOM_QUESTIONS_STORAGE_KEY);
+    if (rawCustom) {
+      const parsedCustom = JSON.parse(rawCustom) as CustomQuestionRecord[];
+      if (Array.isArray(parsedCustom)) {
+        applyCustomQuestions(parsedCustom, false);
       }
     }
   } catch {

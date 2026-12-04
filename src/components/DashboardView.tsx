@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Bookmark,
   BookOpen,
+  CalendarDays,
   CheckCircle2,
   Clock,
   FileCheck2,
@@ -44,6 +45,7 @@ import {
 } from '../utils/storage';
 import { DashboardRevisionWidgets } from './DashboardRevisionWidgets';
 import { StudyGoalAndHeatmap } from './StudyGoalAndHeatmap';
+import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
 
 interface DashboardViewProps {
   progress: UserProgressState;
@@ -86,6 +88,25 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
   }) => {
   const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
   const [classFilter, setClassFilter] = useState<'all' | ClassLevel>('all');
+
+  // Exact calendar countdown to NEET UG (2 May)
+  const neetCountdown = useMemo(() => {
+    const now = new Date();
+    const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let targetYear = now.getFullYear();
+    let targetDate = new Date(targetYear, 4, 2); // May = month index 4, day = 2
+    if (todayMidnight.getTime() > targetDate.getTime()) {
+      targetYear += 1;
+      targetDate = new Date(targetYear, 4, 2);
+    }
+    const msPerDay = 24 * 60 * 60 * 1000;
+    const daysLeft = Math.round(
+      (targetDate.getTime() - todayMidnight.getTime()) / msPerDay
+    );
+    const weeksLeft = Math.floor(daysLeft / 7);
+    const extraDays = daysLeft % 7;
+    return { daysLeft, weeksLeft, extraDays, targetYear };
+  }, []);
 
   const stats = useMemo(() => {
     const attemptList = Object.values(progress.attempts);
@@ -310,6 +331,41 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
         </div>
       </div>
 
+      {/* NEET UG Countdown (2 May) */}
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        className="px-5 py-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-10 h-10 rounded-lg border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <CalendarDays className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+              NEET UG Countdown · 2 May {neetCountdown.targetYear}
+            </div>
+            <div className="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-50">
+              {neetCountdown.daysLeft === 0
+                ? 'Exam Day · Best of Luck for NEET UG!'
+                : `${neetCountdown.weeksLeft} weeks · ${neetCountdown.extraDays} ${
+                    neetCountdown.extraDays === 1 ? 'day' : 'days'
+                  } remaining`}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-baseline gap-2 sm:text-right shrink-0 pl-13 sm:pl-0">
+          <span className="text-3xl sm:text-4xl font-semibold font-mono tabular-nums tracking-tight text-emerald-600 dark:text-emerald-400">
+            <AnimatedNumber value={neetCountdown.daysLeft} />
+          </span>
+          <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
+            {neetCountdown.daysLeft === 1 ? 'day left' : 'days left'}
+          </span>
+        </div>
+      </motion.div>
+
       {/* Continue Where You Left Off Card */}
       {resumeTarget && (
         <motion.div
@@ -419,7 +475,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl font-semibold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
-              {stats.totalAttempted}
+              <AnimatedNumber value={stats.totalAttempted} />
             </span>
             <span className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
               / {stats.totalQuestions}
@@ -450,7 +506,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl font-semibold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
-              {stats.accuracy}%
+              <AnimatedNumber value={stats.accuracy} suffix="%" />
             </span>
             <span className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
               {stats.totalCorrect} right · {stats.totalIncorrect} wrong
@@ -476,7 +532,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           </div>
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl font-semibold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
-              {stats.activeMistakes}
+              <AnimatedNumber value={stats.activeMistakes} />
             </span>
             <span className="text-xs text-zinc-500 dark:text-zinc-400">to review</span>
           </div>
@@ -500,7 +556,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           </div>
           <div className="mt-3 flex items-baseline gap-3">
             <span className="text-2xl font-semibold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
-              {stats.bookmarksCount}
+              <AnimatedNumber value={stats.bookmarksCount} />
             </span>
             <span className="text-xs text-zinc-500 dark:text-zinc-400">saved</span>
           </div>
@@ -627,34 +683,56 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                   ['botany', 'Botany'],
                   ['chemistry', 'Chemistry'],
                 ] as const
-              ).map(([subj, label]) => (
-                <button
-                  key={subj}
-                  onClick={() => setSubjectFilter(subj)}
-                  className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    subjectFilter === subj
-                      ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
+              ).map(([subj, label]) => {
+                const active = subjectFilter === subj;
+                return (
+                  <button
+                    key={subj}
+                    onClick={() => setSubjectFilter(subj)}
+                    className={`relative px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      active
+                        ? 'text-zinc-900 dark:text-zinc-100'
+                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="dash-subject-pill"
+                        transition={{ duration: 0.22, ease: MOTION_EASE }}
+                        className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">{label}</span>
+                  </button>
+                );
+              })}
             </div>
             <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
-              {(['all', 'Class XI', 'Class XII'] as const).map((lvl) => (
-                <button
-                  key={lvl}
-                  onClick={() => setClassFilter(lvl)}
-                  className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    classFilter === lvl
-                      ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                  }`}
-                >
-                  {lvl === 'all' ? 'All Classes' : lvl}
-                </button>
-              ))}
+              {(['all', 'Class XI', 'Class XII'] as const).map((lvl) => {
+                const active = classFilter === lvl;
+                return (
+                  <button
+                    key={lvl}
+                    onClick={() => setClassFilter(lvl)}
+                    className={`relative px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      active
+                        ? 'text-zinc-900 dark:text-zinc-100'
+                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="dash-class-pill"
+                        transition={{ duration: 0.22, ease: MOTION_EASE }}
+                        className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {lvl === 'all' ? 'All Classes' : lvl}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem04Pyqs } from '../pyq/chem04Pyq';
 
 const ID = 'chem-ch4';
 
@@ -10,7 +11,7 @@ export const chem04: ChapterMeta = {
   shortTitle: 'Chemical Bonding',
   classLevel: 'Class XI',
   subject: 'chemistry',
-  maxMarks: 208,
+  maxMarks: 876,
   questions: [
     // SECTION-I: NCERT Liners (1-28)
     tf(ID, 1, 'According to Kossel, in the periodic table, the highly electronegative halogens and highly electropositive alkali metals are separated by the noble gases.', true, 'NCERT-XI, Pg. 101'),
@@ -198,5 +199,8 @@ export const chem04: ChapterMeta = {
       4,
       'XeF₂ is linear (planar) with 3 lone pairs around the central Xe atom (whereas ClF₃ has 2, H₂O has 2, and SF₄ has 1).'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026)
+    ...chem04Pyqs,
   ],
 };

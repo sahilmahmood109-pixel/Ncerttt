@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem12Pyqs } from '../pyq/chem12Pyq';
 
 const ID = 'chem-ch12';
 
@@ -10,7 +11,7 @@ export const chem12: ChapterMeta = {
   shortTitle: 'Basic Organic Chem',
   classLevel: 'Class XI',
   subject: 'chemistry',
-  maxMarks: 196,
+  maxMarks: 716,
   questions: [
     // SECTION-I: NCERT Liners (1-27)
     tf(ID, 1, 'The change in hybridisation affects the electronegativity of carbon atom.', true, 'NCERT-XI, Pg. 335'),
@@ -148,5 +149,8 @@ export const chem12: ChapterMeta = {
       4,
       'BF₃, AlCl₃, and SO₃ are electron-deficient electrophiles, whereas H₂O has lone pairs on oxygen to donate and acts as a nucleophile.'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026)
+    ...chem12Pyqs,
   ],
 };

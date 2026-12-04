@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem02Pyqs } from '../pyq/chem02Pyq';
 
 const ID = 'chem-ch2';
 
@@ -10,7 +11,7 @@ export const chem02: ChapterMeta = {
   shortTitle: 'Structure of Atom',
   classLevel: 'Class XI',
   subject: 'chemistry',
-  maxMarks: 208,
+  maxMarks: 568,
   questions: [
     // SECTION-I: NCERT Liners (1-27)
     tf(ID, 1, 'The cathode rays start from anode and move towards the cathode.', false, 'NCERT-XI, Pg. 30'),
@@ -175,5 +176,8 @@ export const chem02: ChapterMeta = {
       4,
       'The chemical properties of an atom mainly depend on its electrons (particularly valence electrons).'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026)
+    ...chem02Pyqs,
   ],
 };

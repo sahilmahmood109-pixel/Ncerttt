@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem17Pyqs } from '../pyq/chem17Pyq';
 
 const ID = 'chem-ch17';
 
@@ -10,7 +11,7 @@ export const chem17: ChapterMeta = {
   shortTitle: 'Electrochemistry',
   classLevel: 'Class XII',
   subject: 'chemistry',
-  maxMarks: 176,
+  maxMarks: 540,
   questions: [
     // SECTION-I: NCERT Liners (1-22)
     tf(ID, 1, 'In galvanic cell, reduction takes place at cathode.', true, 'NCERT-XII, Pg. 67'),
@@ -158,5 +159,8 @@ export const chem17: ChapterMeta = {
       2,
       '1 mole of Al₂O₃ provides 2 moles of Al³⁺, requiring 2 × 3 = 6 F of charge for reduction (2Al³⁺ + 6e⁻ → 2Al). Hence 12 F reduces 2 moles of Al₂O₃.'
     ),
+
+    // SECTION-IV: NEET PYQs (1992–2026)
+    ...chem17Pyqs,
   ],
 };

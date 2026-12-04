@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem08Pyqs } from '../pyq/chem08Pyq';
 
 const ID = 'chem-ch8';
 
@@ -10,7 +11,7 @@ export const chem08: ChapterMeta = {
   shortTitle: 'Redox Reactions',
   classLevel: 'Class XI',
   subject: 'chemistry',
-  maxMarks: 188,
+  maxMarks: 332,
   questions: [
     // SECTION-I: NCERT Liners (1-22)
     tf(ID, 1, 'Oxidation is the addition of oxygen / electronegative element to a substance or removal of hydrogen / electropositive element from a substance.', true, 'NCERT-XI, Pg. 264'),
@@ -139,5 +140,8 @@ export const chem08: ChapterMeta = {
       2,
       'In C₃O₂ (O=C=C=C=O), the two terminal carbons have +2 oxidation state and the central carbon bonded to two carbons has 0 oxidation state.'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026)
+    ...chem08Pyqs,
   ],
 };

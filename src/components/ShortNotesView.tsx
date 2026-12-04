@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import { User } from 'firebase/auth';
 import {
   ArrowLeft,
@@ -34,10 +35,13 @@ import {
   uploadShortNotePdfToCloud,
 } from '../utils/shortNotePdfs';
 import { DirectPdfViewer } from './DirectPdfViewer';
+import { MOTION_EASE } from './MotionPrimitives';
 
 interface ShortNotesViewProps {
   isAdmin?: boolean;
   authUser?: User | null;
+  initialSearchQuery?: string;
+  onClearInitialSearchQuery?: () => void;
   onStartChapter: (
     chapterId: string,
     mode: 'study' | 'test',
@@ -62,16 +66,31 @@ function loadRevisedNoteIds(): string[] {
 }
 
 export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
-  ({ isAdmin = false, authUser = null, onStartChapter, onNotify }) => {
+  ({
+    isAdmin = false,
+    authUser = null,
+    initialSearchQuery = '',
+    onClearInitialSearchQuery,
+    onStartChapter,
+    onNotify,
+  }) => {
     const [uploadedPdfs, setUploadedPdfs] = useState<ShortNotePdfMeta[]>(() =>
       mergeWithBuiltInShortNotePdfs(loadCachedShortNotePdfsMeta())
     );
     const [subjectFilter, setSubjectFilter] = useState<'all' | PcbSubject>('all');
     const [classFilter, setClassFilter] = useState<'all' | ClassLevel>('all');
-    const [query, setQuery] = useState('');
+    const [query, setQuery] = useState(initialSearchQuery);
     const [revisedIds, setRevisedIds] = useState<string[]>(() =>
       loadRevisedNoteIds()
     );
+
+    useEffect(() => {
+      if (!initialSearchQuery) return;
+      setSubjectFilter('all');
+      setClassFilter('all');
+      setQuery(initialSearchQuery);
+      onClearInitialSearchQuery?.();
+    }, [initialSearchQuery, onClearInitialSearchQuery]);
 
     // Direct PDF Viewer State
     const [activePdf, setActivePdf] = useState<ShortNotePdfMeta | null>(null);
@@ -734,14 +753,21 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
           </div>
 
           {/* Chapter PDF Header Card */}
-          <div className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22, ease: MOTION_EASE }}
+            className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
             <div>
               <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
                 {PCB_SUBJECT_LABELS[activePdf.subject]} · {activePdf.branch} ·{' '}
                 {activePdf.classLevel} · Ch. {activePdf.code}
               </p>
               <h1 className="mt-1 text-lg sm:text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-                {activePdf.title}
+                <span className="ncert-highlight-sweep" data-swept="true">
+                  {activePdf.title}
+                </span>
               </h1>
               <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
                 {activePdf.neetUnit} · {formatPdfFileSize(activePdf.fileSizeBytes)}
@@ -763,7 +789,7 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
                 {isDownloading ? 'Downloading PDF...' : 'Download PDF File'}
               </span>
             </button>
-          </div>
+          </motion.div>
 
           {/* Direct PDF Viewer Canvas Stage */}
           {loadingBlobId === activePdf.noteId || !activePdfBlob ? (
@@ -844,37 +870,59 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
                 ['physics', `Physics (${countsBySubject.physics})`],
                 ['biology', `Biology (${countsBySubject.biology})`],
               ] as const
-            ).map(([subjKey, label]) => (
-              <button
-                key={subjKey}
-                type="button"
-                onClick={() => setSubjectFilter(subjKey)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                  subjectFilter === subjKey
-                    ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
-                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+            ).map(([subjKey, label]) => {
+              const active = subjectFilter === subjKey;
+              return (
+                <button
+                  key={subjKey}
+                  type="button"
+                  onClick={() => setSubjectFilter(subjKey)}
+                  className={`relative px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                    active
+                      ? 'text-zinc-900 dark:text-zinc-100'
+                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="notes-subject-pill"
+                      transition={{ duration: 0.22, ease: MOTION_EASE }}
+                      className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10">{label}</span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
-            {(['all', 'Class XI', 'Class XII'] as const).map((lvl) => (
-              <button
-                key={lvl}
-                type="button"
-                onClick={() => setClassFilter(lvl)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                  classFilter === lvl
-                    ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
-                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                }`}
-              >
-                {lvl === 'all' ? 'All Classes' : lvl}
-              </button>
-            ))}
+            {(['all', 'Class XI', 'Class XII'] as const).map((lvl) => {
+              const active = classFilter === lvl;
+              return (
+                <button
+                  key={lvl}
+                  type="button"
+                  onClick={() => setClassFilter(lvl)}
+                  className={`relative px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                    active
+                      ? 'text-zinc-900 dark:text-zinc-100'
+                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="notes-class-pill"
+                      transition={{ duration: 0.22, ease: MOTION_EASE }}
+                      className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10">
+                    {lvl === 'all' ? 'All Classes' : lvl}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -889,15 +937,19 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
                 No uploaded PDFs in this filter yet
               </h2>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto">
-                {subjectFilter !== 'all'
-                  ? `Switch to "All PDFs" to view all uploaded Short Note PDFs.`
-                  : `No PDFs match your current search.`}
+                {subjectFilter !== 'all' || classFilter !== 'all' || query.trim() !== ''
+                  ? `Reset your active filters to view all uploaded Short Note PDFs.`
+                  : `No PDFs uploaded yet.`}
               </p>
             </div>
-            {subjectFilter !== 'all' && (
+            {(subjectFilter !== 'all' || classFilter !== 'all' || query.trim() !== '') && (
               <button
                 type="button"
-                onClick={() => setSubjectFilter('all')}
+                onClick={() => {
+                  setSubjectFilter('all');
+                  setClassFilter('all');
+                  setQuery('');
+                }}
                 className="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               >
                 Show All Uploaded PDFs ({countsBySubject.all})
@@ -906,15 +958,23 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {filteredPdfs.map((pdf) => {
+            {filteredPdfs.map((pdf, idx) => {
               const isRevised = revisedIds.includes(pdf.noteId);
               const isDownloading = downloadingId === pdf.noteId;
               const isDeleting = deletingId === pdf.noteId;
 
               return (
-                <div
-                  key={pdf.noteId}
-                  className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 bg-white dark:bg-[#131316] transition-colors flex flex-col justify-between gap-4"
+                <motion.div
+                  key={`${subjectFilter}-${classFilter}-${pdf.noteId}`}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.22,
+                    delay: Math.min(0.24, idx * 0.025),
+                    ease: MOTION_EASE,
+                  }}
+                  whileHover={{ y: -2 }}
+                  className="group p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 bg-white dark:bg-[#131316] transition-colors flex flex-col justify-between gap-4"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
@@ -924,7 +984,9 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
                           {pdf.code} · {pdf.branch}
                         </p>
                         <h3 className="mt-1.5 text-base font-semibold text-zinc-900 dark:text-zinc-100 leading-snug">
-                          {pdf.title}
+                          <span className="ncert-highlight-sweep">
+                            {pdf.title}
+                          </span>
                         </h3>
                       </div>
 
@@ -1033,7 +1095,7 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
                       </>
                     )}
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>

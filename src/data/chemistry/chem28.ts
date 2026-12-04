@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem28Pyqs } from '../pyq/chem28Pyq';
 
 const ID = 'chem-ch28';
 
@@ -10,7 +11,7 @@ export const chem28: ChapterMeta = {
   shortTitle: 'Biomolecules',
   classLevel: 'Class XII',
   subject: 'chemistry',
-  maxMarks: 180,
+  maxMarks: 504,
   questions: [
     // SECTION-I: NCERT Liners (1-28)
     tf(ID, 1, 'Sucrose on boiling with dilute HCl in alcoholic solution gives glucose and fructose in equal amount.', true, 'NCERT-XII, Pg. 412'),
@@ -161,5 +162,8 @@ export const chem28: ChapterMeta = {
       1,
       'Thiamine (B₁) → Beri Beri; Riboflavin (B₂) → Cheilosis; Pyridoxine (B₆) → Convulsions; Ascorbic acid (Vit. C) → Scurvy.'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026)
+    ...chem28Pyqs,
   ],
 };

@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem13Pyqs } from '../pyq/chem13Pyq';
 
 const ID = 'chem-ch13';
 
@@ -10,7 +11,7 @@ export const chem13: ChapterMeta = {
   shortTitle: 'Hydrocarbons',
   classLevel: 'Class XI',
   subject: 'chemistry',
-  maxMarks: 188,
+  maxMarks: 600,
   questions: [
     // SECTION-I: NCERT Liners (1-25)
     tf(ID, 1, 'C₇H₁₆ has nine structural isomers.', true, 'NCERT-XI, Pg. 376'),
@@ -183,5 +184,8 @@ export const chem13: ChapterMeta = {
       3,
       '–SO₃H and –CHO are both deactivating meta-directing groups, whereas –NHCOCH₃, –OCH₃, and –NHR are ortho/para-directing.'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026)
+    ...chem13Pyqs,
   ],
 };

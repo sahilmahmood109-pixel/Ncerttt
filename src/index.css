@@ -1,10 +1,32 @@
 @import "tailwindcss";
+@import "katex/dist/katex.min.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.katex {
+  font-size: 1.06em;
+  line-height: 1.35;
+}
+
+.katex-display {
+  margin: 0.65rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.katex-inline-wrap {
+  display: inline-block;
+  vertical-align: baseline;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
 }
 
 @layer base {
@@ -71,8 +93,132 @@
   transform: rotateY(180deg) translateZ(0.5px);
 }
 
+@keyframes wrong-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-3px); }
+  88% { transform: translateX(2px); }
+}
+
+@keyframes correct-glow-pop {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.38); }
+  40% { transform: scale(1.012); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.14); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes flag-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+  50% { transform: scale(1.08); box-shadow: 0 0 0 5px rgba(245, 158, 11, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+@keyframes live-card-settle {
+  0% { box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.16); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes toast-drain {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.animate-wrong-shake {
+  animation: wrong-shake 280ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-correct-glow {
+  animation: correct-glow-pop 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-flag-pulse {
+  animation: flag-pulse 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-live-settle {
+  animation: live-card-settle 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-toast-drain {
+  transform-origin: left center;
+  animation: toast-drain 3.8s linear forwards;
+}
+
+/* NCERT Highlighter Ink Sweep on Short Notes terms & high-yield rows */
+.ncert-highlight-sweep {
+  position: relative;
+  isolation: isolate;
+}
+
+.ncert-highlight-sweep::before {
+  content: "";
+  position: absolute;
+  inset: -1px -4px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    rgba(250, 204, 21, 0.28),
+    rgba(16, 185, 129, 0.16)
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.dark .ncert-highlight-sweep::before {
+  background: linear-gradient(
+    90deg,
+    rgba(250, 204, 21, 0.16),
+    rgba(52, 211, 153, 0.14)
+  );
+}
+
+.group:hover .ncert-highlight-sweep::before,
+.ncert-highlight-sweep:hover::before,
+.ncert-highlight-sweep[data-swept="true"]::before {
+  transform: scaleX(1);
+}
+
+/* Smooth Circular Theme Reveal using View Transitions API when supported */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: theme-circle-reveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-circle-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-reveal-x, 92%) var(--theme-reveal-y, 32px));
+  }
+  to {
+    clip-path: circle(150vmax at var(--theme-reveal-x, 92%) var(--theme-reveal-y, 32px));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .flashcard-inner {
     transition-duration: 0.01ms !important;
+  }
+  .animate-wrong-shake,
+  .animate-correct-glow,
+  .animate-flag-pulse,
+  .animate-live-settle,
+  .animate-toast-drain,
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+  .ncert-highlight-sweep::before {
+    transition: none !important;
   }
 }

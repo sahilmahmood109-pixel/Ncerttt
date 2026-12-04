@@ -16,6 +16,8 @@ import {
   RotateCcw,
   Save,
   StickyNote,
+  Volume2,
+  VolumeX,
   X,
   XCircle,
 } from 'lucide-react';
@@ -37,7 +39,26 @@ import {
   resolveResumeStartIndex,
   saveResumeCursor,
 } from '../utils/storage';
+import { RecordAiUsageLogInput } from '../utils/cloudSync';
+import {
+  AnimatedNumber,
+  ConfettiBurst,
+  FloatingScoreChip,
+  MOTION_EASE,
+} from './MotionPrimitives';
 import { QuestionDiagram } from './QuestionDiagram';
+import { SahilAiDoubtBox } from './SahilAiDoubtBox';
+import { TextbookText } from './TextbookText';
+import {
+  createInitialStreakState,
+  evaluateStreakAnswer,
+  loadSfxEnabled,
+  playStreakSound,
+  preloadStreakSounds,
+  saveSfxEnabled,
+  stopStreakSound,
+  unlockStreakAudio,
+} from '../utils/streakAudio';
 
 export interface PracticeSessionConfig {
   id: string;
@@ -51,6 +72,7 @@ export interface PracticeSessionConfig {
   mistakeStatusScope?: 'active' | 'all';
   resumeQuestionId?: string;
   resumeFromLast?: boolean;
+  exactQuestionJump?: boolean;
 }
 
 interface PracticeSessionViewProps {
@@ -69,15 +91,22 @@ interface PracticeSessionViewProps {
   onSwitchMode: (mode: 'study' | 'test') => void;
   onReportQuestion?: (question: Question) => void;
   onAdminEditQuestion?: (question: Question) => void;
+  onRecordApiUsage?: (usage: RecordAiUsageLogInput) => void;
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 
-function getOptionLabel(q: Question, index: number): string {
+function renderOptionLabelNode(q: Question, index: number): React.ReactNode {
+  const raw = q.options[index] ?? '';
   if (q.section === 'liners') {
-    return q.options[index] ?? '';
+    return <TextbookText text={raw} inline />;
   }
-  return `(${OPTION_LETTERS[index] ?? index + 1}) ${q.options[index] ?? ''}`;
+  return (
+    <span>
+      ({OPTION_LETTERS[index] ?? index + 1}){' '}
+      <TextbookText text={raw} inline />
+    </span>
+  );
 }
 
 export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
@@ -96,6 +125,7 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
   onSwitchMode,
   onReportQuestion,
   onAdminEditQuestion,
+  onRecordApiUsage,
 }) => {
   // Snapshot initial question list for mistake/bookmark drills so items don't vanish mid-session
   const baseQuestions = useMemo(() => {
@@ -162,6 +192,7 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
       progress,
       savedCursorQuestionId: cursors[cursorKey]?.questionId,
       explicitQuestionId,
+      exactQuestionJump: Boolean(explicitQuestionId && config.exactQuestionJump),
     });
     return {
       index: resolution.index,
@@ -209,14 +240,44 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
   // Study mode local session tracking (allows fresh answers & retry while syncing to global progress)
   const [studyAnswers, setStudyAnswers] = useState<Record<string, number>>({});
   const [studySessionSaved, setStudySessionSaved] = useState(false);
+  const [floatingDelta, setFloatingDelta] = useState<number | null>(null);
+  const [floatingKey, setFloatingKey] = useState(0);
+  const [recentFlaggedId, setRecentFlaggedId] = useState<string | null>(null);
 
   // Test mode state
   const [testAnswers, setTestAnswers] = useState<Record<string, number>>({});
   const [testSubmitted, setTestSubmitted] = useState(false);
+  const [calculatingScore, setCalculatingScore] = useState(false);
   const [autoSubmitted, setAutoSubmitted] = useState(false);
   const [reviewFilter, setReviewFilter] = useState<
     'all' | 'incorrect' | 'correct' | 'unattempted'
   >('all');
+  const submitTimerRef = useRef<number | null>(null);
+  const streakRef = useRef(createInitialStreakState());
+  const [sfxEnabled, setSfxEnabled] = useState<boolean>(() => loadSfxEnabled());
+
+  useEffect(() => {
+    preloadStreakSounds();
+    return () => {
+      if (submitTimerRef.current) {
+        window.clearTimeout(submitTimerRef.current);
+      }
+      stopStreakSound();
+    };
+  }, []);
+
+  const handleToggleSfx = () => {
+    setSfxEnabled((prev) => {
+      const next = !prev;
+      saveSfxEnabled(next);
+      if (next) {
+        unlockStreakAudio();
+      } else {
+        stopStreakSound();
+      }
+      return next;
+    });
+  };
 
   // Reset local session state if config changes
   useEffect(() => {
@@ -239,12 +300,17 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
     setElapsedSec(0);
     setStudyAnswers({});
     setStudySessionSaved(false);
+    setFloatingDelta(null);
+    setFloatingKey(0);
     setTestAnswers({});
     setTestSubmitted(false);
+    setCalculatingScore(false);
     setAutoSubmitted(false);
     setReviewFilter('all');
     setShowNoteEditor(false);
     lastReportedVisitRef.current = null;
+    streakRef.current = createInitialStreakState();
+    stopStreakSound();
   }, [config.id, initialSectionValue, initialResume.index, initialResume.resumed, initialResume.total]);
 
   // Timer tick (paused once test is submitted)
@@ -403,8 +469,22 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
       if (studySelectedIndex !== undefined) return; // lock until "Try Again" is clicked
       setStudyAnswers((prev) => ({ ...prev, [currentQuestion.id]: optionIndex }));
       setStudySessionSaved(false);
+      const isRight = optionIndex === currentQuestion.correctIndex;
+      setFloatingDelta(isRight ? 4 : -1);
+      setFloatingKey((k) => k + 1);
+      if (sfxEnabled) {
+        unlockStreakAudio();
+      }
+      const { next: nextStreak, sound } = evaluateStreakAnswer(
+        streakRef.current,
+        isRight
+      );
+      streakRef.current = nextStreak;
+      if (sound && sfxEnabled) {
+        playStreakSound(sound);
+      }
       onRecordAttempt(currentQuestion, optionIndex);
-    } else if (!testSubmitted) {
+    } else if (!testSubmitted && !calculatingScore) {
       setTestAnswers((prev) => ({ ...prev, [currentQuestion.id]: optionIndex }));
     }
   };
@@ -467,7 +547,7 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
   };
 
   const handleSubmitTest = () => {
-    if (testSubmitted) return;
+    if (testSubmitted || calculatingScore) return;
     let attempted = 0;
     let correct = 0;
     let incorrect = 0;
@@ -513,7 +593,11 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
       durationSec: elapsedSec,
     };
     onSaveSession(session);
-    setTestSubmitted(true);
+    setCalculatingScore(true);
+    submitTimerRef.current = window.setTimeout(() => {
+      setCalculatingScore(false);
+      setTestSubmitted(true);
+    }, 1050);
   };
 
   const hasTimeLimit =
@@ -589,6 +673,40 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentQuestion, safeIndex, filteredQuestions.length, config.mode, testSubmitted, studySelectedIndex]);
 
+  // Brief "Calculating NEET Score..." transition screen before scorecard reveal
+  if (config.mode === 'test' && calculatingScore) {
+    return (
+      <div className="max-w-xl mx-auto py-16 px-4">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.22, ease: MOTION_EASE }}
+          className="p-8 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-center space-y-5"
+        >
+          <div className="space-y-1.5">
+            <p className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
+              {sessionTitle}
+            </p>
+            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+              Calculating NEET Score (+4 / -1)...
+            </h2>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              Checking your responses against verified NCERT keys
+            </p>
+          </div>
+          <div className="h-2 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+            <motion.div
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.98, ease: [0.16, 1, 0.3, 1] }}
+              className="h-full w-full origin-left bg-emerald-500 dark:bg-emerald-400 rounded-full"
+            />
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
+
   // Test Results Summary Screen
   if (config.mode === 'test' && testSubmitted) {
     const total = filteredQuestions.length;
@@ -603,6 +721,11 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
     const score = correct * 4 - incorrect;
     const maxScore = total * 4;
     const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    const scoreRatio = maxScore > 0 ? Math.max(0, Math.min(1, score / maxScore)) : 0;
+    const highAccuracyMilestone = attempted > 0 && accuracy >= 85;
+    const gaugeRadius = 40;
+    const gaugeCircumference = 2 * Math.PI * gaugeRadius;
+    const gaugeDashOffset = gaugeCircumference * (1 - scoreRatio);
 
     const reviewQuestions = filteredQuestions.filter((q) => {
       const ans = testAnswers[q.id];
@@ -627,6 +750,7 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
             onClick={() => {
               setTestAnswers({});
               setTestSubmitted(false);
+              setCalculatingScore(false);
               setAutoSubmitted(false);
               setElapsedSec(0);
               setCurrentIndex(0);
@@ -638,50 +762,107 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
           </button>
         </div>
 
-        {/* Summary Card */}
+        {/* Summary Card with Animated NEET Score Gauge & 85%+ Confetti */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]"
+          initial={{ opacity: 0, y: 12, scale: 0.99 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.28, ease: MOTION_EASE }}
+          className="relative overflow-hidden p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]"
         >
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            {autoSubmitted ? "Time's Up · Auto-Submitted" : 'Timed Test Completed'} ·{' '}
-            {sessionTitle} · {formatDuration(elapsedSec)}
-          </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-            NEET Score:{' '}
-            <span className="font-mono tabular-nums">
-              {score >= 0 ? `+${score}` : score}
-            </span>{' '}
-            <span className="text-base font-normal text-zinc-500 dark:text-zinc-400 font-mono tabular-nums">
-              / {maxScore}
-            </span>
-          </h1>
+          <ConfettiBurst active={highAccuracyMilestone} count={26} />
+          <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                {autoSubmitted ? "Time's Up · Auto-Submitted" : 'Timed Test Completed'} ·{' '}
+                {sessionTitle} · {formatDuration(elapsedSec)}
+              </p>
+              <h1 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+                NEET Score:{' '}
+                <AnimatedNumber
+                  value={score}
+                  duration={680}
+                  format={(v) => (v >= 0 ? `+${v}` : String(v))}
+                  className="font-mono"
+                />{' '}
+                <span className="text-base font-normal text-zinc-500 dark:text-zinc-400 font-mono tabular-nums">
+                  / {maxScore}
+                </span>
+              </h1>
+              {highAccuracyMilestone && (
+                <p className="mt-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                  Outstanding NCERT mastery — {accuracy}% accuracy achieved!
+                </p>
+              )}
+            </div>
+
+            {/* Circular Score Gauge */}
+            <div className="relative w-24 h-24 shrink-0 self-start sm:self-center">
+              <svg className="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                <circle
+                  cx="50"
+                  cy="50"
+                  r={gaugeRadius}
+                  fill="none"
+                  strokeWidth="7"
+                  className="stroke-zinc-100 dark:stroke-zinc-800/90"
+                />
+                <motion.circle
+                  cx="50"
+                  cy="50"
+                  r={gaugeRadius}
+                  fill="none"
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                  strokeDasharray={gaugeCircumference}
+                  initial={{ strokeDashoffset: gaugeCircumference }}
+                  animate={{ strokeDashoffset: gaugeDashOffset }}
+                  transition={{ duration: 0.78, ease: MOTION_EASE }}
+                  className={
+                    accuracy >= 85
+                      ? 'stroke-emerald-500 dark:stroke-emerald-400'
+                      : accuracy >= 60
+                      ? 'stroke-amber-500 dark:stroke-amber-400'
+                      : 'stroke-red-500 dark:stroke-red-400'
+                  }
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <AnimatedNumber
+                  value={accuracy}
+                  duration={620}
+                  suffix="%"
+                  className="text-base font-semibold font-mono text-zinc-900 dark:text-zinc-50 leading-none"
+                />
+                <span className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                  Accuracy
+                </span>
+              </div>
+            </div>
+          </div>
 
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t border-zinc-100 dark:border-zinc-800">
             <div>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">Accuracy</p>
               <p className="mt-1 text-xl font-semibold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
-                {accuracy}%
+                <AnimatedNumber value={accuracy} duration={560} suffix="%" />
               </p>
             </div>
             <div>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">Correct (+4)</p>
               <p className="mt-1 text-xl font-semibold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
-                {correct}
+                <AnimatedNumber value={correct} duration={560} />
               </p>
             </div>
             <div>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">Incorrect (-1)</p>
               <p className="mt-1 text-xl font-semibold font-mono tabular-nums text-red-600 dark:text-red-400">
-                {incorrect}
+                <AnimatedNumber value={incorrect} duration={560} />
               </p>
             </div>
             <div>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">Skipped (0)</p>
               <p className="mt-1 text-xl font-semibold font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
-                {unattempted}
+                <AnimatedNumber value={unattempted} duration={560} />
               </p>
             </div>
           </div>
@@ -710,13 +891,20 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
               <button
                 key={val}
                 onClick={() => setReviewFilter(val)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   reviewFilter === val
-                    ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                    ? 'text-zinc-900 dark:text-zinc-100'
                     : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
               >
-                {label}
+                {reviewFilter === val && (
+                  <motion.span
+                    layoutId="review-filter-pill"
+                    transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                    className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                  />
+                )}
+                <span className="relative z-10">{label}</span>
               </button>
             ))}
           </div>
@@ -822,42 +1010,50 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
                       <span className="font-semibold text-zinc-500 dark:text-zinc-400 mr-1.5">
                         Assertion (A):
                       </span>
-                      {q.assertion}
+                      <TextbookText text={q.assertion} />
                     </p>
                     <p>
                       <span className="font-semibold text-zinc-500 dark:text-zinc-400 mr-1.5">
                         Reason (R):
                       </span>
-                      {q.reason}
+                      <TextbookText text={q.reason} />
                     </p>
                   </div>
                 ) : (
-                  <p className="text-sm leading-relaxed text-zinc-900 dark:text-zinc-100 whitespace-pre-line">
-                    {q.prompt}
-                  </p>
+                  <div className="text-sm leading-relaxed text-zinc-900 dark:text-zinc-100 whitespace-pre-line">
+                    <TextbookText text={q.prompt} />
+                  </div>
                 )}
 
                 {q.diagramKey && <QuestionDiagram diagramKey={q.diagramKey} />}
 
                 <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800/80 space-y-1.5 text-xs">
                   {!isSkipped && !isCorrect && (
-                    <p className="text-red-600 dark:text-red-400">
+                    <div className="text-red-600 dark:text-red-400">
                       <span className="font-medium">Your Answer:</span>{' '}
-                      {getOptionLabel(q, userAns)}
-                    </p>
+                      {renderOptionLabelNode(q, userAns)}
+                    </div>
                   )}
-                  <p className="text-emerald-600 dark:text-emerald-400">
+                  <div className="text-emerald-600 dark:text-emerald-400">
                     <span className="font-medium">Correct Answer:</span>{' '}
-                    {getOptionLabel(q, q.correctIndex)}
-                  </p>
+                    {renderOptionLabelNode(q, q.correctIndex)}
+                  </div>
                   {q.explanation && (
-                    <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1">
+                    <div className="text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1">
                       <span className="font-medium text-zinc-700 dark:text-zinc-300">
                         NCERT Explanation:
                       </span>{' '}
-                      {q.explanation}
-                    </p>
+                      <TextbookText text={q.explanation} />
+                    </div>
                   )}
+                  <div className="pt-2">
+                    <SahilAiDoubtBox
+                      question={q}
+                      selectedIndex={isSkipped ? null : userAns}
+                      compact
+                      onRecordApiUsage={onRecordApiUsage}
+                    />
+                  </div>
                 </div>
               </div>
             );
@@ -949,6 +1145,27 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
             ))}
           </div>
 
+          {/* Sound Effects Toggle */}
+          {config.mode === 'study' && (
+            <button
+              type="button"
+              onClick={handleToggleSfx}
+              title={sfxEnabled ? 'Mute streak sound effects' : 'Enable streak sound effects'}
+              aria-label={sfxEnabled ? 'Mute sound effects' : 'Enable sound effects'}
+              className={`p-1.5 rounded-lg border transition-colors shrink-0 cursor-pointer ${
+                sfxEnabled
+                  ? 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F]'
+                  : 'border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-400 dark:text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
+              }`}
+            >
+              {sfxEnabled ? (
+                <Volume2 className="w-3.5 h-3.5" />
+              ) : (
+                <VolumeX className="w-3.5 h-3.5" />
+              )}
+            </button>
+          )}
+
           {/* Palette Toggle */}
           <button
             onClick={() => setShowPalette((v) => !v)}
@@ -967,7 +1184,9 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
               onClick={handleSubmitTest}
               className="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Submit Test ({Object.keys(testAnswers).length}/{filteredQuestions.length})
+              Submit Test (
+              {filteredQuestions.filter((q) => testAnswers[q.id] !== undefined).length}/
+              {filteredQuestions.length})
             </button>
           ) : (
             studyStats.attempted > 0 && (
@@ -1066,15 +1285,15 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
         </div>
 
         {/* Live Session Telemetry Strip (unboxed tabular text) */}
-        <div className="flex items-center gap-4 text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+        <div className="relative flex items-center gap-4 text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
           {config.mode === 'study' ? (
             <>
               <span>
                 Session: <strong className="text-zinc-800 dark:text-zinc-200">{studyStats.correct}</strong> right ·{' '}
                 <strong className="text-zinc-800 dark:text-zinc-200">{studyStats.incorrect}</strong> wrong
               </span>
-              <span>
-                Score:{' '}
+              <span className="relative inline-flex items-center gap-1">
+                <span>Score:</span>
                 <strong
                   className={
                     studyStats.score >= 0
@@ -1084,13 +1303,19 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
                 >
                   {studyStats.score >= 0 ? `+${studyStats.score}` : studyStats.score}
                 </strong>
+                <FloatingScoreChip
+                  delta={floatingDelta}
+                  triggerKey={floatingKey}
+                  className="absolute -top-5 right-0"
+                />
               </span>
             </>
           ) : (
             <span>
               Answered:{' '}
               <strong className="text-zinc-800 dark:text-zinc-200">
-                {Object.keys(testAnswers).length} / {filteredQuestions.length}
+                {filteredQuestions.filter((q) => testAnswers[q.id] !== undefined).length} /{' '}
+                {filteredQuestions.length}
               </strong>
             </span>
           )}
@@ -1212,18 +1437,27 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
                   }
 
                   return (
-                    <button
+                    <motion.button
                       key={q.id}
+                      whileHover={{ scale: 1.06 }}
+                      whileTap={{ scale: 0.94 }}
                       onClick={() => navigateToIndex(idx)}
-                      className={`relative h-8 rounded-md border text-xs font-mono tabular-nums transition-colors cursor-pointer ${toneClass} ${
-                        isCurrent ? 'ring-2 ring-zinc-900 dark:ring-zinc-100 ring-offset-1 dark:ring-offset-[#131316]' : ''
+                      className={`relative h-8 rounded-md border text-xs font-mono tabular-nums transition-colors duration-200 cursor-pointer ${toneClass} ${
+                        recentFlaggedId === q.id ? 'animate-flag-pulse' : ''
                       }`}
                     >
-                      {idx + 1}
-                      {isSaved && (
-                        <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-amber-500" />
+                      {isCurrent && (
+                        <motion.span
+                          layoutId="palette-active-ring"
+                          transition={{ type: 'spring', stiffness: 480, damping: 32 }}
+                          className="pointer-events-none absolute -inset-[2px] rounded-[7px] ring-2 ring-zinc-900 dark:ring-zinc-100"
+                        />
                       )}
-                    </button>
+                      <span className="relative z-10">{idx + 1}</span>
+                      {isSaved && (
+                        <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-amber-500 z-10" />
+                      )}
+                    </motion.button>
                   );
                 })}
               </div>
@@ -1292,8 +1526,13 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
             </div>
 
             <div className="flex items-center gap-2">
-              <button
-                onClick={() => onToggleBookmark(currentQuestion.id)}
+              <motion.button
+                whileTap={{ scale: 0.92 }}
+                onClick={() => {
+                  onToggleBookmark(currentQuestion.id);
+                  setRecentFlaggedId(currentQuestion.id);
+                  window.setTimeout(() => setRecentFlaggedId(null), 420);
+                }}
                 title="Bookmark (B)"
                 className={`px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
                   isBookmarked
@@ -1301,17 +1540,30 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
                     : 'border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
               >
-                <Bookmark
-                  className="w-3.5 h-3.5"
-                  fill={isBookmarked ? 'currentColor' : 'none'}
-                />
+                <motion.span
+                  key={isBookmarked ? 'bm-on' : 'bm-off'}
+                  initial={{ scale: 0.72, rotate: -10 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: 'spring', stiffness: 520, damping: 20 }}
+                  className="inline-flex"
+                >
+                  <Bookmark
+                    className="w-3.5 h-3.5"
+                    fill={isBookmarked ? 'currentColor' : 'none'}
+                  />
+                </motion.span>
                 <span className="hidden sm:inline">
                   {isBookmarked ? 'Bookmarked' : 'Bookmark'}
                 </span>
-              </button>
+              </motion.button>
 
-              <button
-                onClick={() => onToggleMistake(currentQuestion.id)}
+              <motion.button
+                whileTap={{ scale: 0.92 }}
+                onClick={() => {
+                  onToggleMistake(currentQuestion.id);
+                  setRecentFlaggedId(currentQuestion.id);
+                  window.setTimeout(() => setRecentFlaggedId(null), 420);
+                }}
                 title="Mistake Notebook (M)"
                 className={`px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
                   isInMistakes
@@ -1319,11 +1571,19 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
                     : 'border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
               >
-                <NotebookPen className="w-3.5 h-3.5" />
+                <motion.span
+                  key={isInMistakes ? 'ms-on' : 'ms-off'}
+                  initial={{ scale: 0.72 }}
+                  animate={{ scale: 1 }}
+                  transition={{ type: 'spring', stiffness: 520, damping: 20 }}
+                  className="inline-flex"
+                >
+                  <NotebookPen className="w-3.5 h-3.5" />
+                </motion.span>
                 <span className="hidden sm:inline">
                   {isInMistakes ? 'In Mistakes' : 'Flag Difficult'}
                 </span>
-              </button>
+              </motion.button>
 
               <button
                 onClick={() => setShowNoteEditor((v) => !v)}
@@ -1374,19 +1634,23 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
                   <p className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">
                     Assertion (A)
                   </p>
-                  <p>{currentQuestion.assertion}</p>
+                  <div>
+                    <TextbookText text={currentQuestion.assertion} />
+                  </div>
                 </div>
                 <div className="p-4 rounded-lg bg-zinc-50 dark:bg-[#19191D] border border-zinc-200/70 dark:border-zinc-800/80">
                   <p className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">
                     Reason (R)
                   </p>
-                  <p>{currentQuestion.reason}</p>
+                  <div>
+                    <TextbookText text={currentQuestion.reason} />
+                  </div>
                 </div>
               </div>
             ) : (
-              <p className="text-base sm:text-[18px] leading-relaxed font-normal text-zinc-900 dark:text-zinc-100 whitespace-pre-line">
-                {currentQuestion.prompt}
-              </p>
+              <div className="text-base sm:text-[18px] leading-relaxed font-normal text-zinc-900 dark:text-zinc-100 whitespace-pre-line">
+                <TextbookText text={currentQuestion.prompt} />
+              </div>
             )}
 
             {currentQuestion.diagramKey && (
@@ -1445,6 +1709,12 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
                   onClick={() => handleSelectOption(idx)}
                   disabled={hasStudyAnswered}
                   className={`w-full text-left px-4 py-3.5 rounded-xl border transition-colors flex items-start gap-3.5 ${optionStyle} ${
+                    hasStudyAnswered && isSelected && isCorrectOption
+                      ? 'animate-correct-glow'
+                      : hasStudyAnswered && isSelected && !isCorrectOption
+                      ? 'animate-wrong-shake'
+                      : ''
+                  } ${
                     hasStudyAnswered ? 'cursor-default' : 'cursor-pointer'
                   }`}
                 >
@@ -1466,8 +1736,8 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
                       : OPTION_LETTERS[idx]}
                   </span>
 
-                  <span className="flex-1 text-sm sm:text-[15px] leading-relaxed">
-                    {optText}
+                  <span className="flex-1 text-sm sm:text-[15px] leading-relaxed whitespace-pre-line">
+                    <TextbookText text={optText} />
                   </span>
 
                   {hasStudyAnswered && isCorrectOption && (
@@ -1506,15 +1776,16 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
           )}
 
           {/* Real-Time Feedback Panel (Study Mode) */}
-          <AnimatePresence>
+          <AnimatePresence initial={false}>
             {config.mode === 'study' && studySelectedIndex !== undefined && (
               <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 4 }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-[#18181C] space-y-3"
+                initial={{ opacity: 0, height: 0, y: 6 }}
+                animate={{ opacity: 1, height: 'auto', y: 0 }}
+                exit={{ opacity: 0, height: 0, y: 4 }}
+                transition={{ duration: 0.24, ease: MOTION_EASE }}
+                className="overflow-hidden"
               >
+              <div className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-[#18181C] space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     {studySelectedIndex === currentQuestion.correctIndex ? (
@@ -1548,7 +1819,7 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
                   <span className="font-medium text-emerald-700 dark:text-emerald-400">
                     Correct Answer:{' '}
                   </span>
-                  <span>{getOptionLabel(currentQuestion, currentQuestion.correctIndex)}</span>
+                  <span>{renderOptionLabelNode(currentQuestion, currentQuestion.correctIndex)}</span>
                 </div>
 
                 {currentQuestion.ncertRef && (
@@ -1559,12 +1830,12 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
                 )}
 
                 {currentQuestion.explanation && (
-                  <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 pt-1">
+                  <div className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 pt-1 whitespace-pre-line">
                     <span className="font-medium text-zinc-900 dark:text-zinc-100">
                       NCERT Explanation:{' '}
                     </span>
-                    {currentQuestion.explanation}
-                  </p>
+                    <TextbookText text={currentQuestion.explanation} />
+                  </div>
                 )}
 
                 {studySelectedIndex !== currentQuestion.correctIndex && (
@@ -1579,6 +1850,14 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
                       Marked as Mastered in your Mistake Notebook after consecutive correct recalls.
                     </p>
                   )}
+                <div className="pt-2">
+                  <SahilAiDoubtBox
+                    question={currentQuestion}
+                    selectedIndex={studySelectedIndex}
+                    onRecordApiUsage={onRecordApiUsage}
+                  />
+                </div>
+              </div>
               </motion.div>
             )}
           </AnimatePresence>

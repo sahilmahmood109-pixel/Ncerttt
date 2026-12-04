@@ -1,6 +1,9 @@
 import {
+  AiMistakeNote,
   ChapterMeta,
+  MistakeEntry,
   Question,
+  QuestionAttempt,
   SectionType,
   UserProgressState,
 } from '../types/ncert';
@@ -37,7 +40,173 @@ export const EMPTY_PROGRESS: UserProgressState = {
   notes: {},
   sessions: [],
   dailyActivity: {},
+  flashcardStatuses: {},
+  aiMistakeNotes: [],
+  aiAnalyzedMistakes: {},
+  blitzHighScore: 0,
+  blitzBestStreak: 0,
+  blitzGamesPlayed: 0,
 };
+
+/**
+ * Deterministic version fingerprint for a mistake entry.
+ * Increments whenever the student gets the question wrong again,
+ * while staying stable when the student later reviews it correctly.
+ */
+export function getMistakeFingerprint(
+  entry: MistakeEntry,
+  attempt?: QuestionAttempt
+): string {
+  const wrongCount = Math.max(attempt?.wrongCount ?? 0, entry.wrongStreak ?? 0);
+  if (wrongCount > 0) {
+    return `w:${wrongCount}`;
+  }
+  return `m:${entry.addedAt || 'manual'}`;
+}
+
+const LEGACY_REVISION_KEY = 'knowyourncert_revision_hub_v1';
+
+interface LegacyRevisionLocalState {
+  masteredCardIds?: string[];
+  reviewCardIds?: string[];
+  blitzHighScore?: number;
+  blitzBestStreak?: number;
+  blitzGamesPlayed?: number;
+}
+
+export function loadLegacyRevisionState(): {
+  flashcardStatuses: Record<string, 'mastered' | 'review'>;
+  blitzHighScore: number;
+  blitzBestStreak: number;
+  blitzGamesPlayed: number;
+} {
+  try {
+    const raw = localStorage.getItem(LEGACY_REVISION_KEY);
+    if (!raw) {
+      return {
+        flashcardStatuses: {},
+        blitzHighScore: 0,
+        blitzBestStreak: 0,
+        blitzGamesPlayed: 0,
+      };
+    }
+    const parsed = JSON.parse(raw) as LegacyRevisionLocalState;
+    const flashcardStatuses: Record<string, 'mastered' | 'review'> = {};
+    if (Array.isArray(parsed.reviewCardIds)) {
+      for (const id of parsed.reviewCardIds) {
+        if (typeof id === 'string' && id.length > 0) {
+          flashcardStatuses[id] = 'review';
+        }
+      }
+    }
+    if (Array.isArray(parsed.masteredCardIds)) {
+      for (const id of parsed.masteredCardIds) {
+        if (typeof id === 'string' && id.length > 0) {
+          flashcardStatuses[id] = 'mastered';
+        }
+      }
+    }
+    return {
+      flashcardStatuses,
+      blitzHighScore:
+        typeof parsed.blitzHighScore === 'number' && Number.isFinite(parsed.blitzHighScore)
+          ? Math.round(parsed.blitzHighScore)
+          : 0,
+      blitzBestStreak:
+        typeof parsed.blitzBestStreak === 'number' && Number.isFinite(parsed.blitzBestStreak)
+          ? Math.max(0, Math.round(parsed.blitzBestStreak))
+          : 0,
+      blitzGamesPlayed:
+        typeof parsed.blitzGamesPlayed === 'number' && Number.isFinite(parsed.blitzGamesPlayed)
+          ? Math.max(0, Math.round(parsed.blitzGamesPlayed))
+          : 0,
+    };
+  } catch {
+    return {
+      flashcardStatuses: {},
+      blitzHighScore: 0,
+      blitzBestStreak: 0,
+      blitzGamesPlayed: 0,
+    };
+  }
+}
+
+export function clearLegacyRevisionState(): void {
+  try {
+    localStorage.removeItem(LEGACY_REVISION_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+function sanitizeFlashcardStatuses(
+  raw: unknown
+): Record<string, 'mastered' | 'review'> {
+  if (!raw || typeof raw !== 'object') return {};
+  const result: Record<string, 'mastered' | 'review'> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (v === 'mastered' || v === 'review') {
+      result[k] = v;
+    }
+  }
+  return result;
+}
+
+function sanitizeAiAnalyzedMistakes(raw: unknown): Record<string, string> {
+  if (!raw || typeof raw !== 'object') return {};
+  const result: Record<string, string> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (typeof k === 'string' && k.length > 0 && typeof v === 'string' && v.length > 0) {
+      result[k] = v.slice(0, 80);
+    }
+  }
+  return result;
+}
+
+function sanitizeAiMistakeNotes(raw: unknown): AiMistakeNote[] {
+  if (!Array.isArray(raw)) return [];
+  const valid: AiMistakeNote[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue;
+    const obj = item as Partial<AiMistakeNote>;
+    if (
+      typeof obj.id !== 'string' ||
+      !obj.id ||
+      typeof obj.title !== 'string' ||
+      !Array.isArray(obj.chapterSections)
+    ) {
+      continue;
+    }
+    const scope =
+      obj.subjectScope === 'zoology' ||
+      obj.subjectScope === 'botany' ||
+      obj.subjectScope === 'chemistry'
+        ? obj.subjectScope
+        : 'all';
+    valid.push({
+      id: obj.id,
+      title: obj.title,
+      subjectScope: scope,
+      mistakeCount:
+        typeof obj.mistakeCount === 'number' && Number.isFinite(obj.mistakeCount)
+          ? Math.max(1, Math.round(obj.mistakeCount))
+          : 1,
+      chaptersCovered: Array.isArray(obj.chaptersCovered)
+        ? obj.chaptersCovered.filter((c): c is string => typeof c === 'string')
+        : [],
+      executiveSummary: typeof obj.executiveSummary === 'string' ? obj.executiveSummary : '',
+      chapterSections: obj.chapterSections,
+      coveredMistakeVersions: sanitizeAiAnalyzedMistakes(obj.coveredMistakeVersions),
+      generatedAtIso:
+        typeof obj.generatedAtIso === 'string' && obj.generatedAtIso
+          ? obj.generatedAtIso
+          : new Date().toISOString(),
+      viewedAtIso: typeof obj.viewedAtIso === 'string' ? obj.viewedAtIso : '',
+      downloadedAtIso: typeof obj.downloadedAtIso === 'string' ? obj.downloadedAtIso : '',
+    });
+  }
+  return valid.sort((a, b) => b.generatedAtIso.localeCompare(a.generatedAtIso));
+}
 
 export function getTodayKey(): string {
   const now = new Date();
@@ -50,15 +219,26 @@ export function getTodayKey(): string {
 export const DEFAULT_DAILY_GOAL = 30;
 
 export function loadProgress(): UserProgressState {
+  const legacy = loadLegacyRevisionState();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return EMPTY_PROGRESS;
+    if (!raw) {
+      return {
+        ...EMPTY_PROGRESS,
+        flashcardStatuses: legacy.flashcardStatuses,
+        blitzHighScore: legacy.blitzHighScore,
+        blitzBestStreak: legacy.blitzBestStreak,
+        blitzGamesPlayed: legacy.blitzGamesPlayed,
+      };
+    }
     const parsed = JSON.parse(raw) as Partial<UserProgressState>;
     const rawGoal = parsed.dailyGoal;
     const validGoal =
       typeof rawGoal === 'number' && Number.isFinite(rawGoal)
         ? Math.max(5, Math.min(500, Math.round(rawGoal)))
         : undefined;
+    const parsedStatuses = sanitizeFlashcardStatuses(parsed.flashcardStatuses);
+    const mergedStatuses = { ...legacy.flashcardStatuses, ...parsedStatuses };
     return {
       attempts: parsed.attempts ?? {},
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
@@ -66,12 +246,39 @@ export function loadProgress(): UserProgressState {
       notes: parsed.notes ?? {},
       sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
       dailyActivity: parsed.dailyActivity ?? {},
+      flashcardStatuses: mergedStatuses,
+      aiMistakeNotes: sanitizeAiMistakeNotes(parsed.aiMistakeNotes),
+      aiAnalyzedMistakes: sanitizeAiAnalyzedMistakes(parsed.aiAnalyzedMistakes),
+      blitzHighScore: Math.max(
+        legacy.blitzHighScore,
+        typeof parsed.blitzHighScore === 'number' && Number.isFinite(parsed.blitzHighScore)
+          ? Math.round(parsed.blitzHighScore)
+          : 0
+      ),
+      blitzBestStreak: Math.max(
+        legacy.blitzBestStreak,
+        typeof parsed.blitzBestStreak === 'number' && Number.isFinite(parsed.blitzBestStreak)
+          ? Math.max(0, Math.round(parsed.blitzBestStreak))
+          : 0
+      ),
+      blitzGamesPlayed: Math.max(
+        legacy.blitzGamesPlayed,
+        typeof parsed.blitzGamesPlayed === 'number' && Number.isFinite(parsed.blitzGamesPlayed)
+          ? Math.max(0, Math.round(parsed.blitzGamesPlayed))
+          : 0
+      ),
       lastVisitedChapterId: parsed.lastVisitedChapterId,
       lastVisitedQuestionId: parsed.lastVisitedQuestionId,
       dailyGoal: validGoal,
     };
   } catch {
-    return EMPTY_PROGRESS;
+    return {
+      ...EMPTY_PROGRESS,
+      flashcardStatuses: legacy.flashcardStatuses,
+      blitzHighScore: legacy.blitzHighScore,
+      blitzBestStreak: legacy.blitzBestStreak,
+      blitzGamesPlayed: legacy.blitzGamesPlayed,
+    };
   }
 }
 
@@ -103,6 +310,21 @@ export function loadUserBackup(uid: string): UserProgressState {
       notes: parsed.notes ?? {},
       sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
       dailyActivity: parsed.dailyActivity ?? {},
+      flashcardStatuses: sanitizeFlashcardStatuses(parsed.flashcardStatuses),
+      aiMistakeNotes: sanitizeAiMistakeNotes(parsed.aiMistakeNotes),
+      aiAnalyzedMistakes: sanitizeAiAnalyzedMistakes(parsed.aiAnalyzedMistakes),
+      blitzHighScore:
+        typeof parsed.blitzHighScore === 'number' && Number.isFinite(parsed.blitzHighScore)
+          ? Math.round(parsed.blitzHighScore)
+          : 0,
+      blitzBestStreak:
+        typeof parsed.blitzBestStreak === 'number' && Number.isFinite(parsed.blitzBestStreak)
+          ? Math.max(0, Math.round(parsed.blitzBestStreak))
+          : 0,
+      blitzGamesPlayed:
+        typeof parsed.blitzGamesPlayed === 'number' && Number.isFinite(parsed.blitzGamesPlayed)
+          ? Math.max(0, Math.round(parsed.blitzGamesPlayed))
+          : 0,
       lastVisitedChapterId: parsed.lastVisitedChapterId,
       lastVisitedQuestionId: parsed.lastVisitedQuestionId,
       dailyGoal: validGoal,
@@ -197,14 +419,20 @@ export function resolveResumeStartIndex(
     progress: UserProgressState;
     savedCursorQuestionId?: string;
     explicitQuestionId?: string;
+    exactQuestionJump?: boolean;
   }
 ): ResumeResolution {
   if (questions.length === 0) {
     return { index: 0, resumed: false, reason: 'start' };
   }
 
-  const { chapterId, progress, savedCursorQuestionId, explicitQuestionId } =
-    options;
+  const {
+    chapterId,
+    progress,
+    savedCursorQuestionId,
+    explicitQuestionId,
+    exactQuestionJump = false,
+  } = options;
 
   // If the user answered the recorded question and exited before pressing Next,
   // advance smoothly to the next unattempted question right after it.
@@ -218,14 +446,14 @@ export function resolveResumeStartIndex(
     return idx;
   };
 
-  // 1. Explicit question jump (e.g., global Resume button)
+  // 1. Explicit question jump (e.g., Global Search, Admin Reports, or Resume button)
   if (explicitQuestionId) {
     const rawIdx = questions.findIndex((q) => q.id === explicitQuestionId);
     if (rawIdx >= 0) {
-      const idx = adjustForAnswered(rawIdx);
+      const idx = exactQuestionJump ? rawIdx : adjustForAnswered(rawIdx);
       return {
         index: idx,
-        resumed: idx > 0,
+        resumed: !exactQuestionJump && idx > 0,
         questionId: questions[idx].id,
         reason: 'explicit',
       };

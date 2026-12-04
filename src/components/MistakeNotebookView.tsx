@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Bookmark,
@@ -30,11 +30,17 @@ import {
 } from '../types/ncert';
 import { formatShortDate } from '../utils/storage';
 import { QuestionDiagram } from './QuestionDiagram';
+import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
+import { TextbookText, stripTextbookMarkup } from './TextbookText';
 
 interface MistakeNotebookViewProps {
   progress: UserProgressState;
   overrideVersion?: number;
-  onStartMistakeDrill: (chapterId?: string, scope?: 'active' | 'all') => void;
+  onStartMistakeDrill: (
+    chapterId?: string,
+    scope?: 'active' | 'all',
+    customQuestions?: Question[]
+  ) => void;
   onUpdateMistakeStatus: (questionId: string, status: MistakeStatus) => void;
   onRemoveMistake: (questionId: string) => void;
   onToggleBookmark: (questionId: string) => void;
@@ -46,9 +52,14 @@ interface MistakeNotebookViewProps {
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 
-function formatOption(q: Question, idx: number): string {
-  if (q.section === 'liners') return q.options[idx] ?? '';
-  return `(${OPTION_LETTERS[idx] ?? idx + 1}) ${q.options[idx] ?? ''}`;
+function renderFormattedOption(q: Question, idx: number): React.ReactNode {
+  const raw = q.options[idx] ?? '';
+  if (q.section === 'liners') return <TextbookText text={raw} inline />;
+  return (
+    <span>
+      ({OPTION_LETTERS[idx] ?? idx + 1}) <TextbookText text={raw} inline />
+    </span>
+  );
 }
 
 export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
@@ -68,6 +79,33 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
   const [chapterFilter, setChapterFilter] = useState<string>('all');
   const [sectionFilter, setSectionFilter] = useState<'all' | SectionType>('all');
   const [query, setQuery] = useState('');
+  const [masteringIds, setMasteringIds] = useState<Record<string, boolean>>({});
+  const masterTimersRef = useRef<Record<string, number>>({});
+
+  useEffect(() => {
+    return () => {
+      Object.values(masterTimersRef.current).forEach((t) => window.clearTimeout(t));
+    };
+  }, []);
+
+  const handleStatusChange = (questionId: string, nextStatus: MistakeStatus, currentStatus: MistakeStatus) => {
+    if (nextStatus === 'mastered' && currentStatus !== 'mastered') {
+      if (masteringIds[questionId]) return;
+      setMasteringIds((prev) => ({ ...prev, [questionId]: true }));
+      const timer = window.setTimeout(() => {
+        onUpdateMistakeStatus(questionId, 'mastered');
+        setMasteringIds((prev) => {
+          const copy = { ...prev };
+          delete copy[questionId];
+          return copy;
+        });
+        delete masterTimersRef.current[questionId];
+      }, 320);
+      masterTimersRef.current[questionId] = timer;
+      return;
+    }
+    onUpdateMistakeStatus(questionId, nextStatus);
+  };
 
   const allEntries = useMemo(() => {
     void overrideVersion;
@@ -114,7 +152,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
       if (!qLower) return true;
       const noteText = (progress.notes[question.id] ?? entry.note ?? '').toLowerCase();
       return (
-        question.prompt.toLowerCase().includes(qLower) ||
+        stripTextbookMarkup(question.prompt).toLowerCase().includes(qLower) ||
         (question.assertion?.toLowerCase().includes(qLower) ?? false) ||
         (question.reason?.toLowerCase().includes(qLower) ?? false) ||
         chapter.title.toLowerCase().includes(qLower) ||
@@ -132,6 +170,20 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
     progress.notes,
   ]);
 
+  const filteredActiveQuestions = useMemo(
+    () =>
+      filteredEntries
+        .filter((item) => item.entry.status !== 'mastered')
+        .map((item) => item.question),
+    [filteredEntries]
+  );
+
+  const hasExtraFilter =
+    subjectFilter !== 'all' ||
+    sectionFilter !== 'all' ||
+    statusFilter !== 'all' ||
+    query.trim().length > 0;
+
   return (
     <div className="space-y-8">
       {/* Header */}
@@ -147,16 +199,30 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
 
         {counts.active > 0 && (
           <button
-            onClick={() =>
+            type="button"
+            disabled={hasExtraFilter && filteredActiveQuestions.length === 0}
+            onClick={() => {
+              if (hasExtraFilter) {
+                if (filteredActiveQuestions.length === 0) return;
+                onStartMistakeDrill(
+                  chapterFilter === 'all' ? undefined : chapterFilter,
+                  'active',
+                  filteredActiveQuestions
+                );
+                return;
+              }
               onStartMistakeDrill(
                 chapterFilter === 'all' ? undefined : chapterFilter,
                 'active'
-              )
-            }
-            className="px-4 py-2 text-sm font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer"
+              );
+            }}
+            className="px-4 py-2 text-sm font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Play className="w-4 h-4" />
-            <span>Drill Active Mistakes ({counts.active})</span>
+            <span>
+              Drill Active Mistakes (
+              {hasExtraFilter ? filteredActiveQuestions.length : counts.active})
+            </span>
           </button>
         )}
       </div>
@@ -166,19 +232,19 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
         <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">Needs Review</p>
           <p className="mt-1.5 text-2xl font-semibold font-mono tabular-nums text-red-600 dark:text-red-400">
-            {counts.needsReview}
+            <AnimatedNumber value={counts.needsReview} />
           </p>
         </div>
         <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">Practicing</p>
           <p className="mt-1.5 text-2xl font-semibold font-mono tabular-nums text-amber-600 dark:text-amber-400">
-            {counts.practicing}
+            <AnimatedNumber value={counts.practicing} />
           </p>
         </div>
         <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">Mastered</p>
           <p className="mt-1.5 text-2xl font-semibold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
-            {counts.mastered}
+            <AnimatedNumber value={counts.mastered} />
           </p>
         </div>
       </div>
@@ -194,19 +260,29 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
                 ['practicing', `Practicing (${counts.practicing})`],
                 ['mastered', `Mastered (${counts.mastered})`],
               ] as const
-            ).map(([status, label]) => (
-              <button
-                key={status}
-                onClick={() => setStatusFilter(status)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  statusFilter === status
-                    ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
-                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+            ).map(([status, label]) => {
+              const active = statusFilter === status;
+              return (
+                <button
+                  key={status}
+                  onClick={() => setStatusFilter(status)}
+                  className={`relative px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    active
+                      ? 'text-zinc-900 dark:text-zinc-100'
+                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="mistake-status-pill"
+                      transition={{ duration: 0.22, ease: MOTION_EASE }}
+                      className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10">{label}</span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -319,20 +395,29 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
               const noteVal = progress.notes[question.id] ?? entry.note ?? '';
               const lastWrong =
                 attempt && !attempt.isCorrect ? attempt.selectedIndex : undefined;
+              const isMastering = Boolean(masteringIds[question.id]);
 
               return (
                 <motion.div
                   key={question.id}
                   layout
                   initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
+                  animate={
+                    isMastering
+                      ? { opacity: 0.72, x: 10, scale: 0.99 }
+                      : { opacity: 1, x: 0, y: 0, scale: 1 }
+                  }
+                  exit={{ opacity: 0, x: 48, scale: 0.95 }}
                   transition={{
-                    duration: 0.2,
-                    delay: Math.min(0.18, idx * 0.025),
-                    ease: [0.22, 1, 0.36, 1],
+                    duration: 0.22,
+                    delay: isMastering ? 0 : Math.min(0.18, idx * 0.025),
+                    ease: MOTION_EASE,
                   }}
-                  className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-4"
+                  className={`p-6 rounded-xl border bg-white dark:bg-[#131316] space-y-4 transition-colors ${
+                    isMastering
+                      ? 'border-emerald-500/60 bg-emerald-500/[0.04]'
+                      : 'border-zinc-200 dark:border-zinc-800/90'
+                  }`}
                 >
                 {/* Top Metadata Row */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -401,26 +486,51 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
                 </div>
 
                 {/* Question Content */}
-                {question.section === 'ar' && question.assertion && question.reason ? (
-                  <div className="space-y-2 text-sm sm:text-[15px] leading-relaxed text-zinc-900 dark:text-zinc-100">
-                    <p>
-                      <span className="font-semibold text-zinc-500 dark:text-zinc-400 mr-1.5">
-                        Assertion (A):
-                      </span>
-                      {question.assertion}
-                    </p>
-                    <p>
-                      <span className="font-semibold text-zinc-500 dark:text-zinc-400 mr-1.5">
-                        Reason (R):
-                      </span>
-                      {question.reason}
-                    </p>
-                  </div>
-                ) : (
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-900 dark:text-zinc-100 whitespace-pre-line">
-                    {question.prompt}
-                  </p>
-                )}
+                <div className="relative">
+                  {isMastering && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.18, ease: MOTION_EASE }}
+                      className="mb-2 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>Mastered · Cleared from active mistakes</span>
+                    </motion.div>
+                  )}
+                  {question.section === 'ar' && question.assertion && question.reason ? (
+                    <div
+                      className={`space-y-2 text-sm sm:text-[15px] leading-relaxed transition-all duration-200 ${
+                        isMastering
+                          ? 'line-through decoration-emerald-500/80 decoration-2 text-zinc-400 dark:text-zinc-500'
+                          : 'text-zinc-900 dark:text-zinc-100'
+                      }`}
+                    >
+                      <p>
+                        <span className="font-semibold text-zinc-500 dark:text-zinc-400 mr-1.5">
+                          Assertion (A):
+                        </span>
+                        <TextbookText text={question.assertion} />
+                      </p>
+                      <p>
+                        <span className="font-semibold text-zinc-500 dark:text-zinc-400 mr-1.5">
+                          Reason (R):
+                        </span>
+                        <TextbookText text={question.reason} />
+                      </p>
+                    </div>
+                  ) : (
+                    <div
+                      className={`text-sm sm:text-[15px] leading-relaxed whitespace-pre-line transition-all duration-200 ${
+                        isMastering
+                          ? 'line-through decoration-emerald-500/80 decoration-2 text-zinc-400 dark:text-zinc-500'
+                          : 'text-zinc-900 dark:text-zinc-100'
+                      }`}
+                    >
+                      <TextbookText text={question.prompt} />
+                    </div>
+                  )}
+                </div>
 
                 {question.diagramKey && (
                   <QuestionDiagram diagramKey={question.diagramKey} />
@@ -433,7 +543,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
                       <XCircle className="w-4 h-4 shrink-0 mt-0.5" />
                       <span>
                         <strong className="font-medium">Your Last Choice:</strong>{' '}
-                        {formatOption(question, lastWrong)}
+                        {renderFormattedOption(question, lastWrong)}
                       </span>
                     </div>
                   )}
@@ -441,7 +551,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
                     <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>
                       <strong className="font-medium">Correct Answer:</strong>{' '}
-                      {formatOption(question, question.correctIndex)}
+                      {renderFormattedOption(question, question.correctIndex)}
                     </span>
                   </div>
                   {question.ncertRef && (
@@ -451,12 +561,12 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
                     </div>
                   )}
                   {question.explanation && (
-                    <p className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 pt-1">
+                    <div className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 pt-1">
                       <strong className="font-medium text-zinc-800 dark:text-zinc-200">
                         NCERT Explanation:
                       </strong>{' '}
-                      {question.explanation}
-                    </p>
+                      <TextbookText text={question.explanation} />
+                    </div>
                   )}
                 </div>
 
@@ -484,9 +594,9 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
                       ).map(([st, label]) => (
                         <button
                           key={st}
-                          onClick={() => onUpdateMistakeStatus(question.id, st)}
+                          onClick={() => handleStatusChange(question.id, st, entry.status)}
                           className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                            entry.status === st
+                            (isMastering ? st === 'mastered' : entry.status === st)
                               ? st === 'mastered'
                                 ? 'bg-emerald-600 text-white'
                                 : st === 'practicing'

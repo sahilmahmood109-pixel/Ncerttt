@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem26Pyqs } from '../pyq/chem26Pyq';
 
 const ID = 'chem-ch26';
 
@@ -10,7 +11,7 @@ export const chem26: ChapterMeta = {
   shortTitle: 'Aldehydes & Ketones',
   classLevel: 'Class XII',
   subject: 'chemistry',
-  maxMarks: 244,
+  maxMarks: 796,
   questions: [
     // SECTION-I: NCERT Liners (1-39)
     tf(ID, 1, 'Addition of water to ethyne in the presence of H₂SO₄ and HgSO₄ gives ethanol.', false, 'NCERT-XII, Pg. 362'),
@@ -207,5 +208,8 @@ export const chem26: ChapterMeta = {
       4,
       '(X) must be an aromatic aldehyde (reduces Tollens\' but not Fehling\'s) with para substituents (gives terephthalic / 1,4-benzenedicarboxylic acid on vigorous oxidation), hence 4-ethylbenzaldehyde.'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026)
+    ...chem26Pyqs,
   ],
 };

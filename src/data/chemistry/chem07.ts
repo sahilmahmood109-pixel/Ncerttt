@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem07Pyqs } from '../pyq/chem07Pyq';
 
 const ID = 'chem-ch7';
 
@@ -10,7 +11,7 @@ export const chem07: ChapterMeta = {
   shortTitle: 'Equilibrium',
   classLevel: 'Class XI',
   subject: 'chemistry',
-  maxMarks: 184,
+  maxMarks: 720,
   questions: [
     // SECTION-I: NCERT Liners (1-22)
     tf(ID, 1, 'At equilibrium, the rate of evaporation of a liquid is equal to the rate of condensation.', true, 'NCERT-XI, Pg. 185'),
@@ -152,5 +153,8 @@ export const chem07: ChapterMeta = {
       2,
       'In 0.1 M NaCl, Cl⁻ exerts the common ion effect on AgCl(s) ⇌ Ag⁺ + Cl⁻, suppressing its solubility to the minimum.'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026: Chemical & Ionic Equilibrium)
+    ...chem07Pyqs,
   ],
 };

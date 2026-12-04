@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem24Pyqs } from '../pyq/chem24Pyq';
 
 const ID = 'chem-ch24';
 
@@ -10,7 +11,7 @@ export const chem24: ChapterMeta = {
   shortTitle: 'Haloalkanes',
   classLevel: 'Class XII',
   subject: 'chemistry',
-  maxMarks: 232,
+  maxMarks: 432,
   questions: [
     // SECTION-I: NCERT Liners (1-37)
     tf(ID, 1, 'In vinyl halide, the halogen atom is bonded to a sp² hybridised carbon atom.', true, 'NCERT-XII, Pg. 291'),
@@ -169,5 +170,8 @@ export const chem24: ChapterMeta = {
       2,
       'SN1 rate parallels carbocation stability: 2° allylic carbocation (iii, resonance + hyperconjugation) > 2° alkyl carbocation (ii) > 1° non-conjugated carbocation (i). Thus (iii) > (ii) > (i).'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026)
+    ...chem24Pyqs,
   ],
 };

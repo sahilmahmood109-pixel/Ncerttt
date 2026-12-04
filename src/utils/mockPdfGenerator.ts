@@ -280,7 +280,13 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
       ? `[${SUBJECT_LABELS[ch.subject ?? 'zoology']} · Ch.${ch.code} · ${SECTION_SHORT_LABELS[q.section]}]`
       : `[${SECTION_SHORT_LABELS[q.section]}]`;
 
-    const promptText = sanitizePdfText(q.prompt || '');
+    const rawPrompt =
+      q.section === 'ar' && q.assertion && q.reason
+        ? `Assertion (A): ${q.assertion}\nReason (R): ${q.reason}`
+        : q.prompt || '';
+    const promptText = sanitizePdfText(rawPrompt);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.5);
     const promptLines = doc.splitTextToSize(promptText, contentWidth);
 
     const sanitizedOptions = (q.options || []).map((opt) => sanitizePdfText(opt || ''));
@@ -289,6 +295,8 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
       sanitizedOptions.every((opt) => opt.length <= 36 && !opt.includes('\n'));
 
     const optionColWidth = (contentWidth - 6) / 2;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
     const optionLinesList = sanitizedOptions.map((opt, optIdx) => {
       const prefix = `(${optIdx + 1}) `;
       const wrapWidth = canUseTwoColOptions ? optionColWidth - 2 : contentWidth - 4;
@@ -513,7 +521,11 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
         const refText = q.ncertRef ? ` [${sanitizePdfText(q.ncertRef)}]` : '';
 
         const headerStr = `Q${idx + 1}. Correct Option: (${ansNum}) ${ansText}${refText}`;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
         const headerLines = doc.splitTextToSize(headerStr, contentWidth);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
         const expLines = doc.splitTextToSize(expText, contentWidth - 4);
         const blockH = headerLines.length * 4.2 + expLines.length * 4.0 + 4.5;
 

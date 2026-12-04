@@ -25,6 +25,7 @@ export interface Question {
   ncertRef?: string;
   explanation?: string;
   diagramKey?: string;
+  isCustom?: boolean;
 }
 
 export interface ChapterMeta {
@@ -87,6 +88,37 @@ export interface DailyActivity {
   scoreDelta: number;
 }
 
+export type FlashcardStatus = 'mastered' | 'review';
+
+export type AiMistakeSubjectScope = 'all' | 'zoology' | 'botany' | 'chemistry';
+
+export interface AiMistakeFact {
+  statement: string;
+  ncertRef?: string;
+}
+
+export interface AiMistakeChapterSection {
+  subject: 'Zoology' | 'Botany' | 'Chemistry';
+  chapter: string;
+  correctedFacts: AiMistakeFact[];
+  extraNcertPoints: string[];
+  trapAlert: string;
+}
+
+export interface AiMistakeNote {
+  id: string;
+  title: string;
+  subjectScope: AiMistakeSubjectScope;
+  mistakeCount: number;
+  chaptersCovered: string[];
+  executiveSummary: string;
+  chapterSections: AiMistakeChapterSection[];
+  coveredMistakeVersions: Record<string, string>;
+  generatedAtIso: string;
+  viewedAtIso: string;
+  downloadedAtIso: string;
+}
+
 export interface UserProgressState {
   attempts: Record<string, QuestionAttempt>;
   bookmarks: string[];
@@ -94,6 +126,12 @@ export interface UserProgressState {
   notes: Record<string, string>;
   sessions: StudySession[];
   dailyActivity: Record<string, DailyActivity>;
+  flashcardStatuses?: Record<string, FlashcardStatus>;
+  aiMistakeNotes?: AiMistakeNote[];
+  aiAnalyzedMistakes?: Record<string, string>;
+  blitzHighScore?: number;
+  blitzBestStreak?: number;
+  blitzGamesPlayed?: number;
   lastVisitedChapterId?: string;
   lastVisitedQuestionId?: string;
   dailyGoal?: number;
@@ -183,6 +221,24 @@ export interface QuestionOverride {
   updatedAtIso: string;
 }
 
+export interface CustomQuestionRecord {
+  questionId: string;
+  chapterId: string;
+  section: SectionType;
+  number: number;
+  prompt: string;
+  assertion: string;
+  reason: string;
+  options: string[];
+  correctIndex: number;
+  ncertRef: string;
+  explanation: string;
+  status: 'published';
+  updatedByUid: string;
+  createdAtIso: string;
+  updatedAtIso: string;
+}
+
 export type AuthProviderType = 'google' | 'password' | 'other';
 
 export interface UserSignupRecord {
@@ -206,3 +262,83 @@ export interface AppAnnouncement {
   updatedByUid: string;
   updatedAtIso: string;
 }
+
+export type AiUsageStatus = 'success' | 'rate_limited' | 'error';
+
+export interface AiUsageLogRecord {
+  id: string;
+  adminEmail: string;
+  userUid: string;
+  userName: string;
+  userEmail: string;
+  model: string;
+  subjectScope: AiMistakeSubjectScope;
+  mistakesCount: number;
+  promptTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+  latencyMs: number;
+  status: AiUsageStatus;
+  httpStatus: number;
+  pacificDateKey: string;
+  occurredAtIso: string;
+}
+
+export interface ServerRecentApiCall {
+  id: string;
+  timestampIso: string;
+  pacificDateKey: string;
+  model: string;
+  subjectScope: string;
+  mistakesCount: number;
+  status: AiUsageStatus;
+  httpStatus: number;
+  promptTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+  latencyMs: number;
+  errorMessage: string;
+}
+
+export interface AdminServerApiUsageSnapshot {
+  apiKeyConfigured: boolean;
+  activeModel: string;
+  serverStartedAtIso: string;
+  pacificDateKey: string;
+  nextDailyResetIso: string;
+  secondsUntilReset: number;
+  liveMinute: {
+    requests: number;
+    tokens: number;
+    errors: number;
+    rateLimited: number;
+  };
+  today: {
+    requests: number;
+    successCount: number;
+    errorCount: number;
+    rateLimitHits: number;
+    promptTokens: number;
+    outputTokens: number;
+    totalTokens: number;
+    avgLatencyMs: number;
+  };
+  sinceBoot: {
+    requests: number;
+    successCount: number;
+    errorCount: number;
+    rateLimitHits: number;
+    totalTokens: number;
+  };
+  lastRateLimit: {
+    timestampIso: string;
+    message: string;
+  } | null;
+  recentCalls: ServerRecentApiCall[];
+  referenceLimits: {
+    freeTierRpm: number;
+    freeTierRpd: number;
+    freeTierTpm: number;
+  };
+}
+

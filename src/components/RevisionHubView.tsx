@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, PanInfo, motion, useMotionValue, useTransform } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -25,16 +25,21 @@ import {
 } from '../data/flashcards';
 import {
   ClassLevel,
+  FlashcardStatus,
   Question,
   SUBJECT_LABELS,
   SectionType,
   SubjectId,
   UserProgressState,
 } from '../types/ncert';
+import { AnimatedNumber, FloatingScoreChip, MOTION_EASE } from './MotionPrimitives';
+import { TextbookText } from './TextbookText';
 
 interface RevisionHubViewProps {
   progress: UserProgressState;
   initialTab?: 'flashcards' | 'blitz';
+  initialCardId?: string | null;
+  onClearInitialCardId?: () => void;
   onStartChapter: (
     chapterId: string,
     mode: 'study' | 'test',
@@ -42,18 +47,10 @@ interface RevisionHubViewProps {
     options?: { startFromBeginning?: boolean; resumeQuestionId?: string }
   ) => void;
   onRecordAttempt?: (question: Question, selectedIndex: number) => void;
+  onUpdateFlashcardStatus?: (cardId: string, status: FlashcardStatus) => void;
+  onRecordBlitzFinish?: (score: number, maxStreak: number) => void;
   onNotify?: (message: string) => void;
 }
-
-interface RevisionLocalState {
-  masteredCardIds: string[];
-  reviewCardIds: string[];
-  blitzHighScore: number;
-  blitzBestStreak: number;
-  blitzGamesPlayed: number;
-}
-
-const REVISION_STORAGE_KEY = 'knowyourncert_revision_hub_v1';
 
 interface FlashcardTheme {
   frontSurface: string;
@@ -121,82 +118,281 @@ const FLASHCARD_SUBJECT_THEMES: Record<SubjectId, FlashcardTheme> = {
   },
 };
 
-function loadRevisionLocalState(): RevisionLocalState {
-  if (typeof window === 'undefined') {
-    return {
-      masteredCardIds: [],
-      reviewCardIds: [],
-      blitzHighScore: 0,
-      blitzBestStreak: 0,
-      blitzGamesPlayed: 0,
-    };
-  }
-  try {
-    const raw = window.localStorage.getItem(REVISION_STORAGE_KEY);
-    if (!raw) {
-      return {
-        masteredCardIds: [],
-        reviewCardIds: [],
-        blitzHighScore: 0,
-        blitzBestStreak: 0,
-        blitzGamesPlayed: 0,
-      };
-    }
-    const parsed = JSON.parse(raw) as Partial<RevisionLocalState>;
-    return {
-      masteredCardIds: Array.isArray(parsed.masteredCardIds)
-        ? parsed.masteredCardIds
-        : [],
-      reviewCardIds: Array.isArray(parsed.reviewCardIds)
-        ? parsed.reviewCardIds
-        : [],
-      blitzHighScore:
-        typeof parsed.blitzHighScore === 'number' ? parsed.blitzHighScore : 0,
-      blitzBestStreak:
-        typeof parsed.blitzBestStreak === 'number' ? parsed.blitzBestStreak : 0,
-      blitzGamesPlayed:
-        typeof parsed.blitzGamesPlayed === 'number' ? parsed.blitzGamesPlayed : 0,
-    };
-  } catch {
-    return {
-      masteredCardIds: [],
-      reviewCardIds: [],
-      blitzHighScore: 0,
-      blitzBestStreak: 0,
-      blitzGamesPlayed: 0,
-    };
-  }
+interface FlashcardInteractiveStageProps {
+  card: FlashcardItem;
+  cardTheme: FlashcardTheme;
+  isFlipped: boolean;
+  onToggleFlip: () => void;
+  onSwipeMark: (cardId: string, outcome: FlashcardStatus) => void;
 }
+
+const FlashcardInteractiveStage: React.FC<FlashcardInteractiveStageProps> = ({
+  card,
+  cardTheme,
+  isFlipped,
+  onToggleFlip,
+  onSwipeMark,
+}) => {
+  // Per-card isolated MotionValue so exiting/previous cards never shift or stick the active card
+  const dragX = useMotionValue(0);
+  const swipeRotate = useTransform(dragX, [-220, 0, 220], [-5, 0, 5]);
+  const rightIndicatorOpacity = useTransform(dragX, [24, 90], [0, 1]);
+  const leftIndicatorOpacity = useTransform(dragX, [-90, -24], [1, 0]);
+  const wasDraggedRef = useRef(false);
+
+  useEffect(() => {
+    dragX.set(0);
+    wasDraggedRef.current = false;
+  }, [card.id, isFlipped, dragX]);
+
+  const handleDragEnd = useCallback(
+    (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+      const swipedRight = info.offset.x > 88 || info.velocity.x > 460;
+      const swipedLeft = info.offset.x < -88 || info.velocity.x < -460;
+
+      if (swipedRight) {
+        onSwipeMark(card.id, 'mastered');
+      } else if (swipedLeft) {
+        onSwipeMark(card.id, 'review');
+      } else {
+        dragX.set(0);
+      }
+
+      window.setTimeout(() => {
+        wasDraggedRef.current = false;
+      }, 45);
+    },
+    [card.id, onSwipeMark, dragX]
+  );
+
+  return (
+    <div className="relative rounded-xl">
+      {/* Live Swipe Direction Indicators (only visible during horizontal drag) */}
+      <motion.div
+        style={{ opacity: rightIndicatorOpacity }}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-3.5 right-4 z-20 inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm"
+      >
+        <CheckCircle2 className="w-3.5 h-3.5" />
+        <span>Mastered</span>
+      </motion.div>
+
+      <motion.div
+        style={{ opacity: leftIndicatorOpacity }}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-3.5 left-4 z-20 inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm"
+      >
+        <RotateCcw className="w-3.5 h-3.5" />
+        <span>Review Again</span>
+      </motion.div>
+
+      <motion.div
+        drag="x"
+        dragDirectionLock
+        dragSnapToOrigin
+        dragConstraints={{ left: 0, right: 0 }}
+        dragElastic={0.55}
+        style={{ x: dragX, rotate: swipeRotate }}
+        onPointerDown={() => {
+          wasDraggedRef.current = false;
+        }}
+        onDragStart={() => {
+          wasDraggedRef.current = false;
+        }}
+        onDrag={(_e, info) => {
+          if (Math.abs(info.offset.x) > 10) {
+            wasDraggedRef.current = true;
+          }
+        }}
+        onDragEnd={handleDragEnd}
+        className="touch-pan-y"
+      >
+        <div className="flashcard-scene">
+          <motion.div
+            initial={false}
+            onClick={() => {
+              if (wasDraggedRef.current) return;
+              onToggleFlip();
+            }}
+            role="button"
+            tabIndex={0}
+            aria-pressed={isFlipped}
+            aria-label={
+              isFlipped
+                ? 'Flashcard answer revealed. Press Space or tap to flip back to question, or swipe right for Mastered and left for Review Again.'
+                : 'Flashcard question. Press Space or tap to flip and reveal answer, or swipe right for Mastered and left for Review Again.'
+            }
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                onToggleFlip();
+              }
+            }}
+            animate={{ rotateY: isFlipped ? 180 : 0 }}
+            transition={{
+              duration: 0.44,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="flashcard-inner grid cursor-grab active:cursor-grabbing select-none outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-500 rounded-xl"
+          >
+            {/* FRONT FACE: QUESTION / PROMPT */}
+            <div
+              className={`flashcard-face flashcard-front col-start-1 row-start-1 min-h-[340px] sm:min-h-[370px] rounded-xl border overflow-hidden shadow-xs transition-opacity duration-200 flex flex-col justify-between ${cardTheme.frontSurface} ${
+                isFlipped
+                  ? 'pointer-events-none opacity-0 z-0'
+                  : 'opacity-100 z-10'
+              }`}
+            >
+              {/* Aligned Full-Width Header Strip */}
+              <div
+                className={`px-5 sm:px-7 py-3.5 border-b flex items-center justify-between gap-2 text-xs font-mono ${cardTheme.frontBand} ${cardTheme.divider}`}
+              >
+                <span className={`font-semibold ${cardTheme.accentText}`}>
+                  Question Prompt
+                </span>
+                <span className="text-zinc-500 dark:text-zinc-400">
+                  Tap card or press Space
+                </span>
+              </div>
+
+              {/* Centered Question Body */}
+              <div className="px-5 sm:px-7 py-7 sm:py-9 flex-1 flex flex-col justify-center space-y-3.5">
+                <h2 className="text-lg sm:text-2xl font-semibold text-zinc-900 dark:text-zinc-50 leading-relaxed whitespace-pre-line">
+                  <TextbookText text={card.frontPrompt} />
+                </h2>
+                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+                  Chapter: {card.chapterTitle}
+                </p>
+              </div>
+
+              {/* Aligned Full-Width Footer Strip */}
+              <div
+                className={`px-5 sm:px-7 py-3.5 border-t flex items-center justify-between gap-2 text-xs ${cardTheme.frontBand} ${cardTheme.divider}`}
+              >
+                <span className="font-mono text-zinc-600 dark:text-zinc-400 truncate">
+                  {card.ncertRef}
+                </span>
+                <span
+                  className={`inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0 ${cardTheme.accentText}`}
+                >
+                  <RotateCw className="w-3.5 h-3.5" />
+                  <span>Flip for Answer</span>
+                </span>
+              </div>
+            </div>
+
+            {/* BACK FACE: REVEALED ANSWER */}
+            <div
+              className={`flashcard-face flashcard-back col-start-1 row-start-1 min-h-[340px] sm:min-h-[370px] rounded-xl border overflow-hidden shadow-xs transition-opacity duration-200 flex flex-col justify-between ${cardTheme.backSurface} ${
+                !isFlipped
+                  ? 'pointer-events-none opacity-0 z-0'
+                  : 'opacity-100 z-10'
+              }`}
+            >
+              {/* Aligned Full-Width Header Strip */}
+              <div
+                className={`px-5 sm:px-7 py-3.5 border-b border-emerald-200 dark:border-emerald-500/25 flex items-center justify-between gap-2 text-xs font-mono ${cardTheme.backBand}`}
+              >
+                <span className="font-semibold text-emerald-700 dark:text-emerald-300">
+                  NCERT Answer &amp; Key Formula
+                </span>
+                <span className="text-zinc-500 dark:text-zinc-400">
+                  Answer Side
+                </span>
+              </div>
+
+              {/* Centered Answer Body */}
+              <div className="px-5 sm:px-7 py-6 sm:py-8 flex-1 flex flex-col justify-center space-y-4">
+                <div className="text-sm sm:text-base font-medium text-zinc-900 dark:text-zinc-50 leading-relaxed whitespace-pre-line">
+                  <TextbookText text={card.backAnswer} />
+                </div>
+
+                {card.formulaOrEquation && (
+                  <div
+                    className={`p-3.5 rounded-lg border font-mono text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 leading-relaxed ${cardTheme.formulaBox}`}
+                  >
+                    <TextbookText text={card.formulaOrEquation} />
+                  </div>
+                )}
+
+                {card.memoryTip && (
+                  <div className="pt-3 border-t border-emerald-200/80 dark:border-emerald-500/20 text-xs sm:text-sm text-amber-800 dark:text-amber-200 leading-relaxed">
+                    <span className="font-semibold">Memory Tip: </span>
+                    <span>{card.memoryTip}</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Aligned Full-Width Footer Strip */}
+              <div
+                className={`px-5 sm:px-7 py-3.5 border-t border-emerald-200 dark:border-emerald-500/25 flex items-center justify-between gap-2 text-xs ${cardTheme.backBand}`}
+              >
+                <span className="font-mono text-zinc-600 dark:text-zinc-400 truncate">
+                  {card.ncertRef}
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-300 whitespace-nowrap shrink-0">
+                  <RotateCw className="w-3.5 h-3.5" />
+                  <span>Flip to Question</span>
+                </span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </motion.div>
+    </div>
+  );
+};
 
 export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
   ({
     progress,
     initialTab = 'flashcards',
+    initialCardId = null,
+    onClearInitialCardId,
     onStartChapter,
     onRecordAttempt,
+    onUpdateFlashcardStatus,
+    onRecordBlitzFinish,
     onNotify,
   }) => {
     const [activeMode, setActiveMode] = useState<'flashcards' | 'blitz'>(
       initialTab
-    );
-    const [revState, setRevState] = useState<RevisionLocalState>(() =>
-      loadRevisionLocalState()
     );
 
     useEffect(() => {
       setActiveMode(initialTab);
     }, [initialTab]);
 
-    useEffect(() => {
-      try {
-        window.localStorage.setItem(
-          REVISION_STORAGE_KEY,
-          JSON.stringify(revState)
-        );
-      } catch {
-        // ignore quota errors
+    const { mistakeCards, bookmarkCards } = useMemo(
+      () => buildPersonalFlashcards(progress),
+      [progress.mistakes, progress.bookmarks, progress.notes]
+    );
+
+    const allFlashcards = useMemo(() => {
+      return [...CURATED_NCERT_FLASHCARDS, ...mistakeCards, ...bookmarkCards];
+    }, [mistakeCards, bookmarkCards]);
+
+    const validFlashcardIdSet = useMemo(
+      () => new Set(allFlashcards.map((c) => c.id)),
+      [allFlashcards]
+    );
+
+    // Cloud-synced & local-persisted revision state derived directly from UserProgressState
+    const flashcardStatuses = progress.flashcardStatuses ?? {};
+    const { masteredCardIds, reviewCardIds } = useMemo(() => {
+      const mastered: string[] = [];
+      const review: string[] = [];
+      for (const [id, st] of Object.entries(flashcardStatuses)) {
+        if (!validFlashcardIdSet.has(id)) continue;
+        if (st === 'mastered') mastered.push(id);
+        else if (st === 'review') review.push(id);
       }
-    }, [revState]);
+      return { masteredCardIds: mastered, reviewCardIds: review };
+    }, [flashcardStatuses, validFlashcardIdSet]);
+
+    const blitzHighScore = progress.blitzHighScore ?? 0;
+    const blitzBestStreak = progress.blitzBestStreak ?? 0;
+    const blitzGamesPlayed = progress.blitzGamesPlayed ?? 0;
 
     // =========================================================================
     // MODE 1: FLASHCARDS STATE & DECK ENGINE
@@ -211,24 +407,13 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
     const [cardIndex, setCardIndex] = useState(0);
     const [isFlipped, setIsFlipped] = useState(false);
     const [shuffleSeed, setShuffleSeed] = useState(0);
-
-    const { mistakeCards, bookmarkCards } = useMemo(
-      () => buildPersonalFlashcards(progress),
-      [progress.mistakes, progress.bookmarks, progress.notes]
+    const [swipeFeedback, setSwipeFeedback] = useState<'mastered' | 'review' | null>(
+      null
     );
+    const [cardExitDir, setCardExitDir] = useState<-1 | 0 | 1>(0);
 
-    const allFlashcards = useMemo(() => {
-      return [...CURATED_NCERT_FLASHCARDS, ...mistakeCards, ...bookmarkCards];
-    }, [mistakeCards, bookmarkCards]);
-
-    const masteredSet = useMemo(
-      () => new Set(revState.masteredCardIds),
-      [revState.masteredCardIds]
-    );
-    const reviewSet = useMemo(
-      () => new Set(revState.reviewCardIds),
-      [revState.reviewCardIds]
-    );
+    const masteredSet = useMemo(() => new Set(masteredCardIds), [masteredCardIds]);
+    const reviewSet = useMemo(() => new Set(reviewCardIds), [reviewCardIds]);
 
     const filteredCards = useMemo(() => {
       let base: FlashcardItem[];
@@ -268,10 +453,41 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
       shuffleSeed,
     ]);
 
+    const skipNextFilterResetRef = useRef(false);
+
+    // Jump directly to a searched flashcard when opened from Global Search
     useEffect(() => {
+      if (!initialCardId) return;
+      const targetIdx = allFlashcards.findIndex((c) => c.id === initialCardId);
+      if (targetIdx >= 0) {
+        skipNextFilterResetRef.current = true;
+        setActiveMode('flashcards');
+        setDeckSubject('all');
+        setDeckClass('all');
+        setStatusFilter('all');
+        setShuffleSeed(0);
+        setCardExitDir(0);
+        setCardIndex(targetIdx);
+        setIsFlipped(false);
+      }
+      onClearInitialCardId?.();
+    }, [initialCardId, allFlashcards, onClearInitialCardId]);
+
+    useEffect(() => {
+      if (skipNextFilterResetRef.current) {
+        skipNextFilterResetRef.current = false;
+        return;
+      }
+      setCardExitDir(0);
       setCardIndex(0);
       setIsFlipped(false);
     }, [deckSubject, deckClass, statusFilter, shuffleSeed]);
+
+    useEffect(() => {
+      if (!swipeFeedback) return;
+      const t = window.setTimeout(() => setSwipeFeedback(null), 900);
+      return () => window.clearTimeout(t);
+    }, [swipeFeedback]);
 
     const currentCard =
       filteredCards.length > 0
@@ -279,29 +495,35 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
         : null;
 
     const handleMarkCard = useCallback(
-      (cardId: string, outcome: 'mastered' | 'review') => {
-        setRevState((prev) => {
-          const nextMastered = new Set(prev.masteredCardIds);
-          const nextReview = new Set(prev.reviewCardIds);
-          if (outcome === 'mastered') {
-            nextMastered.add(cardId);
-            nextReview.delete(cardId);
-          } else {
-            nextReview.add(cardId);
-            nextMastered.delete(cardId);
-          }
-          return {
-            ...prev,
-            masteredCardIds: Array.from(nextMastered),
-            reviewCardIds: Array.from(nextReview),
-          };
-        });
+      (cardId: string, outcome: FlashcardStatus, viaSwipe = false) => {
+        setCardExitDir(outcome === 'mastered' ? 1 : -1);
+        onUpdateFlashcardStatus?.(cardId, outcome);
+        if (viaSwipe) {
+          setSwipeFeedback(outcome);
+        }
         setIsFlipped(false);
-        if (filteredCards.length > 1) {
+        const cardLeavesFilteredDeck =
+          (statusFilter === 'review' && outcome === 'mastered') ||
+          (statusFilter === 'mastered' && outcome === 'review');
+
+        if (cardLeavesFilteredDeck) {
+          setCardIndex((prev) => Math.min(prev, Math.max(0, filteredCards.length - 2)));
+        } else if (filteredCards.length > 1) {
           setCardIndex((prev) => (prev + 1) % filteredCards.length);
         }
       },
-      [filteredCards.length]
+      [filteredCards.length, statusFilter, onUpdateFlashcardStatus]
+    );
+
+    const handleToggleFlip = useCallback(() => {
+      setIsFlipped((f) => !f);
+    }, []);
+
+    const handleSwipeMark = useCallback(
+      (cardId: string, outcome: FlashcardStatus) => {
+        handleMarkCard(cardId, outcome, true);
+      },
+      [handleMarkCard]
     );
 
     // =========================================================================
@@ -323,9 +545,31 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
       isCorrect: boolean;
       correctOption: string;
     } | null>(null);
+    const [blitzFloatingDelta, setBlitzFloatingDelta] = useState<number | null>(null);
+    const [blitzFloatingKey, setBlitzFloatingKey] = useState(0);
     const [missedBlitzQuestions, setMissedBlitzQuestions] = useState<
       { question: Question; selectedIndex: number }[]
     >([]);
+
+    const blitzSubjectCounts = useMemo(() => {
+      const counts: Record<'all' | SubjectId, number> = {
+        all: 0,
+        zoology: 0,
+        botany: 0,
+        chemistry: 0,
+        physics: 0,
+      };
+      for (const q of ALL_QUESTIONS) {
+        const isBlitzEligible =
+          q.section === 'liners' || (q.section === 'mcq' && q.prompt.length <= 165);
+        if (!isBlitzEligible) continue;
+        const ch = CHAPTER_BY_ID[q.chapterId];
+        const subj: SubjectId = ch?.subject ?? 'zoology';
+        counts.all += 1;
+        counts[subj] += 1;
+      }
+      return counts;
+    }, []);
 
     const blitzPool = useMemo(() => {
       // Prioritize crisp NCERT Liners (True/False & 1-liners) and concise MCQs for 60s Rapid Fire
@@ -351,6 +595,8 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
       setBlitzStreak(0);
       setBlitzMaxStreak(0);
       setLastAnswerFeedback(null);
+      setBlitzFloatingDelta(null);
+      setBlitzFloatingKey(0);
       setMissedBlitzQuestions([]);
       setTimeLeftSec(60);
       setBlitzState('running');
@@ -359,22 +605,15 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
     const finishBlitzRef = useRef<() => void>(() => undefined);
     finishBlitzRef.current = () => {
       setBlitzState('finished');
-      setRevState((prev) => {
-        const isNewHigh = blitzScore > prev.blitzHighScore;
-        if (isNewHigh && blitzScore > 0) {
-          onNotify?.(`New 60s Rapid Fire Personal Best: +${blitzScore} pts!`);
-        }
-        return {
-          ...prev,
-          blitzHighScore: Math.max(prev.blitzHighScore, blitzScore),
-          blitzBestStreak: Math.max(prev.blitzBestStreak, blitzMaxStreak),
-          blitzGamesPlayed: prev.blitzGamesPlayed + 1,
-        };
-      });
+      const isNewHigh = blitzScore > blitzHighScore;
+      if (isNewHigh && blitzScore > 0) {
+        onNotify?.(`New 60s Rapid Fire Personal Best: +${blitzScore} pts!`);
+      }
+      onRecordBlitzFinish?.(blitzScore, blitzMaxStreak);
     };
 
     useEffect(() => {
-      if (blitzState !== 'running') return;
+      if (activeMode !== 'blitz' || blitzState !== 'running') return;
       const timer = window.setInterval(() => {
         setTimeLeftSec((prev) => {
           if (prev <= 1) {
@@ -386,7 +625,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
         });
       }, 1000);
       return () => window.clearInterval(timer);
-    }, [blitzState]);
+    }, [activeMode, blitzState]);
 
     const currentBlitzQuestion =
       blitzState === 'running' && blitzDeck.length > 0
@@ -416,6 +655,8 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
         }
         setBlitzStreak(nextStreak);
         setBlitzMaxStreak((m) => Math.max(m, nextStreak));
+        setBlitzFloatingDelta(delta);
+        setBlitzFloatingKey((k) => k + 1);
         setLastAnswerFeedback({
           isCorrect,
           correctOption:
@@ -503,27 +744,41 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
             <button
               type="button"
               onClick={() => setActiveMode('flashcards')}
-              className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+              className={`relative px-3.5 py-2 text-xs font-medium rounded-md transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                 activeMode === 'flashcards'
-                  ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                  ? 'text-zinc-900 dark:text-zinc-100'
                   : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
               }`}
             >
-              <Layers className="w-3.5 h-3.5" />
-              <span>NCERT Flashcards ({allFlashcards.length})</span>
+              {activeMode === 'flashcards' && (
+                <motion.span
+                  layoutId="revision-mode-pill"
+                  transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                  className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                />
+              )}
+              <Layers className="w-3.5 h-3.5 relative z-10" />
+              <span className="relative z-10">NCERT Flashcards ({allFlashcards.length})</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveMode('blitz')}
-              className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+              className={`relative px-3.5 py-2 text-xs font-medium rounded-md transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                 activeMode === 'blitz'
-                  ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                  ? 'text-zinc-900 dark:text-zinc-100'
                   : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
               }`}
             >
-              <Zap className="w-3.5 h-3.5 text-amber-500" />
-              <span>60s Rapid Fire Blitz</span>
+              {activeMode === 'blitz' && (
+                <motion.span
+                  layoutId="revision-mode-pill"
+                  transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                  className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                />
+              )}
+              <Zap className="w-3.5 h-3.5 text-amber-500 relative z-10" />
+              <span className="relative z-10">60s Rapid Fire Blitz</span>
             </button>
           </div>
         </div>
@@ -551,13 +806,20 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                     key={key}
                     type="button"
                     onClick={() => setDeckSubject(key)}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`relative px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                       deckSubject === key
-                        ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                        ? 'text-zinc-900 dark:text-zinc-100'
                         : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                     }`}
                   >
-                    {label}
+                    {deckSubject === key && (
+                      <motion.span
+                        layoutId="flashcard-subject-pill"
+                        transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                        className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">{label}</span>
                   </button>
                 ))}
               </div>
@@ -694,136 +956,59 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                           </div>
                         </div>
 
-                        {/* Single Crisp 3D Flip Card Stage (zero ghost/bleed layers) */}
-                        <motion.div
-                          key={currentCard.id}
-                          initial={{ opacity: 0, y: 6 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                          className="flashcard-scene"
-                        >
+                        {/* Single Crisp 3D Flip Card Stage with Horizontal Touch Swipe */}
+                        <AnimatePresence mode="wait" initial={false}>
                           <motion.div
-                            onClick={() => setIsFlipped((f) => !f)}
-                            role="button"
-                            tabIndex={0}
-                            aria-pressed={isFlipped}
-                            aria-label={
-                              isFlipped
-                                ? 'Flashcard answer revealed. Press Space or click to flip back to question.'
-                                : 'Flashcard question. Press Space or click to flip and reveal answer.'
-                            }
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter') {
-                                e.preventDefault();
-                                setIsFlipped((f) => !f);
-                              }
+                            key={currentCard.id}
+                            initial={{
+                              opacity: 0,
+                              x: 0,
+                              y: 8,
+                              scale: 0.985,
                             }}
-                            animate={{ rotateY: isFlipped ? 180 : 0 }}
-                            transition={{
-                              duration: 0.5,
-                              ease: [0.22, 1, 0.36, 1],
+                            animate={{
+                              opacity: 1,
+                              x: 0,
+                              y: 0,
+                              scale: 1,
+                              rotate: 0,
                             }}
-                            className="flashcard-inner grid cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-500 rounded-xl"
+                            exit={{
+                              opacity: 0,
+                              x: cardExitDir !== 0 ? cardExitDir * 48 : 0,
+                              scale: 0.975,
+                            }}
+                            transition={{ duration: 0.16, ease: MOTION_EASE }}
                           >
-                            {/* FRONT FACE: QUESTION / PROMPT */}
-                            <div
-                              className={`flashcard-face flashcard-front col-start-1 row-start-1 min-h-[340px] sm:min-h-[370px] rounded-xl border overflow-hidden shadow-xs transition-colors flex flex-col justify-between ${cardTheme.frontSurface} ${
-                                isFlipped ? 'pointer-events-none' : ''
-                              }`}
-                            >
-                              {/* Aligned Full-Width Header Strip */}
-                              <div
-                                className={`px-5 sm:px-7 py-3.5 border-b flex items-center justify-between gap-2 text-xs font-mono ${cardTheme.frontBand} ${cardTheme.divider}`}
-                              >
-                                <span className={`font-semibold ${cardTheme.accentText}`}>
-                                  Question Prompt
-                                </span>
-                                <span className="text-zinc-500 dark:text-zinc-400">
-                                  Tap card or press Space
-                                </span>
-                              </div>
-
-                              {/* Centered Question Body */}
-                              <div className="px-5 sm:px-7 py-7 sm:py-9 flex-1 flex flex-col justify-center space-y-3.5">
-                                <h2 className="text-lg sm:text-2xl font-semibold text-zinc-900 dark:text-zinc-50 leading-relaxed whitespace-pre-line">
-                                  {currentCard.frontPrompt}
-                                </h2>
-                                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-                                  Chapter: {currentCard.chapterTitle}
-                                </p>
-                              </div>
-
-                              {/* Aligned Full-Width Footer Strip */}
-                              <div
-                                className={`px-5 sm:px-7 py-3.5 border-t flex items-center justify-between gap-2 text-xs ${cardTheme.frontBand} ${cardTheme.divider}`}
-                              >
-                                <span className="font-mono text-zinc-600 dark:text-zinc-400 truncate">
-                                  {currentCard.ncertRef}
-                                </span>
-                                <span
-                                  className={`inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0 ${cardTheme.accentText}`}
-                                >
-                                  <RotateCw className="w-3.5 h-3.5" />
-                                  <span>Flip for Answer</span>
-                                </span>
-                              </div>
-                            </div>
-
-                            {/* BACK FACE: REVEALED ANSWER */}
-                            <div
-                              className={`flashcard-face flashcard-back col-start-1 row-start-1 min-h-[340px] sm:min-h-[370px] rounded-xl border overflow-hidden shadow-xs transition-colors flex flex-col justify-between ${cardTheme.backSurface} ${
-                                !isFlipped ? 'pointer-events-none' : ''
-                              }`}
-                            >
-                              {/* Aligned Full-Width Header Strip */}
-                              <div
-                                className={`px-5 sm:px-7 py-3.5 border-b border-emerald-200 dark:border-emerald-500/25 flex items-center justify-between gap-2 text-xs font-mono ${cardTheme.backBand}`}
-                              >
-                                <span className="font-semibold text-emerald-700 dark:text-emerald-300">
-                                  NCERT Answer &amp; Key Formula
-                                </span>
-                                <span className="text-zinc-500 dark:text-zinc-400">
-                                  Answer Side
-                                </span>
-                              </div>
-
-                              {/* Centered Answer Body */}
-                              <div className="px-5 sm:px-7 py-6 sm:py-8 flex-1 flex flex-col justify-center space-y-4">
-                                <div className="text-sm sm:text-base font-medium text-zinc-900 dark:text-zinc-50 leading-relaxed whitespace-pre-line">
-                                  {currentCard.backAnswer}
-                                </div>
-
-                                {currentCard.formulaOrEquation && (
-                                  <div
-                                    className={`p-3.5 rounded-lg border font-mono text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 leading-relaxed ${cardTheme.formulaBox}`}
-                                  >
-                                    {currentCard.formulaOrEquation}
-                                  </div>
-                                )}
-
-                                {currentCard.memoryTip && (
-                                  <div className="pt-3 border-t border-emerald-200/80 dark:border-emerald-500/20 text-xs sm:text-sm text-amber-800 dark:text-amber-200 leading-relaxed">
-                                    <span className="font-semibold">Memory Tip: </span>
-                                    <span>{currentCard.memoryTip}</span>
-                                  </div>
-                                )}
-                              </div>
-
-                              {/* Aligned Full-Width Footer Strip */}
-                              <div
-                                className={`px-5 sm:px-7 py-3.5 border-t border-emerald-200 dark:border-emerald-500/25 flex items-center justify-between gap-2 text-xs ${cardTheme.backBand}`}
-                              >
-                                <span className="font-mono text-zinc-600 dark:text-zinc-400 truncate">
-                                  {currentCard.ncertRef}
-                                </span>
-                                <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-300 whitespace-nowrap shrink-0">
-                                  <RotateCw className="w-3.5 h-3.5" />
-                                  <span>Flip to Question</span>
-                                </span>
-                              </div>
-                            </div>
+                            <FlashcardInteractiveStage
+                              card={currentCard}
+                              cardTheme={cardTheme}
+                              isFlipped={isFlipped}
+                              onToggleFlip={handleToggleFlip}
+                              onSwipeMark={handleSwipeMark}
+                            />
                           </motion.div>
-                        </motion.div>
+                        </AnimatePresence>
+
+                        {/* Subtle Gesture Guidance & Instant Swipe Confirmation */}
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+                          <span>
+                            Swipe left for Review Again · Tap to flip · Swipe right for Mastered
+                          </span>
+                          {swipeFeedback && (
+                            <span
+                              className={`font-medium ${
+                                swipeFeedback === 'mastered'
+                                  ? 'text-emerald-600 dark:text-emerald-400'
+                                  : 'text-amber-600 dark:text-amber-400'
+                              }`}
+                            >
+                              {swipeFeedback === 'mastered'
+                                ? 'Marked Mastered'
+                                : 'Marked for Review'}
+                            </span>
+                          )}
+                        </div>
 
                         {/* Action Controls Bar Inside Framed Deck Box */}
                         <div className="pt-4 border-t border-zinc-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
@@ -831,6 +1016,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                             <button
                               type="button"
                               onClick={() => {
+                                setCardExitDir(0);
                                 setIsFlipped(false);
                                 setCardIndex(
                                   (prev) =>
@@ -856,6 +1042,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                             <button
                               type="button"
                               onClick={() => {
+                                setCardExitDir(0);
                                 setIsFlipped(false);
                                 setCardIndex(
                                   (prev) => (prev + 1) % filteredCards.length
@@ -912,7 +1099,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                       Deck Mastery Progress
                     </h3>
                     <span className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
-                      {revState.masteredCardIds.length} / {allFlashcards.length} Mastered
+                      {masteredCardIds.length} / {allFlashcards.length} Mastered
                     </span>
                   </div>
 
@@ -925,7 +1112,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                             ? Math.min(
                                 100,
                                 Math.round(
-                                  (revState.masteredCardIds.length /
+                                  (masteredCardIds.length /
                                     allFlashcards.length) *
                                     100
                                 )
@@ -942,7 +1129,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                         Mastered Cards
                       </div>
                       <div className="mt-1 text-lg font-mono font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">
-                        {revState.masteredCardIds.length}
+                        {masteredCardIds.length}
                       </div>
                     </div>
 
@@ -951,7 +1138,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                         Needs Review
                       </div>
                       <div className="mt-1 text-lg font-mono font-semibold tabular-nums text-amber-600 dark:text-amber-400">
-                        {revState.reviewCardIds.length}
+                        {reviewCardIds.length}
                       </div>
                     </div>
                   </div>
@@ -977,19 +1164,19 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
 
                   <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 space-y-1.5 text-xs text-zinc-500 dark:text-zinc-400">
                     <div className="font-medium text-zinc-700 dark:text-zinc-300">
-                      Keyboard Shortcuts
+                      Touch Gestures &amp; Shortcuts
                     </div>
                     <div className="flex justify-between font-mono text-[11px]">
                       <span>Flip Card</span>
-                      <span>Space / Enter</span>
+                      <span>Tap / Space</span>
                     </div>
                     <div className="flex justify-between font-mono text-[11px]">
                       <span>Mark Mastered</span>
-                      <span>M</span>
+                      <span>Swipe → / M</span>
                     </div>
                     <div className="flex justify-between font-mono text-[11px]">
                       <span>Mark Review Again</span>
-                      <span>R</span>
+                      <span>Swipe ← / R</span>
                     </div>
                     <div className="flex justify-between font-mono text-[11px]">
                       <span>Prev / Next Card</span>
@@ -1037,20 +1224,22 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                           ['chemistry', 'Chemistry'],
                           ['physics', 'Physics'],
                         ] as const
-                      ).map(([subj, label]) => (
-                        <button
-                          key={subj}
-                          type="button"
-                          onClick={() => setBlitzSubject(subj)}
-                          className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
-                            blitzSubject === subj
-                              ? 'border-zinc-900 bg-zinc-900 text-zinc-50 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
-                              : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                          }`}
-                        >
-                          {label}
-                        </button>
-                      ))}
+                      )
+                        .filter(([subj]) => subj === 'all' || blitzSubjectCounts[subj] > 0)
+                        .map(([subj, label]) => (
+                          <button
+                            key={subj}
+                            type="button"
+                            onClick={() => setBlitzSubject(subj)}
+                            className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
+                              blitzSubject === subj
+                                ? 'border-zinc-900 bg-zinc-900 text-zinc-50 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
+                                : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                            }`}
+                          >
+                            {label} ({blitzSubjectCounts[subj]})
+                          </button>
+                        ))}
                     </div>
                   </div>
 
@@ -1067,38 +1256,100 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                 </div>
               )}
 
-              {blitzState === 'running' && currentBlitzQuestion && (
+              {blitzState === 'running' && currentBlitzQuestion && (() => {
+                const ringR = 16;
+                const ringCirc = 2 * Math.PI * ringR;
+                const ringOffset = ringCirc * (1 - Math.max(0, Math.min(1, timeLeftSec / 60)));
+                const ringStroke =
+                  timeLeftSec <= 10
+                    ? 'stroke-rose-500 dark:stroke-rose-400'
+                    : timeLeftSec <= 25
+                    ? 'stroke-amber-500 dark:stroke-amber-400'
+                    : 'stroke-emerald-500 dark:stroke-emerald-400';
+                const streakScale =
+                  blitzStreak >= 10 ? 1.2 : blitzStreak >= 5 ? 1.14 : blitzStreak >= 3 ? 1.08 : 1.04;
+                const streakTone =
+                  blitzStreak >= 10
+                    ? 'text-rose-600 dark:text-rose-400'
+                    : blitzStreak >= 5
+                    ? 'text-orange-600 dark:text-orange-400'
+                    : 'text-amber-600 dark:text-amber-400';
+
+                return (
                 <div className="p-6 sm:p-8 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-6">
-                  {/* Live Timer, Score & Streak Bar */}
+                  {/* Live Timer Ring, Score & Streak Bar */}
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-100 dark:border-zinc-800">
                     <div className="flex items-center gap-3">
-                      <div
-                        className={`inline-flex items-center gap-1.5 font-mono text-lg font-semibold tabular-nums ${
-                          timeLeftSec <= 10
-                            ? 'text-red-600 dark:text-red-400'
-                            : 'text-zinc-900 dark:text-zinc-50'
-                        }`}
+                      <motion.div
+                        animate={timeLeftSec <= 10 ? { scale: [1, 1.06, 1] } : { scale: 1 }}
+                        transition={timeLeftSec <= 10 ? { duration: 0.55, repeat: Infinity } : undefined}
+                        className="inline-flex items-center gap-2"
                       >
-                        <Clock className="w-4 h-4" />
-                        <span>00:{String(timeLeftSec).padStart(2, '0')}</span>
-                      </div>
+                        <div className="relative w-10 h-10 shrink-0">
+                          <svg className="w-10 h-10 -rotate-90" viewBox="0 0 40 40">
+                            <circle
+                              cx="20"
+                              cy="20"
+                              r={ringR}
+                              fill="none"
+                              strokeWidth="3.5"
+                              className="stroke-zinc-200 dark:stroke-zinc-800"
+                            />
+                            <motion.circle
+                              cx="20"
+                              cy="20"
+                              r={ringR}
+                              fill="none"
+                              strokeWidth="3.5"
+                              strokeLinecap="round"
+                              strokeDasharray={ringCirc}
+                              animate={{ strokeDashoffset: ringOffset }}
+                              transition={{ duration: 0.45, ease: 'linear' }}
+                              className={`transition-colors duration-300 ${ringStroke}`}
+                            />
+                          </svg>
+                          <Clock className="w-3.5 h-3.5 absolute inset-0 m-auto text-zinc-500 dark:text-zinc-400" />
+                        </div>
+                        <span
+                          className={`font-mono text-lg font-semibold tabular-nums transition-colors duration-300 ${
+                            timeLeftSec <= 10
+                              ? 'text-rose-600 dark:text-rose-400'
+                              : timeLeftSec <= 25
+                              ? 'text-amber-600 dark:text-amber-400'
+                              : 'text-zinc-900 dark:text-zinc-50'
+                          }`}
+                        >
+                          00:{String(timeLeftSec).padStart(2, '0')}
+                        </span>
+                      </motion.div>
 
                       <span className="text-zinc-300 dark:text-zinc-700">·</span>
 
-                      <div className="text-xs font-mono tabular-nums text-zinc-600 dark:text-zinc-300">
+                      <div className="relative text-xs font-mono tabular-nums text-zinc-600 dark:text-zinc-300">
                         Score:{' '}
                         <span className="font-semibold text-zinc-900 dark:text-zinc-50">
                           {blitzScore >= 0 ? `+${blitzScore}` : blitzScore}
                         </span>
+                        <FloatingScoreChip
+                          delta={blitzFloatingDelta}
+                          triggerKey={blitzFloatingKey}
+                          className="absolute -top-6 right-0"
+                        />
                       </div>
 
                       {blitzStreak >= 2 && (
                         <>
                           <span className="text-zinc-300 dark:text-zinc-700">·</span>
-                          <div className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-amber-600 dark:text-amber-400">
+                          <motion.div
+                            key={blitzStreak}
+                            initial={{ scale: 0.85 }}
+                            animate={{ scale: [streakScale, 1] }}
+                            transition={{ type: 'spring', stiffness: 520, damping: 18 }}
+                            className={`inline-flex items-center gap-1 text-xs font-mono font-semibold ${streakTone}`}
+                          >
                             <Flame className="w-3.5 h-3.5" />
                             <span>{blitzStreak}x Streak</span>
-                          </div>
+                          </motion.div>
                         </>
                       )}
                     </div>
@@ -1114,7 +1365,11 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
 
                   {/* Last Answer Instant Feedback Line */}
                   {lastAnswerFeedback && (
-                    <div
+                    <motion.div
+                      key={blitzIndex}
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.16, ease: MOTION_EASE }}
                       className={`text-xs font-mono flex items-center gap-1.5 ${
                         lastAnswerFeedback.isCorrect
                           ? 'text-emerald-600 dark:text-emerald-400'
@@ -1131,44 +1386,60 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                           ? 'Correct (+4 pts)'
                           : `Incorrect (−1 pt) · Ans: ${lastAnswerFeedback.correctOption}`}
                       </span>
-                    </div>
+                    </motion.div>
                   )}
 
                   {/* Active Rapid Question */}
-                  <div className="space-y-2">
-                    <div className="text-xs font-mono text-zinc-400 dark:text-zinc-500">
-                      {CHAPTER_BY_ID[currentBlitzQuestion.chapterId]?.shortTitle ??
-                        'NCERT'}{' '}
-                      · Q#{blitzIndex + 1}
+                  <motion.div
+                    key={currentBlitzQuestion.id + '-' + blitzIndex}
+                    initial={{ opacity: 0, x: 14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.16, ease: MOTION_EASE }}
+                    className="space-y-4"
+                  >
+                    <div className="space-y-2">
+                      <div className="text-xs font-mono text-zinc-400 dark:text-zinc-500">
+                        {CHAPTER_BY_ID[currentBlitzQuestion.chapterId]?.shortTitle ??
+                          'NCERT'}{' '}
+                        · Q#{blitzIndex + 1}
+                      </div>
+                      <h3 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-50 leading-snug">
+                        {currentBlitzQuestion.prompt}
+                      </h3>
                     </div>
-                    <h3 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-50 leading-snug">
-                      {currentBlitzQuestion.prompt}
-                    </h3>
-                  </div>
 
-                  {/* Options Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {currentBlitzQuestion.options.map((opt, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => handleBlitzAnswer(idx)}
-                        className="p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 bg-zinc-50/70 dark:bg-[#18181D] text-left transition-colors flex items-start gap-2.5 cursor-pointer"
-                      >
-                        <span className="w-5 h-5 rounded bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-mono text-xs flex items-center justify-center shrink-0">
-                          {idx + 1}
-                        </span>
-                        <span className="text-xs sm:text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                          {opt}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
+                    {/* Options Grid */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {currentBlitzQuestion.options.map((opt, idx) => (
+                        <motion.button
+                          key={idx}
+                          type="button"
+                          whileHover={{ y: -1 }}
+                          whileTap={{ scale: 0.985 }}
+                          onClick={() => handleBlitzAnswer(idx)}
+                          className="p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 bg-zinc-50/70 dark:bg-[#18181D] text-left transition-colors flex items-start gap-2.5 cursor-pointer"
+                        >
+                          <span className="w-5 h-5 rounded bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-mono text-xs flex items-center justify-center shrink-0">
+                            {idx + 1}
+                          </span>
+                          <span className="text-xs sm:text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                            {opt}
+                          </span>
+                        </motion.button>
+                      ))}
+                    </div>
+                  </motion.div>
                 </div>
-              )}
+                );
+              })()}
 
               {blitzState === 'finished' && (
-                <div className="p-6 sm:p-8 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-6">
+                <motion.div
+                  initial={{ opacity: 0, y: 10, scale: 0.99 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.24, ease: MOTION_EASE }}
+                  className="p-6 sm:p-8 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-6"
+                >
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
                       <div className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
@@ -1176,9 +1447,12 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                       </div>
                       <h2 className="mt-1 text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
                         Net Score:{' '}
-                        <span className="font-mono">
-                          {blitzScore >= 0 ? `+${blitzScore}` : blitzScore} pts
-                        </span>
+                        <AnimatedNumber
+                          value={blitzScore}
+                          duration={550}
+                          format={(v) => `${v >= 0 ? `+${v}` : v} pts`}
+                          className="font-mono"
+                        />
                       </h2>
                     </div>
 
@@ -1252,7 +1526,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                       </div>
                     </div>
                   )}
-                </div>
+                </motion.div>
               )}
             </div>
 
@@ -1272,7 +1546,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                       High Score
                     </div>
                     <div className="mt-1 text-lg font-mono font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
-                      +{revState.blitzHighScore} pts
+                      +{blitzHighScore} pts
                     </div>
                   </div>
 
@@ -1281,13 +1555,13 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                       Longest Streak
                     </div>
                     <div className="mt-1 text-lg font-mono font-semibold tabular-nums text-amber-600 dark:text-amber-400">
-                      {revState.blitzBestStreak}x
+                      {blitzBestStreak}x
                     </div>
                   </div>
                 </div>
 
                 <div className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
-                  Sprints Completed: {revState.blitzGamesPlayed}
+                  Sprints Completed: {blitzGamesPlayed}
                 </div>
 
                 <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 space-y-1 text-xs text-zinc-500 dark:text-zinc-400">

@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem01Pyqs } from '../pyq/chem01Pyq';
 
 const ID = 'chem-ch1';
 
@@ -10,7 +11,7 @@ export const chem01: ChapterMeta = {
   shortTitle: 'Basic Concepts',
   classLevel: 'Class XI',
   subject: 'chemistry',
-  maxMarks: 224,
+  maxMarks: 560,
   questions: [
     // SECTION-I: NCERT Liners (1-26)
     tf(ID, 1, 'Drugs like azidothymidine and Taxol are used as remedy for the treatment of AIDS.', false, 'NCERT-XI, Pg. 4'),
@@ -199,5 +200,8 @@ export const chem01: ChapterMeta = {
       3,
       '1 molal solution contains 60 g CH₃COOH in 1000 g water (total 1060 g solution). Therefore, 212 g solution contains (60 / 1060) × 212 = 12 g of CH₃COOH.'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026)
+    ...chem01Pyqs,
   ],
 };

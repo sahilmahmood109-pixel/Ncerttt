@@ -18,6 +18,7 @@ import {
   SUBJECT_LABELS,
 } from '../types/ncert';
 import { SubmitQuestionReportInput } from '../utils/cloudSync';
+import { TextbookText } from './TextbookText';
 
 interface ReportQuestionModalProps {
   question: Question | null;
@@ -164,12 +165,20 @@ export const ReportQuestionModal: React.FC<ReportQuestionModalProps> = ({
             <p className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
               Printed Question ({question.id})
             </p>
-            <p className="text-zinc-900 dark:text-zinc-100 leading-relaxed whitespace-pre-line line-clamp-4">
-              {fullPrompt}
-            </p>
-            <p className="text-emerald-700 dark:text-emerald-400 font-medium pt-1 border-t border-zinc-200/70 dark:border-zinc-800">
-              Currently Marked Answer: {currentAnswerText}
-            </p>
+            <div className="text-zinc-900 dark:text-zinc-100 leading-relaxed whitespace-pre-line line-clamp-4">
+              <TextbookText text={fullPrompt} />
+            </div>
+            <div className="text-emerald-700 dark:text-emerald-400 font-medium pt-1 border-t border-zinc-200/70 dark:border-zinc-800">
+              Currently Marked Answer:{' '}
+              {question.section === 'liners' ? (
+                <TextbookText text={question.options[question.correctIndex] ?? ''} inline />
+              ) : (
+                <>
+                  ({OPTION_LETTERS[question.correctIndex] ?? question.correctIndex + 1}){' '}
+                  <TextbookText text={question.options[question.correctIndex] ?? ''} inline />
+                </>
+              )}
+            </div>
           </div>
 
           {!authUser ? (
@@ -255,9 +264,13 @@ export const ReportQuestionModal: React.FC<ReportQuestionModalProps> = ({
                         }`}
                       >
                         <span className="truncate">
-                          {question.section === 'liners'
-                            ? opt
-                            : `(${OPTION_LETTERS[idx] ?? idx + 1}) ${opt}`}
+                          {question.section === 'liners' ? (
+                            <TextbookText text={opt} inline />
+                          ) : (
+                            <>
+                              ({OPTION_LETTERS[idx] ?? idx + 1}) <TextbookText text={opt} inline />
+                            </>
+                          )}
                         </span>
                         <span className="shrink-0 font-mono text-[10px]">
                           {isPicked ? (

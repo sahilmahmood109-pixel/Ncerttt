@@ -28,11 +28,12 @@ import {
   UserProgressState,
 } from '../types/ncert';
 import { QuestionDiagram } from './QuestionDiagram';
+import { TextbookText, stripTextbookMarkup } from './TextbookText';
 
 interface BookmarksViewProps {
   progress: UserProgressState;
   overrideVersion?: number;
-  onStartBookmarkDrill: (chapterId?: string) => void;
+  onStartBookmarkDrill: (chapterId?: string, customQuestions?: Question[]) => void;
   onToggleBookmark: (questionId: string) => void;
   onToggleMistake: (questionId: string) => void;
   onUpdateNote: (questionId: string, note: string) => void;
@@ -43,9 +44,14 @@ interface BookmarksViewProps {
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 
-function formatOption(q: Question, idx: number): string {
-  if (q.section === 'liners') return q.options[idx] ?? '';
-  return `(${OPTION_LETTERS[idx] ?? idx + 1}) ${q.options[idx] ?? ''}`;
+function renderFormattedOption(q: Question, idx: number): React.ReactNode {
+  const raw = q.options[idx] ?? '';
+  if (q.section === 'liners') return <TextbookText text={raw} inline />;
+  return (
+    <span>
+      ({OPTION_LETTERS[idx] ?? idx + 1}) <TextbookText text={raw} inline />
+    </span>
+  );
 }
 
 export const BookmarksView: React.FC<BookmarksViewProps> = ({
@@ -94,7 +100,7 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
       if (!qLower) return true;
       const noteText = (progress.notes[question.id] ?? '').toLowerCase();
       return (
-        question.prompt.toLowerCase().includes(qLower) ||
+        stripTextbookMarkup(question.prompt).toLowerCase().includes(qLower) ||
         (question.assertion?.toLowerCase().includes(qLower) ?? false) ||
         (question.reason?.toLowerCase().includes(qLower) ?? false) ||
         chapter.title.toLowerCase().includes(qLower) ||
@@ -139,12 +145,22 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
               <span>{revealAll ? 'Hide All Answers' : 'Reveal All Answers'}</span>
             </button>
             <button
-              onClick={() =>
+              type="button"
+              disabled={filteredItems.length === 0}
+              onClick={() => {
+                if (filteredItems.length === 0) return;
+                const hasExtraFilter =
+                  subjectFilter !== 'all' ||
+                  sectionFilter !== 'all' ||
+                  query.trim().length > 0;
                 onStartBookmarkDrill(
-                  chapterFilter === 'all' ? undefined : chapterFilter
-                )
-              }
-              className="px-4 py-2 text-sm font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer"
+                  chapterFilter === 'all' ? undefined : chapterFilter,
+                  hasExtraFilter
+                    ? filteredItems.map((item) => item.question)
+                    : undefined
+                );
+              }}
+              className="px-4 py-2 text-sm font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Play className="w-4 h-4" />
               <span>Practice Bookmarked ({filteredItems.length})</span>
@@ -339,19 +355,19 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
                       <span className="font-semibold text-zinc-500 dark:text-zinc-400 mr-1.5">
                         Assertion (A):
                       </span>
-                      {question.assertion}
+                      <TextbookText text={question.assertion} />
                     </p>
                     <p>
                       <span className="font-semibold text-zinc-500 dark:text-zinc-400 mr-1.5">
                         Reason (R):
                       </span>
-                      {question.reason}
+                      <TextbookText text={question.reason} />
                     </p>
                   </div>
                 ) : (
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-900 dark:text-zinc-100 whitespace-pre-line">
-                    {question.prompt}
-                  </p>
+                  <div className="text-sm sm:text-[15px] leading-relaxed text-zinc-900 dark:text-zinc-100 whitespace-pre-line">
+                    <TextbookText text={question.prompt} />
+                  </div>
                 )}
 
                 {question.diagramKey && (
@@ -396,7 +412,7 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
                             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                             <span>
                               <strong className="font-medium">Correct Answer:</strong>{' '}
-                              {formatOption(question, question.correctIndex)}
+                              {renderFormattedOption(question, question.correctIndex)}
                             </span>
                           </div>
                           {question.ncertRef && (
@@ -406,12 +422,12 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
                             </div>
                           )}
                           {question.explanation && (
-                            <p className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                            <div className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
                               <strong className="font-medium text-zinc-800 dark:text-zinc-200">
                                 NCERT Explanation:
                               </strong>{' '}
-                              {question.explanation}
-                            </p>
+                              <TextbookText text={question.explanation} />
+                            </div>
                           )}
                         </div>
                       </motion.div>

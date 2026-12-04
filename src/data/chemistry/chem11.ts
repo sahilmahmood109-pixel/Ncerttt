@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem11Pyqs } from '../pyq/chem11Pyq';
 
 const ID = 'chem-ch11';
 
@@ -10,7 +11,7 @@ export const chem11: ChapterMeta = {
   shortTitle: 'p-Block (XI)',
   classLevel: 'Class XI',
   subject: 'chemistry',
-  maxMarks: 384,
+  maxMarks: 608,
   questions: [
     // SECTION-I: NCERT Liners (1-57)
     tf(ID, 1, 'The maximum oxidation state shown by a p-block element is equal to the total number of valence electrons.', true, 'NCERT-XI, Pg. 315'),
@@ -198,5 +199,8 @@ export const chem11: ChapterMeta = {
       4,
       'Silicones are surrounded by non-polar alkyl groups, making them water repelling, thermally stable, high in dielectric strength, and useful as sealants, greases, and waterproofing agents.'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026)
+    ...chem11Pyqs,
   ],
 };

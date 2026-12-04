@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem18Pyqs } from '../pyq/chem18Pyq';
 
 const ID = 'chem-ch18';
 
@@ -10,7 +11,7 @@ export const chem18: ChapterMeta = {
   shortTitle: 'Chemical Kinetics',
   classLevel: 'Class XII',
   subject: 'chemistry',
-  maxMarks: 180,
+  maxMarks: 520,
   questions: [
     // SECTION-I: NCERT Liners (1-26)
     tf(ID, 1, 'Unit of rate of chemical reaction is concentration time⁻¹.', true, 'NCERT-XII, Pg. 97'),
@@ -143,5 +144,8 @@ export const chem18: ChapterMeta = {
       'According to Arrhenius equation k = A e^(–Ea/RT), rate constant k increases exponentially with temperature T (Plot 4).',
       'chem18_s3_10'
     ),
+
+    // SECTION-IV: NEET PYQs (1994–2026)
+    ...chem18Pyqs,
   ],
 };

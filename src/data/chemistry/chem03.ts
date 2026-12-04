@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem03Pyqs } from '../pyq/chem03Pyq';
 
 const ID = 'chem-ch3';
 
@@ -10,7 +11,7 @@ export const chem03: ChapterMeta = {
   shortTitle: 'Periodicity',
   classLevel: 'Class XI',
   subject: 'chemistry',
-  maxMarks: 200,
+  maxMarks: 480,
   questions: [
     // SECTION-I: NCERT Liners (1-27)
     tf(ID, 1, 'According to Law of Triads, the middle element of each of the Triads had an atomic weight about half way between the atomic weights of the other two.', true, 'NCERT-XI, Pg. 75'),
@@ -166,5 +167,8 @@ export const chem03: ChapterMeta = {
       2,
       'Na(g) → Na⁺(g) + e⁻ has IE₁ = +5.1 eV, so the reverse process Na⁺(g) + e⁻ → Na(g) has ΔₑgH = –5.1 eV.'
     ),
+
+    // SECTION-IV: NEET PYQs (1989–2026)
+    ...chem03Pyqs,
   ],
 };

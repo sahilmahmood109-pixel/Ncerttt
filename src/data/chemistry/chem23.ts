@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem23Pyqs } from '../pyq/chem23Pyq';
 
 const ID = 'chem-ch23';
 
@@ -10,7 +11,7 @@ export const chem23: ChapterMeta = {
   shortTitle: 'Coordination Comp.',
   classLevel: 'Class XII',
   subject: 'chemistry',
-  maxMarks: 196,
+  maxMarks: 680,
   questions: [
     // SECTION-I: NCERT Liners (1-34)
     tf(ID, 1, 'Carnallite (KCl·MgCl₂·6H₂O) is an example of double salt.', true, 'NCERT-XII, Pg. 246'),
@@ -141,5 +142,8 @@ export const chem23: ChapterMeta = {
       1,
       'A square planar complex of type [Mabcd] with four different unidentate ligands has exactly 3 geometrical isomers (fixing one ligand, any of the other 3 can be trans to it).'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026)
+    ...chem23Pyqs,
   ],
 };

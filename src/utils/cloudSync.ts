@@ -26,9 +26,16 @@ import {
 } from '../firebase';
 import {
   ADMIN_EMAIL,
+  AiMistakeChapterSection,
+  AiMistakeNote,
+  AiMistakeSubjectScope,
+  AiUsageLogRecord,
+  AiUsageStatus,
   AppAnnouncement,
   AuthProviderType,
+  CustomQuestionRecord,
   DailyActivity,
+  FlashcardStatus,
   MistakeEntry,
   MistakeStatus,
   QuestionAttempt,
@@ -47,6 +54,7 @@ const MAX_DISPLAY_NAME = 120;
 const MAX_PHOTO_URL = 500;
 const MAX_CHAPTER_ID = 32;
 const MAX_QUESTION_ID = 64;
+const MAX_CARD_ID = 96;
 const MAX_NOTE = 2000;
 const MAX_CHAPTER_LABEL = 120;
 const MAX_ISO = 40;
@@ -1154,6 +1162,370 @@ export async function updateDailyGoalInCloud(
   });
 }
 
+export async function upsertFlashcardStatusInCloud(
+  uid: string,
+  cardId: string,
+  status: FlashcardStatus
+): Promise<void> {
+  const safeCardId = cleanStr(cardId.replace(/[^a-zA-Z0-9_-]/g, '-'), MAX_CARD_ID);
+  if (!isValidId(safeCardId, MAX_CARD_ID)) return;
+  const safeStatus: FlashcardStatus = status === 'mastered' ? 'mastered' : 'review';
+  const path = `users/${uid}/flashcards/${safeCardId}`;
+  const ref = doc(db, 'users', uid, 'flashcards', safeCardId);
+
+  return enqueueByKey(path, async () => {
+    let op = OperationType.GET;
+    try {
+      await runTransactionWithRetry(async (tx) => {
+        op = OperationType.GET;
+        const snap = await tx.get(ref);
+        if (snap.exists()) {
+          op = OperationType.UPDATE;
+          tx.update(ref, {
+            status: safeStatus,
+            updatedAt: serverTimestamp(),
+          });
+        } else {
+          op = OperationType.CREATE;
+          tx.set(ref, {
+            uid,
+            cardId: safeCardId,
+            status: safeStatus,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        }
+      });
+    } catch (error) {
+      handleFirestoreError(error, op, path);
+    }
+  });
+}
+
+export async function updateBlitzStatsInCloud(
+  user: User,
+  stats: {
+    blitzHighScore: number;
+    blitzBestStreak: number;
+    blitzGamesPlayed: number;
+  },
+  mode: 'merge' | 'set' = 'merge'
+): Promise<void> {
+  const uid = user.uid;
+  const path = `users/${uid}`;
+  const ref = doc(db, 'users', uid);
+  const { displayName, photoURL } = getProfileMeta(user);
+  const safeHigh = clampInt(stats.blitzHighScore, -5000, 50000);
+  const safeStreak = clampInt(stats.blitzBestStreak, 0, 10000);
+  const safeGames = clampInt(stats.blitzGamesPlayed, 0, 100000);
+
+  return enqueueByKey(path, async () => {
+    let op = OperationType.GET;
+    try {
+      await runTransactionWithRetry(async (tx) => {
+        op = OperationType.GET;
+        const snap = await tx.get(ref);
+        if (!snap.exists()) {
+          op = OperationType.CREATE;
+          tx.set(ref, {
+            uid,
+            displayName,
+            photoURL,
+            lastVisitedChapterId: '',
+            lastVisitedQuestionId: '',
+            blitzHighScore: safeHigh,
+            blitzBestStreak: safeStreak,
+            blitzGamesPlayed: safeGames,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        } else {
+          const d = snap.data();
+          op = OperationType.UPDATE;
+          const nextHigh =
+            mode === 'set'
+              ? safeHigh
+              : clampInt(
+                  Math.max(
+                    typeof d.blitzHighScore === 'number' ? d.blitzHighScore : -5000,
+                    safeHigh
+                  ),
+                  -5000,
+                  50000
+                );
+          const nextStreak =
+            mode === 'set'
+              ? safeStreak
+              : clampInt(
+                  Math.max(
+                    typeof d.blitzBestStreak === 'number' ? d.blitzBestStreak : 0,
+                    safeStreak
+                  ),
+                  0,
+                  10000
+                );
+          const nextGames =
+            mode === 'set'
+              ? safeGames
+              : clampInt(
+                  Math.max(
+                    typeof d.blitzGamesPlayed === 'number' ? d.blitzGamesPlayed : 0,
+                    safeGames
+                  ),
+                  0,
+                  100000
+                );
+          tx.update(ref, {
+            blitzHighScore: nextHigh,
+            blitzBestStreak: nextStreak,
+            blitzGamesPlayed: nextGames,
+            updatedAt: serverTimestamp(),
+          });
+        }
+      });
+      confirmedProfileUids.add(uid);
+    } catch (error) {
+      handleFirestoreError(error, op, path);
+    }
+  });
+}
+
+function sanitizeAiSubjectScope(scope: unknown): AiMistakeSubjectScope {
+  if (scope === 'zoology' || scope === 'botany' || scope === 'chemistry') {
+    return scope;
+  }
+  return 'all';
+}
+
+function sanitizeAiChapterSections(raw: unknown): AiMistakeChapterSection[] {
+  if (!Array.isArray(raw)) return [];
+  const sections: AiMistakeChapterSection[] = [];
+  for (const item of raw.slice(0, 40)) {
+    if (!item || typeof item !== 'object') continue;
+    const obj = item as Record<string, unknown>;
+    const rawSubj = String(obj.subject ?? '');
+    const subject: 'Zoology' | 'Botany' | 'Chemistry' =
+      rawSubj === 'Botany' || rawSubj === 'Chemistry' || rawSubj === 'Zoology'
+        ? rawSubj
+        : 'Zoology';
+    const chapter = cleanStr(String(obj.chapter ?? ''), 150).trim();
+    if (!chapter) continue;
+
+    const rawFacts = Array.isArray(obj.correctedFacts) ? obj.correctedFacts : [];
+    const correctedFacts = rawFacts
+      .slice(0, 30)
+      .filter((f): f is Record<string, unknown> => Boolean(f && typeof f === 'object'))
+      .map((f) => ({
+        statement: cleanStr(String(f.statement ?? ''), 600).trim(),
+        ncertRef: cleanStr(String(f.ncertRef ?? ''), 140).trim(),
+      }))
+      .filter((f) => f.statement.length > 0);
+
+    const rawExtras = Array.isArray(obj.extraNcertPoints) ? obj.extraNcertPoints : [];
+    const extraNcertPoints = rawExtras
+      .slice(0, 10)
+      .map((p) => cleanStr(String(p ?? ''), 450).trim())
+      .filter((p) => p.length > 0);
+
+    const trapAlert = cleanStr(String(obj.trapAlert ?? ''), 360).trim();
+
+    sections.push({
+      subject,
+      chapter,
+      correctedFacts,
+      extraNcertPoints,
+      trapAlert,
+    });
+  }
+  return sections;
+}
+
+export async function saveAiMistakeNoteInCloud(
+  uid: string,
+  note: AiMistakeNote
+): Promise<void> {
+  const safeId = cleanStr(note.id.replace(/[^a-zA-Z0-9_-]/g, '-'), 64);
+  if (!isValidId(safeId, 64)) return;
+
+  const safeChapters = (note.chaptersCovered.length > 0 ? note.chaptersCovered : ['NCERT Revision'])
+    .slice(0, 60)
+    .map((c) => cleanStr(c, 160).trim())
+    .filter((c) => c.length > 0);
+  if (safeChapters.length === 0) safeChapters.push('NCERT Revision');
+
+  const safeSections = sanitizeAiChapterSections(note.chapterSections);
+  if (safeSections.length === 0) return;
+
+  const coveredEntries = Object.entries(note.coveredMistakeVersions ?? {})
+    .filter(([k, v]) => isValidId(k, MAX_QUESTION_ID) && typeof v === 'string' && v.length > 0)
+    .slice(0, 200);
+  const safeCovered: Record<string, string> = {};
+  for (const [k, v] of coveredEntries) {
+    safeCovered[k] = cleanStr(v, 80);
+  }
+  if (Object.keys(safeCovered).length === 0) {
+    safeCovered[safeId] = 'w:1';
+  }
+
+  const nowIso = cleanStr(new Date().toISOString(), MAX_ISO);
+  const path = `users/${uid}/aiMistakeNotes/${safeId}`;
+  const ref = doc(db, 'users', uid, 'aiMistakeNotes', safeId);
+
+  return enqueueByKey(path, async () => {
+    let op = OperationType.GET;
+    try {
+      await runTransactionWithRetry(async (tx) => {
+        op = OperationType.GET;
+        const snap = await tx.get(ref);
+        if (snap.exists()) {
+          op = OperationType.UPDATE;
+          tx.update(ref, {
+            viewedAtIso: cleanStr(note.viewedAtIso, MAX_ISO),
+            downloadedAtIso: cleanStr(note.downloadedAtIso, MAX_ISO),
+            updatedAt: serverTimestamp(),
+          });
+        } else {
+          op = OperationType.CREATE;
+          tx.set(ref, {
+            uid,
+            id: safeId,
+            title: cleanStr(note.title || 'NCERT Mistake Revision Sheet', 200),
+            subjectScope: sanitizeAiSubjectScope(note.subjectScope),
+            mistakeCount: clampInt(note.mistakeCount || 1, 1, 500),
+            chaptersCovered: safeChapters,
+            executiveSummary: cleanStr(
+              note.executiveSummary || 'Personalized NCERT revision note.',
+              2000
+            ),
+            chapterSections: safeSections,
+            coveredMistakeVersions: safeCovered,
+            generatedAtIso: cleanStr(note.generatedAtIso || nowIso, MAX_ISO),
+            viewedAtIso: cleanStr(note.viewedAtIso, MAX_ISO),
+            downloadedAtIso: cleanStr(note.downloadedAtIso, MAX_ISO),
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        }
+      });
+    } catch (error) {
+      handleFirestoreError(error, op, path);
+    }
+  });
+}
+
+export async function updateAiMistakeNoteTimestampsInCloud(
+  uid: string,
+  noteId: string,
+  patch: { viewedAtIso?: string; downloadedAtIso?: string }
+): Promise<void> {
+  const safeId = cleanStr(noteId.replace(/[^a-zA-Z0-9_-]/g, '-'), 64);
+  if (!isValidId(safeId, 64)) return;
+  const path = `users/${uid}/aiMistakeNotes/${safeId}`;
+  const ref = doc(db, 'users', uid, 'aiMistakeNotes', safeId);
+
+  const payload: Record<string, unknown> = {
+    updatedAt: serverTimestamp(),
+  };
+  if (typeof patch.viewedAtIso === 'string') {
+    payload.viewedAtIso = cleanStr(patch.viewedAtIso, MAX_ISO);
+  }
+  if (typeof patch.downloadedAtIso === 'string') {
+    payload.downloadedAtIso = cleanStr(patch.downloadedAtIso, MAX_ISO);
+  }
+  if (Object.keys(payload).length <= 1) return;
+
+  return enqueueByKey(path, async () => {
+    let op = OperationType.GET;
+    try {
+      await runTransactionWithRetry(async (tx) => {
+        op = OperationType.GET;
+        const snap = await tx.get(ref);
+        if (snap.exists()) {
+          op = OperationType.UPDATE;
+          tx.update(ref, payload);
+        }
+      });
+    } catch (error) {
+      handleFirestoreError(error, op, path);
+    }
+  });
+}
+
+export async function deleteAiMistakeNoteInCloud(
+  uid: string,
+  noteId: string
+): Promise<void> {
+  const safeId = cleanStr(noteId.replace(/[^a-zA-Z0-9_-]/g, '-'), 64);
+  if (!isValidId(safeId, 64)) return;
+  const path = `users/${uid}/aiMistakeNotes/${safeId}`;
+  return enqueueByKey(path, async () => {
+    try {
+      await deleteDoc(doc(db, 'users', uid, 'aiMistakeNotes', safeId));
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, path);
+    }
+  });
+}
+
+export async function upsertAiAnalyzedMistakesInCloud(
+  uid: string,
+  entries: Record<string, string>,
+  noteId: string,
+  analyzedAtIso: string
+): Promise<void> {
+  const safeNoteId = cleanStr(noteId.replace(/[^a-zA-Z0-9_-]/g, '-'), 64);
+  if (!isValidId(safeNoteId, 64)) return;
+  const safeIso = cleanStr(analyzedAtIso || new Date().toISOString(), MAX_ISO);
+
+  const validItems = Object.entries(entries).filter(
+    ([qId, fp]) => isValidId(qId, MAX_QUESTION_ID) && typeof fp === 'string' && fp.length > 0
+  );
+  if (validItems.length === 0) return;
+
+  const CHUNK_SIZE = 8;
+  for (let i = 0; i < validItems.length; i += CHUNK_SIZE) {
+    await Promise.all(
+      validItems.slice(i, i + CHUNK_SIZE).map(([questionId, fingerprint]) => {
+        const path = `users/${uid}/aiAnalyzedMistakes/${questionId}`;
+        const ref = doc(db, 'users', uid, 'aiAnalyzedMistakes', questionId);
+        const safeFp = cleanStr(fingerprint, 80);
+
+        return enqueueByKey(path, async () => {
+          let op = OperationType.GET;
+          try {
+            await runTransactionWithRetry(async (tx) => {
+              op = OperationType.GET;
+              const snap = await tx.get(ref);
+              if (snap.exists()) {
+                op = OperationType.UPDATE;
+                tx.update(ref, {
+                  fingerprint: safeFp,
+                  noteId: safeNoteId,
+                  analyzedAtIso: safeIso,
+                  updatedAt: serverTimestamp(),
+                });
+              } else {
+                op = OperationType.CREATE;
+                tx.set(ref, {
+                  uid,
+                  questionId,
+                  fingerprint: safeFp,
+                  noteId: safeNoteId,
+                  analyzedAtIso: safeIso,
+                  createdAt: serverTimestamp(),
+                  updatedAt: serverTimestamp(),
+                });
+              }
+            });
+          } catch (error) {
+            handleFirestoreError(error, op, path);
+          }
+        });
+      })
+    );
+  }
+}
+
 export function hasAnyProgress(state: UserProgressState): boolean {
   return (
     Object.keys(state.attempts).length > 0 ||
@@ -1162,6 +1534,11 @@ export function hasAnyProgress(state: UserProgressState): boolean {
     Object.keys(state.notes).length > 0 ||
     state.sessions.length > 0 ||
     Object.keys(state.dailyActivity).length > 0 ||
+    Object.keys(state.flashcardStatuses ?? {}).length > 0 ||
+    (state.aiMistakeNotes?.length ?? 0) > 0 ||
+    Object.keys(state.aiAnalyzedMistakes ?? {}).length > 0 ||
+    (state.blitzGamesPlayed ?? 0) > 0 ||
+    (state.blitzHighScore ?? 0) > 0 ||
     typeof state.dailyGoal === 'number'
   );
 }
@@ -1205,6 +1582,36 @@ export async function mergeProgressToCloud(
     taskFactories.push(() => upsertDailyActivityInCloud(uid, day));
   }
 
+  for (const [cardId, status] of Object.entries(localState.flashcardStatuses ?? {})) {
+    taskFactories.push(() => upsertFlashcardStatusInCloud(uid, cardId, status));
+  }
+
+  for (const aiNote of localState.aiMistakeNotes ?? []) {
+    taskFactories.push(() => saveAiMistakeNoteInCloud(uid, aiNote));
+  }
+
+  if (Object.keys(localState.aiAnalyzedMistakes ?? {}).length > 0) {
+    const analyzedEntries = { ...(localState.aiAnalyzedMistakes ?? {}) };
+    const latestNoteId = localState.aiMistakeNotes?.[0]?.id ?? `sync-${Date.now()}`;
+    const nowIso = new Date().toISOString();
+    taskFactories.push(() =>
+      upsertAiAnalyzedMistakesInCloud(uid, analyzedEntries, latestNoteId, nowIso)
+    );
+  }
+
+  if (
+    (localState.blitzGamesPlayed ?? 0) > 0 ||
+    (localState.blitzHighScore ?? 0) > 0 ||
+    (localState.blitzBestStreak ?? 0) > 0
+  ) {
+    const blitzPayload = {
+      blitzHighScore: localState.blitzHighScore ?? 0,
+      blitzBestStreak: localState.blitzBestStreak ?? 0,
+      blitzGamesPlayed: localState.blitzGamesPlayed ?? 0,
+    };
+    taskFactories.push(() => updateBlitzStatsInCloud(user, blitzPayload, 'merge'));
+  }
+
   if (localState.lastVisitedChapterId) {
     const chId = localState.lastVisitedChapterId;
     const qId = localState.lastVisitedQuestionId ?? '';
@@ -1237,6 +1644,9 @@ export async function resetCloudProgress(user: User): Promise<void> {
     'notes',
     'sessions',
     'dailyActivity',
+    'flashcards',
+    'aiMistakeNotes',
+    'aiAnalyzedMistakes',
   ] as const;
 
   for (const sub of subcollections) {
@@ -1258,6 +1668,11 @@ export async function resetCloudProgress(user: User): Promise<void> {
   }
 
   await updateUserCheckpoint(user, '', '');
+  await updateBlitzStatsInCloud(
+    user,
+    { blitzHighScore: 0, blitzBestStreak: 0, blitzGamesPlayed: 0 },
+    'set'
+  );
 }
 
 /**
@@ -1275,10 +1690,16 @@ export function subscribeToUserProgress(
     notes: {},
     sessions: [],
     dailyActivity: {},
+    flashcardStatuses: {},
+    aiMistakeNotes: [],
+    aiAnalyzedMistakes: {},
+    blitzHighScore: 0,
+    blitzBestStreak: 0,
+    blitzGamesPlayed: 0,
   };
 
   let readyMask = 0;
-  const FULL_MASK = 0b1111111; // 7 listeners
+  const FULL_MASK = 0b1111111111; // 10 listeners
 
   const emitIfReady = (bit: number) => {
     readyMask |= bit;
@@ -1292,6 +1713,14 @@ export function subscribeToUserProgress(
           a.timestamp.localeCompare(b.timestamp)
         ),
         dailyActivity: { ...state.dailyActivity },
+        flashcardStatuses: { ...(state.flashcardStatuses ?? {}) },
+        aiMistakeNotes: [...(state.aiMistakeNotes ?? [])].sort((a, b) =>
+          b.generatedAtIso.localeCompare(a.generatedAtIso)
+        ),
+        aiAnalyzedMistakes: { ...(state.aiAnalyzedMistakes ?? {}) },
+        blitzHighScore: state.blitzHighScore ?? 0,
+        blitzBestStreak: state.blitzBestStreak ?? 0,
+        blitzGamesPlayed: state.blitzGamesPlayed ?? 0,
         lastVisitedChapterId: state.lastVisitedChapterId,
         lastVisitedQuestionId: state.lastVisitedQuestionId,
         dailyGoal: state.dailyGoal,
@@ -1309,7 +1738,7 @@ export function subscribeToUserProgress(
 
   const unsubscribers: Unsubscribe[] = [];
 
-  // 1. User Profile checkpoint & dailyGoal
+  // 1. User Profile checkpoint, dailyGoal & Blitz stats
   unsubscribers.push(
     onSnapshot(
       doc(db, 'users', uid),
@@ -1322,6 +1751,18 @@ export function subscribeToUserProgress(
             typeof data.dailyGoal === 'number' && Number.isFinite(data.dailyGoal)
               ? clampInt(data.dailyGoal, 5, 500)
               : undefined;
+          state.blitzHighScore =
+            typeof data.blitzHighScore === 'number' && Number.isFinite(data.blitzHighScore)
+              ? clampInt(data.blitzHighScore, -5000, 50000)
+              : 0;
+          state.blitzBestStreak =
+            typeof data.blitzBestStreak === 'number' && Number.isFinite(data.blitzBestStreak)
+              ? clampInt(data.blitzBestStreak, 0, 10000)
+              : 0;
+          state.blitzGamesPlayed =
+            typeof data.blitzGamesPlayed === 'number' && Number.isFinite(data.blitzGamesPlayed)
+              ? clampInt(data.blitzGamesPlayed, 0, 100000)
+              : 0;
         }
         emitIfReady(1 << 0);
       },
@@ -1470,6 +1911,92 @@ export function subscribeToUserProgress(
         emitIfReady(1 << 6);
       },
       handleListenerError(`users/${uid}/dailyActivity`, OperationType.LIST)
+    )
+  );
+
+  // 8. Flashcards Mastery
+  unsubscribers.push(
+    onSnapshot(
+      query(collection(db, 'users', uid, 'flashcards'), where('uid', '==', uid)),
+      (snap) => {
+        const next: Record<string, FlashcardStatus> = {};
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          if (d.status === 'mastered' || d.status === 'review') {
+            next[d.cardId || docSnap.id] = d.status;
+          }
+        });
+        state.flashcardStatuses = next;
+        emitIfReady(1 << 7);
+      },
+      handleListenerError(`users/${uid}/flashcards`, OperationType.LIST)
+    )
+  );
+
+  // 9. AI Mistake Notes Archive
+  unsubscribers.push(
+    onSnapshot(
+      query(collection(db, 'users', uid, 'aiMistakeNotes'), where('uid', '==', uid)),
+      (snap) => {
+        const list: AiMistakeNote[] = [];
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          const covered: Record<string, string> = {};
+          if (d.coveredMistakeVersions && typeof d.coveredMistakeVersions === 'object') {
+            for (const [k, v] of Object.entries(
+              d.coveredMistakeVersions as Record<string, unknown>
+            )) {
+              if (typeof v === 'string') covered[k] = v;
+            }
+          }
+          list.push({
+            id: typeof d.id === 'string' && d.id ? d.id : docSnap.id,
+            title: typeof d.title === 'string' ? d.title : 'NCERT Mistake Revision Sheet',
+            subjectScope: sanitizeAiSubjectScope(d.subjectScope),
+            mistakeCount:
+              typeof d.mistakeCount === 'number' && Number.isFinite(d.mistakeCount)
+                ? d.mistakeCount
+                : 1,
+            chaptersCovered: Array.isArray(d.chaptersCovered)
+              ? d.chaptersCovered.filter((c): c is string => typeof c === 'string')
+              : [],
+            executiveSummary:
+              typeof d.executiveSummary === 'string' ? d.executiveSummary : '',
+            chapterSections: sanitizeAiChapterSections(d.chapterSections),
+            coveredMistakeVersions: covered,
+            generatedAtIso:
+              typeof d.generatedAtIso === 'string'
+                ? d.generatedAtIso
+                : new Date().toISOString(),
+            viewedAtIso: typeof d.viewedAtIso === 'string' ? d.viewedAtIso : '',
+            downloadedAtIso:
+              typeof d.downloadedAtIso === 'string' ? d.downloadedAtIso : '',
+          });
+        });
+        state.aiMistakeNotes = list;
+        emitIfReady(1 << 8);
+      },
+      handleListenerError(`users/${uid}/aiMistakeNotes`, OperationType.LIST)
+    )
+  );
+
+  // 10. AI Analyzed Mistake Fingerprints
+  unsubscribers.push(
+    onSnapshot(
+      query(collection(db, 'users', uid, 'aiAnalyzedMistakes'), where('uid', '==', uid)),
+      (snap) => {
+        const next: Record<string, string> = {};
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          const qId = typeof d.questionId === 'string' && d.questionId ? d.questionId : docSnap.id;
+          if (typeof d.fingerprint === 'string' && d.fingerprint.length > 0) {
+            next[qId] = d.fingerprint;
+          }
+        });
+        state.aiAnalyzedMistakes = next;
+        emitIfReady(1 << 9);
+      },
+      handleListenerError(`users/${uid}/aiAnalyzedMistakes`, OperationType.LIST)
     )
   );
 
@@ -2216,3 +2743,450 @@ export async function deleteAppAnnouncementInCloud(user: User): Promise<void> {
 
   saveCachedAppAnnouncement(null);
 }
+
+// ============================================================================
+// ADMIN AI API USAGE LOGS (/aiUsageLogs/{logId})
+// ============================================================================
+
+function sanitizeAiUsageStatus(val: unknown): AiUsageStatus {
+  if (val === 'rate_limited' || val === 'error') return val;
+  return 'success';
+}
+
+function getFallbackPacificDateKey(): string {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Los_Angeles',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(new Date());
+    const y = parts.find((p) => p.type === 'year')?.value ?? '2026';
+    const m = parts.find((p) => p.type === 'month')?.value ?? '01';
+    const d = parts.find((p) => p.type === 'day')?.value ?? '01';
+    return `${y}-${m}-${d}`;
+  } catch {
+    return new Date().toISOString().slice(0, 10);
+  }
+}
+
+export interface RecordAiUsageLogInput {
+  id?: string;
+  model: string;
+  subjectScope: AiMistakeSubjectScope;
+  mistakesCount: number;
+  promptTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+  latencyMs: number;
+  status: AiUsageStatus;
+  httpStatus: number;
+  pacificDateKey?: string;
+}
+
+export async function recordAiUsageLogInCloud(
+  user: User,
+  input: RecordAiUsageLogInput
+): Promise<void> {
+  await ensureProfileReady(user);
+  const rawId =
+    input.id || `usage_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const safeId = cleanStr(rawId.replace(/[^a-zA-Z0-9_-]/g, '_'), 64);
+  if (!isValidId(safeId, 64)) return;
+
+  const { displayName } = getProfileMeta(user);
+  const safeDateKey =
+    input.pacificDateKey && isValidDateKey(input.pacificDateKey)
+      ? input.pacificDateKey
+      : getFallbackPacificDateKey();
+  const nowIso = cleanStr(new Date().toISOString(), MAX_ISO);
+  const path = `aiUsageLogs/${safeId}`;
+  const ref = doc(db, 'aiUsageLogs', safeId);
+
+  const payload = {
+    id: safeId,
+    adminEmail: ADMIN_EMAIL,
+    userUid: user.uid,
+    userName: cleanStr(displayName || 'Student', MAX_DISPLAY_NAME),
+    userEmail: cleanStr((user.email || '').trim(), MAX_REPORTER_EMAIL),
+    model: cleanStr(input.model || 'gemini-4-hydrogen', 64),
+    subjectScope: sanitizeAiSubjectScope(input.subjectScope),
+    mistakesCount: clampInt(input.mistakesCount, 0, 500),
+    promptTokens: clampInt(input.promptTokens, 0, 2000000),
+    outputTokens: clampInt(input.outputTokens, 0, 2000000),
+    totalTokens: clampInt(input.totalTokens, 0, 4000000),
+    latencyMs: clampInt(input.latencyMs, 0, 300000),
+    status: sanitizeAiUsageStatus(input.status),
+    httpStatus: clampInt(input.httpStatus, 200, 599),
+    pacificDateKey: safeDateKey,
+    occurredAtIso: nowIso,
+    createdAt: serverTimestamp(),
+  };
+
+  await enqueueByKey(path, async () => {
+    try {
+      await setDoc(ref, payload);
+    } catch (error) {
+      // Usage telemetry is best-effort and should never interrupt note viewing
+      console.error('Could not record AI usage log:', error);
+    }
+  });
+}
+
+function mapAiUsageDoc(docId: string, d: Record<string, unknown>): AiUsageLogRecord {
+  return {
+    id: typeof d.id === 'string' && d.id ? d.id : docId,
+    adminEmail: typeof d.adminEmail === 'string' ? d.adminEmail : ADMIN_EMAIL,
+    userUid: typeof d.userUid === 'string' ? d.userUid : '',
+    userName: typeof d.userName === 'string' ? d.userName : 'Student',
+    userEmail: typeof d.userEmail === 'string' ? d.userEmail : '',
+    model: typeof d.model === 'string' ? d.model : 'gemini-4-hydrogen',
+    subjectScope: sanitizeAiSubjectScope(d.subjectScope),
+    mistakesCount:
+      typeof d.mistakesCount === 'number' && Number.isFinite(d.mistakesCount)
+        ? d.mistakesCount
+        : 0,
+    promptTokens:
+      typeof d.promptTokens === 'number' && Number.isFinite(d.promptTokens)
+        ? d.promptTokens
+        : 0,
+    outputTokens:
+      typeof d.outputTokens === 'number' && Number.isFinite(d.outputTokens)
+        ? d.outputTokens
+        : 0,
+    totalTokens:
+      typeof d.totalTokens === 'number' && Number.isFinite(d.totalTokens)
+        ? d.totalTokens
+        : 0,
+    latencyMs:
+      typeof d.latencyMs === 'number' && Number.isFinite(d.latencyMs) ? d.latencyMs : 0,
+    status: sanitizeAiUsageStatus(d.status),
+    httpStatus:
+      typeof d.httpStatus === 'number' && Number.isFinite(d.httpStatus)
+        ? d.httpStatus
+        : 200,
+    pacificDateKey:
+      typeof d.pacificDateKey === 'string' ? d.pacificDateKey : getFallbackPacificDateKey(),
+    occurredAtIso:
+      typeof d.occurredAtIso === 'string' ? d.occurredAtIso : new Date().toISOString(),
+  };
+}
+
+export function subscribeToAdminAiUsageLogs(
+  user: User,
+  onLogs: (logs: AiUsageLogRecord[]) => void,
+  onError: (err: Error) => void
+): () => void {
+  if (!isAdminUser(user) || !user.emailVerified) {
+    onLogs([]);
+    return () => {};
+  }
+
+  const q = query(
+    collection(db, 'aiUsageLogs'),
+    where('adminEmail', '==', ADMIN_EMAIL)
+  );
+
+  return onSnapshot(
+    q,
+    (snap) => {
+      const list: AiUsageLogRecord[] = [];
+      snap.forEach((docSnap) => {
+        list.push(mapAiUsageDoc(docSnap.id, docSnap.data() as Record<string, unknown>));
+      });
+      list.sort((a, b) => b.occurredAtIso.localeCompare(a.occurredAtIso));
+      onLogs(list);
+    },
+    (err) => {
+      try {
+        handleFirestoreError(err, OperationType.LIST, 'aiUsageLogs');
+      } catch (wrapped) {
+        onError(wrapped instanceof Error ? wrapped : new Error(String(wrapped)));
+      }
+    }
+  );
+}
+
+export async function fetchAdminAiUsageLogs(user: User): Promise<AiUsageLogRecord[]> {
+  if (!isAdminUser(user) || !user.emailVerified) return [];
+  const q = query(
+    collection(db, 'aiUsageLogs'),
+    where('adminEmail', '==', ADMIN_EMAIL)
+  );
+  try {
+    const snap = await getDocsFromServer(q);
+    const list: AiUsageLogRecord[] = [];
+    snap.forEach((docSnap) => {
+      list.push(mapAiUsageDoc(docSnap.id, docSnap.data() as Record<string, unknown>));
+    });
+    list.sort((a, b) => b.occurredAtIso.localeCompare(a.occurredAtIso));
+    return list;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, 'aiUsageLogs');
+  }
+}
+
+export async function deleteAiUsageLogByAdmin(logId: string): Promise<void> {
+  if (!isValidId(logId, 64)) return;
+  const path = `aiUsageLogs/${logId}`;
+  await enqueueByKey(path, async () => {
+    try {
+      await deleteDoc(doc(db, 'aiUsageLogs', logId));
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, path);
+    }
+  });
+}
+
+// ============================================================================
+// ADMIN-TYPED CUSTOM QUESTIONS (/customQuestions/{questionId})
+// ============================================================================
+
+export interface SaveCustomQuestionInput {
+  questionId?: string;
+  chapterId: string;
+  section: SectionType;
+  number: number;
+  prompt: string;
+  assertion?: string;
+  reason?: string;
+  options: string[];
+  correctIndex: number;
+  ncertRef?: string;
+  explanation?: string;
+}
+
+export async function saveCustomQuestionInCloud(
+  user: User,
+  input: SaveCustomQuestionInput
+): Promise<CustomQuestionRecord> {
+  const isVerifiedAdmin = await refreshAdminVerificationIfNeeded(user);
+  if (!isVerifiedAdmin) {
+    throw new Error(
+      'Your admin email (sahilmahmood109@gmail.com) is not verified yet on Firebase Auth. Please click "Send Verification Link" above (or sign in via "Continue with Google") to publish questions live.'
+    );
+  }
+
+  await ensureAdminRecordInCloud(user).catch(() => undefined);
+
+  const generatedId = `cq_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+  const rawQuestionId = (input.questionId || generatedId).replace(/[^a-zA-Z0-9_-]/g, '-');
+  const safeQuestionId = cleanStr(rawQuestionId, MAX_QUESTION_ID);
+  const safeChapterId = cleanStr(
+    input.chapterId.replace(/[^a-zA-Z0-9_-]/g, '-'),
+    MAX_CHAPTER_ID
+  );
+
+  if (
+    !isValidId(safeQuestionId, MAX_QUESTION_ID) ||
+    !isValidId(safeChapterId, MAX_CHAPTER_ID)
+  ) {
+    throw new Error('Invalid question or chapter identifier.');
+  }
+
+  const safeSection = sanitizeSection(input.section);
+  const safeNumber = clampInt(input.number || 1, 1, 10000);
+  const safeAssertion = cleanStr((input.assertion ?? '').trim(), MAX_ASSERTION_REASON);
+  const safeReason = cleanStr((input.reason ?? '').trim(), MAX_ASSERTION_REASON);
+
+  let safePrompt = cleanStr(input.prompt.trim(), MAX_QUESTION_PROMPT);
+  if (!safePrompt && safeSection === 'ar' && (safeAssertion || safeReason)) {
+    safePrompt = cleanStr(
+      `Assertion (A): ${safeAssertion}\nReason (R): ${safeReason}`,
+      MAX_QUESTION_PROMPT
+    );
+  }
+  if (!safePrompt) {
+    throw new Error('Question statement cannot be empty.');
+  }
+
+  const sanitizedOptions = (input.options || [])
+    .slice(0, 4)
+    .map((o, idx) => cleanStr(String(o ?? '').trim(), MAX_OPTION_TEXT) || `Option ${idx + 1}`);
+  if (sanitizedOptions.length < 2) {
+    throw new Error('A question must have between 2 and 4 options.');
+  }
+
+  const safeCorrectIndex = clampInt(
+    input.correctIndex,
+    0,
+    sanitizedOptions.length - 1
+  );
+  const safeNcertRef = cleanStr((input.ncertRef ?? '').trim(), MAX_NCERT_REF);
+  const safeExplanation = cleanStr(
+    (input.explanation ?? '').trim(),
+    MAX_EXPLANATION
+  );
+  const nowIso = cleanStr(new Date().toISOString(), MAX_ISO);
+
+  const path = `customQuestions/${safeQuestionId}`;
+  const ref = doc(db, 'customQuestions', safeQuestionId);
+
+  let finalCreatedAtIso = nowIso;
+
+  await enqueueByKey(path, async () => {
+    let op = OperationType.GET;
+    try {
+      await runTransactionWithRetry(async (tx) => {
+        op = OperationType.GET;
+        const snap = await tx.get(ref);
+        if (snap.exists()) {
+          const existingData = snap.data();
+          const existingCreatedAt = existingData?.createdAt ?? serverTimestamp();
+          finalCreatedAtIso = cleanStr(
+            typeof existingData?.createdAtIso === 'string' && existingData.createdAtIso
+              ? existingData.createdAtIso
+              : nowIso,
+            MAX_ISO
+          );
+          op = OperationType.UPDATE;
+          tx.set(ref, {
+            questionId: safeQuestionId,
+            chapterId: safeChapterId,
+            section: safeSection,
+            number: safeNumber,
+            prompt: safePrompt,
+            assertion: safeAssertion,
+            reason: safeReason,
+            options: sanitizedOptions,
+            correctIndex: safeCorrectIndex,
+            ncertRef: safeNcertRef,
+            explanation: safeExplanation,
+            status: 'published',
+            updatedByUid: user.uid,
+            createdAtIso: finalCreatedAtIso,
+            updatedAtIso: nowIso,
+            createdAt: existingCreatedAt,
+            updatedAt: serverTimestamp(),
+          });
+        } else {
+          op = OperationType.CREATE;
+          tx.set(ref, {
+            questionId: safeQuestionId,
+            chapterId: safeChapterId,
+            section: safeSection,
+            number: safeNumber,
+            prompt: safePrompt,
+            assertion: safeAssertion,
+            reason: safeReason,
+            options: sanitizedOptions,
+            correctIndex: safeCorrectIndex,
+            ncertRef: safeNcertRef,
+            explanation: safeExplanation,
+            status: 'published',
+            updatedByUid: user.uid,
+            createdAtIso: nowIso,
+            updatedAtIso: nowIso,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        }
+      });
+    } catch (error) {
+      handleFirestoreError(error, op, path);
+    }
+  });
+
+  return {
+    questionId: safeQuestionId,
+    chapterId: safeChapterId,
+    section: safeSection,
+    number: safeNumber,
+    prompt: safePrompt,
+    assertion: safeAssertion,
+    reason: safeReason,
+    options: sanitizedOptions,
+    correctIndex: safeCorrectIndex,
+    ncertRef: safeNcertRef,
+    explanation: safeExplanation,
+    status: 'published',
+    updatedByUid: user.uid,
+    createdAtIso: finalCreatedAtIso,
+    updatedAtIso: nowIso,
+  };
+}
+
+export async function deleteCustomQuestionInCloud(
+  user: User,
+  questionId: string
+): Promise<void> {
+  const isVerifiedAdmin = await refreshAdminVerificationIfNeeded(user);
+  if (!isVerifiedAdmin) {
+    throw new Error(
+      'Your admin email (sahilmahmood109@gmail.com) must be verified to delete custom questions.'
+    );
+  }
+  const safeQuestionId = cleanStr(
+    questionId.replace(/[^a-zA-Z0-9_-]/g, '-'),
+    MAX_QUESTION_ID
+  );
+  if (!isValidId(safeQuestionId, MAX_QUESTION_ID)) return;
+
+  const path = `customQuestions/${safeQuestionId}`;
+  const ref = doc(db, 'customQuestions', safeQuestionId);
+
+  await enqueueByKey(path, async () => {
+    try {
+      await deleteDoc(ref);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, path);
+    }
+  });
+}
+
+export function subscribeToCustomQuestions(
+  onQuestions: (records: CustomQuestionRecord[]) => void,
+  onError: (err: Error) => void
+): () => void {
+  const colPath = 'customQuestions';
+  const q = query(
+    collection(db, 'customQuestions'),
+    where('status', '==', 'published')
+  );
+
+  return onSnapshot(
+    q,
+    (snap) => {
+      const list: CustomQuestionRecord[] = [];
+      snap.forEach((docSnap) => {
+        const d = docSnap.data();
+        const qId = String(d.questionId || docSnap.id);
+        const rawOptions = Array.isArray(d.options)
+          ? d.options.map((x: unknown) => String(x ?? ''))
+          : [];
+        if (qId && rawOptions.length >= 2) {
+          list.push({
+            questionId: qId,
+            chapterId: String(d.chapterId || ''),
+            section: sanitizeSection(d.section),
+            number: clampInt(Number(d.number) || 1, 1, 10000),
+            prompt: String(d.prompt || ''),
+            assertion: String(d.assertion || ''),
+            reason: String(d.reason || ''),
+            options: rawOptions,
+            correctIndex:
+              typeof d.correctIndex === 'number'
+                ? clampInt(d.correctIndex, 0, rawOptions.length - 1)
+                : 0,
+            ncertRef: String(d.ncertRef || ''),
+            explanation: String(d.explanation || ''),
+            status: 'published',
+            updatedByUid: String(d.updatedByUid || ''),
+            createdAtIso: String(d.createdAtIso || d.updatedAtIso || ''),
+            updatedAtIso: String(d.updatedAtIso || ''),
+          });
+        }
+      });
+      list.sort((a, b) => (b.createdAtIso || '').localeCompare(a.createdAtIso || ''));
+      onQuestions(list);
+    },
+    (err) => {
+      try {
+        handleFirestoreError(err, OperationType.LIST, colPath);
+      } catch (wrapped) {
+        onError(wrapped instanceof Error ? wrapped : new Error(String(wrapped)));
+      }
+    }
+  );
+}
+

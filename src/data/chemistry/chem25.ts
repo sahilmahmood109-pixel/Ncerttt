@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { chem25Pyqs } from '../pyq/chem25Pyq';
 
 const ID = 'chem-ch25';
 
@@ -10,7 +11,7 @@ export const chem25: ChapterMeta = {
   shortTitle: 'Alcohols & Phenols',
   classLevel: 'Class XII',
   subject: 'chemistry',
-  maxMarks: 200,
+  maxMarks: 512,
   questions: [
     // SECTION-I: NCERT Liners (1-30)
     tf(ID, 1, 'In allylic alcohols, the –OH group is attached to a sp³ hybridised carbon adjacent to the carbon–carbon double bond.', true, 'NCERT-XII, Pg. 324'),
@@ -172,5 +173,8 @@ export const chem25: ChapterMeta = {
       2,
       'Sodium tert-butoxide ((CH₃)₃CO⁻Na⁺) undergoes smooth SN2 Williamson synthesis with primary halide CH₃–Br to give tert-butyl methyl ether, (CH₃)₃C–O–CH₃.'
     ),
+
+    // SECTION-IV: NEET PYQs (1988–2026)
+    ...chem25Pyqs,
   ],
 };
