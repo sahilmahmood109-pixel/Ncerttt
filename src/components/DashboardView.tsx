@@ -8,6 +8,7 @@ import {
   CalendarDays,
   CheckCircle2,
   Clock,
+  Eye,
   FileCheck2,
   FileText,
   Flame,
@@ -25,6 +26,7 @@ import {
   CHAPTERS,
   CHAPTER_BY_ID,
   CHEMISTRY_CHAPTERS,
+  PHYSICS_CHAPTERS,
   ZOOLOGY_CHAPTERS,
 } from '../data';
 import {
@@ -64,6 +66,7 @@ interface DashboardViewProps {
       | 'chapters'
       | 'notes'
       | 'revision'
+      | 'tap-reveal'
       | 'analysis'
       | 'pyq'
       | 'builder'
@@ -275,7 +278,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            NCERT Zoology, Botany &amp; Chemistry · {CHAPTERS.length} Chapters · {stats.totalQuestions.toLocaleString()} Questions
+            NCERT Zoology, Botany, Chemistry &amp; Physics · {CHAPTERS.length} Chapters · {stats.totalQuestions.toLocaleString()} Questions
           </p>
           <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
             Performance Overview
@@ -299,6 +302,13 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           >
             <Zap className="w-4 h-4 text-amber-500" />
             <span>Flashcards &amp; Blitz</span>
+          </button>
+          <button
+            onClick={() => onOpenView('tap-reveal')}
+            className="px-3.5 py-2 text-sm font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer"
+          >
+            <Eye className="w-4 h-4 text-emerald-500" />
+            <span>Tap to Reveal</span>
           </button>
           <button
             onClick={() => onOpenView('notes')}
@@ -671,17 +681,18 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
               Chapterwise Mastery Matrix
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-              {ZOOLOGY_CHAPTERS.length} Zoology, {BOTANY_CHAPTERS.length} Botany &amp; {CHEMISTRY_CHAPTERS.length} Chemistry active chapters · Deleted NEET syllabus chapters excluded
+              {ZOOLOGY_CHAPTERS.length} Zoology, {BOTANY_CHAPTERS.length} Botany, {CHEMISTRY_CHAPTERS.length} Chemistry &amp; {PHYSICS_CHAPTERS.length} Physics active chapters
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-            <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+            <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
               {(
                 [
                   ['all', 'All'],
                   ['zoology', 'Zoology'],
                   ['botany', 'Botany'],
                   ['chemistry', 'Chemistry'],
+                  ['physics', 'Physics'],
                 ] as const
               ).map(([subj, label]) => {
                 const active = subjectFilter === subj;

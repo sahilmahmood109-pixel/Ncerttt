@@ -4,8 +4,12 @@ import {
   MistakeEntry,
   Question,
   QuestionAttempt,
+  QuestionWhiteboard,
   SectionType,
   UserProgressState,
+  WhiteboardBackground,
+  WhiteboardStroke,
+  WhiteboardTool,
 } from '../types/ncert';
 
 const STORAGE_KEY = 'know-your-ncert-progress-v1';
@@ -38,6 +42,7 @@ export const EMPTY_PROGRESS: UserProgressState = {
   bookmarks: [],
   mistakes: {},
   notes: {},
+  whiteboards: {},
   sessions: [],
   dailyActivity: {},
   flashcardStatuses: {},
@@ -208,6 +213,101 @@ function sanitizeAiMistakeNotes(raw: unknown): AiMistakeNote[] {
   return valid.sort((a, b) => b.generatedAtIso.localeCompare(a.generatedAtIso));
 }
 
+const VALID_WB_BGS = new Set<WhiteboardBackground>(['plain', 'ruled', 'grid', 'dots', 'dark']);
+const VALID_WB_TOOLS = new Set<WhiteboardTool>([
+  'pen',
+  'highlighter',
+  'eraser',
+  'line',
+  'arrow',
+  'rect',
+  'circle',
+]);
+
+export function sanitizeWhiteboard(raw: unknown): QuestionWhiteboard | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const obj = raw as Partial<QuestionWhiteboard>;
+  const bg: WhiteboardBackground =
+    typeof obj.bg === 'string' && VALID_WB_BGS.has(obj.bg as WhiteboardBackground)
+      ? (obj.bg as WhiteboardBackground)
+      : 'plain';
+  const rawStrokes = Array.isArray(obj.strokes) ? obj.strokes : [];
+  const strokes: WhiteboardStroke[] = [];
+  for (const s of rawStrokes.slice(0, 1500)) {
+    if (!s || typeof s !== 'object') continue;
+    const st = s as Partial<WhiteboardStroke>;
+    if (typeof st.tool !== 'string' || !VALID_WB_TOOLS.has(st.tool as WhiteboardTool)) continue;
+    if (!Array.isArray(st.pts) || st.pts.length < 2) continue;
+    const pts: number[] = [];
+    for (const v of st.pts.slice(0, 2000)) {
+      if (typeof v === 'number' && Number.isFinite(v)) {
+        pts.push(Math.max(0, Math.min(1000, Math.round(v))));
+      }
+    }
+    if (pts.length < 2) continue;
+    if (pts.length % 2 !== 0) pts.pop();
+    const color =
+      typeof st.color === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(st.color)
+        ? st.color
+        : '#18181B';
+    const size =
+      typeof st.size === 'number' && Number.isFinite(st.size)
+        ? Math.max(1, Math.min(48, Math.round(st.size * 10) / 10))
+        : 3;
+    const stroke: WhiteboardStroke = {
+      tool: st.tool as WhiteboardTool,
+      color,
+      size,
+      pts,
+    };
+    if (
+      typeof st.opacity === 'number' &&
+      Number.isFinite(st.opacity) &&
+      st.opacity > 0 &&
+      st.opacity < 1
+    ) {
+      stroke.opacity = Math.round(st.opacity * 100) / 100;
+    }
+    strokes.push(stroke);
+  }
+  if (strokes.length === 0) return null;
+  return {
+    bg,
+    strokes,
+    updatedAt:
+      typeof obj.updatedAt === 'string' && obj.updatedAt.length > 0
+        ? obj.updatedAt.slice(0, 40)
+        : new Date().toISOString(),
+  };
+}
+
+function sanitizeWhiteboards(raw: unknown): Record<string, QuestionWhiteboard> {
+  if (!raw || typeof raw !== 'object') return {};
+  const result: Record<string, QuestionWhiteboard> = {};
+  for (const [qId, val] of Object.entries(raw as Record<string, unknown>)) {
+    if (!qId) continue;
+    const clean = sanitizeWhiteboard(val);
+    if (clean) {
+      result[qId] = clean;
+    }
+  }
+  return result;
+}
+
+export function hasQuestionNoteOrWhiteboard(
+  progress: UserProgressState,
+  questionId: string
+): boolean {
+  const textNote = (
+    progress.notes[questionId] ??
+    progress.mistakes[questionId]?.note ??
+    ''
+  ).trim();
+  if (textNote.length > 0) return true;
+  const wb = progress.whiteboards?.[questionId];
+  return Boolean(wb && wb.strokes.length > 0);
+}
+
 export function getTodayKey(): string {
   const now = new Date();
   const y = now.getFullYear();
@@ -244,6 +344,7 @@ export function loadProgress(): UserProgressState {
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
       mistakes: parsed.mistakes ?? {},
       notes: parsed.notes ?? {},
+      whiteboards: sanitizeWhiteboards(parsed.whiteboards),
       sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
       dailyActivity: parsed.dailyActivity ?? {},
       flashcardStatuses: mergedStatuses,
@@ -308,6 +409,7 @@ export function loadUserBackup(uid: string): UserProgressState {
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
       mistakes: parsed.mistakes ?? {},
       notes: parsed.notes ?? {},
+      whiteboards: sanitizeWhiteboards(parsed.whiteboards),
       sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
       dailyActivity: parsed.dailyActivity ?? {},
       flashcardStatuses: sanitizeFlashcardStatuses(parsed.flashcardStatuses),

@@ -14,15 +14,15 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '22'
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '21'
@@ -53,7 +53,7 @@ jobs:
         run: node scripts/configure-android.mjs
 
       - name: Cache Android debug keystore (keeps SHA-1 consistent across builds)
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.android/debug.keystore
           key: know-your-ncert-debug-keystore-v1
@@ -93,7 +93,7 @@ jobs:
           cp android/app/build/outputs/apk/debug/app-debug.apk "release-apk/Know-Your-NCERT-v${{ github.run_number }}.apk"
 
       - name: Upload Know Your NCERT APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: Know-Your-NCERT-APK-v${{ github.run_number }}
           path: release-apk/Know-Your-NCERT-v${{ github.run_number }}.apk

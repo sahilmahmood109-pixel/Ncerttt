@@ -24,6 +24,7 @@ import {
 import { ALL_QUESTIONS, CHAPTER_BY_ID, QUESTION_BY_ID } from '../data';
 import {
   Question,
+  QuestionWhiteboard,
   SECTION_LABELS,
   SECTION_SHORT_LABELS,
   SUBJECT_LABELS,
@@ -47,8 +48,13 @@ import {
   MOTION_EASE,
 } from './MotionPrimitives';
 import { QuestionDiagram } from './QuestionDiagram';
+import {
+  NEON_NOTE_BUTTON_ACTIVE_CLASS,
+  NEON_NOTE_DOT_CLASS,
+  QuestionNoteStudio,
+} from './QuestionNoteStudio';
 import { SahilAiDoubtBox } from './SahilAiDoubtBox';
-import { TextbookText } from './TextbookText';
+import { TextbookText, stripTextbookMarkup } from './TextbookText';
 import {
   createInitialStreakState,
   evaluateStreakAnswer,
@@ -87,6 +93,7 @@ interface PracticeSessionViewProps {
   onToggleBookmark: (questionId: string) => void;
   onToggleMistake: (questionId: string) => void;
   onUpdateNote: (questionId: string, note: string) => void;
+  onUpdateWhiteboard: (questionId: string, whiteboard: QuestionWhiteboard | null) => void;
   onSaveSession: (session: StudySession) => void;
   onSwitchMode: (mode: 'study' | 'test') => void;
   onReportQuestion?: (question: Question) => void;
@@ -121,6 +128,7 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
   onToggleBookmark,
   onToggleMistake,
   onUpdateNote,
+  onUpdateWhiteboard,
   onSaveSession,
   onSwitchMode,
   onReportQuestion,
@@ -453,6 +461,14 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
   const currentNote = currentQuestion
     ? progress.notes[currentQuestion.id] ?? mistakeEntry?.note ?? ''
     : '';
+  const currentWhiteboard = currentQuestion
+    ? progress.whiteboards?.[currentQuestion.id] ?? null
+    : null;
+  const hasSavedTextNote = currentNote.trim().length > 0;
+  const hasSavedWhiteboard = Boolean(
+    currentWhiteboard && currentWhiteboard.strokes.length > 0
+  );
+  const hasSavedNoteOrBoard = hasSavedTextNote || hasSavedWhiteboard;
 
   // Active answer for current question in Study mode (prefers current-session selection, falls back to prior attempt unless cleared)
   const studySelectedIndex = currentQuestion
@@ -1586,16 +1602,30 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
               </motion.button>
 
               <button
+                type="button"
                 onClick={() => setShowNoteEditor((v) => !v)}
-                title="Personal Note"
-                className={`px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
-                  showNoteEditor || currentNote.trim().length > 0
+                title={
+                  hasSavedNoteOrBoard
+                    ? 'Personal Note & Whiteboard (Saved)'
+                    : 'Add Personal Note or Whiteboard Drawing'
+                }
+                className={`px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+                  hasSavedNoteOrBoard
+                    ? NEON_NOTE_BUTTON_ACTIVE_CLASS
+                    : showNoteEditor
                     ? 'border-zinc-400 dark:border-zinc-600 text-zinc-900 dark:text-zinc-100 bg-zinc-50 dark:bg-zinc-800/70'
                     : 'border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
               >
                 <StickyNote className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Note</span>
+                <span className="hidden sm:inline">
+                  {hasSavedWhiteboard && hasSavedTextNote
+                    ? 'Note + Board'
+                    : hasSavedWhiteboard
+                    ? 'Whiteboard'
+                    : 'Note'}
+                </span>
+                {hasSavedNoteOrBoard && <span className={NEON_NOTE_DOT_CLASS} />}
               </button>
 
               {onReportQuestion && (
@@ -1661,7 +1691,8 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
           {/* Answer Options */}
           <div
             className={
-              currentQuestion.section === 'liners'
+              currentQuestion.section === 'liners' ||
+              currentQuestion.options.every((o) => o.includes('[[IMG:'))
                 ? 'grid grid-cols-1 sm:grid-cols-2 gap-3'
                 : 'space-y-2.5'
             }
@@ -1862,7 +1893,7 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
             )}
           </AnimatePresence>
 
-          {/* Collapsible Personal Note Box */}
+          {/* Collapsible Personal Note & Whiteboard Studio */}
           <AnimatePresence initial={false}>
             {showNoteEditor && (
               <motion.div
@@ -1872,26 +1903,19 @@ export const PracticeSessionView: React.FC<PracticeSessionViewProps> = ({
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 className="overflow-hidden"
               >
-                <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#18181C] space-y-2">
-                  <div className="flex items-center justify-between">
-                    <label className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                      Personal Note (saved automatically to Mistake Notebook &amp; Bookmarks)
-                    </label>
-                    <button
-                      onClick={() => setShowNoteEditor(false)}
-                      className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
-                    >
-                      Done
-                    </button>
-                  </div>
-                  <textarea
-                    value={currentNote}
-                    onChange={(e) => onUpdateNote(currentQuestion.id, e.target.value)}
-                    rows={3}
-                    placeholder="Write an NCERT line reference, mnemonic, or why you missed this question..."
-                    className="w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#131316] p-3 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-500 resize-y"
-                  />
-                </div>
+                <QuestionNoteStudio
+                  questionId={currentQuestion.id}
+                  noteValue={currentNote}
+                  whiteboard={currentWhiteboard}
+                  questionSummary={stripTextbookMarkup(
+                    currentQuestion.section === 'ar' && currentQuestion.assertion
+                      ? `A: ${currentQuestion.assertion} | R: ${currentQuestion.reason ?? ''}`
+                      : currentQuestion.prompt
+                  )}
+                  onUpdateNote={onUpdateNote}
+                  onUpdateWhiteboard={onUpdateWhiteboard}
+                  onDone={() => setShowNoteEditor(false)}
+                />
               </motion.div>
             )}
           </AnimatePresence>

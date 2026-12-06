@@ -1,5 +1,5 @@
-import { Capacitor } from '@capacitor/core';
-import { jsPDF } from 'jspdf';
+import { Capacitor } from './capacitorBridge';
+import { loadJsPdf } from './jspdfLoader';
 import { CHAPTER_BY_ID } from '../data';
 import {
   Question,
@@ -136,6 +136,7 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
     includeExplanations,
   } = options;
 
+  const jsPDF = await loadJsPdf();
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',

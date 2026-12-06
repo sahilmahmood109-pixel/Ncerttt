@@ -57,6 +57,19 @@ import { chem27 } from './chemistry/chem27';
 import { chem28 } from './chemistry/chem28';
 import { chem29 } from './chemistry/chem29';
 
+import { phy01 } from './physics/phy01';
+import { phy02 } from './physics/phy02';
+import { phy03 } from './physics/phy03';
+import { phy04 } from './physics/phy04';
+import { phy05 } from './physics/phy05';
+import { phy06 } from './physics/phy06';
+import { phy07 } from './physics/phy07';
+import { phy08 } from './physics/phy08';
+import { phy09 } from './physics/phy09';
+import { phy10 } from './physics/phy10';
+import { phy11 } from './physics/phy11';
+import { phy12 } from './physics/phy12';
+
 /**
  * Active NCERT Zoology chapters (16 chapters; Chapters 4, 11, and 16 intentionally skipped).
  */
@@ -134,12 +147,25 @@ export const CHEMISTRY_CHAPTERS: ChapterMeta[] = [
 ].map((ch) => ({ ...ch, subject: 'chemistry' as const }));
 
 /**
- * Physics chapters array (ready for upcoming Physics PYQ & chapterwise uploads).
+ * Active NCERT Physics Class XI chapters (12 chapters · 1,036 NEET PYQs, 1988–2026).
  */
-export const PHYSICS_CHAPTERS: ChapterMeta[] = [];
+export const PHYSICS_CHAPTERS: ChapterMeta[] = [
+  phy01,
+  phy02,
+  phy03,
+  phy04,
+  phy05,
+  phy06,
+  phy07,
+  phy08,
+  phy09,
+  phy10,
+  phy11,
+  phy12,
+].map((ch) => ({ ...ch, subject: 'physics' as const }));
 
 /**
- * Combined multi-subject chapterwise NCERT dataset (55 active chapters).
+ * Combined multi-subject chapterwise NCERT dataset (67 active chapters).
  */
 export const CHAPTERS: ChapterMeta[] = [
   ...ZOOLOGY_CHAPTERS,

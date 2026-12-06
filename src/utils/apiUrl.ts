@@ -1,4 +1,4 @@
-import { Capacitor, CapacitorHttp } from '@capacitor/core';
+import { Capacitor, CapacitorHttp } from './capacitorBridge';
 
 const DEFAULT_FALLBACK_ORIGIN =
   'https://ais-pre-5ai3nvaqbznc3vxciz7b23-709727898171.asia-southeast1.run.app';

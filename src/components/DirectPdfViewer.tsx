@@ -149,13 +149,10 @@ export const DirectPdfViewer: React.FC<DirectPdfViewerProps> = ({
       setLoadingDoc(true);
       setRenderError(null);
       try {
-        const [pdfjsLib, workerUrlMod] = await Promise.all([
-          import('pdfjs-dist'),
-          import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
-        ]);
+        const { loadPdfjs } = await import('../utils/pdfjsLoader');
+        const pdfjsLib = await loadPdfjs();
         if (cancelled) return;
 
-        pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrlMod.default;
         const arrayBuf = await blob.arrayBuffer();
         if (cancelled) return;
 

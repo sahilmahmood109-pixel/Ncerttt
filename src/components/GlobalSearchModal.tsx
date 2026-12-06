@@ -26,7 +26,7 @@ import {
   mergeWithBuiltInShortNotePdfs,
 } from '../utils/shortNotePdfs';
 import { MOTION_EASE } from './MotionPrimitives';
-import { stripTextbookMarkup } from './TextbookText';
+import { TextbookText, stripTextbookMarkup, truncateTextbookText } from './TextbookText';
 
 type SearchCategory = 'all' | 'chapters' | 'questions' | 'flashcards' | 'notes';
 
@@ -60,10 +60,10 @@ interface GlobalSearchModalProps {
 }
 
 const QUICK_SEARCH_SUGGESTIONS = [
-  'NEET 2024',
+  'NEET 2026',
+  'Rotational Motion',
   'Molality',
   'Animal Kingdom',
-  'Enzymes',
   'Thermodynamics',
   'Cell Cycle',
 ];
@@ -163,10 +163,10 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           cardMatches.push({
             id: `fc:${card.id}`,
             category: 'flashcards',
-            title: stripTextbookMarkup(card.frontPrompt).slice(0, 120),
+            title: truncateTextbookText(card.frontPrompt, 120),
             subtitle: card.formulaOrEquation
-              ? `Formula: ${stripTextbookMarkup(card.formulaOrEquation)}`
-              : stripTextbookMarkup(card.backAnswer).slice(0, 120),
+              ? `Formula: ${truncateTextbookText(card.formulaOrEquation, 110)}`
+              : truncateTextbookText(card.backAnswer, 120),
             meta: `${subjectLabel} · ${card.category} · ${card.ncertRef}`,
             score: fullScore,
             onSelect: () => {
@@ -225,16 +225,16 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
         }
         if (sc > 0) {
           if (q.section === 'pyq') sc += 2;
-          const displayPrompt =
+          const rawDisplayPrompt =
             q.section === 'ar' && (q.assertion || q.reason)
-              ? `Assertion: ${stripTextbookMarkup(q.assertion ?? '')}`
-              : cleanPrompt;
-          const correctOpt = stripTextbookMarkup(q.options[q.correctIndex] ?? '');
+              ? `Assertion: ${q.assertion ?? ''}`
+              : q.prompt;
+          const rawCorrectOpt = q.options[q.correctIndex] ?? '';
           qMatches.push({
             id: `q:${q.id}`,
             category: 'questions',
-            title: displayPrompt.slice(0, 140),
-            subtitle: `Ans: ${correctOpt}${q.ncertRef ? ` · ${q.ncertRef}` : ''}`,
+            title: truncateTextbookText(rawDisplayPrompt, 140),
+            subtitle: `Ans: ${truncateTextbookText(rawCorrectOpt, 95)}${q.ncertRef ? ` · ${q.ncertRef}` : ''}`,
             meta: `${subjectLabel} · ${ch?.shortTitle ?? 'NCERT'} · ${SECTION_SHORT_LABELS[q.section]} · Q.${q.number}`,
             score: sc,
             onSelect: () => {
@@ -471,10 +471,10 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                             {item.meta}
                           </div>
                           <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 line-clamp-2">
-                            {item.title}
+                            <TextbookText text={item.title} inline />
                           </div>
                           <div className="text-xs text-zinc-500 dark:text-zinc-400 truncate">
-                            {item.subtitle}
+                            <TextbookText text={item.subtitle} inline />
                           </div>
                         </div>
                       </div>

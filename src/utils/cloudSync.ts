@@ -23,6 +23,9 @@ import {
   db,
   handleFirestoreError,
   isContentionError,
+  isFirestoreWriteQuotaExhausted,
+  isQuotaExceededError,
+  markFirestoreWriteQuotaExhausted,
 } from '../firebase';
 import {
   ADMIN_EMAIL,
@@ -43,11 +46,17 @@ import {
   QuestionOverride,
   QuestionReport,
   QuestionReportStatus,
+  QuestionWhiteboard,
   SectionType,
   StudySession,
   UserProgressState,
   UserSignupRecord,
 } from '../types/ncert';
+import {
+  PersistedChapterPdfMasks,
+  sanitizeChapterPdfMasks,
+} from '../data/biologyPdfChapters';
+import { sanitizeWhiteboard } from './storage';
 
 // Volumetric & format constraints synchronized verbatim with firebase-blueprint.json & firestore.rules
 const MAX_DISPLAY_NAME = 120;
@@ -68,6 +77,9 @@ const inFlightProfilePromises = new Map<string, Promise<void>>();
 // Tracks UIDs whose /userSignups/{uid} directory record has been confirmed on Firestore
 const confirmedSignupUids = new Set<string>();
 const inFlightSignupPromises = new Map<string, Promise<void>>();
+
+// Tracks verified admin UIDs confirmed in /admins/{uid} (prevents repeated write transactions)
+const confirmedAdminUids = new Set<string>();
 
 // Concurrency limiter (caps simultaneous Firestore writes so speed-drilling never floods mobile connections)
 const MAX_CONCURRENT_WRITES = 4;
@@ -92,8 +104,16 @@ async function runWithConcurrency<T>(fn: () => Promise<T>): Promise<T> {
 const docKeyQueues = new Map<string, Promise<void>>();
 
 function enqueueByKey<T>(key: string, fn: () => Promise<T>): Promise<T> {
+  if (isFirestoreWriteQuotaExhausted()) {
+    return Promise.resolve(undefined as T);
+  }
   const prev = docKeyQueues.get(key) ?? Promise.resolve();
-  const nextPromise = prev.then(() => runWithConcurrency(fn));
+  const nextPromise = prev.then(() => {
+    if (isFirestoreWriteQuotaExhausted()) {
+      return undefined as T;
+    }
+    return runWithConcurrency(fn);
+  });
   const settled = nextPromise.then(
     () => undefined,
     () => undefined
@@ -111,11 +131,17 @@ async function runTransactionWithRetry(
   fn: (tx: Transaction) => Promise<void>,
   maxAttempts = 3
 ): Promise<void> {
+  if (isFirestoreWriteQuotaExhausted()) return;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       await runTransaction(db, fn);
       return;
     } catch (error) {
+      if (isQuotaExceededError(error)) {
+        markFirestoreWriteQuotaExhausted(true);
+        clearPendingCloudBuffers();
+        throw error;
+      }
       if (isContentionError(error) && attempt < maxAttempts) {
         const delayMs = 120 * attempt + Math.floor(Math.random() * 100);
         await new Promise((r) => window.setTimeout(r, delayMs));
@@ -477,17 +503,17 @@ export async function syncUserSignupDirectoryRecord(
         }
 
         let docExists = false;
+        let existingData: Record<string, unknown> | null = null;
         try {
           op = OperationType.GET;
-          const snap = await getDocFromServer(ref);
+          const snap = await getDoc(ref);
           docExists = snap.exists();
-        } catch {
-          try {
-            const cachedSnap = await getDoc(ref);
-            docExists = cachedSnap.exists();
-          } catch {
-            docExists = false;
+          existingData = docExists ? (snap.data() as Record<string, unknown>) : null;
+        } catch (readErr) {
+          if (isQuotaExceededError(readErr)) {
+            throw readErr;
           }
+          docExists = false;
         }
 
         if (!docExists) {
@@ -495,6 +521,7 @@ export async function syncUserSignupDirectoryRecord(
             op = OperationType.CREATE;
             await setDoc(ref, createPayload);
           } catch (createErr) {
+            if (isQuotaExceededError(createErr)) throw createErr;
             // If the doc already exists on the server, allow create does not apply; retry as updateDoc
             op = OperationType.UPDATE;
             try {
@@ -504,23 +531,40 @@ export async function syncUserSignupDirectoryRecord(
             }
           }
         } else {
-          try {
-            op = OperationType.UPDATE;
-            await updateDoc(ref, updatePayload);
-          } catch (updateErr) {
-            const code = String((updateErr as { code?: string })?.code ?? '').toLowerCase();
-            const msg = (
-              updateErr instanceof Error ? updateErr.message : String(updateErr)
-            ).toLowerCase();
-            if (
-              code === 'not-found' ||
-              msg.includes('no document to update') ||
-              msg.includes('not-found')
-            ) {
-              op = OperationType.CREATE;
-              await setDoc(ref, createPayload);
-            } else {
-              throw updateErr;
+          // Skip no-op updateDoc when profile fields match and lastSeenAt was updated within 12 hours
+          const prevLastSeenMs =
+            typeof existingData?.lastSeenAt === 'string'
+              ? Date.parse(existingData.lastSeenAt)
+              : 0;
+          const isRecentSeen = Number.isFinite(prevLastSeenMs) && Date.now() - prevLastSeenMs < 12 * 60 * 60 * 1000;
+          const unchanged =
+            existingData &&
+            existingData.displayName === safeDisplayName &&
+            existingData.email === email &&
+            existingData.photoURL === photoURL &&
+            existingData.emailVerified === emailVerified &&
+            isRecentSeen;
+
+          if (!unchanged) {
+            try {
+              op = OperationType.UPDATE;
+              await updateDoc(ref, updatePayload);
+            } catch (updateErr) {
+              if (isQuotaExceededError(updateErr)) throw updateErr;
+              const code = String((updateErr as { code?: string })?.code ?? '').toLowerCase();
+              const msg = (
+                updateErr instanceof Error ? updateErr.message : String(updateErr)
+              ).toLowerCase();
+              if (
+                code === 'not-found' ||
+                msg.includes('no document to update') ||
+                msg.includes('not-found')
+              ) {
+                op = OperationType.CREATE;
+                await setDoc(ref, createPayload);
+              } else {
+                throw updateErr;
+              }
             }
           }
         }
@@ -529,6 +573,13 @@ export async function syncUserSignupDirectoryRecord(
         return;
       } catch (error) {
         lastError = error;
+        if (isQuotaExceededError(error)) {
+          // Trip circuit breaker & stop Firestore SDK write-stream backoff loops until midnight Pacific
+          markFirestoreWriteQuotaExhausted(true);
+          clearPendingCloudBuffers();
+          confirmedSignupUids.add(uid);
+          return;
+        }
         if (attempt < 4) {
           await new Promise((r) => window.setTimeout(r, 300 * attempt));
           continue;
@@ -611,17 +662,17 @@ export async function ensureUserProfile(
         await user.getIdToken(false).catch(() => undefined);
       }
       let docExists = false;
+      let existingProfile: Record<string, unknown> | null = null;
       try {
         op = OperationType.GET;
-        const snap = await getDocFromServer(ref);
+        const snap = await getDoc(ref);
         docExists = snap.exists();
-      } catch {
-        try {
-          const cachedSnap = await getDoc(ref);
-          docExists = cachedSnap.exists();
-        } catch {
-          docExists = false;
+        existingProfile = docExists ? (snap.data() as Record<string, unknown>) : null;
+      } catch (readErr) {
+        if (isQuotaExceededError(readErr)) {
+          throw readErr;
         }
+        docExists = false;
       }
 
       if (!docExists) {
@@ -629,6 +680,7 @@ export async function ensureUserProfile(
           op = OperationType.CREATE;
           await setDoc(ref, createProfilePayload);
         } catch (createErr) {
+          if (isQuotaExceededError(createErr)) throw createErr;
           op = OperationType.UPDATE;
           try {
             await updateDoc(ref, updateProfilePayload);
@@ -637,35 +689,52 @@ export async function ensureUserProfile(
           }
         }
       } else {
-        try {
-          op = OperationType.UPDATE;
-          await updateDoc(ref, updateProfilePayload);
-        } catch (updateErr) {
-          const code = String((updateErr as { code?: string })?.code ?? '').toLowerCase();
-          const msg = (
-            updateErr instanceof Error ? updateErr.message : String(updateErr)
-          ).toLowerCase();
-          if (
-            code === 'not-found' ||
-            msg.includes('no document to update') ||
-            msg.includes('not-found')
-          ) {
-            op = OperationType.CREATE;
-            await setDoc(ref, createProfilePayload);
-          } else {
-            throw updateErr;
+        // Skip no-op profile updateDoc when displayName & photoURL are already identical (saves daily write units!)
+        const profileUnchanged =
+          existingProfile &&
+          existingProfile.displayName === displayName &&
+          existingProfile.photoURL === photoURL;
+
+        if (!profileUnchanged) {
+          try {
+            op = OperationType.UPDATE;
+            await updateDoc(ref, updateProfilePayload);
+          } catch (updateErr) {
+            if (isQuotaExceededError(updateErr)) throw updateErr;
+            const code = String((updateErr as { code?: string })?.code ?? '').toLowerCase();
+            const msg = (
+              updateErr instanceof Error ? updateErr.message : String(updateErr)
+            ).toLowerCase();
+            if (
+              code === 'not-found' ||
+              msg.includes('no document to update') ||
+              msg.includes('not-found')
+            ) {
+              op = OperationType.CREATE;
+              await setDoc(ref, createProfilePayload);
+            } else {
+              throw updateErr;
+            }
           }
         }
       }
       confirmedProfileUids.add(uid);
     } catch (error) {
+      if (isQuotaExceededError(error)) {
+        markFirestoreWriteQuotaExhausted(true);
+        clearPendingCloudBuffers();
+        confirmedProfileUids.add(uid);
+        return;
+      }
       handleFirestoreError(error, op, path);
     }
   });
 
   // Also register/refresh basic sign-up entry in /userSignups/{uid} for the Admin User Directory
   await syncUserSignupDirectoryRecord(user, options).catch((err) => {
-    console.error('Could not sync /userSignups record:', err);
+    if (!isQuotaExceededError(err)) {
+      console.error('Could not sync /userSignups record:', err);
+    }
   });
 }
 
@@ -1069,6 +1138,182 @@ export async function upsertNoteInCloud(
       }
     });
   }
+}
+
+const MAX_WHITEBOARD_JSON_CHARS = 150000;
+
+export async function upsertWhiteboardInCloud(
+  uid: string,
+  questionId: string,
+  whiteboard: QuestionWhiteboard | null
+): Promise<void> {
+  if (!isValidId(questionId, MAX_QUESTION_ID)) return;
+  const path = `users/${uid}/whiteboards/${questionId}`;
+  const ref = doc(db, 'users', uid, 'whiteboards', questionId);
+
+  const cleaned = whiteboard ? sanitizeWhiteboard(whiteboard) : null;
+  if (!cleaned || cleaned.strokes.length === 0) {
+    return enqueueByKey(path, async () => {
+      try {
+        await deleteDoc(ref);
+      } catch (error) {
+        handleFirestoreError(error, OperationType.DELETE, path);
+      }
+    });
+  }
+
+  // Trim oldest strokes if serialized JSON ever exceeds the 150KB blueprint cap
+  const trimmedStrokes = [...cleaned.strokes];
+  let dataJson = JSON.stringify({
+    bg: cleaned.bg,
+    strokes: trimmedStrokes,
+    updatedAt: cleaned.updatedAt,
+  });
+  while (dataJson.length > MAX_WHITEBOARD_JSON_CHARS && trimmedStrokes.length > 1) {
+    trimmedStrokes.splice(0, Math.max(1, Math.floor(trimmedStrokes.length * 0.15)));
+    dataJson = JSON.stringify({
+      bg: cleaned.bg,
+      strokes: trimmedStrokes,
+      updatedAt: cleaned.updatedAt,
+    });
+  }
+  if (dataJson.length > MAX_WHITEBOARD_JSON_CHARS) {
+    return;
+  }
+
+  const strokeCount = clampInt(trimmedStrokes.length, 0, 2000);
+  const updatedAtIso = cleanStr(cleaned.updatedAt || new Date().toISOString(), MAX_ISO);
+
+  return enqueueByKey(path, async () => {
+    let op = OperationType.GET;
+    try {
+      await runTransactionWithRetry(async (tx) => {
+        op = OperationType.GET;
+        const snap = await tx.get(ref);
+        if (snap.exists()) {
+          op = OperationType.UPDATE;
+          tx.update(ref, {
+            dataJson,
+            strokeCount,
+            updatedAtIso,
+            updatedAt: serverTimestamp(),
+          });
+        } else {
+          op = OperationType.CREATE;
+          tx.set(ref, {
+            uid,
+            questionId,
+            dataJson,
+            strokeCount,
+            updatedAtIso,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        }
+      });
+    } catch (error) {
+      handleFirestoreError(error, op, path);
+    }
+  });
+}
+
+const MAX_PDF_MASKS_JSON_CHARS = 150000;
+
+export async function loadUserPdfMasksFromCloud(
+  uid: string,
+  chapterId: string
+): Promise<PersistedChapterPdfMasks | null> {
+  if (!isValidId(chapterId, 64)) return null;
+  const path = `users/${uid}/pdfMasks/${chapterId}`;
+  const ref = doc(db, 'users', uid, 'pdfMasks', chapterId);
+  try {
+    const snap = await getDoc(ref);
+    if (!snap.exists()) return null;
+    const raw = snap.data();
+    if (!raw || typeof raw.dataJson !== 'string') return null;
+    const parsed = JSON.parse(raw.dataJson);
+    return sanitizeChapterPdfMasks(chapterId, parsed);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.GET, path);
+    return null;
+  }
+}
+
+export async function upsertUserPdfMasksInCloud(
+  uid: string,
+  chapterId: string,
+  data: PersistedChapterPdfMasks
+): Promise<void> {
+  if (!isValidId(chapterId, 64)) return;
+  const path = `users/${uid}/pdfMasks/${chapterId}`;
+  const ref = doc(db, 'users', uid, 'pdfMasks', chapterId);
+
+  const cleaned = sanitizeChapterPdfMasks(chapterId, data);
+  const totalCount =
+    cleaned.userMasks.length +
+    cleaned.aiMasks.length +
+    cleaned.dismissedSeedIds.length +
+    cleaned.masteredIds.length;
+
+  if (totalCount === 0 && (!cleaned.aiReplacedPages || cleaned.aiReplacedPages.length === 0)) {
+    return enqueueByKey(path, async () => {
+      try {
+        await deleteDoc(ref);
+      } catch (error) {
+        handleFirestoreError(error, OperationType.DELETE, path);
+      }
+    });
+  }
+
+  let dataJson = JSON.stringify(cleaned);
+  if (dataJson.length > MAX_PDF_MASKS_JSON_CHARS) {
+    const trimmed = {
+      ...cleaned,
+      aiMasks: cleaned.aiMasks.slice(-200),
+      userMasks: cleaned.userMasks.slice(-200),
+    };
+    dataJson = JSON.stringify(trimmed);
+  }
+  if (dataJson.length > MAX_PDF_MASKS_JSON_CHARS) return;
+
+  const maskCount = clampInt(
+    cleaned.userMasks.length + cleaned.aiMasks.length,
+    0,
+    2000
+  );
+  const updatedAtIso = cleanStr(cleaned.updatedAt || new Date().toISOString(), MAX_ISO);
+
+  return enqueueByKey(path, async () => {
+    let op = OperationType.GET;
+    try {
+      await runTransactionWithRetry(async (tx) => {
+        op = OperationType.GET;
+        const snap = await tx.get(ref);
+        if (snap.exists()) {
+          op = OperationType.UPDATE;
+          tx.update(ref, {
+            dataJson,
+            maskCount,
+            updatedAtIso,
+            updatedAt: serverTimestamp(),
+          });
+        } else {
+          op = OperationType.CREATE;
+          tx.set(ref, {
+            uid,
+            chapterId,
+            dataJson,
+            maskCount,
+            updatedAtIso,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        }
+      });
+    } catch (error) {
+      handleFirestoreError(error, op, path);
+    }
+  });
 }
 
 export async function saveSessionInCloud(
@@ -1532,6 +1777,7 @@ export function hasAnyProgress(state: UserProgressState): boolean {
     state.bookmarks.length > 0 ||
     Object.keys(state.mistakes).length > 0 ||
     Object.keys(state.notes).length > 0 ||
+    Object.keys(state.whiteboards ?? {}).length > 0 ||
     state.sessions.length > 0 ||
     Object.keys(state.dailyActivity).length > 0 ||
     Object.keys(state.flashcardStatuses ?? {}).length > 0 ||
@@ -1571,6 +1817,12 @@ export async function mergeProgressToCloud(
   for (const [qId, note] of Object.entries(localState.notes)) {
     if (note.trim().length > 0) {
       taskFactories.push(() => upsertNoteInCloud(uid, qId, note, false));
+    }
+  }
+
+  for (const [qId, wb] of Object.entries(localState.whiteboards ?? {})) {
+    if (wb && wb.strokes.length > 0) {
+      taskFactories.push(() => upsertWhiteboardInCloud(uid, qId, wb));
     }
   }
 
@@ -1642,6 +1894,7 @@ export async function resetCloudProgress(user: User): Promise<void> {
     'bookmarks',
     'mistakes',
     'notes',
+    'whiteboards',
     'sessions',
     'dailyActivity',
     'flashcards',
@@ -1688,6 +1941,7 @@ export function subscribeToUserProgress(
     bookmarks: [],
     mistakes: {},
     notes: {},
+    whiteboards: {},
     sessions: [],
     dailyActivity: {},
     flashcardStatuses: {},
@@ -1699,7 +1953,7 @@ export function subscribeToUserProgress(
   };
 
   let readyMask = 0;
-  const FULL_MASK = 0b1111111111; // 10 listeners
+  const FULL_MASK = 0b11111111111; // 11 listeners
 
   const emitIfReady = (bit: number) => {
     readyMask |= bit;
@@ -1709,6 +1963,7 @@ export function subscribeToUserProgress(
         bookmarks: [...state.bookmarks],
         mistakes: { ...state.mistakes },
         notes: { ...state.notes },
+        whiteboards: { ...(state.whiteboards ?? {}) },
         sessions: [...state.sessions].sort((a, b) =>
           a.timestamp.localeCompare(b.timestamp)
         ),
@@ -2000,6 +2255,33 @@ export function subscribeToUserProgress(
     )
   );
 
+  // 11. Question Whiteboards
+  unsubscribers.push(
+    onSnapshot(
+      query(collection(db, 'users', uid, 'whiteboards'), where('uid', '==', uid)),
+      (snap) => {
+        const next: Record<string, QuestionWhiteboard> = {};
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          if (typeof d.dataJson === 'string' && d.dataJson.length >= 2) {
+            try {
+              const parsed = JSON.parse(d.dataJson) as unknown;
+              const clean = sanitizeWhiteboard(parsed);
+              if (clean) {
+                next[docSnap.id] = clean;
+              }
+            } catch {
+              // Ignore malformed whiteboard JSON
+            }
+          }
+        });
+        state.whiteboards = next;
+        emitIfReady(1 << 10);
+      },
+      handleListenerError(`users/${uid}/whiteboards`, OperationType.LIST)
+    )
+  );
+
   return () => {
     for (const unsub of unsubscribers) {
       unsub();
@@ -2051,25 +2333,35 @@ function sanitizeReportStatus(val: unknown): QuestionReportStatus {
 export async function ensureAdminRecordInCloud(user: User): Promise<void> {
   if (!isAdminUser(user) || !user.emailVerified) return;
   const uid = user.uid;
+  if (confirmedAdminUids.has(uid)) return;
+
   const path = `admins/${uid}`;
   const ref = doc(db, 'admins', uid);
 
   return enqueueByKey(path, async () => {
+    if (confirmedAdminUids.has(uid)) return;
     let op = OperationType.GET;
     try {
-      await runTransactionWithRetry(async (tx) => {
-        op = OperationType.GET;
-        const snap = await tx.get(ref);
-        if (!snap.exists()) {
-          op = OperationType.CREATE;
-          tx.set(ref, {
-            uid,
-            email: ADMIN_EMAIL,
-            createdAt: serverTimestamp(),
-          });
-        }
+      // Read-only check first (0 write units!) — never start a write transaction when admin doc already exists
+      const snap = await getDoc(ref);
+      if (snap.exists()) {
+        confirmedAdminUids.add(uid);
+        return;
+      }
+      op = OperationType.CREATE;
+      await setDoc(ref, {
+        uid,
+        email: ADMIN_EMAIL,
+        createdAt: serverTimestamp(),
       });
+      confirmedAdminUids.add(uid);
     } catch (error) {
+      // Bootstrapped admin rules already authorize via verified JWT email; never crash startup on quota exhaustion
+      if (isQuotaExceededError(error)) {
+        markFirestoreWriteQuotaExhausted(true);
+        confirmedAdminUids.add(uid);
+        return;
+      }
       handleFirestoreError(error, op, path);
     }
   });
@@ -2788,7 +3080,9 @@ export async function recordAiUsageLogInCloud(
   user: User,
   input: RecordAiUsageLogInput
 ): Promise<void> {
+  if (isFirestoreWriteQuotaExhausted()) return;
   await ensureProfileReady(user);
+  if (isFirestoreWriteQuotaExhausted()) return;
   const rawId =
     input.id || `usage_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const safeId = cleanStr(rawId.replace(/[^a-zA-Z0-9_-]/g, '_'), 64);
@@ -2827,6 +3121,10 @@ export async function recordAiUsageLogInCloud(
     try {
       await setDoc(ref, payload);
     } catch (error) {
+      if (isQuotaExceededError(error)) {
+        markFirestoreWriteQuotaExhausted(true);
+        return;
+      }
       // Usage telemetry is best-effort and should never interrupt note viewing
       console.error('Could not record AI usage log:', error);
     }

@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { Capacitor } from '@capacitor/core';
-import { SocialLogin } from '@capgo/capacitor-social-login';
+import { Capacitor, SocialLogin } from './utils/capacitorBridge';
 import {
   GoogleAuthProvider,
   User,
@@ -21,6 +20,7 @@ import {
   Cloud,
   CloudOff,
   Download,
+  Eye,
   FileCheck2,
   FileText,
   Gauge,
@@ -38,6 +38,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
+  StickyNote,
   Sun,
   Target,
   Upload,
@@ -60,6 +61,7 @@ import {
   auth,
   firebaseOAuthClientId,
   googleProvider,
+  isFirestoreWriteQuotaExhausted,
   isQuotaExceededError,
   isTransientNetworkError,
 } from './firebase';
@@ -74,6 +76,7 @@ import {
   QuestionOverride,
   QuestionReport,
   QuestionReportStatus,
+  QuestionWhiteboard,
   SectionType,
   StudySession,
   UserProgressState,
@@ -131,6 +134,7 @@ import {
   upsertFlashcardStatusInCloud,
   upsertMistakeInCloud,
   upsertNoteInCloud,
+  upsertWhiteboardInCloud,
   waitForPendingSignupRegistrations,
 } from './utils/cloudSync';
 import {
@@ -165,11 +169,14 @@ import {
 import { MistakeNotebookView } from './components/MistakeNotebookView';
 import { AiMistakeAnalysisView } from './components/AiMistakeAnalysisView';
 import { BookmarksView } from './components/BookmarksView';
+import { MyNotesView } from './components/MyNotesView';
 import { PyqView } from './components/PyqView';
 import { ShortNotesView } from './components/ShortNotesView';
 import { RevisionHubView } from './components/RevisionHubView';
+import { TapToRevealView } from './components/TapToRevealView';
 import { AnalysisView } from './components/AnalysisView';
 import { CURATED_NCERT_FLASHCARDS } from './data/flashcards';
+import { TOTAL_TAP_REVEAL_ITEMS } from './data/tapReveal';
 import { AdminReportsView } from './components/AdminReportsView';
 import { AdminUsersView } from './components/AdminUsersView';
 import { AdminApiUsageView } from './components/AdminApiUsageView';
@@ -191,10 +198,12 @@ type AppView =
   | 'chapters'
   | 'notes'
   | 'revision'
+  | 'tap-reveal'
   | 'pyq'
   | 'builder'
   | 'mistakes'
   | 'ai-notes'
+  | 'my-notes'
   | 'bookmarks'
   | 'admin-add-questions'
   | 'admin-users'
@@ -223,10 +232,12 @@ export default function App() {
       param === 'chapters' ||
       param === 'notes' ||
       param === 'revision' ||
+      param === 'tap-reveal' ||
       param === 'pyq' ||
       param === 'builder' ||
       param === 'mistakes' ||
       param === 'ai-notes' ||
+      param === 'my-notes' ||
       param === 'bookmarks' ||
       param === 'admin-add-questions' ||
       param === 'admin-reports' ||
@@ -283,6 +294,7 @@ export default function App() {
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const noteTimersRef = useRef<Record<string, number>>({});
+  const whiteboardTimersRef = useRef<Record<string, number>>({});
   const cloudSubscribedRef = useRef(false);
   const inFlightWritesRef = useRef(0);
   const deferredCloudStateRef = useRef<UserProgressState | null>(null);
@@ -320,7 +332,9 @@ export default function App() {
     const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
     if (isQuotaExceededError(err)) {
       setSyncState('error');
-      setToastMessage('Daily Firestore quota reached. Changes will resume tomorrow.');
+      setToastMessage(
+        'Daily Firestore free write quota reached (resets at midnight Pacific). Local study data is safe.'
+      );
     } else if (isTransientNetworkError(err)) {
       setSyncState('offline');
     } else if (
@@ -524,6 +538,9 @@ export default function App() {
       document.removeEventListener('visibilitychange', onVisibilityOrHide);
       window.removeEventListener('pagehide', onPageHide);
       for (const timer of Object.values(noteTimersRef.current)) {
+        window.clearTimeout(timer);
+      }
+      for (const timer of Object.values(whiteboardTimersRef.current)) {
         window.clearTimeout(timer);
       }
       void flushPendingCloudBuffers();
@@ -849,7 +866,7 @@ export default function App() {
 
   const runCloudWrite = useCallback(
     async (task: (user: User) => Promise<void>) => {
-      if (!authUser) return;
+      if (!authUser || isFirestoreWriteQuotaExhausted()) return;
       inFlightWritesRef.current += 1;
       setSyncState('syncing');
       try {
@@ -1084,6 +1101,33 @@ export default function App() {
     [progress.mistakes]
   );
 
+  const notedQuestionCount = useMemo(() => {
+    const ids = new Set<string>();
+    for (const [id, text] of Object.entries(progress.notes)) {
+      if (typeof text === 'string' && text.trim().length > 0 && QUESTION_BY_ID[id]) {
+        ids.add(id);
+      }
+    }
+    for (const [id, entry] of Object.entries(progress.mistakes)) {
+      if (
+        entry &&
+        typeof entry.note === 'string' &&
+        entry.note.trim().length > 0 &&
+        QUESTION_BY_ID[id]
+      ) {
+        ids.add(id);
+      }
+    }
+    if (progress.whiteboards) {
+      for (const [id, wb] of Object.entries(progress.whiteboards)) {
+        if (wb && Array.isArray(wb.strokes) && wb.strokes.length > 0 && QUESTION_BY_ID[id]) {
+          ids.add(id);
+        }
+      }
+    }
+    return ids.size;
+  }, [progress.notes, progress.mistakes, progress.whiteboards]);
+
   const unanalyzedMistakeCount = useMemo(() => {
     const analyzed = progress.aiAnalyzedMistakes ?? {};
     let count = 0;
@@ -1242,6 +1286,27 @@ export default function App() {
           initialSection: 'all',
         });
       }
+      setActiveView('practice');
+      setMobileMenuOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [activeView]
+  );
+
+  const startNotesDrill = useCallback(
+    (customQuestions: Question[]) => {
+      if (customQuestions.length === 0) return;
+      if (activeView !== 'practice') {
+        setPreviousView(activeView);
+      }
+      setSessionConfig({
+        id: `my-notes-drill-${Date.now()}`,
+        source: 'custom',
+        customQuestions,
+        customTitle: `My Notes & Whiteboards Drill (${customQuestions.length} Qs)`,
+        mode: 'study',
+        initialSection: 'all',
+      });
       setActiveView('practice');
       setMobileMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1783,6 +1848,40 @@ export default function App() {
     [authUser, runCloudWrite]
   );
 
+  const handleUpdateWhiteboard = useCallback(
+    (questionId: string, whiteboard: QuestionWhiteboard | null) => {
+      const prev = progressRef.current;
+      const nextWhiteboards = { ...(prev.whiteboards ?? {}) };
+      if (!whiteboard || whiteboard.strokes.length === 0) {
+        delete nextWhiteboards[questionId];
+      } else {
+        nextWhiteboards[questionId] = whiteboard;
+      }
+
+      const nextProgress: UserProgressState = {
+        ...prev,
+        whiteboards: nextWhiteboards,
+      };
+      progressRef.current = nextProgress;
+      setProgress(nextProgress);
+
+      if (authUser) {
+        if (whiteboardTimersRef.current[questionId]) {
+          window.clearTimeout(whiteboardTimersRef.current[questionId]);
+        }
+        const payloadToSync =
+          whiteboard && whiteboard.strokes.length > 0 ? whiteboard : null;
+        whiteboardTimersRef.current[questionId] = window.setTimeout(() => {
+          delete whiteboardTimersRef.current[questionId];
+          void runCloudWrite((user) =>
+            upsertWhiteboardInCloud(user.uid, questionId, payloadToSync)
+          );
+        }, 700);
+      }
+    },
+    [authUser, runCloudWrite]
+  );
+
   const handleSaveSession = useCallback(
     (session: StudySession) => {
       const prev = progressRef.current;
@@ -1902,7 +2001,7 @@ export default function App() {
 
   const handleRecordAiApiUsage = useCallback(
     (usage: RecordAiUsageLogInput) => {
-      if (!authUser) return;
+      if (!authUser || isFirestoreWriteQuotaExhausted()) return;
       void recordAiUsageLogInCloud(authUser, usage).catch(() => undefined);
     },
     [authUser]
@@ -2320,6 +2419,12 @@ export default function App() {
       count: CURATED_NCERT_FLASHCARDS.length,
     },
     {
+      id: 'tap-reveal',
+      label: 'Tap to Reveal',
+      icon: <Eye className="w-4 h-4" />,
+      count: TOTAL_TAP_REVEAL_ITEMS,
+    },
+    {
       id: 'pyq',
       label: 'NEET PYQs',
       icon: <FileCheck2 className="w-4 h-4" />,
@@ -2341,6 +2446,18 @@ export default function App() {
       label: 'AI Mistake Notes',
       icon: <Sparkles className="w-4 h-4" />,
       count: unanalyzedMistakeCount > 0 ? unanalyzedMistakeCount : undefined,
+    },
+    {
+      id: 'my-notes',
+      label: 'My Notes',
+      icon: (
+        <StickyNote
+          className={`w-4 h-4 ${
+            notedQuestionCount > 0 ? 'text-emerald-600 dark:text-[#39FF14]' : ''
+          }`}
+        />
+      ),
+      count: notedQuestionCount > 0 ? notedQuestionCount : undefined,
     },
     {
       id: 'bookmarks',
@@ -2394,6 +2511,8 @@ export default function App() {
       ? 'Short Notes (PCB)'
       : activeView === 'revision'
       ? 'Flashcards & 60s NCERT Blitz'
+      : activeView === 'tap-reveal'
+      ? 'Tap to Reveal'
       : activeView === 'pyq'
       ? 'NEET PYQs (37 Years)'
       : activeView === 'builder'
@@ -2402,6 +2521,8 @@ export default function App() {
       ? 'Mistake Notebook'
       : activeView === 'ai-notes'
       ? 'AI Mistake Analysis'
+      : activeView === 'my-notes'
+      ? 'My Notes & Whiteboards'
       : activeView === 'bookmarks'
       ? 'Bookmarks'
       : activeView === 'admin-add-questions'
@@ -2879,6 +3000,14 @@ export default function App() {
                 />
               )}
 
+              {activeView === 'tap-reveal' && (
+                <TapToRevealView
+                  authUser={authUser}
+                  authUserId={authUser?.uid ?? null}
+                  onRecordApiUsage={handleRecordAiApiUsage}
+                />
+              )}
+
               {activeView === 'pyq' && (
                 <PyqView
                   progress={progress}
@@ -2904,6 +3033,7 @@ export default function App() {
                   onRemoveMistake={handleRemoveMistake}
                   onToggleBookmark={handleToggleBookmark}
                   onUpdateNote={handleUpdateNote}
+                  onUpdateWhiteboard={handleUpdateWhiteboard}
                   onBrowseChapters={() => navigateTo('chapters')}
                   onReportQuestion={(q) => setReportingQuestion(q)}
                   onAdminEditQuestion={
@@ -2927,6 +3057,25 @@ export default function App() {
                 />
               )}
 
+              {activeView === 'my-notes' && (
+                <MyNotesView
+                  progress={progress}
+                  overrideVersion={overrideVersion}
+                  onStartNotesDrill={startNotesDrill}
+                  onToggleBookmark={handleToggleBookmark}
+                  onToggleMistake={handleToggleMistake}
+                  onUpdateNote={handleUpdateNote}
+                  onUpdateWhiteboard={handleUpdateWhiteboard}
+                  onBrowseChapters={() => navigateTo('chapters')}
+                  onReportQuestion={(q) => setReportingQuestion(q)}
+                  onAdminEditQuestion={
+                    isAdmin
+                      ? (q) => setEditingQuestionTarget({ question: q })
+                      : undefined
+                  }
+                />
+              )}
+
               {activeView === 'bookmarks' && (
                 <BookmarksView
                   progress={progress}
@@ -2935,6 +3084,7 @@ export default function App() {
                   onToggleBookmark={handleToggleBookmark}
                   onToggleMistake={handleToggleMistake}
                   onUpdateNote={handleUpdateNote}
+                  onUpdateWhiteboard={handleUpdateWhiteboard}
                   onBrowseChapters={() => navigateTo('chapters')}
                   onReportQuestion={(q) => setReportingQuestion(q)}
                   onAdminEditQuestion={
@@ -3022,6 +3172,7 @@ export default function App() {
                   onToggleBookmark={handleToggleBookmark}
                   onToggleMistake={handleToggleMistake}
                   onUpdateNote={handleUpdateNote}
+                  onUpdateWhiteboard={handleUpdateWhiteboard}
                   onSaveSession={handleSaveSession}
                   onReportQuestion={(q) => setReportingQuestion(q)}
                   onAdminEditQuestion={

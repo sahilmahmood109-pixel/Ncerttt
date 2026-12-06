@@ -245,6 +245,100 @@
       },
       "required": ["uid", "questionId", "note", "createdAt", "updatedAt"]
     },
+    "QuestionWhiteboard": {
+      "title": "QuestionWhiteboard",
+      "description": "Personal pen-drawn whiteboard solution attached to an NCERT question.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "questionId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "dataJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150000
+        },
+        "strokeCount": {
+          "type": "integer"
+        },
+        "updatedAtIso": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "questionId",
+        "dataJson",
+        "strokeCount",
+        "updatedAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPdfMaskSet": {
+      "title": "UserPdfMaskSet",
+      "description": "Per-chapter NCERT PDF Tap-to-Reveal user custom masks, AI masks, and mastery progress.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "chapterId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "dataJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150000
+        },
+        "maskCount": {
+          "type": "integer"
+        },
+        "updatedAtIso": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "chapterId",
+        "dataJson",
+        "maskCount",
+        "updatedAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
     "StudySession": {
       "title": "StudySession",
       "description": "Immutable completed study or timed test session record.",
@@ -1187,6 +1281,137 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "BioPageAudioMeta": {
+      "title": "Biology Page Voice Explanation Metadata",
+      "description": "Admin-generated and globally published Hinglish voice explanation metadata and line-sync cues for a Biology NCERT PDF page.",
+      "type": "object",
+      "properties": {
+        "audioId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "chapterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "pageNumber": {
+          "type": "integer"
+        },
+        "voiceName": {
+          "type": "string",
+          "enum": ["Kore", "Puck", "Charon", "Zephyr"]
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "script": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "cuesJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60000
+        },
+        "durationSec": {
+          "type": "integer"
+        },
+        "fileSizeBytes": {
+          "type": "integer"
+        },
+        "chunkCount": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published"]
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "updatedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "audioId",
+        "chapterId",
+        "pageNumber",
+        "voiceName",
+        "mimeType",
+        "script",
+        "cuesJson",
+        "durationSec",
+        "fileSizeBytes",
+        "chunkCount",
+        "status",
+        "updatedByUid",
+        "updatedAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BioPageAudioChunk": {
+      "title": "Biology Page Voice Binary Chunk",
+      "description": "Base64-encoded binary audio slice belonging to a globally published Biology page Hinglish explanation.",
+      "type": "object",
+      "properties": {
+        "audioId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "chunkId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "chunkIndex": {
+          "type": "integer"
+        },
+        "dataBase64": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "audioId",
+        "chunkId",
+        "chunkIndex",
+        "dataBase64",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -1209,6 +1434,14 @@
     "/users/{userId}/notes/{questionId}": {
       "schema": { "$ref": "#/entities/QuestionNote" },
       "description": "Personal study notes keyed by NCERT question ID."
+    },
+    "/users/{userId}/whiteboards/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionWhiteboard" },
+      "description": "Personal whiteboard drawings and handwritten solutions keyed by NCERT question ID."
+    },
+    "/users/{userId}/pdfMasks/{chapterId}": {
+      "schema": { "$ref": "#/entities/UserPdfMaskSet" },
+      "description": "Per-chapter NCERT PDF Tap-to-Reveal custom user masks, AI-generated masks, and mastery progress."
     },
     "/users/{userId}/sessions/{sessionId}": {
       "schema": { "$ref": "#/entities/StudySession" },
@@ -1265,6 +1498,14 @@
     "/customQuestions/{questionId}": {
       "schema": { "$ref": "#/entities/CustomQuestion" },
       "description": "Admin-authored live NCERT questions readable by all students and writable exclusively by the verified admin."
+    },
+    "/bioPageAudio/{audioId}": {
+      "schema": { "$ref": "#/entities/BioPageAudioMeta" },
+      "description": "Admin-generated and published Hinglish voice explanations and line-sync cues for Biology NCERT PDF pages, readable by all students."
+    },
+    "/bioPageAudio/{audioId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/BioPageAudioChunk" },
+      "description": "Binary base64 audio chunks for a globally published Biology page Hinglish explanation."
     }
   }
 }

@@ -30,10 +30,12 @@ import { ResumeCursorEntry, getChapterResumePreview } from '../utils/storage';
 import { CustomMockLaunchPayload } from './MockTestBuilderView';
 import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
 
-type PyqYearFilter = 'all' | '2024' | '2023' | '2022' | '2021' | '2020' | '2015-2019' | 'pre-2015';
+type PyqYearFilter = 'all' | '2026' | '2025' | '2024' | '2023' | '2022' | '2021' | '2020' | '2015-2019' | 'pre-2015';
 
 const PYQ_YEAR_TABS: { id: PyqYearFilter; label: string }[] = [
   { id: 'all', label: 'All Years' },
+  { id: '2026', label: '2026' },
+  { id: '2025', label: '2025' },
   { id: '2024', label: '2024' },
   { id: '2023', label: '2023' },
   { id: '2022', label: '2022' },
@@ -228,17 +230,19 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
     const handleLaunchPyqSprint = (
       mode: 'study' | 'test',
       count: number,
-      year2024Only = false
+      recentOnly = false
     ) => {
+      const isRecentPaper = (ref?: string) =>
+        Boolean(ref && /(2026|2025|2024)/.test(ref));
       const activeSubjPool = allPyqQuestions.filter((q) => {
         const ch = CHAPTERS.find((c) => c.id === q.chapterId);
         const subj = ch?.subject ?? 'zoology';
         if (subjectFilter !== 'all' && subj !== subjectFilter) return false;
-        if (year2024Only && !(q.ncertRef ?? '').includes('2024')) return false;
+        if (recentOnly && !isRecentPaper(q.ncertRef)) return false;
         return true;
       });
-      const fallbackPool = year2024Only
-        ? allPyqQuestions.filter((q) => (q.ncertRef ?? '').includes('2024'))
+      const fallbackPool = recentOnly
+        ? allPyqQuestions.filter((q) => isRecentPaper(q.ncertRef))
         : allPyqQuestions;
       const pool = activeSubjPool.length > 0 ? activeSubjPool : fallbackPool;
       if (pool.length === 0) return;
@@ -248,9 +252,9 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
         Math.min(count, pool.length)
       );
       onStartCustomMock({
-        title: year2024Only
-          ? `NEET 2024 Solved Paper PYQs (${chosen.length} Qs)`
-          : `NEET 37 Years PYQ ${
+        title: recentOnly
+          ? `NEET 2024–2026 Solved Paper PYQs (${chosen.length} Qs)`
+          : `NEET 39 Years PYQ ${
               mode === 'test' ? 'Timed Mock' : 'Sprint'
             } (${chosen.length} Qs)`,
         questions: chosen,
@@ -414,7 +418,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              PW 37 Years NEET &amp; AIPMT (1988–2024) · Chapterwise &amp; Topicwise Solved Papers
+              NEET &amp; AIPMT Solved Papers (1988–2026) · Chapterwise &amp; Topicwise PYQ Bank
             </p>
             <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
               NEET Previous Year Questions (PYQs)
@@ -427,7 +431,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search chapter, year (2024), or topic..."
+              placeholder="Search chapter, year (2026), or topic..."
               className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600"
             />
           </div>
@@ -483,7 +487,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
               className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181C] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <FileCheck2 className="w-3.5 h-3.5 text-emerald-500" />
-              <span>NEET 2024 Paper PYQs</span>
+              <span>NEET 2024–26 PYQs</span>
             </button>
             <button
               type="button"

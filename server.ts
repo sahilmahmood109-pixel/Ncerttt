@@ -6,6 +6,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+import type { EdgeSyncedBioCue, RawGeminiBioSegment } from './serverEdgeTts.ts';
+import { verifyAndSnapSegmentLines } from './serverEdgeTts.ts';
+import { synthesizeSyncedSarvamSegments } from './serverSarvamTts.ts';
+import {
+  DIST_BIO_AUDIO_DIR,
+  PUBLIC_BIO_AUDIO_DIR,
+  deleteStaticBioPageAudio,
+  readStaticBioAudioManifest,
+  saveStaticBioPageAudio,
+} from './serverBioStaticStore.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,11 +23,34 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 const ACTIVE_GEMINI_MODEL = 'gemini-4-hydrogen';
+const TTS_GEMINI_MODEL = 'gemini-3.8-flash-lite-tts';
+const TTS_FALLBACK_GEMINI_MODEL = 'gemini-3.8-flash-tts';
+const TTS_MODEL_CANDIDATES = [TTS_GEMINI_MODEL, TTS_FALLBACK_GEMINI_MODEL] as const;
+const VALID_BIO_VOICE_NAMES = new Set(['Kore', 'Puck', 'Charon', 'Zephyr']);
 const ADMIN_EMAIL = 'sahilmahmood109@gmail.com';
 const SERVER_STARTED_AT_ISO = new Date().toISOString();
 
-const VALID_SUBJECT_SCOPES = new Set(['all', 'zoology', 'botany', 'chemistry']);
-const VALID_SUBJECT_NAMES = new Set(['Zoology', 'Botany', 'Chemistry']);
+// Module-scope dedicated v1beta client for Gemini 3.8 TTS (speechMetadata & speechConfig require v1beta)
+let cachedTtsClient: GoogleGenAI | null = null;
+let cachedTtsApiKey = '';
+function getTtsAiClient(apiKey: string): GoogleGenAI {
+  if (!cachedTtsClient || cachedTtsApiKey !== apiKey) {
+    cachedTtsClient = new GoogleGenAI({
+      apiKey,
+      apiVersion: 'v1beta',
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
+      },
+    });
+    cachedTtsApiKey = apiKey;
+  }
+  return cachedTtsClient;
+}
+
+const VALID_SUBJECT_SCOPES = new Set(['all', 'zoology', 'botany', 'chemistry', 'physics']);
+const VALID_SUBJECT_NAMES = new Set(['Zoology', 'Botany', 'Chemistry', 'Physics']);
 
 // Read Firebase projectId from firebase-applet-config.json for cryptographic ID-token verification
 function loadFirebaseProjectId(): string {
@@ -412,6 +445,18 @@ function cleanInputStr(value: unknown, maxLen: number): string {
   return value.replace(/\s+/g, ' ').trim().slice(0, maxLen);
 }
 
+/** Preserves line breaks (\n) while collapsing horizontal whitespace so [L1]..[LN] line structure stays intact. */
+function cleanMultilineInputStr(value: unknown, maxLen: number): string {
+  if (typeof value !== 'string') return '';
+  return value
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .map((line) => line.replace(/[ \t]+/g, ' ').trim())
+    .filter((line) => line.length > 0)
+    .join('\n')
+    .slice(0, maxLen);
+}
+
 function sanitizeMistakes(raw: unknown): IncomingMistakePayload[] {
   if (!Array.isArray(raw)) return [];
   const cleaned: IncomingMistakePayload[] = [];
@@ -493,9 +538,25 @@ function getHttpStatusForGeminiError(err: unknown): {
     lower.includes('rate limit') ||
     lower.includes('resource_exhausted')
   ) {
+    const isDailyFreeTier =
+      lower.includes('perday') ||
+      lower.includes('per day') ||
+      lower.includes('free_tier_requests');
+    const retryMatch = rawMsg.match(/"retryDelay"\s*:\s*"(\d+)s"/i);
+    const retrySec = retryMatch ? Number(retryMatch[1]) : 0;
+    let waitHint = '';
+    if (retrySec >= 3600) {
+      const hrs = Math.floor(retrySec / 3600);
+      const mins = Math.round((retrySec % 3600) / 60);
+      waitHint = ` (resets in ~${hrs}h ${mins}m)`;
+    } else if (retrySec >= 60) {
+      waitHint = ` (retry in ~${Math.ceil(retrySec / 60)}m)`;
+    }
     return {
       status: 429,
-      message: 'AI rate limit reached temporarily. Please wait a few seconds and try again.',
+      message: isDailyFreeTier
+        ? `Daily Free Tier Gemini TTS quota reached${waitHint}. Upgrading to a billing-enabled API key in Settings > Secrets increases your daily quota.`
+        : 'AI rate limit reached temporarily. Please wait a few seconds and try again.',
       isRateLimit: true,
     };
   }
@@ -715,6 +776,7 @@ function buildUserPrompt(mistakes: IncomingMistakePayload[], subjectScope: strin
 
 interface GeminiGenerationResult {
   text: string;
+  model: string;
   promptTokens: number;
   outputTokens: number;
   totalTokens: number;
@@ -724,44 +786,61 @@ async function generateWithRetry(
   ai: GoogleGenAI,
   userPrompt: string
 ): Promise<GeminiGenerationResult> {
+  const candidates: { model: string; thinkingLevel: ThinkingLevel; timeoutMs: number }[] = [
+    { model: FALLBACK_FAST_GEMINI_MODEL, thinkingLevel: ThinkingLevel.MINIMAL, timeoutMs: 40000 },
+    { model: ACTIVE_GEMINI_MODEL, thinkingLevel: ThinkingLevel.LOW, timeoutMs: 40000 },
+  ];
+
   let lastError: unknown = null;
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    try {
-      const response = await ai.models.generateContent({
-        model: ACTIVE_GEMINI_MODEL,
-        contents: userPrompt,
-        config: {
-          systemInstruction: SYSTEM_INSTRUCTION,
-          responseMimeType: 'application/json',
-          responseSchema: NOTE_RESPONSE_SCHEMA,
-          thinkingConfig: {
-            thinkingLevel: ThinkingLevel.LOW,
-          },
-        },
-      });
-      const text = response.text;
-      if (!text || !text.trim()) {
-        throw new Error('Empty response received from Gemini.');
+  for (const cand of candidates) {
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const response = await withTimeout(
+          ai.models.generateContent({
+            model: cand.model,
+            contents: userPrompt,
+            config: {
+              systemInstruction: SYSTEM_INSTRUCTION,
+              responseMimeType: 'application/json',
+              responseSchema: NOTE_RESPONSE_SCHEMA,
+              thinkingConfig: {
+                thinkingLevel: cand.thinkingLevel,
+              },
+            },
+          }),
+          cand.timeoutMs,
+          `Mistake Notes AI (${cand.model})`,
+        );
+        const text = response.text;
+        if (!text || !text.trim()) {
+          throw new Error('Empty response received from Gemini.');
+        }
+        const meta = response.usageMetadata;
+        const promptTokens = Number(meta?.promptTokenCount ?? 0) || 0;
+        const outputTokens = Number(meta?.candidatesTokenCount ?? 0) || 0;
+        const totalTokens =
+          Number(meta?.totalTokenCount ?? 0) || promptTokens + outputTokens;
+        return {
+          text,
+          model: cand.model,
+          promptTokens,
+          outputTokens,
+          totalTokens,
+        };
+      } catch (err) {
+        lastError = err;
+        const mapped = getHttpStatusForGeminiError(err);
+        if (mapped.isRateLimit) {
+          // Immediately fall through to next model candidate on 429
+          break;
+        }
+        if (attempt < 2 && isRetryableGeminiError(err)) {
+          const delayMs = 600 + Math.floor(Math.random() * 250);
+          await new Promise((resolve) => setTimeout(resolve, delayMs));
+          continue;
+        }
+        break;
       }
-      const meta = response.usageMetadata;
-      const promptTokens = Number(meta?.promptTokenCount ?? 0) || 0;
-      const outputTokens = Number(meta?.candidatesTokenCount ?? 0) || 0;
-      const totalTokens =
-        Number(meta?.totalTokenCount ?? 0) || promptTokens + outputTokens;
-      return {
-        text,
-        promptTokens,
-        outputTokens,
-        totalTokens,
-      };
-    } catch (err) {
-      lastError = err;
-      if (attempt < 3 && isRetryableGeminiError(err)) {
-        const delayMs = 800 * Math.pow(2, attempt - 1) + Math.floor(Math.random() * 250);
-        await new Promise((resolve) => setTimeout(resolve, delayMs));
-        continue;
-      }
-      throw err;
     }
   }
   throw lastError;
@@ -793,7 +872,7 @@ async function startServer() {
   // Allow cross-origin API calls from Capacitor Android WebView (https://localhost) and web clients
   app.use('/api', (req, res, next) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     res.setHeader('Access-Control-Max-Age', '86400');
     res.setHeader('Vary', 'Origin');
@@ -896,7 +975,7 @@ async function startServer() {
         timestampMs: Date.now(),
         timestampIso: new Date().toISOString(),
         pacificDateKey,
-        model: ACTIVE_GEMINI_MODEL,
+        model: genResult.model,
         subjectScope,
         mistakesCount: mistakes.length,
         status: 'success',
@@ -911,7 +990,7 @@ async function startServer() {
         note,
         usage: {
           requestId,
-          model: ACTIVE_GEMINI_MODEL,
+          model: genResult.model,
           promptTokens: genResult.promptTokens,
           outputTokens: genResult.outputTokens,
           totalTokens: genResult.totalTokens,
@@ -1357,9 +1436,1578 @@ Strict Guidelines:
     }
   });
 
+  // ============================================================================
+  // TAP TO REVEAL — EXACT NCERT LINES AI (MULTIMODAL REACTION & CONCEPT LOOKUP)
+  // ============================================================================
+
+  const TAP_REVEAL_NCERT_SYSTEM_INSTRUCTION = `You are Sahil AI, an expert NEET-UG NCERT textbook mentor inside the "Know Your NCERT" app's Tap to Reveal Active Recall Studio.
+
+Your primary job: Look carefully at the reaction/conversion diagram image(s), answer product image(s), and card metadata provided, then mention the **EXACT lines from NCERT Class XI / XII textbooks** directly related to that specific reaction, conversion, reagent, or concept.
+
+Strict Formatting & Accuracy Rules:
+1. **NCERT Reference Header**: Always start with the exact textbook location in bold, e.g.:
+   **NCERT Class XII Chemistry · Ch. 10 Haloalkanes and Haloarenes — Preparation of Haloalkanes (From Alcohols)**
+   (Never fabricate exact page numbers if uncertain — always give the exact Class, Chapter Name, and NCERT Section/Sub-heading.)
+2. **Exact NCERT Lines (Verbatim Quotes)**:
+   - Present the exact NCERT textbook lines directly using Markdown blockquotes (\`> "..."\`) so the app renders them as highlighted NCERT quote cards.
+   - Quote the real NCERT wording faithfully (e.g., *"Thionyl chloride is preferred because the other two products are escapable gases. The reaction gives pure alkyl halides."* or *"Alkyl iodides are often prepared by the reaction of alkyl chlorides/bromides with NaI in dry acetone. This reaction is known as Finkelstein reaction."*).
+   - If a card has multiple numbered blanks like (1)–(6) and no single blank is focused, list the exact NCERT line for each key reaction/blank clearly. If a specific blank number (e.g. Blank (6)) is requested, focus specifically on that exact reaction!
+3. **Reaction & Chemical Formatting**:
+   - Write chemical equations and formulas cleanly using inline LaTeX/KaTeX like \`$\\text{R-X} + \\text{NaI} \\xrightarrow{\\text{dry acetone}} \\text{R-I} + \\text{NaX}$\` (use \`\\text{...}\` for chemical symbols/conditions, \`\\rightarrow\` for arrows, proper subscripts/superscripts).
+4. **High-Yield NCERT Takeaways**:
+   - Follow the exact NCERT quotes with a crisp, scannable section (**Key NCERT Conditions / NEET Trap**) highlighting catalysts, solvents, stereochemistry, reactivity order, or NCERT exceptions tested in NEET.
+5. **Language**:
+   - Always keep the quoted **Exact NCERT Lines** in verbatim NCERT English.
+   - If the student asks in Hinglish/Hindi (or requests Hinglish mode), write the explanation and NEET tips in natural, easy Hinglish while keeping quoted NCERT lines and chemical terms in English.
+6. **Brevity & Precision**:
+   - Keep responses sharp, high-yield, and cleanly structured (no fluff, no filler introductions). Never invent non-NCERT reactions or unsupported claims.`;
+
+  const TAP_REVEAL_ASSET_REGEX = /^\/assets\/tap-reveal\/[a-zA-Z0-9/_-]+\.(webp|png|jpg|jpeg)$/i;
+  const TAP_REVEAL_AI_CACHE_MAX = 250;
+  const tapRevealAiCache = new Map<string, string>();
+
+  function loadTapRevealImagePart(
+    assetPath: string
+  ): { inlineData: { mimeType: string; data: string } } | null {
+    const cleaned = assetPath.trim();
+    if (!TAP_REVEAL_ASSET_REGEX.test(cleaned)) return null;
+    if (cleaned.includes('..')) return null;
+
+    const relPath = cleaned.replace(/^\/+/, '');
+    const candidateBaseDirs = IS_PROD
+      ? [path.resolve(__dirname, 'dist'), path.resolve(__dirname, 'public')]
+      : [path.resolve(__dirname, 'public'), path.resolve(__dirname, 'dist')];
+
+    for (const baseDir of candidateBaseDirs) {
+      const resolved = path.resolve(baseDir, relPath);
+      if (!resolved.startsWith(baseDir + path.sep)) continue;
+      try {
+        const stat = fs.statSync(resolved);
+        if (!stat.isFile() || stat.size === 0 || stat.size > 1_500_000) continue;
+        const buf = fs.readFileSync(resolved);
+        const ext = path.extname(resolved).toLowerCase();
+        const mimeType =
+          ext === '.png'
+            ? 'image/png'
+            : ext === '.jpg' || ext === '.jpeg'
+            ? 'image/jpeg'
+            : 'image/webp';
+        return {
+          inlineData: {
+            mimeType,
+            data: buf.toString('base64'),
+          },
+        };
+      } catch {
+        // Try next candidate directory
+      }
+    }
+    return null;
+  }
+
+  app.post('/api/tap-reveal/ncert-lines', async (req, res) => {
+    const startedMs = Date.now();
+    const requestId = `tap_${startedMs}_${Math.random().toString(36).slice(2, 7)}`;
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
+      string,
+      unknown
+    >;
+
+    const rawCard = (body.card && typeof body.card === 'object'
+      ? body.card
+      : {}) as Record<string, unknown>;
+    const rawSubject = cleanInputStr(rawCard.subject, 24).toLowerCase();
+    const subjectScope = VALID_SUBJECT_SCOPES.has(rawSubject) ? rawSubject : 'chemistry';
+    const mode = cleanInputStr(body.mode, 32) || 'ncert_lines';
+    const studentMessage = cleanInputStr(body.studentMessage, 700);
+    let usedModel = ACTIVE_GEMINI_MODEL;
+
+    try {
+      const apiKey = process.env.GEMINI_API_KEY;
+      if (!apiKey) {
+        const msg =
+          'GEMINI_API_KEY is not configured on the server. Add it to your environment to enable NCERT AI.';
+        recordServerApiUsage({
+          id: requestId,
+          timestampMs: Date.now(),
+          timestampIso: new Date().toISOString(),
+          pacificDateKey: getPacificDateKey(),
+          model: usedModel,
+          subjectScope,
+          mistakesCount: 0,
+          status: 'error',
+          httpStatus: 503,
+          promptTokens: 0,
+          outputTokens: 0,
+          totalTokens: 0,
+          latencyMs: Date.now() - startedMs,
+          errorMessage: msg,
+        });
+        res.status(503).json({ error: msg });
+        return;
+      }
+
+      const cardId = cleanInputStr(rawCard.id, 80);
+      const cardTitle = cleanInputStr(rawCard.title, 240);
+      const topicLabel = cleanInputStr(rawCard.topicLabel, 140) || 'Organic Chemistry';
+      const questionImg = cleanInputStr(rawCard.questionImg, 220);
+      const focusNumRaw =
+        rawCard.focusNum === null || rawCard.focusNum === undefined
+          ? null
+          : Number(rawCard.focusNum);
+      const focusNum =
+        focusNumRaw !== null && Number.isFinite(focusNumRaw) && focusNumRaw > 0
+          ? Math.round(focusNumRaw)
+          : null;
+
+      const rawAnswers = Array.isArray(rawCard.answers) ? rawCard.answers : [];
+      const answers: { num: number; answerImg: string }[] = [];
+      for (const item of rawAnswers.slice(0, 8)) {
+        if (!item || typeof item !== 'object') continue;
+        const a = item as Record<string, unknown>;
+        const num = Number(a.num);
+        const answerImg = cleanInputStr(a.answerImg, 220);
+        if (Number.isFinite(num) && num > 0) {
+          answers.push({ num: Math.round(num), answerImg });
+        }
+      }
+
+      if (!cardId && !cardTitle) {
+        res.status(400).json({ error: 'Tap to Reveal card context is missing.' });
+        return;
+      }
+
+      const rawHistory = Array.isArray(body.history) ? body.history : [];
+      const sanitizedHistory: { role: 'user' | 'model'; text: string }[] = [];
+      for (const turn of rawHistory.slice(-4)) {
+        if (!turn || typeof turn !== 'object') continue;
+        const t = turn as Record<string, unknown>;
+        const role = t.role === 'model' ? 'model' : t.role === 'user' ? 'user' : null;
+        const text = cleanInputStr(t.text, 900);
+        if (role && text) {
+          sanitizedHistory.push({ role, text });
+        }
+      }
+
+      const effectivePrompt =
+        studentMessage ||
+        (mode === 'reagents'
+          ? 'Explain the exact reagents, reaction conditions, mechanism/rule, and product formation from NCERT for this reaction.'
+          : mode === 'traps'
+          ? 'List the exact NCERT exceptions, reactivity order, side products, and high-yield NEET traps related to this reaction.'
+          : mode === 'hinglish'
+          ? 'Quote the exact NCERT textbook lines in English, and explain this reaction simply in Hinglish so I never forget it.'
+          : 'Mention the exact lines mentioned in NCERT textbook related to this reaction/conversion, along with the exact NCERT chapter, topic heading, and key reaction takeaways.');
+
+      const cacheKey =
+        sanitizedHistory.length === 0
+          ? `${cardId || cardTitle}::${focusNum ?? 'all'}::${mode}::${effectivePrompt.toLowerCase()}`
+          : '';
+      const cachedAnswer = cacheKey ? tapRevealAiCache.get(cacheKey) : undefined;
+
+      if (cachedAnswer) {
+        const latencyMs = Date.now() - startedMs;
+        res.json({
+          answer: cachedAnswer,
+          usage: {
+            requestId,
+            model: usedModel,
+            subjectScope,
+            promptTokens: 0,
+            outputTokens: 0,
+            totalTokens: 0,
+            latencyMs,
+            pacificDateKey: getPacificDateKey(),
+            status: 'success',
+            httpStatus: 200,
+          },
+        });
+        return;
+      }
+
+      // Build multimodal parts: card context text + question diagram + relevant answer image(s)
+      const rangeText =
+        answers.length === 1
+          ? `(${answers[0].num})`
+          : answers.length > 1
+          ? `(${answers[0].num})–(${answers[answers.length - 1].num})`
+          : '';
+
+      const contextLines: string[] = [
+        'TAP TO REVEAL NCERT REACTION CARD:',
+        `Subject: ${subjectScope.toUpperCase()}`,
+        `NCERT Topic / Chapter Group: ${topicLabel}`,
+        `Reaction Card Title: ${cardTitle}${rangeText ? ` [Blanks ${rangeText}]` : ''}`,
+      ];
+
+      if (focusNum !== null) {
+        contextLines.push(
+          `SPECIFIC FOCUS REQUESTED: The student specifically tapped Blank (${focusNum}). Focus your exact NCERT lines and explanation primarily on Blank (${focusNum}) in this card.`
+        );
+      }
+
+      const mediaParts: (
+        | { text: string }
+        | { inlineData: { mimeType: string; data: string } }
+      )[] = [{ text: contextLines.join('\n') }];
+
+      const qImgPart = questionImg ? loadTapRevealImagePart(questionImg) : null;
+      if (qImgPart) {
+        mediaParts.push({ text: 'Question / Reaction Scheme Image:' });
+        mediaParts.push(qImgPart);
+      }
+
+      // Attach either the focused answer image or up to 6 answer images so Gemini sees exact products
+      const targetAnswers =
+        focusNum !== null
+          ? answers.filter((a) => a.num === focusNum)
+          : answers.slice(0, 6);
+
+      for (const ans of targetAnswers) {
+        const aPart = ans.answerImg ? loadTapRevealImagePart(ans.answerImg) : null;
+        if (aPart) {
+          mediaParts.push({ text: `Verified Answer Image for Blank (${ans.num}):` });
+          mediaParts.push(aPart);
+        }
+      }
+
+      const contents: {
+        role: 'user' | 'model';
+        parts: ({ text: string } | { inlineData: { mimeType: string; data: string } })[];
+      }[] =
+        sanitizedHistory.length === 0
+          ? [
+              {
+                role: 'user',
+                parts: [
+                  ...mediaParts,
+                  { text: `\nStudent Request: ${effectivePrompt}` },
+                ],
+              },
+            ]
+          : [
+              {
+                role: 'user',
+                parts: [
+                  ...mediaParts,
+                  {
+                    text: '\nUse this exact NCERT Tap-to-Reveal reaction card and diagrams for our conversation below.',
+                  },
+                ],
+              },
+              {
+                role: 'model',
+                parts: [
+                  {
+                    text: 'Understood! I can see the exact reaction diagram and NCERT answers. Ask me anything about the exact NCERT lines or mechanism.',
+                  },
+                ],
+              },
+              ...sanitizedHistory.map((h) => ({
+                role: h.role,
+                parts: [{ text: h.text }],
+              })),
+              {
+                role: 'user',
+                parts: [{ text: effectivePrompt }],
+              },
+            ];
+
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: {
+          headers: {
+            'User-Agent': 'aistudio-build',
+          },
+        },
+      });
+
+      // Prefer gemini-4-hydrogen (strongest multimodal organic structure recognition + verbatim NCERT recall),
+      // with gemini-3.1-flash-lite as fast fallback.
+      const modelCandidates: { model: string; thinkingLevel: ThinkingLevel; timeoutMs: number }[] = [
+        {
+          model: FALLBACK_FAST_GEMINI_MODEL,
+          thinkingLevel: ThinkingLevel.MINIMAL,
+          timeoutMs: 24000,
+        },
+        {
+          model: ACTIVE_GEMINI_MODEL,
+          thinkingLevel: ThinkingLevel.LOW,
+          timeoutMs: 24000,
+        },
+      ];
+
+      let lastErr: unknown = null;
+      let answerText = '';
+      let promptTokens = 0;
+      let outputTokens = 0;
+      let totalTokens = 0;
+
+      for (const candidate of modelCandidates) {
+        usedModel = candidate.model;
+        try {
+          const response = await withTimeout(
+            ai.models.generateContent({
+              model: candidate.model,
+              contents,
+              config: {
+                systemInstruction: TAP_REVEAL_NCERT_SYSTEM_INSTRUCTION,
+                thinkingConfig: {
+                  thinkingLevel: candidate.thinkingLevel,
+                },
+              },
+            }),
+            candidate.timeoutMs,
+            `Tap-to-Reveal NCERT AI (${candidate.model})`
+          );
+
+          const text = (response.text ?? '').trim();
+          if (!text) {
+            throw new Error('Empty response received from NCERT AI.');
+          }
+          answerText = text;
+          const meta = response.usageMetadata;
+          promptTokens = Number(meta?.promptTokenCount ?? 0) || 0;
+          outputTokens = Number(meta?.candidatesTokenCount ?? 0) || 0;
+          totalTokens = Number(meta?.totalTokenCount ?? 0) || promptTokens + outputTokens;
+          lastErr = null;
+          break;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+
+      if (lastErr) throw lastErr;
+
+      if (cacheKey && answerText) {
+        if (tapRevealAiCache.size >= TAP_REVEAL_AI_CACHE_MAX) {
+          const oldestKey = tapRevealAiCache.keys().next().value;
+          if (oldestKey) tapRevealAiCache.delete(oldestKey);
+        }
+        tapRevealAiCache.set(cacheKey, answerText);
+      }
+
+      const latencyMs = Date.now() - startedMs;
+      const pacificDateKey = getPacificDateKey();
+
+      recordServerApiUsage({
+        id: requestId,
+        timestampMs: Date.now(),
+        timestampIso: new Date().toISOString(),
+        pacificDateKey,
+        model: usedModel,
+        subjectScope,
+        mistakesCount: 0,
+        status: 'success',
+        httpStatus: 200,
+        promptTokens,
+        outputTokens,
+        totalTokens,
+        latencyMs,
+      });
+
+      res.json({
+        answer: answerText,
+        usage: {
+          requestId,
+          model: usedModel,
+          subjectScope,
+          promptTokens,
+          outputTokens,
+          totalTokens,
+          latencyMs,
+          pacificDateKey,
+          status: 'success',
+          httpStatus: 200,
+        },
+      });
+    } catch (err) {
+      console.error('Error in Tap to Reveal NCERT AI:', err);
+      const mapped = getHttpStatusForGeminiError(err);
+      const latencyMs = Date.now() - startedMs;
+      const pacificDateKey = getPacificDateKey();
+
+      recordServerApiUsage({
+        id: requestId,
+        timestampMs: Date.now(),
+        timestampIso: new Date().toISOString(),
+        pacificDateKey,
+        model: usedModel,
+        subjectScope,
+        mistakesCount: 0,
+        status: mapped.isRateLimit ? 'rate_limited' : 'error',
+        httpStatus: mapped.status,
+        promptTokens: 0,
+        outputTokens: 0,
+        totalTokens: 0,
+        latencyMs,
+        errorMessage: mapped.message,
+      });
+
+      res.status(mapped.status).json({
+        error: mapped.message,
+        usage: {
+          requestId,
+          model: usedModel,
+          subjectScope,
+          promptTokens: 0,
+          outputTokens: 0,
+          totalTokens: 0,
+          latencyMs,
+          pacificDateKey,
+          status: mapped.isRateLimit ? 'rate_limited' : 'error',
+          httpStatus: mapped.status,
+        },
+      });
+    }
+  });
+
+  // ============================================================================
+  // NCERT BIOLOGY PDF AUTO-MASK AI ENDPOINT
+  // ============================================================================
+  const pdfAutoMaskCache = new Map<
+    string,
+    { phrase: string; hint: string; reason: string; color: 'emerald' | 'amber' | 'sky' | 'rose' }[]
+  >();
+  const PDF_AUTO_MASK_CACHE_MAX = 200;
+
+  app.post('/api/pdf-auto-mask', async (req, res) => {
+    const startedMs = Date.now();
+    const requestId = `pdf_mask_${startedMs}_${Math.random().toString(36).slice(2, 8)}`;
+    const subjectScope = 'botany';
+    let usedModel = ACTIVE_GEMINI_MODEL;
+
+    try {
+      const apiKey = process.env.GEMINI_API_KEY;
+      if (!apiKey || !apiKey.trim()) {
+        res.status(500).json({
+          error: 'GEMINI_API_KEY is not configured on the server.',
+        });
+        return;
+      }
+
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      const chapterTitle = cleanInputStr(body.chapterTitle, 140) || 'NCERT Biology Chapter';
+      const pageNumber = Number(body.pageNumber);
+      const safePage =
+        Number.isFinite(pageNumber) && pageNumber >= 1 && pageNumber <= 500
+          ? Math.round(pageNumber)
+          : 1;
+      const pageText = cleanMultilineInputStr(body.pageText, 12000);
+      const rawIntensity = cleanInputStr(body.intensity, 24).toLowerCase();
+      const intensity: 'essential' | 'standard' | 'hardcore' =
+        rawIntensity === 'essential' || rawIntensity === 'hardcore' ? rawIntensity : 'standard';
+
+      if (!pageText || pageText.length < 25) {
+        res.status(400).json({
+          error: 'This PDF page does not contain enough readable text for AI masking.',
+        });
+        return;
+      }
+
+      const textHash = crypto
+        .createHash('sha1')
+        .update(`${chapterTitle}::${safePage}::${intensity}::${pageText}`)
+        .digest('hex');
+
+      const cached = pdfAutoMaskCache.get(textHash);
+      if (cached) {
+        const latencyMs = Date.now() - startedMs;
+        res.json({
+          items: cached,
+          cached: true,
+          usage: {
+            requestId,
+            model: usedModel,
+            subjectScope,
+            promptTokens: 0,
+            outputTokens: 0,
+            totalTokens: 0,
+            latencyMs,
+            pacificDateKey: getPacificDateKey(),
+            status: 'success',
+            httpStatus: 200,
+          },
+        });
+        return;
+      }
+
+      const targetRange =
+        intensity === 'essential'
+          ? '8 to 12 most critical'
+          : intensity === 'hardcore'
+          ? '22 to 32 high-density'
+          : '14 to 20 high-yield';
+
+      const systemInstruction = `You are a senior NEET UG Biology NCERT examiner who creates Active Recall "Tap-to-Reveal" occlusion masks directly on NCERT Biology textbook PDF pages.
+Your job is to select the exact verbatim words or short phrases (1 to 5 words max per mask) from the provided NCERT PDF page text that NEET frequently tests:
+- Scientific names, genera, families, orders, classes, phyla, kingdoms, and Table cells
+- Exact numbers, years, dates, ranges, percentages, and measurements
+- Scientist names, book titles, awards, full forms/acronyms (e.g. ICBN, ICZN)
+- Defining keywords, NCERT bold terms, exceptions, comparative words ("decreasing", "increasing", "lowest", "highest", "only", "both")
+
+STRICT RULES:
+1. Every "phrase" MUST appear VERBATIM (exact spelling & word sequence) inside the provided page text so it can be highlighted and masked accurately on the PDF.
+2. Keep each phrase short and sharp (1 to 5 words; never mask an entire long sentence).
+3. Avoid generic filler words, page headers ("Reprint 2026-27", "BIOLOGY"), or exercise questions unless a key term is inside them.
+4. Provide a very short 1–4 word "hint" (what kind of answer is hidden, without giving away the hidden word itself! e.g. "Scientist", "Plant Family", "Known species count", "1983 Award").
+5. Provide a concise 1-sentence NEET "reason" explaining why this point matters.
+6. Choose a semantic "color": "rose" for must-know PYQ traps/tables/numbers, "emerald" for NCERT bold terms/definitions, "amber" for years/dates/scientists/rules, "sky" for biological examples & species names.
+7. Return ${targetRange} distinct non-overlapping items.`;
+
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: {
+          headers: {
+            'User-Agent': 'aistudio-build',
+          },
+        },
+      });
+
+      const responseSchema = {
+        type: Type.OBJECT,
+        properties: {
+          items: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                phrase: {
+                  type: Type.STRING,
+                  description: 'Exact verbatim 1-5 word substring from the page text to mask.',
+                },
+                hint: {
+                  type: Type.STRING,
+                  description: 'Short 1-4 word recall clue that does not reveal the answer.',
+                },
+                reason: {
+                  type: Type.STRING,
+                  description: 'Concise 1-sentence reason why this point is high-yield for NEET.',
+                },
+                color: {
+                  type: Type.STRING,
+                  description: 'One of: emerald, amber, sky, rose',
+                },
+              },
+              required: ['phrase', 'hint', 'reason', 'color'],
+            },
+          },
+        },
+        required: ['items'],
+      };
+
+      const userPrompt = `Chapter: ${chapterTitle}
+PDF Page Number: ${safePage}
+Target Mask Density: ${intensity.toUpperCase()} (${targetRange} items)
+
+EXACT PAGE TEXT:
+"""
+${pageText}
+"""
+
+Select the best verbatim NEET high-yield phrases from this page to mask for Tap-to-Reveal active recall.`;
+
+      const modelCandidates: { model: string; thinkingLevel: ThinkingLevel; timeoutMs: number }[] = [
+        {
+          model: FALLBACK_FAST_GEMINI_MODEL,
+          thinkingLevel: ThinkingLevel.MINIMAL,
+          timeoutMs: 28000,
+        },
+        {
+          model: ACTIVE_GEMINI_MODEL,
+          thinkingLevel: ThinkingLevel.LOW,
+          timeoutMs: 28000,
+        },
+      ];
+
+      let lastErr: unknown = null;
+      let parsedItems: {
+        phrase: string;
+        hint: string;
+        reason: string;
+        color: 'emerald' | 'amber' | 'sky' | 'rose';
+      }[] = [];
+      let promptTokens = 0;
+      let outputTokens = 0;
+      let totalTokens = 0;
+
+      for (const candidate of modelCandidates) {
+        usedModel = candidate.model;
+        try {
+          const response = await withTimeout(
+            ai.models.generateContent({
+              model: candidate.model,
+              contents: userPrompt,
+              config: {
+                systemInstruction,
+                responseMimeType: 'application/json',
+                responseSchema,
+                thinkingConfig: {
+                  thinkingLevel: candidate.thinkingLevel,
+                },
+              },
+            }),
+            candidate.timeoutMs,
+            `PDF Auto-Mask AI (${candidate.model})`,
+          );
+
+          const rawJson = (response.text ?? '').trim();
+          if (!rawJson) {
+            throw new Error('Empty JSON returned by PDF Auto-Mask AI.');
+          }
+          const parsed = JSON.parse(rawJson) as { items?: unknown[] };
+          const rawList = Array.isArray(parsed.items) ? parsed.items : [];
+          const seen = new Set<string>();
+          const valid: typeof parsedItems = [];
+
+          for (const entry of rawList) {
+            if (!entry || typeof entry !== 'object') continue;
+            const e = entry as Record<string, unknown>;
+            const phrase = cleanInputStr(e.phrase, 120);
+            if (!phrase || phrase.length < 2) continue;
+            const key = phrase.toLowerCase();
+            if (seen.has(key)) continue;
+            seen.add(key);
+
+            const hint = cleanInputStr(e.hint, 60) || 'Key NCERT point';
+            const reason = cleanInputStr(e.reason, 220) || 'High-yield NCERT Biology fact.';
+            const rawColor = cleanInputStr(e.color, 16).toLowerCase();
+            const color: 'emerald' | 'amber' | 'sky' | 'rose' =
+              rawColor === 'amber' || rawColor === 'sky' || rawColor === 'rose'
+                ? rawColor
+                : 'emerald';
+
+            valid.push({ phrase, hint, reason, color });
+          }
+
+          parsedItems = valid.slice(0, 40);
+          const meta = response.usageMetadata;
+          promptTokens = Number(meta?.promptTokenCount ?? 0) || 0;
+          outputTokens = Number(meta?.candidatesTokenCount ?? 0) || 0;
+          totalTokens = Number(meta?.totalTokenCount ?? 0) || promptTokens + outputTokens;
+          lastErr = null;
+          break;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+
+      if (lastErr) throw lastErr;
+
+      if (parsedItems.length > 0) {
+        if (pdfAutoMaskCache.size >= PDF_AUTO_MASK_CACHE_MAX) {
+          const oldest = pdfAutoMaskCache.keys().next().value;
+          if (oldest) pdfAutoMaskCache.delete(oldest);
+        }
+        pdfAutoMaskCache.set(textHash, parsedItems);
+      }
+
+      const latencyMs = Date.now() - startedMs;
+      const pacificDateKey = getPacificDateKey();
+
+      recordServerApiUsage({
+        id: requestId,
+        timestampMs: Date.now(),
+        timestampIso: new Date().toISOString(),
+        pacificDateKey,
+        model: usedModel,
+        subjectScope,
+        mistakesCount: parsedItems.length,
+        status: 'success',
+        httpStatus: 200,
+        promptTokens,
+        outputTokens,
+        totalTokens,
+        latencyMs,
+      });
+
+      res.json({
+        items: parsedItems,
+        cached: false,
+        usage: {
+          requestId,
+          model: usedModel,
+          subjectScope,
+          promptTokens,
+          outputTokens,
+          totalTokens,
+          latencyMs,
+          pacificDateKey,
+          status: 'success',
+          httpStatus: 200,
+        },
+      });
+    } catch (err) {
+      console.error('Error in PDF Auto-Mask AI:', err);
+      const mapped = getHttpStatusForGeminiError(err);
+      const latencyMs = Date.now() - startedMs;
+      const pacificDateKey = getPacificDateKey();
+
+      recordServerApiUsage({
+        id: requestId,
+        timestampMs: Date.now(),
+        timestampIso: new Date().toISOString(),
+        pacificDateKey,
+        model: usedModel,
+        subjectScope,
+        mistakesCount: 0,
+        status: mapped.isRateLimit ? 'rate_limited' : 'error',
+        httpStatus: mapped.status,
+        promptTokens: 0,
+        outputTokens: 0,
+        totalTokens: 0,
+        latencyMs,
+        errorMessage: mapped.message,
+      });
+
+      res.status(mapped.status).json({
+        error: mapped.message,
+        usage: {
+          requestId,
+          model: usedModel,
+          subjectScope,
+          promptTokens: 0,
+          outputTokens: 0,
+          totalTokens: 0,
+          latencyMs,
+          pacificDateKey,
+          status: mapped.isRateLimit ? 'rate_limited' : 'error',
+          httpStatus: mapped.status,
+        },
+      });
+    }
+  });
+
+  // ============================================================================
+  // BIOLOGY PDF TAP-TO-REVEAL — PAGE-WISE HINGLISH VOICE EXPLANATION (GEMINI TTS)
+  // ============================================================================
+  interface ServerBioVoiceCue {
+    startFrac: number;
+    endFrac: number;
+    lineStart?: number;
+    lineEnd?: number;
+    anchorQuote: string;
+    spokenText: string;
+  }
+
+  const BIO_CUE_STOP_WORDS = new Set([
+    'the', 'and', 'for', 'that', 'with', 'this', 'from', 'are', 'was', 'were',
+    'have', 'has', 'had', 'not', 'but', 'can', 'will', 'all', 'into', 'also',
+    'they', 'their', 'them', 'these', 'those', 'which', 'what', 'when', 'where',
+    'about', 'page', 'ncert', 'neet', 'biology', 'chapter', 'students', 'hello',
+    'hain', 'mein', 'yahan', 'hum', 'aap', 'dekho', 'samajhte', 'bahut', 'important',
+    'point', 'yaad', 'rakhna', 'iska', 'iske', 'liye', 'hota', 'hoti', 'hote',
+    'karne', 'karta', 'karti', 'wala', 'wali', 'ekdam', 'direct', 'question',
+    'aata', 'pooch', 'sakte', 'jaise', 'matlab', 'yani', 'bilkul', 'dhyan',
+  ]);
+
+  function computeBioVoiceCueTimings(
+    segments: Array<{
+      lineStart?: number;
+      lineEnd?: number;
+      anchorQuote: string;
+      spokenText: string;
+    }>,
+  ): ServerBioVoiceCue[] {
+    const cleaned = segments
+      .map((s) => ({
+        lineStart:
+          typeof s.lineStart === 'number' && Number.isInteger(s.lineStart) && s.lineStart >= 1
+            ? s.lineStart
+            : undefined,
+        lineEnd:
+          typeof s.lineEnd === 'number' && Number.isInteger(s.lineEnd) && s.lineEnd >= 1
+            ? s.lineEnd
+            : undefined,
+        anchorQuote: s.anchorQuote.replace(/\s+/g, ' ').trim().slice(0, 140),
+        spokenText: s.spokenText
+          .replace(/[*_`#>-]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim(),
+      }))
+      .filter((s) => s.spokenText.length >= 6);
+
+    if (cleaned.length === 0) return [];
+
+    // Weighted syllable/word + natural punctuation pause model for tight audio-to-line timing
+    const weights = cleaned.map((seg) => {
+      const words = seg.spokenText.split(/\s+/).filter(Boolean).length;
+      const majorPauses = (seg.spokenText.match(/[.!?]/g) || []).length;
+      const minorPauses = (seg.spokenText.match(/[,;:]/g) || []).length;
+      return Math.max(
+        24,
+        seg.spokenText.length * 0.68 + words * 3.8 + majorPauses * 15 + minorPauses * 7 + 10,
+      );
+    });
+    const totalWeight = weights.reduce((sum, w) => sum + w, 0) || 1;
+
+    let cursor = 0;
+    return cleaned.map((seg, idx) => {
+      const startFrac = Math.round((cursor / totalWeight) * 10000) / 10000;
+      cursor += weights[idx];
+      const endFrac =
+        idx === cleaned.length - 1
+          ? 1
+          : Math.round((cursor / totalWeight) * 10000) / 10000;
+      const cue: ServerBioVoiceCue = {
+        startFrac,
+        endFrac,
+        anchorQuote: seg.anchorQuote,
+        spokenText: seg.spokenText,
+      };
+      if (seg.lineStart !== undefined) {
+        cue.lineStart = seg.lineStart;
+        cue.lineEnd = Math.max(seg.lineStart, seg.lineEnd ?? seg.lineStart);
+      }
+      return cue;
+    });
+  }
+
+  /**
+   * Downsamples standard 16-bit mono PCM WAV (e.g., 24 kHz from Gemini TTS) to crisp 16 kHz mono WAV
+   * to shrink Firestore chunk storage & student mobile bandwidth by ~33%, and computes exact durationSec.
+   */
+  function optimizeWavForCloudDelivery(
+    audioBase64: string,
+    mimeType: string,
+    fallbackWordCount: number,
+  ): { audioBase64: string; mimeType: string; durationSec: number } {
+    const estDuration = Math.max(5, Math.round(fallbackWordCount / 2.5));
+    try {
+      const buf = Buffer.from(audioBase64, 'base64');
+      if (
+        buf.length < 44 ||
+        buf.toString('ascii', 0, 4) !== 'RIFF' ||
+        buf.toString('ascii', 8, 12) !== 'WAVE'
+      ) {
+        return { audioBase64, mimeType, durationSec: estDuration };
+      }
+
+      // Locate 'fmt ' and 'data' chunks cleanly
+      let offset = 12;
+      let audioFormat = 0;
+      let numChannels = 0;
+      let sampleRate = 0;
+      let bitsPerSample = 0;
+      let dataOffset = -1;
+      let dataSize = 0;
+
+      while (offset + 8 <= buf.length) {
+        const chunkId = buf.toString('ascii', offset, offset + 4);
+        const chunkSize = buf.readUInt32LE(offset + 4);
+        const payloadStart = offset + 8;
+        if (chunkId === 'fmt ' && chunkSize >= 16 && payloadStart + 16 <= buf.length) {
+          audioFormat = buf.readUInt16LE(payloadStart);
+          numChannels = buf.readUInt16LE(payloadStart + 2);
+          sampleRate = buf.readUInt32LE(payloadStart + 4);
+          bitsPerSample = buf.readUInt16LE(payloadStart + 14);
+        } else if (chunkId === 'data') {
+          dataOffset = payloadStart;
+          dataSize = Math.min(chunkSize, buf.length - payloadStart);
+          break;
+        }
+        offset = payloadStart + chunkSize + (chunkSize % 2);
+      }
+
+      if (
+        audioFormat !== 1 ||
+        numChannels !== 1 ||
+        bitsPerSample !== 16 ||
+        sampleRate <= 0 ||
+        dataOffset < 0 ||
+        dataSize < 2
+      ) {
+        return { audioBase64, mimeType, durationSec: estDuration };
+      }
+
+      const srcSamples = Math.floor(dataSize / 2);
+      const exactDurationSec = Math.max(1, Math.round(srcSamples / sampleRate));
+
+      const TARGET_RATE = 16000;
+      if (sampleRate <= TARGET_RATE) {
+        return { audioBase64, mimeType: 'audio/wav', durationSec: exactDurationSec };
+      }
+
+      const ratio = sampleRate / TARGET_RATE;
+      const dstSamples = Math.max(1, Math.floor(srcSamples / ratio));
+      const dstDataBytes = dstSamples * 2;
+      const out = Buffer.alloc(44 + dstDataBytes);
+
+      // Write clean 44-byte PCM WAV header
+      out.write('RIFF', 0, 'ascii');
+      out.writeUInt32LE(36 + dstDataBytes, 4);
+      out.write('WAVE', 8, 'ascii');
+      out.write('fmt ', 12, 'ascii');
+      out.writeUInt32LE(16, 16); // PCM fmt chunk size
+      out.writeUInt16LE(1, 20); // AudioFormat = PCM
+      out.writeUInt16LE(1, 22); // Mono
+      out.writeUInt32LE(TARGET_RATE, 24); // SampleRate
+      out.writeUInt32LE(TARGET_RATE * 2, 28); // ByteRate
+      out.writeUInt16LE(2, 32); // BlockAlign
+      out.writeUInt16LE(16, 34); // BitsPerSample
+      out.write('data', 36, 'ascii');
+      out.writeUInt32LE(dstDataBytes, 40);
+
+      for (let i = 0; i < dstSamples; i++) {
+        const srcPos = i * ratio;
+        const idx0 = Math.floor(srcPos);
+        const idx1 = Math.min(srcSamples - 1, idx0 + 1);
+        const frac = srcPos - idx0;
+        const s0 = buf.readInt16LE(dataOffset + idx0 * 2);
+        const s1 = buf.readInt16LE(dataOffset + idx1 * 2);
+        const interp = Math.max(-32768, Math.min(32767, Math.round(s0 + (s1 - s0) * frac)));
+        out.writeInt16LE(interp, 44 + i * 2);
+      }
+
+      return {
+        audioBase64: out.toString('base64'),
+        mimeType: 'audio/wav',
+        durationSec: exactDurationSec,
+      };
+    } catch {
+      return { audioBase64, mimeType, durationSec: estDuration };
+    }
+  }
+
+  function alignBioScriptToPageLines(
+    script: string,
+    pageText: string,
+  ): ServerBioVoiceCue[] {
+    const cleanScript = script.replace(/\s+/g, ' ').trim();
+    if (!cleanScript) return [];
+
+    const rawSentences = cleanScript
+      .split(/(?<=[.!?])\s+/)
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0);
+
+    const chunks: string[] = [];
+    for (const sent of rawSentences) {
+      if (chunks.length > 0 && chunks[chunks.length - 1].length < 85 && sent.length < 130) {
+        chunks[chunks.length - 1] = `${chunks[chunks.length - 1]} ${sent}`;
+      } else {
+        chunks.push(sent);
+      }
+    }
+    if (chunks.length === 0) chunks.push(cleanScript);
+
+    const pageLines = pageText
+      .split(/\r?\n/)
+      .map((l) => l.replace(/\s+/g, ' ').trim())
+      .filter(
+        (l) =>
+          l.length >= 12 &&
+          !/^reprint\s+\d{4}/i.test(l) &&
+          !/^\d+\s+biology$/i.test(l) &&
+          !/^biology\s+\d+$/i.test(l),
+      );
+
+    const extractTokens = (text: string): string[] =>
+      text
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]+/g, ' ')
+        .split(/\s+/)
+        .filter((t) => t.length >= 3 && !BIO_CUE_STOP_WORDS.has(t));
+
+    const lineTokenSets = pageLines.map((l) => new Set(extractTokens(l)));
+    let lastLineIdx = 0;
+
+    const segments = chunks.map((chunk, idx) => {
+      if (pageLines.length === 0) {
+        return { anchorQuote: '', spokenText: chunk };
+      }
+      const chunkTokens = extractTokens(chunk);
+      const expectedIdx =
+        chunks.length > 1
+          ? (idx / (chunks.length - 1)) * (pageLines.length - 1)
+          : 0;
+
+      let bestIdx = Math.min(pageLines.length - 1, Math.round(expectedIdx));
+      let bestScore = -1;
+
+      for (let li = 0; li < pageLines.length; li++) {
+        const lSet = lineTokenSets[li];
+        let overlap = 0;
+        for (const tok of chunkTokens) {
+          if (lSet.has(tok)) {
+            overlap += tok.length >= 6 ? 2.4 : 1.5;
+          } else if (tok.length >= 5) {
+            for (const lt of lSet) {
+              if (lt.length >= 5 && (lt.startsWith(tok.slice(0, 5)) || tok.startsWith(lt.slice(0, 5)))) {
+                overlap += 1.0;
+                break;
+              }
+            }
+          }
+        }
+        const dist = Math.abs(li - expectedIdx) / Math.max(1, pageLines.length);
+        const positionBonus = Math.exp(-(dist * dist) / 0.14) * 1.4;
+        const backwardPenalty = li + 2 < lastLineIdx ? -0.8 : 0;
+        const total = overlap + positionBonus + backwardPenalty;
+        if (total > bestScore) {
+          bestScore = total;
+          bestIdx = li;
+        }
+      }
+
+      lastLineIdx = Math.max(lastLineIdx, bestIdx);
+      const quoteWords = pageLines[bestIdx].split(/\s+/).slice(0, 9).join(' ');
+      return {
+        anchorQuote: quoteWords,
+        spokenText: chunk,
+      };
+    });
+
+    return computeBioVoiceCueTimings(segments);
+  }
+
+  const BIO_VOICE_CACHE_MAX = 48;
+  const bioPageVoiceCache = new Map<
+    string,
+    {
+      script: string;
+      cues: Array<ServerBioVoiceCue | EdgeSyncedBioCue>;
+      audioBase64: string;
+      mimeType: string;
+      voiceName: string;
+      durationSec: number;
+      ttsEngine?: string;
+    }
+  >();
+
+  // Per-model TTS cooldown tracker so exhausted Free Tier models are skipped automatically
+  const ttsModelCooldownUntil = new Map<
+    string,
+    { untilMs: number; isDaily: boolean; reason: string }
+  >();
+
+  function parseTtsQuotaError(err: unknown): {
+    isQuota: boolean;
+    isDaily: boolean;
+    cooldownMs: number;
+    retryAfterSec: number;
+  } {
+    const rawStatus = Number((err as { status?: number })?.status ?? 0);
+    const rawMsg = err instanceof Error ? err.message : String(err);
+    const lower = rawMsg.toLowerCase();
+    const isQuota =
+      rawStatus === 429 ||
+      lower.includes('resource_exhausted') ||
+      lower.includes('quota') ||
+      lower.includes('rate limit');
+    if (!isQuota) {
+      return { isQuota: false, isDaily: false, cooldownMs: 0, retryAfterSec: 0 };
+    }
+    const isDaily =
+      lower.includes('perday') ||
+      lower.includes('per day') ||
+      lower.includes('free_tier_requests');
+    const retryMatch = rawMsg.match(/"retryDelay"\s*:\s*"(\d+)s"/i);
+    const parsedSec = retryMatch ? Number(retryMatch[1]) : 0;
+    // Cap in-memory cooldown to 10 min if user swaps API key or upgrades billing, while respecting short delays
+    const retryAfterSec = parsedSec > 0 ? parsedSec : isDaily ? 3600 : 45;
+    const cooldownMs = isDaily
+      ? Math.min(10 * 60 * 1000, retryAfterSec * 1000)
+      : Math.min(90 * 1000, Math.max(20 * 1000, retryAfterSec * 1000));
+    return { isQuota: true, isDaily, cooldownMs, retryAfterSec };
+  }
+
+  function getAvailableTtsModels(apiKey: string): string[] {
+    const now = Date.now();
+    const keyFingerprint = crypto.createHash('sha1').update(apiKey).digest('hex').slice(0, 8);
+    return TTS_MODEL_CANDIDATES.filter((m) => {
+      const entry = ttsModelCooldownUntil.get(`${keyFingerprint}:${m}`);
+      if (!entry) return true;
+      if (now >= entry.untilMs) {
+        ttsModelCooldownUntil.delete(`${keyFingerprint}:${m}`);
+        return true;
+      }
+      return false;
+    });
+  }
+
+  // Public zero-Firestore static Biology audio manifest endpoint
+  app.get('/api/bio-audio/manifest', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(readStaticBioAudioManifest());
+  });
+
+  // Admin-only delete for static Biology page audio (.mp3 + .json + manifest entry)
+  app.delete('/api/bio-page-voice/:audioId', async (req, res) => {
+    const authCheck = await verifyAdminFirebaseToken(req.headers.authorization);
+    if (!authCheck.ok) {
+      res.status(authCheck.status).json({ error: authCheck.error });
+      return;
+    }
+    try {
+      const audioId = cleanInputStr(req.params.audioId, 96);
+      const removed = await deleteStaticBioPageAudio(audioId);
+      res.json({ ok: true, removed, audioId });
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Could not delete saved page audio.',
+      });
+    }
+  });
+
+  app.post('/api/bio-page-voice', async (req, res) => {
+    // Cryptographic server-side Admin gate: only the verified admin can generate audio
+    const authCheck = await verifyAdminFirebaseToken(req.headers.authorization);
+    if (!authCheck.ok) {
+      res.status(authCheck.status).json({ error: authCheck.error });
+      return;
+    }
+
+    const startedMs = Date.now();
+    const requestId = `biovoice_${startedMs}_${Math.random().toString(36).slice(2, 7)}`;
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
+      string,
+      unknown
+    >;
+
+    const chapterId = cleanInputStr(body.chapterId, 64) || 'bio-chapter';
+    const chapterTitle = cleanInputStr(body.chapterTitle, 160) || 'NCERT Biology Chapter';
+    const pageNumber = Number(body.pageNumber);
+    const safePage = Number.isFinite(pageNumber) && pageNumber > 0 ? Math.round(pageNumber) : 1;
+    const pageText = cleanMultilineInputStr(body.pageText, 12000);
+    const numberedLines = cleanMultilineInputStr(body.numberedLines, 14000);
+    const forceRegenerate = body.forceRegenerate === true;
+    const rawVoice = cleanInputStr(body.voiceName, 24);
+    const voiceName = VALID_BIO_VOICE_NAMES.has(rawVoice) ? rawVoice : 'Kore';
+    const subjectScope = 'botany';
+    let usedModel: string = TTS_GEMINI_MODEL;
+
+    try {
+      const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+      if (!apiKey) {
+        const msg =
+          'GEMINI_API_KEY is not configured on the server yet. Please add GEMINI_API_KEY in AI Studio Secrets.';
+        res.status(503).json({ error: msg });
+        return;
+      }
+
+      const sourceLinesText = numberedLines || pageText;
+      if (!sourceLinesText || sourceLinesText.length < 20) {
+        res.status(400).json({
+          error: 'Could not read enough text from this PDF page to generate a voice explanation.',
+        });
+        return;
+      }
+
+      // Count available numbered lines [L1]..[LN] to validate model output bounds
+      const maxLineNum = numberedLines
+        ? (numberedLines.match(/^\[L(\d+)\]/gm) || []).reduce((max, tag) => {
+            const n = Number(tag.slice(2, -1));
+            return Number.isFinite(n) && n > max ? n : max;
+          }, 0)
+        : 0;
+
+      const sarvamApiKey = (process.env.SARVAM_API_KEY || '').trim();
+      if (!sarvamApiKey) {
+        res.status(503).json({
+          error:
+            'SARVAM_API_KEY is not active on the server yet. Please save SARVAM_API_KEY in AI Studio Settings > Secrets and reload the preview.',
+        });
+        return;
+      }
+
+      const cacheKey = crypto
+        .createHash('sha1')
+        .update(`gen_v5_sarvam_sync::${voiceName}::${chapterId}::${safePage}::${sourceLinesText}`)
+        .digest('hex');
+
+      if (!forceRegenerate) {
+        const cached = bioPageVoiceCache.get(cacheKey);
+        if (cached) {
+          const saved = await saveStaticBioPageAudio({
+            chapterId,
+            pageNumber: safePage,
+            voiceName: cached.voiceName,
+            ttsEngine: cached.ttsEngine || 'Sarvam AI',
+            mimeType: cached.mimeType,
+            audioBase64: cached.audioBase64,
+            script: cached.script,
+            cues: cached.cues,
+            durationSec: cached.durationSec,
+          });
+          const latencyMs = Date.now() - startedMs;
+          const pacificDateKey = getPacificDateKey();
+          res.json({
+            savedStatic: true,
+            manifestEntry: saved.entry,
+            audioUrl: saved.entry.audioUrl,
+            metaUrl: saved.entry.metaUrl,
+            script: cached.script,
+            cues: saved.detail.cues,
+            mimeType: saved.entry.mimeType,
+            voiceName: cached.voiceName,
+            durationSec: saved.entry.durationSec,
+            ttsEngine: saved.entry.ttsEngine,
+            cached: true,
+            usage: {
+              requestId,
+              model: cached.ttsEngine || 'sarvam-bulbul',
+              subjectScope,
+              promptTokens: 0,
+              outputTokens: 0,
+              totalTokens: 0,
+              latencyMs,
+              pacificDateKey,
+              status: 'success',
+              httpStatus: 200,
+            },
+          });
+          return;
+        }
+      }
+
+      let finalScript = '';
+      let verifiedSegments: RawGeminiBioSegment[] = [];
+      let finalCues: Array<ServerBioVoiceCue | EdgeSyncedBioCue> = [];
+      let promptTokens = 0;
+      let outputTokens = 0;
+      let totalTokens = 0;
+
+      // Step 1: Generate thorough line-by-line Hinglish NEET Biology mentor script + verified [lineStart, lineEnd] indices
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: {
+          headers: {
+            'User-Agent': 'aistudio-build',
+          },
+        },
+      });
+
+      const BIO_SCRIPT_RESPONSE_SCHEMA = {
+        type: Type.OBJECT,
+        properties: {
+          segments: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                lineStart: { type: Type.INTEGER },
+                lineEnd: { type: Type.INTEGER },
+                anchorQuote: { type: Type.STRING },
+                spokenText: { type: Type.STRING },
+              },
+              required: ['lineStart', 'lineEnd', 'anchorQuote', 'spokenText'],
+            },
+          },
+        },
+        required: ['segments'],
+      };
+
+      const scriptSystemInstruction = `You are a warm, clear Indian NEET-UG Biology teacher explaining an NCERT Biology textbook page out loud in natural spoken Hinglish, walking strictly top-to-bottom from line [L1] to the last meaningful line.
+
+CRITICAL LINE-SYNC & COVERAGE RULES:
+1. STRICT 1-TO-1 LINE ALIGNMENT: Each segment's "spokenText" MUST explain ONLY what is written inside [L{lineStart}]..[L{lineEnd}] — NEVER mention concepts from earlier or later lines inside this segment.
+2. VERBATIM ANCHOR QUOTE: "anchorQuote" MUST be 5 to 8 consecutive words copied VERBATIM from line [L{lineStart}].
+3. COVERAGE: Cover every important NCERT concept, heading, scientific name, definition, exception, numerical value, and table fact from top to bottom. Skip page headers/footers and standalone figure numbers.
+4. TIGHT CHRONOLOGICAL SEGMENTS: Create 7 to 13 sequential segments (fewer on sparse pages), strictly moving top-to-bottom with 1 to 3 line ranges ("lineEnd - lineStart <= 2" whenever possible, max 3).
+5. NATURAL HINGLISH VOICE: Write "spokenText" in crisp conversational Hinglish using Roman script (1 to 2 clear sentences per segment; 180 to 270 total words across the whole page on dense pages), keeping NCERT scientific names, terms, numbers, and examples in English.
+6. PLAIN SPEECH TEXT: Inside "spokenText", never use markdown, asterisks, bullets, emojis, brackets, or "[L1]" tags.`;
+
+      const scriptPrompt = `Chapter: ${chapterTitle}
+PDF Page Number: ${safePage}
+${maxLineNum > 0 ? `Total Numbered Lines on Page: ${maxLineNum} ([L1] through [L${maxLineNum}])` : ''}
+
+NUMBERED NCERT PAGE LINES:
+"""
+${sourceLinesText}
+"""
+
+Return JSON with chronological "segments" covering all important NCERT concepts top-to-bottom. Each segment's "spokenText" must explain ONLY its exact "lineStart".."lineEnd" lines, and "anchorQuote" must be verbatim from "lineStart".`;
+
+      // Prefer gemini-3.1-flash-lite FIRST (fast, high free-tier quota, zero thinking overhead)
+      // with a generous 45s timeout + 1 automatic retry, and gemini-4-hydrogen as fallback.
+      const scriptCandidates: { model: string; thinkingLevel: ThinkingLevel; timeoutMs: number }[] = [
+        { model: FALLBACK_FAST_GEMINI_MODEL, thinkingLevel: ThinkingLevel.MINIMAL, timeoutMs: 45000 },
+        { model: FALLBACK_FAST_GEMINI_MODEL, thinkingLevel: ThinkingLevel.MINIMAL, timeoutMs: 45000 },
+        { model: ACTIVE_GEMINI_MODEL, thinkingLevel: ThinkingLevel.LOW, timeoutMs: 45000 },
+      ];
+
+      let scriptErr: unknown = null;
+      for (let ci = 0; ci < scriptCandidates.length; ci++) {
+        const cand = scriptCandidates[ci];
+        usedModel = cand.model;
+        try {
+          const scriptRes = await withTimeout(
+            ai.models.generateContent({
+              model: cand.model,
+              contents: scriptPrompt,
+              config: {
+                systemInstruction: scriptSystemInstruction,
+                responseMimeType: 'application/json',
+                responseSchema: BIO_SCRIPT_RESPONSE_SCHEMA,
+                thinkingConfig: { thinkingLevel: cand.thinkingLevel },
+              },
+            }),
+            cand.timeoutMs,
+            `Bio Hinglish Script AI (${cand.model})`,
+          );
+
+          const rawText = (scriptRes.text ?? '').trim();
+          let parsedSegments: RawGeminiBioSegment[] = [];
+
+          try {
+            const cleanedJson = rawText
+              .replace(/^```json\s*/i, '')
+              .replace(/^```\s*/i, '')
+              .replace(/```$/i, '')
+              .trim();
+            const parsed = JSON.parse(cleanedJson) as {
+              segments?: Array<{
+                lineStart?: unknown;
+                lineEnd?: unknown;
+                anchorQuote?: unknown;
+                spokenText?: unknown;
+              }>;
+            };
+            if (Array.isArray(parsed?.segments)) {
+              parsedSegments = parsed.segments
+                .map((seg) => {
+                  let lineStart: number | undefined;
+                  let lineEnd: number | undefined;
+                  const rawStart = Number(seg?.lineStart);
+                  const rawEnd = Number(seg?.lineEnd);
+                  if (
+                    maxLineNum > 0 &&
+                    Number.isFinite(rawStart) &&
+                    rawStart >= 1 &&
+                    rawStart <= maxLineNum
+                  ) {
+                    lineStart = Math.round(rawStart);
+                    const safeRawEnd = Number.isFinite(rawEnd) ? Math.round(rawEnd) : lineStart;
+                    lineEnd = Math.max(lineStart, Math.min(maxLineNum, safeRawEnd, lineStart + 3));
+                  }
+                  return {
+                    lineStart,
+                    lineEnd,
+                    anchorQuote: typeof seg?.anchorQuote === 'string' ? seg.anchorQuote.trim() : '',
+                    spokenText:
+                      typeof seg?.spokenText === 'string'
+                        ? seg.spokenText
+                            .replace(/\[L\d+\]/gi, ' ')
+                            .replace(/[*_`#>-]+/g, ' ')
+                            .replace(/\s+/g, ' ')
+                            .trim()
+                        : '',
+                  };
+                })
+                .filter((seg) => seg.spokenText.length >= 8);
+            }
+          } catch {
+            parsedSegments = [];
+          }
+
+          if (parsedSegments.length > 0) {
+            // Cross-verify every segment's [lineStart..lineEnd] against the actual [L1]..[LN] lines!
+            verifiedSegments = numberedLines
+              ? verifyAndSnapSegmentLines(parsedSegments, numberedLines)
+              : parsedSegments;
+            finalScript = verifiedSegments
+              .map((s) => s.spokenText)
+              .join(' ')
+              .slice(0, 3800);
+          } else {
+            const rawFallback = rawText
+              .replace(/[{}"[\]]+/g, ' ')
+              .replace(/[*_`#>-]+/g, ' ')
+              .replace(/\s+/g, ' ')
+              .trim();
+            if (!rawFallback || rawFallback.length < 30) {
+              throw new Error('Empty Hinglish script received from Gemini.');
+            }
+            finalScript = rawFallback.slice(0, 3800);
+            const fallbackCues = alignBioScriptToPageLines(finalScript, pageText);
+            const rawFallbackSegments: RawGeminiBioSegment[] = fallbackCues.map((c) => ({
+              lineStart: c.lineStart,
+              lineEnd: c.lineEnd,
+              anchorQuote: c.anchorQuote,
+              spokenText: c.spokenText,
+            }));
+            verifiedSegments = numberedLines
+              ? verifyAndSnapSegmentLines(rawFallbackSegments, numberedLines)
+              : rawFallbackSegments;
+          }
+
+          if (!finalScript || finalScript.length < 30 || verifiedSegments.length === 0) {
+            throw new Error('Empty Hinglish script received from Gemini.');
+          }
+
+          const meta = scriptRes.usageMetadata;
+          promptTokens += Number(meta?.promptTokenCount ?? 0) || 0;
+          outputTokens += Number(meta?.candidatesTokenCount ?? 0) || 0;
+          totalTokens +=
+            Number(meta?.totalTokenCount ?? 0) || promptTokens + outputTokens;
+          scriptErr = null;
+          break;
+        } catch (err) {
+          scriptErr = err;
+          const errMsg = err instanceof Error ? err.message : String(err);
+          console.warn(
+            `[BioVoice Script] Attempt ${ci + 1}/${scriptCandidates.length} (${cand.model}) failed: ${errMsg.slice(0, 220)}`,
+          );
+          if (ci + 1 < scriptCandidates.length) {
+            await new Promise((r) => setTimeout(r, 700));
+          }
+        }
+      }
+      if (scriptErr) throw scriptErr;
+
+      // Step 2: Synthesize EACH segment individually via Sarvam AI Bulbul (default: Sanchita female educational)!
+      // Gives ultra-natural Indian Hinglish voice + exact audio-frame millisecond timestamps (0.00ms drift!)
+      const sarvamAudio = await synthesizeSyncedSarvamSegments(
+        verifiedSegments,
+        voiceName,
+        sarvamApiKey,
+      );
+      const finalAudioBase64 = sarvamAudio.audioBase64;
+      const finalMimeType = sarvamAudio.mimeType;
+      const finalDurationSec = sarvamAudio.durationSec;
+      finalCues = sarvamAudio.cues;
+      const ttsEngineLabel = `Sarvam ${sarvamAudio.sarvamSpeaker}`;
+      usedModel = `${usedModel}+sarvam:${sarvamAudio.sarvamModel}/${sarvamAudio.sarvamSpeaker}`;
+
+      // Save permanently into /public/assets/biology-audio/ (ZERO Firestore write/read units!)
+      const savedStatic = await saveStaticBioPageAudio({
+        chapterId,
+        pageNumber: safePage,
+        voiceName,
+        ttsEngine: ttsEngineLabel,
+        mimeType: finalMimeType,
+        audioBase64: finalAudioBase64,
+        script: finalScript,
+        cues: finalCues,
+        durationSec: finalDurationSec,
+      });
+
+      // Store in server LRU cache for instant replay
+      if (bioPageVoiceCache.size >= BIO_VOICE_CACHE_MAX) {
+        const oldest = bioPageVoiceCache.keys().next().value;
+        if (oldest) bioPageVoiceCache.delete(oldest);
+      }
+      bioPageVoiceCache.set(cacheKey, {
+        script: finalScript,
+        cues: savedStatic.detail.cues,
+        audioBase64: finalAudioBase64,
+        mimeType: savedStatic.entry.mimeType,
+        voiceName,
+        durationSec: savedStatic.entry.durationSec,
+        ttsEngine: ttsEngineLabel,
+      });
+
+      const latencyMs = Date.now() - startedMs;
+      const pacificDateKey = getPacificDateKey();
+
+      recordServerApiUsage({
+        id: requestId,
+        timestampMs: Date.now(),
+        timestampIso: new Date().toISOString(),
+        pacificDateKey,
+        model: usedModel,
+        subjectScope,
+        mistakesCount: 1,
+        status: 'success',
+        httpStatus: 200,
+        promptTokens,
+        outputTokens,
+        totalTokens,
+        latencyMs,
+      });
+
+      res.json({
+        savedStatic: true,
+        manifestEntry: savedStatic.entry,
+        audioUrl: savedStatic.entry.audioUrl,
+        metaUrl: savedStatic.entry.metaUrl,
+        script: finalScript,
+        cues: savedStatic.detail.cues,
+        mimeType: savedStatic.entry.mimeType,
+        voiceName,
+        durationSec: savedStatic.entry.durationSec,
+        ttsEngine: ttsEngineLabel,
+        cached: false,
+        usage: {
+          requestId,
+          model: usedModel,
+          subjectScope,
+          promptTokens,
+          outputTokens,
+          totalTokens,
+          latencyMs,
+          pacificDateKey,
+          status: 'success',
+          httpStatus: 200,
+        },
+      });
+    } catch (err) {
+      const mapped = getHttpStatusForGeminiError(err);
+      if (mapped.isRateLimit) {
+        console.warn(`[BioVoice TTS] Quota/rate limit on ${usedModel}: ${mapped.message}`);
+      } else {
+        console.error('Error in Biology Page Voice TTS:', err);
+      }
+      const latencyMs = Date.now() - startedMs;
+      const pacificDateKey = getPacificDateKey();
+
+      recordServerApiUsage({
+        id: requestId,
+        timestampMs: Date.now(),
+        timestampIso: new Date().toISOString(),
+        pacificDateKey,
+        model: usedModel,
+        subjectScope,
+        mistakesCount: 0,
+        status: mapped.isRateLimit ? 'rate_limited' : 'error',
+        httpStatus: mapped.status,
+        promptTokens: 0,
+        outputTokens: 0,
+        totalTokens: 0,
+        latencyMs,
+        errorMessage: mapped.message,
+      });
+
+      res.status(mapped.status).json({
+        error: mapped.message,
+        quotaExhausted: mapped.isRateLimit,
+        usage: {
+          requestId,
+          model: usedModel,
+          subjectScope,
+          promptTokens: 0,
+          outputTokens: 0,
+          totalTokens: 0,
+          latencyMs,
+          pacificDateKey,
+          status: mapped.isRateLimit ? 'rate_limited' : 'error',
+          httpStatus: mapped.status,
+        },
+      });
+    }
+  });
+
   const httpServer = http.createServer(app);
 
+  // Serve static Biology audio with instant no-store JSON manifest/cues & cache-busted MP3 streaming
+  const bioAudioStaticOptions = {
+    setHeaders: (res: express.Response, filePath: string) => {
+      if (filePath.endsWith('.json')) {
+        res.setHeader('Cache-Control', 'no-store');
+      } else {
+        res.setHeader('Cache-Control', 'public, max-age=3600');
+      }
+    },
+  };
+  app.use('/assets/biology-audio', express.static(PUBLIC_BIO_AUDIO_DIR, bioAudioStaticOptions));
+  if (IS_PROD) {
+    app.use('/assets/biology-audio', express.static(DIST_BIO_AUDIO_DIR, bioAudioStaticOptions));
+  }
+
   if (!IS_PROD) {
+    // Serve public/assets directly before Vite middleware so PDFs & diagrams never fall back to index.html when file watching is disabled
+    app.use('/assets', express.static(path.resolve(__dirname, 'public', 'assets')));
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: {
@@ -1371,9 +3019,11 @@ Strict Guidelines:
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
+    const publicDir = path.resolve(__dirname, 'public');
     app.use(express.static(distDir, { index: false }));
+    app.use(express.static(publicDir, { index: false }));
     app.get('*', (req, res, next) => {
-      if (req.path.startsWith('/api/')) {
+      if (req.path.startsWith('/api/') || req.path.startsWith('/assets/')) {
         next();
         return;
       }

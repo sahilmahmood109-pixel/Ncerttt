@@ -28,12 +28,12 @@ function renderKatexHtml(tex: string, displayMode: boolean): string {
 
 /**
  * Strips custom markup ([[IMG:...]], [[TABLE]], [[SUB:...]], [[SUP:...]], $...$)
- * into clean human-readable plain text for previews, exports, or accessibility labels.
+ * into clean human-readable plain text for previews, search indexing, or accessibility labels.
  */
 export function stripTextbookMarkup(text: string): string {
   if (!text) return '';
   return text
-    .replace(/\[\[IMG:https?:\/\/[^\]]+\]\]/g, '[Diagram]')
+    .replace(/\[\[IMG:(?:https?:\/\/|\/)[^\]]+\]\]/g, '[Diagram]')
     .replace(/\[\[TABLE\]\]([\s\S]*?)\[\[\/TABLE\]\]/g, (_, body: string) =>
       body
         .split('\n')
@@ -59,15 +59,91 @@ export function stripTextbookMarkup(text: string): string {
     .trim();
 }
 
-function renderInlineSegments(text: string, keyPrefix: string): React.ReactNode {
+/**
+ * Truncates textbook-formatted strings for compact previews (like Search rows)
+ * WITHOUT splitting inside $...$, $$...$$, or [[...]] tokens, so KaTeX and
+ * subscripts/superscripts stay intact and render crisply.
+ */
+export function truncateTextbookText(text: string, maxVisibleChars = 140): string {
+  if (!text) return '';
+  // Collapse block tables & diagrams to compact markers and flatten display math to inline
+  const flattened = text
+    .replace(/\[\[TABLE\]\][\s\S]*?\[\[\/TABLE\]\]/g, ' [Table] ')
+    .replace(/\[\[IMG:(?:https?:\/\/|\/)[^\]]+\]\]/g, ' [Diagram] ')
+    .replace(/\$\$([\s\S]*?)\$\$/g, (_, inner: string) => {
+      const compact = inner
+        .replace(/\\begin\{(?:aligned|matrix|vmatrix)\}/g, '')
+        .replace(/\\end\{(?:aligned|matrix|vmatrix)\}/g, '')
+        .replace(/\\\\/g, ', ')
+        .replace(/&/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return compact ? `$${compact}$` : '';
+    })
+    .replace(/\s*\n+\s*/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (stripTextbookMarkup(flattened).length <= maxVisibleChars) {
+    return flattened;
+  }
+
+  const tokenRegex =
+    /(\$(?:\\.|[^$\n])+?\$|\[\[SUB:[\s\S]*?\]\]|\[\[SUP:[\s\S]*?\]\]|\[\[U:[\s\S]*?\]\])/g;
+
+  let out = '';
+  let visibleCount = 0;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = tokenRegex.exec(flattened)) !== null) {
+    if (match.index > lastIndex) {
+      const plain = flattened.slice(lastIndex, match.index);
+      const remaining = maxVisibleChars - visibleCount;
+      if (plain.length >= remaining) {
+        out += plain.slice(0, Math.max(0, remaining)).trimEnd();
+        return `${out}…`;
+      }
+      out += plain;
+      visibleCount += plain.length;
+    }
+
+    const token = match[0];
+    const tokenVisibleLen = Math.max(1, stripTextbookMarkup(token).length);
+    if (visibleCount + tokenVisibleLen > maxVisibleChars + 14 && visibleCount > 0) {
+      return `${out.trimEnd()}…`;
+    }
+    out += token;
+    visibleCount += tokenVisibleLen;
+    lastIndex = tokenRegex.lastIndex;
+  }
+
+  if (lastIndex < flattened.length) {
+    const tail = flattened.slice(lastIndex);
+    const remaining = maxVisibleChars - visibleCount;
+    if (tail.length > remaining) {
+      out += tail.slice(0, Math.max(0, remaining)).trimEnd();
+      return `${out}…`;
+    }
+    out += tail;
+  }
+
+  return out;
+}
+
+function renderInlineSegments(
+  text: string,
+  keyPrefix: string,
+  options?: { compactImg?: boolean }
+): React.ReactNode {
   if (!text) return null;
   if (!text.includes('$') && !text.includes('[[')) {
     return text;
   }
 
-  // Tokenize $$...$$, $...$, [[SUB:...]], [[SUP:...]], [[U:...]]
+  // Tokenize $$...$$, $...$, [[IMG:...]], [[SUB:...]], [[SUP:...]], [[U:...]]
   const tokenRegex =
-    /(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\n])+?\$|\[\[SUB:[\s\S]*?\]\]|\[\[SUP:[\s\S]*?\]\]|\[\[U:[\s\S]*?\]\])/g;
+    /(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\n])+?\$|\[\[IMG:(?:https?:\/\/|\/)[^\]]+\]\]|\[\[SUB:[\s\S]*?\]\]|\[\[SUP:[\s\S]*?\]\]|\[\[U:[\s\S]*?\]\])/g;
 
   const nodes: React.ReactNode[] = [];
   let lastIndex = 0;
@@ -101,25 +177,42 @@ function renderInlineSegments(text: string, keyPrefix: string): React.ReactNode 
           dangerouslySetInnerHTML={{ __html: html }}
         />
       );
+    } else if (token.startsWith('[[IMG:') && token.endsWith(']]')) {
+      const src = token.slice(6, -2).trim();
+      nodes.push(
+        <span key={k} className="inline-block align-middle my-1">
+          <img
+            src={src}
+            alt="Question diagram"
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            className={
+              options?.compactImg
+                ? 'max-h-32 w-auto max-w-full rounded-md border border-zinc-200 dark:border-zinc-700 bg-white p-1.5 object-contain'
+                : 'max-h-44 w-auto max-w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white p-1.5 object-contain'
+            }
+          />
+        </span>
+      );
     } else if (token.startsWith('[[SUB:') && token.endsWith(']]')) {
       const inner = token.slice(6, -2);
       nodes.push(
         <sub key={k} className="text-[0.76em] leading-none align-sub">
-          {renderInlineSegments(inner, `${k}-sub`)}
+          {renderInlineSegments(inner, `${k}-sub`, options)}
         </sub>
       );
     } else if (token.startsWith('[[SUP:') && token.endsWith(']]')) {
       const inner = token.slice(6, -2);
       nodes.push(
         <sup key={k} className="text-[0.76em] leading-none align-super">
-          {renderInlineSegments(inner, `${k}-sup`)}
+          {renderInlineSegments(inner, `${k}-sup`, options)}
         </sup>
       );
     } else if (token.startsWith('[[U:') && token.endsWith(']]')) {
       const inner = token.slice(4, -2);
       nodes.push(
         <u key={k} className="underline decoration-1 underline-offset-2">
-          {renderInlineSegments(inner, `${k}-u`)}
+          {renderInlineSegments(inner, `${k}-u`, options)}
         </u>
       );
     }
@@ -166,7 +259,9 @@ function renderTableBlock(tableBody: string, key: string): React.ReactNode {
                       key={`${key}-r${rIdx}-c${cIdx}`}
                       className="px-3 py-1.5 text-left border-r last:border-r-0 border-zinc-200 dark:border-zinc-700/80 align-top"
                     >
-                      {renderInlineSegments(cell, `${key}-r${rIdx}-c${cIdx}`)}
+                      {renderInlineSegments(cell, `${key}-r${rIdx}-c${cIdx}`, {
+                        compactImg: true,
+                      })}
                     </CellTag>
                   );
                 })}
@@ -188,9 +283,9 @@ interface TextbookTextProps {
 /**
  * Renders NCERT/NEET textbook-quality prompts, options, and solutions with:
  * - KaTeX math ($...$ and $$...$$) for stacked fractions, roots, charges, and equations
- * - Crisp HTML subscripts ([[SUB:...]]) & superscripts ([[SUP:...]])
- * - Bordered tables ([[TABLE]]...[[/TABLE]])
- * - Embedded figure diagrams ([[IMG:url]])
+ * - Crisp HTML subscripts ([[SUB:...]]), superscripts ([[SUP:...]]), and underlines ([[U:...]])
+ * - Bordered tables ([[TABLE]]...[[/TABLE]]) including inline diagrams inside table cells
+ * - Embedded local or remote figure diagrams ([[IMG:url-or-path]])
  */
 export const TextbookText: React.FC<TextbookTextProps> = React.memo(
   ({ text, className, inline = false }) => {
@@ -198,28 +293,33 @@ export const TextbookText: React.FC<TextbookTextProps> = React.memo(
 
     // Fast path for plain text without math or rich markers
     if (!text.includes('$') && !text.includes('[[')) {
-      if (inline) {
-        return <span className={className}>{text}</span>;
-      }
       return <span className={className}>{text}</span>;
     }
 
-    // Split by block-level tokens: [[IMG:url]] and [[TABLE]]...[[/TABLE]]
+    // Split by block-level tokens: [[IMG:url-or-path]] and [[TABLE]]...[[/TABLE]]
     const blockRegex =
-      /(\[\[IMG:https?:\/\/[^\]]+\]\]|\[\[TABLE\]\][\s\S]*?\[\[\/TABLE\]\])/g;
+      /(\[\[IMG:(?:https?:\/\/|\/)[^\]]+\]\]|\[\[TABLE\]\][\s\S]*?\[\[\/TABLE\]\])/g;
     const parts = text.split(blockRegex);
 
     const rendered = parts.map((part, idx) => {
       if (!part) return null;
-      const imgMatch = part.match(/^\[\[IMG:(https?:\/\/[^\]]+)\]\]$/);
+      const imgMatch = part.match(/^\[\[IMG:((?:https?:\/\/|\/)[^\]]+)\]\]$/);
       if (imgMatch) {
         return (
-          <span key={`b-${idx}`} className="my-2.5 block">
+          <span
+            key={`b-${idx}`}
+            className={inline ? 'my-1.5 inline-block align-middle' : 'my-2.5 block'}
+          >
             <img
               src={imgMatch[1]}
               alt="Question diagram"
               loading="lazy"
-              className="max-h-60 w-auto max-w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white p-2 object-contain"
+              referrerPolicy="no-referrer"
+              className={
+                inline
+                  ? 'max-h-40 w-auto max-w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white p-1.5 object-contain'
+                  : 'max-h-64 w-auto max-w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white p-2 object-contain'
+              }
             />
           </span>
         );
@@ -235,8 +335,8 @@ export const TextbookText: React.FC<TextbookTextProps> = React.memo(
       if (!trimmedBlock) return null;
 
       return (
-        <span key={`b-${idx}`} className="whitespace-pre-line">
-          {renderInlineSegments(trimmedBlock, `b-${idx}`)}
+        <span key={`b-${idx}`} className={inline ? undefined : 'whitespace-pre-line'}>
+          {renderInlineSegments(trimmedBlock, `b-${idx}`, { compactImg: inline })}
         </span>
       );
     });
@@ -362,6 +462,7 @@ type AiBlock =
   | { kind: 'math'; tex: string }
   | { kind: 'table'; rows: { isHeader: boolean; cells: string[] }[] }
   | { kind: 'heading'; level: number; text: string }
+  | { kind: 'quote'; text: string }
   | { kind: 'bullet'; text: string }
   | { kind: 'numbered'; num: string; text: string }
   | { kind: 'paragraph'; text: string }
@@ -440,6 +541,21 @@ function parseAiBlocks(rawText: string): AiBlock[] {
           text: headingMatch[2].trim(),
         });
         i++;
+        continue;
+      }
+
+      const quoteMatch = line.match(/^>\s?(.*)$/);
+      if (quoteMatch) {
+        const quoteLines: string[] = [quoteMatch[1].trim()];
+        i++;
+        while (i < lines.length) {
+          const nextTrimmed = lines[i].trim();
+          const nextQuote = nextTrimmed.match(/^>\s?(.*)$/);
+          if (!nextQuote) break;
+          if (nextQuote[1].trim()) quoteLines.push(nextQuote[1].trim());
+          i++;
+        }
+        blocks.push({ kind: 'quote', text: quoteLines.join(' ') });
         continue;
       }
 
@@ -567,6 +683,18 @@ export const AiMarkdownText: React.FC<AiMarkdownTextProps> = React.memo(
                 {renderAiInline(block.text, `h-${idx}`)}
                 {cursorNode}
               </div>
+            );
+          }
+
+          if (block.kind === 'quote') {
+            return (
+              <blockquote
+                key={idx}
+                className="my-1.5 pl-3 pr-3 py-2 rounded-r-lg border-l-[3px] border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/35 text-zinc-800 dark:text-zinc-100 italic"
+              >
+                {renderAiInline(block.text, `q-${idx}`)}
+                {cursorNode}
+              </blockquote>
             );
           }
 

@@ -6,9 +6,11 @@ import {
   CheckCircle2,
   Flag,
   NotebookPen,
+  PenTool,
   Pencil,
   Play,
   Search,
+  StickyNote,
   Trash2,
   XCircle,
 } from 'lucide-react';
@@ -16,12 +18,14 @@ import {
   BOTANY_CHAPTERS,
   CHAPTER_BY_ID,
   CHEMISTRY_CHAPTERS,
+  PHYSICS_CHAPTERS,
   QUESTION_BY_ID,
   ZOOLOGY_CHAPTERS,
 } from '../data';
 import {
   MistakeStatus,
   Question,
+  QuestionWhiteboard,
   SECTION_SHORT_LABELS,
   SUBJECT_LABELS,
   SectionType,
@@ -30,6 +34,12 @@ import {
 } from '../types/ncert';
 import { formatShortDate } from '../utils/storage';
 import { QuestionDiagram } from './QuestionDiagram';
+import {
+  NEON_NOTE_BUTTON_ACTIVE_CLASS,
+  NEON_NOTE_DOT_CLASS,
+  QuestionNoteStudio,
+} from './QuestionNoteStudio';
+import { WhiteboardPreview } from './QuestionWhiteboardCanvas';
 import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
 import { TextbookText, stripTextbookMarkup } from './TextbookText';
 
@@ -45,6 +55,7 @@ interface MistakeNotebookViewProps {
   onRemoveMistake: (questionId: string) => void;
   onToggleBookmark: (questionId: string) => void;
   onUpdateNote: (questionId: string, note: string) => void;
+  onUpdateWhiteboard: (questionId: string, whiteboard: QuestionWhiteboard | null) => void;
   onBrowseChapters: () => void;
   onReportQuestion?: (question: Question) => void;
   onAdminEditQuestion?: (question: Question) => void;
@@ -70,6 +81,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
   onRemoveMistake,
   onToggleBookmark,
   onUpdateNote,
+  onUpdateWhiteboard,
   onBrowseChapters,
   onReportQuestion,
   onAdminEditQuestion,
@@ -80,6 +92,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
   const [sectionFilter, setSectionFilter] = useState<'all' | SectionType>('all');
   const [query, setQuery] = useState('');
   const [masteringIds, setMasteringIds] = useState<Record<string, boolean>>({});
+  const [openBoardIds, setOpenBoardIds] = useState<Record<string, boolean>>({});
   const masterTimersRef = useRef<Record<string, number>>({});
 
   useEffect(() => {
@@ -299,6 +312,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
               <option value="zoology">Zoology</option>
               <option value="botany">Botany</option>
               <option value="chemistry">Chemistry</option>
+              <option value="physics">Physics</option>
             </select>
 
             <select
@@ -334,6 +348,16 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
                   ))}
                 </optgroup>
               )}
+              {(subjectFilter === 'all' || subjectFilter === 'physics') &&
+                PHYSICS_CHAPTERS.length > 0 && (
+                  <optgroup label="Physics">
+                    {PHYSICS_CHAPTERS.map((ch) => (
+                      <option key={ch.id} value={ch.id}>
+                        Phy Ch. {ch.code} · {ch.shortTitle}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
             </select>
 
             <select
@@ -393,6 +417,10 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
             {filteredEntries.map(({ entry, question, chapter, attempt }, idx) => {
               const isBookmarked = progress.bookmarks.includes(question.id);
               const noteVal = progress.notes[question.id] ?? entry.note ?? '';
+              const wbVal = progress.whiteboards?.[question.id] ?? null;
+              const hasNoteOrBoard =
+                noteVal.trim().length > 0 || Boolean(wbVal && wbVal.strokes.length > 0);
+              const isBoardOpen = Boolean(openBoardIds[question.id]);
               const lastWrong =
                 attempt && !attempt.isCorrect ? attempt.selectedIndex : undefined;
               const isMastering = Boolean(masteringIds[question.id]);
@@ -439,7 +467,29 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
                     <span>Added {formatShortDate(entry.addedAt)}</span>
                   </div>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenBoardIds((prev) => ({
+                          ...prev,
+                          [question.id]: !prev[question.id],
+                        }))
+                      }
+                      className={`px-2 py-1 rounded-md border text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+                        hasNoteOrBoard
+                          ? NEON_NOTE_BUTTON_ACTIVE_CLASS
+                          : isBoardOpen
+                          ? 'border-zinc-400 dark:border-zinc-600 bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100'
+                          : 'border-zinc-200 dark:border-zinc-800 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200'
+                      }`}
+                    >
+                      <StickyNote className="w-3.5 h-3.5" />
+                      <span className="hidden sm:inline">
+                        {wbVal && wbVal.strokes.length > 0 ? 'Note + Board' : 'Note / Board'}
+                      </span>
+                      {hasNoteOrBoard && <span className={NEON_NOTE_DOT_CLASS} />}
+                    </button>
                     <button
                       onClick={() => onToggleBookmark(question.id)}
                       title="Bookmark"
@@ -570,15 +620,54 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
                   )}
                 </div>
 
-                {/* Personal Note + Mastery Status Switcher */}
+                {/* Personal Note & Whiteboard Studio + Mastery Status Switcher */}
                 <div className="space-y-3 pt-1">
-                  <textarea
-                    value={noteVal}
-                    onChange={(e) => onUpdateNote(question.id, e.target.value)}
-                    rows={2}
-                    placeholder="Add a personal takeaway or NCERT line reminder for future revision..."
-                    className="w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent px-3 py-2 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 resize-y"
-                  />
+                  {isBoardOpen ? (
+                    <QuestionNoteStudio
+                      questionId={question.id}
+                      noteValue={noteVal}
+                      whiteboard={wbVal}
+                      initialTab="whiteboard"
+                      questionSummary={stripTextbookMarkup(question.prompt || question.assertion || '')}
+                      onUpdateNote={onUpdateNote}
+                      onUpdateWhiteboard={onUpdateWhiteboard}
+                      onDone={() =>
+                        setOpenBoardIds((prev) => ({ ...prev, [question.id]: false }))
+                      }
+                    />
+                  ) : (
+                    <div className="space-y-2.5">
+                      <textarea
+                        value={noteVal}
+                        onChange={(e) => onUpdateNote(question.id, e.target.value)}
+                        rows={2}
+                        placeholder="Add a personal takeaway or NCERT line reminder for future revision..."
+                        className="w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent px-3 py-2 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 resize-y"
+                      />
+                      {wbVal && wbVal.strokes.length > 0 && (
+                        <div
+                          onClick={() =>
+                            setOpenBoardIds((prev) => ({ ...prev, [question.id]: true }))
+                          }
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setOpenBoardIds((prev) => ({ ...prev, [question.id]: true }));
+                            }
+                          }}
+                          className="group relative cursor-pointer"
+                        >
+                          <WhiteboardPreview whiteboard={wbVal} height={140} />
+                          <span className="absolute top-2 right-2 px-2 py-1 rounded-md bg-zinc-900/80 text-white text-[11px] font-medium flex items-center gap-1 opacity-90 group-hover:opacity-100">
+                            <PenTool className="w-3 h-3" />
+                            <span>Edit Whiteboard</span>
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs text-zinc-500 dark:text-zinc-400">

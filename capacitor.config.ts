@@ -1,6 +1,4 @@
-import type { CapacitorConfig } from '@capacitor/cli';
-
-const config: CapacitorConfig = {
+const config = {
   appId: 'com.sahil.knowyourncert',
   appName: 'Know Your NCERT',
   webDir: 'dist',

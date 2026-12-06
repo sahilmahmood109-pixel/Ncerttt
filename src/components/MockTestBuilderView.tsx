@@ -11,7 +11,13 @@ import {
   SlidersHorizontal,
   Sparkles,
 } from 'lucide-react';
-import { BOTANY_CHAPTERS, CHAPTERS, CHEMISTRY_CHAPTERS, ZOOLOGY_CHAPTERS } from '../data';
+import {
+  BOTANY_CHAPTERS,
+  CHAPTERS,
+  CHEMISTRY_CHAPTERS,
+  PHYSICS_CHAPTERS,
+  ZOOLOGY_CHAPTERS,
+} from '../data';
 import {
   Question,
   SECTION_SHORT_LABELS,
@@ -190,6 +196,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
       | 'neet45Zoo'
       | 'neet45Bot'
       | 'neet45Chem'
+      | 'neet45Phy'
       | 'sprint20'
       | 'mistakes'
       | 'class11'
@@ -225,6 +232,16 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
       setTimerOption('45');
       setShuffleOrder(true);
       setCustomName('NEET Chemistry Mock (45 Qs)');
+    } else if (preset === 'neet45Phy') {
+      setSelectedChapterIds(PHYSICS_CHAPTERS.map((c) => c.id));
+      setChapterListSubject('physics');
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
+      setPoolFilter('all');
+      setQuestionCount(45);
+      setMode('test');
+      setTimerOption('45');
+      setShuffleOrder(true);
+      setCustomName('NEET Physics Mock (45 Qs)');
     } else if (preset === 'sprint20') {
       setSelectedChapterIds(CHAPTERS.map((c) => c.id));
       setChapterListSubject('all');
@@ -332,7 +349,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            Assemble multi-chapter Zoology, Botany &amp; Chemistry papers · Deleted syllabus chapters excluded
+            Assemble multi-chapter Zoology, Botany, Chemistry &amp; Physics papers · Printable PDF or live timed test
           </p>
           <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
             Custom Mock Test Builder
@@ -351,6 +368,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
             ['neet45Zoo', 'NEET 45-Q Zoology'],
             ['neet45Bot', 'NEET 45-Q Botany'],
             ['neet45Chem', 'NEET 45-Q Chemistry'],
+            ['neet45Phy', 'NEET 45-Q Physics'],
             ['sprint20', '20-Q Unattempted Sprint'],
             ['mistakes', 'Mistake Recovery'],
             ['class11', 'Class XI Mock'],
@@ -414,6 +432,13 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                 </button>
                 <button
                   type="button"
+                  onClick={() => setSelectedChapterIds(PHYSICS_CHAPTERS.map((c) => c.id))}
+                  className="px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer"
+                >
+                  Physics ({PHYSICS_CHAPTERS.length})
+                </button>
+                <button
+                  type="button"
                   onClick={() =>
                     setSelectedChapterIds(
                       CHAPTERS.filter((c) => c.classLevel === 'Class XI').map((c) => c.id)
@@ -459,6 +484,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                   ['zoology', `Zoology (${ZOOLOGY_CHAPTERS.length})`],
                   ['botany', `Botany (${BOTANY_CHAPTERS.length})`],
                   ['chemistry', `Chemistry (${CHEMISTRY_CHAPTERS.length})`],
+                  ['physics', `Physics (${PHYSICS_CHAPTERS.length})`],
                 ] as const
               ).map(([subj, label]) => {
                 const active = chapterListSubject === subj;

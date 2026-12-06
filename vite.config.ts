@@ -2,70 +2,39 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
-import {VitePWA} from 'vite-plugin-pwa';
+import { defineConfig, type Plugin } from 'vite';
+
+const FIREBASE_CDN_VERSION = '11.10.0';
+const FIREBASE_CDN_MAP: Record<string, string> = {
+  'firebase/app': `https://www.gstatic.com/firebasejs/${FIREBASE_CDN_VERSION}/firebase-app.js`,
+  'firebase/auth': `https://www.gstatic.com/firebasejs/${FIREBASE_CDN_VERSION}/firebase-auth.js`,
+  'firebase/firestore': `https://www.gstatic.com/firebasejs/${FIREBASE_CDN_VERSION}/firebase-firestore.js`,
+};
+
+/**
+ * Resolves Firebase Modular Web SDK imports to Google's official Firebase CDN ESM modules
+ * in both dev and production builds, avoiding ~148 MB of firebase/@firebase packages in node_modules.
+ */
+function firebaseCdnPlugin(): Plugin {
+  return {
+    name: 'firebase-cdn-external',
+    enforce: 'pre',
+    resolveId(source) {
+      const cdnUrl = FIREBASE_CDN_MAP[source];
+      if (cdnUrl) {
+        return { id: cdnUrl, external: true };
+      }
+      return null;
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
     plugins: [
+      firebaseCdnPlugin(),
       react(),
       tailwindcss(),
-      VitePWA({
-        registerType: 'autoUpdate',
-        injectRegister: 'script',
-        manifest: false,
-        includeAssets: [
-          'manifest.json',
-          'icon.svg',
-          'apple-touch-icon.png',
-          'pwa-192x192.png',
-          'pwa-512x512.png',
-          'pwa-maskable-512x512.png',
-          'screenshots/mobile-practice.png',
-          'screenshots/desktop-dashboard.png',
-        ],
-        workbox: {
-          maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json,mp3}'],
-          globIgnores: ['**/assets/aistudio/**'],
-          navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/api\//, /^\/__\//],
-          runtimeCaching: [
-            {
-              urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-              handler: 'CacheFirst',
-              options: {
-                cacheName: 'google-fonts-cache',
-                expiration: {
-                  maxEntries: 10,
-                  maxAgeSeconds: 60 * 60 * 24 * 365,
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
-            {
-              urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-              handler: 'CacheFirst',
-              options: {
-                cacheName: 'gstatic-fonts-cache',
-                expiration: {
-                  maxEntries: 10,
-                  maxAgeSeconds: 60 * 60 * 24 * 365,
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
-          ],
-        },
-        devOptions: {
-          enabled: true,
-          type: 'module',
-        },
-      }),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -80,27 +49,23 @@ export default defineConfig(() => {
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
-          }
-        },
-      },
-      {
-        name: 'strip-unused-chat-attachments',
-        apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
-          const unusedUploads = path.resolve(__dirname, 'dist/assets/aistudio');
-          if (fs.existsSync(unusedUploads)) {
-            fs.rmSync(unusedUploads, {recursive: true, force: true});
+            fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
           }
         },
       },
     ],
+    build: {
+      sourcemap: false,
+      copyPublicDir: false,
+      chunkSizeWarningLimit: 2500,
+    },
+    optimizeDeps: {
+      exclude: ['firebase/app', 'firebase/auth', 'firebase/firestore'],
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
+        'lucide-react': path.resolve(__dirname, 'src/components/LucideIcons.tsx'),
       },
     },
     server: {

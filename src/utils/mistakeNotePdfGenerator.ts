@@ -1,5 +1,5 @@
-import { Capacitor } from '@capacitor/core';
-import { jsPDF } from 'jspdf';
+import { Capacitor } from './capacitorBridge';
+import { loadJsPdf } from './jspdfLoader';
 import { AiMistakeNote } from '../types/ncert';
 
 const UNICODE_REPLACEMENTS: Array<[RegExp, string]> = [
@@ -108,6 +108,7 @@ function formatScopeLabel(scope: AiMistakeNote['subjectScope']): string {
 }
 
 export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<string> {
+  const jsPDF = await loadJsPdf();
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',

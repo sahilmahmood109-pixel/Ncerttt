@@ -119,11 +119,38 @@ export interface AiMistakeNote {
   downloadedAtIso: string;
 }
 
+export type WhiteboardBackground = 'plain' | 'ruled' | 'grid' | 'dots' | 'dark';
+
+export type WhiteboardTool =
+  | 'pen'
+  | 'highlighter'
+  | 'eraser'
+  | 'line'
+  | 'arrow'
+  | 'rect'
+  | 'circle';
+
+export interface WhiteboardStroke {
+  tool: WhiteboardTool;
+  color: string;
+  size: number;
+  opacity?: number;
+  /** Quantized normalized coordinate pairs [x0, y0, x1, y1, ...] in 0..1000 canvas space */
+  pts: number[];
+}
+
+export interface QuestionWhiteboard {
+  bg: WhiteboardBackground;
+  strokes: WhiteboardStroke[];
+  updatedAt: string;
+}
+
 export interface UserProgressState {
   attempts: Record<string, QuestionAttempt>;
   bookmarks: string[];
   mistakes: Record<string, MistakeEntry>;
   notes: Record<string, string>;
+  whiteboards?: Record<string, QuestionWhiteboard>;
   sessions: StudySession[];
   dailyActivity: Record<string, DailyActivity>;
   flashcardStatuses?: Record<string, FlashcardStatus>;

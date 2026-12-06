@@ -318,7 +318,7 @@ const FlashcardInteractiveStage: React.FC<FlashcardInteractiveStageProps> = ({
                 {card.memoryTip && (
                   <div className="pt-3 border-t border-emerald-200/80 dark:border-emerald-500/20 text-xs sm:text-sm text-amber-800 dark:text-amber-200 leading-relaxed">
                     <span className="font-semibold">Memory Tip: </span>
-                    <span>{card.memoryTip}</span>
+                    <TextbookText text={card.memoryTip} inline />
                   </div>
                 )}
               </div>
@@ -551,6 +551,21 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
       { question: Question; selectedIndex: number }[]
     >([]);
 
+    const isBlitzEligibleQuestion = useCallback((q: Question) => {
+      if (q.section === 'liners') return true;
+      if (q.section === 'mcq' && q.prompt.length <= 165) return true;
+      if (
+        q.section === 'pyq' &&
+        q.prompt.length <= 165 &&
+        !q.prompt.includes('[[IMG:') &&
+        !q.prompt.includes('[[TABLE]]') &&
+        q.options.every((o) => !o.includes('[[IMG:'))
+      ) {
+        return true;
+      }
+      return false;
+    }, []);
+
     const blitzSubjectCounts = useMemo(() => {
       const counts: Record<'all' | SubjectId, number> = {
         all: 0,
@@ -560,25 +575,23 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
         physics: 0,
       };
       for (const q of ALL_QUESTIONS) {
-        const isBlitzEligible =
-          q.section === 'liners' || (q.section === 'mcq' && q.prompt.length <= 165);
-        if (!isBlitzEligible) continue;
+        if (!isBlitzEligibleQuestion(q)) continue;
         const ch = CHAPTER_BY_ID[q.chapterId];
         const subj: SubjectId = ch?.subject ?? 'zoology';
         counts.all += 1;
         counts[subj] += 1;
       }
       return counts;
-    }, []);
+    }, [isBlitzEligibleQuestion]);
 
     const blitzPool = useMemo(() => {
-      // Prioritize crisp NCERT Liners (True/False & 1-liners) and concise MCQs for 60s Rapid Fire
+      // Prioritize crisp NCERT Liners (True/False & 1-liners), concise MCQs, and concise formula PYQs for 60s Rapid Fire
       return ALL_QUESTIONS.filter((q) => {
         const ch = CHAPTER_BY_ID[q.chapterId];
         if (blitzSubject !== 'all' && ch?.subject !== blitzSubject) return false;
-        return q.section === 'liners' || (q.section === 'mcq' && q.prompt.length <= 165);
+        return isBlitzEligibleQuestion(q);
       });
-    }, [blitzSubject]);
+    }, [blitzSubject, isBlitzEligibleQuestion]);
 
     const startBlitzGame = useCallback(() => {
       const pool = blitzPool.length > 0 ? [...blitzPool] : [...ALL_QUESTIONS];
@@ -1382,9 +1395,14 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                         <XCircle className="w-3.5 h-3.5 shrink-0" />
                       )}
                       <span className="truncate">
-                        {lastAnswerFeedback.isCorrect
-                          ? 'Correct (+4 pts)'
-                          : `Incorrect (−1 pt) · Ans: ${lastAnswerFeedback.correctOption}`}
+                        {lastAnswerFeedback.isCorrect ? (
+                          'Correct (+4 pts)'
+                        ) : (
+                          <>
+                            Incorrect (−1 pt) · Ans:{' '}
+                            <TextbookText text={lastAnswerFeedback.correctOption} inline />
+                          </>
+                        )}
                       </span>
                     </motion.div>
                   )}
@@ -1404,7 +1422,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                         · Q#{blitzIndex + 1}
                       </div>
                       <h3 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-50 leading-snug">
-                        {currentBlitzQuestion.prompt}
+                        <TextbookText text={currentBlitzQuestion.prompt} />
                       </h3>
                     </div>
 
@@ -1423,7 +1441,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                             {idx + 1}
                           </span>
                           <span className="text-xs sm:text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                            {opt}
+                            <TextbookText text={opt} inline />
                           </span>
                         </motion.button>
                       ))}
@@ -1516,10 +1534,14 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                             className="p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#17171C] text-xs space-y-1"
                           >
                             <div className="font-medium text-zinc-900 dark:text-zinc-100">
-                              {question.prompt}
+                              <TextbookText text={question.prompt} />
                             </div>
                             <div className="font-mono text-emerald-600 dark:text-emerald-400">
-                              Correct Answer: {question.options[question.correctIndex]}
+                              Correct Answer:{' '}
+                              <TextbookText
+                                text={question.options[question.correctIndex] ?? ''}
+                                inline
+                              />
                             </div>
                           </div>
                         ))}

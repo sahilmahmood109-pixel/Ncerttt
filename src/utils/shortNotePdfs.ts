@@ -1,4 +1,4 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor } from './capacitorBridge';
 import { User } from 'firebase/auth';
 import {
   collection,
@@ -16,7 +16,12 @@ import {
   SHORT_NOTE_CHAPTERS,
   ShortNoteBranch,
 } from '../data/shortNotes';
-import { OperationType, db, handleFirestoreError } from '../firebase';
+import {
+  OperationType,
+  db,
+  handleFirestoreError,
+  isFirestoreWriteQuotaExhausted,
+} from '../firebase';
 import { ClassLevel } from '../types/ncert';
 import {
   ensureAdminRecordInCloud,
@@ -354,6 +359,11 @@ export async function uploadShortNotePdfToCloud(
     throw new Error('PDF file has too many chunks. Please upload a smaller PDF.');
   }
 
+  if (isFirestoreWriteQuotaExhausted()) {
+    throw new Error(
+      'Daily Firestore free-tier write quota limit reached (resets at midnight Pacific). Please try uploading Short Note PDFs after quota reset.',
+    );
+  }
   onProgress?.(5);
 
   // 1. Upload binary chunks in small parallel batches
@@ -507,6 +517,12 @@ export async function deleteShortNotePdfFromCloud(
     );
   }
 
+  if (isFirestoreWriteQuotaExhausted()) {
+    throw new Error(
+      'Daily Firestore free-tier write quota limit reached (resets at midnight Pacific). Please try deleting after quota reset.',
+    );
+  }
+
   const safeNoteId = cleanStr(noteId.replace(/[^a-zA-Z0-9_-]/g, '-'), 64);
   if (!isValidId(safeNoteId, 64)) return;
 
@@ -567,7 +583,7 @@ export async function resolveShortNotePdfBlob(
       throw new Error('Short Note chapter template not found.');
     }
     const { buildShortNotePdfBlob } = await import('./shortNotesPdfGenerator');
-    const { blob } = buildShortNotePdfBlob(chapter);
+    const { blob } = await buildShortNotePdfBlob(chapter);
     const buf = await blob.arrayBuffer();
     memoryBlobCache.set(meta.noteId, {
       updatedAtIso: meta.updatedAtIso,

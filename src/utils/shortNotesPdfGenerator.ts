@@ -1,5 +1,5 @@
-import { Capacitor } from '@capacitor/core';
-import { jsPDF } from 'jspdf';
+import { Capacitor } from './capacitorBridge';
+import { loadJsPdf } from './jspdfLoader';
 import { PCB_SUBJECT_LABELS, ShortNoteChapter } from '../data/shortNotes';
 
 const UNICODE_REPLACEMENTS: Array<[RegExp, string]> = [
@@ -106,10 +106,11 @@ function slugifyNoteFilename(chapter: ShortNoteChapter): string {
  * so it never makes a network request to the Cloud Run proxy (which can
  * return an HTML "Cookie check" page on mobile browsers when downloading static URLs).
  */
-export function buildShortNotePdfBlob(
+export async function buildShortNotePdfBlob(
   chapter: ShortNoteChapter,
   personalNote?: string
-): { blob: Blob; filename: string } {
+): Promise<{ blob: Blob; filename: string }> {
+  const jsPDF = await loadJsPdf();
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
@@ -298,7 +299,7 @@ export async function downloadShortNotePdf(
   chapter: ShortNoteChapter,
   personalNote?: string
 ): Promise<string> {
-  const { blob, filename } = buildShortNotePdfBlob(chapter, personalNote);
+  const { blob, filename } = await buildShortNotePdfBlob(chapter, personalNote);
 
   if (
     Capacitor.isNativePlatform() &&

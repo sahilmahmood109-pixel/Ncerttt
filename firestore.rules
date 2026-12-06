@@ -132,6 +132,30 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidQuestionWhiteboard(data, userId, questionId) {
+      return data.keys().hasAll(['uid', 'questionId', 'dataJson', 'strokeCount', 'updatedAtIso', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'questionId', 'dataJson', 'strokeCount', 'updatedAtIso', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == request.auth.uid && data.uid == userId && data.uid.size() <= 128 && isValidId(data.uid)
+        && data.questionId is string && data.questionId == questionId && data.questionId.size() <= 64 && isValidId(data.questionId)
+        && data.dataJson is string && data.dataJson.size() >= 2 && data.dataJson.size() <= 150000
+        && data.strokeCount is int && data.strokeCount >= 0 && data.strokeCount <= 2000
+        && data.updatedAtIso is string && data.updatedAtIso.size() >= 1 && data.updatedAtIso.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPdfMaskSet(data, userId, chapterId) {
+      return data.keys().hasAll(['uid', 'chapterId', 'dataJson', 'maskCount', 'updatedAtIso', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'chapterId', 'dataJson', 'maskCount', 'updatedAtIso', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == request.auth.uid && data.uid == userId && data.uid.size() <= 128 && isValidId(data.uid)
+        && data.chapterId is string && data.chapterId == chapterId && data.chapterId.size() <= 64 && isValidId(data.chapterId)
+        && data.dataJson is string && data.dataJson.size() >= 2 && data.dataJson.size() <= 150000
+        && data.maskCount is int && data.maskCount >= 0 && data.maskCount <= 2000
+        && data.updatedAtIso is string && data.updatedAtIso.size() >= 1 && data.updatedAtIso.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     function isValidStudySession(data, userId, sessionId) {
       return data.keys().hasAll([
           'uid', 'id', 'timestamp', 'chapterId', 'chapterLabel', 'mode',
@@ -345,6 +369,49 @@ service cloud.firestore {
         && data.noteId is string && data.noteId == noteId && data.noteId.size() <= 64 && isValidId(data.noteId)
         && data.chunkId is string && data.chunkId == chunkId && data.chunkId.size() <= 64 && isValidId(data.chunkId)
         && data.chunkIndex is int && data.chunkIndex >= 0 && data.chunkIndex <= 200
+        && data.dataBase64 is string && data.dataBase64.size() >= 1 && data.dataBase64.size() <= 800000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBioPageAudioMeta(data, audioId) {
+      return data.keys().hasAll([
+          'audioId', 'chapterId', 'pageNumber', 'voiceName', 'mimeType',
+          'script', 'cuesJson', 'durationSec', 'fileSizeBytes', 'chunkCount',
+          'status', 'updatedByUid', 'updatedAtIso', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'audioId', 'chapterId', 'pageNumber', 'voiceName', 'mimeType',
+          'script', 'cuesJson', 'durationSec', 'fileSizeBytes', 'chunkCount',
+          'status', 'updatedByUid', 'updatedAtIso', 'createdAt', 'updatedAt'
+        ])
+        && data.audioId is string && data.audioId == audioId && data.audioId.size() <= 96 && isValidId(data.audioId)
+        && data.chapterId is string && data.chapterId.size() >= 1 && data.chapterId.size() <= 64 && isValidId(data.chapterId)
+        && data.pageNumber is int && data.pageNumber >= 1 && data.pageNumber <= 500
+        && data.voiceName is string && data.voiceName in ['Kore', 'Puck', 'Charon', 'Zephyr']
+        && data.mimeType is string && data.mimeType.size() >= 1 && data.mimeType.size() <= 64
+        && data.script is string && data.script.size() >= 1 && data.script.size() <= 8000
+        && data.cuesJson is string && data.cuesJson.size() >= 2 && data.cuesJson.size() <= 60000
+        && data.durationSec is int && data.durationSec >= 0 && data.durationSec <= 1800
+        && data.fileSizeBytes is int && data.fileSizeBytes >= 1 && data.fileSizeBytes <= 25000000
+        && data.chunkCount is int && data.chunkCount >= 1 && data.chunkCount <= 60
+        && data.status is string && data.status == 'published'
+        && data.updatedByUid is string && data.updatedByUid == request.auth.uid && data.updatedByUid.size() <= 128 && isValidId(data.updatedByUid)
+        && data.updatedAtIso is string && data.updatedAtIso.size() >= 1 && data.updatedAtIso.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBioPageAudioChunk(data, audioId, chunkId) {
+      return data.keys().hasAll([
+          'audioId', 'chunkId', 'chunkIndex', 'dataBase64', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'audioId', 'chunkId', 'chunkIndex', 'dataBase64', 'createdAt', 'updatedAt'
+        ])
+        && data.audioId is string && data.audioId == audioId && data.audioId.size() <= 96 && isValidId(data.audioId)
+        && data.chunkId is string && data.chunkId == chunkId && data.chunkId.size() <= 64 && isValidId(data.chunkId)
+        && data.chunkIndex is int && data.chunkIndex >= 0 && data.chunkIndex <= 60
         && data.dataBase64 is string && data.dataBase64.size() >= 1 && data.dataBase64.size() <= 800000
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
@@ -585,6 +652,50 @@ service cloud.firestore {
           && incoming().diff(existing()).affectedKeys().hasOnly(['note', 'updatedAt'])
           && hasParentUser(userId);
         allow delete: if isOwner(userId) && isValidId(questionId) && hasParentUser(userId);
+      }
+
+      // 5b. Personal Whiteboard Drawings Subcollection
+      match /whiteboards/{questionId} {
+        allow get: if isOwner(userId) && isValidId(questionId) && hasParentUser(userId);
+        allow list: if isOwner(userId) && existing().uid == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(questionId)
+          && isValidQuestionWhiteboard(incoming(), userId, questionId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasParentUser(userId);
+        allow update: if isOwner(userId)
+          && isValidId(questionId)
+          && isValidQuestionWhiteboard(incoming(), userId, questionId)
+          && incoming().uid == existing().uid
+          && incoming().questionId == existing().questionId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['dataJson', 'strokeCount', 'updatedAtIso', 'updatedAt'])
+          && hasParentUser(userId);
+        allow delete: if isOwner(userId) && isValidId(questionId) && hasParentUser(userId);
+      }
+
+      // 5c. Per-Chapter NCERT PDF Tap-to-Reveal Masks Subcollection
+      match /pdfMasks/{chapterId} {
+        allow get: if isOwner(userId) && isValidId(chapterId) && hasParentUser(userId);
+        allow list: if isOwner(userId) && existing().uid == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(chapterId)
+          && isValidUserPdfMaskSet(incoming(), userId, chapterId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasParentUser(userId);
+        allow update: if isOwner(userId)
+          && isValidId(chapterId)
+          && isValidUserPdfMaskSet(incoming(), userId, chapterId)
+          && incoming().uid == existing().uid
+          && incoming().chapterId == existing().chapterId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['dataJson', 'maskCount', 'updatedAtIso', 'updatedAt'])
+          && hasParentUser(userId);
+        allow delete: if isOwner(userId) && isValidId(chapterId) && hasParentUser(userId);
       }
 
       // 6. Study Sessions Subcollection (Append-only logs; deletable on reset)
@@ -912,6 +1023,55 @@ service cloud.firestore {
           'updatedByUid', 'updatedAtIso', 'updatedAt'
         ]);
       allow delete: if isAdmin() && isValidId(questionId);
+    }
+
+    // 17. Admin-Published Biology Page Hinglish Voice Explanations (Admin-only writes; published audio readable by all students)
+    match /bioPageAudio/{audioId} {
+      allow get: if isValidId(audioId);
+      allow list: if existing().status == 'published';
+      allow create: if isAdmin()
+        && isValidId(audioId)
+        && isValidBioPageAudioMeta(incoming(), audioId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(audioId)
+        && isValidBioPageAudioMeta(incoming(), audioId)
+        && incoming().audioId == existing().audioId
+        && incoming().chapterId == existing().chapterId
+        && incoming().pageNumber == existing().pageNumber
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'voiceName', 'mimeType', 'script', 'cuesJson', 'durationSec',
+          'fileSizeBytes', 'chunkCount', 'status', 'updatedByUid',
+          'updatedAtIso', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(audioId);
+
+      // 18. Biology Page Voice Binary Audio Chunks Subcollection
+      match /chunks/{chunkId} {
+        allow get: if isValidId(audioId) && isValidId(chunkId);
+        allow list: if existing().audioId == audioId;
+        allow create: if isAdmin()
+          && isValidId(audioId)
+          && isValidId(chunkId)
+          && isValidBioPageAudioChunk(incoming(), audioId, chunkId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isAdmin()
+          && isValidId(audioId)
+          && isValidId(chunkId)
+          && isValidBioPageAudioChunk(incoming(), audioId, chunkId)
+          && incoming().audioId == existing().audioId
+          && incoming().chunkId == existing().chunkId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'chunkIndex', 'dataBase64', 'updatedAt'
+          ]);
+        allow delete: if isAdmin() && isValidId(audioId) && isValidId(chunkId);
+      }
     }
   }
 }

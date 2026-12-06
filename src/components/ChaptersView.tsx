@@ -13,6 +13,7 @@ import {
   BOTANY_CHAPTERS,
   CHAPTERS,
   CHEMISTRY_CHAPTERS,
+  PHYSICS_CHAPTERS,
   SKIPPED_CHEMISTRY_CHAPTERS,
   SKIPPED_ZOOLOGY_CHAPTERS,
   ZOOLOGY_CHAPTERS,
@@ -143,13 +144,15 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
       });
     }, [allChapterStats, subjectFilter, classFilter, query]);
 
-    const { zooXI, zooXII, botXI, botXII, chemXI, chemXII } = useMemo(() => {
+    const { zooXI, zooXII, botXI, botXII, chemXI, chemXII, phyXI, phyXII } = useMemo(() => {
       const z11: typeof chapterData = [];
       const z12: typeof chapterData = [];
       const b11: typeof chapterData = [];
       const b12: typeof chapterData = [];
       const c11: typeof chapterData = [];
       const c12: typeof chapterData = [];
+      const p11: typeof chapterData = [];
+      const p12: typeof chapterData = [];
 
       for (const d of chapterData) {
         const subj = d.chapter.subject ?? 'zoology';
@@ -157,6 +160,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
         if (subj === 'zoology') (isXI ? z11 : z12).push(d);
         else if (subj === 'botany') (isXI ? b11 : b12).push(d);
         else if (subj === 'chemistry') (isXI ? c11 : c12).push(d);
+        else if (subj === 'physics') (isXI ? p11 : p12).push(d);
       }
 
       return {
@@ -166,6 +170,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
         botXII: b12,
         chemXI: c11,
         chemXII: c12,
+        phyXI: p11,
+        phyXII: p12,
       };
     }, [chapterData]);
 
@@ -402,8 +408,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
             <div>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 NCERT Zoology ({ZOOLOGY_CHAPTERS.length}), Botany (
-                {BOTANY_CHAPTERS.length}) &amp; Chemistry (
-                {CHEMISTRY_CHAPTERS.length}) · {CHAPTERS.length} Active Chapters
+                {BOTANY_CHAPTERS.length}), Chemistry ({CHEMISTRY_CHAPTERS.length})
+                &amp; Physics ({PHYSICS_CHAPTERS.length}) · {CHAPTERS.length} Active Chapters
               </p>
               <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
                 Chapterwise Practice
@@ -430,6 +436,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
                   ['zoology', `Zoology (${ZOOLOGY_CHAPTERS.length})`],
                   ['botany', `Botany (${BOTANY_CHAPTERS.length})`],
                   ['chemistry', `Chemistry (${CHEMISTRY_CHAPTERS.length})`],
+                  ['physics', `Physics (${PHYSICS_CHAPTERS.length})`],
                 ] as const
               ).map(([subj, label]) => {
                 const active = subjectFilter === subj;
@@ -543,11 +550,27 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
               )} questions`,
               chemXII
             )}
+            {renderSectionGroup(
+              'Class XI Physics',
+              `${phyXI.length} chapters · ${phyXI.reduce(
+                (acc, c) => acc + c.chapter.questions.length,
+                0
+              )} questions`,
+              phyXI
+            )}
+            {renderSectionGroup(
+              'Class XII Physics',
+              `${phyXII.length} chapters · ${phyXII.reduce(
+                (acc, c) => acc + c.chapter.questions.length,
+                0
+              )} questions`,
+              phyXII
+            )}
           </div>
         )}
 
         {/* Subtle note for excluded chapters */}
-        {subjectFilter !== 'botany' && (
+        {subjectFilter !== 'botany' && subjectFilter !== 'physics' && (
           <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800/80 text-xs text-zinc-500 dark:text-zinc-400 space-y-1.5">
             {(subjectFilter === 'all' || subjectFilter === 'zoology') && (
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">

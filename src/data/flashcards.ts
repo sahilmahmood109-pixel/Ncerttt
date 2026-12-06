@@ -296,13 +296,15 @@ export const CURATED_NCERT_FLASHCARDS: FlashcardItem[] = [
     subject: 'physics',
     classLevel: 'Class XI',
     chapterCode: '01',
-    chapterTitle: 'Units and Measurements',
+    chapterTitle: 'Units and Measurement',
+    linkedChapterId: 'phy-ch1',
     category: 'Formula',
     frontPrompt:
-      'How is the maximum relative or percentage error calculated when a physical quantity Z = (A^p × B^q) / C^r?',
+      'How is the maximum relative or percentage error calculated when a physical quantity $Z = \\frac{A^p B^q}{C^r}$?',
     backAnswer:
-      'Errors in powers are always added with positive signs. The maximum relative error ΔZ/Z is the sum of each power multiplied by the relative error of that quantity:',
-    formulaOrEquation: '(ΔZ / Z) × 100% = p(ΔA/A)% + q(ΔB/B)% + r(ΔC/C)%',
+      'Errors in powers are always added with positive signs. The maximum relative error $\\frac{\\Delta Z}{Z}$ is the sum of each power multiplied by the relative error of that quantity:',
+    formulaOrEquation:
+      '$\\left(\\frac{\\Delta Z}{Z}\\right)\\times 100\\% = p\\left(\\frac{\\Delta A}{A}\\right)\\% + q\\left(\\frac{\\Delta B}{B}\\right)\\% + r\\left(\\frac{\\Delta C}{C}\\right)\\%$',
     memoryTip:
       'Error kabhi subtract nahi hota—chahe formula mein division ho ya negative power, percentage error hamesha ADD hota hai!',
     ncertRef: 'Class XI Physics · Ch 1, p. 26',
@@ -313,14 +315,16 @@ export const CURATED_NCERT_FLASHCARDS: FlashcardItem[] = [
     classLevel: 'Class XI',
     chapterCode: '03',
     chapterTitle: 'Motion in a Plane',
+    linkedChapterId: 'phy-ch3',
     category: 'Formula',
     frontPrompt:
-      'What are the formulas for Time of Flight (T), Maximum Height (H), and Horizontal Range (R) of a projectile launched at speed u and angle θ?',
+      'What are the formulas for Time of Flight ($T$), Maximum Height ($H$), and Horizontal Range ($R$) of a projectile launched at speed $u$ and angle $\\theta$?',
     backAnswer:
-      '• Time of Flight: T = (2u sin θ) / g\n• Maximum Height: H = (u² sin² θ) / (2g)\n• Horizontal Range: R = (u² sin 2θ) / g (Maximum at θ = 45°)\n• Quick Relation: R / H = 4 cot θ (so when R = H, tan θ = 4 → θ = tan⁻¹(4) ≈ 76°)',
-    formulaOrEquation: 'T = 2u sinθ/g  |  H = u²sin²θ/2g  |  R = u²sin2θ/g',
+      '• Time of Flight: $T = \\frac{2u\\sin\\theta}{g}$\n• Maximum Height: $H = \\frac{u^2\\sin^2\\theta}{2g}$\n• Horizontal Range: $R = \\frac{u^2\\sin 2\\theta}{g}$ (Maximum at $\\theta = 45^\\circ$)\n• Quick Relation: $\\frac{R}{H} = 4\\cot\\theta$ (so when $R = H$, $\\tan\\theta = 4 \\Rightarrow \\theta = \\tan^{-1}(4) \\approx 76^\\circ$)',
+    formulaOrEquation:
+      '$T = \\frac{2u\\sin\\theta}{g} \\quad | \\quad H = \\frac{u^2\\sin^2\\theta}{2g} \\quad | \\quad R = \\frac{u^2\\sin 2\\theta}{g}$',
     memoryTip:
-      'Complementary angles (θ and 90°−θ) ke liye Horizontal Range (R) exact same hota hai!',
+      'Complementary angles ($\\theta$ and $90^\\circ - \\theta$) ke liye Horizontal Range ($R$) exact same hota hai!',
     ncertRef: 'Class XI Physics · Ch 3, p. 78',
   },
   {
@@ -331,12 +335,13 @@ export const CURATED_NCERT_FLASHCARDS: FlashcardItem[] = [
     chapterTitle: 'Ray Optics and Optical Instruments',
     category: 'Formula',
     frontPrompt:
-      'State the Lens Maker’s Formula and explain how a convex lens focal length changes when immersed in a liquid of refractive index n_L.',
+      'State the Lens Maker’s Formula and explain how a convex lens focal length changes when immersed in a liquid of refractive index $n_L$.',
     backAnswer:
-      '1/f = (n₂/n₁ − 1)(1/R₁ − 1/R₂). When immersed in a liquid with n_L < n_glass, the relative refractive index decreases, so focal length f INCREASES and power P DECREASES. If n_L > n_glass, the lens reverses nature (convex behaves as diverging)!',
-    formulaOrEquation: '1/f = (n_g / n_m − 1) × (1/R₁ − 1/R₂)',
+      '$\\frac{1}{f} = \\left(\\frac{n_2}{n_1} - 1\\right)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$. When immersed in a liquid with $n_L < n_{\\text{glass}}$, the relative refractive index decreases, so focal length $f$ INCREASES and power $P$ DECREASES. If $n_L > n_{\\text{glass}}$, the lens reverses nature (convex behaves as diverging)!',
+    formulaOrEquation:
+      '$\\frac{1}{f} = \\left(\\frac{n_g}{n_m} - 1\\right)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$',
     memoryTip:
-      'Paani mein glass lens dubane par focal length badh jaati hai (f_water ≈ 4 × f_air).',
+      'Paani mein glass lens dubane par focal length badh jaati hai ($f_{\\text{water}} \\approx 4 f_{\\text{air}}$).',
     ncertRef: 'Class XII Physics · Ch 9, p. 326',
   },
   {
@@ -347,12 +352,13 @@ export const CURATED_NCERT_FLASHCARDS: FlashcardItem[] = [
     chapterTitle: 'Dual Nature of Radiation and Matter',
     category: 'Formula',
     frontPrompt:
-      'What are the de Broglie wavelength (λ) formulas in terms of momentum (p), kinetic energy (K), and accelerating potential (V for an electron)?',
+      'What are the de Broglie wavelength ($\\lambda$) formulas in terms of momentum ($p$), kinetic energy ($K$), and accelerating potential ($V$ for an electron)?',
     backAnswer:
-      '• General: λ = h / p = h / (mv)\n• In terms of Kinetic Energy K: λ = h / √(2mK)\n• In terms of Accelerating Potential V (charge q): λ = h / √(2mqV)\n• For an Electron accelerated through V volts: λ = 12.27 / √V Å = 1.227 / √V nm',
-    formulaOrEquation: 'λ = h / √(2mK) = 12.27 / √V Å (for electron)',
+      '• General: $\\lambda = \\frac{h}{p} = \\frac{h}{mv}$\n• In terms of Kinetic Energy $K$: $\\lambda = \\frac{h}{\\sqrt{2mK}}$\n• In terms of Accelerating Potential $V$ (charge $q$): $\\lambda = \\frac{h}{\\sqrt{2mqV}}$\n• For an Electron accelerated through $V$ volts: $\\lambda = \\frac{12.27}{\\sqrt{V}}\\,\\text{\\AA} = \\frac{1.227}{\\sqrt{V}}\\,\\mathrm{nm}$',
+    formulaOrEquation:
+      '$\\lambda = \\frac{h}{\\sqrt{2mK}} = \\frac{12.27}{\\sqrt{V}}\\,\\text{\\AA}\\ \\text{(electron)}$',
     memoryTip:
-      'Same Kinetic Energy (K) par jis particle ka mass (m) zyada hoga, uska de Broglie wavelength (λ) chhota hoga.',
+      'Same Kinetic Energy ($K$) par jis particle ka mass ($m$) zyada hoga, uska de Broglie wavelength ($\\lambda$) chhota hoga.',
     ncertRef: 'Class XII Physics · Ch 11, p. 398',
   },
 ];
