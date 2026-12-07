@@ -1,5 +1,6 @@
 const JSPDF_VERSION = '2.5.2';
-const JSPDF_CDN_URLS = [
+const JSPDF_SCRIPT_URLS = [
+  '/assets/vendor/jspdf.umd.min.js',
   `https://cdn.jsdelivr.net/npm/jspdf@${JSPDF_VERSION}/dist/jspdf.umd.min.js`,
   `https://unpkg.com/jspdf@${JSPDF_VERSION}/dist/jspdf.umd.min.js`,
 ];
@@ -35,7 +36,9 @@ function loadScript(src: string): Promise<void> {
     const script = document.createElement('script');
     script.src = src;
     script.async = true;
-    script.crossOrigin = 'anonymous';
+    if (/^https?:\/\//i.test(src)) {
+      script.crossOrigin = 'anonymous';
+    }
     script.onload = () => resolve();
     script.onerror = () => {
       script.remove();
@@ -46,8 +49,8 @@ function loadScript(src: string): Promise<void> {
 }
 
 /**
- * Loads jsPDF lazily on demand from CDN when the user exports/views a generated PDF,
- * avoiding ~38 MB of unused jspdf/html2canvas/core-js build dependencies.
+ * Loads jsPDF lazily on demand from same-origin `/assets/vendor/jspdf.umd.min.js` first
+ * (works offline in Android APK & PWA), falling back to CDN if unavailable.
  */
 export function loadJsPdf(): Promise<JsPdfConstructor> {
   const existing = readWindowJsPdf();
@@ -56,7 +59,7 @@ export function loadJsPdf(): Promise<JsPdfConstructor> {
 
   cachedJsPdfPromise = (async () => {
     let lastError: unknown = null;
-    for (const url of JSPDF_CDN_URLS) {
+    for (const url of JSPDF_SCRIPT_URLS) {
       try {
         await loadScript(url);
         const ctor = readWindowJsPdf();

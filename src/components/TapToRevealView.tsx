@@ -92,24 +92,38 @@ interface ChemistryPlateImageProps {
   compact?: boolean;
 }
 
-const ChemistryPlateImage: React.FC<ChemistryPlateImageProps> = ({ src, alt, compact }) => {
+const ChemistryPlateImage: React.FC<ChemistryPlateImageProps> = React.memo(({ src, alt, compact }) => {
   const [failed, setFailed] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     setFailed(false);
+    setRetryCount(0);
   }, [src]);
+
+  const effectiveSrc = retryCount > 0 ? `${src}${src.includes('?') ? '&' : '?'}r=${retryCount}` : src;
 
   if (failed) {
     return (
-      <div className="w-full py-6 px-4 rounded-lg bg-zinc-50 border border-dashed border-zinc-300 text-center text-xs text-zinc-500">
-        Diagram unavailable offline ({alt})
+      <div className="w-full py-5 px-4 rounded-lg bg-zinc-50 border border-dashed border-zinc-300 text-center space-y-2">
+        <p className="text-xs text-zinc-500">Could not load diagram ({alt})</p>
+        <button
+          type="button"
+          onClick={() => {
+            setFailed(false);
+            setRetryCount((c) => c + 1);
+          }}
+          className="px-3 py-1 text-xs font-medium rounded-md border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-100 transition-colors cursor-pointer"
+        >
+          Tap to Retry
+        </button>
       </div>
     );
   }
 
   return (
     <img
-      src={src}
+      src={effectiveSrc}
       alt={alt}
       loading="lazy"
       decoding="async"
@@ -120,19 +134,21 @@ const ChemistryPlateImage: React.FC<ChemistryPlateImageProps> = ({ src, alt, com
       }`}
     />
   );
-};
+});
 
 interface AnswerSlotMaskProps {
+  cardId: string;
   num: number;
   answerImg: string;
   revealed: boolean;
   status?: SlotStatus;
   onToggleReveal: (num: number) => void;
   onSetStatus: (num: number, next?: SlotStatus) => void;
-  onAskNcertLine?: (num: number) => void;
+  onAskNcertLine?: (cardId: string, num: number) => void;
 }
 
-const AnswerSlotMask: React.FC<AnswerSlotMaskProps> = ({
+const AnswerSlotMask: React.FC<AnswerSlotMaskProps> = React.memo(({
+  cardId,
   num,
   answerImg,
   revealed,
@@ -245,7 +261,7 @@ const AnswerSlotMask: React.FC<AnswerSlotMaskProps> = ({
             {onAskNcertLine ? (
               <button
                 type="button"
-                onClick={() => onAskNcertLine(num)}
+                onClick={() => onAskNcertLine(cardId, num)}
                 className="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-emerald-500/35 bg-emerald-500/[0.07] hover:bg-emerald-500/[0.14] text-emerald-800 dark:text-emerald-300 transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -286,7 +302,7 @@ const AnswerSlotMask: React.FC<AnswerSlotMaskProps> = ({
       )}
     </div>
   );
-};
+});
 
 interface TapToRevealViewProps {
   authUser?: User | null;
@@ -316,6 +332,15 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
     loadTapRevealProgress(),
   );
   const topRef = useRef<HTMLDivElement>(null);
+  const jumpTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (jumpTimerRef.current) {
+        window.clearTimeout(jumpTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleAskSlotNcertLine = useCallback((cardId: string, num: number) => {
     setAiSlotFocusByCard((prev) => ({
@@ -488,7 +513,9 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
     } else {
       const targetPage = Math.floor(cardIndex / PAGE_SIZE) + 1;
       setPage(targetPage);
-      setTimeout(() => {
+      if (jumpTimerRef.current) window.clearTimeout(jumpTimerRef.current);
+      jumpTimerRef.current = window.setTimeout(() => {
+        jumpTimerRef.current = null;
         const el = document.getElementById(`tap-card-${ORGANIC_CONVERSION_CARDS[cardIndex].id}`);
         el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 60);
@@ -997,13 +1024,14 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
                   {activeFocusCard.answers.map((slot) => (
                     <AnswerSlotMask
                       key={slot.num}
+                      cardId={activeFocusCard.id}
                       num={slot.num}
                       answerImg={slot.answerImg}
                       revealed={Boolean(revealedSlots[slot.num])}
                       status={persisted.slotStatus[slot.num]}
                       onToggleReveal={toggleRevealSlot}
                       onSetStatus={handleSetSlotStatus}
-                      onAskNcertLine={(num) => handleAskSlotNcertLine(activeFocusCard.id, num)}
+                      onAskNcertLine={handleAskSlotNcertLine}
                     />
                   ))}
                 </div>
@@ -1092,7 +1120,7 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
                     <article
                       key={card.id}
                       id={`tap-card-${card.id}`}
-                      className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-4 sm:p-5 space-y-4"
+                      className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-4 sm:p-5 space-y-4 [content-visibility:auto] [contain-intrinsic-size:320px]"
                     >
                       {/* Card Editorial Header */}
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -1171,13 +1199,14 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
                           {card.answers.map((slot) => (
                             <AnswerSlotMask
                               key={slot.num}
+                              cardId={card.id}
                               num={slot.num}
                               answerImg={slot.answerImg}
                               revealed={Boolean(revealedSlots[slot.num])}
                               status={persisted.slotStatus[slot.num]}
                               onToggleReveal={toggleRevealSlot}
                               onSetStatus={handleSetSlotStatus}
-                              onAskNcertLine={(num) => handleAskSlotNcertLine(card.id, num)}
+                              onAskNcertLine={handleAskSlotNcertLine}
                             />
                           ))}
                         </div>

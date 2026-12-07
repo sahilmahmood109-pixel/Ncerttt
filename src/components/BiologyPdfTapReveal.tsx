@@ -199,14 +199,17 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [peekingId, setPeekingId] = useState<string | null>(null);
   const [selectedMaskId, setSelectedMaskId] = useState<string | null>(null);
-  const [hoveredWordIdx, setHoveredWordIdx] = useState<number | null>(null);
+  const [pdfReloadNonce, setPdfReloadNonce] = useState<number>(0);
 
   // Viewer controls
   const [zoomScale, setZoomScale] = useState<number>(1);
   const [fullscreen, setFullscreen] = useState<boolean>(false);
-  const [showInspector, setShowInspector] = useState<boolean>(true);
+  const [showInspector, setShowInspector] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1280 : true,
+  );
   const [canvasDims, setCanvasDims] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
   const [viewportNonce, setViewportNonce] = useState<number>(0);
+  const lastStageWidthRef = useRef<number>(0);
 
   // AI Auto-Mask state
   const [aiIntensity, setAiIntensity] = useState<AiMaskIntensity>('standard');
@@ -321,9 +324,12 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
     let loadedDoc: any = null;
 
     const loadDoc = async () => {
+      setPdfDoc(null);
+      setCanvasDims({ w: 0, h: 0 });
       setLoadingPdf(true);
       setPdfError(null);
       setPageTexts({});
+      pageTextsRef.current = {};
       setCuratedBoxesByPage({});
       setCurrentPage(1);
 
@@ -396,23 +402,39 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
         }
       }
     };
-  }, [activeBuiltInChapter, activeCustomChapter]);
+  }, [activeBuiltInChapter, activeCustomChapter, pdfReloadNonce]);
 
-  // Re-measure on container resize or fullscreen toggle
+  // Re-measure only when container WIDTH actually changes (prevents mobile address-bar scroll flashes!)
   useEffect(() => {
-    const onResize = () => setViewportNonce((n) => n + 1);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    let resizeTimer: number | null = null;
+    const onResize = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        const nextW = stageContainerRef.current?.clientWidth ?? window.innerWidth;
+        if (Math.abs(nextW - lastStageWidthRef.current) > 8) {
+          lastStageWidthRef.current = nextW;
+          setViewportNonce((n) => n + 1);
+        }
+      }, 180);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      window.removeEventListener('resize', onResize);
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+    };
   }, []);
 
   useEffect(() => {
-    const t = window.setTimeout(() => setViewportNonce((n) => n + 1), 60);
+    const t = window.setTimeout(() => {
+      lastStageWidthRef.current = stageContainerRef.current?.clientWidth ?? 0;
+      setViewportNonce((n) => n + 1);
+    }, 60);
     return () => window.clearTimeout(t);
   }, [fullscreen, showInspector]);
 
   // Render active page canvas AND extract word bounding boxes
   useEffect(() => {
-    if (!pdfDoc || !canvasRef.current || !stageContainerRef.current) return;
+    if (loadingPdf || !pdfDoc || !canvasRef.current || !stageContainerRef.current) return;
     let cancelled = false;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let renderTask: any = null;
@@ -423,10 +445,9 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
         const page = await pdfDoc.getPage(currentPage);
         if (cancelled) return;
 
-        const containerW = Math.max(
-          280,
-          (stageContainerRef.current?.clientWidth ?? 720) - 24,
-        );
+        const rawStageW = stageContainerRef.current?.clientWidth ?? 720;
+        lastStageWidthRef.current = rawStageW;
+        const containerW = Math.max(280, rawStageW - 24);
         const unscaled = page.getViewport({ scale: 1 });
         const maxDisplayW = fullscreen ? Math.min(containerW, 1080) : Math.min(containerW, 880);
         const fitScale = maxDisplayW / unscaled.width;
@@ -488,8 +509,16 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
             setCuratedBoxesByPage((prev) => ({ ...prev, [currentPage]: resolved }));
           }
         }
-      } catch {
-        // Ignore cancelled render tasks during rapid zoom/page switch
+      } catch (err) {
+        // Only ignore expected PDF.js cancellation during rapid zoom/page switching
+        const errName = (err as { name?: string } | null)?.name;
+        if (!cancelled && errName !== 'RenderingCancelledException') {
+          setPdfError(
+            err instanceof Error
+              ? err.message
+              : 'Could not render this NCERT page. Tap Retry to reload.',
+          );
+        }
       } finally {
         if (!cancelled) {
           setRenderingPage(false);
@@ -509,7 +538,7 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
         }
       }
     };
-  }, [pdfDoc, currentPage, zoomScale, viewportNonce, activeBuiltInChapter, fullscreen]);
+  }, [loadingPdf, pdfDoc, currentPage, zoomScale, viewportNonce, activeBuiltInChapter, fullscreen]);
 
   // Combine curated + AI + user masks for the active page
   const activePageMasks = useMemo<PdfMaskBox[]>(() => {
@@ -812,6 +841,16 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
     setStatusBanner('Custom mask added! Switch to Study Mode to test yourself.');
   };
 
+  const handleDrawPointerCancel = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!draftRect) return;
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {
+      // ignore
+    }
+    setDraftRect(null);
+  };
+
   // Helper to get/extract text for any page (used by AI Page, AI Full Chapter & Hinglish Voice)
   const ensurePageText = useCallback(
     async (pageNum: number): Promise<ExtractedPdfPageText | null> => {
@@ -819,6 +858,7 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
       if (!pdfDoc || !pdfjsRef.current) return null;
       const page = await pdfDoc.getPage(pageNum);
       const extracted = await extractPageWordSpans(pdfjsRef.current, page, pageNum);
+      pageTextsRef.current = { ...pageTextsRef.current, [pageNum]: extracted };
       setPageTexts((prev) => ({ ...prev, [pageNum]: extracted }));
       return extracted;
     },
@@ -1685,11 +1725,19 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
                 <p className="text-xs font-medium">Loading NCERT Biology PDF...</p>
               </div>
             ) : pdfError ? (
-              <div className="py-20 text-center space-y-2 max-w-sm">
+              <div className="py-20 text-center space-y-3 max-w-sm">
                 <p className="text-sm font-semibold text-rose-600 dark:text-rose-400">
                   Could not open PDF
                 </p>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400">{pdfError}</p>
+                <button
+                  type="button"
+                  onClick={() => setPdfReloadNonce((n) => n + 1)}
+                  className="px-4 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Retry Opening PDF</span>
+                </button>
               </div>
             ) : (
               <div
@@ -1697,6 +1745,7 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
                 onPointerDown={handleDrawPointerDown}
                 onPointerMove={handleDrawPointerMove}
                 onPointerUp={handleDrawPointerUp}
+                onPointerCancel={handleDrawPointerCancel}
                 style={{
                   width: canvasDims.w > 0 ? `${canvasDims.w}px` : undefined,
                   height: canvasDims.h > 0 ? `${canvasDims.h}px` : undefined,
@@ -1763,8 +1812,6 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
                         key={wd.index}
                         type="button"
                         onClick={() => handleTapWord(wd)}
-                        onMouseEnter={() => setHoveredWordIdx(wd.index)}
-                        onMouseLeave={() => setHoveredWordIdx(null)}
                         title={`Tap to mask "${wd.text}"`}
                         style={{
                           left: `${wd.x * 100}%`,
@@ -1772,11 +1819,7 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
                           width: `${wd.w * 100}%`,
                           height: `${wd.h * 100}%`,
                         }}
-                        className={`absolute rounded-[3px] transition-colors cursor-pointer ${
-                          hoveredWordIdx === wd.index
-                            ? 'bg-amber-400/35 ring-1 ring-amber-600/80'
-                            : 'bg-transparent hover:bg-amber-400/25'
-                        }`}
+                        className="absolute rounded-[3px] transition-colors cursor-pointer bg-transparent hover:bg-amber-400/35 hover:ring-1 hover:ring-amber-600/80 active:bg-amber-400/45"
                       />
                     ))}
                   </div>
@@ -1811,6 +1854,9 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
                             }
                           }}
                           onPointerUp={() => {
+                            if (peekingId === mask.id) setPeekingId(null);
+                          }}
+                          onPointerCancel={() => {
                             if (peekingId === mask.id) setPeekingId(null);
                           }}
                           onPointerLeave={() => {

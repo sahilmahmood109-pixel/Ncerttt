@@ -44,6 +44,7 @@ jobs:
 
       - name: Add Android platform & sync Capacitor
         run: |
+          npm install --no-save --legacy-peer-deps --no-audit --no-fund @capacitor/cli@^8.6.3 @capacitor/core@^8.6.3 @capacitor/android@^8.6.3 @capgo/capacitor-social-login@^8.7.13
           if [ ! -d "android" ]; then
             npx cap add android
           fi

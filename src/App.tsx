@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Capacitor, SocialLogin } from './utils/capacitorBridge';
 import {
@@ -158,29 +158,56 @@ import {
 } from './utils/storage';
 import { DashboardView } from './components/DashboardView';
 import { ChaptersView } from './components/ChaptersView';
-import {
-  CustomMockLaunchPayload,
-  MockTestBuilderView,
-} from './components/MockTestBuilderView';
+import type { CustomMockLaunchPayload } from './components/MockTestBuilderView';
 import {
   PracticeSessionConfig,
   PracticeSessionView,
 } from './components/PracticeSessionView';
-import { MistakeNotebookView } from './components/MistakeNotebookView';
-import { AiMistakeAnalysisView } from './components/AiMistakeAnalysisView';
-import { BookmarksView } from './components/BookmarksView';
-import { MyNotesView } from './components/MyNotesView';
-import { PyqView } from './components/PyqView';
-import { ShortNotesView } from './components/ShortNotesView';
-import { RevisionHubView } from './components/RevisionHubView';
-import { TapToRevealView } from './components/TapToRevealView';
-import { AnalysisView } from './components/AnalysisView';
 import { CURATED_NCERT_FLASHCARDS } from './data/flashcards';
 import { TOTAL_TAP_REVEAL_ITEMS } from './data/tapReveal';
-import { AdminReportsView } from './components/AdminReportsView';
-import { AdminUsersView } from './components/AdminUsersView';
-import { AdminApiUsageView } from './components/AdminApiUsageView';
-import { AdminAddQuestionsView } from './components/AdminAddQuestionsView';
+
+const MockTestBuilderView = lazy(() =>
+  import('./components/MockTestBuilderView').then((m) => ({ default: m.MockTestBuilderView })),
+);
+const MistakeNotebookView = lazy(() =>
+  import('./components/MistakeNotebookView').then((m) => ({ default: m.MistakeNotebookView })),
+);
+const AiMistakeAnalysisView = lazy(() =>
+  import('./components/AiMistakeAnalysisView').then((m) => ({ default: m.AiMistakeAnalysisView })),
+);
+const BookmarksView = lazy(() =>
+  import('./components/BookmarksView').then((m) => ({ default: m.BookmarksView })),
+);
+const MyNotesView = lazy(() =>
+  import('./components/MyNotesView').then((m) => ({ default: m.MyNotesView })),
+);
+const PyqView = lazy(() =>
+  import('./components/PyqView').then((m) => ({ default: m.PyqView })),
+);
+const ShortNotesView = lazy(() =>
+  import('./components/ShortNotesView').then((m) => ({ default: m.ShortNotesView })),
+);
+const RevisionHubView = lazy(() =>
+  import('./components/RevisionHubView').then((m) => ({ default: m.RevisionHubView })),
+);
+const TapToRevealView = lazy(() =>
+  import('./components/TapToRevealView').then((m) => ({ default: m.TapToRevealView })),
+);
+const AnalysisView = lazy(() =>
+  import('./components/AnalysisView').then((m) => ({ default: m.AnalysisView })),
+);
+const AdminReportsView = lazy(() =>
+  import('./components/AdminReportsView').then((m) => ({ default: m.AdminReportsView })),
+);
+const AdminUsersView = lazy(() =>
+  import('./components/AdminUsersView').then((m) => ({ default: m.AdminUsersView })),
+);
+const AdminApiUsageView = lazy(() =>
+  import('./components/AdminApiUsageView').then((m) => ({ default: m.AdminApiUsageView })),
+);
+const AdminAddQuestionsView = lazy(() =>
+  import('./components/AdminAddQuestionsView').then((m) => ({ default: m.AdminAddQuestionsView })),
+);
 import { AdminQuestionEditorModal } from './components/AdminQuestionEditorModal';
 import { ReportQuestionModal } from './components/ReportQuestionModal';
 import { GlobalSearchModal } from './components/GlobalSearchModal';
@@ -2939,6 +2966,16 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.18, ease: MOTION_EASE }}
             >
+              <Suspense
+                fallback={
+                  <div className="flex min-h-[280px] items-center justify-center">
+                    <div className="inline-flex items-center gap-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2.5 text-sm font-medium text-zinc-600 dark:text-zinc-300 shadow-sm">
+                      <Loader2 className="w-4 h-4 animate-spin text-emerald-500" />
+                      <span>Loading view...</span>
+                    </div>
+                  </div>
+                }
+              >
               {activeView === 'dashboard' && (
                 <DashboardView
                   progress={progress}
@@ -3197,6 +3234,7 @@ export default function App() {
                   }
                 />
               )}
+              </Suspense>
             </motion.div>
           </main>
 

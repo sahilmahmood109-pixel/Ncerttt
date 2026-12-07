@@ -32,7 +32,17 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
+    overscroll-behavior-y: contain;
+  }
+
+  body {
+    overscroll-behavior-y: contain;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, h4, .font-display {

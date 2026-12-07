@@ -317,7 +317,7 @@ export const BiologyPageVoiceBar: React.FC<BiologyPageVoiceBarProps> = ({
       const audio = audioRef.current;
       if (audio && !audio.paused) {
         const t = audio.currentTime;
-        if (Math.abs(t - lastReported) >= 0.025) {
+        if (Math.abs(t - lastReported) >= 0.08) {
           lastReported = t;
           setCurrentTime(t);
         }

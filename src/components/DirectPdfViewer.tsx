@@ -131,6 +131,7 @@ export const DirectPdfViewer: React.FC<DirectPdfViewerProps> = ({
   const [zoomScale, setZoomScale] = useState(1);
   const [fullscreen, setFullscreen] = useState(false);
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
+  const [reloadNonce, setReloadNonce] = useState(0);
 
   useEffect(() => {
     const url = URL.createObjectURL(blob);
@@ -146,6 +147,8 @@ export const DirectPdfViewer: React.FC<DirectPdfViewerProps> = ({
     let loadedDoc: any = null;
 
     const loadPdf = async () => {
+      setPdfDoc(null);
+      setPageCount(0);
       setLoadingDoc(true);
       setRenderError(null);
       try {
@@ -192,7 +195,7 @@ export const DirectPdfViewer: React.FC<DirectPdfViewerProps> = ({
         }
       }
     };
-  }, [blob]);
+  }, [blob, reloadNonce]);
 
   const pageNumbers = Array.from({ length: pageCount }, (_, i) => i + 1);
 
@@ -307,29 +310,37 @@ export const DirectPdfViewer: React.FC<DirectPdfViewerProps> = ({
             <p className="text-xs font-medium">Loading PDF pages...</p>
           </div>
         ) : renderError ? (
-          blobUrl ? (
-            <div className="w-full h-[720px] bg-white dark:bg-zinc-900 rounded-lg overflow-hidden">
-              <object
-                data={blobUrl}
-                type="application/pdf"
-                className="w-full h-full"
+          <div className="py-12 px-4 text-center space-y-3 max-w-md mx-auto">
+            <p className="text-sm font-semibold text-rose-600 dark:text-rose-400">
+              Inline PDF preview unavailable
+            </p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">{renderError}</p>
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setReloadNonce((n) => n + 1)}
+                className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <div className="p-10 text-center space-y-3">
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                    Tap below to download and open the PDF on your device.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={onDownload}
-                    className="px-4 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950 inline-flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Download PDF</span>
-                  </button>
-                </div>
-              </object>
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Retry Preview</span>
+              </button>
+              <button
+                type="button"
+                onClick={onDownload}
+                className="px-4 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950 inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download PDF</span>
+              </button>
             </div>
-          ) : null
+            {blobUrl && (
+              <div className="mt-4 w-full h-[540px] bg-white dark:bg-zinc-900 rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 hidden sm:block">
+                <object data={blobUrl} type="application/pdf" className="w-full h-full">
+                  <span />
+                </object>
+              </div>
+            )}
+          </div>
         ) : (
           pageNumbers.map((pageNum) => (
             <PdfPageCanvas

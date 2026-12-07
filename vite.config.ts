@@ -29,12 +29,52 @@ function firebaseCdnPlugin(): Plugin {
   };
 }
 
+/**
+ * Recursively links files from public/ into dist/ using hardlinks (falling back to copyFileSync
+ * across devices). This ensures dist/ contains 100% of public/ assets (NCERT PDFs, Tap-to-Reveal
+ * images, PYQ diagrams, PDF.js/jsPDF vendor files, manifest, sw.js) for Android APK, Firebase Hosting,
+ * and Cloud Run deployments WITHOUT doubling disk usage!
+ */
+function linkDirectoryFiles(srcDir: string, destDir: string, skipSubpath?: string): void {
+  if (!fs.existsSync(srcDir)) return;
+  fs.mkdirSync(destDir, { recursive: true });
+  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    const srcPath = path.join(srcDir, entry.name);
+    const destPath = path.join(destDir, entry.name);
+    if (skipSubpath && srcPath === skipSubpath) continue;
+    if (entry.isDirectory()) {
+      linkDirectoryFiles(srcPath, destPath, skipSubpath);
+    } else if (entry.isFile()) {
+      try {
+        if (fs.existsSync(destPath)) {
+          fs.unlinkSync(destPath);
+        }
+        fs.linkSync(srcPath, destPath);
+      } catch {
+        fs.copyFileSync(srcPath, destPath);
+      }
+    }
+  }
+}
+
 export default defineConfig(() => {
   return {
     plugins: [
       firebaseCdnPlugin(),
       react(),
       tailwindcss(),
+      // Populates dist/ with all public/ assets (hardlinked so zero extra disk bloat)
+      {
+        name: 'link-public-assets-to-dist',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) return;
+          const publicDir = path.resolve(__dirname, 'public');
+          const distDir = path.resolve(__dirname, 'dist');
+          const unusedUploads = path.resolve(publicDir, 'assets', 'aistudio');
+          linkDirectoryFiles(publicDir, distDir, unusedUploads);
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

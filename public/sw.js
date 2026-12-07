@@ -2,6 +2,7 @@ const CACHE_VERSION = 'kyn-pwa-v1';
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
 const CACHE_FIRST_PATTERNS = [
+  /\/assets\/vendor\/.*/i,
   /\/assets\/biology-audio\/.*\.(?:mp3|wav)$/i,
   /\/assets\/biology-pdfs\/.*/i,
   /\/assets\/pyq-diagrams\/.*/i,
