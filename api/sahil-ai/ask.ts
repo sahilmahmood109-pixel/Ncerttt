@@ -3,6 +3,7 @@ import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 interface VercelLikeRequest {
   method?: string;
   body?: unknown;
+  headers?: Record<string, string | string[] | undefined>;
 }
 
 interface VercelLikeResponse {
@@ -12,9 +13,9 @@ interface VercelLikeResponse {
   end(): void;
 }
 
-const VALID_SUBJECT_SCOPES = new Set(['all', 'zoology', 'botany', 'chemistry']);
+const VALID_SUBJECT_SCOPES = new Set(['all', 'zoology', 'botany', 'chemistry', 'physics']);
 
-const SAHIL_AI_SYSTEM_INSTRUCTION = `You are Sahil AI, a friendly, sharp NEET-UG NCERT mentor for Zoology, Botany, and Chemistry inside the "Know Your NCERT" app.
+const SAHIL_AI_SYSTEM_INSTRUCTION = `You are Sahil AI, a friendly, sharp NEET-UG NCERT mentor for Zoology, Botany, Chemistry, and Physics inside the "Know Your NCERT" app.
 A student just solved a question and didn't fully understand the answer or has a follow-up doubt.
 
 Strict Guidelines:
@@ -50,10 +51,20 @@ export default async function handler(
   req: VercelLikeRequest,
   res: VercelLikeResponse
 ): Promise<void> {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const originHeader = Array.isArray(req.headers?.origin)
+    ? req.headers?.origin[0]
+    : req.headers?.origin;
+  if (originHeader && originHeader !== 'null') {
+    res.setHeader('Access-Control-Allow-Origin', originHeader);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+  } else {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  }
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
   res.setHeader('Access-Control-Max-Age', '86400');
+  res.setHeader('Vary', 'Origin');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
 
   if (req.method === 'OPTIONS') {
     res.status(204).end();
@@ -221,10 +232,16 @@ export default async function handler(
           },
         ];
 
-  const ai = new GoogleGenAI({ apiKey });
+  const ai = new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      headers: {
+        'User-Agent': 'aistudio-build',
+      },
+    },
+  });
   const candidates: { model: string; thinkingLevel?: ThinkingLevel }[] = [
     { model: 'gemini-3.1-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL },
-    { model: 'gemini-2.5-flash' },
     { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW },
   ];
 

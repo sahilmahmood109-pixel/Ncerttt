@@ -104,7 +104,8 @@ function formatScopeLabel(scope: AiMistakeNote['subjectScope']): string {
   if (scope === 'zoology') return 'Zoology';
   if (scope === 'botany') return 'Botany';
   if (scope === 'chemistry') return 'Chemistry';
-  return 'All Subjects (Zoo, Bot, Chem)';
+  if (scope === 'physics') return 'Physics';
+  return 'All Subjects (Zoo, Bot, Chem, Phy)';
 }
 
 export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<string> {

@@ -27,6 +27,7 @@ import {
   ShortNotePdfMeta,
   deleteShortNotePdfFromCloud,
   formatPdfFileSize,
+  formatShortNotePdfError,
   loadCachedShortNotePdfsMeta,
   mergeWithBuiltInShortNotePdfs,
   resolveShortNotePdfBlob,
@@ -99,6 +100,7 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
     const [loadingProgress, setLoadingProgress] = useState<number>(0);
     const [downloadingId, setDownloadingId] = useState<string | null>(null);
     const [deletingId, setDeletingId] = useState<string | null>(null);
+    const viewRequestIdRef = useRef<number>(0);
 
     // Admin Upload / Replace Modal State
     const [showUploadModal, setShowUploadModal] = useState(false);
@@ -121,14 +123,21 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
     const fileInputRef = useRef<HTMLInputElement | null>(null);
 
     // Subscribe in real-time to Admin-uploaded PDFs in Firestore
+    const [syncWarning, setSyncWarning] = useState<string | null>(null);
     useEffect(() => {
-      const unsub = subscribeToShortNotePdfs((list) => {
-        setUploadedPdfs(list);
-        setActivePdf((prev) => {
-          if (!prev) return null;
-          return list.find((item) => item.noteId === prev.noteId) ?? prev;
-        });
-      });
+      const unsub = subscribeToShortNotePdfs(
+        (list) => {
+          setSyncWarning(null);
+          setUploadedPdfs(list);
+          setActivePdf((prev) => {
+            if (!prev) return null;
+            return list.find((item) => item.noteId === prev.noteId) ?? prev;
+          });
+        },
+        (err) => {
+          setSyncWarning(formatShortNotePdfError(err));
+        }
+      );
       return () => unsub();
     }, []);
 
@@ -210,24 +219,27 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
     // Direct View Handler
     const handleViewPdf = useCallback(
       async (meta: ShortNotePdfMeta) => {
+        const reqId = ++viewRequestIdRef.current;
         setActivePdf(meta);
         setActivePdfBlob(null);
         setLoadingBlobId(meta.noteId);
         setLoadingProgress(10);
         try {
-          const blob = await resolveShortNotePdfBlob(meta, (pct) =>
-            setLoadingProgress(pct)
-          );
+          const blob = await resolveShortNotePdfBlob(meta, (pct) => {
+            if (viewRequestIdRef.current === reqId) {
+              setLoadingProgress(pct);
+            }
+          });
+          if (viewRequestIdRef.current !== reqId) return;
           setActivePdfBlob(blob);
         } catch (err) {
-          onNotify?.(
-            err instanceof Error
-              ? err.message
-              : 'Could not load PDF right now. Please try again.'
-          );
+          if (viewRequestIdRef.current !== reqId) return;
+          onNotify?.(formatShortNotePdfError(err));
           setActivePdf(null);
         } finally {
-          setLoadingBlobId(null);
+          if (viewRequestIdRef.current === reqId) {
+            setLoadingBlobId(null);
+          }
         }
       },
       [onNotify]
@@ -242,11 +254,7 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
           const savedName = await triggerShortNotePdfDownload(meta);
           onNotify?.(`Downloaded ${savedName}`);
         } catch (err) {
-          onNotify?.(
-            err instanceof Error
-              ? err.message
-              : 'Could not download PDF right now.'
-          );
+          onNotify?.(formatShortNotePdfError(err));
         } finally {
           setDownloadingId(null);
         }
@@ -265,10 +273,14 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
         setUploadError('Please choose a PDF file (.pdf) from your device.');
         return;
       }
-      if (
-        !selectedFile.name.toLowerCase().endsWith('.pdf') &&
-        selectedFile.type !== 'application/pdf'
-      ) {
+      const lowerName = selectedFile.name.toLowerCase();
+      const mime = (selectedFile.type || '').toLowerCase();
+      const maybePdf =
+        lowerName.endsWith('.pdf') ||
+        mime === 'application/pdf' ||
+        mime === '' ||
+        mime === 'application/octet-stream';
+      if (!maybePdf) {
         setUploadError('Only PDF files (.pdf) are supported.');
         return;
       }
@@ -369,11 +381,7 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
             : `Published "${uploadedMeta.title}" PDF to Short Notes.`
         );
       } catch (err) {
-        setUploadError(
-          err instanceof Error
-            ? err.message
-            : 'Upload failed. Please check your connection and try again.'
-        );
+        setUploadError(formatShortNotePdfError(err));
       } finally {
         setUploading(false);
       }
@@ -384,15 +392,16 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
       setDeletingId(meta.noteId);
       try {
         await deleteShortNotePdfFromCloud(authUser, meta.noteId);
+        setUploadedPdfs(
+          mergeWithBuiltInShortNotePdfs(loadCachedShortNotePdfsMeta())
+        );
         if (activePdf?.noteId === meta.noteId) {
           setActivePdf(null);
           setActivePdfBlob(null);
         }
         onNotify?.(`Removed "${meta.title}" PDF.`);
       } catch (err) {
-        onNotify?.(
-          err instanceof Error ? err.message : 'Could not delete PDF.'
-        );
+        onNotify?.(formatShortNotePdfError(err));
       } finally {
         setDeletingId(null);
       }
@@ -859,6 +868,19 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
             )}
           </div>
         </div>
+
+        {syncWarning && (
+          <div className="p-3 rounded-lg border border-amber-500/40 bg-amber-500/10 text-xs text-amber-800 dark:text-amber-200 flex items-center justify-between gap-2">
+            <span>Showing cached PDFs ({syncWarning})</span>
+            <button
+              type="button"
+              onClick={() => setSyncWarning(null)}
+              className="p-0.5 cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
 
         {/* Filter Bar (Only Uploaded PDFs) */}
         <div className="flex flex-wrap items-center justify-between gap-3">

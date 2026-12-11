@@ -326,16 +326,16 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.16, ease: MOTION_EASE }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-[3px]"
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 bg-black/55 backdrop-blur-xs"
             onClick={onClose}
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: -10 }}
+            initial={{ opacity: 0, scale: 0.96, y: -8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: -6 }}
-            transition={{ type: 'spring', stiffness: 520, damping: 36, mass: 0.75 }}
+            exit={{ opacity: 0, scale: 0.96, y: -4 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 w-full max-w-2xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] shadow-2xl overflow-hidden flex flex-col max-h-[78vh]"
           >
             {/* Search Input Header */}

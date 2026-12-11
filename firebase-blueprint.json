@@ -263,7 +263,7 @@
         "dataJson": {
           "type": "string",
           "minLength": 2,
-          "maxLength": 150000
+          "maxLength": 800000
         },
         "strokeCount": {
           "type": "integer"
@@ -992,7 +992,7 @@
         },
         "subjectScope": {
           "type": "string",
-          "enum": ["all", "zoology", "botany", "chemistry"]
+          "enum": ["all", "zoology", "botany", "chemistry", "physics"]
         },
         "mistakeCount": {
           "type": "integer"
@@ -1129,7 +1129,7 @@
         },
         "subjectScope": {
           "type": "string",
-          "enum": ["all", "zoology", "botany", "chemistry"]
+          "enum": ["all", "zoology", "botany", "chemistry", "physics"]
         },
         "mistakesCount": {
           "type": "integer"
@@ -1412,6 +1412,126 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "LineWiseChapter": {
+      "title": "NCERT LineWise Chapter",
+      "description": "Extracted NCERT chapter stored page-by-page with Tap-to-Reveal masks and Hinglish teacher explanations.",
+      "type": "object",
+      "properties": {
+        "chapterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "classLevel": {
+          "type": "integer"
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["Biology", "Chemistry", "Physics"]
+        },
+        "chapterNumber": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "pages": {
+          "type": "array"
+        },
+        "pageCount": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published"]
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "updatedAtIso": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "chapterId",
+        "classLevel",
+        "subject",
+        "chapterNumber",
+        "title",
+        "pages",
+        "pageCount",
+        "status",
+        "updatedByUid",
+        "updatedAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserLineWiseProgress": {
+      "title": "User NCERT LineWise Progress and Custom Mask Edits",
+      "description": "Owner-only per-chapter NCERT LineWise reveal state, current page, and custom mask text overrides.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "chapterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "lastPageNo": {
+          "type": "integer"
+        },
+        "revealedKeys": {
+          "type": "array"
+        },
+        "blockOverrides": {
+          "type": "object"
+        },
+        "updatedAtIso": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "chapterId",
+        "lastPageNo",
+        "revealedKeys",
+        "blockOverrides",
+        "updatedAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -1506,6 +1626,14 @@
     "/bioPageAudio/{audioId}/chunks/{chunkId}": {
       "schema": { "$ref": "#/entities/BioPageAudioChunk" },
       "description": "Binary base64 audio chunks for a globally published Biology page Hinglish explanation."
+    },
+    "/linewiseChapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/LineWiseChapter" },
+      "description": "Globally published NCERT LineWise chapters with page blocks, active-recall masks, and Hinglish explanations."
+    },
+    "/users/{userId}/linewiseProgress/{chapterId}": {
+      "schema": { "$ref": "#/entities/UserLineWiseProgress" },
+      "description": "Owner-only NCERT LineWise reveal progress, last visited page, and custom mask overrides per chapter."
     }
   }
 }

@@ -17,10 +17,10 @@ import {
   BarChart3,
   Bookmark,
   BookOpen,
+  BookOpenText,
   Cloud,
   CloudOff,
   Download,
-  Eye,
   FileCheck2,
   FileText,
   Gauge,
@@ -31,7 +31,6 @@ import {
   Menu,
   Moon,
   NotebookPen,
-  Play,
   PlusCircle,
   RotateCcw,
   Search,
@@ -43,8 +42,8 @@ import {
   Target,
   Upload,
   Users,
+  Layers,
   X,
-  Zap,
 } from 'lucide-react';
 import {
   ALL_QUESTIONS,
@@ -79,6 +78,7 @@ import {
   QuestionWhiteboard,
   SectionType,
   StudySession,
+  SubjectId,
   UserProgressState,
   UserSignupRecord,
 } from './types/ncert';
@@ -137,13 +137,13 @@ import {
   upsertWhiteboardInCloud,
   waitForPendingSignupRegistrations,
 } from './utils/cloudSync';
+import { hasWhiteboardContent } from './utils/whiteboardPages';
 import {
   DEFAULT_DAILY_GOAL,
   EMPTY_PROGRESS,
   clearLegacyRevisionState,
   clearResumeCursors,
   clearUserBackup,
-  getChapterResumePreview,
   getMistakeFingerprint,
   getTodayKey,
   loadProgress,
@@ -164,7 +164,6 @@ import {
   PracticeSessionView,
 } from './components/PracticeSessionView';
 import { CURATED_NCERT_FLASHCARDS } from './data/flashcards';
-import { TOTAL_TAP_REVEAL_ITEMS } from './data/tapReveal';
 
 const MockTestBuilderView = lazy(() =>
   import('./components/MockTestBuilderView').then((m) => ({ default: m.MockTestBuilderView })),
@@ -187,11 +186,11 @@ const PyqView = lazy(() =>
 const ShortNotesView = lazy(() =>
   import('./components/ShortNotesView').then((m) => ({ default: m.ShortNotesView })),
 );
+const LineWiseView = lazy(() =>
+  import('./components/LineWiseView').then((m) => ({ default: m.LineWiseView })),
+);
 const RevisionHubView = lazy(() =>
   import('./components/RevisionHubView').then((m) => ({ default: m.RevisionHubView })),
-);
-const TapToRevealView = lazy(() =>
-  import('./components/TapToRevealView').then((m) => ({ default: m.TapToRevealView })),
 );
 const AnalysisView = lazy(() =>
   import('./components/AnalysisView').then((m) => ({ default: m.AnalysisView })),
@@ -211,21 +210,33 @@ const AdminAddQuestionsView = lazy(() =>
 import { AdminQuestionEditorModal } from './components/AdminQuestionEditorModal';
 import { ReportQuestionModal } from './components/ReportQuestionModal';
 import { GlobalSearchModal } from './components/GlobalSearchModal';
+import { OnboardingGoalModal } from './components/OnboardingGoalModal';
+import { ShareProgressCardModal } from './components/ShareProgressCardModal';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import {
   ConfettiBurst,
   MOTION_EASE,
   SyncCheckIcon,
+  ViewLoadingSkeleton,
 } from './components/MotionPrimitives';
+import {
+  getDailyTenTrapQuestions,
+  saveTodayDailyChallengeResult,
+} from './utils/dailyChallenge';
+import {
+  NeetGoalProfile,
+  loadNeetGoalProfile,
+  saveNeetGoalProfile,
+} from './utils/onboardingStorage';
 
 type AppView =
   | 'dashboard'
   | 'analysis'
   | 'chapters'
+  | 'linewise'
   | 'notes'
   | 'revision'
-  | 'tap-reveal'
   | 'pyq'
   | 'builder'
   | 'mistakes'
@@ -257,9 +268,9 @@ export default function App() {
     if (
       param === 'analysis' ||
       param === 'chapters' ||
+      param === 'linewise' ||
       param === 'notes' ||
       param === 'revision' ||
-      param === 'tap-reveal' ||
       param === 'pyq' ||
       param === 'builder' ||
       param === 'mistakes' ||
@@ -282,11 +293,15 @@ export default function App() {
   const [revisionTab, setRevisionTab] = useState<'flashcards' | 'blitz'>('flashcards');
   const [revisionInitialCardId, setRevisionInitialCardId] = useState<string | null>(null);
   const [shortNotesInitialQuery, setShortNotesInitialQuery] = useState<string>('');
+  const [chaptersInitialSubject, setChaptersInitialSubject] = useState<'all' | SubjectId | undefined>(undefined);
   const [showGlobalSearch, setShowGlobalSearch] = useState(false);
   const [sessionConfig, setSessionConfig] = useState<PracticeSessionConfig | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showResetModal, setShowResetModal] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [neetProfile, setNeetProfile] = useState<NeetGoalProfile>(() => loadNeetGoalProfile());
+  const [showOnboardingModal, setShowOnboardingModal] = useState(false);
+  const [showShareCardModal, setShowShareCardModal] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'signin' | 'signup'>('signin');
   const [authEmail, setAuthEmail] = useState('');
   const [authPassword, setAuthPassword] = useState('');
@@ -399,11 +414,16 @@ export default function App() {
         typeof window !== 'undefined' &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const docWithTransition = document as Document & {
-        startViewTransition?: (cb: () => void) => unknown;
+        startViewTransition?: (cb: () => void) => {
+          ready?: Promise<unknown>;
+          finished?: Promise<unknown>;
+          updateCallbackDone?: Promise<unknown>;
+        };
       };
 
       if (
         !prefersReduced &&
+        document.visibilityState === 'visible' &&
         typeof docWithTransition.startViewTransition === 'function'
       ) {
         let x = window.innerWidth / 2;
@@ -415,10 +435,19 @@ export default function App() {
         }
         document.documentElement.style.setProperty('--theme-reveal-x', `${x}px`);
         document.documentElement.style.setProperty('--theme-reveal-y', `${y}px`);
-        docWithTransition.startViewTransition(() => {
+        try {
+          const transition = docWithTransition.startViewTransition(() => {
+            document.documentElement.classList.toggle('dark', nextTheme === 'dark');
+            setTheme(nextTheme);
+          });
+          // Safely silence expected browser aborts (e.g. viewport resize / mobile address bar shift)
+          transition?.ready?.catch(() => undefined);
+          transition?.finished?.catch(() => undefined);
+          transition?.updateCallbackDone?.catch(() => undefined);
+        } catch {
           document.documentElement.classList.toggle('dark', nextTheme === 'dark');
           setTheme(nextTheme);
-        });
+        }
       } else {
         setTheme(nextTheme);
       }
@@ -1147,7 +1176,7 @@ export default function App() {
     }
     if (progress.whiteboards) {
       for (const [id, wb] of Object.entries(progress.whiteboards)) {
-        if (wb && Array.isArray(wb.strokes) && wb.strokes.length > 0 && QUESTION_BY_ID[id]) {
+        if (hasWhiteboardContent(wb) && QUESTION_BY_ID[id]) {
           ids.add(id);
         }
       }
@@ -1362,6 +1391,25 @@ export default function App() {
     },
     [activeView]
   );
+
+  const startDailyChallenge = useCallback(() => {
+    const questions = getDailyTenTrapQuestions(getTodayKey());
+    if (questions.length === 0) return;
+    if (activeView !== 'practice') {
+      setPreviousView(activeView);
+    }
+    setSessionConfig({
+      id: `daily-10-traps-${getTodayKey()}-${Date.now()}`,
+      source: 'custom',
+      customQuestions: questions,
+      customTitle: `Daily 10 NCERT Traps (${getTodayKey()})`,
+      mode: 'study',
+      initialSection: 'all',
+    });
+    setActiveView('practice');
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [activeView]);
 
   const handleUpdateDailyGoal = useCallback(
     (goal: number) => {
@@ -1869,7 +1917,7 @@ export default function App() {
           void runCloudWrite((user) =>
             upsertNoteInCloud(user.uid, questionId, clipped, hasMistake)
           );
-        }, 600);
+        }, 1200);
       }
     },
     [authUser, runCloudWrite]
@@ -1879,7 +1927,8 @@ export default function App() {
     (questionId: string, whiteboard: QuestionWhiteboard | null) => {
       const prev = progressRef.current;
       const nextWhiteboards = { ...(prev.whiteboards ?? {}) };
-      if (!whiteboard || whiteboard.strokes.length === 0) {
+      const hasContent = hasWhiteboardContent(whiteboard);
+      if (!whiteboard || !hasContent) {
         delete nextWhiteboards[questionId];
       } else {
         nextWhiteboards[questionId] = whiteboard;
@@ -1896,8 +1945,7 @@ export default function App() {
         if (whiteboardTimersRef.current[questionId]) {
           window.clearTimeout(whiteboardTimersRef.current[questionId]);
         }
-        const payloadToSync =
-          whiteboard && whiteboard.strokes.length > 0 ? whiteboard : null;
+        const payloadToSync = whiteboard && hasContent ? whiteboard : null;
         whiteboardTimersRef.current[questionId] = window.setTimeout(() => {
           delete whiteboardTimersRef.current[questionId];
           void runCloudWrite((user) =>
@@ -1919,6 +1967,17 @@ export default function App() {
       progressRef.current = nextProgress;
       setProgress(nextProgress);
       setToastMessage('Session recorded to your performance trends.');
+
+      if (session.chapterLabel.startsWith('Daily 10 NCERT Traps')) {
+        saveTodayDailyChallengeResult({
+          dateKey: getTodayKey(),
+          completedAtIso: new Date().toISOString(),
+          attempted: session.attempted,
+          correct: session.correct,
+          score: session.score,
+          maxScore: session.maxScore,
+        });
+      }
 
       if (authUser) {
         void runCloudWrite((user) => saveSessionInCloud(user.uid, session));
@@ -2154,18 +2213,17 @@ export default function App() {
     }
   };
 
-  const resumeChapterId =
-    progress.lastVisitedChapterId && CHAPTER_BY_ID[progress.lastVisitedChapterId]
-      ? progress.lastVisitedChapterId
-      : 'ch1';
-  const resumeChapter = CHAPTER_BY_ID[resumeChapterId];
-  const resumeChapterPreview = useMemo(
-    () =>
-      resumeChapter
-        ? getChapterResumePreview(resumeChapter, progress, resumeCursors, 'all')
-        : null,
-    [resumeChapter, progress, resumeCursors]
-  );
+  const neetDaysLeft = useMemo(() => {
+    const now = new Date();
+    const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let targetYear = now.getFullYear();
+    let targetDate = new Date(targetYear, 4, 2);
+    if (todayMidnight.getTime() > targetDate.getTime()) {
+      targetYear += 1;
+      targetDate = new Date(targetYear, 4, 2);
+    }
+    return Math.round((targetDate.getTime() - todayMidnight.getTime()) / (24 * 60 * 60 * 1000));
+  }, []);
 
   const totalPyqCount = useMemo(
     () => ALL_QUESTIONS.filter((q) => q.section === 'pyq').length,
@@ -2412,120 +2470,190 @@ export default function App() {
     [authUser, handleSaveQuestionOverride]
   );
 
-  const navItems: {
-    id: Exclude<AppView, 'practice'>;
-    label: string;
-    icon: React.ReactNode;
-    count?: number;
+  const navGroups: {
+    groupLabel: string;
+    items: {
+      id: Exclude<AppView, 'practice'>;
+      label: string;
+      icon: React.ReactNode;
+      count?: number;
+    }[];
   }[] = [
     {
-      id: 'dashboard',
-      label: 'Dashboard',
-      icon: <LayoutDashboard className="w-4 h-4" />,
+      groupLabel: 'Study',
+      items: [
+        {
+          id: 'dashboard',
+          label: 'Dashboard',
+          icon: <LayoutDashboard className="w-4 h-4" />,
+        },
+        {
+          id: 'chapters',
+          label: 'Chapters',
+          icon: <BookOpen className="w-4 h-4" />,
+          count: CHAPTERS.length,
+        },
+        {
+          id: 'pyq',
+          label: 'NEET PYQs',
+          icon: <FileCheck2 className="w-4 h-4" />,
+          count: totalPyqCount,
+        },
+        {
+          id: 'builder',
+          label: 'Mock Builder',
+          icon: <SlidersHorizontal className="w-4 h-4" />,
+        },
+      ],
     },
     {
-      id: 'analysis',
-      label: 'Analysis',
-      icon: <BarChart3 className="w-4 h-4" />,
+      groupLabel: 'Revise',
+      items: [
+        {
+          id: 'linewise',
+          label: 'NCERT LineWise',
+          icon: <BookOpenText className="w-4 h-4" />,
+        },
+        {
+          id: 'revision',
+          label: 'Flashcards',
+          icon: <Layers className="w-4 h-4" />,
+          count: CURATED_NCERT_FLASHCARDS.length,
+        },
+        {
+          id: 'mistakes',
+          label: 'Mistake Notebook',
+          icon: <NotebookPen className="w-4 h-4" />,
+          count: activeMistakeCount > 0 ? activeMistakeCount : undefined,
+        },
+      ],
     },
     {
-      id: 'chapters',
-      label: 'Chapters',
-      icon: <BookOpen className="w-4 h-4" />,
-      count: CHAPTERS.length,
+      groupLabel: 'Notes & AI',
+      items: [
+        {
+          id: 'notes',
+          label: 'Short Notes',
+          icon: <FileText className="w-4 h-4" />,
+        },
+        {
+          id: 'ai-notes',
+          label: 'AI Mistake Notes',
+          icon: <Sparkles className="w-4 h-4" />,
+          count: unanalyzedMistakeCount > 0 ? unanalyzedMistakeCount : undefined,
+        },
+        {
+          id: 'my-notes',
+          label: 'My Notes',
+          icon: (
+            <StickyNote
+              className={`w-4 h-4 ${
+                notedQuestionCount > 0 ? 'text-emerald-600 dark:text-[#39FF14]' : ''
+              }`}
+            />
+          ),
+          count: notedQuestionCount > 0 ? notedQuestionCount : undefined,
+        },
+        {
+          id: 'bookmarks',
+          label: 'Bookmarks',
+          icon: <Bookmark className="w-4 h-4" />,
+          count: progress.bookmarks.length > 0 ? progress.bookmarks.length : undefined,
+        },
+      ],
     },
     {
-      id: 'notes',
-      label: 'Short Notes',
-      icon: <FileText className="w-4 h-4" />,
-    },
-    {
-      id: 'revision',
-      label: 'Flashcards & Blitz',
-      icon: <Zap className="w-4 h-4" />,
-      count: CURATED_NCERT_FLASHCARDS.length,
-    },
-    {
-      id: 'tap-reveal',
-      label: 'Tap to Reveal',
-      icon: <Eye className="w-4 h-4" />,
-      count: TOTAL_TAP_REVEAL_ITEMS,
-    },
-    {
-      id: 'pyq',
-      label: 'NEET PYQs',
-      icon: <FileCheck2 className="w-4 h-4" />,
-      count: totalPyqCount,
-    },
-    {
-      id: 'builder',
-      label: 'Mock Builder',
-      icon: <SlidersHorizontal className="w-4 h-4" />,
-    },
-    {
-      id: 'mistakes',
-      label: 'Mistake Notebook',
-      icon: <NotebookPen className="w-4 h-4" />,
-      count: activeMistakeCount > 0 ? activeMistakeCount : undefined,
-    },
-    {
-      id: 'ai-notes',
-      label: 'AI Mistake Notes',
-      icon: <Sparkles className="w-4 h-4" />,
-      count: unanalyzedMistakeCount > 0 ? unanalyzedMistakeCount : undefined,
-    },
-    {
-      id: 'my-notes',
-      label: 'My Notes',
-      icon: (
-        <StickyNote
-          className={`w-4 h-4 ${
-            notedQuestionCount > 0 ? 'text-emerald-600 dark:text-[#39FF14]' : ''
-          }`}
-        />
-      ),
-      count: notedQuestionCount > 0 ? notedQuestionCount : undefined,
-    },
-    {
-      id: 'bookmarks',
-      label: 'Bookmarks',
-      icon: <Bookmark className="w-4 h-4" />,
-      count: progress.bookmarks.length > 0 ? progress.bookmarks.length : undefined,
+      groupLabel: 'Insights',
+      items: [
+        {
+          id: 'analysis',
+          label: 'Performance Analysis',
+          icon: <BarChart3 className="w-4 h-4" />,
+        },
+      ],
     },
     ...(isAdmin
       ? [
           {
-            id: 'admin-add-questions' as const,
-            label: 'Admin Add Questions',
-            icon: <PlusCircle className="w-4 h-4 text-emerald-500" />,
-            count: customQuestions.length > 0 ? customQuestions.length : undefined,
-          },
-          {
-            id: 'admin-users' as const,
-            label: 'Admin Users',
-            icon: <Users className="w-4 h-4 text-emerald-500" />,
-            count: adminUsers.length > 0 ? adminUsers.length : undefined,
-          },
-          {
-            id: 'admin-reports' as const,
-            label: 'Admin Reports',
-            icon: <ShieldCheck className="w-4 h-4 text-emerald-500" />,
-            count:
-              pendingAdminReportCount > 0
-                ? pendingAdminReportCount
-                : adminReports.length > 0
-                ? adminReports.length
-                : undefined,
-          },
-          {
-            id: 'admin-api' as const,
-            label: 'Admin API Limits',
-            icon: <Gauge className="w-4 h-4 text-emerald-500" />,
-            count: adminAiUsageLogs.length > 0 ? adminAiUsageLogs.length : undefined,
+            groupLabel: 'Admin',
+            items: [
+              {
+                id: 'admin-add-questions' as const,
+                label: 'Add Questions',
+                icon: <PlusCircle className="w-4 h-4 text-emerald-500" />,
+                count: customQuestions.length > 0 ? customQuestions.length : undefined,
+              },
+              {
+                id: 'admin-users' as const,
+                label: 'Registered Users',
+                icon: <Users className="w-4 h-4 text-emerald-500" />,
+                count: adminUsers.length > 0 ? adminUsers.length : undefined,
+              },
+              {
+                id: 'admin-reports' as const,
+                label: 'Question Reports',
+                icon: <ShieldCheck className="w-4 h-4 text-emerald-500" />,
+                count:
+                  pendingAdminReportCount > 0
+                    ? pendingAdminReportCount
+                    : adminReports.length > 0
+                    ? adminReports.length
+                    : undefined,
+              },
+              {
+                id: 'admin-api' as const,
+                label: 'Gemini API Limits',
+                icon: <Gauge className="w-4 h-4 text-emerald-500" />,
+                count: adminAiUsageLogs.length > 0 ? adminAiUsageLogs.length : undefined,
+              },
+            ],
           },
         ]
       : []),
   ];
+
+  const mobileBottomTabs: {
+    id: Exclude<AppView, 'practice'>;
+    label: string;
+    icon: React.ReactNode;
+  }[] = [
+    { id: 'dashboard', label: 'Home', icon: <LayoutDashboard className="w-4 h-4" /> },
+    { id: 'chapters', label: 'Chapters', icon: <BookOpen className="w-4 h-4" /> },
+    { id: 'linewise', label: 'LineWise', icon: <BookOpenText className="w-4 h-4" /> },
+    { id: 'pyq', label: 'PYQs', icon: <FileCheck2 className="w-4 h-4" /> },
+    { id: 'analysis', label: 'Analysis', icon: <BarChart3 className="w-4 h-4" /> },
+  ];
+
+  const shareCardMetrics = useMemo(() => {
+    const attemptList = Object.values(progress.attempts);
+    const totalAtt = attemptList.length;
+    const totalCorrect = attemptList.filter((a) => a.isCorrect).length;
+    const accuracy = totalAtt > 0 ? Math.round((totalCorrect / totalAtt) * 100) : 0;
+    const projectedScore =
+      totalAtt > 0 ? Math.max(0, Math.min(720, Math.round((accuracy / 100) * 720))) : 0;
+
+    let streak = 0;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    for (let i = 0; i < 365; i++) {
+      const check = new Date(today);
+      check.setDate(today.getDate() - i);
+      const key = `${check.getFullYear()}-${String(check.getMonth() + 1).padStart(2, '0')}-${String(check.getDate()).padStart(2, '0')}`;
+      if (progress.dailyActivity[key]?.attempted > 0) {
+        streak++;
+      } else if (i > 0) {
+        break;
+      }
+    }
+    const todayAttempted = progress.dailyActivity[getTodayKey()]?.attempted ?? 0;
+    return {
+      totalAttempted: totalAtt,
+      accuracy,
+      projectedScore,
+      streak,
+      todayAttempted,
+    };
+  }, [progress]);
 
   const topBarTitle =
     activeView === 'dashboard'
@@ -2534,12 +2662,12 @@ export default function App() {
       ? 'Performance Analysis'
       : activeView === 'chapters'
       ? 'Chapters'
+      : activeView === 'linewise'
+      ? 'NCERT LineWise'
       : activeView === 'notes'
       ? 'Short Notes (PCB)'
       : activeView === 'revision'
-      ? 'Flashcards & 60s NCERT Blitz'
-      : activeView === 'tap-reveal'
-      ? 'Tap to Reveal'
+      ? 'Flashcards'
       : activeView === 'pyq'
       ? 'NEET PYQs (37 Years)'
       : activeView === 'builder'
@@ -2588,7 +2716,7 @@ export default function App() {
               Know Your NCERT
             </div>
             <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
-              Zoo · Bot · Chem · {CHAPTERS.length} Ch.
+              NEET PCB · {CHAPTERS.length} Ch.
             </div>
           </div>
         </button>
@@ -2602,43 +2730,50 @@ export default function App() {
         </button>
       </div>
 
-      {/* Main Navigation */}
-      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-        {navItems.map((item) => {
-          const isActive =
-            activeView === item.id ||
-            (activeView === 'practice' && previousView === item.id);
-          return (
-            <button
-              key={item.id}
-              onClick={() => navigateTo(item.id)}
-              className={`relative w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-between gap-2 whitespace-nowrap cursor-pointer ${
-                isActive
-                  ? 'text-zinc-950 dark:text-zinc-50'
-                  : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100/70 dark:hover:bg-[#19191D]/70 hover:text-zinc-900 dark:hover:text-zinc-100'
-              }`}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId={`${layoutPrefix}-sidebar-active-bg`}
-                  transition={{ type: 'spring', stiffness: 460, damping: 36 }}
-                  className="absolute inset-0 rounded-lg bg-zinc-900/[0.06] dark:bg-zinc-800/90"
+      {/* Grouped Main Navigation */}
+      <nav className="flex-1 px-3 py-3.5 space-y-4 overflow-y-auto">
+        {navGroups.map((group) => (
+          <div key={group.groupLabel} className="space-y-0.5">
+            <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-400 dark:text-zinc-500">
+              {group.groupLabel}
+            </p>
+            {group.items.map((item) => {
+              const isActive =
+                activeView === item.id ||
+                (activeView === 'practice' && previousView === item.id);
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => navigateTo(item.id)}
+                  className={`relative w-full px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center justify-between gap-2 whitespace-nowrap cursor-pointer ${
+                    isActive
+                      ? 'text-zinc-950 dark:text-zinc-50'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100/70 dark:hover:bg-[#19191D]/70 hover:text-zinc-900 dark:hover:text-zinc-100'
+                  }`}
                 >
-                  <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-emerald-500 dark:bg-emerald-400" />
-                </motion.span>
-              )}
-              <span className="relative z-10 flex items-center gap-2.5">
-                {item.icon}
-                <span>{item.label}</span>
-              </span>
-              {item.count !== undefined && (
-                <span className="relative z-10 text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
-                  {item.count}
-                </span>
-              )}
-            </button>
-          );
-        })}
+                  {isActive && (
+                    <motion.span
+                      layoutId={`${layoutPrefix}-sidebar-active-bg`}
+                      transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                      className="absolute inset-0 rounded-lg bg-zinc-900/[0.06] dark:bg-zinc-800/90"
+                    >
+                      <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-emerald-500 dark:bg-emerald-400" />
+                    </motion.span>
+                  )}
+                  <span className="relative z-10 flex items-center gap-2.5">
+                    {item.icon}
+                    <span>{item.label}</span>
+                  </span>
+                  {item.count !== undefined && (
+                    <span className="relative z-10 text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                      {item.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        ))}
       </nav>
 
       {/* Bottom Account, Progress & Utility Footer */}
@@ -2794,7 +2929,15 @@ export default function App() {
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-[#1A1A1F] flex items-center justify-center transition-colors cursor-pointer"
           >
-            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            <motion.span
+              key={theme}
+              initial={{ rotate: -180, opacity: 0.6 }}
+              animate={{ rotate: 0, opacity: 1 }}
+              transition={{ duration: 0.24, ease: MOTION_EASE }}
+              className="inline-flex items-center justify-center"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </motion.span>
           </button>
 
           <button
@@ -2835,9 +2978,9 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#0A0A0B] text-zinc-900 dark:text-zinc-100 flex">
+      <div className="min-h-screen bg-[#F6F7FB] dark:bg-[#0B0C11] text-zinc-900 dark:text-zinc-100 flex">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:flex lg:flex-col w-60 fixed inset-y-0 left-0 border-r border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#101013] z-30">
+        <aside className="hidden lg:flex lg:flex-col w-60 fixed inset-y-0 left-0 border-r border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#111218] z-30">
           {renderSidebarContent('desktop')}
         </aside>
 
@@ -2869,121 +3012,105 @@ export default function App() {
         {/* Main Content Shell */}
         <div className="flex-1 lg:pl-60 flex flex-col min-w-0">
           {/* Top Utility Header */}
-          <header className="sticky top-0 z-20 h-14 px-4 sm:px-8 border-b border-zinc-200 dark:border-zinc-800/90 bg-[#FAFAFA]/90 dark:bg-[#0A0A0B]/90 backdrop-blur-md flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3 min-w-0">
+          <header className="sticky top-0 z-20 h-14 px-4 sm:px-8 border-b border-zinc-200/80 dark:border-zinc-800/90 bg-[#F6F7FB]/90 dark:bg-[#0B0C11]/90 backdrop-blur-md flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <button
                 onClick={() => setMobileMenuOpen(true)}
-                className="lg:hidden p-2 -ml-2 rounded-lg text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 cursor-pointer"
+                className="lg:hidden p-2 -ml-2 rounded-lg text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                 aria-label="Open menu"
               >
                 <Menu className="w-5 h-5" />
               </button>
-              <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300 truncate">
+              <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
                 {topBarTitle}
+              </span>
+              <span
+                title="Days remaining to NEET UG"
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs border border-indigo-500/20 bg-indigo-500/8 dark:bg-indigo-500/15 text-[#1E1B5E] dark:text-indigo-200 whitespace-nowrap shrink-0"
+              >
+                <span className="font-mono font-semibold tabular-nums">{neetDaysLeft}d</span>
+                <span className="font-sans opacity-80">to NEET</span>
               </span>
             </div>
 
-            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setShowGlobalSearch(true)}
-                aria-label="Search NCERT (Ctrl+K)"
+                aria-label="Search NCERT"
                 className="h-9 px-2.5 sm:px-3 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden md:inline">Search NCERT...</span>
-                <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400">
-                  Ctrl K
+                <span className="hidden sm:inline font-sans">Search</span>
+                <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono tabular-nums rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400">
+                  ⌘K
                 </kbd>
               </button>
 
-              <PWAInstallButton
-                variant="header"
-                onInstalled={() =>
-                  setToastMessage('Know Your NCERT installed! Launch it anytime from your home screen.')
-                }
-              />
-
-              {!authUser && authReady && (
-                <button
-                  onClick={() => {
-                    setAuthFormError(null);
-                    setShowAuthModal(true);
-                  }}
-                  disabled={authBusy}
-                  className="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-                >
-                  <LogIn className="w-3.5 h-3.5" />
-                  <span>Sign in</span>
-                </button>
-              )}
-
               <button
+                type="button"
                 onClick={handleToggleTheme}
-                className="lg:hidden p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 cursor-pointer"
-                aria-label="Toggle theme"
+                className="h-9 w-9 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+                aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               >
-                {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
-
-              {activeView !== 'practice' && resumeChapter && (
-                <motion.button
-                  whileHover={{ y: -1 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() =>
-                    startChapterPractice(resumeChapter.id, 'study', 'all', {
-                      resumeQuestionId: resumeChapterPreview?.questionId,
-                    })
-                  }
-                  className="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
+                <motion.span
+                  key={theme}
+                  initial={{ rotate: -180, opacity: 0.6 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  transition={{ duration: 0.24, ease: MOTION_EASE }}
+                  className="inline-flex items-center justify-center"
                 >
-                  <Play className="w-3.5 h-3.5" />
-                  <span>
-                    {progress.lastVisitedChapterId || resumeChapterPreview?.canResume
-                      ? `Resume ${
-                          resumeChapter.subject === 'chemistry'
-                            ? 'Chem'
-                            : resumeChapter.subject === 'botany'
-                            ? 'Bot'
-                            : 'Zoo'
-                        } Ch. ${resumeChapter.code}${
-                          resumeChapterPreview?.canResume
-                            ? ` · Q.${resumeChapterPreview.questionNumber}`
-                            : ''
-                        }`
-                      : 'Start Ch. 1'}
-                  </span>
-                </motion.button>
-              )}
+                  {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                </motion.span>
+              </button>
             </div>
           </header>
 
           {/* Main Workspace Container */}
-          <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 py-8">
+          <main
+            className={`flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-7 ${
+              activeView === 'practice' ? 'pb-8' : 'pb-24 lg:pb-8'
+            }`}
+          >
             <motion.div
               key={activeView}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.18, ease: MOTION_EASE }}
             >
-              <Suspense
-                fallback={
-                  <div className="flex min-h-[280px] items-center justify-center">
-                    <div className="inline-flex items-center gap-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2.5 text-sm font-medium text-zinc-600 dark:text-zinc-300 shadow-sm">
-                      <Loader2 className="w-4 h-4 animate-spin text-emerald-500" />
-                      <span>Loading view...</span>
-                    </div>
-                  </div>
-                }
-              >
+              <Suspense fallback={<ViewLoadingSkeleton />}>
               {activeView === 'dashboard' && (
                 <DashboardView
                   progress={progress}
                   resumeCursors={resumeCursors}
                   isAdmin={isAdmin}
                   authUser={authUser}
+                  neetProfile={neetProfile}
                   onStartChapter={startChapterPractice}
-                  onStartMistakeDrill={() => startMistakeDrill()}
+                  onStartMistakeDrill={(customQs) =>
+                    customQs && customQs.length > 0
+                      ? startMistakeDrill(undefined, 'active', customQs)
+                      : startMistakeDrill()
+                  }
+                  onStartDailyChallenge={startDailyChallenge}
+                  onOpenGoalSetup={() => setShowOnboardingModal(true)}
+                  onSelectTargetYear={(yr) => {
+                    const next = {
+                      ...neetProfile,
+                      targetYear: yr,
+                      completed: true,
+                      updatedAtIso: new Date().toISOString(),
+                    };
+                    setNeetProfile(next);
+                    saveNeetGoalProfile(next);
+                  }}
+                  onOpenGlobalSearch={() => setShowGlobalSearch(true)}
+                  onOpenChaptersWithSubject={(subj) => {
+                    setChaptersInitialSubject(subj);
+                    navigateTo('chapters');
+                  }}
+                  onOpenShareCard={() => setShowShareCardModal(true)}
                   onOpenView={navigateTo}
                   onOpenRevisionHub={(tab) => {
                     setRevisionTab(tab);
@@ -3008,7 +3135,32 @@ export default function App() {
                 <ChaptersView
                   progress={progress}
                   resumeCursors={resumeCursors}
+                  initialSubject={chaptersInitialSubject}
+                  onClearInitialSubject={() => setChaptersInitialSubject(undefined)}
                   onStartChapter={startChapterPractice}
+                />
+              )}
+
+              {activeView === 'linewise' && (
+                <LineWiseView
+                  authUser={authUser}
+                  isAdmin={isAdmin}
+                  onNotify={(msg) => setToastMessage(msg)}
+                  onRecordApiUsage={(u) =>
+                    handleRecordAiApiUsage({
+                      id: u.requestId,
+                      model: u.model,
+                      subjectScope: 'all',
+                      mistakesCount: 0,
+                      promptTokens: u.promptTokens,
+                      outputTokens: u.outputTokens,
+                      totalTokens: u.totalTokens,
+                      latencyMs: u.latencyMs,
+                      status: u.status,
+                      httpStatus: u.httpStatus,
+                      pacificDateKey: u.pacificDateKey,
+                    })
+                  }
                 />
               )}
 
@@ -3034,14 +3186,6 @@ export default function App() {
                   onUpdateFlashcardStatus={handleUpdateFlashcardStatus}
                   onRecordBlitzFinish={handleRecordBlitzFinish}
                   onNotify={(msg) => setToastMessage(msg)}
-                />
-              )}
-
-              {activeView === 'tap-reveal' && (
-                <TapToRevealView
-                  authUser={authUser}
-                  authUserId={authUser?.uid ?? null}
-                  onRecordApiUsage={handleRecordAiApiUsage}
                 />
               )}
 
@@ -3243,14 +3387,52 @@ export default function App() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3, delay: 0.1 }}
-            className="w-full max-w-6xl mx-auto px-4 sm:px-8 py-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400"
+            className={`w-full max-w-6xl mx-auto px-4 sm:px-8 py-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400 ${
+              activeView === 'practice' ? '' : 'mb-16 lg:mb-0'
+            }`}
           >
-            <span>Know Your NCERT · Zoology, Botany &amp; Chemistry</span>
+            <span>Know Your NCERT · Zoology, Botany, Chemistry &amp; Physics</span>
             <span className="font-medium text-zinc-700 dark:text-zinc-300">
               Made by Sahil
             </span>
           </motion.footer>
         </div>
+
+        {/* Persistent Mobile Bottom Navigation Bar */}
+        {activeView !== 'practice' && (
+          <nav
+            aria-label="Mobile navigation"
+            className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-zinc-200/85 dark:border-zinc-800/90 bg-white/95 dark:bg-[#111218]/95 backdrop-blur-md pb-safe shadow-[0_-4px_20px_rgba(30,27,94,0.05)]"
+          >
+            <div className="flex items-center justify-between h-16 px-2 max-w-xl mx-auto">
+              {mobileBottomTabs.map((tab) => {
+                const isActive = activeView === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => navigateTo(tab.id)}
+                    className={`relative flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-colors cursor-pointer ${
+                      isActive
+                        ? 'text-[#1E1B5E] dark:text-indigo-300'
+                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="mobile-bottom-tab-indicator"
+                        transition={{ type: 'spring', stiffness: 480, damping: 36 }}
+                        className="absolute top-0 left-1/2 -translate-x-1/2 w-7 h-[2.5px] rounded-full bg-[#1E1B5E] dark:bg-indigo-400"
+                      />
+                    )}
+                    {tab.icon}
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </nav>
+        )}
 
         {/* Question Error Report & Suggestion Modal */}
         <ReportQuestionModal
@@ -3338,16 +3520,16 @@ export default function App() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.16 }}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[1px]"
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs"
               onClick={() => !authBusy && setShowAuthModal(false)}
             >
               <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: 8 }}
+                initial={{ opacity: 0, scale: 0.96, y: 6 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96, y: 6 }}
-                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full max-w-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-6 space-y-4"
+                exit={{ opacity: 0, scale: 0.96, y: 4 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="w-full max-w-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-6 space-y-4 shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex items-center justify-between">
@@ -3486,15 +3668,15 @@ export default function App() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.16 }}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[1px]"
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs"
             >
               <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: 8 }}
+                initial={{ opacity: 0, scale: 0.96, y: 6 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96, y: 6 }}
-                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full max-w-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-6 space-y-4"
+                exit={{ opacity: 0, scale: 0.96, y: 4 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="w-full max-w-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-6 space-y-4 shadow-2xl"
               >
                 <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
                   Reset all study progress?
@@ -3539,6 +3721,44 @@ export default function App() {
             setShortNotesInitialQuery(noteTitle);
             navigateTo('notes');
           }}
+        />
+
+        {/* 20-Second NEET Goal Onboarding Modal */}
+        <OnboardingGoalModal
+          isOpen={showOnboardingModal}
+          initialProfile={neetProfile}
+          currentDailyGoal={progress.dailyGoal ?? 50}
+          onSave={(profile, newDailyGoal) => {
+            setNeetProfile(profile);
+            saveNeetGoalProfile(profile);
+            handleUpdateDailyGoal(newDailyGoal);
+            setShowOnboardingModal(false);
+            setToastMessage(
+              `NEET ${profile.targetYear} goal (${profile.targetScore}+ · ${newDailyGoal} Qs/day) saved!`
+            );
+          }}
+          onDismiss={() => {
+            const next = { ...neetProfile, dismissed: true };
+            setNeetProfile(next);
+            saveNeetGoalProfile(next);
+            setShowOnboardingModal(false);
+          }}
+        />
+
+        {/* 1-Tap Shareable NEET Streak & Accuracy Card Modal */}
+        <ShareProgressCardModal
+          isOpen={showShareCardModal}
+          studentName={authUser?.displayName || 'NEET Aspirant'}
+          streak={shareCardMetrics.streak}
+          todayAttempted={shareCardMetrics.todayAttempted}
+          dailyGoal={progress.dailyGoal ?? 50}
+          totalAttempted={shareCardMetrics.totalAttempted}
+          totalQuestions={ALL_QUESTIONS.length}
+          accuracy={shareCardMetrics.accuracy}
+          projectedScore={shareCardMetrics.projectedScore}
+          profile={neetProfile}
+          onClose={() => setShowShareCardModal(false)}
+          onNotify={(msg) => setToastMessage(msg)}
         />
       </div>
     </MotionConfig>

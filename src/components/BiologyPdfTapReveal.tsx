@@ -72,6 +72,80 @@ interface CustomUploadedChapter {
   title: string;
   fileName: string;
   buffer: ArrayBuffer;
+  uploadedAt?: string;
+}
+
+const CUSTOM_PDF_IDB_NAME = 'kyn_custom_bio_pdfs_v1';
+const CUSTOM_PDF_IDB_STORE = 'uploads';
+const MAX_CUSTOM_PDF_BYTES = 50 * 1024 * 1024;
+
+function openCustomPdfIdb(): Promise<IDBDatabase | null> {
+  if (typeof window === 'undefined' || !('indexedDB' in window)) {
+    return Promise.resolve(null);
+  }
+  return new Promise((resolve) => {
+    try {
+      const req = window.indexedDB.open(CUSTOM_PDF_IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(CUSTOM_PDF_IDB_STORE)) {
+          db.createObjectStore(CUSTOM_PDF_IDB_STORE, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+async function loadAllCustomPdfsFromIdb(): Promise<CustomUploadedChapter[]> {
+  const db = await openCustomPdfIdb();
+  if (!db) return [];
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(CUSTOM_PDF_IDB_STORE, 'readonly');
+      const req = tx.objectStore(CUSTOM_PDF_IDB_STORE).getAll();
+      req.onsuccess = () => {
+        const rows = Array.isArray(req.result) ? (req.result as CustomUploadedChapter[]) : [];
+        resolve(rows.filter((r) => r && typeof r.id === 'string' && r.buffer instanceof ArrayBuffer && r.buffer.byteLength >= 5));
+      };
+      req.onerror = () => resolve([]);
+    } catch {
+      resolve([]);
+    }
+  });
+}
+
+async function saveCustomPdfToIdb(entry: CustomUploadedChapter): Promise<void> {
+  const db = await openCustomPdfIdb();
+  if (!db) return;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(CUSTOM_PDF_IDB_STORE, 'readwrite');
+      tx.objectStore(CUSTOM_PDF_IDB_STORE).put(entry);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    } catch {
+      resolve();
+    }
+  });
+}
+
+async function deleteCustomPdfFromIdb(id: string): Promise<void> {
+  const db = await openCustomPdfIdb();
+  if (!db) return;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(CUSTOM_PDF_IDB_STORE, 'readwrite');
+      tx.objectStore(CUSTOM_PDF_IDB_STORE).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    } catch {
+      resolve();
+    }
+  });
 }
 
 const COLOR_STYLES: Record<
@@ -152,6 +226,26 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
     BIOLOGY_PDF_CHAPTERS[0].id,
   );
   const [customUploads, setCustomUploads] = useState<CustomUploadedChapter[]>([]);
+
+  // Restore user's previously uploaded PDFs from IndexedDB on mount
+  useEffect(() => {
+    let active = true;
+    void loadAllCustomPdfsFromIdb().then((saved) => {
+      if (active && saved.length > 0) {
+        setCustomUploads((prev) => {
+          const existingIds = new Set(prev.map((c) => c.id));
+          const merged = [...prev];
+          for (const item of saved) {
+            if (!existingIds.has(item.id)) merged.push(item);
+          }
+          return merged;
+        });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const activeBuiltInChapter: BiologyPdfChapter | null = useMemo(
     () => BIOLOGY_PDF_CHAPTERS.find((c) => c.id === selectedChapterId) ?? null,
@@ -334,7 +428,7 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
       setCurrentPage(1);
 
       try {
-        const { loadPdfjs } = await import('../utils/pdfjsLoader');
+        const { loadPdfjs, openPdfDocument } = await import('../utils/pdfjsLoader');
         const pdfjsLib = await loadPdfjs();
         if (cancelled) return;
         pdfjsRef.current = pdfjsLib;
@@ -353,23 +447,8 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
           throw new Error('Selected Biology chapter PDF was not found.');
         }
 
-        // Verify real PDF header (%PDF-) before handing bytes to pdfjs-dist
-        const hasPdfHeader =
-          dataBytes.length >= 5 &&
-          dataBytes[0] === 0x25 &&
-          dataBytes[1] === 0x50 &&
-          dataBytes[2] === 0x44 &&
-          dataBytes[3] === 0x46 &&
-          dataBytes[4] === 0x2d;
-        if (!hasPdfHeader) {
-          throw new Error(
-            'The PDF file could not be read properly (missing PDF header). Please refresh once or re-upload the PDF.',
-          );
-        }
-
         if (cancelled) return;
-        const task = pdfjsLib.getDocument({ data: dataBytes.slice() });
-        loadedDoc = await task.promise;
+        loadedDoc = await openPdfDocument(pdfjsLib, dataBytes);
         if (cancelled) {
           loadedDoc.destroy?.();
           return;
@@ -877,71 +956,201 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
     [ensurePageText],
   );
 
-  // Run Gemini AI Auto-Mask on a single page
+  // Render any PDF page to a compact JPEG base64 snapshot for Gemini Vision fallback (scanned/handwritten PDFs)
+  const renderPageToJpegBase64 = useCallback(
+    async (pageNum: number): Promise<string | null> => {
+      if (!pdfDoc) return null;
+      try {
+        const page = await pdfDoc.getPage(pageNum);
+        const unscaled = page.getViewport({ scale: 1 });
+        const targetWidth = Math.min(1100, Math.max(720, unscaled.width * 1.5));
+        const scale = targetWidth / Math.max(1, unscaled.width);
+        const viewport = page.getViewport({ scale });
+
+        const offscreen = document.createElement('canvas');
+        offscreen.width = Math.max(1, Math.floor(viewport.width));
+        offscreen.height = Math.max(1, Math.floor(viewport.height));
+        const ctx = offscreen.getContext('2d');
+        if (!ctx) return null;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, offscreen.width, offscreen.height);
+
+        const task = page.render({ canvasContext: ctx, viewport });
+        await task.promise;
+
+        const dataUrl = offscreen.toDataURL('image/jpeg', 0.76);
+        const commaIdx = dataUrl.indexOf(',');
+        return commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : null;
+      } catch {
+        return null;
+      }
+    },
+    [pdfDoc],
+  );
+
+  // Run Gemini AI Auto-Mask on a single page (text mode for digital PDFs, automatic Vision fallback for scanned/handwritten PDFs)
   const runAiMaskForPage = useCallback(
     async (
       pageNum: number,
       intensity: AiMaskIntensity,
-    ): Promise<{ added: number; error?: string }> => {
+    ): Promise<{ added: number; visionUsed?: boolean; error?: string }> => {
       const extracted = await ensurePageText(pageNum);
-      if (!extracted || extracted.plainText.trim().length < 25) {
-        return { added: 0, error: 'Not enough readable text on this page.' };
-      }
+      const plainText = (extracted?.plainText ?? '').trim();
+      const hasDigitalText = Boolean(extracted && plainText.length >= 25 && extracted.words.length >= 5);
 
-      const result = await postApiJson<{
+      type AutoMaskApiResponse = {
         items?: {
           phrase: string;
           hint: string;
           reason: string;
           color: PdfMaskColor;
+          box?: { x: number; y: number; w: number; h: number };
         }[];
+        visionMode?: boolean;
         error?: string;
         usage?: RecordAiUsageLogInput;
-      }>('/api/pdf-auto-mask', {
-        chapterTitle: activeTitle,
-        pageNumber: pageNum,
-        pageText: extracted.plainText.slice(0, 11500),
-        intensity,
-      });
+      };
 
-      const payload = result.data ?? {};
+      const runVisionMasking = async (): Promise<{
+        boxes: PdfMaskBox[];
+        error?: string;
+      }> => {
+        const pageImageBase64 = await renderPageToJpegBase64(pageNum);
+        if (!pageImageBase64) {
+          return {
+            boxes: [],
+            error: 'Could not capture page image for AI Vision masking. You can still use Draw Mask.',
+          };
+        }
 
-      if (payload.usage && onRecordApiUsage) {
-        onRecordApiUsage(payload.usage);
-      }
+        const visionRes = await postApiJson<AutoMaskApiResponse>(
+          '/api/pdf-auto-mask',
+          {
+            chapterTitle: activeTitle,
+            pageNumber: pageNum,
+            pageText: '',
+            pageImageBase64,
+            pageImageMimeType: 'image/jpeg',
+            intensity,
+          },
+          { timeoutMs: 48000 },
+        );
+        const vPayload = visionRes.data ?? {};
+        if (vPayload.usage && onRecordApiUsage) {
+          onRecordApiUsage(vPayload.usage);
+        }
+        if (!visionRes.ok) {
+          return {
+            boxes: [],
+            error: vPayload.error || `AI Vision Auto-Mask failed (HTTP ${visionRes.status}).`,
+          };
+        }
 
-      if (!result.ok) {
-        return {
-          added: 0,
-          error: payload.error || `AI Auto-Mask failed (HTTP ${result.status}).`,
-        };
-      }
-
-      const items = Array.isArray(payload.items) ? payload.items : [];
-      const resolvedBoxes: PdfMaskBox[] = [];
-
-      for (let i = 0; i < items.length; i++) {
-        const item = items[i];
-        const boxes = resolvePhraseToBoxes(item.phrase, extracted.words, {
-          idPrefix: `ai_p${pageNum}_${Date.now()}_${i}`,
-          page: pageNum,
-          hint: item.hint,
-          reason: item.reason,
-          source: 'ai',
-          color: item.color ?? 'emerald',
-        });
-        for (const box of boxes) {
-          if (!resolvedBoxes.some((ex) => boxesOverlapSignificantly(ex, box))) {
-            resolvedBoxes.push(box);
+        const vItems = Array.isArray(vPayload.items) ? vPayload.items : [];
+        const boxes: PdfMaskBox[] = [];
+        for (let i = 0; i < vItems.length; i++) {
+          const item = vItems[i];
+          if (!item.box) continue;
+          const candidate: PdfMaskBox = {
+            id: `ai_v_p${pageNum}_${Date.now()}_${i}`,
+            page: pageNum,
+            x: item.box.x,
+            y: item.box.y,
+            w: item.box.w,
+            h: item.box.h,
+            text: item.phrase,
+            hint: item.hint,
+            reason: item.reason,
+            source: 'ai',
+            color: item.color ?? 'emerald',
+          };
+          if (!boxes.some((ex) => boxesOverlapSignificantly(ex, candidate))) {
+            boxes.push(candidate);
           }
         }
-      }
+        if (boxes.length === 0) {
+          return {
+            boxes: [],
+            error: 'No high-yield maskable terms were found on this page. Use Draw Mask for manual regions.',
+          };
+        }
+        return { boxes };
+      };
 
-      if (resolvedBoxes.length === 0) {
-        return {
-          added: 0,
-          error: 'AI returned points that could not be matched to text coordinates on this page.',
-        };
+      let resolvedBoxes: PdfMaskBox[] = [];
+      let visionUsed = false;
+
+      if (hasDigitalText && extracted) {
+        const result = await postApiJson<AutoMaskApiResponse>(
+          '/api/pdf-auto-mask',
+          {
+            chapterTitle: activeTitle,
+            pageNumber: pageNum,
+            pageText: plainText.slice(0, 11500),
+            intensity,
+          },
+          { timeoutMs: 42000 },
+        );
+
+        const payload = result.data ?? {};
+
+        if (payload.usage && onRecordApiUsage) {
+          onRecordApiUsage(payload.usage);
+        }
+
+        if (!result.ok) {
+          return {
+            added: 0,
+            error: payload.error || `AI Auto-Mask failed (HTTP ${result.status}).`,
+          };
+        }
+
+        const items = Array.isArray(payload.items) ? payload.items : [];
+        for (let i = 0; i < items.length; i++) {
+          const item = items[i];
+          const boxes = resolvePhraseToBoxes(item.phrase, extracted.words, {
+            idPrefix: `ai_p${pageNum}_${Date.now()}_${i}`,
+            page: pageNum,
+            hint: item.hint,
+            reason: item.reason,
+            source: 'ai',
+            color: item.color ?? 'emerald',
+          });
+          for (const box of boxes) {
+            if (!resolvedBoxes.some((ex) => boxesOverlapSignificantly(ex, box))) {
+              resolvedBoxes.push(box);
+            }
+          }
+        }
+
+        // If font encoding prevented verbatim text coordinate matching, automatically fall back to Vision mode
+        if (resolvedBoxes.length === 0) {
+          const fallback = await runVisionMasking();
+          if (fallback.boxes.length > 0) {
+            resolvedBoxes = fallback.boxes;
+            visionUsed = true;
+          } else {
+            return {
+              added: 0,
+              error:
+                fallback.error ||
+                'AI returned points that could not be matched to text coordinates on this page.',
+            };
+          }
+        }
+      } else {
+        // Scanned / image-only / handwritten PDF page -> Vision mode directly!
+        const visionOut = await runVisionMasking();
+        if (visionOut.boxes.length === 0) {
+          return {
+            added: 0,
+            visionUsed: true,
+            error: visionOut.error || 'Not enough readable content on this page.',
+          };
+        }
+        resolvedBoxes = visionOut.boxes;
+        visionUsed = true;
       }
 
       updateChapterData((prev) => ({
@@ -962,9 +1171,9 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
         return next;
       });
 
-      return { added: resolvedBoxes.length };
+      return { added: resolvedBoxes.length, visionUsed };
     },
-    [ensurePageText, activeTitle, onRecordApiUsage, updateChapterData],
+    [ensurePageText, renderPageToJpegBase64, activeTitle, onRecordApiUsage, updateChapterData],
   );
 
   const handleAiMaskCurrentPage = async () => {
@@ -977,7 +1186,9 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
         setAiError(res.error);
       } else {
         setStatusBanner(
-          `AI masked ${res.added} NEET high-yield points on Page ${currentPage}.`,
+          res.visionUsed
+            ? `AI Vision masked ${res.added} high-yield points on scanned Page ${currentPage}.`
+            : `AI masked ${res.added} NEET high-yield points on Page ${currentPage}.`,
         );
       }
     } catch (err) {
@@ -992,6 +1203,9 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
     setAiError(null);
     aiCancelRef.current = false;
     let totalAdded = 0;
+    let maskedPages = 0;
+    let consecutiveHardErrors = 0;
+    let lastErrorMsg = '';
     const total = numPages;
     setAiBatchProgress({ current: 0, total });
 
@@ -1000,16 +1214,35 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
         if (aiCancelRef.current) break;
         setAiBatchProgress({ current: p, total });
         const res = await runAiMaskForPage(p, aiIntensity);
-        if (res.error && totalAdded === 0 && p === 1) {
-          setAiError(res.error);
-          break;
+        if (res.error) {
+          lastErrorMsg = res.error;
+          // Stop early only on hard server/auth/quota failures, NOT on blank/cover pages
+          const isHardFailure = /quota|api key|429|500|502|503|timeout|network/i.test(res.error);
+          if (isHardFailure) {
+            consecutiveHardErrors += 1;
+            if (consecutiveHardErrors >= 2) {
+              setAiError(res.error);
+              break;
+            }
+          }
+          continue;
         }
-        totalAdded += res.added;
+        consecutiveHardErrors = 0;
+        if (res.added > 0) {
+          totalAdded += res.added;
+          maskedPages += 1;
+        }
       }
-      if (!aiCancelRef.current && totalAdded > 0) {
-        setStatusBanner(
-          `AI Auto-Mask complete! Masked ${totalAdded} high-yield points across ${total} pages.`,
-        );
+      if (!aiCancelRef.current) {
+        if (totalAdded > 0) {
+          setStatusBanner(
+            `AI Auto-Mask complete! Masked ${totalAdded} high-yield points across ${maskedPages}/${total} pages.`,
+          );
+        } else if (lastErrorMsg) {
+          setAiError(lastErrorMsg);
+        } else {
+          setAiError('Could not find maskable points in this PDF. Try Draw Mask mode.');
+        }
       }
     } catch (err) {
       setAiError(err instanceof Error ? err.message : 'AI Chapter masking interrupted.');
@@ -1018,25 +1251,73 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
     }
   };
 
-  // Upload custom local Biology PDF
+  // Upload custom local PDF (works on web + Android content:// pickers + persists in IndexedDB)
   const handleUploadLocalPdf = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    if (!file.name.toLowerCase().endsWith('.pdf')) {
-      setAiError('Please select a valid .pdf file.');
+    setAiError(null);
+
+    if (file.size <= 0) {
+      setAiError('The selected file is empty. Please choose a valid PDF file.');
       return;
     }
-    const buf = await file.arrayBuffer();
-    const id = normalizeChapterKey(file.name);
-    const cleanTitle = file.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim();
+    if (file.size > MAX_CUSTOM_PDF_BYTES) {
+      setAiError('PDF is larger than 50 MB. Please choose a smaller or compressed PDF.');
+      return;
+    }
 
-    setCustomUploads((prev) => {
-      const filtered = prev.filter((c) => c.id !== id);
-      return [...filtered, { id, title: cleanTitle || 'Uploaded Biology PDF', fileName: file.name, buffer: buf }];
-    });
-    setSelectedChapterId(id);
-    setStatusBanner(`Loaded "${cleanTitle}"! Tap "AI Mask Page" or draw your own masks.`);
+    try {
+      const buf = await file.arrayBuffer();
+      const { extractValidPdfBytes } = await import('../utils/pdfjsLoader');
+      const validBytes = extractValidPdfBytes(new Uint8Array(buf));
+      if (!validBytes) {
+        setAiError('Please select a valid PDF file (.pdf). The chosen file is missing a PDF header.');
+        return;
+      }
+
+      const cleanBuffer = validBytes.buffer.slice(
+        validBytes.byteOffset,
+        validBytes.byteOffset + validBytes.byteLength,
+      );
+      const safeName = file.name && file.name.trim() ? file.name.trim() : 'Uploaded_Notes.pdf';
+      const id = normalizeChapterKey(safeName);
+      const cleanTitle = safeName.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim();
+      const entry: CustomUploadedChapter = {
+        id,
+        title: cleanTitle || 'Uploaded Biology PDF',
+        fileName: safeName.toLowerCase().endsWith('.pdf') ? safeName : `${safeName}.pdf`,
+        buffer: cleanBuffer,
+        uploadedAt: new Date().toISOString(),
+      };
+
+      await saveCustomPdfToIdb(entry);
+
+      setCustomUploads((prev) => {
+        const filtered = prev.filter((c) => c.id !== id);
+        return [...filtered, entry];
+      });
+      setSelectedChapterId(id);
+      setPdfReloadNonce((n) => n + 1);
+      setStatusBanner(
+        `Saved "${entry.title}"! Tap "AI Mask Page" (works on digital & scanned PDFs) or Draw Mask.`,
+      );
+    } catch (err) {
+      setAiError(
+        err instanceof Error
+          ? `Could not open uploaded PDF: ${err.message}`
+          : 'Could not read the selected PDF file. Please try again.',
+      );
+    }
+  };
+
+  const handleRemoveCustomUpload = async (customId: string) => {
+    await deleteCustomPdfFromIdb(customId);
+    setCustomUploads((prev) => prev.filter((c) => c.id !== customId));
+    if (selectedChapterId === customId) {
+      setSelectedChapterId(BIOLOGY_PDF_CHAPTERS[0].id);
+    }
+    setStatusBanner('Removed uploaded PDF from this device.');
   };
 
   // Keyboard shortcuts
@@ -1263,8 +1544,20 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
                 className="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#18181C] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <FileUp className="w-3.5 h-3.5" />
-                <span>Upload Biology PDF</span>
+                <span>Upload PDF</span>
               </button>
+
+              {activeCustomChapter && (
+                <button
+                  type="button"
+                  onClick={() => void handleRemoveCustomUpload(activeCustomChapter.id)}
+                  title="Remove this uploaded PDF from device"
+                  className="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition-colors inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Remove</span>
+                </button>
+              )}
             </div>
           </div>
 
@@ -1502,6 +1795,31 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
           >
             <X className="w-3.5 h-3.5" />
           </button>
+        </div>
+      )}
+
+      {!loadingPdf && !pdfError && !renderingPage && mode === 'tap-word' && currentPageWords.length === 0 && (
+        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2">
+          <span>
+            This page is a scanned/image page without selectable text. Use <strong>Draw Mask</strong> to drag boxes anywhere, or tap <strong>AI Mask Page</strong> (Vision AI).
+          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setMode('draw')}
+              className="px-2.5 py-1 rounded-md bg-amber-600 text-white font-medium hover:bg-amber-700 cursor-pointer"
+            >
+              Switch to Draw Mask
+            </button>
+            <button
+              type="button"
+              disabled={aiLoadingPage || Boolean(aiBatchProgress)}
+              onClick={handleAiMaskCurrentPage}
+              className="px-2.5 py-1 rounded-md border border-amber-600/40 bg-white dark:bg-zinc-900 text-amber-900 dark:text-amber-200 font-medium hover:bg-amber-50 dark:hover:bg-zinc-800 cursor-pointer disabled:opacity-50"
+            >
+              AI Mask Page
+            </button>
+          </div>
         </div>
       )}
 
@@ -1885,10 +2203,10 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
                             width: `${mask.w * 100}%`,
                             height: `${mask.h * 100}%`,
                           }}
-                          className={`group pointer-events-auto absolute rounded-[4px] border transition-all duration-150 cursor-pointer flex items-center justify-center overflow-hidden ${
+                          className={`group pointer-events-auto absolute rounded-[4px] border transition-all duration-[220ms] ease-out cursor-pointer flex items-center justify-center overflow-hidden ${
                             isRevealed
-                              ? `${style.revealedBg} border-dashed`
-                              : `${style.maskedBg}`
+                              ? `${style.revealedBg} border-dashed backdrop-blur-0 scale-100`
+                              : `${style.maskedBg} backdrop-blur-[4px] scale-[0.99]`
                           } ${
                             isSelected
                               ? 'ring-2 ring-offset-1 ring-amber-400 z-30'
@@ -2038,11 +2356,19 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
                           </div>
 
                           <div className="mt-1 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                            {isRevealed ? (
-                              <span>{mask.text || 'Masked Region'}</span>
-                            ) : (
-                              <span className="text-zinc-400 dark:text-zinc-500 italic">
-                                Hidden — tap to reveal
+                            <span
+                              className={`inline-block origin-left transition-all duration-[220ms] ease-out ${
+                                isRevealed
+                                  ? 'blur-0 scale-100 opacity-100'
+                                  : 'blur-[8px] scale-[0.98] opacity-65 select-none'
+                              }`}
+                              aria-hidden={!isRevealed}
+                            >
+                              {mask.text || 'Masked NCERT term'}
+                            </span>
+                            {!isRevealed && (
+                              <span className="ml-2 text-[11px] font-normal text-zinc-400 dark:text-zinc-500">
+                                Tap to reveal
                               </span>
                             )}
                           </div>

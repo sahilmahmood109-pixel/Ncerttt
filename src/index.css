@@ -5,6 +5,7 @@
 @theme {
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
@@ -216,6 +217,262 @@
   }
 }
 
+/* Subtle Shimmer Skeleton for Lazy Route Transitions */
+@keyframes kyn-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.kyn-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(161, 161, 170, 0.12) 25%,
+    rgba(161, 161, 170, 0.22) 50%,
+    rgba(161, 161, 170, 0.12) 75%
+  );
+  background-size: 200% 100%;
+  animation: kyn-shimmer 1.5s ease-in-out infinite;
+}
+
+.dark .kyn-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(39, 39, 42, 0.65) 25%,
+    rgba(63, 63, 70, 0.6) 50%,
+    rgba(39, 39, 42, 0.65) 75%
+  );
+  background-size: 200% 100%;
+}
+
+@keyframes kyn-ember-pulse {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(245, 158, 11, 0));
+  }
+  35% {
+    transform: scale(1.32);
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.72));
+  }
+  70% {
+    transform: scale(0.95);
+    filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.45));
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(245, 158, 11, 0));
+  }
+}
+
+.animate-ember-pulse {
+  animation: kyn-ember-pulse 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Hanging Flashcards SVG micro-animations (Biology, Chemistry, Physics) */
+@keyframes kyn-bio-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+@keyframes kyn-bio-nucleus {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes kyn-bio-float {
+  0%, 100% { transform: translate(0px, 0px); }
+  50% { transform: translate(1.2px, -1.8px); }
+}
+
+@keyframes kyn-bio-twinkle {
+  0%, 100% { opacity: 0.65; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+@keyframes kyn-chem-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes kyn-chem-atom-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.24); opacity: 1; }
+}
+
+@keyframes kyn-chem-halo {
+  0%, 100% { transform: scale(0.95); opacity: 0.14; }
+  50% { transform: scale(1.08); opacity: 0.28; }
+}
+
+@keyframes kyn-phy-wave {
+  0% { stroke-dashoffset: 38; opacity: 0.7; }
+  45% { stroke-dashoffset: 0; opacity: 1; }
+  80% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -38; opacity: 0.7; }
+}
+
+@keyframes kyn-phy-chalk {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(-5px); }
+}
+
+@keyframes kyn-phy-formula {
+  0%, 100% { opacity: 0.92; transform: translateY(0px); }
+  50% { opacity: 1; transform: translateY(-0.8px); }
+}
+
+.kyn-bio-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kyn-bio-breathe 3.6s ease-in-out infinite;
+}
+
+.kyn-bio-nucleus {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kyn-bio-nucleus 2.8s ease-in-out infinite;
+}
+
+.kyn-bio-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kyn-bio-float 3.2s ease-in-out infinite;
+}
+
+.kyn-bio-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kyn-bio-twinkle 2.4s ease-in-out infinite;
+}
+
+.kyn-chem-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kyn-chem-spin 7.5s linear infinite;
+}
+
+.kyn-chem-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kyn-chem-halo 3.4s ease-in-out infinite;
+}
+
+.kyn-chem-atom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kyn-chem-atom-pulse 2.4s ease-in-out infinite;
+}
+
+.kyn-chem-atom-1 { animation-delay: 0s; }
+.kyn-chem-atom-2 { animation-delay: 0.4s; }
+.kyn-chem-atom-3 { animation-delay: 0.8s; }
+.kyn-chem-atom-4 { animation-delay: 1.2s; }
+.kyn-chem-atom-5 { animation-delay: 1.6s; }
+.kyn-chem-atom-6 { animation-delay: 2.0s; }
+
+.kyn-phy-wave {
+  stroke-dasharray: 38;
+  animation: kyn-phy-wave 3.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.kyn-phy-chalk {
+  animation: kyn-phy-chalk 3.1s ease-in-out infinite;
+}
+
+.kyn-phy-formula {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kyn-phy-formula 3.1s ease-in-out infinite;
+}
+
+/* StudyMascotDoodle ("GO STUDY!" character) expressive animations */
+@keyframes kyn-mascot-bob {
+  0%, 100% { transform: translateY(0px) scaleY(1) scaleX(1); }
+  25% { transform: translateY(-2.4px) scaleY(1.03) scaleX(0.985); }
+  50% { transform: translateY(0.4px) scaleY(0.985) scaleX(1.015); }
+  75% { transform: translateY(-1.6px) scaleY(1.02) scaleX(0.99); }
+}
+
+@keyframes kyn-mascot-blink {
+  0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+  46%, 94% { transform: scaleY(0.12); }
+}
+
+@keyframes kyn-mascot-wave {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-11deg); }
+  40% { transform: rotate(4deg); }
+  60% { transform: rotate(-9deg); }
+  80% { transform: rotate(2deg); }
+}
+
+@keyframes kyn-mascot-book {
+  0%, 100% { transform: rotate(0deg) translateY(0px); }
+  50% { transform: rotate(-6deg) translateY(-1.2px); }
+}
+
+@keyframes kyn-mascot-sparkle {
+  0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.6; }
+  50% { transform: scale(1.22) rotate(22deg); opacity: 1; }
+}
+
+@keyframes kyn-mascot-dot {
+  0%, 100% { transform: translateY(0px) scale(0.9); opacity: 0.6; }
+  50% { transform: translateY(-2.5px) scale(1.25); opacity: 1; }
+}
+
+@keyframes kyn-mascot-label {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-1.8px); }
+}
+
+.kyn-mascot-body {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: kyn-mascot-bob 2.8s ease-in-out infinite;
+}
+
+.kyn-mascot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kyn-mascot-blink 4.4s ease-in-out infinite;
+}
+
+.kyn-mascot-wave {
+  transform-origin: 36px 56px;
+  animation: kyn-mascot-wave 2.4s ease-in-out infinite;
+}
+
+.kyn-mascot-book {
+  transform-origin: 62px 56px;
+  animation: kyn-mascot-book 2.8s ease-in-out infinite;
+}
+
+.kyn-mascot-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kyn-mascot-sparkle 2.6s ease-in-out infinite;
+}
+
+.kyn-mascot-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kyn-mascot-dot 3s ease-in-out infinite 0.5s;
+}
+
+.kyn-mascot-label {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kyn-mascot-label 2.8s ease-in-out infinite;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .flashcard-inner {
     transition-duration: 0.01ms !important;
@@ -225,6 +482,25 @@
   .animate-flag-pulse,
   .animate-live-settle,
   .animate-toast-drain,
+  .animate-ember-pulse,
+  .kyn-skeleton,
+  .kyn-bio-breathe,
+  .kyn-bio-nucleus,
+  .kyn-bio-float,
+  .kyn-bio-twinkle,
+  .kyn-chem-spin,
+  .kyn-chem-halo,
+  .kyn-chem-atom,
+  .kyn-phy-wave,
+  .kyn-phy-chalk,
+  .kyn-phy-formula,
+  .kyn-mascot-body,
+  .kyn-mascot-eyes,
+  .kyn-mascot-wave,
+  .kyn-mascot-book,
+  .kyn-mascot-sparkle,
+  .kyn-mascot-dot,
+  .kyn-mascot-label,
   ::view-transition-new(root) {
     animation: none !important;
   }

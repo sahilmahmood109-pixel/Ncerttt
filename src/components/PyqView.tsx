@@ -1,15 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import {
-  ArrowRight,
   Bookmark,
   Clock,
   FileCheck2,
-  History,
   NotebookPen,
-  Play,
   Search,
-  Sparkles,
 } from 'lucide-react';
 import {
   BOTANY_CHAPTERS,
@@ -21,16 +17,30 @@ import {
 import {
   ClassLevel,
   Question,
+  SUBJECT_ACCENTS,
   SUBJECT_LABELS,
   SectionType,
   SubjectId,
   UserProgressState,
 } from '../types/ncert';
 import { ResumeCursorEntry, getChapterResumePreview } from '../utils/storage';
+import { VectorBoltSpark, VectorPlaySolid } from './DashboardIcons';
 import { CustomMockLaunchPayload } from './MockTestBuilderView';
 import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
 
-type PyqYearFilter = 'all' | '2026' | '2025' | '2024' | '2023' | '2022' | '2021' | '2020' | '2015-2019' | 'pre-2015';
+type PyqYearFilter =
+  | 'all'
+  | '2026'
+  | '2025'
+  | '2024'
+  | '2023'
+  | '2022'
+  | '2021'
+  | '2020'
+  | '2015-2019'
+  | 'pre-2015';
+
+type PyqSortMode = 'most-asked' | 'ncert' | 'in-progress';
 
 const PYQ_YEAR_TABS: { id: PyqYearFilter; label: string }[] = [
   { id: 'all', label: 'All Years' },
@@ -97,17 +107,27 @@ const STATIC_SUBJECT_PYQ_COUNTS: Record<SubjectId, number> = (() => {
 
 const STATIC_PYQ_BY_CHAPTER = CHAPTERS.map((ch) => {
   const pyqQs = ch.questions.filter((q) => q.section === 'pyq');
+  let latestYear: number | null = null;
+  for (const q of pyqQs) {
+    const m = (q.ncertRef ?? '').match(/(20\d{2}|19\d{2})/);
+    if (m) {
+      const yr = Number(m[1]);
+      if (latestYear === null || yr > latestYear) latestYear = yr;
+    }
+  }
   const yearTags = Array.from(
     new Set(
       pyqQs
         .map((q) => q.ncertRef?.split('·')[0]?.trim())
         .filter((tag): tag is string => Boolean(tag))
     )
-  ).slice(0, 4);
+  ).slice(0, 3);
   return {
     chapter: ch,
     pyqQs,
     pyqCount: pyqQs.length,
+    latestYear,
+    avgPerYear: Math.max(0.8, Math.round((pyqQs.length / 18) * 10) / 10),
     yearTags,
   };
 }).filter((item) => item.pyqCount > 0);
@@ -117,6 +137,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
     const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
     const [classFilter, setClassFilter] = useState<'all' | ClassLevel>('all');
     const [yearFilter, setYearFilter] = useState<PyqYearFilter>('all');
+    const [sortMode, setSortMode] = useState<PyqSortMode>('most-asked');
     const [query, setQuery] = useState('');
 
     const allPyqQuestions = STATIC_ALL_PYQ_QUESTIONS;
@@ -150,7 +171,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
     const allChapterPyqStats = useMemo(() => {
       const bookmarkSet = new Set(progress.bookmarks);
       return STATIC_PYQ_BY_CHAPTER.map(
-        ({ chapter, pyqQs, pyqCount, yearTags }) => {
+        ({ chapter, pyqQs, pyqCount, latestYear, avgPerYear, yearTags }) => {
           let attempted = 0;
           let correct = 0;
           let activeMistakes = 0;
@@ -186,6 +207,8 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
             chapter,
             pyqQs,
             pyqCount,
+            latestYear,
+            avgPerYear,
             attempted,
             correct,
             accuracy,
@@ -201,7 +224,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
 
     const chapterItems = useMemo(() => {
       const qLower = query.trim().toLowerCase();
-      return allChapterPyqStats.filter((item) => {
+      const filtered = allChapterPyqStats.filter((item) => {
         const subj: SubjectId = item.chapter.subject ?? 'zoology';
         if (subjectFilter !== 'all' && subj !== subjectFilter) return false;
         if (classFilter !== 'all' && item.chapter.classLevel !== classFilter) {
@@ -225,7 +248,17 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
           )
         );
       });
-    }, [allChapterPyqStats, subjectFilter, classFilter, yearFilter, query]);
+
+      if (sortMode === 'most-asked') {
+        return [...filtered].sort((a, b) => b.pyqCount - a.pyqCount);
+      }
+      if (sortMode === 'in-progress') {
+        return [...filtered].sort(
+          (a, b) => b.attempted - a.attempted || b.pyqCount - a.pyqCount
+        );
+      }
+      return filtered;
+    }, [allChapterPyqStats, subjectFilter, classFilter, yearFilter, query, sortMode]);
 
     const handleLaunchPyqSprint = (
       mode: 'study' | 'test',
@@ -263,13 +296,6 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
       });
     };
 
-    const classXIChapters = chapterItems.filter(
-      (d) => d.chapter.classLevel === 'Class XI'
-    );
-    const classXIIChapters = chapterItems.filter(
-      (d) => d.chapter.classLevel === 'Class XII'
-    );
-
     const renderPyqChapterCard = (
       item: (typeof chapterItems)[number],
       cardIdx: number
@@ -277,6 +303,8 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
       const {
         chapter,
         pyqCount,
+        latestYear,
+        avgPerYear,
         attempted,
         accuracy,
         completion,
@@ -286,188 +314,159 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
         yearTags,
       } = item;
 
+      const subj: SubjectId = chapter.subject ?? 'chemistry';
+      const accent = SUBJECT_ACCENTS[subj];
+      const isActiveCard = attempted > 0 && completion < 100;
+
+      const statusBadge =
+        attempted === 0
+          ? {
+              label: 'Not started',
+              cls: 'bg-zinc-100 dark:bg-zinc-800/90 text-zinc-500 dark:text-zinc-400',
+            }
+          : {
+              label: `${accuracy}% right`,
+              cls:
+                accuracy >= 75
+                  ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                  : accuracy >= 50
+                  ? 'bg-amber-500/12 text-amber-700 dark:text-amber-300'
+                  : 'bg-red-500/12 text-red-700 dark:text-red-300',
+            };
+
       return (
         <motion.div
-          key={`${subjectFilter}-${classFilter}-${yearFilter}-${chapter.id}`}
-          initial={{ opacity: 0, y: 10 }}
+          key={`${subjectFilter}-${classFilter}-${yearFilter}-${sortMode}-${chapter.id}`}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
-            duration: 0.22,
-            delay: Math.min(0.24, cardIdx * 0.025),
+            duration: 0.2,
+            delay: Math.min(0.2, cardIdx * 0.02),
             ease: MOTION_EASE,
           }}
-          whileHover={{ y: -2 }}
-          className="group p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 bg-white dark:bg-[#131316] transition-colors flex flex-col justify-between gap-4"
+          className={`group p-4 sm:p-5 rounded-2xl border bg-white dark:bg-[#14151D] transition-all duration-150 flex flex-col justify-between gap-3.5 ${
+            isActiveCard
+              ? 'border-[#1E1B5E] dark:border-indigo-400/75 shadow-[0_4px_18px_rgba(30,27,94,0.07)]'
+              : 'border-zinc-200/85 dark:border-zinc-800/90 shadow-[0_1px_6px_rgba(30,27,94,0.02)] hover:border-zinc-300 dark:hover:border-zinc-700'
+          }`}
         >
-        <div>
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
-                {SUBJECT_LABELS[chapter.subject ?? 'chemistry']} · Ch.{' '}
-                {chapter.code.padStart(2, '0')} · {pyqCount} NEET PYQs ·{' '}
-                {pyqCount * 4} marks
-              </p>
-              <h3 className="mt-1.5 text-base font-semibold text-zinc-900 dark:text-zinc-100 leading-snug">
-                {chapter.title}
-              </h3>
-            </div>
-            {attempted > 0 && (
+          <div className="space-y-3">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h3 className="text-[15px] sm:text-base font-semibold text-zinc-900 dark:text-zinc-50 leading-snug">
+                  {chapter.title}
+                </h3>
+                <p className="mt-0.5 text-xs italic text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                  <span className={`not-italic inline-flex items-center gap-1 font-medium ${accent.text}`}>
+                    <span className={`w-1.5 h-1.5 rounded-full ${accent.dot}`} />
+                    {SUBJECT_LABELS[subj]}
+                  </span>
+                  <span>·</span>
+                  <span>
+                    Asked ~{avgPerYear} times a year
+                    {latestYear ? ` · last in NEET ${latestYear}` : ''}
+                  </span>
+                </p>
+              </div>
               <span
-                className={`text-xs font-mono tabular-nums font-medium shrink-0 ${
-                  accuracy >= 75
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : accuracy >= 50
-                    ? 'text-amber-600 dark:text-amber-400'
-                    : 'text-red-600 dark:text-red-400'
-                }`}
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold font-mono tabular-nums whitespace-nowrap shrink-0 ${statusBadge.cls}`}
               >
-                {accuracy}% acc
+                {statusBadge.label}
               </span>
-            )}
+            </div>
+
+            {/* Clean Progress Bar + Right Count (TrackPrep Signature) */}
+            <div className="flex items-center gap-3">
+              <div className="flex-1 h-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: completion / 100 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: Math.min(0.18, cardIdx * 0.015),
+                    ease: MOTION_EASE,
+                  }}
+                  className="h-full w-full origin-left rounded-full bg-[#1E1B5E] dark:bg-indigo-400"
+                />
+              </div>
+              <span className="text-xs font-mono font-semibold tabular-nums text-[#1E1B5E] dark:text-indigo-300 shrink-0">
+                {attempted} / {pyqCount}
+              </span>
+            </div>
           </div>
 
-          {/* Exam Year Tags */}
-          {yearTags.length > 0 && (
-            <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               {yearTags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-2 py-0.5 text-[11px] font-mono rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181C] text-zinc-600 dark:text-zinc-300"
+                  className="px-2 py-0.5 text-[10px] font-mono rounded-full border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50 dark:bg-[#191B24] text-zinc-600 dark:text-zinc-300"
                 >
                   {tag}
                 </span>
               ))}
-              {(activeMistakes > 0 || bookmarksCount > 0) && (
-                <div className="ml-auto flex items-center gap-2 text-xs font-mono tabular-nums">
-                  {activeMistakes > 0 && (
-                    <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
-                      <NotebookPen className="w-3 h-3" />
-                      {activeMistakes}
-                    </span>
-                  )}
-                  {bookmarksCount > 0 && (
-                    <span className="inline-flex items-center gap-1 text-zinc-600 dark:text-zinc-300">
-                      <Bookmark className="w-3 h-3" />
-                      {bookmarksCount}
-                    </span>
-                  )}
-                </div>
+              {activeMistakes > 0 && (
+                <span className="inline-flex items-center gap-0.5 text-[11px] text-amber-600 dark:text-amber-400 font-mono tabular-nums">
+                  <NotebookPen className="w-3 h-3" />
+                  {activeMistakes}
+                </span>
+              )}
+              {bookmarksCount > 0 && (
+                <span className="inline-flex items-center gap-0.5 text-[11px] text-zinc-500 dark:text-zinc-400 font-mono tabular-nums">
+                  <Bookmark className="w-3 h-3" />
+                  {bookmarksCount}
+                </span>
               )}
             </div>
-          )}
 
-          {/* Progress Bar */}
-          <div className="mt-4">
-            <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 font-mono tabular-nums mb-1.5">
-              <span>
-                {attempted} / {pyqCount} PYQs attempted
-              </span>
-              <span>{completion}%</span>
-            </div>
-            <div className="h-1 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: completion / 100 }}
-                transition={{
-                  duration: 0.45,
-                  delay: Math.min(0.22, cardIdx * 0.02) + 0.06,
-                  ease: MOTION_EASE,
-                }}
-                className="h-full w-full origin-left bg-zinc-900 dark:bg-zinc-100"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Action Row */}
-        <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-2">
-          <button
-            onClick={() => onStartChapter(chapter.id, 'study', 'pyq')}
-            className="group/cta flex-1 px-3.5 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            {resumePreview.canResume ? (
-              <History className="w-3.5 h-3.5" />
-            ) : (
-              <Sparkles className="w-3.5 h-3.5" />
-            )}
-            <span>
-              {resumePreview.canResume
-                ? `Resume PYQ #${resumePreview.questionNumber}`
-                : attempted > 0
-                ? 'Continue PYQs'
-                : 'Practice PYQs'}
-            </span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover/cta:translate-x-0.5" />
-          </button>
-          <button
-            onClick={() => onStartChapter(chapter.id, 'test', 'pyq')}
-            className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
-          >
-            <Clock className="w-3.5 h-3.5" />
-            <span>Timed PYQ</span>
-          </button>
-        </div>
-      </motion.div>
-    );
-  };
-
-  return (
-    <div className="space-y-8">
-      {/* Header & Search */}
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              NEET &amp; AIPMT Solved Papers (1988–2026) · Chapterwise &amp; Topicwise PYQ Bank
-            </p>
-            <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-              NEET Previous Year Questions (PYQs)
-            </h1>
-          </div>
-
-          <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search chapter, year (2026), or topic..."
-              className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600"
-            />
-          </div>
-        </div>
-
-        {/* Summary & Quick PYQ Sprints Bar */}
-        <div className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-6 text-xs">
-            <div>
-              <span className="text-zinc-500 dark:text-zinc-400 block">Total PYQs</span>
-              <span className="mt-0.5 text-lg font-semibold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
-                <AnimatedNumber value={pyqSummary.total} />
-              </span>
-            </div>
-            <div className="h-8 w-px bg-zinc-200 dark:bg-zinc-800" />
-            <div>
-              <span className="text-zinc-500 dark:text-zinc-400 block">Attempted</span>
-              <span className="mt-0.5 text-lg font-semibold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
-                <AnimatedNumber value={pyqSummary.attempted} />{' '}
-                <span className="text-xs font-normal text-zinc-500">
-                  ({pyqSummary.completion}%)
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => onStartChapter(chapter.id, 'test', 'pyq')}
+                className="h-8 px-2.5 text-[11px] font-medium rounded-full border border-zinc-200 dark:border-zinc-700/80 bg-white dark:bg-[#191B24] text-zinc-700 dark:text-zinc-300 hover:border-indigo-400/50 transition-colors whitespace-nowrap inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Clock className="w-3 h-3" />
+                <span>Timed</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onStartChapter(chapter.id, 'study', 'pyq')}
+                className="h-8 px-3.5 text-[11px] font-semibold rounded-full bg-[#1E1B5E] text-white hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 active:scale-[0.98] transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <VectorPlaySolid className="w-2.5 h-2.5" />
+                <span>
+                  {resumePreview.canResume
+                    ? `Resume #${resumePreview.questionNumber}`
+                    : attempted > 0
+                    ? 'Continue'
+                    : 'Practice'}
                 </span>
-              </span>
+              </button>
             </div>
-            <div className="h-8 w-px bg-zinc-200 dark:bg-zinc-800" />
-            <div>
-              <span className="text-zinc-500 dark:text-zinc-400 block">PYQ Accuracy</span>
-              <span
-                className={`mt-0.5 text-lg font-semibold font-mono tabular-nums ${
+          </div>
+        </motion.div>
+      );
+    };
+
+    return (
+      <div className="space-y-5">
+        {/* Top 3-Column Summary Card + Quick Sprints */}
+        <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] overflow-hidden">
+          <div className="grid grid-cols-3 divide-x divide-zinc-100 dark:divide-zinc-800/90 border-b border-zinc-100 dark:border-zinc-800/90">
+            <div className="py-3.5 px-3 text-center">
+              <p className="text-lg sm:text-xl font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
+                <AnimatedNumber value={pyqSummary.attempted} />
+              </p>
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Solved</p>
+            </div>
+            <div className="py-3.5 px-3 text-center">
+              <p
+                className={`text-lg sm:text-xl font-bold font-mono tabular-nums ${
                   pyqSummary.attempted === 0
-                    ? 'text-zinc-500'
+                    ? 'text-zinc-400 dark:text-zinc-600'
                     : pyqSummary.accuracy >= 75
                     ? 'text-emerald-600 dark:text-emerald-400'
-                    : pyqSummary.accuracy >= 50
-                    ? 'text-amber-600 dark:text-amber-400'
-                    : 'text-red-600 dark:text-red-400'
+                    : 'text-amber-600 dark:text-amber-400'
                 }`}
               >
                 {pyqSummary.attempted > 0 ? (
@@ -475,203 +474,197 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
                 ) : (
                   '—'
                 )}
-              </span>
+              </p>
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Right</p>
+            </div>
+            <div className="py-3.5 px-3 text-center">
+              <p className="text-lg sm:text-xl font-bold font-mono tabular-nums text-[#1E1B5E] dark:text-indigo-300">
+                <AnimatedNumber value={pyqSummary.total} />
+              </p>
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Total PYQs</p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              disabled={pyqSummary.total === 0}
-              onClick={() => handleLaunchPyqSprint('study', 50, true)}
-              className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181C] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              <FileCheck2 className="w-3.5 h-3.5 text-emerald-500" />
-              <span>NEET 2024–26 PYQs</span>
-            </button>
-            <button
-              type="button"
-              disabled={pyqSummary.total === 0}
-              onClick={() => handleLaunchPyqSprint('study', 25, false)}
-              className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>25-Q PYQ Study Sprint</span>
-            </button>
-            <button
-              type="button"
-              disabled={pyqSummary.total === 0}
-              onClick={() => handleLaunchPyqSprint('test', 45, false)}
-              className="px-3.5 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              <Play className="w-3.5 h-3.5" />
-              <span>45-Q Timed PYQ Mock</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Subject & Class Filters */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
-            {(
-              [
-                ['all', `All PYQs (${pyqSummary.total})`, pyqSummary.total],
-                ['chemistry', `Chemistry (${subjectPyqCounts.chemistry})`, subjectPyqCounts.chemistry],
-                ['zoology', `Zoology (${subjectPyqCounts.zoology})`, subjectPyqCounts.zoology],
-                ['botany', `Botany (${subjectPyqCounts.botany})`, subjectPyqCounts.botany],
-                ['physics', `Physics (${subjectPyqCounts.physics})`, subjectPyqCounts.physics],
-              ] as const
-            )
-              .filter(([subj, , count]) => subj === 'all' || count > 0)
-              .map(([subj, label]) => (
-              <button
-                key={subj}
-                onClick={() => setSubjectFilter(subj)}
-                className={`relative px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  subjectFilter === subj
-                    ? 'text-zinc-900 dark:text-zinc-100'
-                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                }`}
-              >
-                {subjectFilter === subj && (
-                  <motion.span
-                    layoutId="pyq-subject-indicator"
-                    transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                    className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
-                  />
-                )}
-                <span className="relative z-10">{label}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
-            {(['all', 'Class XI', 'Class XII'] as const).map((lvl) => (
-              <button
-                key={lvl}
-                onClick={() => setClassFilter(lvl)}
-                className={`relative px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  classFilter === lvl
-                    ? 'text-zinc-900 dark:text-zinc-100'
-                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                }`}
-              >
-                {classFilter === lvl && (
-                  <motion.span
-                    layoutId="pyq-class-indicator"
-                    transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                    className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
-                  />
-                )}
-                <span className="relative z-10">
-                  {lvl === 'all' ? 'All Classes' : lvl}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* NEET PYQ Year Timeline Glide */}
-        <div className="flex items-center gap-1 overflow-x-auto pb-1 border-b border-zinc-200/80 dark:border-zinc-800/80">
-          {PYQ_YEAR_TABS.map((tab) => {
-            const active = yearFilter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setYearFilter(tab.id)}
-                className={`relative px-3 py-2 text-xs font-mono font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  active
-                    ? 'text-zinc-900 dark:text-zinc-100'
-                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                }`}
-              >
-                <span>{tab.label}</span>
-                {active && (
-                  <motion.span
-                    layoutId="pyq-year-underline"
-                    transition={{ type: 'spring', stiffness: 480, damping: 36 }}
-                    className="absolute left-1.5 right-1.5 bottom-0 h-0.5 rounded-full bg-emerald-500 dark:bg-emerald-400"
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Chapterwise PYQ Cards or Subject Ready State */}
-      {chapterItems.length === 0 ? (
-        <div className="p-10 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-center space-y-3">
-          {query.trim() ? (
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              No PYQ chapters match &ldquo;{query}&rdquo;.
+          <div className="px-4 py-3 bg-[#F6F7FD] dark:bg-[#191B26] flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              Quick PYQ sprints · <span className="font-mono tabular-nums">1988–2026</span>
             </p>
-          ) : (
-            <>
-              <p className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                {subjectFilter === 'all'
-                  ? 'No NEET PYQ Sets Loaded Yet'
-                  : `${SUBJECT_LABELS[subjectFilter]} PYQ Slot Ready`}
-              </p>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
-                {subjectFilter === 'all'
-                  ? 'Upload your chapterwise NEET PYQ dataset for Chemistry, Biology, or Physics to populate this section.'
-                  : subjectFilter === 'physics'
-                  ? `Physics PYQ architecture (${PHYSICS_CHAPTERS.length} chapters currently loaded) is ready for your Physics PYQ upload.`
-                  : `${SUBJECT_LABELS[subjectFilter]} (${
-                      subjectFilter === 'chemistry'
-                        ? CHEMISTRY_CHAPTERS.length
-                        : subjectFilter === 'zoology'
-                        ? ZOOLOGY_CHAPTERS.length
-                        : BOTANY_CHAPTERS.length
-                    } NCERT chapters) currently has no PYQ questions loaded.`}
-              </p>
-            </>
-          )}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={pyqSummary.total === 0}
+                onClick={() => handleLaunchPyqSprint('study', 50, true)}
+                className="h-8 px-3 text-xs font-medium rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#14151D] text-zinc-800 dark:text-zinc-200 hover:border-indigo-400/50 transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
+              >
+                <FileCheck2 className="w-3.5 h-3.5 text-emerald-500" />
+                <span>2024–26 Papers</span>
+              </button>
+              <button
+                type="button"
+                disabled={pyqSummary.total === 0}
+                onClick={() => handleLaunchPyqSprint('study', 25, false)}
+                className="h-8 px-3 text-xs font-medium rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#14151D] text-zinc-800 dark:text-zinc-200 hover:border-indigo-400/50 transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
+              >
+                <VectorBoltSpark className="w-3.5 h-3.5 text-indigo-500" />
+                <span>25-Q Sprint</span>
+              </button>
+              <button
+                type="button"
+                disabled={pyqSummary.total === 0}
+                onClick={() => handleLaunchPyqSprint('test', 45, false)}
+                className="h-8 px-3.5 text-xs font-semibold rounded-full bg-[#1E1B5E] text-white hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
+              >
+                <VectorPlaySolid className="w-3 h-3" />
+                <span>45-Q Timed Mock</span>
+              </button>
+            </div>
+          </div>
         </div>
-      ) : (
-        <div className="space-y-10">
-          {classXIChapters.length > 0 && (
-            <section className="space-y-4">
-              <div className="flex items-baseline justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2.5">
-                <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  Class XI Chapterwise NEET PYQs
-                </h2>
-                <span className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
-                  {classXIChapters.length} chapters ·{' '}
-                  {classXIChapters.reduce((acc, c) => acc + c.pyqCount, 0)} PYQs
-                </span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {classXIChapters.map((item, idx) =>
-                  renderPyqChapterCard(item, idx)
-                )}
-              </div>
-            </section>
-          )}
 
-          {classXIIChapters.length > 0 && (
-            <section className="space-y-4">
-              <div className="flex items-baseline justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2.5">
-                <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  Class XII &amp; Practical Chemistry NEET PYQs
-                </h2>
-                <span className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
-                  {classXIIChapters.length} chapters ·{' '}
-                  {classXIIChapters.reduce((acc, c) => acc + c.pyqCount, 0)} PYQs
-                </span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {classXIIChapters.map((item, idx) =>
-                  renderPyqChapterCard(item, idx)
-                )}
-              </div>
-            </section>
-          )}
+        {/* Filters & Year Strip */}
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(
+                [
+                  ['all', `All (${pyqSummary.total})`, pyqSummary.total],
+                  ['chemistry', `Chemistry (${subjectPyqCounts.chemistry})`, subjectPyqCounts.chemistry],
+                  ['zoology', `Zoology (${subjectPyqCounts.zoology})`, subjectPyqCounts.zoology],
+                  ['botany', `Botany (${subjectPyqCounts.botany})`, subjectPyqCounts.botany],
+                  ['physics', `Physics (${subjectPyqCounts.physics})`, subjectPyqCounts.physics],
+                ] as const
+              )
+                .filter(([subj, , count]) => subj === 'all' || count > 0)
+                .map(([subj, label]) => {
+                  const active = subjectFilter === subj;
+                  return (
+                    <button
+                      key={subj}
+                      type="button"
+                      onClick={() => setSubjectFilter(subj)}
+                      className={`h-8 px-3.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                        active
+                          ? 'bg-[#4F46E5] text-white shadow-xs'
+                          : 'bg-white dark:bg-[#14151D] border border-zinc-200/90 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-indigo-400/50'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+            </div>
+
+            <div className="relative w-full sm:w-56">
+              <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search chapter or year..."
+                className="w-full h-8 pl-8 pr-3 text-xs rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-indigo-500"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex items-center gap-1.5">
+              {(
+                [
+                  ['all', 'All'],
+                  ['Class XI', 'Class 11'],
+                  ['Class XII', 'Class 12'],
+                ] as const
+              ).map(([lvl, label]) => {
+                const active = classFilter === lvl;
+                return (
+                  <button
+                    key={lvl}
+                    type="button"
+                    onClick={() => setClassFilter(lvl)}
+                    className={`h-8 px-3.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                      active
+                        ? 'bg-[#1E1B5E] dark:bg-indigo-500 text-white shadow-xs'
+                        : 'bg-white dark:bg-[#14151D] border border-zinc-200/90 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-indigo-400/50'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <select
+              value={sortMode}
+              onChange={(e) => setSortMode(e.target.value as PyqSortMode)}
+              aria-label="Sort PYQ chapters"
+              className="h-8 px-3 text-xs font-medium rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-200 focus:outline-none focus:border-indigo-500 cursor-pointer"
+            >
+              <option value="most-asked">Most asked</option>
+              <option value="ncert">NCERT Order</option>
+              <option value="in-progress">In progress first</option>
+            </select>
+          </div>
+
+          {/* Year Timeline Pills */}
+          <div className="flex items-center gap-1 overflow-x-auto pb-1">
+            {PYQ_YEAR_TABS.map((tab) => {
+              const active = yearFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setYearFilter(tab.id)}
+                  className={`px-3 py-1 rounded-full text-[11px] font-mono font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    active
+                      ? 'bg-[#1E1B5E]/10 text-[#1E1B5E] dark:bg-indigo-500/20 dark:text-indigo-200 font-semibold'
+                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      )}
-    </div>
-  );
+
+        {/* PYQ Chapter Cards */}
+        {chapterItems.length === 0 ? (
+          <div className="p-10 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-center space-y-2">
+            {query.trim() ? (
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                No PYQ chapters match &ldquo;{query}&rdquo;.
+              </p>
+            ) : (
+              <>
+                <p className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                  {subjectFilter === 'all'
+                    ? 'No NEET PYQ Sets Loaded Yet'
+                    : `${SUBJECT_LABELS[subjectFilter]} PYQ Slot Ready`}
+                </p>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
+                  {subjectFilter === 'physics'
+                    ? `Physics PYQ architecture (${PHYSICS_CHAPTERS.length} chapters loaded) is ready.`
+                    : `${
+                        subjectFilter === 'all'
+                          ? 'Selected filter'
+                          : SUBJECT_LABELS[subjectFilter]
+                      } (${
+                        subjectFilter === 'chemistry'
+                          ? CHEMISTRY_CHAPTERS.length
+                          : subjectFilter === 'zoology'
+                          ? ZOOLOGY_CHAPTERS.length
+                          : BOTANY_CHAPTERS.length
+                      } NCERT chapters) has no matching PYQs for this filter.`}
+                </p>
+              </>
+            )}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            {chapterItems.map((item, idx) => renderPyqChapterCard(item, idx))}
+          </div>
+        )}
+      </div>
+    );
   }
 );

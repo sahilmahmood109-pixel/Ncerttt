@@ -19,14 +19,17 @@ import {
 import {
   OperationType,
   db,
+  ensureFirestoreNetworkEnabled,
   handleFirestoreError,
   isFirestoreWriteQuotaExhausted,
+  isTransientNetworkError,
 } from '../firebase';
 import { ClassLevel } from '../types/ncert';
 import {
   ensureAdminRecordInCloud,
   refreshAdminVerificationIfNeeded,
 } from './cloudSync';
+import { extractValidPdfBytes } from './pdfjsLoader';
 
 export interface ShortNotePdfMeta {
   noteId: string;
@@ -159,11 +162,15 @@ interface CachedPdfRecord {
   bytes: ArrayBuffer;
 }
 
+let cachedPdfDbPromise: Promise<IDBDatabase | null> | null = null;
+
 function openPdfCacheDb(): Promise<IDBDatabase | null> {
   if (typeof window === 'undefined' || !('indexedDB' in window)) {
     return Promise.resolve(null);
   }
-  return new Promise((resolve) => {
+  if (cachedPdfDbPromise) return cachedPdfDbPromise;
+
+  cachedPdfDbPromise = new Promise((resolve) => {
     try {
       const req = window.indexedDB.open(IDB_NAME, 1);
       req.onupgradeneeded = () => {
@@ -172,12 +179,27 @@ function openPdfCacheDb(): Promise<IDBDatabase | null> {
           database.createObjectStore(IDB_STORE, { keyPath: 'noteId' });
         }
       };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => resolve(null);
+      req.onsuccess = () => {
+        const database = req.result;
+        database.onversionchange = () => {
+          database.close();
+          cachedPdfDbPromise = null;
+        };
+        database.onclose = () => {
+          cachedPdfDbPromise = null;
+        };
+        resolve(database);
+      };
+      req.onerror = () => {
+        cachedPdfDbPromise = null;
+        resolve(null);
+      };
     } catch {
+      cachedPdfDbPromise = null;
       resolve(null);
     }
   });
+  return cachedPdfDbPromise;
 }
 
 async function readPdfFromIdb(
@@ -320,6 +342,51 @@ export function subscribeToShortNotePdfs(
   );
 }
 
+export function formatShortNotePdfError(err: unknown): string {
+  const raw = err instanceof Error ? err.message : String(err ?? '');
+  if (!raw) return 'Something went wrong with the PDF. Please try again.';
+
+  // Unwrap structured FirestoreErrorInfo JSON thrown by handleFirestoreError
+  let innerMsg = raw;
+  if (raw.trim().startsWith('{') && raw.includes('"operationType"')) {
+    try {
+      const parsed = JSON.parse(raw) as { error?: string; operationType?: string; path?: string };
+      if (parsed.error) innerMsg = parsed.error;
+    } catch {
+      // keep raw
+    }
+  }
+
+  const lower = innerMsg.toLowerCase();
+  if (lower.includes('permission') || lower.includes('insufficient')) {
+    return 'Permission denied by Firestore. Please make sure you are signed in with the verified admin account (sahilmahmood109@gmail.com) and try again.';
+  }
+  if (lower.includes('quota') || lower.includes('resource-exhausted')) {
+    return 'Daily Firestore free-tier quota limit reached (resets at midnight Pacific). Please try again after quota reset.';
+  }
+  if (lower.includes('offline') || lower.includes('unavailable') || lower.includes('network')) {
+    return 'Could not reach the server. Please check your internet connection and retry.';
+  }
+  return innerMsg;
+}
+
+async function runWithTransientRetry<T>(fn: () => Promise<T>, maxAttempts = 3): Promise<T> {
+  let lastErr: unknown = null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      if (attempt < maxAttempts && isTransientNetworkError(err)) {
+        await new Promise((r) => window.setTimeout(r, 450 * attempt));
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr;
+}
+
 export async function uploadShortNotePdfToCloud(
   user: User,
   input: UploadShortNotePdfInput,
@@ -332,6 +399,7 @@ export async function uploadShortNotePdfToCloud(
     );
   }
 
+  await ensureFirestoreNetworkEnabled();
   await ensureAdminRecordInCloud(user).catch(() => undefined);
 
   const safeNoteId = cleanStr(
@@ -342,11 +410,19 @@ export async function uploadShortNotePdfToCloud(
     throw new Error('Invalid Short Note identifier.');
   }
 
-  const arrayBuffer = await input.file.arrayBuffer();
-  const allBytes = new Uint8Array(arrayBuffer);
-  if (allBytes.byteLength === 0) {
-    throw new Error('The selected PDF file is empty.');
+  const rawArrayBuffer = await input.file.arrayBuffer();
+  const validBytes = extractValidPdfBytes(new Uint8Array(rawArrayBuffer));
+  if (!validBytes || validBytes.byteLength === 0) {
+    throw new Error(
+      'This file is not a valid PDF document (missing %PDF- header). Please select a valid .pdf file.'
+    );
   }
+  const allBytes = validBytes;
+  const cleanArrayBuffer = allBytes.buffer.slice(
+    allBytes.byteOffset,
+    allBytes.byteOffset + allBytes.byteLength
+  );
+
   if (allBytes.byteLength > 45 * 1024 * 1024) {
     throw new Error('PDF file exceeds 45 MB limit. Please compress the PDF slightly.');
   }
@@ -366,10 +442,10 @@ export async function uploadShortNotePdfToCloud(
   }
   onProgress?.(5);
 
-  // 1. Upload binary chunks in small parallel batches
+  // 1. Upload binary chunks in small parallel batches with automatic transient retry
   let completedChunks = 0;
   const chunkIndices = Array.from({ length: totalChunks }, (_, i) => i);
-  const BATCH_SIZE = 3;
+  const BATCH_SIZE = 2;
 
   for (let i = 0; i < chunkIndices.length; i += BATCH_SIZE) {
     const slice = chunkIndices.slice(i, i + BATCH_SIZE);
@@ -385,31 +461,33 @@ export async function uploadShortNotePdfToCloud(
 
         let op = OperationType.GET;
         try {
-          await runTransaction(db, async (tx) => {
-            op = OperationType.GET;
-            const snap = await tx.get(chunkRef);
-            if (snap.exists()) {
-              const existingCreatedAt = snap.data()?.createdAt ?? serverTimestamp();
-              op = OperationType.UPDATE;
-              tx.set(chunkRef, {
-                noteId: safeNoteId,
-                chunkId,
-                chunkIndex,
-                dataBase64,
-                createdAt: existingCreatedAt,
-                updatedAt: serverTimestamp(),
-              });
-            } else {
-              op = OperationType.CREATE;
-              tx.set(chunkRef, {
-                noteId: safeNoteId,
-                chunkId,
-                chunkIndex,
-                dataBase64,
-                createdAt: serverTimestamp(),
-                updatedAt: serverTimestamp(),
-              });
-            }
+          await runWithTransientRetry(async () => {
+            await runTransaction(db, async (tx) => {
+              op = OperationType.GET;
+              const snap = await tx.get(chunkRef);
+              if (snap.exists()) {
+                const existingCreatedAt = snap.data()?.createdAt ?? serverTimestamp();
+                op = OperationType.UPDATE;
+                tx.set(chunkRef, {
+                  noteId: safeNoteId,
+                  chunkId,
+                  chunkIndex,
+                  dataBase64,
+                  createdAt: existingCreatedAt,
+                  updatedAt: serverTimestamp(),
+                });
+              } else {
+                op = OperationType.CREATE;
+                tx.set(chunkRef, {
+                  noteId: safeNoteId,
+                  chunkId,
+                  chunkIndex,
+                  dataBase64,
+                  createdAt: serverTimestamp(),
+                  updatedAt: serverTimestamp(),
+                });
+              }
+            });
           });
         } catch (err) {
           handleFirestoreError(err, op, chunkPath);
@@ -425,13 +503,13 @@ export async function uploadShortNotePdfToCloud(
     );
   }
 
-  // 2. Write parent metadata document
+  // 2. Write parent metadata document (strictly <= 180 chars for fileName even after appending .pdf)
   const updatedAtIso = cleanStr(new Date().toISOString(), 40);
-  const safeFileName =
-    cleanStr(
-      (input.file.name || `${safeNoteId}.pdf`).replace(/[^\w.\- ()]/g, '_'),
-      180
-    ) || `${safeNoteId}.pdf`;
+  const rawBaseFileName = (input.file.name || safeNoteId)
+    .replace(/\.pdf$/i, '')
+    .replace(/[^\w.\- ()]/g, '_')
+    .trim();
+  const finalFileName = `${cleanStr(rawBaseFileName || safeNoteId, 176)}.pdf`;
 
   const metaRecord: ShortNotePdfMeta = {
     noteId: safeNoteId,
@@ -442,9 +520,7 @@ export async function uploadShortNotePdfToCloud(
     classLevel: sanitizeClassLevel(input.classLevel),
     neetUnit: cleanStr(input.neetUnit.trim() || 'New NMC NEET Syllabus', 120),
     linkedChapterId: cleanStr((input.linkedChapterId ?? '').trim(), 32),
-    fileName: safeFileName.toLowerCase().endsWith('.pdf')
-      ? safeFileName
-      : `${safeFileName}.pdf`,
+    fileName: finalFileName,
     fileSizeBytes: clampInt(allBytes.byteLength, 1, 50000000),
     chunkCount: clampInt(totalChunks, 1, MAX_CHUNKS),
     status: 'published',
@@ -458,26 +534,28 @@ export async function uploadShortNotePdfToCloud(
   let metaOp = OperationType.GET;
 
   try {
-    await runTransaction(db, async (tx) => {
-      metaOp = OperationType.GET;
-      const snap = await tx.get(metaRef);
-      if (snap.exists()) {
-        oldChunkCount = Number(snap.data()?.chunkCount) || 0;
-        const existingCreatedAt = snap.data()?.createdAt ?? serverTimestamp();
-        metaOp = OperationType.UPDATE;
-        tx.set(metaRef, {
-          ...metaRecord,
-          createdAt: existingCreatedAt,
-          updatedAt: serverTimestamp(),
-        });
-      } else {
-        metaOp = OperationType.CREATE;
-        tx.set(metaRef, {
-          ...metaRecord,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-      }
+    await runWithTransientRetry(async () => {
+      await runTransaction(db, async (tx) => {
+        metaOp = OperationType.GET;
+        const snap = await tx.get(metaRef);
+        if (snap.exists()) {
+          oldChunkCount = Number(snap.data()?.chunkCount) || 0;
+          const existingCreatedAt = snap.data()?.createdAt ?? serverTimestamp();
+          metaOp = OperationType.UPDATE;
+          tx.set(metaRef, {
+            ...metaRecord,
+            createdAt: existingCreatedAt,
+            updatedAt: serverTimestamp(),
+          });
+        } else {
+          metaOp = OperationType.CREATE;
+          tx.set(metaRef, {
+            ...metaRecord,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        }
+      });
     });
   } catch (err) {
     handleFirestoreError(err, metaOp, metaPath);
@@ -498,9 +576,9 @@ export async function uploadShortNotePdfToCloud(
   cachedMetaMap[safeNoteId] = metaRecord;
   saveCachedShortNotePdfsMeta(cachedMetaMap);
 
-  const blob = new Blob([arrayBuffer], { type: 'application/pdf' });
+  const blob = new Blob([cleanArrayBuffer], { type: 'application/pdf' });
   memoryBlobCache.set(safeNoteId, { updatedAtIso, blob });
-  await writePdfToIdb(safeNoteId, updatedAtIso, arrayBuffer);
+  await writePdfToIdb(safeNoteId, updatedAtIso, cleanArrayBuffer);
 
   onProgress?.(100);
   return metaRecord;
@@ -544,6 +622,11 @@ export async function deleteShortNotePdfFromCloud(
     handleFirestoreError(err, OperationType.DELETE, metaPath);
   }
 
+  const cachedMap = loadCachedShortNotePdfsMeta();
+  if (safeNoteId in cachedMap) {
+    delete cachedMap[safeNoteId];
+    saveCachedShortNotePdfsMeta(cachedMap);
+  }
   memoryBlobCache.delete(safeNoteId);
   await deletePdfFromIdb(safeNoteId);
 }
@@ -552,7 +635,7 @@ export async function deleteShortNotePdfFromCloud(
  * Resolves the actual PDF Blob for viewing or downloading.
  * Uses 3-tier caching:
  *  1. In-memory Blob cache (0ms)
- *  2. Browser IndexedDB binary cache (~2ms, works offline)
+ *  2. Browser IndexedDB binary cache (~2ms, works offline, verified %PDF- header)
  *  3. Built-in generator (for default Mole Concept PDF) OR Firestore chunk assembly
  */
 export async function resolveShortNotePdfBlob(
@@ -567,13 +650,22 @@ export async function resolveShortNotePdfBlob(
 
   const idbBytes = await readPdfFromIdb(meta.noteId, meta.updatedAtIso);
   if (idbBytes) {
-    const blob = new Blob([idbBytes], { type: 'application/pdf' });
-    memoryBlobCache.set(meta.noteId, {
-      updatedAtIso: meta.updatedAtIso,
-      blob,
-    });
-    onProgress?.(100);
-    return blob;
+    const validCached = extractValidPdfBytes(new Uint8Array(idbBytes));
+    if (validCached) {
+      const cleanCachedBuf = validCached.buffer.slice(
+        validCached.byteOffset,
+        validCached.byteOffset + validCached.byteLength
+      );
+      const blob = new Blob([cleanCachedBuf], { type: 'application/pdf' });
+      memoryBlobCache.set(meta.noteId, {
+        updatedAtIso: meta.updatedAtIso,
+        blob,
+      });
+      onProgress?.(100);
+      return blob;
+    }
+    // Purge stale/corrupt IndexedDB entry so it re-downloads cleanly
+    await deletePdfFromIdb(meta.noteId);
   }
 
   if (meta.isBuiltIn) {
@@ -594,6 +686,7 @@ export async function resolveShortNotePdfBlob(
     return blob;
   }
 
+  await ensureFirestoreNetworkEnabled();
   onProgress?.(15);
   const chunksColPath = `shortNotePdfs/${meta.noteId}/chunks`;
   const q = query(
@@ -603,44 +696,67 @@ export async function resolveShortNotePdfBlob(
 
   let snap;
   try {
-    snap = await getDocs(q);
+    snap = await runWithTransientRetry(() => getDocs(q), 2);
   } catch (err) {
     handleFirestoreError(err, OperationType.LIST, chunksColPath);
   }
 
   if (snap.empty) {
-    throw new Error('PDF chunks not found on server. Please re-upload the PDF.');
+    throw new Error('PDF file chunks were not found on server. Please ask admin to re-upload this PDF.');
   }
 
   onProgress?.(65);
-  const parts: { chunkIndex: number; bytes: Uint8Array }[] = [];
-  let totalBytes = 0;
+  const partsByIndex = new Map<number, Uint8Array>();
 
   snap.forEach((docSnap) => {
     const d = docSnap.data();
     const b64 = String(d.dataBase64 || '');
     if (!b64) return;
-    const bytes = base64ToUint8(b64);
-    totalBytes += bytes.byteLength;
-    parts.push({
-      chunkIndex: Number(d.chunkIndex) || 0,
-      bytes,
-    });
+    const chunkIndex = Number(d.chunkIndex);
+    if (!Number.isInteger(chunkIndex) || chunkIndex < 0) return;
+    // Ignore stale leftover chunks beyond expected chunkCount
+    if (meta.chunkCount > 0 && chunkIndex >= meta.chunkCount) return;
+    partsByIndex.set(chunkIndex, base64ToUint8(b64));
   });
 
-  parts.sort((a, b) => a.chunkIndex - b.chunkIndex);
+  const expectedChunks = Math.max(1, meta.chunkCount || partsByIndex.size);
+  if (partsByIndex.size < expectedChunks) {
+    throw new Error(
+      `This PDF upload is incomplete (${partsByIndex.size}/${expectedChunks} chunks found). Please use "Replace PDF" to re-upload it.`
+    );
+  }
+
+  const parts: Uint8Array[] = [];
+  let totalBytes = 0;
+  for (let i = 0; i < expectedChunks; i++) {
+    const chunkBytes = partsByIndex.get(i);
+    if (!chunkBytes) {
+      throw new Error(
+        `Missing PDF data chunk #${i + 1}. Please use "Replace PDF" to re-upload this PDF.`
+      );
+    }
+    parts.push(chunkBytes);
+    totalBytes += chunkBytes.byteLength;
+  }
 
   const combined = new Uint8Array(totalBytes);
   let offset = 0;
   for (const part of parts) {
-    combined.set(part.bytes, offset);
-    offset += part.bytes.byteLength;
+    combined.set(part, offset);
+    offset += part.byteLength;
+  }
+
+  const validCombined = extractValidPdfBytes(combined);
+  if (!validCombined) {
+    throw new Error(
+      'The stored PDF data is corrupted (missing %PDF- header). Please use "Replace PDF" to re-upload.'
+    );
   }
 
   onProgress?.(90);
-  const arrayBuffer = combined.buffer.slice(
-    combined.byteOffset,
-    combined.byteOffset + combined.byteLength
+  const arrayBuffer = validCombined.buffer.slice(
+    validCombined.byteOffset,
+    validCombined.byteOffset + validCombined.byteLength
   );
   const blob = new Blob([arrayBuffer], { type: 'application/pdf' });
 

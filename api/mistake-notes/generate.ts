@@ -1,4 +1,4 @@
-import { GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 
 interface VercelLikeRequest {
   method?: string;
@@ -12,11 +12,11 @@ interface VercelLikeResponse {
   end(): void;
 }
 
-const VALID_SUBJECT_SCOPES = new Set(['all', 'zoology', 'botany', 'chemistry']);
-const VALID_SUBJECT_NAMES = new Set(['Zoology', 'Botany', 'Chemistry']);
+const VALID_SUBJECT_SCOPES = new Set(['all', 'zoology', 'botany', 'chemistry', 'physics']);
+const VALID_SUBJECT_NAMES = new Set(['Zoology', 'Botany', 'Chemistry', 'Physics']);
 
 interface IncomingMistake {
-  subject: 'Zoology' | 'Botany' | 'Chemistry';
+  subject: 'Zoology' | 'Botany' | 'Chemistry' | 'Physics';
   chapterTitle: string;
   chapterCode: string;
   classLevel: string;
@@ -63,7 +63,7 @@ const NOTE_RESPONSE_SCHEMA = {
       items: {
         type: Type.OBJECT,
         properties: {
-          subject: { type: Type.STRING, enum: ['Zoology', 'Botany', 'Chemistry'] },
+          subject: { type: Type.STRING, enum: ['Zoology', 'Botany', 'Chemistry', 'Physics'] },
           chapter: { type: Type.STRING },
           correctedFacts: {
             type: Type.ARRAY,
@@ -89,7 +89,7 @@ const NOTE_RESPONSE_SCHEMA = {
   required: ['title', 'executiveSummary', 'chapterSections'],
 };
 
-const SYSTEM_INSTRUCTION = `You are a senior NEET-UG NCERT Biology (Zoology & Botany) and Chemistry faculty author creating crisp, exam-ready revision sheets.
+const SYSTEM_INSTRUCTION = `You are a senior NEET-UG NCERT Biology (Zoology & Botany), Chemistry, and Physics faculty author creating crisp, exam-ready revision sheets.
 
 Strict Rules:
 1. Language: PURE NCERT ENGLISH ONLY. Use exact Class XI & XII NCERT textbook terminology, scientific names, chemical equations/formulas, and standard NEET phrasing. Never use Hinglish, slang, emojis, or conversational filler.
@@ -100,13 +100,23 @@ Strict Rules:
 6. Accuracy: Stay 100% faithful to NCERT textbooks and the provided verified correct answers & explanations.`;
 
 export default async function handler(
-  req: VercelLikeRequest,
+  req: VercelLikeRequest & { headers?: Record<string, string | string[] | undefined> },
   res: VercelLikeResponse
 ): Promise<void> {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const originHeader = Array.isArray(req.headers?.origin)
+    ? req.headers?.origin[0]
+    : req.headers?.origin;
+  if (originHeader && originHeader !== 'null') {
+    res.setHeader('Access-Control-Allow-Origin', originHeader);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+  } else {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  }
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
   res.setHeader('Access-Control-Max-Age', '86400');
+  res.setHeader('Vary', 'Origin');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
 
   if (req.method === 'OPTIONS') {
     res.status(204).end();
@@ -151,7 +161,7 @@ export default async function handler(
     const m = item as Record<string, unknown>;
     const rawSub = cleanStr(m.subject, 24);
     const subject = VALID_SUBJECT_NAMES.has(rawSub)
-      ? (rawSub as 'Zoology' | 'Botany' | 'Chemistry')
+      ? (rawSub as 'Zoology' | 'Botany' | 'Chemistry' | 'Physics')
       : 'Zoology';
     const prompt = cleanStr(m.prompt, 500);
     const assertion = cleanStr(m.assertion, 350);
@@ -214,19 +224,32 @@ export default async function handler(
     });
   }
 
-  const ai = new GoogleGenAI({ apiKey });
-  const models = ['gemini-2.5-flash', 'gemini-4-hydrogen'];
+  const ai = new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      headers: {
+        'User-Agent': 'aistudio-build',
+      },
+    },
+  });
+  const candidates: { model: string; thinkingLevel: ThinkingLevel }[] = [
+    { model: 'gemini-3.1-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL },
+    { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW },
+  ];
   let lastErr: unknown = null;
 
-  for (const model of models) {
+  for (const cand of candidates) {
     try {
       const response = await ai.models.generateContent({
-        model,
+        model: cand.model,
         contents: lines.join('\n'),
         config: {
           systemInstruction: SYSTEM_INSTRUCTION,
           responseMimeType: 'application/json',
           responseSchema: NOTE_RESPONSE_SCHEMA,
+          thinkingConfig: {
+            thinkingLevel: cand.thinkingLevel,
+          },
         },
       });
       const text = (response.text ?? '').trim();
@@ -245,7 +268,7 @@ export default async function handler(
         note,
         usage: {
           requestId,
-          model,
+          model: cand.model,
           promptTokens,
           outputTokens,
           totalTokens,

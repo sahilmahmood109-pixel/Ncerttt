@@ -259,6 +259,11 @@ export const BiologyPageVoiceBar: React.FC<BiologyPageVoiceBarProps> = ({
     return () => {
       batchCancelRef.current = true;
       if (abortRef.current) abortRef.current.abort();
+      const audio = audioRef.current;
+      if (audio) {
+        audio.pause();
+        audio.removeAttribute('src');
+      }
       onActiveHighlightChange?.(null);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

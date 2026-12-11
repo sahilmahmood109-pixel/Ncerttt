@@ -93,11 +93,11 @@ export const FloatingScoreChip: React.FC<FloatingScoreChipProps> = ({
       {delta !== null && triggerKey > 0 && (
         <motion.span
           key={triggerKey}
-          initial={{ opacity: 0, y: 8, scale: 0.85 }}
-          animate={{ opacity: [0, 1, 1, 0], y: -22, scale: [0.85, 1.06, 1, 0.96] }}
+          initial={{ opacity: 0, y: 6, scale: 0.88 }}
+          animate={{ opacity: [0, 1, 1, 0], y: -22, scale: [0.88, 1.05, 1, 0.96] }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.72, ease: MOTION_EASE }}
-          className={`pointer-events-none select-none font-mono font-bold text-xs px-2 py-0.5 rounded-md shadow-sm ${
+          transition={{ duration: 0.5, ease: MOTION_EASE }}
+          className={`pointer-events-none select-none font-mono tabular-nums font-bold text-xs px-2 py-0.5 rounded-md shadow-sm ${
             delta > 0
               ? 'bg-emerald-500 text-white'
               : 'bg-red-500 text-white'
@@ -322,4 +322,108 @@ export const SyncCheckIcon: React.FC<{ className?: string }> = ({
       transition={{ duration: 0.35, ease: MOTION_EASE }}
     />
   </svg>
+);
+
+/**
+ * Animated SVG Daily Goal Progress Ring with spring stroke-dashoffset.
+ */
+export const AnimatedGoalRing: React.FC<{
+  value: number;
+  goal: number;
+  size?: number;
+  strokeWidth?: number;
+  className?: string;
+}> = ({ value, goal, size = 112, strokeWidth = 8, className = '' }) => {
+  const safeGoal = Math.max(1, goal);
+  const ratio = Math.min(1, Math.max(0, value / safeGoal));
+  const pct = Math.round(ratio * 100);
+  const radius = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference * (1 - ratio);
+  const achieved = value >= safeGoal;
+
+  return (
+    <div
+      className={`relative inline-flex items-center justify-center shrink-0 ${className}`}
+      style={{ width: size, height: size }}
+    >
+      <svg
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+        className="-rotate-90"
+        aria-label={`Daily goal ${value} of ${safeGoal} questions (${pct}%)`}
+      >
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={strokeWidth}
+          className="text-zinc-200/90 dark:text-zinc-800/90"
+        />
+        <motion.circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          initial={{ strokeDashoffset: circumference }}
+          animate={{ strokeDashoffset: offset }}
+          transition={{ duration: 0.65, ease: [0.34, 1.56, 0.64, 1] }}
+          className={
+            achieved
+              ? 'text-emerald-500 dark:text-emerald-400'
+              : 'text-emerald-600 dark:text-emerald-400'
+          }
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+        <span
+          className={`${
+            size <= 96 ? 'text-lg' : 'text-xl'
+          } font-semibold font-mono tabular-nums tracking-tight text-zinc-900 dark:text-zinc-50 leading-none`}
+        >
+          <AnimatedNumber value={value} duration={300} />
+        </span>
+        <span
+          className={`${
+            size <= 96 ? 'mt-0.5 text-[10px]' : 'mt-1 text-[11px]'
+          } text-zinc-500 dark:text-zinc-400 leading-none`}
+        >
+          <span className="font-mono tabular-nums">/ {safeGoal}</span>{' '}
+          <span className="font-sans">Qs</span>
+        </span>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * Shimmer skeleton placeholder while lazy-loaded route chunks mount.
+ */
+export const ViewLoadingSkeleton: React.FC = () => (
+  <div className="space-y-6 py-2" aria-busy="true" aria-label="Loading view">
+    <div className="space-y-2.5">
+      <div className="h-3 w-40 rounded-md kyn-skeleton" />
+      <div className="h-8 w-64 max-w-[75%] rounded-lg kyn-skeleton" />
+    </div>
+    <div className="h-36 w-full rounded-2xl border border-zinc-200/70 dark:border-zinc-800/80 kyn-skeleton" />
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      {[0, 1, 2, 3].map((i) => (
+        <div
+          key={i}
+          className="h-24 rounded-xl border border-zinc-200/70 dark:border-zinc-800/80 kyn-skeleton"
+        />
+      ))}
+    </div>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="h-44 rounded-xl border border-zinc-200/70 dark:border-zinc-800/80 kyn-skeleton" />
+      <div className="h-44 rounded-xl border border-zinc-200/70 dark:border-zinc-800/80 kyn-skeleton" />
+    </div>
+  </div>
 );

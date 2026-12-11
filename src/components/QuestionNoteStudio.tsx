@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PenTool, StickyNote } from 'lucide-react';
 import { QuestionWhiteboard } from '../types/ncert';
+import { countWhiteboardPages, hasWhiteboardContent } from '../utils/whiteboardPages';
 import { QuestionWhiteboardCanvas } from './QuestionWhiteboardCanvas';
 
 /**
@@ -36,7 +37,8 @@ export const QuestionNoteStudio: React.FC<QuestionNoteStudioProps> = ({
   onDone,
 }) => {
   const hasText = noteValue.trim().length > 0;
-  const hasBoard = Boolean(whiteboard && whiteboard.strokes.length > 0);
+  const hasBoard = hasWhiteboardContent(whiteboard);
+  const boardPageCount = countWhiteboardPages(whiteboard);
   const [tab, setTab] = useState<NoteStudioTab>(
     initialTab ?? (!hasText && hasBoard ? 'whiteboard' : 'text'),
   );
@@ -70,7 +72,9 @@ export const QuestionNoteStudio: React.FC<QuestionNoteStudioProps> = ({
             }`}
           >
             <PenTool className="w-3.5 h-3.5" />
-            <span>Whiteboard</span>
+            <span>
+              Whiteboard{boardPageCount > 1 ? ` (${boardPageCount}p)` : ''}
+            </span>
             {hasBoard && <span className={NEON_NOTE_DOT_CLASS} aria-label="Has drawing" />}
           </button>
         </div>

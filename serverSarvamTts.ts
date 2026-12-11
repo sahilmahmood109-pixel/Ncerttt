@@ -115,6 +115,7 @@ function sanitizeSpokenTextForSarvam(text: string): string {
 function pickBestSpeakerFromErrorBody(
   errorText: string,
   preset: SarvamVoicePreset,
+  targetLanguageCode: 'hi-IN' | 'en-IN' = 'hi-IN',
 ): string | null {
   // Match structured v4 speaker IDs like sanchita_hi_education, sanchita_en_companion, etc.
   const structuredMatches = errorText.match(/\b[a-z][a-z0-9]*(?:_[a-z0-9]+){1,4}\b/g) || [];
@@ -143,10 +144,16 @@ function pickBestSpeakerFromErrorBody(
     if (lower.startsWith(preferredPrefix) || lower === preset.preferredName.toLowerCase()) {
       score += 100;
     }
-    // Prefer Hinglish/Hindi-capable variants for Indian NCERT explanations
-    if (lower.includes('_enhi_')) score += 28;
-    else if (lower.includes('_hi_')) score += 24;
-    else if (lower.includes('_en_')) score += 16;
+    // Score language tag based on whether we are reading English (en-IN) or Hinglish (hi-IN)
+    if (targetLanguageCode === 'en-IN') {
+      if (lower.includes('_en_')) score += 30;
+      else if (lower.includes('_enhi_')) score += 26;
+      else if (lower.includes('_hi_')) score += 14;
+    } else {
+      if (lower.includes('_enhi_')) score += 28;
+      else if (lower.includes('_hi_')) score += 24;
+      else if (lower.includes('_en_')) score += 16;
+    }
 
     // Rank styles by educational / teaching suitability
     for (let sIdx = 0; sIdx < preset.preferredStyles.length; sIdx++) {
@@ -265,15 +272,17 @@ async function callSarvamTtsOnce(
     model: 'bulbul:v4-flash' | 'bulbul:v3';
     speaker: string;
     pace: number;
+    targetLanguageCode?: 'hi-IN' | 'en-IN';
     useInputsArray: boolean;
     useStreamEndpoint: boolean;
   },
 ): Promise<SarvamRawSegmentResponse> {
   const url = config.useStreamEndpoint ? SARVAM_TTS_STREAM_URL : SARVAM_TTS_REST_URL;
+  const langCode = config.targetLanguageCode || 'hi-IN';
   const payload: Record<string, unknown> = config.useInputsArray
     ? {
         inputs: [text],
-        target_language_code: 'hi-IN',
+        target_language_code: langCode,
         model: config.model,
         speaker: config.speaker,
         pace: config.pace,
@@ -282,7 +291,7 @@ async function callSarvamTtsOnce(
       }
     : {
         text,
-        target_language_code: 'hi-IN',
+        target_language_code: langCode,
         model: config.model,
         speaker: config.speaker,
         pace: config.pace,
@@ -342,16 +351,19 @@ async function resolveAndSynthesizeFirstSegment(
   voiceName: string,
   preset: SarvamVoicePreset,
   text: string,
+  targetLanguageCode: 'hi-IN' | 'en-IN' = 'hi-IN',
 ): Promise<{
   resolved: ResolvedSarvamSpeaker;
   audioBuffer: Buffer;
 }> {
-  const cached = resolvedSpeakerCache.get(voiceName);
+  const cacheKey = `${voiceName}:${targetLanguageCode}`;
+  const cached = resolvedSpeakerCache.get(cacheKey);
   if (cached) {
     const res = await callSarvamTtsOnce(apiKey, text, {
       model: cached.model,
       speaker: cached.speaker,
       pace: preset.pace,
+      targetLanguageCode,
       useInputsArray: cached.useInputsArray,
       useStreamEndpoint: cached.useStreamEndpoint,
     });
@@ -364,16 +376,23 @@ async function resolveAndSynthesizeFirstSegment(
       );
     }
     // Cached config invalidated (e.g. model update) — rediscover below
-    resolvedSpeakerCache.delete(voiceName);
+    resolvedSpeakerCache.delete(cacheKey);
   }
 
   let useInputsArray = false;
   let lastErrorText = '';
   let lastStatus = 0;
 
-  // Phase 1: Try bulbul:v4-flash candidates (and auto-discover from validation error if first candidate misses!)
+  // Phase 1: Try bulbul:v4-flash candidates (preferring language-matched candidates first)
   const triedSpeakers = new Set<string>();
-  const queue = [...preset.v4Candidates];
+  const queue =
+    targetLanguageCode === 'en-IN'
+      ? [...preset.v4Candidates].sort((a, b) => {
+          const score = (s: string) =>
+            s.includes('_en_') ? 3 : s.includes('_enhi_') ? 2 : s.includes('_hi_') ? 1 : 0;
+          return score(b) - score(a);
+        })
+      : [...preset.v4Candidates];
 
   for (let i = 0; i < queue.length; i++) {
     const candidateSpeaker = queue[i];
@@ -386,6 +405,7 @@ async function resolveAndSynthesizeFirstSegment(
         model: 'bulbul:v4-flash',
         speaker: candidateSpeaker,
         pace: preset.pace,
+        targetLanguageCode,
         useInputsArray,
         useStreamEndpoint: useStream,
       });
@@ -397,7 +417,7 @@ async function resolveAndSynthesizeFirstSegment(
           useInputsArray,
           useStreamEndpoint: useStream,
         };
-        resolvedSpeakerCache.set(voiceName, resolved);
+        resolvedSpeakerCache.set(cacheKey, resolved);
         return { resolved, audioBuffer: attempt.audioBuffer };
       }
 
@@ -426,6 +446,7 @@ async function resolveAndSynthesizeFirstSegment(
           model: 'bulbul:v4-flash',
           speaker: candidateSpeaker,
           pace: preset.pace,
+          targetLanguageCode,
           useInputsArray: true,
           useStreamEndpoint: useStream,
         });
@@ -436,7 +457,7 @@ async function resolveAndSynthesizeFirstSegment(
             useInputsArray: true,
             useStreamEndpoint: useStream,
           };
-          resolvedSpeakerCache.set(voiceName, resolved);
+          resolvedSpeakerCache.set(cacheKey, resolved);
           return { resolved, audioBuffer: retryInputs.audioBuffer };
         }
         lastErrorText = retryInputs.errorText || lastErrorText;
@@ -444,7 +465,11 @@ async function resolveAndSynthesizeFirstSegment(
 
       // Auto-discover exact valid speaker from Sarvam's validation error message!
       if ((attempt.status === 400 || attempt.status === 422) && lastErrorText) {
-        const discovered = pickBestSpeakerFromErrorBody(lastErrorText, preset);
+        const discovered = pickBestSpeakerFromErrorBody(
+          lastErrorText,
+          preset,
+          targetLanguageCode,
+        );
         if (discovered && !triedSpeakers.has(discovered)) {
           queue.splice(i + 1, 0, discovered);
           break; // skip redundant REST probe for invalid speaker and jump straight to discovered valid speaker!
@@ -463,6 +488,7 @@ async function resolveAndSynthesizeFirstSegment(
         model: 'bulbul:v3',
         speaker: preset.v3FallbackSpeaker,
         pace: preset.pace,
+        targetLanguageCode,
         useInputsArray: useInputs,
         useStreamEndpoint: useStream,
       });
@@ -473,7 +499,7 @@ async function resolveAndSynthesizeFirstSegment(
           useInputsArray: useInputs,
           useStreamEndpoint: useStream,
         };
-        resolvedSpeakerCache.set(voiceName, resolved);
+        resolvedSpeakerCache.set(cacheKey, resolved);
         return { resolved, audioBuffer: v3Attempt.audioBuffer };
       }
       lastStatus = v3Attempt.status;
@@ -645,5 +671,59 @@ export async function synthesizeSyncedSarvamSegments(
     cues,
     sarvamModel: resolved.model,
     sarvamSpeaker: resolved.speaker,
+  };
+}
+
+/**
+ * Synthesizes a single NCERT LineWise block clip (EN Read or Hinglish Explain) via Sarvam AI Bulbul,
+ * returning a clean audio Buffer (MP3 or WAV) ready for permanent static caching & instant streaming.
+ */
+export async function synthesizeSingleSarvamClip(params: {
+  text: string;
+  phase: 'en' | 'hinglish';
+  voiceName: string;
+  apiKey: string;
+}): Promise<{
+  audioBuffer: Buffer;
+  mimeType: string;
+  sarvamModel: string;
+  sarvamSpeaker: string;
+  displayVoice: string;
+}> {
+  const preset = BIO_VOICE_TO_SARVAM_PRESET[params.voiceName] ?? BIO_VOICE_TO_SARVAM_PRESET.Kore;
+  const cleaned = sanitizeSpokenTextForSarvam(params.text);
+  if (cleaned.length < 2) {
+    throw new Error('Text is too short to synthesize.');
+  }
+
+  const targetLanguageCode: 'en-IN' | 'hi-IN' =
+    params.phase === 'en' ? 'en-IN' : 'hi-IN';
+
+  const { resolved, audioBuffer } = await resolveAndSynthesizeFirstSegment(
+    params.apiKey,
+    params.voiceName,
+    preset,
+    cleaned,
+    targetLanguageCode,
+  );
+
+  const wavCheck = parseWavBufferInfo(audioBuffer);
+  if (wavCheck.isWav) {
+    return {
+      audioBuffer,
+      mimeType: 'audio/wav',
+      sarvamModel: resolved.model,
+      sarvamSpeaker: resolved.speaker,
+      displayVoice: preset.displayName,
+    };
+  }
+
+  const cleanedMp3 = measureAndCleanMp3Buffer(audioBuffer);
+  return {
+    audioBuffer: cleanedMp3.framesBuffer.length >= 128 ? cleanedMp3.framesBuffer : audioBuffer,
+    mimeType: 'audio/mpeg',
+    sarvamModel: resolved.model,
+    sarvamSpeaker: resolved.speaker,
+    displayVoice: preset.displayName,
   };
 }

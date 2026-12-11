@@ -1,7 +1,8 @@
-const CACHE_VERSION = 'kyn-pwa-v1';
+const CACHE_VERSION = 'kyn-pwa-v3';
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
 const CACHE_FIRST_PATTERNS = [
+  /\/assets\/[^/]+\.(?:js|css)$/i,
   /\/assets\/vendor\/.*/i,
   /\/assets\/biology-audio\/.*\.(?:mp3|wav)$/i,
   /\/assets\/biology-pdfs\/.*/i,
@@ -38,10 +39,11 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Never intercept API calls, auth callbacks, or live audio manifest JSON
+  // Never intercept API calls, auth/proxy cookie checks, or live audio manifest JSON
   if (
     url.pathname.startsWith('/api/') ||
     url.pathname.startsWith('/__/') ||
+    url.pathname.includes('__cookie_check') ||
     (url.pathname.startsWith('/assets/biology-audio/') && url.pathname.endsWith('.json'))
   ) {
     return;

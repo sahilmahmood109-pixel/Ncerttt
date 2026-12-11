@@ -10,7 +10,12 @@ import {
   serverTimestamp,
   where,
 } from 'firebase/firestore';
-import { OperationType, db, handleFirestoreError } from '../firebase';
+import {
+  OperationType,
+  db,
+  handleFirestoreError,
+  isFirestoreWriteQuotaExhausted,
+} from '../firebase';
 import { BioVoiceName } from '../data/biologyAudioScripts';
 import {
   ensureAdminRecordInCloud,
@@ -411,6 +416,12 @@ export async function publishBioPageAudioToCloud(
     throw new Error('Audio file has too many chunks to publish.');
   }
 
+  if (isFirestoreWriteQuotaExhausted()) {
+    throw new Error(
+      'Daily Firestore free-tier write quota limit reached (resets at midnight Pacific). Please try publishing after quota reset.',
+    );
+  }
+
   onProgress?.(8);
 
   // 1. Upload binary audio chunks in small parallel batches
@@ -587,6 +598,12 @@ export async function deletePublishedBioPageAudioFromCloud(
   const isVerifiedAdmin = await refreshAdminVerificationIfNeeded(user);
   if (!isVerifiedAdmin) {
     throw new Error('Only the verified admin can unpublish Biology page audio.');
+  }
+
+  if (isFirestoreWriteQuotaExhausted()) {
+    throw new Error(
+      'Daily Firestore free-tier write quota limit reached (resets at midnight Pacific). Please try deleting after quota reset.',
+    );
   }
 
   const audioId = buildBioAudioDocId(chapterId, pageNumber);

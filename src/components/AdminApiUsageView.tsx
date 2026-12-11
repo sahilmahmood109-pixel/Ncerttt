@@ -21,7 +21,7 @@ import {
   AdminServerApiUsageSnapshot,
   AiUsageLogRecord,
 } from '../types/ncert';
-import { resolveApiUrl } from '../utils/apiUrl';
+import { requestApiJson } from '../utils/apiUrl';
 
 interface AdminApiUsageViewProps {
   authUser: User | null;
@@ -173,20 +173,20 @@ export const AdminApiUsageView: React.FC<AdminApiUsageViewProps> = ({
       setServerError(null);
       try {
         const idToken = await authUser.getIdToken();
-        const res = await fetch(resolveApiUrl('/api/admin/api-usage'), {
-          method: 'GET',
-          headers: {
-            Authorization: `Bearer ${idToken}`,
-          },
-          cache: 'no-store',
-        });
-        const data = (await res.json().catch(() => ({}))) as AdminServerApiUsageSnapshot & {
-          error?: string;
-        };
+        const res = await requestApiJson<AdminServerApiUsageSnapshot & { error?: string }>(
+          'GET',
+          '/api/admin/api-usage',
+          {
+            headers: {
+              Authorization: `Bearer ${idToken}`,
+            },
+            timeoutMs: 15000,
+          }
+        );
         if (!res.ok) {
-          throw new Error(data.error || `Server returned HTTP ${res.status}`);
+          throw new Error(res.data?.error || `Server returned HTTP ${res.status}`);
         }
-        setServerSnapshot(data);
+        setServerSnapshot(res.data);
         if (showToast) {
           onNotify?.('Live Gemini API telemetry refreshed.');
         }

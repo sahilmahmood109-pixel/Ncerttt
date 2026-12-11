@@ -11,6 +11,55 @@ export const SUBJECT_LABELS: Record<SubjectId, string> = {
   physics: 'Physics',
 };
 
+export interface SubjectAccentTokens {
+  dot: string;
+  text: string;
+  softBg: string;
+  border: string;
+  bar: string;
+  topAccent: string;
+  hex: string;
+}
+
+export const SUBJECT_ACCENTS: Record<SubjectId, SubjectAccentTokens> = {
+  botany: {
+    dot: 'bg-emerald-500',
+    text: 'text-emerald-600 dark:text-emerald-400',
+    softBg: 'bg-emerald-500/10 dark:bg-emerald-500/12',
+    border: 'border-emerald-500/25',
+    bar: 'bg-emerald-500 dark:bg-emerald-400',
+    topAccent: 'border-t-emerald-500/70 dark:border-t-emerald-400/60',
+    hex: '#10B981',
+  },
+  zoology: {
+    dot: 'bg-emerald-600 dark:bg-emerald-400',
+    text: 'text-emerald-700 dark:text-emerald-400',
+    softBg: 'bg-emerald-500/10 dark:bg-emerald-500/12',
+    border: 'border-emerald-500/25',
+    bar: 'bg-emerald-600 dark:bg-emerald-400',
+    topAccent: 'border-t-emerald-600/70 dark:border-t-emerald-400/60',
+    hex: '#059669',
+  },
+  chemistry: {
+    dot: 'bg-amber-500',
+    text: 'text-amber-600 dark:text-amber-400',
+    softBg: 'bg-amber-500/10 dark:bg-amber-500/12',
+    border: 'border-amber-500/25',
+    bar: 'bg-amber-500 dark:bg-amber-400',
+    topAccent: 'border-t-amber-500/70 dark:border-t-amber-400/60',
+    hex: '#F59E0B',
+  },
+  physics: {
+    dot: 'bg-blue-500',
+    text: 'text-blue-600 dark:text-blue-400',
+    softBg: 'bg-blue-500/10 dark:bg-blue-500/12',
+    border: 'border-blue-500/25',
+    bar: 'bg-blue-500 dark:bg-blue-400',
+    topAccent: 'border-t-blue-500/70 dark:border-t-blue-400/60',
+    hex: '#3B82F6',
+  },
+};
+
 export interface Question {
   id: string;
   chapterId: string;
@@ -90,7 +139,7 @@ export interface DailyActivity {
 
 export type FlashcardStatus = 'mastered' | 'review';
 
-export type AiMistakeSubjectScope = 'all' | 'zoology' | 'botany' | 'chemistry';
+export type AiMistakeSubjectScope = 'all' | 'zoology' | 'botany' | 'chemistry' | 'physics';
 
 export interface AiMistakeFact {
   statement: string;
@@ -98,7 +147,7 @@ export interface AiMistakeFact {
 }
 
 export interface AiMistakeChapterSection {
-  subject: 'Zoology' | 'Botany' | 'Chemistry';
+  subject: 'Zoology' | 'Botany' | 'Chemistry' | 'Physics';
   chapter: string;
   correctedFacts: AiMistakeFact[];
   extraNcertPoints: string[];
@@ -139,9 +188,19 @@ export interface WhiteboardStroke {
   pts: number[];
 }
 
+export interface WhiteboardPage {
+  id: string;
+  bg: WhiteboardBackground;
+  strokes: WhiteboardStroke[];
+}
+
 export interface QuestionWhiteboard {
   bg: WhiteboardBackground;
   strokes: WhiteboardStroke[];
+  /** Unlimited ordered pages for multi-page whiteboard notes */
+  pages?: WhiteboardPage[];
+  /** Last active 0-based page index */
+  activePageIndex?: number;
   updatedAt: string;
 }
 

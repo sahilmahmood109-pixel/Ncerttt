@@ -110,6 +110,7 @@ export const TapRevealNcertAiPanel: React.FC<TapRevealNcertAiPanelProps> = ({
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [sessionExpired, setSessionExpired] = useState(false);
   const [lastRequest, setLastRequest] = useState<{
     mode: TapRevealAiMode;
     customText?: string;
@@ -132,6 +133,7 @@ export const TapRevealNcertAiPanel: React.FC<TapRevealNcertAiPanelProps> = ({
     setInput('');
     setLoading(false);
     setErrorMsg(null);
+    setSessionExpired(false);
     setLastRequest(null);
   }, [threadKey]);
 
@@ -185,6 +187,7 @@ export const TapRevealNcertAiPanel: React.FC<TapRevealNcertAiPanelProps> = ({
       const optimistic = [...baseMessages, userMsg];
       setExpanded(true);
       setErrorMsg(null);
+      setSessionExpired(false);
       setInput('');
       setLastRequest({ mode, customText, userLabel });
       setMessages(optimistic);
@@ -193,7 +196,9 @@ export const TapRevealNcertAiPanel: React.FC<TapRevealNcertAiPanelProps> = ({
 
       const controller = new AbortController();
       abortRef.current = controller;
+      let timedOut = false;
       const timeoutId = window.setTimeout(() => {
+        timedOut = true;
         controller.abort();
       }, 24000);
 
@@ -237,6 +242,8 @@ export const TapRevealNcertAiPanel: React.FC<TapRevealNcertAiPanelProps> = ({
           },
         );
 
+        if (abortRef.current !== controller) return;
+
         if (onRecordApiUsage && result.data.usage) {
           const u = result.data.usage;
           onRecordApiUsage({
@@ -257,6 +264,9 @@ export const TapRevealNcertAiPanel: React.FC<TapRevealNcertAiPanelProps> = ({
         }
 
         if (!result.ok || !result.data.answer) {
+          if (result.sessionExpired) {
+            setSessionExpired(true);
+          }
           throw new Error(
             result.data.error ||
               'Could not fetch NCERT exact lines right now. Please try again.',
@@ -272,8 +282,14 @@ export const TapRevealNcertAiPanel: React.FC<TapRevealNcertAiPanelProps> = ({
         setMessages(updated);
         saveThread(threadKey, updated);
       } catch (err) {
-        if ((err as Error)?.name === 'AbortError') {
-          setErrorMsg('Request timed out. Tap Retry to fetch the exact NCERT lines.');
+        if (abortRef.current !== controller) return;
+        const isAbort =
+          (err instanceof DOMException && err.name === 'AbortError') ||
+          (err as Error)?.name === 'AbortError';
+        if (isAbort) {
+          if (timedOut) {
+            setErrorMsg('Request timed out. Tap Retry to fetch the exact NCERT lines.');
+          }
         } else {
           setErrorMsg(
             err instanceof Error
@@ -283,8 +299,10 @@ export const TapRevealNcertAiPanel: React.FC<TapRevealNcertAiPanelProps> = ({
         }
       } finally {
         window.clearTimeout(timeoutId);
-        abortRef.current = null;
-        setLoading(false);
+        if (abortRef.current === controller) {
+          abortRef.current = null;
+          setLoading(false);
+        }
       }
     },
     [card, focusNum, loading, messages, onRecordApiUsage, threadKey, topicLabel],
@@ -467,23 +485,36 @@ export const TapRevealNcertAiPanel: React.FC<TapRevealNcertAiPanelProps> = ({
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span className="break-words">{errorMsg}</span>
                 </div>
-                {lastRequest && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      void sendRequest(
-                        lastRequest.mode,
-                        lastRequest.userLabel,
-                        lastRequest.customText,
-                        true,
-                      )
-                    }
-                    className="px-2.5 py-1 rounded-md border border-rose-500/40 bg-white dark:bg-zinc-900 text-rose-700 dark:text-rose-300 font-medium hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors flex items-center gap-1 shrink-0 cursor-pointer"
-                  >
-                    <RefreshCw className="w-3 h-3" />
-                    <span>Retry</span>
-                  </button>
-                )}
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {sessionExpired && (
+                    <button
+                      type="button"
+                      onClick={() => window.location.reload()}
+                      className="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer shrink-0"
+                    >
+                      <RefreshCw className="w-3 h-3" />
+                      <span>Reload App</span>
+                    </button>
+                  )}
+                  {lastRequest && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSessionExpired(false);
+                        void sendRequest(
+                          lastRequest.mode,
+                          lastRequest.userLabel,
+                          lastRequest.customText,
+                          true,
+                        );
+                      }}
+                      className="px-2.5 py-1 rounded-md border border-rose-500/40 bg-white dark:bg-zinc-900 text-rose-700 dark:text-rose-300 font-medium hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors flex items-center gap-1 shrink-0 cursor-pointer"
+                    >
+                      <RefreshCw className="w-3 h-3" />
+                      <span>Retry</span>
+                    </button>
+                  )}
+                </div>
               </div>
             )}
 

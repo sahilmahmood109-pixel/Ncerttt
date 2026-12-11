@@ -46,11 +46,15 @@ export function buildBioVoiceCacheKey(
   return `${chapterId}::p${pageNumber}::${voiceName}`;
 }
 
+let cachedVoiceDbPromise: Promise<IDBDatabase | null> | null = null;
+
 function openVoiceDb(): Promise<IDBDatabase | null> {
   if (typeof window === 'undefined' || !('indexedDB' in window)) {
     return Promise.resolve(null);
   }
-  return new Promise((resolve) => {
+  if (cachedVoiceDbPromise) return cachedVoiceDbPromise;
+
+  cachedVoiceDbPromise = new Promise((resolve) => {
     try {
       const request = window.indexedDB.open(DB_NAME, DB_VERSION);
       request.onupgradeneeded = () => {
@@ -60,12 +64,27 @@ function openVoiceDb(): Promise<IDBDatabase | null> {
           store.createIndex('updatedAt', 'updatedAt', { unique: false });
         }
       };
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => resolve(null);
+      request.onsuccess = () => {
+        const db = request.result;
+        db.onversionchange = () => {
+          db.close();
+          cachedVoiceDbPromise = null;
+        };
+        db.onclose = () => {
+          cachedVoiceDbPromise = null;
+        };
+        resolve(db);
+      };
+      request.onerror = () => {
+        cachedVoiceDbPromise = null;
+        resolve(null);
+      };
     } catch {
+      cachedVoiceDbPromise = null;
       resolve(null);
     }
   });
+  return cachedVoiceDbPromise;
 }
 
 export async function getCachedBioPageVoice(

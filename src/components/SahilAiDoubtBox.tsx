@@ -15,9 +15,11 @@ import { CHAPTER_BY_ID } from '../data';
 import { AiMistakeSubjectScope, Question, SUBJECT_LABELS } from '../types/ncert';
 import {
   NATIVE_AUTH_PROXY_HINT,
+  buildHtmlProxyErrorMessage,
+  fetchApiPost,
   isNativeApp,
+  looksLikeHtmlResponse,
   postApiJson,
-  resolveApiUrl,
 } from '../utils/apiUrl';
 import { RecordAiUsageLogInput } from '../utils/cloudSync';
 import { MOTION_EASE, SahilThinkingIndicator } from './MotionPrimitives';
@@ -108,6 +110,7 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
   const [loading, setLoading] = useState(false);
   const [waitingFirstToken, setWaitingFirstToken] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [sessionExpired, setSessionExpired] = useState(false);
   const [lastDoubtAsked, setLastDoubtAsked] = useState<string>('');
 
   const threadEndRef = useRef<HTMLDivElement | null>(null);
@@ -127,6 +130,7 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
     setLoading(false);
     setWaitingFirstToken(false);
     setErrorMsg(null);
+    setSessionExpired(false);
     setLastDoubtAsked('');
   }, [question.id]);
 
@@ -187,19 +191,25 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
     const optimisticMessages = [...baseMessages, userMsg];
     setMessages(optimisticMessages);
     saveThreadToCache(question.id, optimisticMessages);
+    setSessionExpired(false);
     setLoading(true);
     setWaitingFirstToken(true);
 
     const chapter = CHAPTER_BY_ID[question.chapterId];
     const subjectRaw = chapter?.subject ?? 'zoology';
     const safeScope: AiMistakeSubjectScope =
-      subjectRaw === 'zoology' || subjectRaw === 'botany' || subjectRaw === 'chemistry'
+      subjectRaw === 'zoology' ||
+      subjectRaw === 'botany' ||
+      subjectRaw === 'chemistry' ||
+      subjectRaw === 'physics'
         ? subjectRaw
         : 'all';
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
+    let timedOut = false;
     const timeoutId = window.setTimeout(() => {
+      timedOut = true;
       controller.abort();
     }, 22000);
 
@@ -261,9 +271,13 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
           timeoutMs: 22000,
         });
 
+        if (abortControllerRef.current !== controller) return;
         recordUsageHelper(nativeResult.data.usage, nativeResult.status, nativeResult.ok);
 
         if (!nativeResult.ok || !nativeResult.data.answer) {
+          if (nativeResult.sessionExpired) {
+            setSessionExpired(true);
+          }
           throw new Error(
             nativeResult.data.error ||
               'Sahil AI could not answer right now. Please try again.'
@@ -283,24 +297,26 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
         return;
       }
 
-      const targetUrl = resolveApiUrl('/api/sahil-ai/ask');
-      const response = await fetch(targetUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: /^https?:\/\//i.test(targetUrl) ? 'omit' : 'same-origin',
+      const fetched = await fetchApiPost('/api/sahil-ai/ask', requestBody, {
         signal: controller.signal,
-        body: JSON.stringify(requestBody),
+        accept: 'text/event-stream, application/json',
       });
 
-      const contentType = (response.headers.get('content-type') || '').toLowerCase();
+      if (abortControllerRef.current !== controller) return;
 
-      if (contentType.includes('text/html') || response.redirected) {
-        throw new Error(
-          'Your session expired or the AI endpoint redirected. Please reload the app and try again.'
-        );
+      if (fetched.isHtml) {
+        const hint = buildHtmlProxyErrorMessage({
+          usedUrl: fetched.usedUrl,
+          isSpaFallback: fetched.isSpaFallback,
+        });
+        setSessionExpired(hint.sessionExpired);
+        throw new Error(hint.message);
       }
 
-      // Handle SSE streaming response
+      const response = fetched.response;
+      const contentType = (response.headers.get('content-type') || '').toLowerCase();
+
+      // Handle SSE streaming response (even if intermediate proxy redirected cleanly)
       if (response.ok && contentType.includes('text/event-stream') && response.body) {
         const reader = response.body.getReader();
         const decoder = new TextDecoder();
@@ -396,12 +412,27 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
         return;
       }
 
-      // Fallback: Non-streaming JSON response (or HTTP error JSON)
-      const data = (await response.json().catch(() => ({}))) as {
+      // Fallback: Non-streaming JSON response (or HTTP error JSON) — single body read
+      const rawText = await response.text().catch(() => '');
+      if (looksLikeHtmlResponse(rawText)) {
+        const hint = buildHtmlProxyErrorMessage({
+          usedUrl: fetched.usedUrl,
+          isSpaFallback: rawText.toLowerCase().includes('know your ncert'),
+        });
+        setSessionExpired(hint.sessionExpired);
+        throw new Error(hint.message);
+      }
+
+      let data: {
         answer?: string;
         error?: string;
         usage?: SahilUsagePayload;
-      };
+      } = {};
+      try {
+        data = rawText ? (JSON.parse(rawText) as typeof data) : {};
+      } catch {
+        data = {};
+      }
 
       recordUsageHelper(data.usage, response.status, response.ok);
 
@@ -411,6 +442,7 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
         );
       }
 
+      if (abortControllerRef.current !== controller) return;
       const aiMsg: SahilChatMessage = {
         id: aiMsgId,
         role: 'model',
@@ -422,6 +454,7 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
       setMessages(updated);
       saveThreadToCache(question.id, updated);
     } catch (err) {
+      if (abortControllerRef.current !== controller) return;
       const isAbort =
         err instanceof DOMException && err.name === 'AbortError'
           ? true
@@ -441,7 +474,9 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
         setMessages(partialSaved);
         saveThreadToCache(question.id, partialSaved);
       } else if (isAbort) {
-        setErrorMsg('Sahil AI took too long or was stopped. Tap Retry for an instant answer.');
+        if (timedOut) {
+          setErrorMsg('Sahil AI took too long. Tap Retry for an instant answer.');
+        }
       } else {
         const rawMessage = err instanceof Error ? err.message : '';
         if (/failed to fetch|networkerror|load failed/i.test(rawMessage) && isNativeApp()) {
@@ -456,9 +491,9 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
       window.clearTimeout(timeoutId);
       if (abortControllerRef.current === controller) {
         abortControllerRef.current = null;
+        setWaitingFirstToken(false);
+        setLoading(false);
       }
-      setWaitingFirstToken(false);
-      setLoading(false);
     }
   };
 
@@ -472,6 +507,7 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
     setMessages([]);
     questionThreadCache.delete(question.id);
     setErrorMsg(null);
+    setSessionExpired(false);
     setLastDoubtAsked('');
   };
 
@@ -614,23 +650,38 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
                 </div>
               )}
 
-              {/* Error Banner with Instant Retry */}
+              {/* Error Banner with Instant Retry & Session Reload */}
               {errorMsg && (
                 <div className="p-2.5 rounded-lg border border-red-500/30 bg-red-500/10 text-xs text-red-700 dark:text-red-300 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-start gap-2 min-w-0 flex-1">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{errorMsg}</span>
                   </div>
-                  {lastDoubtAsked && !loading && (
-                    <button
-                      type="button"
-                      onClick={() => void askSahilAi(lastDoubtAsked, true)}
-                      className="px-2.5 py-1 rounded-md bg-red-600/15 hover:bg-red-600/25 border border-red-500/30 text-red-800 dark:text-red-200 text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer shrink-0"
-                    >
-                      <RefreshCw className="w-3 h-3" />
-                      <span>Retry</span>
-                    </button>
-                  )}
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {sessionExpired && (
+                      <button
+                        type="button"
+                        onClick={() => window.location.reload()}
+                        className="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer shrink-0"
+                      >
+                        <RefreshCw className="w-3 h-3" />
+                        <span>Reload App</span>
+                      </button>
+                    )}
+                    {lastDoubtAsked && !loading && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSessionExpired(false);
+                          void askSahilAi(lastDoubtAsked, true);
+                        }}
+                        className="px-2.5 py-1 rounded-md bg-red-600/15 hover:bg-red-600/25 border border-red-500/30 text-red-800 dark:text-red-200 text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer shrink-0"
+                      >
+                        <RefreshCw className="w-3 h-3" />
+                        <span>Retry</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
 

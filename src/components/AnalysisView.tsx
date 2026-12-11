@@ -5,17 +5,26 @@ import {
   ArrowRight,
   BarChart3,
   BookOpen,
+  Clock,
   NotebookPen,
   Play,
   TrendingUp,
+  Trophy,
 } from 'lucide-react';
 import { CHAPTERS } from '../data';
 import {
+  SUBJECT_ACCENTS,
   SUBJECT_LABELS,
   SectionType,
+  SubjectId,
   UserProgressState,
 } from '../types/ncert';
 import { formatShortDate } from '../utils/storage';
+import {
+  NEET_TARGET_SEC_PER_QUESTION,
+  loadSpeedAnalytics,
+  predictNeetRankBand,
+} from '../utils/speedAnalytics';
 import { MasteryBadges } from './MasteryBadges';
 import { PerformanceTrendChart, TrendPoint } from './PerformanceTrendChart';
 import { StudyGoalAndHeatmap } from './StudyGoalAndHeatmap';
@@ -184,6 +193,49 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
         });
     }, [progress.dailyActivity, progress.sessions, trendMode]);
 
+    const speedRows = useMemo(() => {
+      const raw = loadSpeedAnalytics();
+      const subjects: SubjectId[] = ['zoology', 'botany', 'chemistry', 'physics'];
+      return subjects.map((subj) => {
+        const entry = raw[subj];
+        const avgSec = entry.count > 0 ? Math.round(entry.totalSec / entry.count) : null;
+        const targetSec = NEET_TARGET_SEC_PER_QUESTION[subj];
+        return {
+          subject: subj,
+          label: SUBJECT_LABELS[subj],
+          accent: SUBJECT_ACCENTS[subj],
+          count: entry.count,
+          avgSec,
+          targetSec,
+          withinPace: avgSec !== null ? avgSec <= targetSec : null,
+        };
+      });
+    }, [progress.attempts]);
+
+    const rankProjection = useMemo(() => {
+      // Blend recent timed mock sessions (when available) with overall PCB accuracy
+      const recentTests = progress.sessions.filter((s) => s.mode === 'test' && s.attempted >= 10);
+      let estimatedAccuracy = badgeStats.accuracy;
+      let basis = 'overall NCERT accuracy';
+      if (recentTests.length > 0) {
+        const lastThree = recentTests.slice(-3);
+        const avgTestAcc = Math.round(
+          lastThree.reduce((acc, s) => acc + s.accuracy, 0) / lastThree.length
+        );
+        estimatedAccuracy = Math.round(avgTestAcc * 0.65 + badgeStats.accuracy * 0.35);
+        basis = `${lastThree.length} recent timed mock${lastThree.length > 1 ? 's' : ''} + overall accuracy`;
+      }
+      const projectedScore =
+        badgeStats.totalAttempted >= 5
+          ? Math.max(0, Math.min(720, Math.round((estimatedAccuracy / 100) * 720)))
+          : 0;
+      return {
+        hasData: badgeStats.totalAttempted >= 5,
+        basis,
+        prediction: predictNeetRankBand(projectedScore),
+      };
+    }, [badgeStats.accuracy, badgeStats.totalAttempted, progress.sessions]);
+
     return (
       <div className="space-y-8">
         {/* Header */}
@@ -208,6 +260,130 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
               <span>Drill {activeMistakesCount} Active Mistakes</span>
             </button>
           )}
+        </div>
+
+        {/* 0. NEET Score-to-Rank Predictor & Subject Speed Analytics */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {/* NEET Score-to-Rank Predictor */}
+          <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] flex flex-col justify-between gap-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-600 dark:text-emerald-400">
+                  <Trophy className="w-3.5 h-3.5" />
+                  <span>NEET SCORE-TO-RANK PREDICTOR</span>
+                </div>
+                <h2 className="mt-1 text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                  Projected All-India Standing
+                </h2>
+              </div>
+              {rankProjection.hasData && (
+                <span className="px-2.5 py-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-300">
+                  {rankProjection.prediction.percentileBand}
+                </span>
+              )}
+            </div>
+
+            {rankProjection.hasData ? (
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-3">
+                  <div>
+                    <p className="text-3xl sm:text-4xl font-semibold font-mono tabular-nums tracking-tight text-zinc-900 dark:text-zinc-50">
+                      {rankProjection.prediction.projectedScore}
+                      <span className="text-base font-normal text-zinc-400 dark:text-zinc-500">
+                        {' '}
+                        / 720
+                      </span>
+                    </p>
+                    <p className="mt-1 text-xs font-mono text-emerald-600 dark:text-emerald-400 font-medium">
+                      Est. {rankProjection.prediction.rankBand}
+                    </p>
+                  </div>
+                  <div className="text-left sm:text-right">
+                    <p className="text-xs font-medium text-zinc-800 dark:text-zinc-200">
+                      {rankProjection.prediction.collegeTier}
+                    </p>
+                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                      Based on {rankProjection.basis}
+                    </p>
+                  </div>
+                </div>
+                <div className="h-2 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-amber-500 via-emerald-500 to-emerald-400 transition-all duration-500"
+                    style={{
+                      width: `${Math.min(
+                        100,
+                        Math.round((rankProjection.prediction.projectedScore / 720) * 100)
+                      )}%`,
+                    }}
+                  />
+                </div>
+              </div>
+            ) : (
+              <div className="p-4 rounded-xl border border-zinc-200/70 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#17171B] text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                Attempt at least <strong className="text-zinc-800 dark:text-zinc-200">5 NCERT questions</strong> to unlock your live NEET /720 projected score, percentile, and All-India Rank band.
+              </div>
+            )}
+          </div>
+
+          {/* Per-Question Subject Speed Analytics */}
+          <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono text-sky-600 dark:text-sky-400">
+                <Clock className="w-3.5 h-3.5" />
+                <span>EXAM SPEED ANALYTICS</span>
+              </div>
+              <h2 className="mt-1 text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                Avg Seconds / Question vs NEET Pace
+              </h2>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                Target pace: Bio ≤ 30s · Chem ≤ 50s · Physics ≤ 75s
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              {speedRows.map((row) => {
+                const ratio =
+                  row.avgSec !== null
+                    ? Math.min(100, Math.round((row.avgSec / (row.targetSec * 1.5)) * 100))
+                    : 0;
+                return (
+                  <div key={row.subject} className="space-y-1.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="inline-flex items-center gap-1.5 font-medium text-zinc-800 dark:text-zinc-200">
+                        <span className={`w-2 h-2 rounded-full ${row.accent.dot}`} />
+                        <span>{row.label}</span>
+                      </span>
+                      <span className="font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                        {row.avgSec !== null ? (
+                          <>
+                            <strong
+                              className={
+                                row.withinPace
+                                  ? 'text-emerald-600 dark:text-emerald-400'
+                                  : 'text-amber-600 dark:text-amber-400'
+                              }
+                            >
+                              {row.avgSec}s/Q
+                            </strong>{' '}
+                            <span>(target ≤ {row.targetSec}s · {row.count} Qs)</span>
+                          </>
+                        ) : (
+                          <span>No timing data yet · target ≤ {row.targetSec}s</span>
+                        )}
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${row.accent.bar}`}
+                        style={{ width: `${row.avgSec !== null ? Math.max(8, ratio) : 0}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         {/* 1. Weak-Topic Priority Radar */}

@@ -2,7 +2,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Circle,
+  Copy,
   Download,
   Eraser,
   Grid3X3,
@@ -11,6 +14,7 @@ import {
   Minimize2,
   Minus,
   PenTool,
+  Plus,
   Redo2,
   Save,
   Square,
@@ -21,9 +25,20 @@ import {
 import {
   QuestionWhiteboard,
   WhiteboardBackground,
+  WhiteboardPage,
   WhiteboardStroke,
   WhiteboardTool,
 } from '../types/ncert';
+import {
+  buildQuestionWhiteboard,
+  countWhiteboardPages,
+  countWhiteboardStrokes,
+  createBlankWhiteboardPage,
+  createWhiteboardPageId,
+  getPreviewWhiteboardPage,
+  getWhiteboardPages,
+  hasWhiteboardContent,
+} from '../utils/whiteboardPages';
 
 const PEN_COLORS: { hex: string; label: string }[] = [
   { hex: '#18181B', label: 'Ink (Black / White on Dark)' },
@@ -71,6 +86,26 @@ const TOOLS: { id: WhiteboardTool; label: string; icon: React.ReactNode }[] = [
 
 const MAX_HISTORY = 40;
 const BASE_WIDTH_REF = 800;
+
+interface PageMetaSummary {
+  id: string;
+  strokeCount: number;
+}
+
+function summarizePages(pages: WhiteboardPage[]): PageMetaSummary[] {
+  return pages.map((p) => ({
+    id: p.id,
+    strokeCount: p.strokes.length,
+  }));
+}
+
+function sumPageStrokes(pages: WhiteboardPage[]): number {
+  let total = 0;
+  for (const p of pages) {
+    total += p.strokes.length;
+  }
+  return total;
+}
 
 function resolveStrokeColor(stroke: WhiteboardStroke, bg: WhiteboardBackground): string {
   if (bg === 'dark' && stroke.color.toLowerCase() === '#18181b') {
@@ -292,15 +327,21 @@ export interface WhiteboardPreviewProps {
 }
 
 /**
- * Lightweight, zero-overhead read-only thumbnail preview of a saved QuestionWhiteboard.
+ * Lightweight, zero-overhead read-only thumbnail preview of a saved QuestionWhiteboard
+ * (shows the first non-empty page and indicates total page count when multi-page).
  */
 export const WhiteboardPreview: React.FC<WhiteboardPreviewProps> = React.memo(
   ({ whiteboard, className = '', height = 160 }) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
+    const pageCount = countWhiteboardPages(whiteboard);
 
     useEffect(() => {
       const canvas = canvasRef.current;
       if (!canvas) return;
+      const previewPage = getPreviewWhiteboardPage(whiteboard);
+      const previewBg = previewPage?.bg ?? whiteboard.bg ?? 'plain';
+      const previewStrokes = previewPage?.strokes ?? whiteboard.strokes ?? [];
+
       const rect = canvas.getBoundingClientRect();
       const cssW = Math.max(240, Math.round(rect.width || 480));
       const cssH = Math.max(100, Math.round(rect.height || height));
@@ -318,23 +359,30 @@ export const WhiteboardPreview: React.FC<WhiteboardPreviewProps> = React.memo(
       const inkCtx = ink.getContext('2d');
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawWhiteboardBackground(ctx, cssW, cssH, whiteboard.bg);
+      drawWhiteboardBackground(ctx, cssW, cssH, previewBg);
 
       if (inkCtx) {
         inkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        for (const stroke of whiteboard.strokes) {
-          renderStrokeOnCtx(inkCtx, stroke, cssW, cssH, whiteboard.bg);
+        for (const stroke of previewStrokes) {
+          renderStrokeOnCtx(inkCtx, stroke, cssW, cssH, previewBg);
         }
         ctx.drawImage(ink, 0, 0, cssW, cssH);
       }
     }, [whiteboard, height]);
 
     return (
-      <canvas
-        ref={canvasRef}
-        style={{ height }}
-        className={`w-full block rounded-lg border border-zinc-200 dark:border-zinc-700/80 ${className}`}
-      />
+      <div className="relative w-full">
+        <canvas
+          ref={canvasRef}
+          style={{ height }}
+          className={`w-full block rounded-lg border border-zinc-200 dark:border-zinc-700/80 ${className}`}
+        />
+        {pageCount > 1 && (
+          <span className="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded bg-zinc-900/80 text-zinc-100 text-[11px] font-mono tabular-nums">
+            {pageCount} pages
+          </span>
+        )}
+      </div>
     );
   },
 );
@@ -358,30 +406,51 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
   defaultFullscreen = false,
   onCloseFullscreen,
 }) => {
+  const initialPagesRef = useRef<WhiteboardPage[]>(
+    getWhiteboardPages(initialWhiteboard, 'grid'),
+  );
+  const initialPageIdx = Math.max(
+    0,
+    Math.min(
+      initialPagesRef.current.length - 1,
+      initialWhiteboard?.activePageIndex ?? 0,
+    ),
+  );
+
   const [tool, setTool] = useState<WhiteboardTool>('pen');
   const [penColor, setPenColor] = useState<string>('#18181B');
   const [highlighterColor, setHighlighterColor] = useState<string>('#FACC15');
   const [strokeSize, setStrokeSize] = useState<number>(3.5);
-  const [bg, setBg] = useState<WhiteboardBackground>(initialWhiteboard?.bg ?? 'grid');
+  const [activePageIndex, setActivePageIndex] = useState<number>(initialPageIdx);
+  const [pagesMeta, setPagesMeta] = useState<PageMetaSummary[]>(() =>
+    summarizePages(initialPagesRef.current),
+  );
+  const [bg, setBg] = useState<WhiteboardBackground>(
+    initialPagesRef.current[initialPageIdx]?.bg ?? 'grid',
+  );
   const [isFullscreen, setIsFullscreen] = useState<boolean>(defaultFullscreen);
   const [canUndo, setCanUndo] = useState<boolean>(false);
   const [canRedo, setCanRedo] = useState<boolean>(false);
   const [strokeCount, setStrokeCount] = useState<number>(
-    initialWhiteboard?.strokes.length ?? 0,
+    initialPagesRef.current[initialPageIdx]?.strokes.length ?? 0,
   );
-  const [saveBadge, setSaveBadge] = useState<'idle' | 'saved' | 'dirty'>(
-    initialWhiteboard && initialWhiteboard.strokes.length > 0 ? 'saved' : 'idle',
+  const [totalStrokeCount, setTotalStrokeCount] = useState<number>(() =>
+    sumPageStrokes(initialPagesRef.current),
+  );
+  const [confirmDeletePage, setConfirmDeletePage] = useState<boolean>(false);
+  const [saveBadge, setSaveBadge] = useState<'idle' | 'saved' | 'dirty'>(() =>
+    hasWhiteboardContent(initialWhiteboard) ? 'saved' : 'idle',
   );
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const inkCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const pageTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  const strokesRef = useRef<WhiteboardStroke[]>(
-    initialWhiteboard?.strokes ? [...initialWhiteboard.strokes] : [],
-  );
-  const undoStackRef = useRef<WhiteboardStroke[][]>([]);
-  const redoStackRef = useRef<WhiteboardStroke[][]>([]);
+  const pagesRef = useRef<WhiteboardPage[]>(initialPagesRef.current);
+  const activePageIndexRef = useRef<number>(initialPageIdx);
+  const undoStacksRef = useRef<Record<string, WhiteboardStroke[][]>>({});
+  const redoStacksRef = useRef<Record<string, WhiteboardStroke[][]>>({});
   const bgRef = useRef<WhiteboardBackground>(bg);
   bgRef.current = bg;
 
@@ -408,7 +477,27 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
   const onSaveRef = useRef(onSave);
   onSaveRef.current = onSave;
   const questionIdRef = useRef(questionId);
-  questionIdRef.current = questionId;
+
+  const getActivePage = useCallback((): WhiteboardPage => {
+    const pages = pagesRef.current;
+    const idx = Math.max(0, Math.min(pages.length - 1, activePageIndexRef.current));
+    return pages[idx];
+  }, []);
+
+  const syncPageStateFromRefs = useCallback(() => {
+    const pages = pagesRef.current;
+    const idx = Math.max(0, Math.min(pages.length - 1, activePageIndexRef.current));
+    activePageIndexRef.current = idx;
+    const current = pages[idx];
+    bgRef.current = current.bg;
+    setActivePageIndex(idx);
+    setBg(current.bg);
+    setPagesMeta(summarizePages(pages));
+    setStrokeCount(current.strokes.length);
+    setTotalStrokeCount(sumPageStrokes(pages));
+    setCanUndo((undoStacksRef.current[current.id]?.length ?? 0) > 0);
+    setCanRedo((redoStacksRef.current[current.id]?.length ?? 0) > 0);
+  }, []);
 
   const ensureInkCanvas = useCallback((physW: number, physH: number) => {
     if (!inkCanvasRef.current) {
@@ -458,16 +547,17 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
     const { w, h, dpr } = canvasSizeRef.current;
     const ink = ensureInkCanvas(canvas.width, canvas.height);
     const inkCtx = ink.getContext('2d');
+    const current = getActivePage();
     if (inkCtx) {
       inkCtx.setTransform(1, 0, 0, 1, 0, 0);
       inkCtx.clearRect(0, 0, ink.width, ink.height);
       inkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      for (const stroke of strokesRef.current) {
-        renderStrokeOnCtx(inkCtx, stroke, w, h, bgRef.current);
+      for (const stroke of current.strokes) {
+        renderStrokeOnCtx(inkCtx, stroke, w, h, current.bg);
       }
     }
     compositeVisible();
-  }, [compositeVisible, ensureInkCanvas]);
+  }, [compositeVisible, ensureInkCanvas, getActivePage]);
 
   const resizeCanvasToContainer = useCallback(() => {
     const container = containerRef.current;
@@ -503,16 +593,15 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
       autoSaveTimerRef.current = null;
     }
     dirtyRef.current = false;
-    const currentStrokes = strokesRef.current;
-    if (currentStrokes.length === 0) {
+    const payload = buildQuestionWhiteboard(
+      pagesRef.current,
+      activePageIndexRef.current,
+    );
+    if (!payload) {
       onSaveRef.current(questionIdRef.current, null);
       setSaveBadge('idle');
     } else {
-      onSaveRef.current(questionIdRef.current, {
-        bg: bgRef.current,
-        strokes: currentStrokes.map((s) => ({ ...s, pts: [...s.pts] })),
-        updatedAt: new Date().toISOString(),
-      });
+      onSaveRef.current(questionIdRef.current, payload);
       if (showSavedBadge) setSaveBadge('saved');
     }
   }, []);
@@ -531,26 +620,59 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
 
   // Reset board cleanly when navigating to a different question
   useEffect(() => {
-    if (dirtyRef.current) {
+    if (questionIdRef.current !== questionId && dirtyRef.current) {
+      // Flush pending strokes under the PREVIOUS questionId before switching!
       persistNow(false);
     }
-    const nextStrokes = initialWhiteboard?.strokes ? [...initialWhiteboard.strokes] : [];
-    const nextBg: WhiteboardBackground = initialWhiteboard?.bg ?? 'grid';
-    strokesRef.current = nextStrokes;
-    bgRef.current = nextBg;
-    undoStackRef.current = [];
-    redoStackRef.current = [];
+    questionIdRef.current = questionId;
+    const nextPages = getWhiteboardPages(initialWhiteboard, 'grid');
+    const nextIdx = Math.max(
+      0,
+      Math.min(nextPages.length - 1, initialWhiteboard?.activePageIndex ?? 0),
+    );
+    pagesRef.current = nextPages;
+    activePageIndexRef.current = nextIdx;
+    undoStacksRef.current = {};
+    redoStacksRef.current = {};
     activeStrokeRef.current = null;
     activePointerIdRef.current = null;
     dirtyRef.current = false;
-    setBg(nextBg);
-    setCanUndo(false);
-    setCanRedo(false);
-    setStrokeCount(nextStrokes.length);
-    setSaveBadge(nextStrokes.length > 0 ? 'saved' : 'idle');
+    setConfirmDeletePage(false);
+    syncPageStateFromRefs();
+    setSaveBadge(hasWhiteboardContent(initialWhiteboard) ? 'saved' : 'idle');
     rebuildInkAndComposite();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [questionId]);
+
+  // Hydrate asynchronously if cloud sync loads a saved whiteboard while board is still untouched/blank
+  useEffect(() => {
+    if (dirtyRef.current) return;
+    if (sumPageStrokes(pagesRef.current) > 0) return;
+    if (!hasWhiteboardContent(initialWhiteboard)) return;
+    const hydratedPages = getWhiteboardPages(initialWhiteboard, 'grid');
+    const hydratedIdx = Math.max(
+      0,
+      Math.min(hydratedPages.length - 1, initialWhiteboard?.activePageIndex ?? 0),
+    );
+    pagesRef.current = hydratedPages;
+    activePageIndexRef.current = hydratedIdx;
+    undoStacksRef.current = {};
+    redoStacksRef.current = {};
+    setConfirmDeletePage(false);
+    syncPageStateFromRefs();
+    setSaveBadge('saved');
+    rebuildInkAndComposite();
+  }, [initialWhiteboard, rebuildInkAndComposite, syncPageStateFromRefs]);
+
+  // Keep active page tab visible in scrollable page bar when many pages exist
+  useEffect(() => {
+    const activePage = pagesMeta[activePageIndex];
+    if (!activePage) return;
+    const btn = pageTabRefs.current[activePage.id];
+    if (btn && typeof btn.scrollIntoView === 'function') {
+      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }, [activePageIndex, pagesMeta]);
 
   // Flush unsaved changes & cleanup RAF on unmount
   useEffect(() => {
@@ -562,17 +684,11 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
         window.clearTimeout(autoSaveTimerRef.current);
       }
       if (dirtyRef.current) {
-        const currentStrokes = strokesRef.current;
-        onSaveRef.current(
-          questionIdRef.current,
-          currentStrokes.length > 0
-            ? {
-                bg: bgRef.current,
-                strokes: currentStrokes.map((s) => ({ ...s, pts: [...s.pts] })),
-                updatedAt: new Date().toISOString(),
-              }
-            : null,
+        const payload = buildQuestionWhiteboard(
+          pagesRef.current,
+          activePageIndexRef.current,
         );
+        onSaveRef.current(questionIdRef.current, payload);
       }
     };
   }, []);
@@ -604,61 +720,159 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
     };
   }, [isFullscreen]);
 
-  const pushUndoSnapshot = useCallback(() => {
-    undoStackRef.current.push(strokesRef.current.map((s) => ({ ...s, pts: [...s.pts] })));
-    if (undoStackRef.current.length > MAX_HISTORY) {
-      undoStackRef.current.shift();
-    }
-    redoStackRef.current = [];
-    setCanUndo(true);
-    setCanRedo(false);
-  }, []);
-
-  const handleUndo = useCallback(() => {
-    if (undoStackRef.current.length === 0) return;
-    redoStackRef.current.push(strokesRef.current.map((s) => ({ ...s, pts: [...s.pts] })));
-    const prev = undoStackRef.current.pop() ?? [];
-    strokesRef.current = prev;
-    setCanUndo(undoStackRef.current.length > 0);
-    setCanRedo(true);
-    setStrokeCount(prev.length);
-    rebuildInkAndComposite();
-    scheduleAutoSave();
-  }, [rebuildInkAndComposite, scheduleAutoSave]);
-
-  const handleRedo = useCallback(() => {
-    if (redoStackRef.current.length === 0) return;
-    undoStackRef.current.push(strokesRef.current.map((s) => ({ ...s, pts: [...s.pts] })));
-    const next = redoStackRef.current.pop() ?? [];
-    strokesRef.current = next;
-    setCanUndo(true);
-    setCanRedo(redoStackRef.current.length > 0);
-    setStrokeCount(next.length);
-    rebuildInkAndComposite();
-    scheduleAutoSave();
-  }, [rebuildInkAndComposite, scheduleAutoSave]);
-
-  const handleClearBoard = useCallback(() => {
-    if (strokesRef.current.length === 0) return;
-    pushUndoSnapshot();
-    strokesRef.current = [];
-    setStrokeCount(0);
-    rebuildInkAndComposite();
-    scheduleAutoSave();
-  }, [pushUndoSnapshot, rebuildInkAndComposite, scheduleAutoSave]);
-
-  const handleBackgroundChange = useCallback(
-    (nextBg: WhiteboardBackground) => {
-      setBg(nextBg);
-      bgRef.current = nextBg;
-      if (strokesRef.current.length > 0) {
+  const switchToPage = useCallback(
+    (nextIndex: number) => {
+      const pages = pagesRef.current;
+      const clamped = Math.max(0, Math.min(pages.length - 1, nextIndex));
+      if (clamped === activePageIndexRef.current) return;
+      activePointerIdRef.current = null;
+      activeStrokeRef.current = null;
+      lastCssPtRef.current = null;
+      activePageIndexRef.current = clamped;
+      setConfirmDeletePage(false);
+      syncPageStateFromRefs();
+      rebuildInkAndComposite();
+      if (sumPageStrokes(pages) > 0) {
         scheduleAutoSave();
       }
     },
-    [scheduleAutoSave],
+    [rebuildInkAndComposite, scheduleAutoSave, syncPageStateFromRefs],
   );
 
-  // Keyboard shortcuts for Undo / Redo / Escape fullscreen
+  const handleAddPage = useCallback(() => {
+    const newPage = createBlankWhiteboardPage(bgRef.current);
+    const nextPages = [...pagesRef.current, newPage];
+    pagesRef.current = nextPages;
+    activePointerIdRef.current = null;
+    activeStrokeRef.current = null;
+    lastCssPtRef.current = null;
+    activePageIndexRef.current = nextPages.length - 1;
+    setConfirmDeletePage(false);
+    syncPageStateFromRefs();
+    rebuildInkAndComposite();
+    if (sumPageStrokes(nextPages) > 0) {
+      scheduleAutoSave();
+    }
+  }, [rebuildInkAndComposite, scheduleAutoSave, syncPageStateFromRefs]);
+
+  const handleDuplicatePage = useCallback(() => {
+    const current = getActivePage();
+    const insertAt = activePageIndexRef.current + 1;
+    const duplicated: WhiteboardPage = {
+      id: createWhiteboardPageId(),
+      bg: current.bg,
+      strokes: current.strokes.map((s) => ({ ...s, pts: [...s.pts] })),
+    };
+    const nextPages = [...pagesRef.current];
+    nextPages.splice(insertAt, 0, duplicated);
+    pagesRef.current = nextPages;
+    activePointerIdRef.current = null;
+    activeStrokeRef.current = null;
+    lastCssPtRef.current = null;
+    activePageIndexRef.current = insertAt;
+    setConfirmDeletePage(false);
+    syncPageStateFromRefs();
+    rebuildInkAndComposite();
+    if (sumPageStrokes(nextPages) > 0) {
+      scheduleAutoSave();
+    }
+  }, [getActivePage, rebuildInkAndComposite, scheduleAutoSave, syncPageStateFromRefs]);
+
+  const handleDeleteCurrentPage = useCallback(
+    (force = false) => {
+      const pages = pagesRef.current;
+      if (pages.length <= 1) return;
+      const idx = activePageIndexRef.current;
+      const target = pages[idx];
+      if (!force && target.strokes.length > 0 && !confirmDeletePage) {
+        setConfirmDeletePage(true);
+        return;
+      }
+
+      const nextPages = pages.filter((_, i) => i !== idx);
+      delete undoStacksRef.current[target.id];
+      delete redoStacksRef.current[target.id];
+      pagesRef.current = nextPages;
+      activePointerIdRef.current = null;
+      activeStrokeRef.current = null;
+      lastCssPtRef.current = null;
+      activePageIndexRef.current = Math.max(0, Math.min(idx, nextPages.length - 1));
+      setConfirmDeletePage(false);
+      syncPageStateFromRefs();
+      rebuildInkAndComposite();
+      scheduleAutoSave();
+    },
+    [confirmDeletePage, rebuildInkAndComposite, scheduleAutoSave, syncPageStateFromRefs],
+  );
+
+  const pushUndoSnapshot = useCallback(() => {
+    const current = getActivePage();
+    const stack = undoStacksRef.current[current.id] ?? [];
+    stack.push(current.strokes.map((s) => ({ ...s, pts: [...s.pts] })));
+    if (stack.length > MAX_HISTORY) {
+      stack.shift();
+    }
+    undoStacksRef.current[current.id] = stack;
+    redoStacksRef.current[current.id] = [];
+    setCanUndo(true);
+    setCanRedo(false);
+  }, [getActivePage]);
+
+  const handleUndo = useCallback(() => {
+    const current = getActivePage();
+    const undoStack = undoStacksRef.current[current.id];
+    if (!undoStack || undoStack.length === 0) return;
+    const redoStack = redoStacksRef.current[current.id] ?? [];
+    redoStack.push(current.strokes.map((s) => ({ ...s, pts: [...s.pts] })));
+    redoStacksRef.current[current.id] = redoStack;
+
+    const prev = undoStack.pop() ?? [];
+    current.strokes = prev;
+    syncPageStateFromRefs();
+    rebuildInkAndComposite();
+    scheduleAutoSave();
+  }, [getActivePage, rebuildInkAndComposite, scheduleAutoSave, syncPageStateFromRefs]);
+
+  const handleRedo = useCallback(() => {
+    const current = getActivePage();
+    const redoStack = redoStacksRef.current[current.id];
+    if (!redoStack || redoStack.length === 0) return;
+    const undoStack = undoStacksRef.current[current.id] ?? [];
+    undoStack.push(current.strokes.map((s) => ({ ...s, pts: [...s.pts] })));
+    undoStacksRef.current[current.id] = undoStack;
+
+    const next = redoStack.pop() ?? [];
+    current.strokes = next;
+    syncPageStateFromRefs();
+    rebuildInkAndComposite();
+    scheduleAutoSave();
+  }, [getActivePage, rebuildInkAndComposite, scheduleAutoSave, syncPageStateFromRefs]);
+
+  const handleClearBoard = useCallback(() => {
+    const current = getActivePage();
+    if (current.strokes.length === 0) return;
+    pushUndoSnapshot();
+    current.strokes = [];
+    setConfirmDeletePage(false);
+    syncPageStateFromRefs();
+    rebuildInkAndComposite();
+    scheduleAutoSave();
+  }, [getActivePage, pushUndoSnapshot, rebuildInkAndComposite, scheduleAutoSave, syncPageStateFromRefs]);
+
+  const handleBackgroundChange = useCallback(
+    (nextBg: WhiteboardBackground) => {
+      const current = getActivePage();
+      current.bg = nextBg;
+      setBg(nextBg);
+      bgRef.current = nextBg;
+      if (sumPageStrokes(pagesRef.current) > 0) {
+        scheduleAutoSave();
+      }
+    },
+    [getActivePage, scheduleAutoSave],
+  );
+
+  // Keyboard shortcuts for Undo / Redo / Page navigation / Escape fullscreen
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
@@ -674,6 +888,16 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
         e.preventDefault();
         handleRedo();
+      } else if (e.key === 'PageUp' || (e.altKey && e.key === 'ArrowLeft')) {
+        if (activePageIndexRef.current > 0) {
+          e.preventDefault();
+          switchToPage(activePageIndexRef.current - 1);
+        }
+      } else if (e.key === 'PageDown' || (e.altKey && e.key === 'ArrowRight')) {
+        if (activePageIndexRef.current < pagesRef.current.length - 1) {
+          e.preventDefault();
+          switchToPage(activePageIndexRef.current + 1);
+        }
       } else if (e.key === 'Escape' && isFullscreen) {
         e.preventDefault();
         persistNow(true);
@@ -683,7 +907,7 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleUndo, handleRedo, isFullscreen, onCloseFullscreen, persistNow]);
+  }, [handleUndo, handleRedo, isFullscreen, onCloseFullscreen, persistNow, switchToPage]);
 
   // Direct zero-lag pointer drawing handlers
   const getLocalCoords = (clientX: number, clientY: number) => {
@@ -746,6 +970,10 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
 
     const pt = getLocalCoords(e.clientX, e.clientY);
     if (!pt) return;
+
+    if (confirmDeletePage) {
+      setConfirmDeletePage(false);
+    }
 
     e.currentTarget.setPointerCapture(e.pointerId);
     activePointerIdRef.current = e.pointerId;
@@ -840,9 +1068,10 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
     activeStrokeRef.current = null;
     if (!stroke || stroke.pts.length < 2) return;
 
+    const current = getActivePage();
     pushUndoSnapshot();
-    strokesRef.current = [...strokesRef.current, stroke];
-    setStrokeCount(strokesRef.current.length);
+    current.strokes = [...current.strokes, stroke];
+    syncPageStateFromRefs();
 
     // Cleanly re-bake Bezier smoothing & highlighter alpha onto the ink layer on commit
     if (stroke.tool === 'highlighter' || stroke.pts.length > 4) {
@@ -854,7 +1083,7 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
         if (inkCtx) {
           const { w, h, dpr } = canvasSizeRef.current;
           inkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          renderStrokeOnCtx(inkCtx, stroke, w, h, bgRef.current);
+          renderStrokeOnCtx(inkCtx, stroke, w, h, current.bg);
         }
       }
       compositeVisible();
@@ -870,7 +1099,8 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
     try {
       const url = canvas.toDataURL('image/png');
       const link = document.createElement('a');
-      link.download = `whiteboard-${questionId}.png`;
+      const pageSuffix = pagesMeta.length > 1 ? `-page-${activePageIndex + 1}` : '';
+      link.download = `whiteboard-${questionId}${pageSuffix}.png`;
       link.href = url;
       link.click();
     } catch {
@@ -880,6 +1110,7 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
 
   const palette = tool === 'highlighter' ? HIGHLIGHTER_COLORS : PEN_COLORS;
   const activeColor = tool === 'highlighter' ? highlighterColor : penColor;
+  const totalPages = pagesMeta.length;
 
   const boardContent = (
     <div
@@ -899,14 +1130,25 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
         {/* Fullscreen Question Reference Strip */}
         {isFullscreen && (
           <div className="px-3.5 py-2 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181D] flex items-center justify-between gap-3 shrink-0">
-            <div className="min-w-0 flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold shrink-0">
+            <div className="min-w-0 flex items-center gap-2.5">
+              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap shrink-0">
                 Whiteboard
               </span>
+              <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">
+                ·
+              </span>
+              <span className="text-xs font-mono tabular-nums text-zinc-600 dark:text-zinc-300 whitespace-nowrap shrink-0">
+                Page {activePageIndex + 1} / {totalPages}
+              </span>
               {questionSummary && (
-                <p className="text-xs text-zinc-700 dark:text-zinc-300 truncate">
-                  {questionSummary}
-                </p>
+                <>
+                  <span className="text-zinc-300 dark:text-zinc-700 hidden sm:inline" aria-hidden="true">
+                    ·
+                  </span>
+                  <p className="text-xs text-zinc-700 dark:text-zinc-300 truncate hidden sm:block">
+                    {questionSummary}
+                  </p>
+                </>
               )}
             </div>
             <button
@@ -916,7 +1158,7 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
                 setIsFullscreen(false);
                 onCloseFullscreen?.();
               }}
-              className="px-2.5 py-1.5 rounded-lg bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950 text-xs font-medium flex items-center gap-1.5 shrink-0 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950 text-xs font-medium flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Check className="w-3.5 h-3.5" />
               <span>Save &amp; Close</span>
@@ -936,7 +1178,7 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
                   type="button"
                   onClick={() => setTool(t.id)}
                   title={t.label}
-                  className={`px-2 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1 cursor-pointer ${
+                  className={`px-2 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950 shadow-xs'
                       : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-zinc-800'
@@ -949,7 +1191,7 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
             })}
           </div>
 
-          {/* History, Clear, Export, Fullscreen & Save */}
+          {/* History, Clear Page, Export, Fullscreen & Save */}
           <div className="flex flex-wrap items-center gap-1">
             <button
               type="button"
@@ -973,7 +1215,7 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
               type="button"
               onClick={handleClearBoard}
               disabled={strokeCount === 0}
-              title="Clear Board (Undoable)"
+              title="Clear Current Page (Undoable)"
               className="p-1.5 rounded-lg text-zinc-600 dark:text-zinc-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -982,7 +1224,7 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
               type="button"
               onClick={handleDownloadPng}
               disabled={strokeCount === 0}
-              title="Download PNG"
+              title={`Download Page ${activePageIndex + 1} PNG`}
               className="p-1.5 rounded-lg text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
@@ -993,7 +1235,7 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
             <button
               type="button"
               onClick={() => persistNow(true)}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
                 saveBadge === 'saved'
                   ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35'
                   : saveBadge === 'dirty'
@@ -1122,7 +1364,7 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
                 key={opt.id}
                 type="button"
                 onClick={() => handleBackgroundChange(opt.id)}
-                className={`px-2 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
+                className={`px-2 py-1 rounded-md text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   bg === opt.id
                     ? 'bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950'
                     : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
@@ -1161,10 +1403,142 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
                     : 'text-zinc-400 bg-white/75'
                 }`}
               >
-                Draw formulas, steps, or diagrams with pen, finger, or mouse · Auto-saves
+                Page {activePageIndex + 1} · Draw formulas, steps, or diagrams · Add unlimited pages below
               </div>
             </div>
           )}
+        </div>
+
+        {/* Unlimited Multi-Page Navigation Bar */}
+        <div className="px-2.5 py-2 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-[#17171C] flex flex-wrap items-center justify-between gap-2 shrink-0">
+          {/* Page Stepper + Scrollable Page Strip + Add Page */}
+          <div className="flex items-center gap-1.5 min-w-0 flex-1">
+            <button
+              type="button"
+              onClick={() => switchToPage(activePageIndex - 1)}
+              disabled={activePageIndex === 0}
+              title="Previous Page (PageUp)"
+              aria-label="Previous page"
+              className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 disabled:opacity-35 disabled:cursor-not-allowed transition-colors shrink-0 cursor-pointer"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+
+            <div
+              className="flex items-center gap-1 overflow-x-auto max-w-[210px] sm:max-w-[360px] md:max-w-[460px] py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              role="tablist"
+              aria-label="Whiteboard pages"
+            >
+              {pagesMeta.map((page, idx) => {
+                const isActive = idx === activePageIndex;
+                const hasInk = page.strokeCount > 0;
+                return (
+                  <button
+                    key={page.id}
+                    ref={(el) => {
+                      pageTabRefs.current[page.id] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => switchToPage(idx)}
+                    title={`Page ${idx + 1}${hasInk ? ` (${page.strokeCount} strokes)` : ' (Blank)'}`}
+                    className={`relative min-w-[28px] h-7 px-2 rounded-md text-xs font-mono tabular-nums font-medium transition-colors whitespace-nowrap shrink-0 flex items-center justify-center cursor-pointer ${
+                      isActive
+                        ? 'bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950 shadow-xs'
+                        : hasInk
+                        ? 'bg-white dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-700'
+                        : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800'
+                    }`}
+                  >
+                    <span>{idx + 1}</span>
+                    {hasInk && !isActive && (
+                      <span
+                        className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-emerald-500"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => switchToPage(activePageIndex + 1)}
+              disabled={activePageIndex >= totalPages - 1}
+              title="Next Page (PageDown)"
+              aria-label="Next page"
+              className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 disabled:opacity-35 disabled:cursor-not-allowed transition-colors shrink-0 cursor-pointer"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleAddPage}
+              title="Add a new blank page (unlimited)"
+              className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>New Page</span>
+            </button>
+          </div>
+
+          {/* Page Readout + Duplicate + Delete Page */}
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
+              Page {activePageIndex + 1} / {totalPages}
+              {totalStrokeCount > 0 && (
+                <>
+                  {' '}· {totalStrokeCount} {totalStrokeCount === 1 ? 'stroke' : 'strokes'}
+                </>
+              )}
+            </span>
+
+            <button
+              type="button"
+              onClick={handleDuplicatePage}
+              title="Duplicate current page"
+              aria-label="Duplicate current page"
+              className="p-1.5 rounded-lg text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            >
+              <Copy className="w-3.5 h-3.5" />
+            </button>
+
+            {totalPages > 1 &&
+              (confirmDeletePage ? (
+                <div className="flex items-center gap-1.5 text-[11px]">
+                  <span className="text-zinc-600 dark:text-zinc-300 whitespace-nowrap">
+                    Delete Pg {activePageIndex + 1}?
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteCurrentPage(true)}
+                    className="px-2 py-1 rounded-md bg-rose-600 hover:bg-rose-500 text-white font-medium whitespace-nowrap cursor-pointer"
+                  >
+                    Delete
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmDeletePage(false)}
+                    className="px-1.5 py-1 rounded-md text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 whitespace-nowrap cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => handleDeleteCurrentPage(false)}
+                  title={`Delete Page ${activePageIndex + 1}`}
+                  aria-label={`Delete page ${activePageIndex + 1}`}
+                  className="p-1.5 rounded-lg text-zinc-600 dark:text-zinc-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              ))}
+          </div>
         </div>
       </div>
     </div>

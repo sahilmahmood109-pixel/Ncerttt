@@ -4,6 +4,7 @@ import {
   Firestore,
   disableNetwork,
   doc,
+  enableNetwork,
   getDocFromServer,
   getFirestore,
   initializeFirestore,
@@ -114,6 +115,16 @@ export function markFirestoreWriteQuotaExhausted(pauseActiveStream = true): void
   if (pauseActiveStream && !networkPausedForQuota) {
     networkPausedForQuota = true;
     void disableNetwork(db).catch(() => undefined);
+  }
+}
+
+export async function ensureFirestoreNetworkEnabled(): Promise<void> {
+  if (!networkPausedForQuota) return;
+  try {
+    await enableNetwork(db);
+    networkPausedForQuota = false;
+  } catch {
+    // ignore
   }
 }
 

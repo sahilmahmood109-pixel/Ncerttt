@@ -4,11 +4,20 @@
  * and safely acts as a web no-op in browsers/PWA without pulling in @capacitor/* or native-run.
  */
 
+interface NativeCapacitorHttpResponse {
+  status: number;
+  data: unknown;
+  headers?: Record<string, string>;
+}
+
 interface NativeCapacitorGlobal {
   isNativePlatform?: () => boolean;
   Plugins?: {
     CapacitorHttp?: {
-      post: (options: Record<string, unknown>) => Promise<{ status: number; data: unknown }>;
+      post: (options: Record<string, unknown>) => Promise<NativeCapacitorHttpResponse>;
+      get?: (options: Record<string, unknown>) => Promise<NativeCapacitorHttpResponse>;
+      delete?: (options: Record<string, unknown>) => Promise<NativeCapacitorHttpResponse>;
+      request?: (options: Record<string, unknown>) => Promise<NativeCapacitorHttpResponse>;
     };
     SocialLogin?: {
       initialize: (options: Record<string, unknown>) => Promise<void>;
@@ -35,6 +44,14 @@ export const Capacitor = {
 };
 
 export const CapacitorHttp = {
+  isAvailable(): boolean {
+    try {
+      const plugin = getNativeGlobal()?.Plugins?.CapacitorHttp;
+      return Boolean(plugin && (typeof plugin.post === 'function' || typeof plugin.request === 'function'));
+    } catch {
+      return false;
+    }
+  },
   async post(options: {
     url: string;
     headers?: Record<string, string>;
@@ -43,10 +60,42 @@ export const CapacitorHttp = {
     readTimeout?: number;
   }): Promise<{ status: number; data: unknown }> {
     const plugin = getNativeGlobal()?.Plugins?.CapacitorHttp;
-    if (!plugin?.post) {
+    if (!plugin) {
       throw new Error('CapacitorHttp native plugin is not available.');
     }
-    return plugin.post(options);
+    if (typeof plugin.post === 'function') {
+      return plugin.post(options);
+    }
+    if (typeof plugin.request === 'function') {
+      return plugin.request({ ...options, method: 'POST' });
+    }
+    throw new Error('CapacitorHttp native plugin is not available.');
+  },
+  async request(options: {
+    method: 'GET' | 'POST' | 'DELETE';
+    url: string;
+    headers?: Record<string, string>;
+    data?: unknown;
+    connectTimeout?: number;
+    readTimeout?: number;
+  }): Promise<{ status: number; data: unknown }> {
+    const plugin = getNativeGlobal()?.Plugins?.CapacitorHttp;
+    if (!plugin) {
+      throw new Error('CapacitorHttp native plugin is not available.');
+    }
+    if (typeof plugin.request === 'function') {
+      return plugin.request(options);
+    }
+    if (options.method === 'GET' && typeof plugin.get === 'function') {
+      return plugin.get(options);
+    }
+    if (options.method === 'DELETE' && typeof plugin.delete === 'function') {
+      return plugin.delete(options);
+    }
+    if (options.method === 'POST' && typeof plugin.post === 'function') {
+      return plugin.post(options);
+    }
+    throw new Error(`CapacitorHttp native ${options.method} is not available.`);
   },
 };
 

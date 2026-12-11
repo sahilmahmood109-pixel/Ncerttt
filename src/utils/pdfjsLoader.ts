@@ -118,3 +118,84 @@ export function loadPdfjs(): Promise<any> {
 
   return cachedPdfjsPromise;
 }
+
+/**
+ * Per ISO 32000-1 (PDF 1.7), the `%PDF-` signature can appear anywhere within
+ * the first 1024 bytes (e.g., files exported by mobile scanners / WhatsApp may
+ * contain leading BOM or whitespace bytes).
+ */
+export function findPdfHeaderOffset(bytes: Uint8Array): number {
+  const limit = Math.min(bytes.length - 5, 1024);
+  for (let i = 0; i <= limit; i++) {
+    if (
+      bytes[i] === 0x25 && // %
+      bytes[i + 1] === 0x50 && // P
+      bytes[i + 2] === 0x44 && // D
+      bytes[i + 3] === 0x46 && // F
+      bytes[i + 4] === 0x2d // -
+    ) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+/**
+ * Validates that a byte buffer contains a real PDF header and returns a fresh
+ * ArrayBuffer-backed copy starting cleanly at `%PDF-` (safe to transfer to a PDF.js worker).
+ */
+export function extractValidPdfBytes(rawBytes: Uint8Array): Uint8Array<ArrayBuffer> | null {
+  if (!rawBytes || rawBytes.byteLength < 5) return null;
+  const offset = findPdfHeaderOffset(rawBytes);
+  if (offset < 0) return null;
+  const sliceLen = rawBytes.byteLength - offset;
+  const out = new Uint8Array(new ArrayBuffer(sliceLen));
+  out.set(offset === 0 ? rawBytes : rawBytes.subarray(offset));
+  return out;
+}
+
+/**
+ * Opens a PDF document with PDF.js using the worker first, and automatically
+ * falls back to main-thread parsing (`disableWorker: true`) if the browser or
+ * Android WebView blocks module workers.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function openPdfDocument(pdfjsLib: any, rawBytes: Uint8Array): Promise<any> {
+  const cleanBytes = extractValidPdfBytes(rawBytes);
+  if (!cleanBytes) {
+    throw new Error(
+      'This file is not a valid PDF document (missing %PDF- header). Please re-export or choose a valid PDF file.',
+    );
+  }
+
+  try {
+    const task = pdfjsLib.getDocument({
+      data: cleanBytes.slice(),
+      isEvalSupported: false,
+    });
+    return await task.promise;
+  } catch (primaryErr) {
+    const msg = primaryErr instanceof Error ? primaryErr.message.toLowerCase() : String(primaryErr).toLowerCase();
+    const isPasswordErr =
+      (primaryErr as { name?: string } | null)?.name === 'PasswordException' ||
+      msg.includes('password');
+    const isInvalidPdfErr =
+      (primaryErr as { name?: string } | null)?.name === 'InvalidPDFException';
+
+    if (isPasswordErr) {
+      throw new Error('This PDF is password-protected. Please unlock/remove the password before uploading.');
+    }
+    if (isInvalidPdfErr) {
+      throw new Error('This PDF file appears corrupted or incomplete. Please re-export it as a standard PDF.');
+    }
+
+    // Retry cleanly without worker (handles Android WebView / iframe / CSP worker restrictions)
+    const fallbackTask = pdfjsLib.getDocument({
+      data: cleanBytes.slice(),
+      disableWorker: true,
+      isEvalSupported: false,
+    });
+    return await fallbackTask.promise;
+  }
+}
+

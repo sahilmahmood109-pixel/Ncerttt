@@ -8,7 +8,10 @@ import express from 'express';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import type { EdgeSyncedBioCue, RawGeminiBioSegment } from './serverEdgeTts.ts';
 import { verifyAndSnapSegmentLines } from './serverEdgeTts.ts';
-import { synthesizeSyncedSarvamSegments } from './serverSarvamTts.ts';
+import {
+  synthesizeSingleSarvamClip,
+  synthesizeSyncedSarvamSegments,
+} from './serverSarvamTts.ts';
 import {
   DIST_BIO_AUDIO_DIR,
   PUBLIC_BIO_AUDIO_DIR,
@@ -16,6 +19,15 @@ import {
   readStaticBioAudioManifest,
   saveStaticBioPageAudio,
 } from './serverBioStaticStore.ts';
+import {
+  DIST_LINEWISE_AUDIO_DIR,
+  PUBLIC_LINEWISE_AUDIO_DIR,
+  buildLineWiseClipId,
+  deleteStaticLineWiseChapterAudio,
+  findFreshStaticLineWiseClip,
+  readLineWiseStaticAudioManifest,
+  saveStaticLineWiseClip,
+} from './serverLineWiseAudioStore.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -427,7 +439,7 @@ interface GeneratedFact {
 }
 
 interface GeneratedChapterSection {
-  subject: 'Zoology' | 'Botany' | 'Chemistry';
+  subject: 'Zoology' | 'Botany' | 'Chemistry' | 'Physics';
   chapter: string;
   correctedFacts: GeneratedFact[];
   extraNcertPoints: string[];
@@ -601,8 +613,11 @@ function normalizeGeneratedNote(
     if (!sec || typeof sec !== 'object') continue;
     const s = sec as Record<string, unknown>;
     const rawSubj = cleanInputStr(s.subject, 32);
-    const subject: 'Zoology' | 'Botany' | 'Chemistry' =
-      rawSubj === 'Botany' || rawSubj === 'Chemistry' || rawSubj === 'Zoology'
+    const subject: 'Zoology' | 'Botany' | 'Chemistry' | 'Physics' =
+      rawSubj === 'Botany' ||
+      rawSubj === 'Chemistry' ||
+      rawSubj === 'Physics' ||
+      rawSubj === 'Zoology'
         ? rawSubj
         : 'Zoology';
     const chapter = cleanInputStr(s.chapter, 150);
@@ -674,7 +689,7 @@ const NOTE_RESPONSE_SCHEMA = {
         properties: {
           subject: {
             type: Type.STRING,
-            enum: ['Zoology', 'Botany', 'Chemistry'],
+            enum: ['Zoology', 'Botany', 'Chemistry', 'Physics'],
           },
           chapter: {
             type: Type.STRING,
@@ -722,7 +737,7 @@ const NOTE_RESPONSE_SCHEMA = {
   required: ['title', 'executiveSummary', 'chapterSections'],
 };
 
-const SYSTEM_INSTRUCTION = `You are a senior NEET-UG NCERT Biology (Zoology & Botany) and Chemistry faculty author creating crisp, exam-ready revision sheets.
+const SYSTEM_INSTRUCTION = `You are a senior NEET-UG NCERT Biology (Zoology & Botany), Chemistry, and Physics faculty author creating crisp, exam-ready revision sheets.
 
 Strict Rules:
 1. Language: PURE NCERT ENGLISH ONLY. Use exact Class XI & XII NCERT textbook terminology, scientific names, chemical equations/formulas, and standard NEET phrasing. Never use Hinglish, slang, emojis, or conversational filler.
@@ -869,13 +884,20 @@ async function startServer() {
   const app = express();
   app.disable('x-powered-by');
 
-  // Allow cross-origin API calls from Capacitor Android WebView (https://localhost) and web clients
+  // Allow cross-origin API calls from Capacitor Android WebView (https://localhost), Firebase Hosting, and web clients
   app.use('/api', (req, res, next) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
+    const origin = req.headers.origin;
+    if (origin && origin !== 'null') {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+    } else {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+    }
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
     res.setHeader('Access-Control-Max-Age', '86400');
     res.setHeader('Vary', 'Origin');
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     if (req.method === 'OPTIONS') {
       res.status(204).end();
       return;
@@ -883,9 +905,11 @@ async function startServer() {
     next();
   });
 
-  app.use(express.json({ limit: '1mb' }));
+  app.use('/api/linewise/extract-chunk', express.json({ limit: '20mb' }));
+  app.use(express.json({ limit: '4mb' }));
 
   app.get('/api/health', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
     res.json({ ok: true });
   });
 
@@ -1042,7 +1066,7 @@ async function startServer() {
   // SAHIL AI — PER-QUESTION INSTANT NCERT DOUBT SOLVER (STREAMING + FAST FALLBACK)
   // ============================================================================
 
-  const SAHIL_AI_SYSTEM_INSTRUCTION = `You are Sahil AI, a friendly, sharp NEET-UG NCERT mentor for Zoology, Botany, and Chemistry inside the "Know Your NCERT" app.
+  const SAHIL_AI_SYSTEM_INSTRUCTION = `You are Sahil AI, a friendly, sharp NEET-UG NCERT mentor for Zoology, Botany, Chemistry, and Physics inside the "Know Your NCERT" app.
 A student just solved a question and didn't fully understand the answer or has a follow-up doubt.
 
 Strict Guidelines:
@@ -1867,7 +1891,13 @@ Strict Formatting & Accuracy Rules:
   // ============================================================================
   const pdfAutoMaskCache = new Map<
     string,
-    { phrase: string; hint: string; reason: string; color: 'emerald' | 'amber' | 'sky' | 'rose' }[]
+    {
+      phrase: string;
+      hint: string;
+      reason: string;
+      color: 'emerald' | 'amber' | 'sky' | 'rose';
+      box?: { x: number; y: number; w: number; h: number };
+    }[]
   >();
   const PDF_AUTO_MASK_CACHE_MAX = 200;
 
@@ -1898,23 +1928,47 @@ Strict Formatting & Accuracy Rules:
       const intensity: 'essential' | 'standard' | 'hardcore' =
         rawIntensity === 'essential' || rawIntensity === 'hardcore' ? rawIntensity : 'standard';
 
-      if (!pageText || pageText.length < 25) {
+      const rawImageBase64 =
+        typeof body.pageImageBase64 === 'string'
+          ? body.pageImageBase64.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, '').trim()
+          : '';
+      const safeImageBase64 =
+        rawImageBase64.length >= 200 &&
+        rawImageBase64.length <= 3_200_000 &&
+        /^[A-Za-z0-9+/=\s]+$/.test(rawImageBase64)
+          ? rawImageBase64.replace(/\s+/g, '')
+          : '';
+      const rawImageMime = cleanInputStr(body.pageImageMimeType, 32).toLowerCase();
+      const safeImageMime =
+        rawImageMime === 'image/png' || rawImageMime === 'image/webp'
+          ? rawImageMime
+          : 'image/jpeg';
+
+      const useVisionMode = (!pageText || pageText.length < 25) && Boolean(safeImageBase64);
+
+      if (!useVisionMode && (!pageText || pageText.length < 25)) {
         res.status(400).json({
-          error: 'This PDF page does not contain enough readable text for AI masking.',
+          error:
+            'This PDF page appears to be a scanned image with no selectable text. Please retry with page preview enabled or use Draw Mask.',
         });
         return;
       }
 
-      const textHash = crypto
-        .createHash('sha1')
-        .update(`${chapterTitle}::${safePage}::${intensity}::${pageText}`)
-        .digest('hex');
+      const cacheInput = useVisionMode
+        ? `vision::${chapterTitle}::${safePage}::${intensity}::${crypto
+            .createHash('sha1')
+            .update(safeImageBase64)
+            .digest('hex')}`
+        : `text::${chapterTitle}::${safePage}::${intensity}::${pageText}`;
+
+      const textHash = crypto.createHash('sha1').update(cacheInput).digest('hex');
 
       const cached = pdfAutoMaskCache.get(textHash);
       if (cached) {
         const latencyMs = Date.now() - startedMs;
         res.json({
           items: cached,
+          visionMode: useVisionMode,
           cached: true,
           usage: {
             requestId,
@@ -1939,7 +1993,28 @@ Strict Formatting & Accuracy Rules:
           ? '22 to 32 high-density'
           : '14 to 20 high-yield';
 
-      const systemInstruction = `You are a senior NEET UG Biology NCERT examiner who creates Active Recall "Tap-to-Reveal" occlusion masks directly on NCERT Biology textbook PDF pages.
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: {
+          headers: {
+            'User-Agent': 'aistudio-build',
+          },
+        },
+      });
+
+      const systemInstruction = useVisionMode
+        ? `You are a senior NEET UG NCERT examiner creating Active Recall "Tap-to-Reveal" occlusion masks directly on a scanned or handwritten textbook/notes PDF page image.
+Your job is to spot the most high-yield terms, formulas, scientific names, numbers, dates, enzyme/reagent names, diagram labels, or bold keywords on the page and return their EXACT tight bounding box on the image.
+
+STRICT RULES:
+1. Return "box_2d" as [ymin, xmin, ymax, xmax] scaled from 0 to 1000 (where 0 is top/left edge and 1000 is bottom/right edge of the full page image).
+2. Each box MUST tightly cover ONLY the specific 1–4 word key term, value, formula, or diagram label — never cover a whole paragraph or huge empty margins.
+3. Provide the exact text visible inside the box as "phrase".
+4. Provide a very short 1–4 word "hint" (what kind of answer is hidden, without giving away the answer itself).
+5. Provide a concise 1-sentence NEET "reason" explaining why this point matters.
+6. Choose a semantic "color": "rose" for must-know PYQ traps/tables/numbers, "emerald" for key definitions/terms, "amber" for years/dates/scientists/rules, "sky" for biological/chemical examples & diagram labels.
+7. Return ${targetRange} distinct non-overlapping items. If the page is a blank or title-only cover with no study terms, return an empty items array.`
+        : `You are a senior NEET UG Biology NCERT examiner who creates Active Recall "Tap-to-Reveal" occlusion masks directly on NCERT Biology textbook PDF pages.
 Your job is to select the exact verbatim words or short phrases (1 to 5 words max per mask) from the provided NCERT PDF page text that NEET frequently tests:
 - Scientific names, genera, families, orders, classes, phyla, kingdoms, and Table cells
 - Exact numbers, years, dates, ranges, percentages, and measurements
@@ -1955,48 +2030,92 @@ STRICT RULES:
 6. Choose a semantic "color": "rose" for must-know PYQ traps/tables/numbers, "emerald" for NCERT bold terms/definitions, "amber" for years/dates/scientists/rules, "sky" for biological examples & species names.
 7. Return ${targetRange} distinct non-overlapping items.`;
 
-      const ai = new GoogleGenAI({
-        apiKey,
-        httpOptions: {
-          headers: {
-            'User-Agent': 'aistudio-build',
-          },
-        },
-      });
-
-      const responseSchema = {
-        type: Type.OBJECT,
-        properties: {
-          items: {
-            type: Type.ARRAY,
-            items: {
-              type: Type.OBJECT,
-              properties: {
-                phrase: {
-                  type: Type.STRING,
-                  description: 'Exact verbatim 1-5 word substring from the page text to mask.',
-                },
-                hint: {
-                  type: Type.STRING,
-                  description: 'Short 1-4 word recall clue that does not reveal the answer.',
-                },
-                reason: {
-                  type: Type.STRING,
-                  description: 'Concise 1-sentence reason why this point is high-yield for NEET.',
-                },
-                color: {
-                  type: Type.STRING,
-                  description: 'One of: emerald, amber, sky, rose',
+      const responseSchema = useVisionMode
+        ? {
+            type: Type.OBJECT,
+            properties: {
+              items: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    phrase: {
+                      type: Type.STRING,
+                      description: 'Exact 1-4 word term, value, or diagram label visible inside box_2d.',
+                    },
+                    hint: {
+                      type: Type.STRING,
+                      description: 'Short 1-4 word recall clue that does not reveal the answer.',
+                    },
+                    reason: {
+                      type: Type.STRING,
+                      description: 'Concise 1-sentence reason why this point is high-yield for NEET.',
+                    },
+                    color: {
+                      type: Type.STRING,
+                      description: 'One of: emerald, amber, sky, rose',
+                    },
+                    box_2d: {
+                      type: Type.ARRAY,
+                      items: { type: Type.INTEGER },
+                      description: 'Tight bounding box [ymin, xmin, ymax, xmax] on 0..1000 scale.',
+                    },
+                  },
+                  required: ['phrase', 'hint', 'reason', 'color', 'box_2d'],
                 },
               },
-              required: ['phrase', 'hint', 'reason', 'color'],
             },
-          },
-        },
-        required: ['items'],
-      };
+            required: ['items'],
+          }
+        : {
+            type: Type.OBJECT,
+            properties: {
+              items: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    phrase: {
+                      type: Type.STRING,
+                      description: 'Exact verbatim 1-5 word substring from the page text to mask.',
+                    },
+                    hint: {
+                      type: Type.STRING,
+                      description: 'Short 1-4 word recall clue that does not reveal the answer.',
+                    },
+                    reason: {
+                      type: Type.STRING,
+                      description: 'Concise 1-sentence reason why this point is high-yield for NEET.',
+                    },
+                    color: {
+                      type: Type.STRING,
+                      description: 'One of: emerald, amber, sky, rose',
+                    },
+                  },
+                  required: ['phrase', 'hint', 'reason', 'color'],
+                },
+              },
+            },
+            required: ['items'],
+          };
 
-      const userPrompt = `Chapter: ${chapterTitle}
+      const contents = useVisionMode
+        ? [
+            {
+              inlineData: {
+                mimeType: safeImageMime,
+                data: safeImageBase64,
+              },
+            },
+            {
+              text: `Document: ${chapterTitle}
+PDF Page Number: ${safePage}
+Target Mask Density: ${intensity.toUpperCase()} (${targetRange} items)
+
+Locate the most high-yield NEET terms, facts, values, or diagram labels on this scanned PDF page and return each item with its tight [ymin, xmin, ymax, xmax] bounding box (0..1000 scale).`,
+            },
+          ]
+        : `Chapter: ${chapterTitle}
 PDF Page Number: ${safePage}
 Target Mask Density: ${intensity.toUpperCase()} (${targetRange} items)
 
@@ -2011,12 +2130,12 @@ Select the best verbatim NEET high-yield phrases from this page to mask for Tap-
         {
           model: FALLBACK_FAST_GEMINI_MODEL,
           thinkingLevel: ThinkingLevel.MINIMAL,
-          timeoutMs: 28000,
+          timeoutMs: useVisionMode ? 36000 : 28000,
         },
         {
           model: ACTIVE_GEMINI_MODEL,
           thinkingLevel: ThinkingLevel.LOW,
-          timeoutMs: 28000,
+          timeoutMs: useVisionMode ? 40000 : 28000,
         },
       ];
 
@@ -2026,6 +2145,7 @@ Select the best verbatim NEET high-yield phrases from this page to mask for Tap-
         hint: string;
         reason: string;
         color: 'emerald' | 'amber' | 'sky' | 'rose';
+        box?: { x: number; y: number; w: number; h: number };
       }[] = [];
       let promptTokens = 0;
       let outputTokens = 0;
@@ -2037,7 +2157,7 @@ Select the best verbatim NEET high-yield phrases from this page to mask for Tap-
           const response = await withTimeout(
             ai.models.generateContent({
               model: candidate.model,
-              contents: userPrompt,
+              contents,
               config: {
                 systemInstruction,
                 responseMimeType: 'application/json',
@@ -2065,7 +2185,38 @@ Select the best verbatim NEET high-yield phrases from this page to mask for Tap-
             const e = entry as Record<string, unknown>;
             const phrase = cleanInputStr(e.phrase, 120);
             if (!phrase || phrase.length < 2) continue;
-            const key = phrase.toLowerCase();
+
+            let normalizedBox: { x: number; y: number; w: number; h: number } | undefined;
+            if (useVisionMode) {
+              const rawBox = Array.isArray(e.box_2d) ? e.box_2d : null;
+              if (!rawBox || rawBox.length !== 4) continue;
+              const [yminRaw, xminRaw, ymaxRaw, xmaxRaw] = rawBox.map((n) => Number(n));
+              if (
+                !Number.isFinite(yminRaw) ||
+                !Number.isFinite(xminRaw) ||
+                !Number.isFinite(ymaxRaw) ||
+                !Number.isFinite(xmaxRaw)
+              ) {
+                continue;
+              }
+              const y1 = Math.max(0, Math.min(1, Math.min(yminRaw, ymaxRaw) / 1000));
+              const y2 = Math.max(0, Math.min(1, Math.max(yminRaw, ymaxRaw) / 1000));
+              const x1 = Math.max(0, Math.min(1, Math.min(xminRaw, xmaxRaw) / 1000));
+              const x2 = Math.max(0, Math.min(1, Math.max(xminRaw, xmaxRaw) / 1000));
+              const w = x2 - x1;
+              const h = y2 - y1;
+              if (w < 0.012 || h < 0.008 || w > 0.85 || h > 0.35) continue;
+              normalizedBox = {
+                x: Math.round(x1 * 10000) / 10000,
+                y: Math.round(y1 * 10000) / 10000,
+                w: Math.round(w * 10000) / 10000,
+                h: Math.round(h * 10000) / 10000,
+              };
+            }
+
+            const key = useVisionMode
+              ? `${phrase.toLowerCase()}@${Math.round((normalizedBox?.x ?? 0) * 50)}_${Math.round((normalizedBox?.y ?? 0) * 50)}`
+              : phrase.toLowerCase();
             if (seen.has(key)) continue;
             seen.add(key);
 
@@ -2077,7 +2228,13 @@ Select the best verbatim NEET high-yield phrases from this page to mask for Tap-
                 ? rawColor
                 : 'emerald';
 
-            valid.push({ phrase, hint, reason, color });
+            valid.push({
+              phrase,
+              hint,
+              reason,
+              color,
+              ...(normalizedBox ? { box: normalizedBox } : {}),
+            });
           }
 
           parsedItems = valid.slice(0, 40);
@@ -2123,6 +2280,7 @@ Select the best verbatim NEET high-yield phrases from this page to mask for Tap-
 
       res.json({
         items: parsedItems,
+        visionMode: useVisionMode,
         cached: false,
         usage: {
           requestId,
@@ -2988,9 +3146,770 @@ Return JSON with chronological "segments" covering all important NCERT concepts 
     }
   });
 
+  // ============================================================================
+  // NCERT LINEWISE — 4-PAGE PDF CHUNK EXTRACTOR & GEMINI TTS ENGINE
+  // ============================================================================
+
+  const LINEWISE_EXTRACT_SCHEMA = {
+    type: Type.OBJECT,
+    properties: {
+      detectedChapterTitle: {
+        type: Type.STRING,
+        description: 'Exact NCERT chapter title if visible on these pages, otherwise empty string.',
+      },
+      pages: {
+        type: Type.ARRAY,
+        description: 'Pages extracted strictly in order from this PDF chunk.',
+        items: {
+          type: Type.OBJECT,
+          properties: {
+            pageOffset: {
+              type: Type.INTEGER,
+              description: '1-based page position within this PDF chunk (1, 2, 3, or 4).',
+            },
+            ncertPage: {
+              type: Type.INTEGER,
+              description: 'Printed NCERT textbook page number on the page, or 0 if not printed.',
+            },
+            topic: {
+              type: Type.STRING,
+              description: 'Short 2-7 word topic label for sidebar navigation.',
+            },
+            blocks: {
+              type: Type.ARRAY,
+              items: {
+                type: Type.OBJECT,
+                properties: {
+                  type: {
+                    type: Type.STRING,
+                    enum: ['heading', 'paragraph', 'caption', 'list'],
+                  },
+                  text: {
+                    type: Type.STRING,
+                    description:
+                      'Exact verbatim NCERT text with 2-5 high-yield NEET items wrapped as {{exact NCERT phrase|short question hint?}}.',
+                  },
+                  hinglishExplain: {
+                    type: Type.STRING,
+                    description:
+                      'Crisp 1-2 sentence natural Roman Hindi (Hinglish) NEET teacher explanation of this exact block.',
+                  },
+                },
+                required: ['type', 'text', 'hinglishExplain'],
+              },
+            },
+          },
+          required: ['pageOffset', 'ncertPage', 'topic', 'blocks'],
+        },
+      },
+    },
+    required: ['detectedChapterTitle', 'pages'],
+  };
+
+  const LINEWISE_EXTRACT_SYSTEM_INSTRUCTION = `You are an expert NCERT NEET content extractor converting NCERT textbook PDF pages into structured JSON for an interactive "Tap-to-Reveal + Line-by-Line Audio Tutor" study app.
+
+STRICT EXTRACTION RULES:
+1. Extract text PAGE BY PAGE in exact NCERT order. Ignore watermarks ("not to be republished", "NCERT"), "Reprint 2026-27" / "Reprint ..." footers, QR code labels, and repeated running page headers/footers.
+2. Do NOT summarize or skip ANY NCERT line, paragraph, table content, figure caption, summary, or exercise. Keep the original NCERT English wording intact.
+3. Break each page into clean logical blocks with type strictly one of: "heading", "paragraph", "caption", or "list". For tables, represent each clean row or structured group as a "list" or "paragraph" block so no NCERT table fact is lost.
+4. TAP-TO-REVEAL MASKS: Inside "text", wrap ONLY high-yield NEET keywords, definitions, examples, scientists, years, formulas, and numerical values using this exact syntax:
+   {{exact NCERT phrase|short question hint?}}
+   - Every hint MUST be a short active-recall question ending with "?".
+   - Do NOT put the answer word inside the hint.
+   - Do NOT mask every word—mask only 2 to 5 key NEET points per paragraph (headings may have 0 or 1 mask).
+   - Never nest {{ }} inside another {{ }}.
+5. HINGLISH EXPLANATION: For every block, write "hinglishExplain" in natural, friendly Roman Hindi (Hinglish) like an Indian NEET teacher explaining that exact line/paragraph in 1–2 crisp sentences, keeping scientific terms and examples in English. Never use markdown asterisks or emojis.
+6. Return ONLY valid JSON matching the schema.`;
+
+  function sanitizeLinewiseBlockText(rawText: string): string {
+    const cleaned = rawText
+      .replace(/\r\n?/g, '\n')
+      .replace(/[ \t]+/g, ' ')
+      .trim()
+      .slice(0, 4500);
+    // Normalize hints inside {{answer|hint}} to ensure they end with '?' and have no nested braces
+    return cleaned.replace(/\{\{([^{}|]+)\|([^{}|]+)\}\}/g, (_match, rawAns: string, rawHint: string) => {
+      const ans = rawAns.trim();
+      let hint = rawHint.trim();
+      if (!ans) return '';
+      if (!hint) hint = 'Recall NCERT term?';
+      if (!hint.endsWith('?')) hint = `${hint}?`;
+      return `{{${ans}|${hint}}}`;
+    });
+  }
+
+  app.post('/api/linewise/extract-chunk', async (req, res) => {
+    const startedMs = Date.now();
+    const requestId = `lw_ext_${startedMs}_${Math.random().toString(36).slice(2, 7)}`;
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
+      string,
+      unknown
+    >;
+
+    const pdfBase64 = typeof body.pdfBase64 === 'string' ? body.pdfBase64.trim() : '';
+    const classLevelRaw = Number(body.classLevel);
+    const classLevel = classLevelRaw === 12 ? 12 : 11;
+    const rawSubject = cleanInputStr(body.subject, 24);
+    const subject: 'Biology' | 'Chemistry' | 'Physics' =
+      rawSubject === 'Chemistry' || rawSubject === 'Physics' ? rawSubject : 'Biology';
+    const chapterNumberRaw = Number(body.chapterNumber);
+    const chapterNumber =
+      Number.isFinite(chapterNumberRaw) && chapterNumberRaw >= 1 && chapterNumberRaw <= 50
+        ? Math.round(chapterNumberRaw)
+        : 1;
+    const chapterTitle = cleanInputStr(body.chapterTitle, 160) || `Chapter ${chapterNumber}`;
+    const startPageNoRaw = Number(body.startPageNo);
+    const startPageNo =
+      Number.isFinite(startPageNoRaw) && startPageNoRaw >= 1 && startPageNoRaw <= 200
+        ? Math.round(startPageNoRaw)
+        : 1;
+    const chunkPageCountRaw = Number(body.chunkPageCount);
+    const chunkPageCount =
+      Number.isFinite(chunkPageCountRaw) && chunkPageCountRaw >= 1 && chunkPageCountRaw <= 6
+        ? Math.round(chunkPageCountRaw)
+        : 4;
+
+    const subjectScope = subject === 'Biology' ? 'botany' : subject.toLowerCase();
+    let usedModel = ACTIVE_GEMINI_MODEL;
+
+    try {
+      const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+      if (!apiKey) {
+        res.status(503).json({
+          error:
+            'GEMINI_API_KEY is not configured on the server yet. Please add GEMINI_API_KEY in Settings > Secrets.',
+        });
+        return;
+      }
+
+      if (!pdfBase64 || pdfBase64.length > 18 * 1024 * 1024) {
+        res.status(400).json({ error: 'Invalid or oversized PDF chunk payload.' });
+        return;
+      }
+
+      // Verify PDF magic header (%PDF-)
+      const headBytes = Buffer.from(pdfBase64.slice(0, 32), 'base64').toString('ascii');
+      if (!headBytes.includes('%PDF-')) {
+        res.status(400).json({ error: 'Uploaded chunk is not a valid PDF document.' });
+        return;
+      }
+
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: {
+          headers: {
+            'User-Agent': 'aistudio-build',
+          },
+        },
+      });
+
+      const userPrompt = `Extract ALL ${chunkPageCount} page(s) of this NCERT Class ${classLevel} ${subject} PDF chunk verbatim in exact reading order.
+Chapter Context: Chapter ${chapterNumber} — ${chapterTitle}
+These pages correspond to PDF pages ${startPageNo} to ${startPageNo + chunkPageCount - 1}.
+Return pageOffset 1..${chunkPageCount} for each page in order, preserving every NCERT heading, paragraph, figure caption, table row, summary, and exercise without skipping or summarizing.`;
+
+      const candidates: { model: string; thinkingLevel: ThinkingLevel; timeoutMs: number }[] = [
+        { model: ACTIVE_GEMINI_MODEL, thinkingLevel: ThinkingLevel.LOW, timeoutMs: 90000 },
+        { model: FALLBACK_FAST_GEMINI_MODEL, thinkingLevel: ThinkingLevel.MINIMAL, timeoutMs: 90000 },
+      ];
+
+      let responseText = '';
+      let promptTokens = 0;
+      let outputTokens = 0;
+      let totalTokens = 0;
+      let lastErr: unknown = null;
+
+      for (const cand of candidates) {
+        usedModel = cand.model;
+        for (let attempt = 1; attempt <= 2; attempt++) {
+          try {
+            const genRes = await withTimeout(
+              ai.models.generateContent({
+                model: cand.model,
+                contents: {
+                  parts: [
+                    {
+                      inlineData: {
+                        mimeType: 'application/pdf',
+                        data: pdfBase64,
+                      },
+                    },
+                    { text: userPrompt },
+                  ],
+                },
+                config: {
+                  systemInstruction: LINEWISE_EXTRACT_SYSTEM_INSTRUCTION,
+                  responseMimeType: 'application/json',
+                  responseSchema: LINEWISE_EXTRACT_SCHEMA,
+                  thinkingConfig: { thinkingLevel: cand.thinkingLevel },
+                },
+              }),
+              cand.timeoutMs,
+              `LineWise PDF Extraction (${cand.model})`
+            );
+
+            const txt = (genRes.text ?? '').trim();
+            if (!txt) {
+              throw new Error('Empty extraction JSON received from Gemini.');
+            }
+            responseText = txt;
+            const meta = genRes.usageMetadata;
+            promptTokens = Number(meta?.promptTokenCount ?? 0) || 0;
+            outputTokens = Number(meta?.candidatesTokenCount ?? 0) || 0;
+            totalTokens = Number(meta?.totalTokenCount ?? 0) || promptTokens + outputTokens;
+            lastErr = null;
+            break;
+          } catch (err) {
+            lastErr = err;
+            const mapped = getHttpStatusForGeminiError(err);
+            if (mapped.isRateLimit) break;
+            if (attempt < 2 && isRetryableGeminiError(err)) {
+              await new Promise((r) => setTimeout(r, 900));
+              continue;
+            }
+            break;
+          }
+        }
+        if (!lastErr && responseText) break;
+      }
+
+      if (lastErr || !responseText) {
+        throw lastErr || new Error('Could not extract NCERT pages from PDF chunk.');
+      }
+
+      let parsed: {
+        detectedChapterTitle?: unknown;
+        pages?: Array<{
+          pageOffset?: unknown;
+          ncertPage?: unknown;
+          topic?: unknown;
+          blocks?: Array<{
+            type?: unknown;
+            text?: unknown;
+            hinglishExplain?: unknown;
+          }>;
+        }>;
+      };
+
+      try {
+        parsed = JSON.parse(responseText);
+      } catch {
+        const stripped = responseText
+          .replace(/^```(?:json)?\s*/i, '')
+          .replace(/\s*```$/i, '')
+          .trim();
+        parsed = JSON.parse(stripped);
+      }
+
+      const rawPages = Array.isArray(parsed?.pages) ? parsed.pages : [];
+      if (rawPages.length === 0) {
+        throw new Error('No readable NCERT pages were extracted from this chunk.');
+      }
+
+      const VALID_BLOCK_TYPES = new Set(['heading', 'paragraph', 'caption', 'list']);
+      const normalizedPages = rawPages.slice(0, chunkPageCount + 1).map((p, pageIdx) => {
+        const offsetRaw = Number(p?.pageOffset);
+        const safeOffset =
+          Number.isFinite(offsetRaw) && offsetRaw >= 1 && offsetRaw <= chunkPageCount
+            ? Math.round(offsetRaw)
+            : pageIdx + 1;
+        const pageNo = startPageNo + safeOffset - 1;
+        const ncertPageRaw = Number(p?.ncertPage);
+        const ncertPage =
+          Number.isFinite(ncertPageRaw) && ncertPageRaw > 0 && ncertPageRaw < 1000
+            ? Math.round(ncertPageRaw)
+            : pageNo;
+        const topic = cleanInputStr(p?.topic, 96) || `Page ${pageNo}`;
+        const rawBlocks = Array.isArray(p?.blocks) ? p.blocks : [];
+
+        const blocks = rawBlocks
+          .slice(0, 80)
+          .map((b, bIdx) => {
+            const rawType = cleanInputStr(b?.type, 24).toLowerCase();
+            const type = VALID_BLOCK_TYPES.has(rawType)
+              ? (rawType as 'heading' | 'paragraph' | 'caption' | 'list')
+              : 'paragraph';
+            const text = sanitizeLinewiseBlockText(typeof b?.text === 'string' ? b.text : '');
+            const hinglishExplain =
+              cleanInputStr(b?.hinglishExplain, 900) ||
+              'Is NCERT line ko dhyaan se padho aur key terms yaad rakho for NEET.';
+            return {
+              id: `p${pageNo}-b${bIdx + 1}`,
+              type,
+              text,
+              hinglishExplain,
+            };
+          })
+          .filter((b) => b.text.length > 0);
+
+        return {
+          pageNo,
+          ncertPage,
+          topic,
+          blocks,
+        };
+      });
+
+      const nonEmptyPages = normalizedPages.filter((p) => p.blocks.length > 0);
+      const finalPages = nonEmptyPages.length > 0 ? nonEmptyPages : normalizedPages;
+
+      const detectedChapterTitle = cleanInputStr(parsed?.detectedChapterTitle, 160);
+      const latencyMs = Date.now() - startedMs;
+      const pacificDateKey = getPacificDateKey();
+
+      recordServerApiUsage({
+        id: requestId,
+        timestampMs: Date.now(),
+        timestampIso: new Date().toISOString(),
+        pacificDateKey,
+        model: usedModel,
+        subjectScope,
+        mistakesCount: finalPages.length,
+        status: 'success',
+        httpStatus: 200,
+        promptTokens,
+        outputTokens,
+        totalTokens,
+        latencyMs,
+      });
+
+      res.json({
+        detectedChapterTitle,
+        pages: finalPages,
+        usage: {
+          requestId,
+          model: usedModel,
+          subjectScope,
+          promptTokens,
+          outputTokens,
+          totalTokens,
+          latencyMs,
+          pacificDateKey,
+          status: 'success',
+          httpStatus: 200,
+        },
+      });
+    } catch (err) {
+      console.error('[LineWise Extract] Failed:', err);
+      const mapped = getHttpStatusForGeminiError(err);
+      const latencyMs = Date.now() - startedMs;
+      const pacificDateKey = getPacificDateKey();
+
+      recordServerApiUsage({
+        id: requestId,
+        timestampMs: Date.now(),
+        timestampIso: new Date().toISOString(),
+        pacificDateKey,
+        model: usedModel,
+        subjectScope,
+        mistakesCount: 0,
+        status: mapped.isRateLimit ? 'rate_limited' : 'error',
+        httpStatus: mapped.status,
+        promptTokens: 0,
+        outputTokens: 0,
+        totalTokens: 0,
+        latencyMs,
+        errorMessage: mapped.message,
+      });
+
+      res.status(mapped.status).json({
+        error: mapped.message,
+        usage: {
+          requestId,
+          model: usedModel,
+          subjectScope,
+          promptTokens: 0,
+          outputTokens: 0,
+          totalTokens: 0,
+          latencyMs,
+          pacificDateKey,
+          status: mapped.isRateLimit ? 'rate_limited' : 'error',
+          httpStatus: mapped.status,
+        },
+      });
+    }
+  });
+
+  // Public zero-Firestore static manifest for LineWise Sarvam AI audio clips
+  app.get('/api/linewise/audio-manifest', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const manifest = readLineWiseStaticAudioManifest();
+    res.json({
+      ...manifest,
+      sarvamConfigured: Boolean((process.env.SARVAM_API_KEY || '').trim()),
+    });
+  });
+
+  // Admin-only cleanup for a chapter's cached static LineWise audio clips
+  app.delete('/api/linewise/audio/:chapterId', async (req, res) => {
+    const authCheck = await verifyAdminFirebaseToken(req.headers.authorization);
+    if (!authCheck.ok) {
+      res.status(authCheck.status).json({ error: authCheck.error });
+      return;
+    }
+    try {
+      const chapterId = cleanInputStr(req.params.chapterId, 64);
+      const removed = await deleteStaticLineWiseChapterAudio(chapterId);
+      res.json({ ok: true, removed, chapterId });
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Could not delete LineWise chapter audio.',
+      });
+    }
+  });
+
+  // In-memory LRU + permanent static MP3 cache for LineWise Sarvam AI TTS (Generate Once, Cache Forever)
+  const LINEWISE_TTS_CACHE_MAX = 120;
+  const linewiseTtsCache = new Map<
+    string,
+    {
+      audioBase64: string;
+      audioUrl?: string;
+      mimeType: string;
+      model: string;
+      engine: string;
+      speaker?: string;
+    }
+  >();
+  const VALID_LINEWISE_VOICES = new Set(['Kore', 'Puck', 'Charon', 'Zephyr']);
+  let sarvamLineWiseCooldownUntil = 0;
+
+  app.post('/api/linewise/tts', async (req, res) => {
+    const startedMs = Date.now();
+    const requestId = `lw_tts_${startedMs}_${Math.random().toString(36).slice(2, 7)}`;
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
+      string,
+      unknown
+    >;
+
+    const text = cleanInputStr(body.text, 1800);
+    const phase: 'en' | 'hinglish' = body.phase === 'hinglish' ? 'hinglish' : 'en';
+    const requestedVoice = cleanInputStr(body.voiceName, 24);
+    const voiceName = VALID_LINEWISE_VOICES.has(requestedVoice) ? requestedVoice : 'Kore';
+    const chapterId = cleanInputStr(body.chapterId, 64) || 'chapter';
+    const blockId = cleanInputStr(body.blockId, 48) || '';
+    const forceRegenerateRequested = body.forceRegenerate === true;
+
+    if (!text || text.length < 2) {
+      res.status(400).json({ error: 'Text is required for TTS synthesis.' });
+      return;
+    }
+
+    // Only verified admin can force-overwrite an already cached static clip
+    let forceRegenerate = false;
+    if (forceRegenerateRequested) {
+      const authCheck = await verifyAdminFirebaseToken(req.headers.authorization);
+      if (authCheck.ok) {
+        forceRegenerate = true;
+      }
+    }
+
+    const { clipId, safeChapterId, safeBlockId, textHash } = buildLineWiseClipId({
+      chapterId,
+      blockId,
+      phase,
+      voiceName,
+      text,
+    });
+    const memCacheKey = `${clipId}::${textHash}`;
+
+    // 1) In-memory LRU hit (instant 0ms)
+    if (!forceRegenerate) {
+      const memHit = linewiseTtsCache.get(memCacheKey);
+      if (memHit) {
+        res.json({
+          audioBase64: memHit.audioBase64,
+          audioUrl: memHit.audioUrl,
+          mimeType: memHit.mimeType,
+          model: memHit.model,
+          engine: memHit.engine,
+          speaker: memHit.speaker,
+          cached: true,
+        });
+        return;
+      }
+
+      // 2) Permanent static disk cache hit (Generate Once, Play Forever for ALL users!)
+      const staticHit = findFreshStaticLineWiseClip(clipId, textHash);
+      if (staticHit) {
+        if (linewiseTtsCache.size >= LINEWISE_TTS_CACHE_MAX) {
+          const oldest = linewiseTtsCache.keys().next().value;
+          if (oldest) linewiseTtsCache.delete(oldest);
+        }
+        const engineTag = staticHit.entry.ttsEngine.toLowerCase().includes('sarvam')
+          ? 'sarvam-cached'
+          : 'cached';
+        linewiseTtsCache.set(memCacheKey, {
+          audioBase64: staticHit.audioBase64,
+          audioUrl: staticHit.entry.audioUrl,
+          mimeType: staticHit.entry.mimeType,
+          model: staticHit.entry.ttsEngine,
+          engine: engineTag,
+          speaker: staticHit.entry.speaker,
+        });
+        res.json({
+          audioBase64: staticHit.audioBase64,
+          audioUrl: staticHit.entry.audioUrl,
+          mimeType: staticHit.entry.mimeType,
+          model: staticHit.entry.ttsEngine,
+          engine: engineTag,
+          speaker: staticHit.entry.speaker,
+          cached: true,
+        });
+        return;
+      }
+    }
+
+    // 3) Primary Engine: Sarvam AI Bulbul (Human-like Indian English & Hinglish NEET Tutor voice)
+    const sarvamApiKey = (process.env.SARVAM_API_KEY || '').trim();
+    if (sarvamApiKey && Date.now() >= sarvamLineWiseCooldownUntil) {
+      try {
+        const sarvamOut = await synthesizeSingleSarvamClip({
+          text,
+          phase,
+          voiceName,
+          apiKey: sarvamApiKey,
+        });
+
+        const saved = await saveStaticLineWiseClip({
+          clipId,
+          chapterId: safeChapterId,
+          blockId: safeBlockId,
+          phase,
+          voiceName,
+          textHash,
+          ttsEngine: `Sarvam ${sarvamOut.sarvamModel}`,
+          speaker: sarvamOut.displayVoice,
+          mimeType: sarvamOut.mimeType,
+          audioBuffer: sarvamOut.audioBuffer,
+        });
+
+        const finalBase64 = saved.finalBuffer.toString('base64');
+        if (linewiseTtsCache.size >= LINEWISE_TTS_CACHE_MAX) {
+          const oldest = linewiseTtsCache.keys().next().value;
+          if (oldest) linewiseTtsCache.delete(oldest);
+        }
+        linewiseTtsCache.set(memCacheKey, {
+          audioBase64: finalBase64,
+          audioUrl: saved.entry.audioUrl,
+          mimeType: saved.entry.mimeType,
+          model: `sarvam:${sarvamOut.sarvamModel}/${sarvamOut.sarvamSpeaker}`,
+          engine: 'sarvam-ai',
+          speaker: sarvamOut.displayVoice,
+        });
+
+        recordServerApiUsage({
+          id: requestId,
+          timestampMs: Date.now(),
+          timestampIso: new Date().toISOString(),
+          pacificDateKey: getPacificDateKey(),
+          model: `sarvam:${sarvamOut.sarvamModel}/${sarvamOut.sarvamSpeaker}`,
+          subjectScope: 'botany',
+          mistakesCount: 0,
+          status: 'success',
+          httpStatus: 200,
+          promptTokens: 0,
+          outputTokens: 0,
+          totalTokens: 0,
+          latencyMs: Date.now() - startedMs,
+        });
+
+        res.json({
+          audioBase64: finalBase64,
+          audioUrl: saved.entry.audioUrl,
+          mimeType: saved.entry.mimeType,
+          model: `sarvam:${sarvamOut.sarvamModel}/${sarvamOut.sarvamSpeaker}`,
+          engine: 'sarvam-ai',
+          speaker: sarvamOut.displayVoice,
+          manifestEntry: saved.entry,
+          cached: false,
+        });
+        return;
+      } catch (sarvamErr) {
+        const msg = sarvamErr instanceof Error ? sarvamErr.message : String(sarvamErr);
+        console.warn('[LineWise Sarvam TTS] Falling back to Gemini TTS:', msg);
+        if (msg.includes('401') || msg.includes('403') || msg.includes('429')) {
+          sarvamLineWiseCooldownUntil = Date.now() + 2 * 60 * 1000;
+        }
+      }
+    }
+
+    // 4) Fallback Engine: Gemini TTS (also permanently cached to disk so zero repeat cost)
+    const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+    if (!apiKey) {
+      res.status(503).json({
+        error: sarvamApiKey
+          ? 'Sarvam AI TTS is temporarily unavailable and GEMINI_API_KEY is not configured.'
+          : 'SARVAM_API_KEY is not configured yet. Add SARVAM_API_KEY in Settings > Secrets for human-like Indian voices.',
+      });
+      return;
+    }
+
+    const availableModels = getAvailableTtsModels(apiKey);
+    if (availableModels.length === 0) {
+      res.status(429).json({
+        error: 'TTS quota is temporarily cooling down. Switching to device voice fallback.',
+        quotaExhausted: true,
+      });
+      return;
+    }
+
+    const ttsClient = getTtsAiClient(apiKey);
+    const keyFingerprint = crypto.createHash('sha1').update(apiKey).digest('hex').slice(0, 8);
+    const speechStyle =
+      phase === 'hinglish'
+        ? 'Warm, friendly Indian NEET tutor explaining NCERT concepts clearly in natural Hinglish with crisp English scientific terms'
+        : 'Clear, steady, articulate Indian academic reader reading NCERT textbook English verbatim';
+
+    let lastErr: unknown = null;
+    let usedModel = availableModels[0];
+
+    for (const model of availableModels) {
+      usedModel = model;
+      try {
+        const ttsResponse = await withTimeout(
+          ttsClient.models.generateContent({
+            model,
+            contents: [
+              {
+                role: 'user',
+                parts: [
+                  {
+                    text,
+                    speechMetadata: {
+                      style: speechStyle,
+                    },
+                  },
+                ],
+              },
+            ],
+            config: {
+              responseModalities: ['AUDIO'],
+              speechConfig: {
+                voiceConfig: {
+                  prebuiltVoiceConfig: { voiceName },
+                },
+              },
+            },
+          }),
+          30000,
+          `LineWise Gemini TTS (${model})`
+        );
+
+        const rawAudioBase64 =
+          ttsResponse.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data ?? '';
+        if (!rawAudioBase64) {
+          throw new Error('Gemini TTS returned empty audio payload.');
+        }
+
+        const rawMimeType =
+          ttsResponse.candidates?.[0]?.content?.parts?.[0]?.inlineData?.mimeType || 'audio/wav';
+
+        const saved = await saveStaticLineWiseClip({
+          clipId,
+          chapterId: safeChapterId,
+          blockId: safeBlockId,
+          phase,
+          voiceName,
+          textHash,
+          ttsEngine: `Gemini ${model}`,
+          speaker: voiceName,
+          mimeType: rawMimeType,
+          audioBuffer: Buffer.from(rawAudioBase64, 'base64'),
+        });
+
+        const finalBase64 = saved.finalBuffer.toString('base64');
+        if (linewiseTtsCache.size >= LINEWISE_TTS_CACHE_MAX) {
+          const oldest = linewiseTtsCache.keys().next().value;
+          if (oldest) linewiseTtsCache.delete(oldest);
+        }
+        linewiseTtsCache.set(memCacheKey, {
+          audioBase64: finalBase64,
+          audioUrl: saved.entry.audioUrl,
+          mimeType: saved.entry.mimeType,
+          model,
+          engine: 'gemini-tts',
+          speaker: voiceName,
+        });
+
+        const latencyMs = Date.now() - startedMs;
+        recordServerApiUsage({
+          id: requestId,
+          timestampMs: Date.now(),
+          timestampIso: new Date().toISOString(),
+          pacificDateKey: getPacificDateKey(),
+          model,
+          subjectScope: 'botany',
+          mistakesCount: 0,
+          status: 'success',
+          httpStatus: 200,
+          promptTokens: Number(ttsResponse.usageMetadata?.promptTokenCount ?? 0) || 0,
+          outputTokens: Number(ttsResponse.usageMetadata?.candidatesTokenCount ?? 0) || 0,
+          totalTokens: Number(ttsResponse.usageMetadata?.totalTokenCount ?? 0) || 0,
+          latencyMs,
+        });
+
+        res.json({
+          audioBase64: finalBase64,
+          audioUrl: saved.entry.audioUrl,
+          mimeType: saved.entry.mimeType,
+          model,
+          engine: 'gemini-tts',
+          speaker: voiceName,
+          manifestEntry: saved.entry,
+          cached: false,
+        });
+        return;
+      } catch (err) {
+        lastErr = err;
+        const quotaInfo = parseTtsQuotaError(err);
+        if (quotaInfo.isQuota) {
+          ttsModelCooldownUntil.set(`${keyFingerprint}:${model}`, {
+            untilMs: Date.now() + quotaInfo.cooldownMs,
+            isDaily: quotaInfo.isDaily,
+            reason: err instanceof Error ? err.message : 'Quota exceeded',
+          });
+          continue;
+        }
+        if (isRetryableGeminiError(err)) {
+          continue;
+        }
+        break;
+      }
+    }
+
+    const mapped = getHttpStatusForGeminiError(lastErr);
+    recordServerApiUsage({
+      id: requestId,
+      timestampMs: Date.now(),
+      timestampIso: new Date().toISOString(),
+      pacificDateKey: getPacificDateKey(),
+      model: usedModel,
+      subjectScope: 'botany',
+      mistakesCount: 0,
+      status: mapped.isRateLimit ? 'rate_limited' : 'error',
+      httpStatus: mapped.status,
+      promptTokens: 0,
+      outputTokens: 0,
+      totalTokens: 0,
+      latencyMs: Date.now() - startedMs,
+      errorMessage: mapped.message,
+    });
+
+    res.status(mapped.status).json({
+      error: mapped.message,
+      quotaExhausted: mapped.isRateLimit,
+    });
+  });
+
+  // Guarantee unmatched /api/* routes always return JSON (never fall through to SPA index.html)
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'API endpoint not found.' });
+  });
+
   const httpServer = http.createServer(app);
 
-  // Serve static Biology audio with instant no-store JSON manifest/cues & cache-busted MP3 streaming
+  // Serve static Biology & LineWise audio with instant no-store JSON manifest & cached MP3 streaming
   const bioAudioStaticOptions = {
     setHeaders: (res: express.Response, filePath: string) => {
       if (filePath.endsWith('.json')) {
@@ -3001,8 +3920,10 @@ Return JSON with chronological "segments" covering all important NCERT concepts 
     },
   };
   app.use('/assets/biology-audio', express.static(PUBLIC_BIO_AUDIO_DIR, bioAudioStaticOptions));
+  app.use('/assets/linewise-audio', express.static(PUBLIC_LINEWISE_AUDIO_DIR, bioAudioStaticOptions));
   if (IS_PROD) {
     app.use('/assets/biology-audio', express.static(DIST_BIO_AUDIO_DIR, bioAudioStaticOptions));
+    app.use('/assets/linewise-audio', express.static(DIST_LINEWISE_AUDIO_DIR, bioAudioStaticOptions));
   }
 
   if (!IS_PROD) {

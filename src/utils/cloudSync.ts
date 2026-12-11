@@ -57,6 +57,11 @@ import {
   sanitizeChapterPdfMasks,
 } from '../data/biologyPdfChapters';
 import { sanitizeWhiteboard } from './storage';
+import {
+  countWhiteboardStrokes,
+  getWhiteboardPages,
+  hasWhiteboardContent,
+} from './whiteboardPages';
 
 // Volumetric & format constraints synchronized verbatim with firebase-blueprint.json & firestore.rules
 const MAX_DISPLAY_NAME = 120;
@@ -1140,7 +1145,7 @@ export async function upsertNoteInCloud(
   }
 }
 
-const MAX_WHITEBOARD_JSON_CHARS = 150000;
+const MAX_WHITEBOARD_JSON_CHARS = 800000;
 
 export async function upsertWhiteboardInCloud(
   uid: string,
@@ -1152,7 +1157,7 @@ export async function upsertWhiteboardInCloud(
   const ref = doc(db, 'users', uid, 'whiteboards', questionId);
 
   const cleaned = whiteboard ? sanitizeWhiteboard(whiteboard) : null;
-  if (!cleaned || cleaned.strokes.length === 0) {
+  if (!cleaned || !hasWhiteboardContent(cleaned)) {
     return enqueueByKey(path, async () => {
       try {
         await deleteDoc(ref);
@@ -1162,26 +1167,40 @@ export async function upsertWhiteboardInCloud(
     });
   }
 
-  // Trim oldest strokes if serialized JSON ever exceeds the 150KB blueprint cap
-  const trimmedStrokes = [...cleaned.strokes];
-  let dataJson = JSON.stringify({
-    bg: cleaned.bg,
-    strokes: trimmedStrokes,
-    updatedAt: cleaned.updatedAt,
-  });
-  while (dataJson.length > MAX_WHITEBOARD_JSON_CHARS && trimmedStrokes.length > 1) {
-    trimmedStrokes.splice(0, Math.max(1, Math.floor(trimmedStrokes.length * 0.15)));
-    dataJson = JSON.stringify({
-      bg: cleaned.bg,
-      strokes: trimmedStrokes,
+  // Deep-copy pages so any cloud-size compaction never mutates local state
+  const pagesToSync = getWhiteboardPages(cleaned, cleaned.bg).map((p) => ({
+    id: p.id,
+    bg: p.bg,
+    strokes: [...p.strokes],
+  }));
+  const activePageIndex = Math.max(
+    0,
+    Math.min(pagesToSync.length - 1, cleaned.activePageIndex ?? 0)
+  );
+
+  const serializePayload = () =>
+    JSON.stringify({
+      bg: pagesToSync[0]?.bg ?? cleaned.bg,
+      pages: pagesToSync,
+      activePageIndex,
       updatedAt: cleaned.updatedAt,
     });
+
+  // Only trim oldest strokes on the cloud copy if a massive multi-page board exceeds Firestore's 800KB JSON budget
+  let dataJson = serializePayload();
+  while (dataJson.length > MAX_WHITEBOARD_JSON_CHARS) {
+    const pageWithStrokes = pagesToSync.find((p) => p.strokes.length > 0);
+    if (!pageWithStrokes) break;
+    const dropCount = Math.max(1, Math.floor(pageWithStrokes.strokes.length * 0.2));
+    pageWithStrokes.strokes.splice(0, dropCount);
+    dataJson = serializePayload();
   }
   if (dataJson.length > MAX_WHITEBOARD_JSON_CHARS) {
     return;
   }
 
-  const strokeCount = clampInt(trimmedStrokes.length, 0, 2000);
+  const totalStrokes = pagesToSync.reduce((acc, p) => acc + p.strokes.length, 0);
+  const strokeCount = clampInt(totalStrokes || countWhiteboardStrokes(cleaned), 0, 50000);
   const updatedAtIso = cleanStr(cleaned.updatedAt || new Date().toISOString(), MAX_ISO);
 
   return enqueueByKey(path, async () => {
@@ -1536,7 +1555,12 @@ export async function updateBlitzStatsInCloud(
 }
 
 function sanitizeAiSubjectScope(scope: unknown): AiMistakeSubjectScope {
-  if (scope === 'zoology' || scope === 'botany' || scope === 'chemistry') {
+  if (
+    scope === 'zoology' ||
+    scope === 'botany' ||
+    scope === 'chemistry' ||
+    scope === 'physics'
+  ) {
     return scope;
   }
   return 'all';
@@ -1549,8 +1573,11 @@ function sanitizeAiChapterSections(raw: unknown): AiMistakeChapterSection[] {
     if (!item || typeof item !== 'object') continue;
     const obj = item as Record<string, unknown>;
     const rawSubj = String(obj.subject ?? '');
-    const subject: 'Zoology' | 'Botany' | 'Chemistry' =
-      rawSubj === 'Botany' || rawSubj === 'Chemistry' || rawSubj === 'Zoology'
+    const subject: 'Zoology' | 'Botany' | 'Chemistry' | 'Physics' =
+      rawSubj === 'Botany' ||
+      rawSubj === 'Chemistry' ||
+      rawSubj === 'Physics' ||
+      rawSubj === 'Zoology'
         ? rawSubj
         : 'Zoology';
     const chapter = cleanStr(String(obj.chapter ?? ''), 150).trim();
@@ -1821,7 +1848,7 @@ export async function mergeProgressToCloud(
   }
 
   for (const [qId, wb] of Object.entries(localState.whiteboards ?? {})) {
-    if (wb && wb.strokes.length > 0) {
+    if (hasWhiteboardContent(wb)) {
       taskFactories.push(() => upsertWhiteboardInCloud(uid, qId, wb));
     }
   }

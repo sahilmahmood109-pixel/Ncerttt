@@ -65,7 +65,7 @@ interface AdminAddQuestionsViewProps {
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
-const ACTIVE_SUBJECTS: SubjectId[] = ['zoology', 'botany', 'chemistry'];
+const ACTIVE_SUBJECTS: SubjectId[] = ['zoology', 'botany', 'chemistry', 'physics'];
 const SECTION_TABS: { id: SectionType; label: string }[] = [
   { id: 'mcq', label: 'MCQs' },
   { id: 'liners', label: 'NCERT Liners (T/F)' },

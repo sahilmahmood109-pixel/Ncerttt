@@ -58,8 +58,8 @@ interface UnanalyzedMistakeItem {
   question: Question;
   entry: MistakeEntry;
   fingerprint: string;
-  subjectKey: 'zoology' | 'botany' | 'chemistry';
-  subjectLabel: 'Zoology' | 'Botany' | 'Chemistry';
+  subjectKey: 'zoology' | 'botany' | 'chemistry' | 'physics';
+  subjectLabel: 'Zoology' | 'Botany' | 'Chemistry' | 'Physics';
   chapterTitle: string;
   chapterCode: string;
   classLevel: string;
@@ -76,6 +76,7 @@ const SCOPE_OPTIONS: { id: AiMistakeSubjectScope; label: string }[] = [
   { id: 'zoology', label: 'Zoology' },
   { id: 'botany', label: 'Botany' },
   { id: 'chemistry', label: 'Chemistry' },
+  { id: 'physics', label: 'Physics' },
 ];
 
 function formatNoteDate(iso: string): string {
@@ -94,6 +95,7 @@ function formatScopeLabel(scope: AiMistakeSubjectScope): string {
   if (scope === 'zoology') return 'Zoology';
   if (scope === 'botany') return 'Botany';
   if (scope === 'chemistry') return 'Chemistry';
+  if (scope === 'physics') return 'Physics';
   return 'All Subjects';
 }
 
@@ -144,6 +146,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
   const [justGeneratedNote, setJustGeneratedNote] = useState<AiMistakeNote | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationError, setGenerationError] = useState<string | null>(null);
+  const [generationSessionExpired, setGenerationSessionExpired] = useState(false);
   const [showPreviewList, setShowPreviewList] = useState(false);
   const [pdfBusyNoteId, setPdfBusyNoteId] = useState<string | null>(null);
   const [copiedNoteId, setCopiedNoteId] = useState<string | null>(null);
@@ -176,12 +179,17 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
 
       const chapter = CHAPTER_BY_ID[question.chapterId];
       const rawSubject = chapter?.subject;
-      const subjectKey: 'zoology' | 'botany' | 'chemistry' =
-        rawSubject === 'botany' || rawSubject === 'chemistry' ? rawSubject : 'zoology';
+      const subjectKey: 'zoology' | 'botany' | 'chemistry' | 'physics' =
+        rawSubject === 'botany' ||
+        rawSubject === 'chemistry' ||
+        rawSubject === 'physics'
+          ? rawSubject
+          : 'zoology';
       const subjectLabel = SUBJECT_LABELS[subjectKey] as
         | 'Zoology'
         | 'Botany'
-        | 'Chemistry';
+        | 'Chemistry'
+        | 'Physics';
 
       const wrongCount = Math.max(attempt?.wrongCount ?? 0, entry.wrongStreak ?? 0, 1);
       const selectedIdx = attempt?.selectedIndex;
@@ -224,6 +232,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
       zoology: 0,
       botany: 0,
       chemistry: 0,
+      physics: 0,
     };
     for (const item of allUnanalyzedMistakes) {
       counts[item.subjectKey] += 1;
@@ -276,6 +285,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
     if (isGenerating || batchMistakes.length === 0) return;
     setIsGenerating(true);
     setGenerationError(null);
+    setGenerationSessionExpired(false);
 
     try {
       const payload = {
@@ -321,6 +331,9 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
       const data = apiRes.data;
 
       if (!apiRes.ok || !data.note) {
+        if (apiRes.sessionExpired) {
+          setGenerationSessionExpired(true);
+        }
         if (onRecordApiUsage) {
           const errStatus =
             apiRes.status === 429 || data.usage?.status === 'rate_limited'
@@ -730,6 +743,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
                     onClick={() => {
                       setSubjectScope(opt.id);
                       setGenerationError(null);
+                      setGenerationSessionExpired(false);
                     }}
                     className={`relative px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                       active
@@ -830,21 +844,33 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
                 </motion.div>
               )}
 
-              {/* Error Banner with Retry */}
+              {/* Error Banner with Retry & Session Reload */}
               {generationError && !isGenerating && (
                 <div className="p-4 rounded-xl border border-red-500/25 bg-red-500/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start gap-2.5 text-xs text-red-700 dark:text-red-300 leading-relaxed">
                     <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{generationError}</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => void handleGenerateNote()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-500/30 text-xs font-medium text-red-700 dark:text-red-200 hover:bg-red-500/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <RefreshCw className="w-3.5 h-3.5" />
-                    <span>Retry</span>
-                  </button>
+                  <div className="flex items-center gap-2 shrink-0">
+                    {generationSessionExpired && (
+                      <button
+                        type="button"
+                        onClick={() => window.location.reload()}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-medium text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        <RefreshCw className="w-3.5 h-3.5" />
+                        <span>Reload App</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => void handleGenerateNote()}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-500/30 text-xs font-medium text-red-700 dark:text-red-200 hover:bg-red-500/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" />
+                      <span>Retry</span>
+                    </button>
+                  </div>
                 </div>
               )}
 

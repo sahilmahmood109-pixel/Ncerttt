@@ -38,6 +38,7 @@ import {
   QuestionNoteStudio,
 } from './QuestionNoteStudio';
 import { WhiteboardPreview } from './QuestionWhiteboardCanvas';
+import { hasWhiteboardContent } from '../utils/whiteboardPages';
 import { TextbookText, stripTextbookMarkup } from './TextbookText';
 
 interface BookmarksViewProps {
@@ -308,7 +309,7 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
               const noteVal = progress.notes[question.id] ?? '';
               const wbVal = progress.whiteboards?.[question.id] ?? null;
               const hasNoteOrBoard =
-                noteVal.trim().length > 0 || Boolean(wbVal && wbVal.strokes.length > 0);
+                noteVal.trim().length > 0 || hasWhiteboardContent(wbVal);
               const isBoardOpen = Boolean(openBoardIds[question.id]);
 
               return (
@@ -351,7 +352,7 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
                       }`}
                     >
                       <StickyNote className="w-3.5 h-3.5" />
-                      <span>{wbVal && wbVal.strokes.length > 0 ? 'Note + Board' : 'Note / Board'}</span>
+                      <span>{hasWhiteboardContent(wbVal) ? 'Note + Board' : 'Note / Board'}</span>
                       {hasNoteOrBoard && <span className={NEON_NOTE_DOT_CLASS} />}
                     </button>
                     <button
@@ -506,7 +507,7 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
                       placeholder="Add a personal revision note..."
                       className="w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent px-3 py-2 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 resize-y"
                     />
-                    {wbVal && wbVal.strokes.length > 0 && (
+                    {wbVal && hasWhiteboardContent(wbVal) && (
                       <div
                         onClick={() =>
                           setOpenBoardIds((prev) => ({ ...prev, [question.id]: true }))

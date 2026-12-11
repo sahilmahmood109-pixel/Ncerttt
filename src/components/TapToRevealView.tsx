@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import { User } from 'firebase/auth';
 import {
   ArrowLeft,
@@ -248,13 +249,18 @@ const AnswerSlotMask: React.FC<AnswerSlotMaskProps> = React.memo(({
           </div>
 
           {/* Crisp textbook answer plate (always pure white so NCERT colour formulas stay sharp in dark mode) */}
-          <div className="rounded-lg bg-white border border-zinc-200/90 dark:border-zinc-700/80 px-3.5 py-3 flex items-center justify-start overflow-x-auto">
+          <motion.div
+            initial={{ opacity: 0.35, filter: 'blur(8px)', scale: 0.98 }}
+            animate={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="rounded-lg bg-white border border-zinc-200/90 dark:border-zinc-700/80 px-3.5 py-3 flex items-center justify-start overflow-x-auto origin-center"
+          >
             <ChemistryPlateImage
               src={answerImg}
               alt={`NCERT Organic Conversion Solution (${num})`}
               compact
             />
-          </div>
+          </motion.div>
 
           {/* Self-check Mastery Actions */}
           <div className="flex flex-wrap items-center justify-between gap-2">

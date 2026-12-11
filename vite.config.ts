@@ -63,7 +63,9 @@ export default defineConfig(() => {
       firebaseCdnPlugin(),
       react(),
       tailwindcss(),
-      // Populates dist/ with all public/ assets (hardlinked so zero extra disk bloat)
+      // Populates dist/ with root PWA files from public/ (manifest, sw.js, icons) while skipping
+      // public/assets/ — server.ts already serves public/ directly in dev & prod, avoiding ~42 MB
+      // of duplicate archive weight during publishing.
       {
         name: 'link-public-assets-to-dist',
         apply: 'build',
@@ -71,8 +73,8 @@ export default defineConfig(() => {
           if (error) return;
           const publicDir = path.resolve(__dirname, 'public');
           const distDir = path.resolve(__dirname, 'dist');
-          const unusedUploads = path.resolve(publicDir, 'assets', 'aistudio');
-          linkDirectoryFiles(publicDir, distDir, unusedUploads);
+          const heavyPublicAssets = path.resolve(publicDir, 'assets');
+          linkDirectoryFiles(publicDir, distDir, heavyPublicAssets);
         },
       },
       // Copies src/assets into dist/ so root-relative URLs like

@@ -24,15 +24,41 @@ interface PdfPageCanvasProps {
   pageNumber: number;
   totalPages: number;
   zoomScale: number;
+  fitNonce: number;
 }
 
 const PdfPageCanvas: React.FC<PdfPageCanvasProps> = React.memo(
-  ({ pdfDoc, pageNumber, totalPages, zoomScale }) => {
+  ({ pdfDoc, pageNumber, totalPages, zoomScale, fitNonce }) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const containerRef = useRef<HTMLDivElement | null>(null);
-    const [rendering, setRendering] = useState(true);
+    const [shouldRender, setShouldRender] = useState(pageNumber <= 2);
+    const [rendering, setRendering] = useState(pageNumber <= 2);
+    const [pageError, setPageError] = useState<string | null>(null);
+    const [pageRetryNonce, setPageRetryNonce] = useState(0);
+
+    // Lazily activate rendering when a page scrolls near the viewport (prevents OOM/blank canvases on large uploaded PDFs)
+    useEffect(() => {
+      if (shouldRender) return;
+      const el = containerRef.current;
+      if (!el || typeof IntersectionObserver === 'undefined') {
+        setShouldRender(true);
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            setShouldRender(true);
+            observer.disconnect();
+          }
+        },
+        { rootMargin: '700px 0px' }
+      );
+      observer.observe(el);
+      return () => observer.disconnect();
+    }, [shouldRender]);
 
     useEffect(() => {
+      if (!shouldRender) return;
       let cancelled = false;
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       let renderTask: any = null;
@@ -40,6 +66,7 @@ const PdfPageCanvas: React.FC<PdfPageCanvasProps> = React.memo(
       const renderPage = async () => {
         if (!pdfDoc || !canvasRef.current || !containerRef.current) return;
         setRendering(true);
+        setPageError(null);
         try {
           const page = await pdfDoc.getPage(pageNumber);
           if (cancelled) return;
@@ -67,13 +94,21 @@ const PdfPageCanvas: React.FC<PdfPageCanvasProps> = React.memo(
           canvas.style.width = `${Math.floor(renderViewport.width / dpr)}px`;
           canvas.style.height = `${Math.floor(renderViewport.height / dpr)}px`;
 
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
           renderTask = page.render({
             canvasContext: ctx,
             viewport: renderViewport,
           });
           await renderTask.promise;
-        } catch {
-          // Ignore cancelled render task error on rapid zoom
+        } catch (err) {
+          const errName = (err as { name?: string } | null)?.name;
+          if (!cancelled && errName !== 'RenderingCancelledException') {
+            setPageError(
+              err instanceof Error ? err.message : 'Could not render this page.'
+            );
+          }
         } finally {
           if (!cancelled) {
             setRendering(false);
@@ -93,20 +128,40 @@ const PdfPageCanvas: React.FC<PdfPageCanvasProps> = React.memo(
           }
         }
       };
-    }, [pdfDoc, pageNumber, zoomScale]);
+    }, [shouldRender, pdfDoc, pageNumber, zoomScale, fitNonce, pageRetryNonce]);
 
     return (
       <div
         ref={containerRef}
         className="w-full flex flex-col items-center justify-center"
       >
-        <div className="relative rounded-lg overflow-hidden shadow-md border border-zinc-200 dark:border-zinc-800 bg-white max-w-full overflow-x-auto">
-          {rendering && (
-            <div className="absolute inset-0 flex items-center justify-center bg-white/70 dark:bg-zinc-900/70 z-10">
-              <Loader2 className="w-5 h-5 animate-spin text-zinc-500" />
+        <div className="relative rounded-lg overflow-hidden shadow-md border border-zinc-200 dark:border-zinc-800 bg-white max-w-full overflow-x-auto min-w-[260px] min-h-[340px] flex items-center justify-center">
+          {!shouldRender ? (
+            <div className="py-24 px-8 text-xs font-mono text-zinc-400">
+              Page {pageNumber}
             </div>
+          ) : pageError ? (
+            <div className="py-12 px-6 text-center space-y-2.5 max-w-xs">
+              <p className="text-xs font-medium text-rose-600">{pageError}</p>
+              <button
+                type="button"
+                onClick={() => setPageRetryNonce((n) => n + 1)}
+                className="px-3 py-1.5 text-xs font-medium rounded-md border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50 inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Retry Page {pageNumber}</span>
+              </button>
+            </div>
+          ) : (
+            <>
+              {rendering && (
+                <div className="absolute inset-0 flex items-center justify-center bg-white/75 z-10">
+                  <Loader2 className="w-5 h-5 animate-spin text-zinc-500" />
+                </div>
+              )}
+              <canvas ref={canvasRef} className="block mx-auto" />
+            </>
           )}
-          <canvas ref={canvasRef} className="block mx-auto" />
         </div>
         <span className="mt-1.5 text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
           Page {pageNumber} of {totalPages}
@@ -132,6 +187,28 @@ export const DirectPdfViewer: React.FC<DirectPdfViewerProps> = ({
   const [fullscreen, setFullscreen] = useState(false);
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
+  const [fitNonce, setFitNonce] = useState(0);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setFitNonce((n) => n + 1), 60);
+    return () => window.clearTimeout(t);
+  }, [fullscreen]);
+
+  useEffect(() => {
+    let timer: number | null = null;
+    let lastW = window.innerWidth;
+    const onResize = () => {
+      if (Math.abs(window.innerWidth - lastW) < 16) return;
+      lastW = window.innerWidth;
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(() => setFitNonce((n) => n + 1), 200);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      window.removeEventListener('resize', onResize);
+      if (timer) window.clearTimeout(timer);
+    };
+  }, []);
 
   useEffect(() => {
     const url = URL.createObjectURL(blob);
@@ -152,17 +229,14 @@ export const DirectPdfViewer: React.FC<DirectPdfViewerProps> = ({
       setLoadingDoc(true);
       setRenderError(null);
       try {
-        const { loadPdfjs } = await import('../utils/pdfjsLoader');
+        const { loadPdfjs, openPdfDocument } = await import('../utils/pdfjsLoader');
         const pdfjsLib = await loadPdfjs();
         if (cancelled) return;
 
         const arrayBuf = await blob.arrayBuffer();
         if (cancelled) return;
 
-        const loadingTask = pdfjsLib.getDocument({
-          data: new Uint8Array(arrayBuf),
-        });
-        loadedDoc = await loadingTask.promise;
+        loadedDoc = await openPdfDocument(pdfjsLib, new Uint8Array(arrayBuf));
         if (cancelled) {
           loadedDoc.destroy?.();
           return;
@@ -349,6 +423,7 @@ export const DirectPdfViewer: React.FC<DirectPdfViewerProps> = ({
               pageNumber={pageNum}
               totalPages={pageCount}
               zoomScale={zoomScale}
+              fitNonce={fitNonce}
             />
           ))
         )}

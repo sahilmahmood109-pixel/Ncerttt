@@ -8,9 +8,11 @@ import {
   SectionType,
   UserProgressState,
   WhiteboardBackground,
+  WhiteboardPage,
   WhiteboardStroke,
   WhiteboardTool,
 } from '../types/ncert';
+import { hasWhiteboardContent } from './whiteboardPages';
 
 const STORAGE_KEY = 'know-your-ncert-progress-v1';
 const THEME_KEY = 'know-your-ncert-theme';
@@ -185,7 +187,8 @@ function sanitizeAiMistakeNotes(raw: unknown): AiMistakeNote[] {
     const scope =
       obj.subjectScope === 'zoology' ||
       obj.subjectScope === 'botany' ||
-      obj.subjectScope === 'chemistry'
+      obj.subjectScope === 'chemistry' ||
+      obj.subjectScope === 'physics'
         ? obj.subjectScope
         : 'all';
     valid.push({
@@ -224,16 +227,10 @@ const VALID_WB_TOOLS = new Set<WhiteboardTool>([
   'circle',
 ]);
 
-export function sanitizeWhiteboard(raw: unknown): QuestionWhiteboard | null {
-  if (!raw || typeof raw !== 'object') return null;
-  const obj = raw as Partial<QuestionWhiteboard>;
-  const bg: WhiteboardBackground =
-    typeof obj.bg === 'string' && VALID_WB_BGS.has(obj.bg as WhiteboardBackground)
-      ? (obj.bg as WhiteboardBackground)
-      : 'plain';
-  const rawStrokes = Array.isArray(obj.strokes) ? obj.strokes : [];
+function sanitizeWhiteboardStrokes(rawStrokes: unknown): WhiteboardStroke[] {
+  if (!Array.isArray(rawStrokes)) return [];
   const strokes: WhiteboardStroke[] = [];
-  for (const s of rawStrokes.slice(0, 1500)) {
+  for (const s of rawStrokes.slice(0, 5000)) {
     if (!s || typeof s !== 'object') continue;
     const st = s as Partial<WhiteboardStroke>;
     if (typeof st.tool !== 'string' || !VALID_WB_TOOLS.has(st.tool as WhiteboardTool)) continue;
@@ -270,10 +267,67 @@ export function sanitizeWhiteboard(raw: unknown): QuestionWhiteboard | null {
     }
     strokes.push(stroke);
   }
-  if (strokes.length === 0) return null;
+  return strokes;
+}
+
+export function sanitizeWhiteboard(raw: unknown): QuestionWhiteboard | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const obj = raw as Partial<QuestionWhiteboard>;
+  const fallbackBg: WhiteboardBackground =
+    typeof obj.bg === 'string' && VALID_WB_BGS.has(obj.bg as WhiteboardBackground)
+      ? (obj.bg as WhiteboardBackground)
+      : 'plain';
+
+  const pages: WhiteboardPage[] = [];
+  let totalStrokes = 0;
+
+  if (Array.isArray(obj.pages) && obj.pages.length > 0) {
+    // Unlimited pages: preserve every valid page without artificial page count caps
+    for (let i = 0; i < obj.pages.length; i++) {
+      const rawPage = obj.pages[i];
+      if (!rawPage || typeof rawPage !== 'object') continue;
+      const p = rawPage as Partial<WhiteboardPage>;
+      const pageBg: WhiteboardBackground =
+        typeof p.bg === 'string' && VALID_WB_BGS.has(p.bg as WhiteboardBackground)
+          ? (p.bg as WhiteboardBackground)
+          : fallbackBg;
+      const pageStrokes = sanitizeWhiteboardStrokes(p.strokes);
+      totalStrokes += pageStrokes.length;
+      pages.push({
+        id:
+          typeof p.id === 'string' && p.id.trim().length > 0
+            ? p.id.slice(0, 64)
+            : `page-${pages.length + 1}`,
+        bg: pageBg,
+        strokes: pageStrokes,
+      });
+    }
+  }
+
+  if (pages.length === 0) {
+    const legacyStrokes = sanitizeWhiteboardStrokes(obj.strokes);
+    totalStrokes = legacyStrokes.length;
+    if (totalStrokes === 0) return null;
+    pages.push({
+      id: 'page-1',
+      bg: fallbackBg,
+      strokes: legacyStrokes,
+    });
+  }
+
+  if (totalStrokes === 0) return null;
+
+  const rawActiveIdx =
+    typeof obj.activePageIndex === 'number' && Number.isFinite(obj.activePageIndex)
+      ? Math.floor(obj.activePageIndex)
+      : 0;
+  const activePageIndex = Math.max(0, Math.min(pages.length - 1, rawActiveIdx));
+
   return {
-    bg,
-    strokes,
+    bg: pages[0].bg,
+    strokes: pages.length === 1 ? pages[0].strokes : [],
+    pages,
+    activePageIndex,
     updatedAt:
       typeof obj.updatedAt === 'string' && obj.updatedAt.length > 0
         ? obj.updatedAt.slice(0, 40)
@@ -305,7 +359,7 @@ export function hasQuestionNoteOrWhiteboard(
   ).trim();
   if (textNote.length > 0) return true;
   const wb = progress.whiteboards?.[questionId];
-  return Boolean(wb && wb.strokes.length > 0);
+  return hasWhiteboardContent(wb);
 }
 
 export function getTodayKey(): string {

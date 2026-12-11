@@ -1,6 +1,11 @@
 import { User } from 'firebase/auth';
 import { BioVoiceName } from '../data/biologyAudioScripts';
-import { resolveApiUrl } from './apiUrl';
+import {
+  isNativeApp,
+  looksLikeHtmlResponse,
+  requestApiJson,
+  resolveApiUrl,
+} from './apiUrl';
 import { VoiceHighlightCue } from './bioVoiceCache';
 import { sanitizeVoiceCuesList } from './bioPublishedVoice';
 
@@ -44,11 +49,17 @@ export function buildStaticAudioId(chapterId: string, pageNumber: number): strin
   return `${safeChapter || 'bio-chapter'}_p${safePage}`.slice(0, 96);
 }
 
-export function resolveStaticAssetUrl(assetPath: string, versionTag?: string): string {
-  const base = resolveApiUrl(assetPath);
+function withVersionTag(base: string, versionTag?: string): string {
   if (!versionTag) return base;
   const sep = base.includes('?') ? '&' : '?';
   return `${base}${sep}v=${encodeURIComponent(versionTag)}`;
+}
+
+export function resolveStaticAssetUrl(assetPath: string, versionTag?: string): string {
+  const normalizedPath = assetPath.startsWith('/') ? assetPath : `/${assetPath}`;
+  // Static assets under /assets/biology-audio/ are bundled directly into dist/ & the Capacitor APK
+  const base = isNativeApp() ? normalizedPath : resolveApiUrl(normalizedPath);
+  return withVersionTag(base, versionTag);
 }
 
 export function loadCachedStaticManifest(): Record<string, StaticBioAudioManifestEntry> {
@@ -114,22 +125,36 @@ function parseManifestItems(
 export async function fetchStaticBioAudioManifest(): Promise<
   Record<string, StaticBioAudioManifestEntry>
 > {
-  const urls = [
+  const staticUrls = [
     resolveStaticAssetUrl('/assets/biology-audio/manifest.json', String(Date.now())),
-    resolveApiUrl('/api/bio-audio/manifest'),
   ];
 
-  for (const url of urls) {
+  for (const url of staticUrls) {
     try {
       const res = await fetch(url, { cache: 'no-store' });
       if (!res.ok) continue;
-      const json = (await res.json()) as { items?: unknown };
+      const text = await res.text();
+      if (!text || looksLikeHtmlResponse(text)) continue;
+      const json = JSON.parse(text) as { items?: unknown };
       const parsed = parseManifestItems(json?.items);
       saveCachedStaticManifest(parsed);
       return parsed;
     } catch {
-      // try fallback url
+      // try API fallback
     }
+  }
+
+  try {
+    const apiRes = await requestApiJson<{ items?: unknown }>('GET', '/api/bio-audio/manifest', {
+      timeoutMs: 12000,
+    });
+    if (apiRes.ok && apiRes.data?.items) {
+      const parsed = parseManifestItems(apiRes.data.items);
+      saveCachedStaticManifest(parsed);
+      return parsed;
+    }
+  } catch {
+    // fallback to local cache
   }
 
   return loadCachedStaticManifest();
@@ -141,27 +166,41 @@ export async function fetchStaticBioAudioManifest(): Promise<
 export async function fetchStaticBioAudioPageDetail(
   entry: StaticBioAudioManifestEntry,
 ): Promise<StaticBioAudioPageDetail> {
-  const url = resolveStaticAssetUrl(
-    entry.metaUrl || `/assets/biology-audio/${entry.audioId}.json`,
-    entry.updatedAtIso || String(Date.now()),
+  const assetPath = entry.metaUrl || `/assets/biology-audio/${entry.audioId}.json`;
+  const candidates = Array.from(
+    new Set([
+      resolveStaticAssetUrl(assetPath, entry.updatedAtIso || String(Date.now())),
+      withVersionTag(resolveApiUrl(assetPath), entry.updatedAtIso || String(Date.now())),
+    ]),
   );
-  const res = await fetch(url, { cache: 'no-store' });
-  if (!res.ok) {
-    throw new Error(`Could not load audio details for Page ${entry.pageNumber}.`);
+
+  for (const url of candidates) {
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) continue;
+      const text = await res.text();
+      if (!text || looksLikeHtmlResponse(text)) continue;
+      const json = JSON.parse(text) as Record<string, unknown>;
+      return {
+        ...entry,
+        script: typeof json.script === 'string' ? json.script : '',
+        cues: sanitizeVoiceCuesList(json.cues),
+        durationSec: Number(json.durationSec) || entry.durationSec,
+        audioUrl:
+          typeof json.audioUrl === 'string' && json.audioUrl ? json.audioUrl : entry.audioUrl,
+        ttsEngine:
+          typeof json.ttsEngine === 'string' && json.ttsEngine ? json.ttsEngine : entry.ttsEngine,
+        updatedAtIso:
+          typeof json.updatedAtIso === 'string' && json.updatedAtIso
+            ? json.updatedAtIso
+            : entry.updatedAtIso,
+      };
+    } catch {
+      // try next candidate
+    }
   }
-  const json = (await res.json()) as Record<string, unknown>;
-  return {
-    ...entry,
-    script: typeof json.script === 'string' ? json.script : '',
-    cues: sanitizeVoiceCuesList(json.cues),
-    durationSec: Number(json.durationSec) || entry.durationSec,
-    audioUrl: typeof json.audioUrl === 'string' && json.audioUrl ? json.audioUrl : entry.audioUrl,
-    ttsEngine: typeof json.ttsEngine === 'string' && json.ttsEngine ? json.ttsEngine : entry.ttsEngine,
-    updatedAtIso:
-      typeof json.updatedAtIso === 'string' && json.updatedAtIso
-        ? json.updatedAtIso
-        : entry.updatedAtIso,
-  };
+
+  throw new Error(`Could not load audio details for Page ${entry.pageNumber}.`);
 }
 
 /**
@@ -172,14 +211,17 @@ export async function deleteStaticBioAudioPage(
   audioId: string,
 ): Promise<void> {
   const idToken = await user.getIdToken();
-  const res = await fetch(resolveApiUrl(`/api/bio-page-voice/${encodeURIComponent(audioId)}`), {
-    method: 'DELETE',
-    headers: {
-      Authorization: `Bearer ${idToken}`,
+  const res = await requestApiJson<{ error?: string }>(
+    'DELETE',
+    `/api/bio-page-voice/${encodeURIComponent(audioId)}`,
+    {
+      headers: {
+        Authorization: `Bearer ${idToken}`,
+      },
+      timeoutMs: 15000,
     },
-  });
+  );
   if (!res.ok) {
-    const errJson = (await res.json().catch(() => ({}))) as { error?: string };
-    throw new Error(errJson.error || 'Could not remove saved page audio.');
+    throw new Error(res.data?.error || 'Could not remove saved page audio.');
   }
 }

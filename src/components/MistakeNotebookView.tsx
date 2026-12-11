@@ -3,7 +3,9 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   Bookmark,
   BookOpen,
+  CalendarCheck,
   CheckCircle2,
+  Clock,
   Flag,
   NotebookPen,
   PenTool,
@@ -27,12 +29,17 @@ import {
   Question,
   QuestionWhiteboard,
   SECTION_SHORT_LABELS,
+  SUBJECT_ACCENTS,
   SUBJECT_LABELS,
   SectionType,
   SubjectId,
   UserProgressState,
 } from '../types/ncert';
 import { formatShortDate } from '../utils/storage';
+import {
+  getDueMistakes,
+  getMistakeReviewMeta,
+} from '../utils/spacedRepetition';
 import { QuestionDiagram } from './QuestionDiagram';
 import {
   NEON_NOTE_BUTTON_ACTIVE_CLASS,
@@ -40,6 +47,7 @@ import {
   QuestionNoteStudio,
 } from './QuestionNoteStudio';
 import { WhiteboardPreview } from './QuestionWhiteboardCanvas';
+import { hasWhiteboardContent } from '../utils/whiteboardPages';
 import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
 import { TextbookText, stripTextbookMarkup } from './TextbookText';
 
@@ -86,7 +94,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
   onReportQuestion,
   onAdminEditQuestion,
 }) => {
-  const [statusFilter, setStatusFilter] = useState<'all' | MistakeStatus>('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'due-today' | MistakeStatus>('all');
   const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
   const [chapterFilter, setChapterFilter] = useState<string>('all');
   const [sectionFilter, setSectionFilter] = useState<'all' | SectionType>('all');
@@ -141,6 +149,12 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
       .sort((a, b) => b.entry.addedAt.localeCompare(a.entry.addedAt));
   }, [progress.mistakes, progress.attempts, overrideVersion]);
 
+  const dueMistakes = useMemo(() => getDueMistakes(progress), [progress]);
+  const dueMistakeIdSet = useMemo(
+    () => new Set(dueMistakes.map((d) => d.entry.questionId)),
+    [dueMistakes]
+  );
+
   const counts = useMemo(() => {
     const needsReview = allEntries.filter((e) => e.entry.status === 'needs-review').length;
     const practicing = allEntries.filter((e) => e.entry.status === 'practicing').length;
@@ -151,14 +165,19 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
       practicing,
       mastered,
       active: needsReview + practicing,
+      dueToday: dueMistakes.length,
     };
-  }, [allEntries]);
+  }, [allEntries, dueMistakes.length]);
 
   const filteredEntries = useMemo(() => {
     const qLower = query.trim().toLowerCase();
     return allEntries.filter(({ entry, question, chapter }) => {
       const subj: SubjectId = chapter.subject ?? 'zoology';
-      if (statusFilter !== 'all' && entry.status !== statusFilter) return false;
+      if (statusFilter === 'due-today') {
+        if (!dueMistakeIdSet.has(entry.questionId)) return false;
+      } else if (statusFilter !== 'all' && entry.status !== statusFilter) {
+        return false;
+      }
       if (subjectFilter !== 'all' && subj !== subjectFilter) return false;
       if (chapterFilter !== 'all' && entry.chapterId !== chapterFilter) return false;
       if (sectionFilter !== 'all' && question.section !== sectionFilter) return false;
@@ -176,6 +195,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
   }, [
     allEntries,
     statusFilter,
+    dueMistakeIdSet,
     subjectFilter,
     chapterFilter,
     sectionFilter,
@@ -240,8 +260,57 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
         )}
       </div>
 
+      {/* Spaced Repetition Scheduler Banner */}
+      {counts.active > 0 && (
+        <div className="p-4 sm:p-5 rounded-xl border border-amber-500/30 bg-amber-50/60 dark:bg-amber-950/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-lg border border-amber-500/30 bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
+              <CalendarCheck className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
+                  Spaced Repetition Queue · {counts.dueToday} Due Today
+                </p>
+                <span className="text-[11px] font-mono text-amber-700 dark:text-amber-300">
+                  1d → 3d → 7d → 21d
+                </span>
+              </div>
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+                {counts.dueToday > 0
+                  ? 'Review due mistakes before memory decays. Each consecutive right answer pushes the next review farther out.'
+                  : 'You are all caught up on scheduled spaced-repetition reviews for today!'}
+              </p>
+            </div>
+          </div>
+
+          {counts.dueToday > 0 && (
+            <button
+              type="button"
+              onClick={() =>
+                onStartMistakeDrill(
+                  undefined,
+                  'active',
+                  dueMistakes.map((d) => d.question)
+                )
+              }
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-amber-600 text-white hover:bg-amber-700 transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Play className="w-3.5 h-3.5" />
+              <span>Drill {counts.dueToday} Due Today</span>
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Summary Strip */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+        <div className="p-4 rounded-xl border border-amber-500/30 bg-white dark:bg-[#131316]">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Due Today (SRS)</p>
+          <p className="mt-1.5 text-2xl font-semibold font-mono tabular-nums text-amber-600 dark:text-amber-400">
+            <AnimatedNumber value={counts.dueToday} />
+          </p>
+        </div>
         <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">Needs Review</p>
           <p className="mt-1.5 text-2xl font-semibold font-mono tabular-nums text-red-600 dark:text-red-400">
@@ -250,7 +319,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
         </div>
         <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">Practicing</p>
-          <p className="mt-1.5 text-2xl font-semibold font-mono tabular-nums text-amber-600 dark:text-amber-400">
+          <p className="mt-1.5 text-2xl font-semibold font-mono tabular-nums text-sky-600 dark:text-sky-400">
             <AnimatedNumber value={counts.practicing} />
           </p>
         </div>
@@ -265,10 +334,11 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
       {/* Filters */}
       {allEntries.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+          <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
             {(
               [
                 ['all', `All (${counts.total})`],
+                ['due-today', `Due Today (${counts.dueToday})`],
                 ['needs-review', `Needs Review (${counts.needsReview})`],
                 ['practicing', `Practicing (${counts.practicing})`],
                 ['mastered', `Mastered (${counts.mastered})`],
@@ -419,11 +489,15 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
               const noteVal = progress.notes[question.id] ?? entry.note ?? '';
               const wbVal = progress.whiteboards?.[question.id] ?? null;
               const hasNoteOrBoard =
-                noteVal.trim().length > 0 || Boolean(wbVal && wbVal.strokes.length > 0);
+                noteVal.trim().length > 0 || hasWhiteboardContent(wbVal);
               const isBoardOpen = Boolean(openBoardIds[question.id]);
               const lastWrong =
                 attempt && !attempt.isCorrect ? attempt.selectedIndex : undefined;
               const isMastering = Boolean(masteringIds[question.id]);
+
+              const reviewMeta = getMistakeReviewMeta(entry);
+              const subjId: SubjectId = chapter.subject ?? 'zoology';
+              const subjAccent = SUBJECT_ACCENTS[subjId];
 
               return (
                 <motion.div
@@ -444,24 +518,37 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
                   className={`p-6 rounded-xl border bg-white dark:bg-[#131316] space-y-4 transition-colors ${
                     isMastering
                       ? 'border-emerald-500/60 bg-emerald-500/[0.04]'
+                      : reviewMeta.isDue
+                      ? 'border-amber-500/35 dark:border-amber-500/30'
                       : 'border-zinc-200 dark:border-zinc-800/90'
                   }`}
                 >
                 {/* Top Metadata Row */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className={`inline-flex items-center gap-1.5 font-sans font-medium ${subjAccent.text}`}>
+                      <span className={`w-1.5 h-1.5 rounded-full ${subjAccent.dot}`} />
+                      {SUBJECT_LABELS[subjId]}
+                    </span>
                     <span className="font-medium text-zinc-800 dark:text-zinc-200">
-                      {SUBJECT_LABELS[chapter.subject ?? 'zoology']} · Ch. {chapter.code} · {chapter.shortTitle}
+                      Ch. {chapter.code} · {chapter.shortTitle}
                     </span>
                     <span>·</span>
                     <span>
                       {SECTION_SHORT_LABELS[question.section]} Q.{question.number}
                     </span>
                     <span>·</span>
-                    <span>
-                      {entry.source === 'auto'
-                        ? `Missed ${Math.max(1, attempt?.wrongCount ?? entry.wrongStreak)}x`
-                        : 'Flagged manually'}
+                    <span
+                      className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[11px] ${
+                        reviewMeta.isDue
+                          ? 'border-amber-500/40 bg-amber-500/12 text-amber-700 dark:text-amber-300 font-medium'
+                          : entry.status === 'mastered'
+                          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                          : 'border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400'
+                      }`}
+                    >
+                      <Clock className="w-3 h-3" />
+                      <span>{reviewMeta.dueLabel}</span>
                     </span>
                     <span>·</span>
                     <span>Added {formatShortDate(entry.addedAt)}</span>
@@ -486,7 +573,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
                     >
                       <StickyNote className="w-3.5 h-3.5" />
                       <span className="hidden sm:inline">
-                        {wbVal && wbVal.strokes.length > 0 ? 'Note + Board' : 'Note / Board'}
+                        {hasWhiteboardContent(wbVal) ? 'Note + Board' : 'Note / Board'}
                       </span>
                       {hasNoteOrBoard && <span className={NEON_NOTE_DOT_CLASS} />}
                     </button>
@@ -644,7 +731,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
                         placeholder="Add a personal takeaway or NCERT line reminder for future revision..."
                         className="w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent px-3 py-2 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 resize-y"
                       />
-                      {wbVal && wbVal.strokes.length > 0 && (
+                      {wbVal && hasWhiteboardContent(wbVal) && (
                         <div
                           onClick={() =>
                             setOpenBoardIds((prev) => ({ ...prev, [question.id]: true }))

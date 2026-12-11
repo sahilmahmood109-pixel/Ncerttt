@@ -39,6 +39,11 @@ import {
   QuestionNoteStudio,
 } from './QuestionNoteStudio';
 import { WhiteboardPreview } from './QuestionWhiteboardCanvas';
+import {
+  countWhiteboardPages,
+  countWhiteboardStrokes,
+  hasWhiteboardContent,
+} from '../utils/whiteboardPages';
 import { TextbookText, stripTextbookMarkup } from './TextbookText';
 
 interface MyNotesViewProps {
@@ -105,7 +110,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
     }
     if (progress.whiteboards) {
       for (const [id, wb] of Object.entries(progress.whiteboards)) {
-        if (wb && Array.isArray(wb.strokes) && wb.strokes.length > 0) {
+        if (hasWhiteboardContent(wb)) {
           idSet.add(id);
         }
       }
@@ -130,7 +135,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
       const noteText = progress.notes[id] || progress.mistakes[id]?.note || '';
       const wb = progress.whiteboards?.[id] ?? null;
       const hasText = noteText.trim().length > 0;
-      const hasBoard = Boolean(wb && wb.strokes.length > 0);
+      const hasBoard = hasWhiteboardContent(wb);
       if (!hasText && !hasBoard) continue;
 
       const wbTime = wb?.updatedAt ? Date.parse(wb.updatedAt) : 0;
@@ -648,14 +653,20 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
                         </div>
 
                         {/* Saved Whiteboard Preview or Quick Launch */}
-                        {whiteboard && whiteboard.strokes.length > 0 ? (
+                        {whiteboard && hasWhiteboardContent(whiteboard) ? (
                           <div className="space-y-1.5">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                              <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 tabular-nums">
                                 <PenTool className="w-3 h-3 text-emerald-600 dark:text-[#39FF14]" />
                                 <span>
-                                  Saved Whiteboard ({whiteboard.strokes.length}{' '}
-                                  {whiteboard.strokes.length === 1 ? 'stroke' : 'strokes'})
+                                  {(() => {
+                                    const pCount = countWhiteboardPages(whiteboard);
+                                    const sCount = countWhiteboardStrokes(whiteboard);
+                                    const strokePart = `${sCount} ${sCount === 1 ? 'stroke' : 'strokes'}`;
+                                    return pCount > 1
+                                      ? `Saved Whiteboard · ${pCount} pages · ${strokePart}`
+                                      : `Saved Whiteboard · ${strokePart}`;
+                                  })()}
                                 </span>
                               </span>
 
