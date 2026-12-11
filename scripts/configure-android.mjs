@@ -122,4 +122,39 @@ if (Number.isFinite(runNumber) && runNumber > 0 && fs.existsSync(appGradlePath))
   fs.writeFileSync(appGradlePath, gradle);
 }
 
-console.log('Configured Android launcher icons, dark splash screen, and theme colors successfully.');
+// 8. Allow async HTML5/WebView audio playback (LineWise Audio Tutor & NCERT Voice) without autoplay blocks
+const mainActivityPath = path.join(
+  root,
+  'android',
+  'app',
+  'src',
+  'main',
+  'java',
+  'com',
+  'sahil',
+  'knowyourncert',
+  'MainActivity.java',
+);
+if (fs.existsSync(mainActivityPath)) {
+  const mainActivityJava = `package com.sahil.knowyourncert;
+
+import android.webkit.WebView;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+    @Override
+    public void onStart() {
+        super.onStart();
+        if (this.bridge != null) {
+            WebView webView = this.bridge.getWebView();
+            if (webView != null && webView.getSettings() != null) {
+                webView.getSettings().setMediaPlaybackRequiresUserGesture(false);
+            }
+        }
+    }
+}
+`;
+  fs.writeFileSync(mainActivityPath, mainActivityJava);
+}
+
+console.log('Configured Android launcher icons, dark splash screen, theme colors, and WebView audio playback successfully.');

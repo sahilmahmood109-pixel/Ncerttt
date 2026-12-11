@@ -47,6 +47,7 @@ import {
   playLineWisePhase,
   preCacheLineWiseClips,
   prefetchLineWiseTts,
+  resetLineWiseTtsCooldown,
   unlockLineWiseAudio,
 } from '../utils/linewiseAudioEngine';
 import { resolveApiUrl } from '../utils/apiUrl';
@@ -113,6 +114,7 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
   });
   const [autoNextPage, setAutoNextPage] = useState(true);
   const [audioEngineKind, setAudioEngineKind] = useState<AudioEngineKind>('sarvam-ai');
+  const [audioError, setAudioError] = useState<string | null>(null);
   const [manifestVersion, setManifestVersion] = useState(0);
   const [preCacheProgress, setPreCacheProgress] = useState<{ done: number; total: number } | null>(
     null
@@ -353,6 +355,14 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
         onEngineResolved: (engine) => {
           if (audioRunIdRef.current === runId) {
             setAudioEngineKind(engine);
+            if (
+              engine === 'sarvam-ai' ||
+              engine === 'sarvam-cached' ||
+              engine === 'gemini-tts' ||
+              engine === 'cached'
+            ) {
+              setAudioError(null);
+            }
             if (engine === 'sarvam-ai' || engine === 'sarvam-cached') {
               setManifestVersion((v) => v + 1);
             }
@@ -400,10 +410,11 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
         },
         onError: (errMsg) => {
           if (audioRunIdRef.current !== runId) return;
+          setAudioError(errMsg);
           const now = Date.now();
           if (now - lastAudioErrorToastRef.current > 15000) {
             lastAudioErrorToastRef.current = now;
-            onNotify?.(`Voice fallback active: ${errMsg}`);
+            onNotify?.(`Voice error: ${errMsg}`);
           }
         },
       });
@@ -1371,6 +1382,14 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
                 pageCachedCount={pageAudioCacheStats.cached}
                 pageTotalClips={pageAudioCacheStats.total}
                 preCacheProgress={preCacheProgress}
+                audioError={audioError}
+                onRetryAudio={() => {
+                  if (!activeChapter || !currentPage) return;
+                  resetLineWiseTtsCooldown();
+                  setAudioError(null);
+                  unlockLineWiseAudio();
+                  startAudioAt(activeChapter, currentPageIndex, activeAudioBlockIndex);
+                }}
                 onTogglePlay={handleTogglePlayPause}
                 onPrevBlock={handleAudioPrevBlock}
                 onNextBlock={handleAudioNextBlock}

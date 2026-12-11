@@ -37,6 +37,8 @@ interface LineWiseAudioBarProps {
   pageCachedCount: number;
   pageTotalClips: number;
   preCacheProgress: { done: number; total: number } | null;
+  audioError?: string | null;
+  onRetryAudio?: () => void;
   onTogglePlay: () => void;
   onPrevBlock: () => void;
   onNextBlock: () => void;
@@ -64,6 +66,8 @@ export const LineWiseAudioBar: React.FC<LineWiseAudioBarProps> = ({
   pageCachedCount,
   pageTotalClips,
   preCacheProgress,
+  audioError,
+  onRetryAudio,
   onTogglePlay,
   onPrevBlock,
   onNextBlock,
@@ -125,6 +129,22 @@ export const LineWiseAudioBar: React.FC<LineWiseAudioBarProps> = ({
             >
               <X className="w-4 h-4" />
             </button>
+          </div>
+        )}
+
+        {/* Inline voice error / diagnostics with one-tap retry */}
+        {audioError && (
+          <div className="rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/90 dark:bg-rose-950/40 px-3 py-1.5 flex items-center justify-between gap-2 text-[11.5px] text-rose-800 dark:text-rose-200">
+            <span className="min-w-0 truncate">{audioError}</span>
+            {onRetryAudio && (
+              <button
+                type="button"
+                onClick={onRetryAudio}
+                className="shrink-0 px-2 py-0.5 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-semibold cursor-pointer"
+              >
+                Retry
+              </button>
+            )}
           </div>
         )}
 

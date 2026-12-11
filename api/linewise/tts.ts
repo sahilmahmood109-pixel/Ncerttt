@@ -35,19 +35,13 @@ const VOICE_TO_SARVAM_PRESET: Record<string, SarvamVoicePreset> = {
   Kore: {
     displayName: 'Sanchita (Educational F)',
     preferredName: 'sanchita',
-    preferredStyles: ['educat', 'edtech', 'elearn', 'teach', 'narrat', 'companion', 'assistant', 'convers'],
+    preferredStyles: ['edtech', 'educat', 'companion', 'elearn', 'teach', 'narrat', 'assistant', 'convers'],
     v4Candidates: [
-      'sanchita_enhi_education',
-      'sanchita_hi_education',
-      'sanchita_en_education',
-      'sanchita_enhi_elearning',
-      'sanchita_hi_elearning',
-      'sanchita_en_elearning',
+      'sanchita_hi_edtech',
+      'sanchita_en_companion',
       'sanchita_enhi_companion',
       'sanchita_hi_companion',
-      'sanchita_en_companion',
-      'sanchita_hi_assistant',
-      'sanchita_en_assistant',
+      'sanchita_en_edtech',
       'sanchita',
     ],
     v3FallbackSpeaker: 'ishita',
@@ -56,14 +50,11 @@ const VOICE_TO_SARVAM_PRESET: Record<string, SarvamVoicePreset> = {
   Puck: {
     displayName: 'Kalpit / Shubh (Teacher M)',
     preferredName: 'kalpit',
-    preferredStyles: ['educat', 'elearn', 'narrat', 'convers', 'assistant', 'companion'],
+    preferredStyles: ['edtech', 'educat', 'elearn', 'narrat', 'convers', 'assistant', 'companion'],
     v4Candidates: [
-      'kalpit_enhi_education',
-      'kalpit_hi_education',
-      'kalpit_en_education',
-      'shubh_enhi_education',
+      'kalpit_en_edtech',
+      'kalpit_hi_edtech',
       'shubh_hi_conversational',
-      'shubh_enhi_ads',
       'shubh',
     ],
     v3FallbackSpeaker: 'shubh',
@@ -72,11 +63,10 @@ const VOICE_TO_SARVAM_PRESET: Record<string, SarvamVoicePreset> = {
   Zephyr: {
     displayName: 'Ishita (Hinglish Mentor F)',
     preferredName: 'ishita',
-    preferredStyles: ['educat', 'companion', 'convers', 'narrat', 'assistant'],
+    preferredStyles: ['companion', 'edtech', 'educat', 'convers', 'narrat', 'assistant'],
     v4Candidates: [
       'ishita_enhi_companion',
-      'ishita_hi_education',
-      'ishita_enhi_education',
+      'ishita_hi_edtech',
       'simran_hi_conversation',
       'ishita',
     ],
@@ -86,12 +76,11 @@ const VOICE_TO_SARVAM_PRESET: Record<string, SarvamVoicePreset> = {
   Charon: {
     displayName: 'Aditya (Mentor M)',
     preferredName: 'aditya',
-    preferredStyles: ['educat', 'narrat', 'convers', 'assistant', 'companion'],
+    preferredStyles: ['convers', 'edtech', 'educat', 'narrat', 'assistant', 'companion'],
     v4Candidates: [
-      'aditya_hi_education',
-      'aditya_enhi_education',
-      'aditya_hi_conversation',
+      'aditya_hi_conversational',
       'aditya_en_companion',
+      'aditya_hi_edtech',
       'aditya',
     ],
     v3FallbackSpeaker: 'aditya',
@@ -101,7 +90,7 @@ const VOICE_TO_SARVAM_PRESET: Record<string, SarvamVoicePreset> = {
 
 const SARVAM_TTS_REST_URL = 'https://api.sarvam.ai/text-to-speech';
 const SARVAM_TTS_STREAM_URL = 'https://api.sarvam.ai/text-to-speech/stream';
-const GEMINI_TTS_MODELS = ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'];
+const GEMINI_TTS_MODELS = ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
 
 const resolvedSpeakerCache = new Map<string, ResolvedSarvamSpeaker>();
 const ttsMemCache = new Map<
@@ -624,7 +613,16 @@ export default async function handler(
     return;
   }
 
-  const ai = new GoogleGenAI({ apiKey: geminiKey });
+  // speechConfig and speechMetadata require apiVersion: 'v1beta' on @google/genai >= 3.0.0
+  const ttsAi = new GoogleGenAI({
+    apiKey: geminiKey,
+    apiVersion: 'v1beta',
+    httpOptions: {
+      headers: {
+        'User-Agent': 'aistudio-build',
+      },
+    },
+  });
   const speechStyle =
     phase === 'hinglish'
       ? 'Warm, friendly Indian NEET tutor explaining NCERT concepts clearly in natural Hinglish with crisp English scientific terms'
@@ -633,12 +631,19 @@ export default async function handler(
   let lastErr: unknown = null;
   for (const model of GEMINI_TTS_MODELS) {
     try {
-      const ttsResponse = await ai.models.generateContent({
+      const ttsResponse = await ttsAi.models.generateContent({
         model,
         contents: [
           {
             role: 'user',
-            parts: [{ text: `${speechStyle}:\n${sanitizeSpokenText(text)}` }],
+            parts: model.startsWith('gemini-3.8-')
+              ? [
+                  {
+                    text: sanitizeSpokenText(text),
+                    speechMetadata: { style: speechStyle },
+                  },
+                ]
+              : [{ text: `${speechStyle}:\n${sanitizeSpokenText(text)}` }],
           },
         ],
         config: {

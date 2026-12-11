@@ -349,54 +349,59 @@ export async function postApiJson<T extends object>(
     if (options?.signal?.aborted) {
       throw new DOMException('Aborted', 'AbortError');
     }
-    const nativeRes = await CapacitorHttp.post({
-      url,
-      headers,
-      data: payload,
-      connectTimeout: options?.timeoutMs ?? 25000,
-      readTimeout: options?.timeoutMs ?? 45000,
-    });
-    if (options?.signal?.aborted) {
-      throw new DOMException('Aborted', 'AbortError');
-    }
-
-    const rawData: unknown = nativeRes.data;
-    if (looksLikeHtmlResponse(rawData) || nativeRes.status === 302) {
-      const hint = buildHtmlProxyErrorMessage({
-        usedUrl: url,
-        isSpaFallback: typeof rawData === 'string' && looksLikeSpaIndexHtml(rawData),
+    try {
+      const nativeRes = await CapacitorHttp.post({
+        url,
+        headers,
+        data: payload,
+        connectTimeout: options?.timeoutMs ?? 25000,
+        readTimeout: options?.timeoutMs ?? 45000,
       });
-      return {
-        ok: false,
-        status: nativeRes.status || 401,
-        data: { error: hint.message } as unknown as T,
-        blockedByAuthProxy: true,
-        sessionExpired: hint.sessionExpired,
-      };
-    }
-
-    let parsed: T;
-    if (typeof rawData === 'string') {
-      try {
-        parsed = JSON.parse(rawData) as T;
-      } catch {
-        parsed = {
-          error: isPrivateAiStudioProxyOrigin(url)
-            ? NATIVE_AUTH_PROXY_HINT
-            : 'Unexpected response from AI server. Please try again.',
-        } as unknown as T;
+      if (options?.signal?.aborted) {
+        throw new DOMException('Aborted', 'AbortError');
       }
-    } else if (rawData && typeof rawData === 'object') {
-      parsed = rawData as T;
-    } else {
-      parsed = {} as T;
-    }
 
-    return {
-      ok: nativeRes.status >= 200 && nativeRes.status < 300,
-      status: nativeRes.status,
-      data: parsed,
-    };
+      const rawData: unknown = nativeRes.data;
+      if (looksLikeHtmlResponse(rawData) || nativeRes.status === 302) {
+        const hint = buildHtmlProxyErrorMessage({
+          usedUrl: url,
+          isSpaFallback: typeof rawData === 'string' && looksLikeSpaIndexHtml(rawData),
+        });
+        return {
+          ok: false,
+          status: nativeRes.status || 401,
+          data: { error: hint.message } as unknown as T,
+          blockedByAuthProxy: true,
+          sessionExpired: hint.sessionExpired,
+        };
+      }
+
+      let parsed: T;
+      if (typeof rawData === 'string') {
+        try {
+          parsed = JSON.parse(rawData) as T;
+        } catch {
+          parsed = {
+            error: isPrivateAiStudioProxyOrigin(url)
+              ? NATIVE_AUTH_PROXY_HINT
+              : 'Unexpected response from AI server. Please try again.',
+          } as unknown as T;
+        }
+      } else if (rawData && typeof rawData === 'object') {
+        parsed = rawData as T;
+      } else {
+        parsed = {} as T;
+      }
+
+      return {
+        ok: nativeRes.status >= 200 && nativeRes.status < 300,
+        status: nativeRes.status,
+        data: parsed,
+      };
+    } catch (nativeErr) {
+      if (options?.signal?.aborted) throw nativeErr;
+      // Fall through to standard WebView fetch() with CORS headers
+    }
   }
 
   // Web / PWA / TWA resilient fetch path with optional timeout enforcement
@@ -483,44 +488,49 @@ export async function requestApiJson<T extends object>(
     if (options?.signal?.aborted) {
       throw new DOMException('Aborted', 'AbortError');
     }
-    const nativeRes = await CapacitorHttp.request({
-      method,
-      url: primaryUrl,
-      headers,
-      connectTimeout: options?.timeoutMs ?? 20000,
-      readTimeout: options?.timeoutMs ?? 30000,
-    });
-    const rawData: unknown = nativeRes.data;
-    if (looksLikeHtmlResponse(rawData) || nativeRes.status === 302) {
-      const hint = buildHtmlProxyErrorMessage({
-        usedUrl: primaryUrl,
-        isSpaFallback: typeof rawData === 'string' && looksLikeSpaIndexHtml(rawData),
+    try {
+      const nativeRes = await CapacitorHttp.request({
+        method,
+        url: primaryUrl,
+        headers,
+        connectTimeout: options?.timeoutMs ?? 20000,
+        readTimeout: options?.timeoutMs ?? 30000,
       });
-      return {
-        ok: false,
-        status: nativeRes.status || 401,
-        data: { error: hint.message } as unknown as T,
-        blockedByAuthProxy: true,
-        sessionExpired: hint.sessionExpired,
-      };
-    }
-    let parsed: T;
-    if (typeof rawData === 'string') {
-      try {
-        parsed = JSON.parse(rawData) as T;
-      } catch {
+      const rawData: unknown = nativeRes.data;
+      if (looksLikeHtmlResponse(rawData) || nativeRes.status === 302) {
+        const hint = buildHtmlProxyErrorMessage({
+          usedUrl: primaryUrl,
+          isSpaFallback: typeof rawData === 'string' && looksLikeSpaIndexHtml(rawData),
+        });
+        return {
+          ok: false,
+          status: nativeRes.status || 401,
+          data: { error: hint.message } as unknown as T,
+          blockedByAuthProxy: true,
+          sessionExpired: hint.sessionExpired,
+        };
+      }
+      let parsed: T;
+      if (typeof rawData === 'string') {
+        try {
+          parsed = JSON.parse(rawData) as T;
+        } catch {
+          parsed = {} as T;
+        }
+      } else if (rawData && typeof rawData === 'object') {
+        parsed = rawData as T;
+      } else {
         parsed = {} as T;
       }
-    } else if (rawData && typeof rawData === 'object') {
-      parsed = rawData as T;
-    } else {
-      parsed = {} as T;
+      return {
+        ok: nativeRes.status >= 200 && nativeRes.status < 300,
+        status: nativeRes.status,
+        data: parsed,
+      };
+    } catch (nativeErr) {
+      if (options?.signal?.aborted) throw nativeErr;
+      // Fall through to standard WebView fetch()
     }
-    return {
-      ok: nativeRes.status >= 200 && nativeRes.status < 300,
-      status: nativeRes.status,
-      data: parsed,
-    };
   }
 
   const linkedAbort = createLinkedAbortController(options?.signal, options?.timeoutMs);
