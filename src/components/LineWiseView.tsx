@@ -47,6 +47,7 @@ import {
   playLineWisePhase,
   preCacheLineWiseClips,
   prefetchLineWiseTts,
+  unlockLineWiseAudio,
 } from '../utils/linewiseAudioEngine';
 import { resolveApiUrl } from '../utils/apiUrl';
 import { LineWiseReader } from './LineWiseReader';
@@ -122,6 +123,7 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
   const preAudioRevealedRef = useRef<string[] | null>(null);
   const cloudSaveTimersRef = useRef<Map<string, number>>(new Map());
   const audioRunIdRef = useRef(0);
+  const lastAudioErrorToastRef = useRef(0);
   const audioStateRef = useRef({
     audioTutorOn,
     audioPlayMode,
@@ -396,9 +398,17 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
 
           setIsAudioPlaying(false);
         },
+        onError: (errMsg) => {
+          if (audioRunIdRef.current !== runId) return;
+          const now = Date.now();
+          if (now - lastAudioErrorToastRef.current > 15000) {
+            lastAudioErrorToastRef.current = now;
+            onNotify?.(`Voice fallback active: ${errMsg}`);
+          }
+        },
       });
     },
-    [stopPlaybackOnly]
+    [onNotify, stopPlaybackOnly]
   );
 
   // Toggle Audio Tutor ON / OFF with exact mask-state snapshot & restore
@@ -424,6 +434,9 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
         }
         return;
       }
+
+      // Synchronously unlock Android WebView / mobile PWA audio within user gesture before async TTS fetch
+      unlockLineWiseAudio();
 
       // Turning ON (or jumping straight to a block from Study Mode)
       if (!audioTutorOn) {
@@ -489,6 +502,7 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       if (audioTutorOn) {
+        unlockLineWiseAudio();
         startAudioAt(activeChapter, targetIdx, 0);
       }
     },
@@ -683,6 +697,7 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
   const handleTogglePlayPause = () => {
     if (!activeChapter || !currentPage) return;
     if (!playbackHandleRef.current) {
+      unlockLineWiseAudio();
       startAudioAt(activeChapter, currentPageIndex, activeAudioBlockIndex);
       return;
     }
@@ -690,6 +705,7 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
       playbackHandleRef.current.pause();
       setIsAudioPlaying(false);
     } else {
+      unlockLineWiseAudio();
       playbackHandleRef.current.resume();
       setIsAudioPlaying(true);
     }
@@ -697,12 +713,14 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
 
   const handleAudioPrevBlock = () => {
     if (!activeChapter || !currentPage || activeAudioBlockIndex <= 0) return;
+    unlockLineWiseAudio();
     startAudioAt(activeChapter, currentPageIndex, activeAudioBlockIndex - 1);
   };
 
   const handleAudioNextBlock = () => {
     if (!activeChapter || !currentPage) return;
     if (activeAudioBlockIndex < currentPage.blocks.length - 1) {
+      unlockLineWiseAudio();
       startAudioAt(activeChapter, currentPageIndex, activeAudioBlockIndex + 1);
     }
   };
@@ -711,6 +729,7 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
     setAudioPlayMode(mode);
     audioStateRef.current.audioPlayMode = mode;
     if (audioTutorOn && activeChapter && currentPage) {
+      unlockLineWiseAudio();
       startAudioAt(activeChapter, currentPageIndex, activeAudioBlockIndex, undefined, mode);
     }
   };
@@ -730,6 +749,7 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
       // ignore storage errors
     }
     if (audioTutorOn && activeChapter && currentPage) {
+      unlockLineWiseAudio();
       startAudioAt(activeChapter, currentPageIndex, activeAudioBlockIndex);
     }
   };

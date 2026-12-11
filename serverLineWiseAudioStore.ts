@@ -279,6 +279,61 @@ export function findFreshStaticLineWiseClip(
   return null;
 }
 
+function isWavHeader(buf: Buffer): boolean {
+  return (
+    buf.length >= 44 &&
+    buf.toString('ascii', 0, 4) === 'RIFF' &&
+    buf.toString('ascii', 8, 12) === 'WAVE'
+  );
+}
+
+function isMp3Buffer(buf: Buffer): boolean {
+  if (buf.length < 4) return false;
+  if (buf.toString('ascii', 0, 3) === 'ID3') return true;
+  return buf[0] === 0xff && (buf[1] & 0xe0) === 0xe0;
+}
+
+function wrapRawPcmAsWav(pcm: Buffer, sampleRate = 24000): Buffer {
+  const numChannels = 1;
+  const bitsPerSample = 16;
+  const byteRate = sampleRate * numChannels * (bitsPerSample / 8);
+  const blockAlign = numChannels * (bitsPerSample / 8);
+  const header = Buffer.alloc(44);
+  header.write('RIFF', 0, 'ascii');
+  header.writeUInt32LE(36 + pcm.length, 4);
+  header.write('WAVE', 8, 'ascii');
+  header.write('fmt ', 12, 'ascii');
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20);
+  header.writeUInt16LE(numChannels, 22);
+  header.writeUInt32LE(sampleRate, 24);
+  header.writeUInt32LE(byteRate, 28);
+  header.writeUInt16LE(blockAlign, 32);
+  header.writeUInt16LE(bitsPerSample, 34);
+  header.write('data', 36, 'ascii');
+  header.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([header, pcm]);
+}
+
+function normalizeIncomingAudioBuffer(
+  rawBuffer: Buffer,
+  rawMimeType: string,
+): { buffer: Buffer; isWav: boolean } {
+  const lower = (rawMimeType || '').toLowerCase();
+  if (isWavHeader(rawBuffer)) {
+    return { buffer: rawBuffer, isWav: true };
+  }
+  if (isMp3Buffer(rawBuffer) && !lower.includes('l16') && !lower.includes('pcm')) {
+    return { buffer: rawBuffer, isWav: false };
+  }
+  if (lower.includes('l16') || lower.includes('pcm') || lower.includes('wav')) {
+    const rateMatch = lower.match(/rate=(\d{4,6})/);
+    const sampleRate = rateMatch ? Number.parseInt(rateMatch[1], 10) || 24000 : 24000;
+    return { buffer: wrapRawPcmAsWav(rawBuffer, sampleRate), isWav: true };
+  }
+  return { buffer: rawBuffer, isWav: false };
+}
+
 /**
  * Atomically saves a newly synthesized Sarvam/Gemini clip to `/public/assets/linewise-audio/`
  * and updates `manifest.json` so every future student plays it instantly with zero API cost.
@@ -302,12 +357,12 @@ export async function saveStaticLineWiseClip(params: {
     throw new Error('Generated audio clip is too small to cache.');
   }
 
-  const isWav = params.mimeType.toLowerCase().includes('wav');
+  const normalized = normalizeIncomingAudioBuffer(params.audioBuffer, params.mimeType);
   const {
     buffer: finalBuffer,
     mimeType: finalMimeType,
     ext,
-  } = compressClipToCompactMp3(params.audioBuffer, isWav);
+  } = compressClipToCompactMp3(normalized.buffer, normalized.isWav);
   const staleExt = ext === 'wav' ? 'mp3' : 'wav';
   const audioFilename = `${params.clipId}.${ext}`;
   const staleFilename = `${params.clipId}.${staleExt}`;

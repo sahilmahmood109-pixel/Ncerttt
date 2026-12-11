@@ -63,9 +63,10 @@ export default defineConfig(() => {
       firebaseCdnPlugin(),
       react(),
       tailwindcss(),
-      // Populates dist/ with root PWA files from public/ (manifest, sw.js, icons) while skipping
-      // public/assets/ — server.ts already serves public/ directly in dev & prod, avoiding ~42 MB
-      // of duplicate archive weight during publishing.
+      // Populates dist/ with root PWA files from public/ (manifest, sw.js, icons).
+      // On Vercel and GitHub Actions (Android APK), also link public/assets/ (PDFs, static audio, diagrams)
+      // because Vercel serves dist/ directly and Capacitor bundles dist/. On local AI Studio builds,
+      // skip public/assets/ since server.ts serves public/ directly, keeping workspace well under 250 MB.
       {
         name: 'link-public-assets-to-dist',
         apply: 'build',
@@ -73,7 +74,10 @@ export default defineConfig(() => {
           if (error) return;
           const publicDir = path.resolve(__dirname, 'public');
           const distDir = path.resolve(__dirname, 'dist');
-          const heavyPublicAssets = path.resolve(publicDir, 'assets');
+          const includePublicAssets = Boolean(process.env.VERCEL || process.env.GITHUB_ACTIONS);
+          const heavyPublicAssets = includePublicAssets
+            ? undefined
+            : path.resolve(publicDir, 'assets');
           linkDirectoryFiles(publicDir, distDir, heavyPublicAssets);
         },
       },

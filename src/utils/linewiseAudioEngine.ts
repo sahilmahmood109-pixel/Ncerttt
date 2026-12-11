@@ -10,6 +10,10 @@ const DB_NAME = 'ncert_linewise_audio_v1';
 const STORE_NAME = 'clips';
 const DB_VERSION = 1;
 
+// Tiny 44-byte valid PCM WAV (1 silent sample at 8kHz) used to unlock HTMLAudioElement synchronously on tap
+const SILENT_WAV_DATA_URI =
+  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
 interface CachedAudioClip {
   key: string;
   textHash: string;
@@ -32,14 +36,117 @@ interface TtsApiResponse {
 }
 
 let dbPromise: Promise<IDBDatabase | null> | null = null;
-const inFlightRequests = new Map<string, Promise<{ blob: Blob; engine: AudioEngineKind } | null>>();
+const inFlightRequests = new Map<
+  string,
+  Promise<{ blob: Blob; engine: AudioEngineKind; error?: string } | null>
+>();
 let serverTtsCooldownUntil = 0;
+let lastServerTtsError = '';
 
 // In-memory cache of `/assets/linewise-audio/manifest.json` (Generate Once, Cache Forever)
 let staticManifestItems: Record<string, LineWiseStaticAudioManifestItem> = {};
 let staticManifestLoaded = false;
 let staticManifestPromise: Promise<Record<string, LineWiseStaticAudioManifestItem>> | null = null;
 let sarvamServerConfigured = true;
+
+// Shared gesture-unlocked audio primitives for Android WebView (Capacitor APK) & Mobile PWA
+let sharedHtmlAudio: HTMLAudioElement | null = null;
+let sharedAudioOwnerId = 0;
+let isSharedAudioActivelyPlaying = false;
+let sharedAudioCtx: AudioContext | null = null;
+
+function getSharedHtmlAudio(): HTMLAudioElement | null {
+  if (typeof window === 'undefined' || typeof Audio === 'undefined') return null;
+  if (!sharedHtmlAudio) {
+    const el = new Audio();
+    el.preload = 'auto';
+    el.setAttribute('playsinline', '');
+    el.setAttribute('webkit-playsinline', '');
+    (el as HTMLAudioElement & { playsInline?: boolean }).playsInline = true;
+    sharedHtmlAudio = el;
+  }
+  return sharedHtmlAudio;
+}
+
+function getSharedAudioContext(): AudioContext | null {
+  if (typeof window === 'undefined') return null;
+  if (!sharedAudioCtx) {
+    const AudioCtxCtor =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtxCtor) return null;
+    try {
+      sharedAudioCtx = new AudioCtxCtor();
+    } catch {
+      return null;
+    }
+  }
+  return sharedAudioCtx;
+}
+
+/**
+ * MUST be called synchronously inside user tap/click handlers (before any `await`)
+ * so Android WebView (APK) and iOS/Android PWAs permanently unlock both HTMLAudioElement
+ * and Web Audio API AudioContext across async TTS fetches and auto-next-line transitions.
+ */
+export function unlockLineWiseAudio(): void {
+  if (typeof window === 'undefined') return;
+
+  // 1) Synchronously unlock Web Audio API AudioContext
+  const ctx = getSharedAudioContext();
+  if (ctx) {
+    try {
+      if (ctx.state === 'suspended') {
+        void ctx.resume().catch(() => undefined);
+      }
+      const buffer = ctx.createBuffer(1, 1, 22050);
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch {
+      // ignore unlock errors
+    }
+  }
+
+  // 2) Synchronously prime the persistent HTMLAudioElement when idle
+  const el = getSharedHtmlAudio();
+  if (el && !isSharedAudioActivelyPlaying) {
+    const primeToken = ++sharedAudioOwnerId;
+    try {
+      el.muted = true;
+      el.src = SILENT_WAV_DATA_URI;
+      const playPromise = el.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            if (sharedAudioOwnerId === primeToken) {
+              el.pause();
+              el.muted = false;
+            }
+          })
+          .catch(() => {
+            if (sharedAudioOwnerId === primeToken) {
+              el.muted = false;
+            }
+          });
+      } else {
+        el.muted = false;
+      }
+    } catch {
+      el.muted = false;
+    }
+  }
+
+  // 3) Warm up browser speechSynthesis voice list if available
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.getVoices();
+    } catch {
+      // ignore
+    }
+  }
+}
 
 export function computeLineWiseTextHash(text: string): string {
   const clean = text.trim();
@@ -93,6 +200,45 @@ export function getLoadedStaticManifestItems(): Record<string, LineWiseStaticAud
 }
 
 /**
+ * Verifies a Blob contains real audio bytes and NOT an HTML SPA fallback or JSON error page.
+ */
+async function isValidAudioBlob(blob: Blob): Promise<boolean> {
+  if (!blob || blob.size < 128) return false;
+  const mime = (blob.type || '').toLowerCase();
+  if (
+    mime.includes('text/html') ||
+    mime.includes('application/json') ||
+    mime.includes('text/plain') ||
+    mime.includes('application/xml')
+  ) {
+    return false;
+  }
+
+  try {
+    const headBuf = await blob.slice(0, 32).arrayBuffer();
+    const bytes = new Uint8Array(headBuf);
+    let firstNonWs = 0;
+    while (
+      firstNonWs < bytes.length &&
+      (bytes[firstNonWs] === 0x20 ||
+        bytes[firstNonWs] === 0x09 ||
+        bytes[firstNonWs] === 0x0a ||
+        bytes[firstNonWs] === 0x0d)
+    ) {
+      firstNonWs += 1;
+    }
+    const ch = bytes[firstNonWs];
+    // Reject HTML/XML (`<`) or JSON (`{` / `[`) masquerading as audio
+    if (ch === 0x3c || ch === 0x7b || ch === 0x5b) {
+      return false;
+    }
+  } catch {
+    // if slice fails on older WebView, allow mime/size check
+  }
+  return true;
+}
+
+/**
  * Loads the permanent static LineWise audio manifest (zero Firestore reads).
  */
 export async function loadLineWiseAudioManifest(
@@ -126,7 +272,8 @@ export async function loadLineWiseAudioManifest(
     try {
       const url = resolveApiUrl(`/assets/linewise-audio/manifest.json?v=${Date.now()}`);
       const res = await fetch(url, { cache: 'no-store' });
-      if (res.ok) {
+      const contentType = (res.headers.get('content-type') || '').toLowerCase();
+      if (res.ok && contentType.includes('json')) {
         const json = (await res.json()) as {
           items?: Record<string, LineWiseStaticAudioManifestItem>;
         };
@@ -171,13 +318,28 @@ function openAudioDb(): Promise<IDBDatabase | null> {
   return dbPromise;
 }
 
+async function deleteCachedClip(key: string): Promise<void> {
+  const db = await openAudioDb();
+  if (!db) return;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).delete(key);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    } catch {
+      resolve();
+    }
+  });
+}
+
 async function readCachedClip(
   key: string,
   expectedHash: string
 ): Promise<{ blob: Blob; engine: AudioEngineKind } | null> {
   const db = await openAudioDb();
   if (!db) return null;
-  return new Promise((resolve) => {
+  const rawHit = await new Promise<{ blob: Blob; engine: AudioEngineKind } | null>((resolve) => {
     try {
       const tx = db.transaction(STORE_NAME, 'readonly');
       const store = tx.objectStore(STORE_NAME);
@@ -187,9 +349,10 @@ async function readCachedClip(
         if (record && record.textHash === expectedHash && record.blob instanceof Blob) {
           resolve({
             blob: record.blob,
-            engine: record.engine === 'sarvam-ai' || record.engine === 'sarvam-cached'
-              ? 'sarvam-cached'
-              : 'cached',
+            engine:
+              record.engine === 'sarvam-ai' || record.engine === 'sarvam-cached'
+                ? 'sarvam-cached'
+                : 'cached',
           });
         } else {
           resolve(null);
@@ -200,6 +363,14 @@ async function readCachedClip(
       resolve(null);
     }
   });
+
+  if (!rawHit) return null;
+  const valid = await isValidAudioBlob(rawHit.blob);
+  if (!valid) {
+    void deleteCachedClip(key);
+    return null;
+  }
+  return rawHit;
 }
 
 async function writeCachedClip(record: CachedAudioClip): Promise<void> {
@@ -275,10 +446,17 @@ export async function resolveLineWiseTtsBlob(params: {
         `${manifestHit.audioUrl}?v=${encodeURIComponent(manifestHit.updatedAtIso || textHash)}`
       );
       const res = await fetch(staticUrl, { signal: params.signal });
-      if (res.ok) {
+      const contentType = (res.headers.get('content-type') || '').toLowerCase();
+      const isHtmlOrJson =
+        contentType.includes('text/html') ||
+        contentType.includes('application/json') ||
+        contentType.includes('text/plain');
+      if (res.ok && !isHtmlOrJson) {
         const blob = await res.blob();
-        if (blob.size >= 128) {
-          const engine: AudioEngineKind = (manifestHit.ttsEngine || '').toLowerCase().includes('sarvam')
+        if (await isValidAudioBlob(blob)) {
+          const engine: AudioEngineKind = (manifestHit.ttsEngine || '')
+            .toLowerCase()
+            .includes('sarvam')
             ? 'sarvam-cached'
             : 'cached';
           await writeCachedClip({
@@ -307,7 +485,7 @@ export async function resolveLineWiseTtsBlob(params: {
     return existingPromise;
   }
 
-  // 3) Server Sarvam AI Bulbul synthesis (permanently saves MP3 on server!)
+  // 3) Server Sarvam AI Bulbul synthesis (works via CapacitorHttp natively on Android APK!)
   const requestPromise = (async () => {
     try {
       const res = await postApiJson<TtsApiResponse>(
@@ -326,6 +504,11 @@ export async function resolveLineWiseTtsBlob(params: {
       );
 
       if (!res.ok || !res.data?.audioBase64) {
+        lastServerTtsError =
+          res.data?.error ||
+          (res.blockedByAuthProxy
+            ? 'Voice backend requires public Vercel API URL.'
+            : `Voice server unavailable (HTTP ${res.status || 0})`);
         if (res.status === 429 || res.data?.quotaExhausted) {
           serverTtsCooldownUntil = Date.now() + 2 * 60 * 1000;
         }
@@ -338,7 +521,13 @@ export async function resolveLineWiseTtsBlob(params: {
 
       const mimeType = res.data.mimeType || 'audio/mpeg';
       const blob = base64ToBlob(res.data.audioBase64, mimeType);
+      if (!(await isValidAudioBlob(blob))) {
+        lastServerTtsError = 'Voice server returned invalid audio data.';
+        return null;
+      }
+
       const engine = normalizeServerEngine(res.data.engine, res.data.cached);
+      lastServerTtsError = '';
 
       await writeCachedClip({
         key: dbKey,
@@ -350,7 +539,8 @@ export async function resolveLineWiseTtsBlob(params: {
       });
 
       return { blob, engine };
-    } catch {
+    } catch (err) {
+      lastServerTtsError = err instanceof Error ? err.message : 'Network error loading voice.';
       return null;
     } finally {
       inFlightRequests.delete(inflightKey);
@@ -449,7 +639,9 @@ function pickIndianSpeechVoice(): SpeechSynthesisVoice | null {
   if (!voices || voices.length === 0) return null;
 
   return (
-    voices.find((v) => v.lang.toLowerCase() === 'en-in' && /google|natural|rishi|veena|heera/i.test(v.name)) ||
+    voices.find(
+      (v) => v.lang.toLowerCase() === 'en-in' && /google|natural|rishi|veena|heera/i.test(v.name)
+    ) ||
     voices.find((v) => v.lang.toLowerCase() === 'en-in') ||
     voices.find((v) => v.lang.toLowerCase().startsWith('en-in')) ||
     voices.find((v) => v.lang.toLowerCase().startsWith('hi-in')) ||
@@ -467,9 +659,9 @@ export interface PlaybackHandle {
 }
 
 /**
- * Plays a single audio phase (EN or Hinglish) with full 4-tier resilience:
- * 1) Permanent Static MP3 / IndexedDB Cache (0ms, zero API cost)
- * 2) Sarvam AI Bulbul Human-Like Indian Voice (auto-cached permanently)
+ * Plays a single audio phase (EN or Hinglish) with full 5-tier Android/PWA/Web resilience:
+ * 1) Persistent gesture-unlocked HTMLAudioElement (MP3/WAV from IndexedDB / Static CDN / Sarvam AI / Gemini)
+ * 2) Unlocked Web Audio API AudioContext (`decodeAudioData` + `AudioBufferSourceNode`) fallback if WebView blocks HTMLAudioElement
  * 3) Web Speech API (`en-IN`)
  * 4) Visual Auto-Pace timer
  */
@@ -487,14 +679,27 @@ export function playLineWisePhase(params: {
   let stopped = false;
   let paused = false;
   let currentRate = params.rate;
-  let audioEl: HTMLAudioElement | null = null;
+
+  // Shared HTMLAudioElement state
+  let ownedHtmlAudioToken = 0;
   let objectUrl: string | null = null;
+
+  // Web Audio API (AudioContext) fallback state — immune to Android WebView autoplay & blob: restrictions
+  let decodedAudioBuffer: AudioBuffer | null = null;
+  let webAudioSource: AudioBufferSourceNode | null = null;
+  let webAudioOffsetSec = 0;
+  let webAudioStartedAtCtxTime = 0;
+
+  // Speech / Auto-Pace timers
   let autoPaceTimer: number | null = null;
   let speechWatchdogTimer: number | null = null;
   let autoPaceRemainingMs = 0;
   let autoPaceStartedAt = 0;
-  let activeMode: 'none' | 'html-audio' | 'web-speech' | 'auto-pace' = 'none';
+  let activeMode: 'none' | 'html-audio' | 'web-audio' | 'web-speech' | 'auto-pace' = 'none';
   const abortController = new AbortController();
+
+  const voiceName: LineWiseVoiceId = params.voiceName || 'Kore';
+  const dbKey = makeAudioCacheKey(params.chapterId, params.blockId, params.phase, voiceName);
 
   const clearSpeechWatchdog = () => {
     if (speechWatchdogTimer !== null) {
@@ -503,28 +708,59 @@ export function playLineWisePhase(params: {
     }
   };
 
-  const cleanup = () => {
-    clearSpeechWatchdog();
-    if (audioEl) {
-      audioEl.onended = null;
-      audioEl.onerror = null;
+  const stopWebAudioSourceOnly = () => {
+    if (webAudioSource) {
+      webAudioSource.onended = null;
       try {
-        audioEl.pause();
+        webAudioSource.stop();
+      } catch {
+        // ignore already stopped
+      }
+      try {
+        webAudioSource.disconnect();
       } catch {
         // ignore
       }
-      audioEl.src = '';
-      audioEl = null;
+      webAudioSource = null;
     }
+  };
+
+  const cleanupHtmlAudioIfOwned = () => {
+    if (ownedHtmlAudioToken && sharedAudioOwnerId === ownedHtmlAudioToken && sharedHtmlAudio) {
+      isSharedAudioActivelyPlaying = false;
+      sharedHtmlAudio.onended = null;
+      sharedHtmlAudio.onerror = null;
+      sharedHtmlAudio.onloadedmetadata = null;
+      sharedHtmlAudio.onplaying = null;
+      try {
+        sharedHtmlAudio.pause();
+      } catch {
+        // ignore
+      }
+    }
+    ownedHtmlAudioToken = 0;
     if (objectUrl) {
       URL.revokeObjectURL(objectUrl);
       objectUrl = null;
     }
+  };
+
+  const cleanup = () => {
+    clearSpeechWatchdog();
+    cleanupHtmlAudioIfOwned();
+    stopWebAudioSourceOnly();
+    decodedAudioBuffer = null;
+    webAudioOffsetSec = 0;
+
     if (autoPaceTimer !== null) {
       window.clearTimeout(autoPaceTimer);
       autoPaceTimer = null;
     }
-    if (activeMode === 'web-speech' && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (
+      activeMode === 'web-speech' &&
+      typeof window !== 'undefined' &&
+      'speechSynthesis' in window
+    ) {
       try {
         window.speechSynthesis.cancel();
       } catch {
@@ -614,12 +850,141 @@ export function playLineWisePhase(params: {
     }
   };
 
+  const startWebAudioNodeAt = (offsetSec: number) => {
+    const ctx = getSharedAudioContext();
+    if (!ctx || !decodedAudioBuffer || stopped) return false;
+    stopWebAudioSourceOnly();
+
+    const safeOffset = Math.max(0, Math.min(decodedAudioBuffer.duration - 0.02, offsetSec));
+    const source = ctx.createBufferSource();
+    source.buffer = decodedAudioBuffer;
+    source.playbackRate.value = currentRate;
+    source.connect(ctx.destination);
+    source.onended = () => {
+      if (webAudioSource !== source) return;
+      webAudioSource = null;
+      if (!stopped && !paused) {
+        cleanup();
+        params.onEnded();
+      }
+    };
+
+    webAudioSource = source;
+    webAudioOffsetSec = safeOffset;
+    webAudioStartedAtCtxTime = ctx.currentTime;
+    source.start(0, safeOffset);
+    return true;
+  };
+
+  const tryPlayViaWebAudio = async (blob: Blob, engine: AudioEngineKind): Promise<boolean> => {
+    const ctx = getSharedAudioContext();
+    if (!ctx || stopped) return false;
+    try {
+      if (ctx.state === 'suspended') {
+        await ctx.resume();
+      }
+      const arrayBuf = await blob.arrayBuffer();
+      if (stopped) return true;
+      const decoded = await ctx.decodeAudioData(arrayBuf.slice(0));
+      if (stopped) return true;
+
+      cleanupHtmlAudioIfOwned();
+      decodedAudioBuffer = decoded;
+      webAudioOffsetSec = 0;
+      activeMode = 'web-audio';
+      params.onEngineResolved?.(engine);
+
+      if (!paused) {
+        startWebAudioNodeAt(0);
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const tryPlayViaHtmlAudio = async (blob: Blob, engine: AudioEngineKind): Promise<boolean> => {
+    const el = getSharedHtmlAudio();
+    if (!el || stopped) return false;
+
+    const token = ++sharedAudioOwnerId;
+    ownedHtmlAudioToken = token;
+    isSharedAudioActivelyPlaying = true;
+
+    try {
+      objectUrl = URL.createObjectURL(blob);
+    } catch {
+      cleanupHtmlAudioIfOwned();
+      return false;
+    }
+
+    let startedPlaying = false;
+    activeMode = 'html-audio';
+    params.onEngineResolved?.(engine);
+
+    const applyRate = () => {
+      if (sharedAudioOwnerId === token && sharedHtmlAudio) {
+        sharedHtmlAudio.playbackRate = currentRate;
+      }
+    };
+
+    el.onloadedmetadata = applyRate;
+    el.onplaying = () => {
+      startedPlaying = true;
+      applyRate();
+    };
+    el.onended = () => {
+      if (sharedAudioOwnerId !== token) return;
+      if (!stopped) {
+        cleanup();
+        params.onEnded();
+      }
+    };
+    el.onerror = () => {
+      if (sharedAudioOwnerId !== token || stopped) return;
+      cleanupHtmlAudioIfOwned();
+      if (!startedPlaying) {
+        // HTMLAudioElement failed to decode/load blob URL — seamlessly retry via Web Audio API!
+        void tryPlayViaWebAudio(blob, engine).then((ok) => {
+          if (!ok && !stopped) {
+            void deleteCachedClip(dbKey);
+            startWebSpeech();
+          }
+        });
+      } else {
+        startWebSpeech();
+      }
+    };
+
+    try {
+      el.muted = false;
+      el.volume = 1;
+      el.src = objectUrl;
+      el.playbackRate = currentRate;
+      el.load();
+
+      if (!paused) {
+        await el.play();
+        if (sharedAudioOwnerId === token) {
+          el.playbackRate = currentRate;
+          startedPlaying = true;
+        }
+      }
+      return true;
+    } catch {
+      if (sharedAudioOwnerId === token) {
+        cleanupHtmlAudioIfOwned();
+      }
+      return false;
+    }
+  };
+
   void (async () => {
     const resolved = await resolveLineWiseTtsBlob({
       chapterId: params.chapterId,
       blockId: params.blockId,
       phase: params.phase,
-      voiceName: params.voiceName || 'Kore',
+      voiceName,
       text: params.text,
       signal: abortController.signal,
     });
@@ -627,37 +992,24 @@ export function playLineWisePhase(params: {
     if (stopped) return;
 
     if (resolved?.blob) {
-      try {
-        objectUrl = URL.createObjectURL(resolved.blob);
-        audioEl = new Audio(objectUrl);
-        audioEl.playbackRate = currentRate;
-        activeMode = 'html-audio';
-        params.onEngineResolved?.(resolved.engine);
+      // Primary: persistent gesture-unlocked HTMLAudioElement
+      const playedHtml = await tryPlayViaHtmlAudio(resolved.blob, resolved.engine);
+      if (playedHtml || stopped) return;
 
-        audioEl.onended = () => {
-          if (!stopped) {
-            cleanup();
-            params.onEnded();
-          }
-        };
-        audioEl.onerror = () => {
-          if (!stopped) {
-            cleanup();
-            startWebSpeech();
-          }
-        };
+      // Secondary: unlocked Web Audio API AudioContext (bypasses Android WebView HTMLAudio autoplay/blob issues)
+      const playedWebAudio = await tryPlayViaWebAudio(resolved.blob, resolved.engine);
+      if (playedWebAudio || stopped) return;
 
-        if (!paused) {
-          await audioEl.play();
-        }
-        return;
-      } catch {
-        cleanup();
-        startWebSpeech();
-        return;
-      }
+      // Corrupt clip in cache — evict and report fallback
+      void deleteCachedClip(dbKey);
+      params.onError?.('Audio playback was blocked by device settings. Tap Play again.');
+      startWebSpeech();
+      return;
     }
 
+    if (lastServerTtsError) {
+      params.onError?.(lastServerTtsError);
+    }
     startWebSpeech();
   })();
 
@@ -665,9 +1017,25 @@ export function playLineWisePhase(params: {
     pause() {
       if (stopped || paused) return;
       paused = true;
-      if (activeMode === 'html-audio' && audioEl) {
-        audioEl.pause();
-      } else if (activeMode === 'web-speech' && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      if (
+        activeMode === 'html-audio' &&
+        ownedHtmlAudioToken &&
+        sharedAudioOwnerId === ownedHtmlAudioToken &&
+        sharedHtmlAudio
+      ) {
+        sharedHtmlAudio.pause();
+      } else if (activeMode === 'web-audio' && webAudioSource) {
+        const ctx = getSharedAudioContext();
+        if (ctx) {
+          const elapsed = Math.max(0, (ctx.currentTime - webAudioStartedAtCtxTime) * currentRate);
+          webAudioOffsetSec += elapsed;
+        }
+        stopWebAudioSourceOnly();
+      } else if (
+        activeMode === 'web-speech' &&
+        typeof window !== 'undefined' &&
+        'speechSynthesis' in window
+      ) {
         clearSpeechWatchdog();
         try {
           window.speechSynthesis.pause();
@@ -677,15 +1045,37 @@ export function playLineWisePhase(params: {
       } else if (activeMode === 'auto-pace' && autoPaceTimer !== null) {
         window.clearTimeout(autoPaceTimer);
         autoPaceTimer = null;
-        autoPaceRemainingMs = Math.max(300, autoPaceRemainingMs - (Date.now() - autoPaceStartedAt));
+        autoPaceRemainingMs = Math.max(
+          300,
+          autoPaceRemainingMs - (Date.now() - autoPaceStartedAt)
+        );
       }
     },
     resume() {
       if (stopped || !paused) return;
       paused = false;
-      if (activeMode === 'html-audio' && audioEl) {
-        void audioEl.play().catch(() => startWebSpeech());
-      } else if (activeMode === 'web-speech' && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      if (
+        activeMode === 'html-audio' &&
+        ownedHtmlAudioToken &&
+        sharedAudioOwnerId === ownedHtmlAudioToken &&
+        sharedHtmlAudio
+      ) {
+        sharedHtmlAudio.playbackRate = currentRate;
+        void sharedHtmlAudio.play().catch(() => startWebSpeech());
+      } else if (activeMode === 'web-audio' && decodedAudioBuffer) {
+        const ctx = getSharedAudioContext();
+        if (ctx && ctx.state === 'suspended') {
+          void ctx.resume().then(() => {
+            if (!stopped && !paused) startWebAudioNodeAt(webAudioOffsetSec);
+          });
+        } else {
+          startWebAudioNodeAt(webAudioOffsetSec);
+        }
+      } else if (
+        activeMode === 'web-speech' &&
+        typeof window !== 'undefined' &&
+        'speechSynthesis' in window
+      ) {
         try {
           window.speechSynthesis.resume();
         } catch {
@@ -702,9 +1092,23 @@ export function playLineWisePhase(params: {
       }
     },
     setRate(nextRate: number) {
+      if (activeMode === 'web-audio' && webAudioSource) {
+        const ctx = getSharedAudioContext();
+        if (ctx) {
+          const elapsed = Math.max(0, (ctx.currentTime - webAudioStartedAtCtxTime) * currentRate);
+          webAudioOffsetSec += elapsed;
+          webAudioStartedAtCtxTime = ctx.currentTime;
+        }
+        webAudioSource.playbackRate.value = nextRate;
+      }
       currentRate = nextRate;
-      if (activeMode === 'html-audio' && audioEl) {
-        audioEl.playbackRate = nextRate;
+      if (
+        activeMode === 'html-audio' &&
+        ownedHtmlAudioToken &&
+        sharedAudioOwnerId === ownedHtmlAudioToken &&
+        sharedHtmlAudio
+      ) {
+        sharedHtmlAudio.playbackRate = nextRate;
       }
     },
     stop() {

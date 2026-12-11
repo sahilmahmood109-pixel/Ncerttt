@@ -1,0 +1,692 @@
+import { GoogleGenAI } from '@google/genai';
+
+interface VercelLikeRequest {
+  method?: string;
+  body?: unknown;
+  headers?: Record<string, string | string[] | undefined>;
+}
+
+interface VercelLikeResponse {
+  setHeader(name: string, value: string): void;
+  status(code: number): VercelLikeResponse;
+  json(body: unknown): void;
+  end(): void;
+}
+
+interface SarvamVoicePreset {
+  displayName: string;
+  preferredName: string;
+  preferredStyles: string[];
+  v4Candidates: string[];
+  v3FallbackSpeaker: string;
+  pace: number;
+}
+
+interface ResolvedSarvamSpeaker {
+  model: 'bulbul:v4-flash' | 'bulbul:v3';
+  speaker: string;
+  useInputsArray: boolean;
+  useStreamEndpoint: boolean;
+}
+
+const VALID_LINEWISE_VOICES = new Set(['Kore', 'Puck', 'Charon', 'Zephyr']);
+
+const VOICE_TO_SARVAM_PRESET: Record<string, SarvamVoicePreset> = {
+  Kore: {
+    displayName: 'Sanchita (Educational F)',
+    preferredName: 'sanchita',
+    preferredStyles: ['educat', 'edtech', 'elearn', 'teach', 'narrat', 'companion', 'assistant', 'convers'],
+    v4Candidates: [
+      'sanchita_enhi_education',
+      'sanchita_hi_education',
+      'sanchita_en_education',
+      'sanchita_enhi_elearning',
+      'sanchita_hi_elearning',
+      'sanchita_en_elearning',
+      'sanchita_enhi_companion',
+      'sanchita_hi_companion',
+      'sanchita_en_companion',
+      'sanchita_hi_assistant',
+      'sanchita_en_assistant',
+      'sanchita',
+    ],
+    v3FallbackSpeaker: 'ishita',
+    pace: 1.0,
+  },
+  Puck: {
+    displayName: 'Kalpit / Shubh (Teacher M)',
+    preferredName: 'kalpit',
+    preferredStyles: ['educat', 'elearn', 'narrat', 'convers', 'assistant', 'companion'],
+    v4Candidates: [
+      'kalpit_enhi_education',
+      'kalpit_hi_education',
+      'kalpit_en_education',
+      'shubh_enhi_education',
+      'shubh_hi_conversational',
+      'shubh_enhi_ads',
+      'shubh',
+    ],
+    v3FallbackSpeaker: 'shubh',
+    pace: 1.0,
+  },
+  Zephyr: {
+    displayName: 'Ishita (Hinglish Mentor F)',
+    preferredName: 'ishita',
+    preferredStyles: ['educat', 'companion', 'convers', 'narrat', 'assistant'],
+    v4Candidates: [
+      'ishita_enhi_companion',
+      'ishita_hi_education',
+      'ishita_enhi_education',
+      'simran_hi_conversation',
+      'ishita',
+    ],
+    v3FallbackSpeaker: 'ishita',
+    pace: 1.0,
+  },
+  Charon: {
+    displayName: 'Aditya (Mentor M)',
+    preferredName: 'aditya',
+    preferredStyles: ['educat', 'narrat', 'convers', 'assistant', 'companion'],
+    v4Candidates: [
+      'aditya_hi_education',
+      'aditya_enhi_education',
+      'aditya_hi_conversation',
+      'aditya_en_companion',
+      'aditya',
+    ],
+    v3FallbackSpeaker: 'aditya',
+    pace: 1.0,
+  },
+};
+
+const SARVAM_TTS_REST_URL = 'https://api.sarvam.ai/text-to-speech';
+const SARVAM_TTS_STREAM_URL = 'https://api.sarvam.ai/text-to-speech/stream';
+const GEMINI_TTS_MODELS = ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'];
+
+const resolvedSpeakerCache = new Map<string, ResolvedSarvamSpeaker>();
+const ttsMemCache = new Map<
+  string,
+  { audioBase64: string; mimeType: string; model: string; engine: string; speaker: string }
+>();
+const TTS_MEM_CACHE_MAX = 80;
+let sarvamCooldownUntil = 0;
+
+function cleanInputStr(value: unknown, maxLen: number): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/\s+/g, ' ').trim().slice(0, maxLen);
+}
+
+function sanitizeSpokenText(text: string): string {
+  return text
+    .replace(/\[L\d+\]/gi, ' ')
+    .replace(/[*_`#~|<>]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 1400);
+}
+
+function computeTextHash(text: string): string {
+  const clean = text.trim();
+  let hash = 2166136261;
+  for (let i = 0; i < clean.length; i++) {
+    hash ^= clean.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(36);
+}
+
+function setCorsHeaders(req: VercelLikeRequest, res: VercelLikeResponse): void {
+  const originHeader = Array.isArray(req.headers?.origin)
+    ? req.headers?.origin[0]
+    : req.headers?.origin;
+  if (originHeader && originHeader !== 'null') {
+    res.setHeader('Access-Control-Allow-Origin', originHeader);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+  } else {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+  res.setHeader('Access-Control-Max-Age', '86400');
+  res.setHeader('Vary', 'Origin');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+}
+
+function buildWavFromPcm(
+  pcm: Buffer,
+  sampleRate = 24000,
+  numChannels = 1,
+  bitsPerSample = 16
+): Buffer {
+  const byteRate = sampleRate * numChannels * (bitsPerSample / 8);
+  const blockAlign = numChannels * (bitsPerSample / 8);
+  const header = Buffer.alloc(44);
+  header.write('RIFF', 0, 'ascii');
+  header.writeUInt32LE(36 + pcm.length, 4);
+  header.write('WAVE', 8, 'ascii');
+  header.write('fmt ', 12, 'ascii');
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20);
+  header.writeUInt16LE(numChannels, 22);
+  header.writeUInt32LE(sampleRate, 24);
+  header.writeUInt32LE(byteRate, 28);
+  header.writeUInt16LE(blockAlign, 32);
+  header.writeUInt16LE(bitsPerSample, 34);
+  header.write('data', 36, 'ascii');
+  header.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([header, pcm]);
+}
+
+function isWavHeader(buf: Buffer): boolean {
+  return (
+    buf.length >= 44 &&
+    buf.toString('ascii', 0, 4) === 'RIFF' &&
+    buf.toString('ascii', 8, 12) === 'WAVE'
+  );
+}
+
+function isMp3Buffer(buf: Buffer): boolean {
+  if (buf.length < 4) return false;
+  if (buf.toString('ascii', 0, 3) === 'ID3') return true;
+  return buf[0] === 0xff && (buf[1] & 0xe0) === 0xe0;
+}
+
+function ensurePlayableAudio(
+  buf: Buffer,
+  rawMimeType: string
+): { buffer: Buffer; mimeType: string } {
+  const lower = (rawMimeType || '').toLowerCase();
+  if (isWavHeader(buf)) {
+    return { buffer: buf, mimeType: 'audio/wav' };
+  }
+  if (isMp3Buffer(buf) && !lower.includes('l16') && !lower.includes('pcm')) {
+    return { buffer: buf, mimeType: 'audio/mpeg' };
+  }
+  if (lower.includes('l16') || lower.includes('pcm') || lower.includes('wav')) {
+    const rateMatch = lower.match(/rate=(\d{4,6})/);
+    const sampleRate = rateMatch ? Number.parseInt(rateMatch[1], 10) || 24000 : 24000;
+    return {
+      buffer: buildWavFromPcm(buf, sampleRate, 1, 16),
+      mimeType: 'audio/wav',
+    };
+  }
+  return { buffer: buf, mimeType: rawMimeType || 'audio/mpeg' };
+}
+
+function pickBestSpeakerFromErrorBody(
+  errorText: string,
+  preset: SarvamVoicePreset,
+  targetLanguageCode: 'hi-IN' | 'en-IN'
+): string | null {
+  const structuredMatches = errorText.match(/\b[a-z][a-z0-9]*(?:_[a-z0-9]+){1,4}\b/g) || [];
+  const uniqueIds = Array.from(new Set(structuredMatches)).filter(
+    (id) =>
+      !id.startsWith('output_') &&
+      !id.startsWith('target_') &&
+      !id.startsWith('speech_') &&
+      !id.startsWith('enable_') &&
+      !id.startsWith('api_')
+  );
+  if (uniqueIds.length === 0) return null;
+
+  const preferredPrefix = `${preset.preferredName.toLowerCase()}_`;
+  const matchingNameIds = uniqueIds.filter(
+    (id) =>
+      id.toLowerCase().startsWith(preferredPrefix) ||
+      id.toLowerCase() === preset.preferredName.toLowerCase()
+  );
+  const pool = matchingNameIds.length > 0 ? matchingNameIds : uniqueIds;
+
+  let bestId: string | null = null;
+  let bestScore = -999;
+
+  for (const id of pool) {
+    const lower = id.toLowerCase();
+    let score = 0;
+    if (lower.startsWith(preferredPrefix) || lower === preset.preferredName.toLowerCase()) {
+      score += 100;
+    }
+    if (targetLanguageCode === 'en-IN') {
+      if (lower.includes('_en_')) score += 30;
+      else if (lower.includes('_enhi_')) score += 26;
+      else if (lower.includes('_hi_')) score += 14;
+    } else {
+      if (lower.includes('_enhi_')) score += 28;
+      else if (lower.includes('_hi_')) score += 24;
+      else if (lower.includes('_en_')) score += 16;
+    }
+    for (let sIdx = 0; sIdx < preset.preferredStyles.length; sIdx++) {
+      if (lower.includes(preset.preferredStyles[sIdx])) {
+        score += 45 - sIdx * 4;
+        break;
+      }
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestId = id;
+    }
+  }
+  return bestId;
+}
+
+async function callSarvamTtsOnce(
+  apiKey: string,
+  text: string,
+  config: {
+    model: 'bulbul:v4-flash' | 'bulbul:v3';
+    speaker: string;
+    pace: number;
+    targetLanguageCode: 'hi-IN' | 'en-IN';
+    useInputsArray: boolean;
+    useStreamEndpoint: boolean;
+  }
+): Promise<{ ok: boolean; status: number; audioBuffer?: Buffer; errorText?: string }> {
+  const url = config.useStreamEndpoint ? SARVAM_TTS_STREAM_URL : SARVAM_TTS_REST_URL;
+  const payload: Record<string, unknown> = config.useInputsArray
+    ? {
+        inputs: [text],
+        target_language_code: config.targetLanguageCode,
+        model: config.model,
+        speaker: config.speaker,
+        pace: config.pace,
+        speech_sample_rate: 24000,
+        output_audio_codec: 'mp3',
+      }
+    : {
+        text,
+        target_language_code: config.targetLanguageCode,
+        model: config.model,
+        speaker: config.speaker,
+        pace: config.pace,
+        speech_sample_rate: 24000,
+        output_audio_codec: 'mp3',
+      };
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 22000);
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'api-subscription-key': apiKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+
+    const contentType = (res.headers.get('content-type') || '').toLowerCase();
+    if (!res.ok) {
+      const errTxt = await res.text().catch(() => '');
+      return { ok: false, status: res.status, errorText: errTxt };
+    }
+
+    if (contentType.includes('audio/') || contentType.includes('application/octet-stream')) {
+      const arrBuf = await res.arrayBuffer();
+      return { ok: true, status: res.status, audioBuffer: Buffer.from(arrBuf) };
+    }
+
+    const json = (await res.json()) as { audios?: unknown };
+    const firstAudio = Array.isArray(json?.audios) ? json.audios[0] : null;
+    if (typeof firstAudio !== 'string' || firstAudio.length < 32) {
+      return { ok: false, status: 502, errorText: 'Sarvam API returned empty audios array.' };
+    }
+    return {
+      ok: true,
+      status: res.status,
+      audioBuffer: Buffer.from(firstAudio, 'base64'),
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function synthesizeSarvamClip(params: {
+  text: string;
+  phase: 'en' | 'hinglish';
+  voiceName: string;
+  apiKey: string;
+}): Promise<{
+  audioBuffer: Buffer;
+  mimeType: string;
+  model: string;
+  speaker: string;
+  displayVoice: string;
+}> {
+  const preset = VOICE_TO_SARVAM_PRESET[params.voiceName] ?? VOICE_TO_SARVAM_PRESET.Kore;
+  const cleaned = sanitizeSpokenText(params.text);
+  const targetLanguageCode: 'hi-IN' | 'en-IN' = params.phase === 'en' ? 'en-IN' : 'hi-IN';
+  const cacheKey = `${params.voiceName}:${targetLanguageCode}`;
+
+  const cached = resolvedSpeakerCache.get(cacheKey);
+  if (cached) {
+    const res = await callSarvamTtsOnce(params.apiKey, cleaned, {
+      model: cached.model,
+      speaker: cached.speaker,
+      pace: preset.pace,
+      targetLanguageCode,
+      useInputsArray: cached.useInputsArray,
+      useStreamEndpoint: cached.useStreamEndpoint,
+    });
+    if (res.ok && res.audioBuffer && res.audioBuffer.length >= 128) {
+      const playable = ensurePlayableAudio(res.audioBuffer, 'audio/mpeg');
+      return {
+        audioBuffer: playable.buffer,
+        mimeType: playable.mimeType,
+        model: `sarvam:${cached.model}/${cached.speaker}`,
+        speaker: cached.speaker,
+        displayVoice: preset.displayName,
+      };
+    }
+    if (res.status === 401 || res.status === 403 || res.status === 429) {
+      throw new Error(`Sarvam AI error (${res.status}): ${(res.errorText || '').slice(0, 200)}`);
+    }
+    resolvedSpeakerCache.delete(cacheKey);
+  }
+
+  let useInputsArray = false;
+  let lastStatus = 0;
+  let lastErrorText = '';
+  const triedSpeakers = new Set<string>();
+  const queue =
+    targetLanguageCode === 'en-IN'
+      ? [...preset.v4Candidates].sort((a, b) => {
+          const score = (s: string) =>
+            s.includes('_en_') ? 3 : s.includes('_enhi_') ? 2 : s.includes('_hi_') ? 1 : 0;
+          return score(b) - score(a);
+        })
+      : [...preset.v4Candidates];
+
+  for (let i = 0; i < queue.length; i++) {
+    const candidateSpeaker = queue[i];
+    if (triedSpeakers.has(candidateSpeaker)) continue;
+    triedSpeakers.add(candidateSpeaker);
+
+    for (const useStream of [true, false]) {
+      const attempt = await callSarvamTtsOnce(params.apiKey, cleaned, {
+        model: 'bulbul:v4-flash',
+        speaker: candidateSpeaker,
+        pace: preset.pace,
+        targetLanguageCode,
+        useInputsArray,
+        useStreamEndpoint: useStream,
+      });
+
+      if (attempt.ok && attempt.audioBuffer && attempt.audioBuffer.length >= 128) {
+        const resolved: ResolvedSarvamSpeaker = {
+          model: 'bulbul:v4-flash',
+          speaker: candidateSpeaker,
+          useInputsArray,
+          useStreamEndpoint: useStream,
+        };
+        resolvedSpeakerCache.set(cacheKey, resolved);
+        const playable = ensurePlayableAudio(attempt.audioBuffer, 'audio/mpeg');
+        return {
+          audioBuffer: playable.buffer,
+          mimeType: playable.mimeType,
+          model: `sarvam:bulbul:v4-flash/${candidateSpeaker}`,
+          speaker: candidateSpeaker,
+          displayVoice: preset.displayName,
+        };
+      }
+
+      lastStatus = attempt.status;
+      lastErrorText = attempt.errorText || '';
+      if (attempt.status === 401 || attempt.status === 403 || attempt.status === 429) {
+        throw new Error(`Sarvam AI (${attempt.status}): ${lastErrorText.slice(0, 200)}`);
+      }
+
+      if (
+        !useInputsArray &&
+        attempt.status === 422 &&
+        lastErrorText.toLowerCase().includes('inputs')
+      ) {
+        useInputsArray = true;
+        const retryInputs = await callSarvamTtsOnce(params.apiKey, cleaned, {
+          model: 'bulbul:v4-flash',
+          speaker: candidateSpeaker,
+          pace: preset.pace,
+          targetLanguageCode,
+          useInputsArray: true,
+          useStreamEndpoint: useStream,
+        });
+        if (retryInputs.ok && retryInputs.audioBuffer && retryInputs.audioBuffer.length >= 128) {
+          resolvedSpeakerCache.set(cacheKey, {
+            model: 'bulbul:v4-flash',
+            speaker: candidateSpeaker,
+            useInputsArray: true,
+            useStreamEndpoint: useStream,
+          });
+          const playable = ensurePlayableAudio(retryInputs.audioBuffer, 'audio/mpeg');
+          return {
+            audioBuffer: playable.buffer,
+            mimeType: playable.mimeType,
+            model: `sarvam:bulbul:v4-flash/${candidateSpeaker}`,
+            speaker: candidateSpeaker,
+            displayVoice: preset.displayName,
+          };
+        }
+        lastErrorText = retryInputs.errorText || lastErrorText;
+      }
+
+      if ((attempt.status === 400 || attempt.status === 422) && lastErrorText) {
+        const discovered = pickBestSpeakerFromErrorBody(lastErrorText, preset, targetLanguageCode);
+        if (discovered && !triedSpeakers.has(discovered)) {
+          queue.splice(i + 1, 0, discovered);
+          break;
+        }
+        if (lastErrorText.toLowerCase().includes('speaker')) {
+          break;
+        }
+      }
+    }
+  }
+
+  for (const useInputs of [false, true]) {
+    for (const useStream of [true, false]) {
+      const v3Attempt = await callSarvamTtsOnce(params.apiKey, cleaned, {
+        model: 'bulbul:v3',
+        speaker: preset.v3FallbackSpeaker,
+        pace: preset.pace,
+        targetLanguageCode,
+        useInputsArray: useInputs,
+        useStreamEndpoint: useStream,
+      });
+      if (v3Attempt.ok && v3Attempt.audioBuffer && v3Attempt.audioBuffer.length >= 128) {
+        resolvedSpeakerCache.set(cacheKey, {
+          model: 'bulbul:v3',
+          speaker: preset.v3FallbackSpeaker,
+          useInputsArray: useInputs,
+          useStreamEndpoint: useStream,
+        });
+        const playable = ensurePlayableAudio(v3Attempt.audioBuffer, 'audio/mpeg');
+        return {
+          audioBuffer: playable.buffer,
+          mimeType: playable.mimeType,
+          model: `sarvam:bulbul:v3/${preset.v3FallbackSpeaker}`,
+          speaker: preset.v3FallbackSpeaker,
+          displayVoice: preset.displayName,
+        };
+      }
+      lastStatus = v3Attempt.status;
+      lastErrorText = v3Attempt.errorText || lastErrorText;
+    }
+  }
+
+  throw new Error(`Sarvam AI TTS failed (${lastStatus || 'network'}): ${lastErrorText.slice(0, 200)}`);
+}
+
+export default async function handler(
+  req: VercelLikeRequest,
+  res: VercelLikeResponse
+): Promise<void> {
+  setCorsHeaders(req, res);
+
+  if (req.method === 'OPTIONS') {
+    res.status(204).end();
+    return;
+  }
+
+  if (req.method !== 'POST') {
+    res.status(405).json({ error: 'Method not allowed.' });
+    return;
+  }
+
+  let body: Record<string, unknown> = {};
+  if (typeof req.body === 'string') {
+    try {
+      body = JSON.parse(req.body) as Record<string, unknown>;
+    } catch {
+      body = {};
+    }
+  } else if (req.body && typeof req.body === 'object') {
+    body = req.body as Record<string, unknown>;
+  }
+
+  const text = cleanInputStr(body.text, 1800);
+  const phase: 'en' | 'hinglish' = body.phase === 'hinglish' ? 'hinglish' : 'en';
+  const requestedVoice = cleanInputStr(body.voiceName, 24);
+  const voiceName = VALID_LINEWISE_VOICES.has(requestedVoice) ? requestedVoice : 'Kore';
+  const chapterId = cleanInputStr(body.chapterId, 64) || 'chapter';
+  const blockId = cleanInputStr(body.blockId, 48) || '';
+
+  if (!text || text.length < 2) {
+    res.status(400).json({ error: 'Text is required for TTS synthesis.' });
+    return;
+  }
+
+  const memKey = `${chapterId}::${blockId}::${phase}::${voiceName}::${computeTextHash(text)}`;
+  const memHit = ttsMemCache.get(memKey);
+  if (memHit) {
+    res.status(200).json({
+      audioBase64: memHit.audioBase64,
+      mimeType: memHit.mimeType,
+      model: memHit.model,
+      engine: memHit.engine,
+      speaker: memHit.speaker,
+      cached: true,
+    });
+    return;
+  }
+
+  const saveMem = (entry: {
+    audioBase64: string;
+    mimeType: string;
+    model: string;
+    engine: string;
+    speaker: string;
+  }) => {
+    if (ttsMemCache.size >= TTS_MEM_CACHE_MAX) {
+      const oldest = ttsMemCache.keys().next().value;
+      if (oldest) ttsMemCache.delete(oldest);
+    }
+    ttsMemCache.set(memKey, entry);
+  };
+
+  // 1) Primary: Sarvam AI Bulbul
+  const sarvamApiKey = (process.env.SARVAM_API_KEY || '').trim();
+  if (sarvamApiKey && Date.now() >= sarvamCooldownUntil) {
+    try {
+      const out = await synthesizeSarvamClip({ text, phase, voiceName, apiKey: sarvamApiKey });
+      const audioBase64 = out.audioBuffer.toString('base64');
+      saveMem({
+        audioBase64,
+        mimeType: out.mimeType,
+        model: out.model,
+        engine: 'sarvam-ai',
+        speaker: out.displayVoice,
+      });
+      res.status(200).json({
+        audioBase64,
+        mimeType: out.mimeType,
+        model: out.model,
+        engine: 'sarvam-ai',
+        speaker: out.displayVoice,
+        cached: false,
+      });
+      return;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes('401') || msg.includes('403') || msg.includes('429')) {
+        sarvamCooldownUntil = Date.now() + 2 * 60 * 1000;
+      }
+    }
+  }
+
+  // 2) Fallback: Gemini TTS (with automatic PCM -> WAV header wrapping for mobile/WebView compatibility)
+  const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
+  if (!geminiKey) {
+    res.status(503).json({
+      error: sarvamApiKey
+        ? 'Sarvam AI TTS is temporarily unavailable and GEMINI_API_KEY is not configured.'
+        : 'Add SARVAM_API_KEY or GEMINI_API_KEY in your backend server environment variables.',
+    });
+    return;
+  }
+
+  const ai = new GoogleGenAI({ apiKey: geminiKey });
+  const speechStyle =
+    phase === 'hinglish'
+      ? 'Warm, friendly Indian NEET tutor explaining NCERT concepts clearly in natural Hinglish with crisp English scientific terms'
+      : 'Clear, steady, articulate Indian academic reader reading NCERT textbook English verbatim';
+
+  let lastErr: unknown = null;
+  for (const model of GEMINI_TTS_MODELS) {
+    try {
+      const ttsResponse = await ai.models.generateContent({
+        model,
+        contents: [
+          {
+            role: 'user',
+            parts: [{ text: `${speechStyle}:\n${sanitizeSpokenText(text)}` }],
+          },
+        ],
+        config: {
+          responseModalities: ['AUDIO'],
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: { voiceName },
+            },
+          },
+        },
+      });
+
+      const inlineData = ttsResponse.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+      const rawAudioBase64 = inlineData?.data ?? '';
+      if (!rawAudioBase64) {
+        throw new Error('Gemini TTS returned empty audio payload.');
+      }
+
+      const rawMime = inlineData?.mimeType || 'audio/L16;codec=pcm;rate=24000';
+      const playable = ensurePlayableAudio(Buffer.from(rawAudioBase64, 'base64'), rawMime);
+      const finalBase64 = playable.buffer.toString('base64');
+
+      saveMem({
+        audioBase64: finalBase64,
+        mimeType: playable.mimeType,
+        model,
+        engine: 'gemini-tts',
+        speaker: voiceName,
+      });
+
+      res.status(200).json({
+        audioBase64: finalBase64,
+        mimeType: playable.mimeType,
+        model,
+        engine: 'gemini-tts',
+        speaker: voiceName,
+        cached: false,
+      });
+      return;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+
+  const errMsg = lastErr instanceof Error ? lastErr.message : 'TTS synthesis failed.';
+  const isRateLimit = errMsg.includes('429') || errMsg.toLowerCase().includes('quota');
+  res.status(isRateLimit ? 429 : 502).json({
+    error: errMsg.slice(0, 220),
+    quotaExhausted: isRateLimit,
+  });
+}

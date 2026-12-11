@@ -1,18 +1,18 @@
-const CACHE_VERSION = 'kyn-pwa-v3';
+const CACHE_VERSION = 'kyn-pwa-v4';
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
 const CACHE_FIRST_PATTERNS = [
   /\/assets\/[^/]+\.(?:js|css)$/i,
   /\/assets\/vendor\/.*/i,
   /\/assets\/biology-audio\/.*\.(?:mp3|wav)$/i,
+  /\/assets\/linewise-audio\/.*\.(?:mp3|wav)$/i,
   /\/assets\/biology-pdfs\/.*/i,
   /\/assets\/pyq-diagrams\/.*/i,
-  /\/assets\/tap-reveal\/.*/i,
   /^https:\/\/fonts\.googleapis\.com\/.*/i,
   /^https:\/\/fonts\.gstatic\.com\/.*/i,
   /^https:\/\/www\.gstatic\.com\/firebasejs\/.*/i,
-  /^https:\/\/cdn\.jsdelivr\.net\/npm\/(?:pdfjs-dist|jspdf)@.*/i,
-  /^https:\/\/unpkg\.com\/(?:pdfjs-dist|jspdf)@.*/i,
+  /^https:\/\/cdn\.jsdelivr\.net\/npm\/(?:pdfjs-dist|jspdf|pdf-lib)@.*/i,
+  /^https:\/\/unpkg\.com\/(?:pdfjs-dist|jspdf|pdf-lib)@.*/i,
 ];
 
 self.addEventListener('install', () => {
@@ -44,7 +44,8 @@ self.addEventListener('fetch', (event) => {
     url.pathname.startsWith('/api/') ||
     url.pathname.startsWith('/__/') ||
     url.pathname.includes('__cookie_check') ||
-    (url.pathname.startsWith('/assets/biology-audio/') && url.pathname.endsWith('.json'))
+    (url.pathname.startsWith('/assets/biology-audio/') && url.pathname.endsWith('.json')) ||
+    (url.pathname.startsWith('/assets/linewise-audio/') && url.pathname.endsWith('.json'))
   ) {
     return;
   }
@@ -56,7 +57,13 @@ self.addEventListener('fetch', (event) => {
         const cached = await cache.match(req);
         if (cached) return cached;
         const fresh = await fetch(req);
-        if (fresh && (fresh.status === 200 || fresh.type === 'opaque')) {
+        const contentType = (fresh.headers.get('content-type') || '').toLowerCase();
+        const isAudioReq = /\.(?:mp3|wav)$/i.test(url.pathname);
+        const validToCache =
+          fresh &&
+          (fresh.status === 200 || fresh.type === 'opaque') &&
+          (!isAudioReq || !contentType.includes('text/html'));
+        if (validToCache) {
           cache.put(req, fresh.clone()).catch(() => undefined);
         }
         return fresh;
