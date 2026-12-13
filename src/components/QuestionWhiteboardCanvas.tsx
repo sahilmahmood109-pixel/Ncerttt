@@ -1115,7 +1115,7 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
     <div
       className={
         isFullscreen
-          ? 'fixed inset-0 z-50 bg-zinc-950/90 backdrop-blur-sm flex flex-col p-2 sm:p-4'
+          ? 'fixed inset-0 z-50 bg-zinc-950/90 backdrop-blur-sm flex flex-col p-2 sm:p-4 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] sm:pt-[calc(1rem+env(safe-area-inset-top,0px))] sm:pb-[calc(1rem+env(safe-area-inset-bottom,0px))]'
           : 'rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] overflow-hidden flex flex-col'
       }
     >

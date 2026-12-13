@@ -34,11 +34,14 @@ export const ShareProgressCardModal: React.FC<ShareProgressCardModalProps> = ({
 }) => {
   const [copied, setCopied] = useState(false);
 
+  const hasEnoughForEstimate = totalAttempted >= 30;
+  const estimateText = hasEnoughForEstimate ? `${projectedScore}/720` : 'Aur practice karein';
+
   const shareSummaryText = [
     `Know Your NCERT · NEET ${profile.targetYear} Progress`,
     `Streak: ${streak} day${streak === 1 ? '' : 's'} | Today: ${todayAttempted}/${dailyGoal} Qs`,
     `Accuracy: ${accuracy}% | Solved: ${totalAttempted}/${totalQuestions} NCERT Qs`,
-    `Projected Score: ${projectedScore}/720 (Target: ${profile.targetScore}+)`,
+    `NEET Score Estimate: ${estimateText} (Target: ${profile.targetScore}+)`,
   ].join('\n');
 
   const handleCopyText = async () => {
@@ -102,10 +105,15 @@ export const ShareProgressCardModal: React.FC<ShareProgressCardModalProps> = ({
 
     // 4 Stat Tiles (2x2)
     const stats = [
-      { label: 'STUDY STREAK', value: `${streak}d`, accent: '#F59E0B' },
-      { label: 'ACCURACY', value: `${accuracy}%`, accent: '#10B981' },
-      { label: 'NCERT SOLVED', value: `${totalAttempted}`, accent: '#38BDF8' },
-      { label: 'PROJECTED NEET', value: `${projectedScore}/720`, accent: '#F43F5E' },
+      { label: 'STUDY STREAK', value: `${streak}d`, accent: '#F59E0B', compact: false },
+      { label: 'ACCURACY', value: `${accuracy}%`, accent: '#10B981', compact: false },
+      { label: 'NCERT SOLVED', value: `${totalAttempted}`, accent: '#38BDF8', compact: false },
+      {
+        label: 'NEET ESTIMATE',
+        value: hasEnoughForEstimate ? `${projectedScore}/720` : 'Aur practice karein',
+        accent: '#F43F5E',
+        compact: !hasEnoughForEstimate,
+      },
     ];
 
     stats.forEach((st, idx) => {
@@ -135,8 +143,10 @@ export const ShareProgressCardModal: React.FC<ShareProgressCardModalProps> = ({
       ctx.fillText(st.label, x + 28, y + 74);
 
       ctx.fillStyle = '#FAFAFA';
-      ctx.font = '700 62px "IBM Plex Mono", monospace';
-      ctx.fillText(st.value, x + 28, y + 158);
+      ctx.font = st.compact
+        ? '600 28px "DM Sans", sans-serif'
+        : '700 62px "IBM Plex Mono", monospace';
+      ctx.fillText(st.value, x + 28, st.compact ? y + 146 : y + 158);
     });
 
     // Footer bar
@@ -236,11 +246,23 @@ export const ShareProgressCardModal: React.FC<ShareProgressCardModalProps> = ({
                 <div className="p-3 rounded-lg bg-white/[0.04] border border-white/[0.08] col-span-2 flex items-center justify-between">
                   <div>
                     <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
-                      Projected NEET Score
+                      NEET Score Estimate
                     </p>
-                    <p className="mt-0.5 text-xl font-semibold font-mono tabular-nums text-white">
-                      {projectedScore} <span className="text-xs text-zinc-400">/ 720</span>
-                    </p>
+                    {hasEnoughForEstimate ? (
+                      <p className="mt-0.5 text-xl font-semibold font-mono tabular-nums text-white">
+                        {projectedScore} <span className="text-xs text-zinc-400">/ 720</span>{' '}
+                        <span className="text-[11px] font-sans font-normal text-zinc-400">
+                          (estimate)
+                        </span>
+                      </p>
+                    ) : (
+                      <p className="mt-0.5 text-sm font-semibold text-amber-300">
+                        Aur practice karein{' '}
+                        <span className="text-xs font-mono font-normal text-zinc-400">
+                          ({totalAttempted}/30 Qs)
+                        </span>
+                      </p>
+                    )}
                   </div>
                   <Trophy className="w-6 h-6 text-amber-400/90" />
                 </div>

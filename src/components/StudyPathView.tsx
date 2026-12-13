@@ -502,7 +502,7 @@ export const StudyPathView: React.FC<StudyPathViewProps> = ({
       />
 
       {/* Sticky Top Path Header Bar (Subject Switcher + Streak + Daily Goal + XP) */}
-      <div className="sticky top-14 z-20 bg-white/95 dark:bg-[#111219]/95 backdrop-blur-md border-b border-zinc-200/90 dark:border-zinc-800/90 px-4 sm:px-8 py-2.5">
+      <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top,0px))] z-20 bg-white/95 dark:bg-[#111219]/95 backdrop-blur-md border-b border-zinc-200/90 dark:border-zinc-800/90 px-4 sm:px-8 py-2.5">
         <div className="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
           {/* Left: Subject Switcher Dropdown + Class Toggle */}
           <div className="flex items-center gap-2">
@@ -986,7 +986,7 @@ export const StudyPathView: React.FC<StudyPathViewProps> = ({
         <button
           type="button"
           onClick={scrollToActiveLesson}
-          className="fixed right-4 sm:right-8 bottom-20 lg:bottom-7 z-30 h-11 px-4 rounded-2xl bg-white dark:bg-[#161822] hover:bg-zinc-50 dark:hover:bg-[#1E2130] text-emerald-700 dark:text-emerald-300 font-bold text-xs sm:text-sm border-2 border-zinc-200/90 dark:border-zinc-700 border-b-4 border-b-zinc-300 dark:border-b-zinc-900 shadow-lg active:translate-y-0.5 active:border-b-2 transition-all inline-flex items-center gap-1.5 cursor-pointer"
+          className="fixed right-4 sm:right-8 bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] lg:bottom-7 z-30 h-11 px-4 rounded-2xl bg-white dark:bg-[#161822] hover:bg-zinc-50 dark:hover:bg-[#1E2130] text-emerald-700 dark:text-emerald-300 font-bold text-xs sm:text-sm border-2 border-zinc-200/90 dark:border-zinc-700 border-b-4 border-b-zinc-300 dark:border-b-zinc-900 shadow-lg active:translate-y-0.5 active:border-b-2 transition-all inline-flex items-center gap-1.5 cursor-pointer"
         >
           <ChevronUp className="w-4 h-4" />
           <span>My lesson</span>

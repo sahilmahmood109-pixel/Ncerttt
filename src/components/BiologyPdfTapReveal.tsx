@@ -1434,7 +1434,7 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
     <div
       className={
         fullscreen
-          ? 'fixed inset-0 z-50 bg-[#F7F8FA] dark:bg-[#0B0B0D] flex flex-col overflow-hidden'
+          ? 'fixed inset-0 z-50 bg-[#F7F8FA] dark:bg-[#0B0B0D] pt-safe pb-safe flex flex-col overflow-hidden'
           : 'space-y-4'
       }
     >

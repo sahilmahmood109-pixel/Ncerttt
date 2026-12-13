@@ -1685,7 +1685,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
               transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
               className="fixed inset-x-0 bottom-0 z-50 sm:static sm:z-auto"
             >
-              <div className="p-4 sm:p-5 rounded-t-2xl sm:rounded-2xl border-t sm:border border-zinc-200/85 dark:border-zinc-800 bg-white dark:bg-[#14151D] shadow-2xl sm:shadow-[0_4px_20px_rgba(30,27,94,0.04)] space-y-3.5 pb-safe">
+              <div className="p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:p-5 rounded-t-2xl sm:rounded-2xl border-t sm:border border-zinc-200/85 dark:border-zinc-800 bg-white dark:bg-[#14151D] shadow-2xl sm:shadow-[0_4px_20px_rgba(30,27,94,0.04)] space-y-3.5">
                 <div className="sm:hidden w-10 h-1 rounded-full bg-zinc-300 dark:bg-zinc-700 mx-auto -mt-1 mb-1" />
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
                   <span className="font-bold text-[#1E1B5E] dark:text-indigo-200 inline-flex items-center gap-2">

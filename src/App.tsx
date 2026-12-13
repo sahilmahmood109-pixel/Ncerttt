@@ -272,7 +272,8 @@ export default function App() {
   const [authReady, setAuthReady] = useState(false);
   const [authBusy, setAuthBusy] = useState(false);
   const [syncState, setSyncState] = useState<SyncState>('local');
-  const [fatalSyncError, setFatalSyncError] = useState<Error | null>(null);
+  const [cloudSyncUnavailable, setCloudSyncUnavailable] = useState(false);
+  const [cloudBannerDismissed, setCloudBannerDismissed] = useState(false);
 
   const [theme, setTheme] = useState<'dark' | 'light'>(() => loadTheme());
   const initialShortcutView = useMemo<Exclude<AppView, 'practice'>>(() => {
@@ -369,11 +370,6 @@ export default function App() {
     [resumeScopeKey, resumeCursorVersion, progress.lastVisitedQuestionId]
   );
 
-  // Re-throw fatal permission/config errors so ErrorBoundary catches cleanly
-  if (fatalSyncError) {
-    throw fatalSyncError;
-  }
-
   const flushDeferredCloudStateIfIdle = useCallback(() => {
     if (
       inFlightWritesRef.current === 0 &&
@@ -389,19 +385,21 @@ export default function App() {
   const handleSyncFailure = useCallback((err: unknown) => {
     const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
     if (isQuotaExceededError(err)) {
+      console.warn('[Cloud Sync] Firestore quota reached:', err);
       setSyncState('error');
-      setToastMessage(
-        'Daily Firestore free write quota reached (resets at midnight Pacific). Local study data is safe.'
-      );
+      setToastMessage('Sync thodi der ke liye ruka hai. Aapka data is device par safe hai.');
     } else if (isTransientNetworkError(err)) {
       setSyncState('offline');
     } else if (
       msg.includes('permission-denied') ||
       msg.includes('missing or insufficient permissions')
     ) {
-      setFatalSyncError(err instanceof Error ? err : new Error(String(err)));
+      console.warn('[Cloud Sync] Firestore permission denied; continuing in local mode:', err);
+      setSyncState('local');
+      setCloudSyncUnavailable(true);
     } else {
       // Keep active study session uninterrupted on unexpected transient sync glitches
+      console.warn('[Cloud Sync] Unexpected sync glitch; continuing in offline/local mode:', err);
       setSyncState('offline');
       setToastMessage('Cloud sync paused briefly. Your local answers are safe.');
     }
@@ -501,7 +499,13 @@ export default function App() {
     const persistNow = () => {
       if (!authUser) {
         saveProgress(progressRef.current);
-      } else if (syncState === 'offline' || syncState === 'syncing' || hasPendingCloudBuffers()) {
+      } else if (
+        syncState === 'local' ||
+        syncState === 'offline' ||
+        syncState === 'syncing' ||
+        syncState === 'error' ||
+        hasPendingCloudBuffers()
+      ) {
         saveUserBackup(authUser.uid, progressRef.current);
       }
     };
@@ -699,9 +703,17 @@ export default function App() {
         deferredCloudStateRef.current = null;
         inFlightWritesRef.current = 0;
         setSyncState('local');
+        setCloudSyncUnavailable(false);
+        setCloudBannerDismissed(false);
         const guestState = loadProgress();
         progressRef.current = guestState;
         setProgress(guestState);
+      } else if (!hasAnyProgress(progressRef.current)) {
+        const localUserBackup = loadUserBackup(user.uid);
+        if (hasAnyProgress(localUserBackup)) {
+          progressRef.current = localUserBackup;
+          setProgress(localUserBackup);
+        }
       }
     });
 
@@ -762,6 +774,7 @@ export default function App() {
             progressRef.current = cloudState;
             setProgress(cloudState);
             setSyncState('synced');
+            setCloudSyncUnavailable(false);
           },
           (err) => {
             if (cancelled) return;
@@ -982,6 +995,7 @@ export default function App() {
         await task(authUser);
         if (inFlightWritesRef.current <= 1 && !hasPendingCloudBuffers()) {
           setSyncState('synced');
+          setCloudSyncUnavailable(false);
         }
         if (!cloudSubscribedRef.current) {
           setSyncRetryNonce((n) => n + 1);
@@ -2731,9 +2745,13 @@ export default function App() {
     const attemptList = Object.values(progress.attempts);
     const totalAtt = attemptList.length;
     const totalCorrect = attemptList.filter((a) => a.isCorrect).length;
+    const totalWrong = attemptList.filter((a) => !a.isCorrect).length;
     const accuracy = totalAtt > 0 ? Math.round((totalCorrect / totalAtt) * 100) : 0;
+    const neetRawScore = totalCorrect * 4 - totalWrong * 1;
     const projectedScore =
-      totalAtt > 0 ? Math.max(0, Math.min(720, Math.round((accuracy / 100) * 720))) : 0;
+      totalAtt > 0
+        ? Math.max(0, Math.min(720, Math.round((neetRawScore / (totalAtt * 4)) * 720)))
+        : 0;
 
     let streak = 0;
     const today = new Date();
@@ -2955,6 +2973,18 @@ export default function App() {
                     <CloudOff className="w-3 h-3 text-amber-500" />
                     <span>Sync paused</span>
                   </motion.span>
+                ) : syncState === 'local' ? (
+                  <motion.span
+                    key="local"
+                    initial={{ opacity: 0, y: 2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -2 }}
+                    transition={{ duration: 0.14 }}
+                    className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400"
+                  >
+                    <CloudOff className="w-3 h-3 text-amber-500" />
+                    <span>Local mode</span>
+                  </motion.span>
                 ) : (
                   <motion.span
                     key="synced"
@@ -3108,7 +3138,7 @@ export default function App() {
                 animate={{ x: 0 }}
                 exit={{ x: '-100%' }}
                 transition={{ duration: 0.18, ease: MOTION_EASE }}
-                className="relative w-64 max-w-[80vw] bg-white dark:bg-[#101013] border-r border-zinc-200 dark:border-zinc-800 h-full z-10"
+                className="relative w-64 max-w-[80vw] bg-white dark:bg-[#101013] border-r border-zinc-200 dark:border-zinc-800 h-full pt-safe pb-safe z-10"
               >
                 {renderSidebarContent('mobile')}
               </motion.aside>
@@ -3119,7 +3149,7 @@ export default function App() {
         {/* Main Content Shell */}
         <div className="flex-1 lg:pl-60 flex flex-col min-w-0">
           {/* Top Utility Header */}
-          <header className="sticky top-0 z-20 h-14 px-4 sm:px-8 border-b border-zinc-200/80 dark:border-zinc-800/90 bg-[#F6F7FB]/98 dark:bg-[#0B0C11]/98 lg:bg-[#F6F7FB]/90 lg:dark:bg-[#0B0C11]/90 lg:backdrop-blur-md flex items-center justify-between gap-3">
+          <header className="sticky top-0 z-20 h-[calc(3.5rem+env(safe-area-inset-top,0px))] pt-safe px-4 sm:px-8 border-b border-zinc-200/80 dark:border-zinc-800/90 bg-[#F6F7FB]/98 dark:bg-[#0B0C11]/98 lg:bg-[#F6F7FB]/90 lg:dark:bg-[#0B0C11]/90 lg:backdrop-blur-md flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <button
                 onClick={() => setMobileMenuOpen(true)}
@@ -3174,10 +3204,41 @@ export default function App() {
             </div>
           </header>
 
+          {/* Dismissible Cloud Sync Unavailable Banner */}
+          <AnimatePresence>
+            {cloudSyncUnavailable && !cloudBannerDismissed && (
+              <motion.div
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.18, ease: MOTION_EASE }}
+                role="status"
+                className="border-b border-amber-500/25 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200"
+              >
+                <div className="max-w-6xl mx-auto px-4 sm:px-8 py-2 flex items-center justify-between gap-3 text-xs font-medium">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <CloudOff className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                    <span>Cloud sync abhi available nahi hai.</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setCloudBannerDismissed(true)}
+                    aria-label="Dismiss cloud sync notice"
+                    className="p-1 rounded-md text-amber-700/80 dark:text-amber-300/80 hover:text-amber-950 dark:hover:text-amber-100 hover:bg-amber-500/15 transition-colors cursor-pointer shrink-0"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {/* Main Workspace Container */}
           <main
             className={`flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-7 ${
-              activeView === 'practice' ? 'pb-8' : 'pb-24 lg:pb-8'
+              activeView === 'practice'
+                ? 'pb-[calc(2rem+env(safe-area-inset-bottom,0px))]'
+                : 'pb-[calc(6rem+env(safe-area-inset-bottom,0px))] lg:pb-8'
             }`}
           >
             <motion.div
@@ -3492,7 +3553,9 @@ export default function App() {
           {/* Website Footer */}
           <footer
             className={`w-full max-w-6xl mx-auto px-4 sm:px-8 py-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400 ${
-              activeView === 'practice' ? '' : 'mb-16 lg:mb-0'
+              activeView === 'practice'
+                ? ''
+                : 'mb-[calc(4rem+env(safe-area-inset-bottom,0px))] lg:mb-0'
             }`}
           >
             <span>Know Your NCERT · Zoology, Botany, Chemistry &amp; Physics</span>
@@ -3609,7 +3672,11 @@ export default function App() {
               animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
               exit={{ opacity: 0, x: 16, scale: 0.98 }}
               transition={{ duration: 0.2, ease: MOTION_EASE }}
-              className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#19191D] text-xs font-medium text-zinc-900 dark:text-zinc-100 shadow-lg overflow-hidden"
+              className={`fixed right-5 z-50 px-4 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#19191D] text-xs font-medium text-zinc-900 dark:text-zinc-100 shadow-lg overflow-hidden ${
+                activeView === 'practice'
+                  ? 'bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))]'
+                  : 'bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] lg:bottom-5'
+              }`}
             >
               <span>{toastMessage}</span>
               <span className="animate-toast-drain absolute left-0 right-0 bottom-0 h-[2px] bg-emerald-500/80 dark:bg-emerald-400/80" />

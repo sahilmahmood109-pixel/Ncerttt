@@ -98,7 +98,7 @@ export const LineWiseAudioBar: React.FC<LineWiseAudioBarProps> = ({
   const isPageFullyCached = pageTotalClips > 0 && pageCachedCount >= pageTotalClips;
 
   return (
-    <div className="sticky bottom-14 lg:bottom-0 z-30 border-t border-[#E7E4DD] dark:border-zinc-800 bg-[#FAF9F5] dark:bg-[#13141A] lg:bg-[#FAF9F5]/95 lg:dark:bg-[#13141A]/95 lg:backdrop-blur-md shadow-[0_-8px_24px_rgba(25,24,21,0.06)]">
+    <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] lg:bottom-0 z-30 border-t border-[#E7E4DD] dark:border-zinc-800 bg-[#FAF9F5] dark:bg-[#13141A] lg:bg-[#FAF9F5]/95 lg:dark:bg-[#13141A]/95 lg:backdrop-blur-md shadow-[0_-8px_24px_rgba(25,24,21,0.06)]">
       <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-2.5 space-y-2">
         {/* Live Hinglish Explanation Caption Box */}
         {activeBlock && (

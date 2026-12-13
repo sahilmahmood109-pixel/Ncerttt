@@ -277,7 +277,7 @@ export const DirectPdfViewer: React.FC<DirectPdfViewerProps> = ({
     <div
       className={
         fullscreen
-          ? 'fixed inset-0 z-50 bg-[#FAFAFA] dark:bg-[#0A0A0B] flex flex-col'
+          ? 'fixed inset-0 z-50 bg-[#FAFAFA] dark:bg-[#0A0A0B] pt-safe pb-safe flex flex-col'
           : 'rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] overflow-hidden flex flex-col'
       }
     >

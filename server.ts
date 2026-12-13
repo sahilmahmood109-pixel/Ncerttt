@@ -3852,8 +3852,9 @@ Return pageOffset 1..${chunkPageCount} for each page in order, preserving every 
   }
 
   if (!IS_PROD) {
-    // Serve public/assets directly before Vite middleware so PDFs & diagrams never fall back to index.html when file watching is disabled
+    // Serve public/ and public/assets directly before Vite middleware so new static files, PDFs & diagrams never fall back to index.html when file watching is disabled
     app.use('/assets', express.static(path.resolve(__dirname, 'public', 'assets')));
+    app.use(express.static(path.resolve(__dirname, 'public'), { index: false }));
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: {
