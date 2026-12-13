@@ -1,5 +1,126 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import katex from 'katex';
+
+interface LoadedSolutionPack {
+  buffer: ArrayBuffer;
+  dataOffset: number;
+  index: Record<string, [number, number]>;
+}
+
+const PACKED_IMG_URL_RE =
+  /^\/assets\/(sahil-chemistry|sahil-chemistry-sol|sahil-physics|pyq-diagrams)\/([a-z0-9_-]+)\/([^/]+)\.webp$/;
+const chapterPackCache = new Map<string, Promise<LoadedSolutionPack>>();
+const resolvedPackUrlCache = new Map<string, string>();
+
+function loadChapterAssetPack(folder: string, slug: string): Promise<LoadedSolutionPack> {
+  const packKey = `${folder}/${slug}`;
+  const existing = chapterPackCache.get(packKey);
+  if (existing) return existing;
+
+  const promise = fetch(`/assets/${folder}/${slug}.bin`)
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.arrayBuffer();
+    })
+    .then((buffer) => {
+      const view = new DataView(buffer);
+      const headerLen = view.getUint32(0, true);
+      const headerJson = new TextDecoder().decode(new Uint8Array(buffer, 4, headerLen));
+      const index = JSON.parse(headerJson) as Record<string, [number, number]>;
+      return { buffer, dataOffset: 4 + headerLen, index };
+    })
+    .catch((err) => {
+      chapterPackCache.delete(packKey);
+      throw err;
+    });
+
+  chapterPackCache.set(packKey, promise);
+  return promise;
+}
+
+async function resolvePackedAssetUrl(
+  folder: string,
+  slug: string,
+  key: string
+): Promise<string | null> {
+  const cacheKey = `${folder}/${slug}/${key}`;
+  const cached = resolvedPackUrlCache.get(cacheKey);
+  if (cached) return cached;
+
+  const pack = await loadChapterAssetPack(folder, slug);
+  const entry = pack.index[key];
+  if (!entry) return null;
+
+  const [offset, length] = entry;
+  const slice = new Uint8Array(pack.buffer, pack.dataOffset + offset, length);
+  const blob = new Blob([slice], { type: 'image/webp' });
+  const objectUrl = URL.createObjectURL(blob);
+  resolvedPackUrlCache.set(cacheKey, objectUrl);
+  return objectUrl;
+}
+
+const PackedSolutionImg: React.FC<{
+  folder: string;
+  slug: string;
+  entryKey: string;
+  className: string;
+  alt?: string;
+}> = React.memo(({ folder, slug, entryKey, className, alt = 'Question diagram' }) => {
+  const cacheKey = `${folder}/${slug}/${entryKey}`;
+  const [url, setUrl] = useState<string | null>(
+    () => resolvedPackUrlCache.get(cacheKey) ?? null
+  );
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const syncCached = resolvedPackUrlCache.get(cacheKey);
+    if (syncCached) {
+      setUrl(syncCached);
+      setFailed(false);
+      return;
+    }
+    let cancelled = false;
+    setUrl(null);
+    setFailed(false);
+    resolvePackedAssetUrl(folder, slug, entryKey)
+      .then((nextUrl) => {
+        if (cancelled) return;
+        if (nextUrl) setUrl(nextUrl);
+        else setFailed(true);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [folder, slug, entryKey, cacheKey]);
+
+  if (failed) {
+    return (
+      <span className="inline-block text-xs text-zinc-500 dark:text-zinc-400 italic">
+        Image unavailable.
+      </span>
+    );
+  }
+
+  if (!url) {
+    return (
+      <span className="inline-block h-24 w-64 max-w-full rounded-xl border border-zinc-200/80 dark:border-zinc-700/70 bg-zinc-100/80 dark:bg-zinc-800/60 animate-pulse" />
+    );
+  }
+
+  return (
+    <img
+      src={url}
+      alt={alt}
+      loading="lazy"
+      className={className}
+    />
+  );
+});
+
+PackedSolutionImg.displayName = 'PackedSolutionImg';
 
 const katexCache = new Map<string, string>();
 
@@ -17,7 +138,12 @@ function renderKatexHtml(tex: string, displayMode: boolean): string {
       output: 'html',
     });
   } catch {
-    html = tex;
+    html = tex
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
   if (katexCache.size > 4000) {
     katexCache.clear();
@@ -179,19 +305,29 @@ function renderInlineSegments(
       );
     } else if (token.startsWith('[[IMG:') && token.endsWith(']]')) {
       const src = token.slice(6, -2).trim();
+      const packedMatch = src.match(PACKED_IMG_URL_RE);
+      const imgClass = options?.compactImg
+        ? 'max-h-32 w-auto max-w-full rounded-md border border-zinc-200 dark:border-zinc-700 bg-white p-1.5 object-contain'
+        : 'max-h-44 w-auto max-w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white p-1.5 object-contain';
       nodes.push(
         <span key={k} className="inline-block align-middle my-1">
-          <img
-            src={src}
-            alt="Question diagram"
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            className={
-              options?.compactImg
-                ? 'max-h-32 w-auto max-w-full rounded-md border border-zinc-200 dark:border-zinc-700 bg-white p-1.5 object-contain'
-                : 'max-h-44 w-auto max-w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white p-1.5 object-contain'
-            }
-          />
+          {packedMatch ? (
+            <PackedSolutionImg
+              folder={packedMatch[1]}
+              slug={packedMatch[2]}
+              entryKey={packedMatch[3]}
+              alt={packedMatch[1] === 'sahil-chemistry-sol' ? 'Step-by-step solution' : 'Question diagram'}
+              className={imgClass}
+            />
+          ) : (
+            <img
+              src={src}
+              alt="Question diagram"
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className={imgClass}
+            />
+          )}
         </span>
       );
     } else if (token.startsWith('[[SUB:') && token.endsWith(']]')) {
@@ -305,22 +441,40 @@ export const TextbookText: React.FC<TextbookTextProps> = React.memo(
       if (!part) return null;
       const imgMatch = part.match(/^\[\[IMG:((?:https?:\/\/|\/)[^\]]+)\]\]$/);
       if (imgMatch) {
+        const packedMatch = imgMatch[1].match(PACKED_IMG_URL_RE);
+        const isSolutionCard = packedMatch?.[1] === 'sahil-chemistry-sol';
+        const isModuleCard =
+          imgMatch[1].startsWith('/assets/sahil-physics/') ||
+          imgMatch[1].startsWith('/assets/sahil-chemistry/');
+        const imgClass = inline
+          ? 'max-h-40 w-auto max-w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white p-1.5 object-contain'
+          : isSolutionCard
+          ? 'max-h-[640px] w-auto max-w-full rounded-xl border border-zinc-200/90 dark:border-zinc-700/80 bg-white p-2.5 sm:p-3 object-contain shadow-2xs'
+          : isModuleCard
+          ? 'max-h-[480px] w-auto max-w-full rounded-xl border border-zinc-200/90 dark:border-zinc-700/80 bg-white p-2.5 sm:p-3 object-contain shadow-2xs'
+          : 'max-h-64 w-auto max-w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white p-2 object-contain';
         return (
           <span
             key={`b-${idx}`}
             className={inline ? 'my-1.5 inline-block align-middle' : 'my-2.5 block'}
           >
-            <img
-              src={imgMatch[1]}
-              alt="Question diagram"
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className={
-                inline
-                  ? 'max-h-40 w-auto max-w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white p-1.5 object-contain'
-                  : 'max-h-64 w-auto max-w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white p-2 object-contain'
-              }
-            />
+            {packedMatch ? (
+              <PackedSolutionImg
+                folder={packedMatch[1]}
+                slug={packedMatch[2]}
+                entryKey={packedMatch[3]}
+                alt={isSolutionCard ? 'Step-by-step solution' : 'Question diagram'}
+                className={imgClass}
+              />
+            ) : (
+              <img
+                src={imgMatch[1]}
+                alt="Question diagram"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className={imgClass}
+              />
+            )}
           </span>
         );
       }

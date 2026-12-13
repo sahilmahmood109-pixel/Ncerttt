@@ -62,6 +62,14 @@ export function recordQuestionSpeed(subject: SubjectId, durationSec: number): vo
   }
 }
 
+export function clearSpeedAnalytics(): void {
+  try {
+    localStorage.removeItem(SPEED_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export interface NeetRankPrediction {
   projectedScore: number;
   rankBand: string;

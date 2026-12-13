@@ -1,4 +1,4 @@
-export type SectionType = 'liners' | 'ar' | 'mcq' | 'pyq';
+export type SectionType = 'liners' | 'ar' | 'mcq' | 'pyq' | 'module';
 
 export type ClassLevel = 'Class XI' | 'Class XII';
 
@@ -74,6 +74,8 @@ export interface Question {
   ncertRef?: string;
   explanation?: string;
   diagramKey?: string;
+  /** Optional plain-text version for search & AI doubt solver when prompt is an image card */
+  plainPrompt?: string;
   isCustom?: boolean;
 }
 
@@ -142,6 +144,7 @@ export type FlashcardStatus = 'mastered' | 'review';
 export type AiMistakeSubjectScope = 'all' | 'zoology' | 'botany' | 'chemistry' | 'physics';
 
 export interface AiMistakeFact {
+  concept?: string;
   statement: string;
   ncertRef?: string;
 }
@@ -237,6 +240,7 @@ export const SECTION_LABELS: Record<SectionType, string> = {
   ar: 'Section II · Assertion-Reason',
   mcq: 'Section III · Check Your Understanding',
   pyq: 'Section IV · NEET PYQs (37 Years)',
+  module: 'Section V · Sahil Suggested Module',
 };
 
 export const SECTION_SHORT_LABELS: Record<SectionType, string> = {
@@ -244,6 +248,7 @@ export const SECTION_SHORT_LABELS: Record<SectionType, string> = {
   ar: 'Assertion-Reason',
   mcq: 'MCQs',
   pyq: 'NEET PYQs',
+  module: 'Sahil Suggested Module',
 };
 
 export const ADMIN_EMAIL = 'sahilmahmood109@gmail.com';

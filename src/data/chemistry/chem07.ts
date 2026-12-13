@@ -1,6 +1,7 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
 import { chem07Pyqs } from '../pyq/chem07Pyq';
+import { sc07Module } from '../sahilChemistry/sc07';
 
 const ID = 'chem-ch7';
 
@@ -156,5 +157,7 @@ export const chem07: ChapterMeta = {
 
     // SECTION-IV: NEET PYQs (1988–2026: Chemical & Ionic Equilibrium)
     ...chem07Pyqs,
+    // SECTION-V: Sahil Suggested Module (Ex-I, II & III)
+    ...sc07Module,
   ],
 };

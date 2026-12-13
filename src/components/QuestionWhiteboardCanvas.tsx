@@ -32,7 +32,6 @@ import {
 import {
   buildQuestionWhiteboard,
   countWhiteboardPages,
-  countWhiteboardStrokes,
   createBlankWhiteboardPage,
   createWhiteboardPageId,
   getPreviewWhiteboardPage,

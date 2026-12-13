@@ -57,11 +57,13 @@ import { chem27 } from './chemistry/chem27';
 import { chem28 } from './chemistry/chem28';
 import { chem29 } from './chemistry/chem29';
 
+import { phy00 } from './physics/phy00';
 import { phy01 } from './physics/phy01';
 import { phy02 } from './physics/phy02';
 import { phy03 } from './physics/phy03';
 import { phy04 } from './physics/phy04';
 import { phy05 } from './physics/phy05';
+import { phy05b } from './physics/phy05b';
 import { phy06 } from './physics/phy06';
 import { phy07 } from './physics/phy07';
 import { phy08 } from './physics/phy08';
@@ -69,6 +71,19 @@ import { phy09 } from './physics/phy09';
 import { phy10 } from './physics/phy10';
 import { phy11 } from './physics/phy11';
 import { phy12 } from './physics/phy12';
+import { phy13 } from './physics/phy13';
+import { phy14 } from './physics/phy14';
+import { phy15 } from './physics/phy15';
+import { phy16 } from './physics/phy16';
+import { phy17 } from './physics/phy17';
+import { phy18 } from './physics/phy18';
+import { phy19 } from './physics/phy19';
+import { phy20 } from './physics/phy20';
+import { phy21 } from './physics/phy21';
+import { phy22 } from './physics/phy22';
+import { phy23 } from './physics/phy23';
+import { phy24 } from './physics/phy24';
+import { phy25 } from './physics/phy25';
 
 /**
  * Active NCERT Zoology chapters (16 chapters; Chapters 4, 11, and 16 intentionally skipped).
@@ -90,7 +105,7 @@ export const ZOOLOGY_CHAPTERS: ChapterMeta[] = [
   ch15,
   ch17,
   ch18,
-].map((ch) => ({ ...ch, subject: 'zoology' as const }));
+].map((ch) => ({ ...ch, subject: 'zoology' as const, maxMarks: ch.questions.length * 4 }));
 
 /**
  * Active NCERT Botany chapters (17 chapters: 10 Class XI + 7 Class XII).
@@ -113,10 +128,10 @@ export const BOTANY_CHAPTERS: ChapterMeta[] = [
   bot19,
   bot20,
   bot21,
-].map((ch) => ({ ...ch, subject: 'botany' as const }));
+].map((ch) => ({ ...ch, subject: 'botany' as const, maxMarks: ch.questions.length * 4 }));
 
 /**
- * Active NCERT Chemistry chapters (22 chapters: 10 Class XI + 11 Class XII + Practical Chemistry).
+ * Active NCERT Chemistry chapters (22 chapters: 10 Class XI + 11 Class XII + Practical Chemistry · NCERT + PYQs + 3,087 Sahil Suggested Module Qs).
  * Deleted NEET chapters intentionally skipped:
  * Class XI: States of Matter (5), Hydrogen (9), s-Block Elements (10), Environmental Chemistry (14)
  * Class XII: Solid State (15), Surface Chemistry (19), Metallurgy (20), Polymers (29-old), Chemistry in Everyday Life (30)
@@ -144,17 +159,19 @@ export const CHEMISTRY_CHAPTERS: ChapterMeta[] = [
   chem27,
   chem28,
   chem29,
-].map((ch) => ({ ...ch, subject: 'chemistry' as const }));
+].map((ch) => ({ ...ch, subject: 'chemistry' as const, maxMarks: ch.questions.length * 4 }));
 
 /**
- * Active NCERT Physics Class XI chapters (12 chapters · 1,036 NEET PYQs, 1988–2026).
+ * Active NCERT Physics chapters (27 chapters: 14 Class XI + 13 Class XII · 1,036 NEET PYQs + 3,771 Sahil Suggested Module Qs).
  */
 export const PHYSICS_CHAPTERS: ChapterMeta[] = [
+  phy00,
   phy01,
   phy02,
   phy03,
   phy04,
   phy05,
+  phy05b,
   phy06,
   phy07,
   phy08,
@@ -162,10 +179,23 @@ export const PHYSICS_CHAPTERS: ChapterMeta[] = [
   phy10,
   phy11,
   phy12,
-].map((ch) => ({ ...ch, subject: 'physics' as const }));
+  phy13,
+  phy14,
+  phy15,
+  phy16,
+  phy17,
+  phy18,
+  phy19,
+  phy20,
+  phy21,
+  phy22,
+  phy23,
+  phy24,
+  phy25,
+].map((ch) => ({ ...ch, subject: 'physics' as const, maxMarks: ch.questions.length * 4 }));
 
 /**
- * Combined multi-subject chapterwise NCERT dataset (67 active chapters).
+ * Combined multi-subject chapterwise NCERT dataset (82 active chapters).
  */
 export const CHAPTERS: ChapterMeta[] = [
   ...ZOOLOGY_CHAPTERS,
@@ -235,6 +265,7 @@ function patchSingleQuestionInMemory(
 
   if (!override) {
     target.prompt = original.prompt;
+    target.plainPrompt = original.plainPrompt;
     target.assertion = original.assertion;
     target.reason = original.reason;
     target.options = [...original.options];
@@ -245,6 +276,15 @@ function patchSingleQuestionInMemory(
   }
 
   target.prompt = override.prompt || original.prompt;
+  if (
+    override.prompt &&
+    override.prompt !== original.prompt &&
+    !override.prompt.includes('[[IMG:')
+  ) {
+    target.plainPrompt = override.prompt;
+  } else {
+    target.plainPrompt = original.plainPrompt;
+  }
   if (target.section === 'ar') {
     target.assertion = override.assertion || original.assertion;
     target.reason = override.reason || original.reason;

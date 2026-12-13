@@ -434,6 +434,7 @@ interface IncomingMistakePayload {
 }
 
 interface GeneratedFact {
+  concept: string;
   statement: string;
   ncertRef: string;
 }
@@ -567,7 +568,7 @@ function getHttpStatusForGeminiError(err: unknown): {
     return {
       status: 429,
       message: isDailyFreeTier
-        ? `Daily Free Tier Gemini TTS quota reached${waitHint}. Upgrading to a billing-enabled API key in Settings > Secrets increases your daily quota.`
+        ? `Daily Free Tier Gemini API quota reached${waitHint}. Upgrading to a billing-enabled API key in Settings > Secrets increases your daily quota.`
         : 'AI rate limit reached temporarily. Please wait a few seconds and try again.',
       isRateLimit: true,
     };
@@ -631,6 +632,7 @@ function normalizeGeneratedNote(
       const statement = cleanInputStr(fo.statement, 600);
       if (!statement) continue;
       correctedFacts.push({
+        concept: cleanInputStr(fo.concept, 90),
         statement,
         ncertRef: cleanInputStr(fo.ncertRef, 140),
       });
@@ -679,11 +681,11 @@ const NOTE_RESPONSE_SCHEMA = {
     executiveSummary: {
       type: Type.STRING,
       description:
-        'Crisp 2-3 sentence summary in pure NCERT English identifying the student weak themes and key revision priorities.',
+        'Ultra-crisp 1-2 short sentences (max 30 words) spotlighting the exact weak themes to revise first.',
     },
     chapterSections: {
       type: Type.ARRAY,
-      description: 'Chapter-by-chapter structured NCERT revision blocks covering every mistake provided.',
+      description: 'Chapter-by-chapter structured NCERT revision tables covering every mistake provided.',
       items: {
         type: Type.OBJECT,
         properties: {
@@ -698,28 +700,33 @@ const NOTE_RESPONSE_SCHEMA = {
           correctedFacts: {
             type: Type.ARRAY,
             description:
-              'Every missed question converted into a crisp, standalone, exam-ready pure NCERT English factual statement.',
+              'Every missed question converted into an ultra-crisp, table-ready NCERT fact row (Concept | Crisp Fact | Ref).',
             items: {
               type: Type.OBJECT,
               properties: {
+                concept: {
+                  type: Type.STRING,
+                  description:
+                    'Short 2-5 word key term, enzyme, structure, law, or parameter for Column 1 of the fact table (e.g., "SA Node Pacemaker", "C4 Primary Acceptor", "Ideal Gas Work").',
+                },
                 statement: {
                   type: Type.STRING,
                   description:
-                    'Crisp, direct NCERT fact fixing the mistake. Do not phrase as a question; write as a clean high-yield revision line.',
+                    'Ultra-crisp 1-line NCERT fact fixing the mistake (max 18-22 words; punchy telegraphic exam style, exact values/terms, zero fluff or question phrasing).',
                 },
                 ncertRef: {
                   type: Type.STRING,
                   description:
-                    'Short NCERT reference such as Class XI/XII chapter topic or page cue if known, otherwise empty string.',
+                    'Compact NCERT tag like "XI Ch.18" or "XII p.112" if known, otherwise empty string.',
                 },
               },
-              required: ['statement', 'ncertRef'],
+              required: ['concept', 'statement', 'ncertRef'],
             },
           },
           extraNcertPoints: {
             type: Type.ARRAY,
             description:
-              '2 to 4 closely related high-yield NCERT textbook lines (exceptions, numerical values, examples, mechanisms, or table facts) from the same micro-topic for simultaneous revision.',
+              '2 to 4 ultra-crisp rapid-fire NCERT pointers in "Key Term: exact fact/value/exception" format (max 16-18 words each) from the same micro-topic.',
             items: {
               type: Type.STRING,
             },
@@ -727,7 +734,7 @@ const NOTE_RESPONSE_SCHEMA = {
           trapAlert: {
             type: Type.STRING,
             description:
-              'One concise sentence warning about the exact NEET distractor or misconception from the mistakes in this chapter.',
+              'One razor-sharp 1-line warning in "Avoid: [common mistake] -> Remember: [exact NCERT truth]" style (max 20 words).',
           },
         },
         required: ['subject', 'chapter', 'correctedFacts', 'extraNcertPoints', 'trapAlert'],
@@ -737,15 +744,19 @@ const NOTE_RESPONSE_SCHEMA = {
   required: ['title', 'executiveSummary', 'chapterSections'],
 };
 
-const SYSTEM_INSTRUCTION = `You are a senior NEET-UG NCERT Biology (Zoology & Botany), Chemistry, and Physics faculty author creating crisp, exam-ready revision sheets.
+const SYSTEM_INSTRUCTION = `You are a senior NEET-UG NCERT Biology (Zoology & Botany), Chemistry, and Physics faculty author creating ultra-crisp, table-formatted revision cheat sheets.
 
 Strict Rules:
-1. Language: PURE NCERT ENGLISH ONLY. Use exact Class XI & XII NCERT textbook terminology, scientific names, chemical equations/formulas, and standard NEET phrasing. Never use Hinglish, slang, emojis, or conversational filler.
-2. Complete Mistake Coverage: Convert EVERY single student mistake provided into a sharp, standalone, memorizable NCERT statement inside "correctedFacts". Never leave out a mistake. Never write "Question 1 asks..." — directly state the exact NCERT truth.
-3. Simultaneous High-Yield NCERT Enrichment: For each chapter section, add 2 to 4 closely related high-yield NCERT lines inside "extraNcertPoints" drawn strictly from the same NCERT topic/paragraph (such as NCERT exceptions, exact numerical constants, enzyme/hormone names, classic examples, scientist/year facts, or parallel reactions) so the student revises the entire surrounding micro-topic at once.
-4. Crispness & Formatting: Keep every bullet punchy, scannable, and dense with facts (1-2 sentences max per bullet). Do not use markdown asterisks (**) or raw bullet prefixes (- or •) inside strings.
-5. Trap Alert: For each chapter section, write 1 crisp sentence in "trapAlert" exposing the exact conceptual mix-up or NCERT wording trap that caused the student's wrong option.
-6. Accuracy: Stay 100% faithful to NCERT textbooks and the provided verified correct answers & explanations. Never invent non-NCERT claims.`;
+1. Language: PURE NCERT ENGLISH ONLY. Use exact Class XI & XII NCERT textbook terminology, scientific names, chemical formulas/equations, and numerical constants. Never use Hinglish, slang, emojis, or conversational filler.
+2. Maximum Crispness (Zero Fluff): Write in punchy, telegraphic NEET topper-sheet style — short, dense, high-yield lines (12-20 words max per fact). Cut filler phrases like "It is important to note that", "The question asks", or long textbook paragraphs.
+3. Table-Ready Corrected Facts: Convert EVERY single student mistake into a crisp table row inside "correctedFacts" with:
+   - "concept": a sharp 2-5 word topic/term label (Column 1).
+   - "statement": the exact NCERT fact, value, mechanism, or rule fixing the mistake in 1 crisp line (Column 2).
+   - "ncertRef": short NCERT ref tag (Column 3, e.g., "XI Ch.15" or "").
+   Never leave out any mistake. Never phrase as a question.
+4. Rapid-Fire Extra NCERT Points: For each chapter, add 2 to 4 ultra-crisp closely related high-yield NCERT pointers inside "extraNcertPoints" strictly in "Key Term: crisp NCERT fact/exception/value" format so they scan cleanly in seconds.
+5. Razor-Sharp Trap Alert: Write 1 ultra-crisp line in "trapAlert" using "Avoid: [wrong trap] -> Remember: [exact NCERT rule]" format exposing the distractor.
+6. Clean Plain Strings: Do not use markdown asterisks (**) or bullet prefixes (- or •) inside strings. Stay 100% faithful to NCERT textbooks and the verified answers provided.`;
 
 function buildUserPrompt(mistakes: IncomingMistakePayload[], subjectScope: string): string {
   const byChapter = new Map<string, IncomingMistakePayload[]>();
@@ -861,7 +872,7 @@ async function generateWithRetry(
   throw lastError;
 }
 
-const FALLBACK_FAST_GEMINI_MODEL = 'gemini-3.1-flash-lite';
+const FALLBACK_FAST_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 function withTimeout<T>(promise: Promise<T>, timeoutMs: number, label: string): Promise<T> {
   return new Promise<T>((resolve, reject) => {
@@ -887,10 +898,31 @@ async function startServer() {
   // Allow cross-origin API calls from Capacitor Android WebView (https://localhost), Firebase Hosting, and web clients
   app.use('/api', (req, res, next) => {
     const origin = req.headers.origin;
-    if (origin && origin !== 'null') {
+    const isTrustedOrigin = (() => {
+      if (!origin || origin === 'null') return false;
+      const configuredAppUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
+      if (configuredAppUrl && origin === configuredAppUrl) return true;
+      try {
+        const u = new URL(origin);
+        if (u.protocol === 'capacitor:' && u.hostname === 'localhost') return true;
+        if (u.hostname === 'localhost' || u.hostname === '127.0.0.1') return true;
+        if (
+          u.protocol === 'https:' &&
+          (u.hostname.endsWith('.run.app') ||
+            u.hostname.endsWith('.web.app') ||
+            u.hostname.endsWith('.firebaseapp.com'))
+        ) {
+          return true;
+        }
+      } catch {
+        return false;
+      }
+      return false;
+    })();
+    if (isTrustedOrigin && origin) {
       res.setHeader('Access-Control-Allow-Origin', origin);
       res.setHeader('Access-Control-Allow-Credentials', 'true');
-    } else {
+    } else if (!origin) {
       res.setHeader('Access-Control-Allow-Origin', '*');
     }
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
@@ -1354,7 +1386,7 @@ Strict Guidelines:
         },
       });
 
-      // Use gemini-3.1-flash-lite with MINIMAL thinking for <1s interactive doubt resolution,
+      // Use gemini-3.5-flash-lite with MINIMAL thinking for <1s interactive doubt resolution,
       // with gemini-4-hydrogen (LOW thinking) as automatic fallback
       const modelCandidates: { model: string; thinkingLevel: ThinkingLevel; timeoutMs: number }[] = [
         {
@@ -1746,8 +1778,8 @@ Strict Formatting & Accuracy Rules:
         },
       });
 
-      // Prefer gemini-4-hydrogen (strongest multimodal organic structure recognition + verbatim NCERT recall),
-      // with gemini-3.1-flash-lite as fast fallback.
+      // Prefer gemini-3.5-flash-lite for low latency, with gemini-4-hydrogen (strongest multimodal
+      // organic structure recognition + verbatim NCERT recall) as automatic fallback.
       const modelCandidates: { model: string; thinkingLevel: ThinkingLevel; timeoutMs: number }[] = [
         {
           model: FALLBACK_FAST_GEMINI_MODEL,
@@ -2421,112 +2453,6 @@ Select the best verbatim NEET high-yield phrases from this page to mask for Tap-
     });
   }
 
-  /**
-   * Downsamples standard 16-bit mono PCM WAV (e.g., 24 kHz from Gemini TTS) to crisp 16 kHz mono WAV
-   * to shrink Firestore chunk storage & student mobile bandwidth by ~33%, and computes exact durationSec.
-   */
-  function optimizeWavForCloudDelivery(
-    audioBase64: string,
-    mimeType: string,
-    fallbackWordCount: number,
-  ): { audioBase64: string; mimeType: string; durationSec: number } {
-    const estDuration = Math.max(5, Math.round(fallbackWordCount / 2.5));
-    try {
-      const buf = Buffer.from(audioBase64, 'base64');
-      if (
-        buf.length < 44 ||
-        buf.toString('ascii', 0, 4) !== 'RIFF' ||
-        buf.toString('ascii', 8, 12) !== 'WAVE'
-      ) {
-        return { audioBase64, mimeType, durationSec: estDuration };
-      }
-
-      // Locate 'fmt ' and 'data' chunks cleanly
-      let offset = 12;
-      let audioFormat = 0;
-      let numChannels = 0;
-      let sampleRate = 0;
-      let bitsPerSample = 0;
-      let dataOffset = -1;
-      let dataSize = 0;
-
-      while (offset + 8 <= buf.length) {
-        const chunkId = buf.toString('ascii', offset, offset + 4);
-        const chunkSize = buf.readUInt32LE(offset + 4);
-        const payloadStart = offset + 8;
-        if (chunkId === 'fmt ' && chunkSize >= 16 && payloadStart + 16 <= buf.length) {
-          audioFormat = buf.readUInt16LE(payloadStart);
-          numChannels = buf.readUInt16LE(payloadStart + 2);
-          sampleRate = buf.readUInt32LE(payloadStart + 4);
-          bitsPerSample = buf.readUInt16LE(payloadStart + 14);
-        } else if (chunkId === 'data') {
-          dataOffset = payloadStart;
-          dataSize = Math.min(chunkSize, buf.length - payloadStart);
-          break;
-        }
-        offset = payloadStart + chunkSize + (chunkSize % 2);
-      }
-
-      if (
-        audioFormat !== 1 ||
-        numChannels !== 1 ||
-        bitsPerSample !== 16 ||
-        sampleRate <= 0 ||
-        dataOffset < 0 ||
-        dataSize < 2
-      ) {
-        return { audioBase64, mimeType, durationSec: estDuration };
-      }
-
-      const srcSamples = Math.floor(dataSize / 2);
-      const exactDurationSec = Math.max(1, Math.round(srcSamples / sampleRate));
-
-      const TARGET_RATE = 16000;
-      if (sampleRate <= TARGET_RATE) {
-        return { audioBase64, mimeType: 'audio/wav', durationSec: exactDurationSec };
-      }
-
-      const ratio = sampleRate / TARGET_RATE;
-      const dstSamples = Math.max(1, Math.floor(srcSamples / ratio));
-      const dstDataBytes = dstSamples * 2;
-      const out = Buffer.alloc(44 + dstDataBytes);
-
-      // Write clean 44-byte PCM WAV header
-      out.write('RIFF', 0, 'ascii');
-      out.writeUInt32LE(36 + dstDataBytes, 4);
-      out.write('WAVE', 8, 'ascii');
-      out.write('fmt ', 12, 'ascii');
-      out.writeUInt32LE(16, 16); // PCM fmt chunk size
-      out.writeUInt16LE(1, 20); // AudioFormat = PCM
-      out.writeUInt16LE(1, 22); // Mono
-      out.writeUInt32LE(TARGET_RATE, 24); // SampleRate
-      out.writeUInt32LE(TARGET_RATE * 2, 28); // ByteRate
-      out.writeUInt16LE(2, 32); // BlockAlign
-      out.writeUInt16LE(16, 34); // BitsPerSample
-      out.write('data', 36, 'ascii');
-      out.writeUInt32LE(dstDataBytes, 40);
-
-      for (let i = 0; i < dstSamples; i++) {
-        const srcPos = i * ratio;
-        const idx0 = Math.floor(srcPos);
-        const idx1 = Math.min(srcSamples - 1, idx0 + 1);
-        const frac = srcPos - idx0;
-        const s0 = buf.readInt16LE(dataOffset + idx0 * 2);
-        const s1 = buf.readInt16LE(dataOffset + idx1 * 2);
-        const interp = Math.max(-32768, Math.min(32767, Math.round(s0 + (s1 - s0) * frac)));
-        out.writeInt16LE(interp, 44 + i * 2);
-      }
-
-      return {
-        audioBase64: out.toString('base64'),
-        mimeType: 'audio/wav',
-        durationSec: exactDurationSec,
-      };
-    } catch {
-      return { audioBase64, mimeType, durationSec: estDuration };
-    }
-  }
-
   function alignBioScriptToPageLines(
     script: string,
     pageText: string,
@@ -2877,10 +2803,9 @@ ${sourceLinesText}
 
 Return JSON with chronological "segments" covering all important NCERT concepts top-to-bottom. Each segment's "spokenText" must explain ONLY its exact "lineStart".."lineEnd" lines, and "anchorQuote" must be verbatim from "lineStart".`;
 
-      // Prefer gemini-3.1-flash-lite FIRST (fast, high free-tier quota, zero thinking overhead)
-      // with a generous 45s timeout + 1 automatic retry, and gemini-4-hydrogen as fallback.
+      // Prefer gemini-3.5-flash-lite FIRST (fast, high free-tier quota, zero thinking overhead)
+      // with gemini-4-hydrogen as fallback.
       const scriptCandidates: { model: string; thinkingLevel: ThinkingLevel; timeoutMs: number }[] = [
-        { model: FALLBACK_FAST_GEMINI_MODEL, thinkingLevel: ThinkingLevel.MINIMAL, timeoutMs: 45000 },
         { model: FALLBACK_FAST_GEMINI_MODEL, thinkingLevel: ThinkingLevel.MINIMAL, timeoutMs: 45000 },
         { model: ACTIVE_GEMINI_MODEL, thinkingLevel: ThinkingLevel.LOW, timeoutMs: 45000 },
       ];

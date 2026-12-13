@@ -1022,7 +1022,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                           scale: 0.95,
                         }}
                         transition={{
-                          duration: 0.22,
+                          duration: 0.14,
                           ease: MOTION_EASE,
                         }}
                       >

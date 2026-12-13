@@ -1,17 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  Award,
-  BookOpenCheck,
-  CalendarCheck,
-  CheckCircle2,
-  Crown,
-  Flame,
-  Lock,
-  Sparkles,
-  Target,
-  Zap,
-} from 'lucide-react';
+import { Award, CheckCircle2, Lock } from 'lucide-react';
+import { MasteryBadgeIconId, MasteryBadgeSvg } from './MasteryBadgeIcons';
 
 export interface MasteryBadgesProps {
   totalCorrect: number;
@@ -19,20 +9,63 @@ export interface MasteryBadgesProps {
   accuracy: number;
   activeDays: number;
   streak: number;
+  masteredMistakes?: number;
+  maxDailyAttempted?: number;
 }
 
+type BadgeTier = 'Bronze' | 'Silver' | 'Gold' | 'Platinum' | 'Diamond' | 'Mythic';
+
 interface BadgeDefinition {
-  id: string;
+  id: MasteryBadgeIconId;
   title: string;
-  category: 'Answers' | 'Activity' | 'Accuracy';
+  tier: BadgeTier;
+  category: 'Answers' | 'Consistency' | 'Streak' | 'Accuracy' | 'Mastery' | 'Endurance';
   description: string;
   current: number;
   target: number;
   unitLabel: string;
   unlocked: boolean;
-  accent: 'emerald' | 'amber';
-  icon: React.ReactNode;
 }
+
+const TIER_STYLES: Record<
+  BadgeTier,
+  {
+    text: string;
+    bar: string;
+    cardBorder: string;
+  }
+> = {
+  Bronze: {
+    text: 'text-emerald-600 dark:text-emerald-400',
+    bar: 'bg-emerald-500',
+    cardBorder: 'border-emerald-500/35 dark:border-emerald-500/30',
+  },
+  Silver: {
+    text: 'text-sky-600 dark:text-sky-400',
+    bar: 'bg-sky-500',
+    cardBorder: 'border-sky-500/35 dark:border-sky-500/30',
+  },
+  Gold: {
+    text: 'text-amber-600 dark:text-amber-400',
+    bar: 'bg-amber-500',
+    cardBorder: 'border-amber-500/40 dark:border-amber-500/35',
+  },
+  Platinum: {
+    text: 'text-rose-600 dark:text-rose-400',
+    bar: 'bg-rose-500',
+    cardBorder: 'border-rose-500/35 dark:border-rose-500/30',
+  },
+  Diamond: {
+    text: 'text-cyan-600 dark:text-cyan-400',
+    bar: 'bg-cyan-500',
+    cardBorder: 'border-cyan-500/40 dark:border-cyan-400/35',
+  },
+  Mythic: {
+    text: 'text-violet-600 dark:text-violet-400',
+    bar: 'bg-violet-500',
+    cardBorder: 'border-violet-500/45 dark:border-violet-400/40',
+  },
+};
 
 export const MasteryBadges: React.FC<MasteryBadgesProps> = ({
   totalCorrect,
@@ -40,116 +73,169 @@ export const MasteryBadges: React.FC<MasteryBadgesProps> = ({
   accuracy,
   activeDays,
   streak,
+  masteredMistakes = 0,
+  maxDailyAttempted = 0,
 }) => {
   const [filter, setFilter] = useState<'all' | 'unlocked' | 'in-progress'>('all');
 
   const badges: BadgeDefinition[] = useMemo(() => {
-    const precisionQualified = totalAttempted >= 25 && accuracy >= 80;
+    const precisionQualified = totalAttempted >= 200 && accuracy >= 88;
     const precisionProgress =
-      totalAttempted < 25 ? totalAttempted : Math.min(80, accuracy);
-    const precisionTarget = totalAttempted < 25 ? 25 : 80;
+      totalAttempted < 200 ? totalAttempted : Math.min(88, accuracy);
+    const precisionTarget = totalAttempted < 200 ? 200 : 88;
     const precisionUnit =
-      totalAttempted < 25 ? 'attempted (need 25)' : '% accuracy';
+      totalAttempted < 200 ? 'attempted (need 200)' : '% accuracy';
+
+    const sniperQualified = totalAttempted >= 500 && accuracy >= 92;
+    const sniperProgress =
+      totalAttempted < 500 ? totalAttempted : Math.min(92, accuracy);
+    const sniperTarget = totalAttempted < 500 ? 500 : 92;
+    const sniperUnit =
+      totalAttempted < 500 ? 'attempted (need 500)' : '% accuracy';
 
     return [
       {
-        id: 'first-steps',
-        title: 'First Steps',
-        category: 'Answers',
-        description: 'Answer 10 NCERT questions correctly',
-        current: Math.min(totalCorrect, 10),
-        target: 10,
-        unitLabel: 'correct',
-        unlocked: totalCorrect >= 10,
-        accent: 'emerald',
-        icon: <Sparkles className="w-4 h-4" />,
-      },
-      {
-        id: 'ncert-scholar',
-        title: 'NCERT Scholar',
+        id: 'ncert-initiate',
+        title: 'NCERT Initiate',
+        tier: 'Bronze',
         category: 'Answers',
         description: 'Answer 100 NCERT questions correctly',
         current: Math.min(totalCorrect, 100),
         target: 100,
         unitLabel: 'correct',
         unlocked: totalCorrect >= 100,
-        accent: 'emerald',
-        icon: <BookOpenCheck className="w-4 h-4" />,
       },
       {
-        id: 'quiz-master',
-        title: 'Quiz Master',
+        id: 'ncert-scholar',
+        title: 'NCERT Scholar',
+        tier: 'Silver',
         category: 'Answers',
-        description: 'Answer 300 NCERT questions correctly',
-        current: Math.min(totalCorrect, 300),
-        target: 300,
+        description: 'Answer 500 NCERT questions correctly',
+        current: Math.min(totalCorrect, 500),
+        target: 500,
         unitLabel: 'correct',
-        unlocked: totalCorrect >= 300,
-        accent: 'amber',
-        icon: <Crown className="w-4 h-4" />,
+        unlocked: totalCorrect >= 500,
       },
       {
-        id: 'zoology-authority',
-        title: 'Zoology Authority',
+        id: 'pcb-titan',
+        title: 'PCB Titan',
+        tier: 'Gold',
         category: 'Answers',
-        description: 'Answer 600 NCERT questions correctly',
-        current: Math.min(totalCorrect, 600),
-        target: 600,
+        description: 'Answer 1,500 NCERT questions correctly',
+        current: Math.min(totalCorrect, 1500),
+        target: 1500,
         unitLabel: 'correct',
-        unlocked: totalCorrect >= 600,
-        accent: 'amber',
-        icon: <Award className="w-4 h-4" />,
+        unlocked: totalCorrect >= 1500,
       },
       {
-        id: 'consistent-performer',
-        title: 'Consistent Performer',
-        category: 'Activity',
-        description: 'Practice across 3 active study days',
-        current: Math.min(activeDays, 3),
-        target: 3,
+        id: 'air-legend',
+        title: 'AIR-1 Legend',
+        tier: 'Mythic',
+        category: 'Answers',
+        description: 'Answer 3,000 NCERT questions correctly',
+        current: Math.min(totalCorrect, 3000),
+        target: 3000,
+        unitLabel: 'correct',
+        unlocked: totalCorrect >= 3000,
+      },
+      {
+        id: 'relentless-habit',
+        title: 'Relentless Habit',
+        tier: 'Bronze',
+        category: 'Consistency',
+        description: 'Practice across 15 active study days',
+        current: Math.min(activeDays, 15),
+        target: 15,
         unitLabel: 'days',
-        unlocked: activeDays >= 3,
-        accent: 'amber',
-        icon: <Flame className="w-4 h-4" />,
+        unlocked: activeDays >= 15,
       },
       {
-        id: 'dedicated-learner',
-        title: 'Dedicated Learner',
-        category: 'Activity',
-        description: 'Log 7 total active study days',
-        current: Math.min(activeDays, 7),
-        target: 7,
+        id: 'monk-discipline',
+        title: 'Monk Discipline',
+        tier: 'Silver',
+        category: 'Consistency',
+        description: 'Log 45 total active study days',
+        current: Math.min(activeDays, 45),
+        target: 45,
         unitLabel: 'days',
-        unlocked: activeDays >= 7,
-        accent: 'emerald',
-        icon: <CalendarCheck className="w-4 h-4" />,
+        unlocked: activeDays >= 45,
       },
       {
-        id: 'iron-streak',
-        title: 'Iron Streak',
-        category: 'Activity',
-        description: 'Maintain a 5-day consecutive streak',
-        current: Math.min(streak, 5),
-        target: 5,
+        id: 'unbroken-chain',
+        title: 'Unbroken Chain',
+        tier: 'Gold',
+        category: 'Streak',
+        description: 'Hold a 14-day consecutive streak',
+        current: Math.min(streak, 14),
+        target: 14,
         unitLabel: 'day streak',
-        unlocked: streak >= 5,
-        accent: 'amber',
-        icon: <Zap className="w-4 h-4" />,
+        unlocked: streak >= 14,
       },
       {
-        id: 'precision-mind',
-        title: 'Precision Mind',
+        id: 'furnace-streak',
+        title: '30-Day Furnace',
+        tier: 'Platinum',
+        category: 'Streak',
+        description: 'Hold a 30-day unbroken daily streak',
+        current: Math.min(streak, 30),
+        target: 30,
+        unitLabel: 'day streak',
+        unlocked: streak >= 30,
+      },
+      {
+        id: 'surgical-precision',
+        title: 'Surgical Precision',
+        tier: 'Gold',
         category: 'Accuracy',
-        description: 'Hold 80%+ accuracy over 25+ questions',
-        current: precisionQualified ? 80 : precisionProgress,
-        target: precisionQualified ? 80 : precisionTarget,
+        description: 'Hold 88%+ accuracy over 200+ questions',
+        current: precisionQualified ? 88 : precisionProgress,
+        target: precisionQualified ? 88 : precisionTarget,
         unitLabel: precisionQualified ? '% accuracy' : precisionUnit,
         unlocked: precisionQualified,
-        accent: 'emerald',
-        icon: <Target className="w-4 h-4" />,
+      },
+      {
+        id: 'neet-sniper',
+        title: 'NEET 680+ Sniper',
+        tier: 'Diamond',
+        category: 'Accuracy',
+        description: 'Hold 92%+ accuracy over 500+ questions',
+        current: sniperQualified ? 92 : sniperProgress,
+        target: sniperQualified ? 92 : sniperTarget,
+        unitLabel: sniperQualified ? '% accuracy' : sniperUnit,
+        unlocked: sniperQualified,
+      },
+      {
+        id: 'mistake-slayer',
+        title: 'Mistake Slayer',
+        tier: 'Platinum',
+        category: 'Mastery',
+        description: 'Re-solve & master 50 logged mistakes',
+        current: Math.min(masteredMistakes, 50),
+        target: 50,
+        unitLabel: 'mastered',
+        unlocked: masteredMistakes >= 50,
+      },
+      {
+        id: 'centurion-marathon',
+        title: 'Centurion Marathon',
+        tier: 'Gold',
+        category: 'Endurance',
+        description: 'Solve 150+ NCERT questions in a single day',
+        current: Math.min(maxDailyAttempted, 150),
+        target: 150,
+        unitLabel: 'best day',
+        unlocked: maxDailyAttempted >= 150,
       },
     ];
-  }, [totalCorrect, totalAttempted, accuracy, activeDays, streak]);
+  }, [
+    totalCorrect,
+    totalAttempted,
+    accuracy,
+    activeDays,
+    streak,
+    masteredMistakes,
+    maxDailyAttempted,
+  ]);
 
   const unlockedCount = useMemo(
     () => badges.filter((b) => b.unlocked).length,
@@ -167,14 +253,14 @@ export const MasteryBadges: React.FC<MasteryBadgesProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
         <div>
           <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <Award className="w-4 h-4 text-zinc-500" />
+            <Award className="w-4 h-4 text-amber-500" />
             <span>Mastery Badges</span>
             <span className="text-xs font-mono font-normal tabular-nums text-zinc-500 dark:text-zinc-400">
               · {unlockedCount} / {badges.length} earned
             </span>
           </h2>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-            Awarded automatically from questions answered correctly and active study days
+            Hardcore NEET-ranker milestones forged from accuracy, streaks, volume &amp; mistake mastery
           </p>
         </div>
 
@@ -204,8 +290,8 @@ export const MasteryBadges: React.FC<MasteryBadgesProps> = ({
       {visibleBadges.length === 0 ? (
         <div className="py-10 text-center text-sm text-zinc-500 dark:text-zinc-400 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg">
           {filter === 'unlocked'
-            ? 'No badges unlocked yet. Answer 10 questions correctly to earn your First Steps badge.'
-            : 'Every Mastery Badge is unlocked. Outstanding NCERT discipline.'}
+            ? 'No ranker badges earned yet. Answer 100 NCERT questions correctly to forge NCERT Initiate.'
+            : 'Every Hardcore Mastery Badge is unlocked. True AIR-1 discipline.'}
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -215,17 +301,7 @@ export const MasteryBadges: React.FC<MasteryBadgesProps> = ({
                 100,
                 Math.round((badge.current / Math.max(1, badge.target)) * 100)
               );
-              const iconBoxClass = badge.unlocked
-                ? badge.accent === 'amber'
-                  ? 'border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400'
-                  : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-400 dark:text-zinc-600';
-
-              const progressBarClass = badge.unlocked
-                ? badge.accent === 'amber'
-                  ? 'bg-amber-500'
-                  : 'bg-emerald-500'
-                : 'bg-zinc-400 dark:bg-zinc-600';
+              const tierStyle = TIER_STYLES[badge.tier];
 
               return (
                 <motion.div
@@ -236,55 +312,62 @@ export const MasteryBadges: React.FC<MasteryBadgesProps> = ({
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{
                     duration: 0.22,
-                    delay: Math.min(0.24, idx * 0.03),
+                    delay: Math.min(0.24, idx * 0.025),
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   whileHover={{ y: -2 }}
-                  className={`p-4 rounded-xl border transition-colors flex flex-col justify-between gap-3.5 ${
+                  className={`group p-4 rounded-xl border transition-colors flex flex-col justify-between gap-3.5 ${
                     badge.unlocked
-                      ? 'border-zinc-300 dark:border-zinc-700 bg-zinc-50/70 dark:bg-[#17171B]'
+                      ? `${tierStyle.cardBorder} bg-zinc-50/75 dark:bg-[#17171C]`
                       : 'border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#131316]'
                   }`}
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
-                      <div
-                        className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 ${iconBoxClass}`}
-                      >
-                        {badge.icon}
+                      <div className="shrink-0 transition-transform duration-200 ease-out group-hover:scale-[1.07]">
+                        <MasteryBadgeSvg
+                          id={badge.id}
+                          unlocked={badge.unlocked}
+                          className="w-12 h-12"
+                        />
                       </div>
 
-                      {badge.unlocked ? (
+                      <div className="flex flex-col items-end gap-1">
+                        {badge.unlocked ? (
+                          <span
+                            className={`inline-flex items-center gap-1 text-[11px] font-semibold ${tierStyle.text}`}
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            <span>Earned</span>
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-mono tabular-nums text-zinc-400 dark:text-zinc-500">
+                            <Lock className="w-3 h-3" />
+                            <span>{pct}%</span>
+                          </span>
+                        )}
                         <span
-                          className={`inline-flex items-center gap-1 text-[11px] font-medium ${
-                            badge.accent === 'amber'
-                              ? 'text-amber-600 dark:text-amber-400'
-                              : 'text-emerald-600 dark:text-emerald-400'
+                          className={`text-[10px] font-semibold uppercase tracking-wider ${
+                            badge.unlocked
+                              ? tierStyle.text
+                              : 'text-zinc-400 dark:text-zinc-500'
                           }`}
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>Earned</span>
+                          {badge.tier}
                         </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-400 dark:text-zinc-500">
-                          <Lock className="w-3 h-3" />
-                          <span>{pct}%</span>
-                        </span>
-                      )}
+                      </div>
                     </div>
 
                     <div>
-                      <div className="flex items-center gap-1.5">
-                        <h3
-                          className={`text-sm font-semibold leading-snug ${
-                            badge.unlocked
-                              ? 'text-zinc-900 dark:text-zinc-50'
-                              : 'text-zinc-700 dark:text-zinc-300'
-                          }`}
-                        >
-                          {badge.title}
-                        </h3>
-                      </div>
+                      <h3
+                        className={`text-sm font-semibold leading-snug ${
+                          badge.unlocked
+                            ? 'text-zinc-900 dark:text-zinc-50'
+                            : 'text-zinc-700 dark:text-zinc-300'
+                        }`}
+                      >
+                        {badge.title}
+                      </h3>
                       <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
                         {badge.description}
                       </p>
@@ -292,18 +375,24 @@ export const MasteryBadges: React.FC<MasteryBadgesProps> = ({
                   </div>
 
                   <div className="space-y-1.5 pt-1">
-                    <div className="flex items-center justify-between text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
                       <span>{badge.category}</span>
-                      <span>
-                        {badge.current} / {badge.target} {badge.unitLabel}
+                      <span className="text-right">
+                        {badge.current.toLocaleString()} / {badge.target.toLocaleString()} {badge.unitLabel}
                       </span>
                     </div>
-                    <div className="h-1 w-full rounded-full bg-zinc-200/80 dark:bg-zinc-800 overflow-hidden">
+                    <div className="h-1.5 w-full rounded-full bg-zinc-200/80 dark:bg-zinc-800 overflow-hidden">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${pct}%` }}
-                        transition={{ duration: 0.55, delay: 0.08 + idx * 0.03, ease: [0.22, 1, 0.36, 1] }}
-                        className={`h-full rounded-full ${progressBarClass}`}
+                        transition={{
+                          duration: 0.55,
+                          delay: 0.06 + idx * 0.025,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className={`h-full rounded-full ${
+                          badge.unlocked ? tierStyle.bar : 'bg-zinc-400 dark:bg-zinc-600'
+                        }`}
                       />
                     </div>
                   </div>

@@ -6,7 +6,6 @@ import {
   deleteDoc,
   doc,
   getDoc,
-  getDocFromServer,
   getDocs,
   getDocsFromServer,
   onSnapshot,
@@ -25,6 +24,7 @@ import {
   isContentionError,
   isFirestoreWriteQuotaExhausted,
   isQuotaExceededError,
+  isTransientNetworkError,
   markFirestoreWriteQuotaExhausted,
 } from '../firebase';
 import {
@@ -383,7 +383,8 @@ function sanitizeSection(section: unknown): SectionType {
     section === 'liners' ||
     section === 'ar' ||
     section === 'mcq' ||
-    section === 'pyq'
+    section === 'pyq' ||
+    section === 'module'
   ) {
     return section;
   }
@@ -1587,10 +1588,14 @@ function sanitizeAiChapterSections(raw: unknown): AiMistakeChapterSection[] {
     const correctedFacts = rawFacts
       .slice(0, 30)
       .filter((f): f is Record<string, unknown> => Boolean(f && typeof f === 'object'))
-      .map((f) => ({
-        statement: cleanStr(String(f.statement ?? ''), 600).trim(),
-        ncertRef: cleanStr(String(f.ncertRef ?? ''), 140).trim(),
-      }))
+      .map((f) => {
+        const concept = cleanStr(String(f.concept ?? ''), 90).trim();
+        return {
+          ...(concept ? { concept } : {}),
+          statement: cleanStr(String(f.statement ?? ''), 600).trim(),
+          ncertRef: cleanStr(String(f.ncertRef ?? ''), 140).trim(),
+        };
+      })
       .filter((f) => f.statement.length > 0);
 
     const rawExtras = Array.isArray(obj.extraNcertPoints) ? obj.extraNcertPoints : [];
@@ -2383,10 +2388,13 @@ export async function ensureAdminRecordInCloud(user: User): Promise<void> {
       });
       confirmedAdminUids.add(uid);
     } catch (error) {
-      // Bootstrapped admin rules already authorize via verified JWT email; never crash startup on quota exhaustion
+      // Bootstrapped admin rules already authorize via verified JWT email; never crash startup on quota or offline glitches
       if (isQuotaExceededError(error)) {
         markFirestoreWriteQuotaExhausted(true);
         confirmedAdminUids.add(uid);
+        return;
+      }
+      if (isTransientNetworkError(error)) {
         return;
       }
       handleFirestoreError(error, op, path);
@@ -2939,7 +2947,6 @@ export function subscribeToAppAnnouncement(
 ): () => void {
   onAnnouncement(loadCachedAppAnnouncement());
 
-  const docPath = 'appAnnouncements/current';
   const ref = doc(db, 'appAnnouncements', 'current');
 
   return onSnapshot(

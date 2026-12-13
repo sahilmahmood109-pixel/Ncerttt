@@ -99,7 +99,7 @@ export const ReportQuestionModal: React.FC<ReportQuestionModalProps> = ({
         chapterTitle,
         section: question.section,
         questionNumber: question.number,
-        questionPrompt: fullPrompt,
+        questionPrompt: question.plainPrompt || fullPrompt,
         currentAnswerText,
         issueType,
         suggestedOptionIndex,

@@ -9,7 +9,7 @@ export const ch05: ChapterMeta = {
   title: 'Breathing and Exchange of Gases',
   shortTitle: 'Breathing & Gases',
   classLevel: 'Class XI',
-  maxMarks: 292,
+  maxMarks: 288,
   questions: [
     // SECTION-I: NCERT Liners (1-36)
     tf(ID, 1, 'Carbon dioxide is utilised by the organisms to indirectly break down simple molecules like amino acids, glucose, etc.', false, 'NCERT-XI, Pg. 268'),

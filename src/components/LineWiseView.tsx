@@ -1014,7 +1014,7 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
   return (
     <div className="rounded-2xl border border-[#E7E4DD] dark:border-zinc-800 bg-[#FAF9F5] dark:bg-[#111216] overflow-hidden min-h-[calc(100vh-8.5rem)] flex flex-col">
       {/* Top Editorial Header (Row 1: Menu + Chapter Title + Stepper + Audio Tutor + Study/Edit) */}
-      <div className="sticky top-0 z-20 bg-[#FAF9F5]/95 dark:bg-[#13141A]/95 backdrop-blur-md">
+      <div className="sticky top-0 z-20 bg-[#FAF9F5]/98 dark:bg-[#13141A]/98 lg:bg-[#FAF9F5]/95 lg:dark:bg-[#13141A]/95 lg:backdrop-blur-md">
         <div className="border-b border-[#EAE7E0] dark:border-zinc-800 px-3.5 sm:px-6 py-3 flex flex-col gap-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             {/* Left: Menu trigger + Kicker + Chapter Title */}

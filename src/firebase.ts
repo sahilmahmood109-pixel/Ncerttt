@@ -16,7 +16,7 @@ let dbInstance: Firestore;
 try {
   dbInstance = initializeFirestore(
     app,
-    { experimentalAutoDetectLongPolling: true },
+    { experimentalForceLongPolling: true },
     firebaseConfig.firestoreDatabaseId
   );
 } catch {
@@ -154,6 +154,12 @@ export function handleFirestoreError(
     throw new Error(`Quota limit exceeded: ${quotaMsg}`);
   }
 
+  if (isTransientNetworkError(error)) {
+    const offlineMsg = error instanceof Error ? error.message : String(error);
+    console.warn(`[Firestore Offline] ${operationType} on ${path ?? 'unknown'}: ${offlineMsg}`);
+    throw error instanceof Error ? error : new Error(offlineMsg);
+  }
+
   const errInfo: FirestoreErrorInfo = {
     error: error instanceof Error ? error.message : String(error),
     authInfo: {
@@ -207,14 +213,43 @@ export function isTransientNetworkError(error: unknown): boolean {
 }
 
 async function testConnection() {
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+  if (
+    networkPausedForQuota ||
+    (typeof navigator !== 'undefined' && navigator.onLine === false)
+  ) {
     return;
   }
-  try {
+  const attemptProbe = async () => {
     await getDocFromServer(doc(db, 'test', 'connection'));
+  };
+  try {
+    await attemptProbe();
   } catch (error) {
     if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
+      if (
+        networkPausedForQuota ||
+        (typeof navigator !== 'undefined' && navigator.onLine === false)
+      ) {
+        return;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      if (
+        networkPausedForQuota ||
+        (typeof navigator !== 'undefined' && navigator.onLine === false)
+      ) {
+        return;
+      }
+      try {
+        await attemptProbe();
+      } catch (retryError) {
+        if (
+          retryError instanceof Error &&
+          retryError.message.includes('the client is offline') &&
+          (typeof navigator === 'undefined' || navigator.onLine !== false)
+        ) {
+          console.error('Please check your Firebase configuration.');
+        }
+      }
     }
   }
 }

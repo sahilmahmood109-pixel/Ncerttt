@@ -300,7 +300,6 @@ export function subscribeToShortNotePdfs(
   const cachedMap = loadCachedShortNotePdfsMeta();
   onUpdate(mergeWithBuiltInShortNotePdfs(cachedMap));
 
-  const colPath = 'shortNotePdfs';
   const q = query(
     collection(db, 'shortNotePdfs'),
     where('status', '==', 'published')

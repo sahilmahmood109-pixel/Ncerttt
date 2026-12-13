@@ -216,7 +216,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
         const q = ALL_QUESTIONS[i];
         const ch = CHAPTER_BY_ID[q.chapterId];
         const subjectLabel = SUBJECT_LABELS[ch?.subject ?? 'zoology'];
-        const cleanPrompt = stripTextbookMarkup(q.prompt);
+        const cleanPrompt = stripTextbookMarkup(q.plainPrompt ?? q.prompt);
         const primaryText = `${cleanPrompt} ${q.assertion ?? ''} ${q.reason ?? ''} ${q.ncertRef ?? ''}`;
         let sc = scoreMatch(primaryText, tokens, 8);
         if (sc === 0) {
@@ -228,7 +228,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           const rawDisplayPrompt =
             q.section === 'ar' && (q.assertion || q.reason)
               ? `Assertion: ${q.assertion ?? ''}`
-              : q.prompt;
+              : q.plainPrompt ?? q.prompt;
           const rawCorrectOpt = q.options[q.correctIndex] ?? '';
           qMatches.push({
             id: `q:${q.id}`,

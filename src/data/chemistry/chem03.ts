@@ -1,6 +1,7 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
 import { chem03Pyqs } from '../pyq/chem03Pyq';
+import { sc03Module } from '../sahilChemistry/sc03';
 
 const ID = 'chem-ch3';
 
@@ -170,5 +171,7 @@ export const chem03: ChapterMeta = {
 
     // SECTION-IV: NEET PYQs (1989–2026)
     ...chem03Pyqs,
+    // SECTION-V: Sahil Suggested Module (Ex-I, II & III)
+    ...sc03Module,
   ],
 };

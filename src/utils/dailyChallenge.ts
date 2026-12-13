@@ -137,3 +137,11 @@ export function saveTodayDailyChallengeResult(record: DailyChallengeRecord): voi
     // Ignore storage quota errors
   }
 }
+
+export function clearDailyChallengeResults(): void {
+  try {
+    localStorage.removeItem(DAILY_CHALLENGE_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}

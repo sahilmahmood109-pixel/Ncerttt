@@ -29,6 +29,7 @@ import {
   SectionType,
 } from '../types/ncert';
 import { formatShortDate } from '../utils/storage';
+import { TextbookText } from './TextbookText';
 
 interface AdminReportsViewProps {
   authUser: User | null;
@@ -458,15 +459,19 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
                         </span>
                       )}
                     </div>
-                    <p className="text-zinc-900 dark:text-zinc-100 leading-relaxed whitespace-pre-line">
-                      {liveQuestion
-                        ? liveQuestion.section === 'ar' &&
-                          liveQuestion.assertion &&
-                          liveQuestion.reason
-                          ? `Assertion (A): ${liveQuestion.assertion}\nReason (R): ${liveQuestion.reason}`
-                          : liveQuestion.prompt
-                        : report.questionPrompt}
-                    </p>
+                    <div className="text-zinc-900 dark:text-zinc-100 leading-relaxed whitespace-pre-line">
+                      <TextbookText
+                        text={
+                          liveQuestion
+                            ? liveQuestion.section === 'ar' &&
+                              liveQuestion.assertion &&
+                              liveQuestion.reason
+                              ? `Assertion (A): ${liveQuestion.assertion}\nReason (R): ${liveQuestion.reason}`
+                              : liveQuestion.prompt
+                            : report.questionPrompt
+                        }
+                      />
+                    </div>
                     {liveQuestion && liveQuestion.options.length > 0 && (
                       <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
                         {liveQuestion.options.map((opt, idx) => {
@@ -484,9 +489,14 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
                                   : 'border-zinc-200/70 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400'
                               }`}
                             >
-                              {liveQuestion.section === 'liners'
-                                ? opt
-                                : `(${OPTION_LETTERS[idx] ?? idx + 1}) ${opt}`}
+                              {liveQuestion.section === 'liners' ? (
+                                <TextbookText text={opt} inline />
+                              ) : (
+                                <>
+                                  ({OPTION_LETTERS[idx] ?? idx + 1}){' '}
+                                  <TextbookText text={opt} inline />
+                                </>
+                              )}
                               {isCurrentKey && (
                                 <span className="ml-1.5 font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
                                   [Active Key]

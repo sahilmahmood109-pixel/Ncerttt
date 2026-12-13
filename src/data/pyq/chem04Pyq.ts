@@ -1044,7 +1044,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2010 Prelims · Hybridization And Vsepr Theory",
-    "The hybridisation of the central atom can be calculated as\n\nH =\n$\\frac{1}{2}⎡⎣⎢⎛⎝⎜No.\\ of\\ electrons$\n$in\\ valence\\ shell$\n$of\\ atom⎞⎠⎟+⎛⎝⎜No.\\ of\\ monovalent$\n$atoms\\ around$\n$central\\ atom⎞⎠⎟$\n$-(Ch\\mathrm{arge}\\ on$\n$cation)+(Ch\\mathrm{arge}\\ on$\n$anion)⎤⎦⎥$\n\n$\\therefore$ For BF[[SUB:3]], H = $\\frac{1}{2}[(3)+(3)-(0)+(0)]\\Rightarrow 3\\Rightarrow$ sp[[SUP:2]] hybridisation\n\n$\\therefore$ For NO[[SUB:2]][[SUP:-]], H = $\\frac{1}{2}[(5)+(0)-(0)+(1)]\\Rightarrow 3\\Rightarrow$ sp[[SUP:2]] hybridisation"
+    "The hybridisation of the central atom can be calculated as\n\nH = $\\frac{1}{2}[(\\text{No. of electrons in valence shell of atom}) + (\\text{No. of monovalent atoms around central atom}) - (\\text{Charge on cation}) + (\\text{Charge on anion})]$\n\n$\\therefore$ For BF[[SUB:3]], H = $\\frac{1}{2}[(3)+(3)-(0)+(0)]\\Rightarrow 3\\Rightarrow$ sp[[SUP:2]] hybridisation\n\n$\\therefore$ For NO[[SUB:2]][[SUP:-]], H = $\\frac{1}{2}[(5)+(0)-(0)+(1)]\\Rightarrow 3\\Rightarrow$ sp[[SUP:2]] hybridisation"
   ],
   [
     "Which one of the following species does not exist under normal conditions?",
@@ -1068,7 +1068,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2010 Prelims · Hybridization And Vsepr Theory",
-    "The hybridisation of the central atom can be calculated as\n\nH =\n$\\frac{1}{2}⎡⎣⎢⎛⎝⎜No.\\ of\\ electrons$\n$in\\ valence\\ shell$\n$of\\ atom⎞⎠⎟+⎛⎝⎜No.\\ of\\ monovalent$\n$atoms\\ around$\n$central\\ atom⎞⎠⎟$\n$-(Ch\\mathrm{arge}\\ on$\n$cation)+(Ch\\mathrm{arge}\\ on$\n$anion)⎤⎦⎥$\n\nApplying that formula we find that all the given species except [SbCl[[SUB:5]]][[SUP:2-]] have central atom with sp[[SUP:3]]d ( corresponding to H = 5) hybridisation. In [SbCl[[SUB:5]]][[SUP:2-]] Sb is sp[[SUP:3]]d[[SUP:2]] hybridized."
+    "The hybridisation of the central atom can be calculated as\n\nH = $\\frac{1}{2}[(\\text{No. of electrons in valence shell of atom}) + (\\text{No. of monovalent atoms around central atom}) - (\\text{Charge on cation}) + (\\text{Charge on anion})]$\n\nApplying that formula we find that all the given species except [SbCl[[SUB:5]]][[SUP:2-]] have central atom with sp[[SUP:3]]d ( corresponding to H = 5) hybridisation. In [SbCl[[SUB:5]]][[SUP:2-]] Sb is sp[[SUP:3]]d[[SUP:2]] hybridized."
   ],
   [
     "What is the dominant intermolecular force or bond that must be overcome in converting liquid CH[[SUB:3]]OH to a gas?",

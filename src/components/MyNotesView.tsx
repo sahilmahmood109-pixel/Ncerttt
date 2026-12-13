@@ -188,7 +188,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
       if (!qLower) return true;
 
       return (
-        stripTextbookMarkup(question.prompt).toLowerCase().includes(qLower) ||
+        stripTextbookMarkup(question.plainPrompt || question.prompt).toLowerCase().includes(qLower) ||
         (question.assertion?.toLowerCase().includes(qLower) ?? false) ||
         (question.reason?.toLowerCase().includes(qLower) ?? false) ||
         chapter.title.toLowerCase().includes(qLower) ||
@@ -614,7 +614,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
                         whiteboard={whiteboard}
                         initialTab={activeStudioTab}
                         questionSummary={stripTextbookMarkup(
-                          question.prompt || question.assertion || ''
+                          question.plainPrompt || question.prompt || question.assertion || ''
                         )}
                         onUpdateNote={onUpdateNote}
                         onUpdateWhiteboard={onUpdateWhiteboard}

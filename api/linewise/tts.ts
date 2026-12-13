@@ -90,7 +90,7 @@ const VOICE_TO_SARVAM_PRESET: Record<string, SarvamVoicePreset> = {
 
 const SARVAM_TTS_REST_URL = 'https://api.sarvam.ai/text-to-speech';
 const SARVAM_TTS_STREAM_URL = 'https://api.sarvam.ai/text-to-speech/stream';
-const GEMINI_TTS_MODELS = ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
+const GEMINI_TTS_MODELS = ['gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts'];
 
 const resolvedSpeakerCache = new Map<string, ResolvedSarvamSpeaker>();
 const ttsMemCache = new Map<

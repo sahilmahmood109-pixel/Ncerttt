@@ -1,5 +1,8 @@
 import { ChapterMeta } from '../../types/ncert';
 import { phy02Pyqs } from '../pyq/phy02Pyq';
+import { sp02Module } from '../sahilPhysics/sp02';
+
+const combinedQuestions = [...phy02Pyqs, ...sp02Module];
 
 export const phy02: ChapterMeta = {
   id: 'phy-ch2',
@@ -8,6 +11,6 @@ export const phy02: ChapterMeta = {
   shortTitle: 'Motion in Straight Line',
   classLevel: 'Class XI',
   subject: 'physics',
-  maxMarks: 264,
-  questions: [...phy02Pyqs],
+  maxMarks: combinedQuestions.length * 4,
+  questions: combinedQuestions,
 };

@@ -204,7 +204,7 @@ export const BOTANY_EXPLANATIONS_4: Record<string, string> = {
   'bot-ch20-s1-23': 'True. Environmental factors such as soil, moisture, pH, and temperature regulate the rate of release of nutrients into the atmosphere.',
   'bot-ch20-s1-24': 'True. According to NCERT, approximately 4 × 10¹³ kg of carbon is fixed annually in the biosphere through photosynthesis.',
   'bot-ch20-s1-25': 'True. The products of ecosystem processes (like air/water purification, pollination, nutrient cycling) are termed ecosystem services.',
-  'bot-ch20-s1-26': 'True. In Robert Constanza\'s valuation of ecosystem services (US $33 trillion/yr), climate regulation and habitat for wildlife account for about 6% each.',
+  'bot-ch20-s1-26': 'True. In Robert Constanza\'s valuation of ecosystem services (USD 33 trillion/yr), climate regulation and habitat for wildlife account for about 6% each.',
   'bot-ch20-s2-1': 'Option (1): Both A and R are true, and R explains A. Energy trapped by producers never stays in an organism forever because it is either passed on to a consumer or enters the detritus chain when the organism dies.',
   'bot-ch20-s2-2': 'Option (1): Both A and R are true, and R explains A. Animals are called consumers (heterotrophs) because all of them depend directly or indirectly on plants for food.',
   'bot-ch20-s2-3': 'Option (2): Both A and R are true statements about ecological pyramids, but R explains why pyramids can vary (upright/inverted/spindle) rather than why a standard pyramid has a broad base and narrow apex.',

@@ -81,7 +81,7 @@ service cloud.firestore {
         && data.uid is string && data.uid == request.auth.uid && data.uid == userId
         && data.questionId is string && data.questionId == questionId && data.questionId.size() <= 64 && isValidId(data.questionId)
         && data.chapterId is string && data.chapterId.size() >= 1 && data.chapterId.size() <= 32 && isValidId(data.chapterId)
-        && data.section is string && data.section in ['liners', 'ar', 'mcq', 'pyq']
+        && data.section is string && data.section in ['liners', 'ar', 'mcq', 'pyq', 'module']
         && data.selectedIndex is int && data.selectedIndex >= 0 && data.selectedIndex <= 3
         && data.isCorrect is bool
         && data.attemptsCount is int && data.attemptsCount >= 1 && data.attemptsCount <= 10000
@@ -282,7 +282,7 @@ service cloud.firestore {
         && data.questionId is string && data.questionId.size() <= 64 && isValidId(data.questionId)
         && data.chapterId is string && data.chapterId.size() <= 32 && isValidId(data.chapterId)
         && data.chapterTitle is string && data.chapterTitle.size() >= 1 && data.chapterTitle.size() <= 160
-        && data.section is string && data.section in ['liners', 'ar', 'mcq', 'pyq']
+        && data.section is string && data.section in ['liners', 'ar', 'mcq', 'pyq', 'module']
         && data.questionNumber is int && data.questionNumber >= 0 && data.questionNumber <= 10000
         && data.questionPrompt is string && data.questionPrompt.size() >= 1 && data.questionPrompt.size() <= 2000
         && data.currentAnswerText is string && data.currentAnswerText.size() <= 500
@@ -312,7 +312,7 @@ service cloud.firestore {
         ])
         && data.questionId is string && data.questionId == questionId && data.questionId.size() <= 64 && isValidId(data.questionId)
         && data.chapterId is string && data.chapterId.size() >= 1 && data.chapterId.size() <= 32 && isValidId(data.chapterId)
-        && data.section is string && data.section in ['liners', 'ar', 'mcq', 'pyq']
+        && data.section is string && data.section in ['liners', 'ar', 'mcq', 'pyq', 'module']
         && data.prompt is string && data.prompt.size() >= 1 && data.prompt.size() <= 2000
         && data.assertion is string && data.assertion.size() <= 1000
         && data.reason is string && data.reason.size() <= 1000
@@ -506,7 +506,7 @@ service cloud.firestore {
         ])
         && data.questionId is string && data.questionId == questionId && data.questionId.size() <= 64 && isValidId(data.questionId)
         && data.chapterId is string && data.chapterId.size() >= 1 && data.chapterId.size() <= 32 && isValidId(data.chapterId)
-        && data.section is string && data.section in ['liners', 'ar', 'mcq', 'pyq']
+        && data.section is string && data.section in ['liners', 'ar', 'mcq', 'pyq', 'module']
         && data.number is int && data.number >= 1 && data.number <= 10000
         && data.prompt is string && data.prompt.size() >= 1 && data.prompt.size() <= 2000
         && data.assertion is string && data.assertion.size() <= 1000

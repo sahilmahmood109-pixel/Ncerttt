@@ -243,7 +243,7 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
         chapterCode: chapter?.code ?? '',
         classLevel: chapter?.classLevel ?? '',
         section: question.section,
-        prompt: question.prompt,
+        prompt: question.plainPrompt || question.prompt,
         assertion: question.assertion ?? '',
         reason: question.reason ?? '',
         options: question.options,

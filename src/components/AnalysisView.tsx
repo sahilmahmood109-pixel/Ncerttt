@@ -153,14 +153,25 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
           }
         }
       }
+      const masteredMistakes = Object.values(progress.mistakes).filter(
+        (m) => m.status === 'mastered'
+      ).length;
+      let maxDailyAttempted = 0;
+      for (const day of Object.values(progress.dailyActivity)) {
+        if (day.attempted > maxDailyAttempted) {
+          maxDailyAttempted = day.attempted;
+        }
+      }
       return {
         totalCorrect,
         totalAttempted,
         accuracy,
         activeDays: activeDates.length,
         streak,
+        masteredMistakes,
+        maxDailyAttempted,
       };
-    }, [progress.attempts, progress.dailyActivity]);
+    }, [progress.attempts, progress.dailyActivity, progress.mistakes]);
 
     const trendPoints: TrendPoint[] = useMemo(() => {
       if (trendMode === 'sessions') {
@@ -571,6 +582,8 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
           accuracy={badgeStats.accuracy}
           activeDays={badgeStats.activeDays}
           streak={badgeStats.streak}
+          masteredMistakes={badgeStats.masteredMistakes}
+          maxDailyAttempted={badgeStats.maxDailyAttempted}
         />
       </div>
     );

@@ -33,7 +33,11 @@ import {
   postApiJson,
 } from '../utils/apiUrl';
 import { RecordAiUsageLogInput } from '../utils/cloudSync';
-import { generateMistakeNotePdf } from '../utils/mistakeNotePdfGenerator';
+import {
+  generateMistakeNotePdf,
+  splitKeyValuePoint,
+  splitMistakeFactForTable,
+} from '../utils/mistakeNotePdfGenerator';
 import { getMistakeFingerprint } from '../utils/storage';
 import {
   MOTION_EASE,
@@ -111,13 +115,14 @@ function buildPlainTextNote(note: AiMistakeNote): string {
 
   note.chapterSections.forEach((sec, idx) => {
     lines.push(`${idx + 1}. ${sec.chapter} (${sec.subject})`);
-    lines.push('Corrected NCERT Facts:');
-    sec.correctedFacts.forEach((fact) => {
-      const ref = fact.ncertRef ? ` [${fact.ncertRef}]` : '';
-      lines.push(`  • ${fact.statement}${ref}`);
+    lines.push('Corrected NCERT Facts Table:');
+    sec.correctedFacts.forEach((fact, fIdx) => {
+      const row = splitMistakeFactForTable(fact);
+      const ref = row.ncertRef ? ` [${row.ncertRef}]` : '';
+      lines.push(`  ${fIdx + 1}. ${row.concept} — ${row.statement}${ref}`);
     });
     if (sec.extraNcertPoints.length > 0) {
-      lines.push('Extra High-Yield NCERT Points:');
+      lines.push('High-Yield Rapid-Fire NCERT Pointers:');
       sec.extraNcertPoints.forEach((pt) => {
         lines.push(`  - ${pt}`);
       });
@@ -130,6 +135,56 @@ function buildPlainTextNote(note: AiMistakeNote): string {
 
   return lines.join('\n').trim();
 }
+
+const READER_SUBJECT_STYLES: Record<
+  'Zoology' | 'Botany' | 'Chemistry' | 'Physics',
+  {
+    headerBg: string;
+    numBadge: string;
+    subjectPill: string;
+    tableHead: string;
+    conceptText: string;
+    zebraRow: string;
+    borderTone: string;
+  }
+> = {
+  Zoology: {
+    headerBg: 'bg-indigo-700 dark:bg-indigo-900/80 text-white',
+    numBadge: 'bg-white/95 text-indigo-700',
+    subjectPill: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/25 dark:text-indigo-200',
+    tableHead: 'bg-indigo-600/95 dark:bg-indigo-950/90 text-white',
+    conceptText: 'text-indigo-900 dark:text-indigo-300',
+    zebraRow: 'bg-indigo-50/45 dark:bg-indigo-950/20',
+    borderTone: 'border-indigo-200/80 dark:border-indigo-500/25',
+  },
+  Botany: {
+    headerBg: 'bg-emerald-700 dark:bg-emerald-900/80 text-white',
+    numBadge: 'bg-white/95 text-emerald-700',
+    subjectPill: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-200',
+    tableHead: 'bg-emerald-600/95 dark:bg-emerald-950/90 text-white',
+    conceptText: 'text-emerald-900 dark:text-emerald-300',
+    zebraRow: 'bg-emerald-50/45 dark:bg-emerald-950/20',
+    borderTone: 'border-emerald-200/80 dark:border-emerald-500/25',
+  },
+  Chemistry: {
+    headerBg: 'bg-sky-700 dark:bg-sky-900/80 text-white',
+    numBadge: 'bg-white/95 text-sky-700',
+    subjectPill: 'bg-sky-100 text-sky-800 dark:bg-sky-500/25 dark:text-sky-200',
+    tableHead: 'bg-sky-600/95 dark:bg-sky-950/90 text-white',
+    conceptText: 'text-sky-900 dark:text-sky-300',
+    zebraRow: 'bg-sky-50/45 dark:bg-sky-950/20',
+    borderTone: 'border-sky-200/80 dark:border-sky-500/25',
+  },
+  Physics: {
+    headerBg: 'bg-rose-700 dark:bg-rose-900/80 text-white',
+    numBadge: 'bg-white/95 text-rose-700',
+    subjectPill: 'bg-rose-100 text-rose-800 dark:bg-rose-500/25 dark:text-rose-200',
+    tableHead: 'bg-rose-600/95 dark:bg-rose-950/90 text-white',
+    conceptText: 'text-rose-900 dark:text-rose-300',
+    zebraRow: 'bg-rose-50/45 dark:bg-rose-950/20',
+    borderTone: 'border-rose-200/80 dark:border-rose-500/25',
+  },
+};
 
 export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
   progress,
@@ -297,7 +352,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
           chapterCode: item.chapterCode,
           classLevel: item.classLevel,
           section: item.question.section,
-          prompt: item.question.prompt,
+          prompt: item.question.plainPrompt || item.question.prompt,
           assertion: item.question.assertion,
           reason: item.question.reason,
           selectedOption: item.selectedOption,
@@ -533,107 +588,161 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
           </div>
 
           {activeNote.executiveSummary && (
-            <div className="p-4 sm:p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-1.5">
-              <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                Revision Focus Brief
+            <div className="p-4 sm:p-5 rounded-xl border border-indigo-200/90 dark:border-indigo-500/25 bg-indigo-50/70 dark:bg-indigo-950/25 border-l-4 border-l-indigo-600 space-y-1.5">
+              <div className="inline-flex items-center px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-mono font-bold uppercase tracking-wider">
+                Focus Summary
               </div>
-              <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+              <p className="text-sm text-indigo-950 dark:text-indigo-100 leading-relaxed">
                 <AiMarkdownText inline text={activeNote.executiveSummary} />
               </p>
             </div>
           )}
         </motion.div>
 
-        {/* Chapter-Grouped NCERT Modules */}
+        {/* Chapter-Grouped Colourful NCERT Fact Table Modules */}
         <div className="space-y-5">
-          {activeNote.chapterSections.map((section, idx) => (
-            <motion.section
-              key={`${section.subject}-${section.chapter}-${idx}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.22, delay: Math.min(idx * 0.04, 0.24) }}
-              className="rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] overflow-hidden"
-            >
-              {/* Chapter Header */}
-              <div className="px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800/90 bg-zinc-50/70 dark:bg-[#16161A] flex items-center justify-between gap-3">
-                <div className="flex items-baseline gap-2.5 min-w-0">
-                  <span className="text-xs font-mono tabular-nums text-zinc-400 dark:text-zinc-500 shrink-0">
-                    {String(idx + 1).padStart(2, '0')}
+          {activeNote.chapterSections.map((section, idx) => {
+            const tone = READER_SUBJECT_STYLES[section.subject] ?? READER_SUBJECT_STYLES.Zoology;
+            return (
+              <motion.section
+                key={`${section.subject}-${section.chapter}-${idx}`}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.16, delay: Math.min(idx * 0.03, 0.15) }}
+                className={`rounded-xl border ${tone.borderTone} bg-white dark:bg-[#131316] overflow-hidden shadow-xs`}
+              >
+                {/* Colourful Subject-Themed Chapter Header */}
+                <div className={`px-4 sm:px-5 py-3 flex items-center justify-between gap-3 ${tone.headerBg}`}>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span
+                      className={`px-2 py-0.5 rounded text-xs font-mono font-bold tabular-nums shrink-0 ${tone.numBadge}`}
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <h2 className="text-sm sm:text-base font-semibold tracking-tight truncate">
+                      {section.chapter}
+                    </h2>
+                  </div>
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider shrink-0 ${tone.subjectPill}`}
+                  >
+                    {section.subject}
                   </span>
-                  <h2 className="text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 truncate">
-                    {section.chapter}
-                  </h2>
                 </div>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shrink-0">
-                  {section.subject}
-                </span>
-              </div>
 
-              <div className="p-5 space-y-5">
-                {/* 1. Corrected NCERT Facts */}
-                {section.correctedFacts.length > 0 && (
-                  <div className="space-y-2.5">
-                    <h3 className="text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                      Corrected NCERT Facts
-                    </h3>
-                    <ul className="space-y-2.5">
-                      {section.correctedFacts.map((fact, fIdx) => (
-                        <li
-                          key={fIdx}
-                          className="flex items-start gap-2.5 text-sm text-zinc-800 dark:text-zinc-200 leading-relaxed"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
-                          <div className="min-w-0">
-                            <AiMarkdownText inline text={fact.statement} />
-                            {fact.ncertRef && (
-                              <span className="ml-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-                                ({fact.ncertRef})
-                              </span>
-                            )}
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                <div className="p-4 sm:p-5 space-y-4">
+                  {/* 1. Crisp Corrected NCERT Facts Table */}
+                  {section.correctedFacts.length > 0 && (
+                    <div className={`rounded-lg border ${tone.borderTone} overflow-x-auto`}>
+                      <table className="w-full text-left border-collapse text-xs sm:text-[13.5px]">
+                        <thead>
+                          <tr className={tone.tableHead}>
+                            <th className="py-2 px-2.5 w-8 text-center font-mono text-[11px] font-bold">
+                              #
+                            </th>
+                            <th className="py-2 px-3 w-[26%] min-w-[110px] font-mono text-[11px] font-bold uppercase tracking-wider">
+                              Key Concept
+                            </th>
+                            <th className="py-2 px-3 font-mono text-[11px] font-bold uppercase tracking-wider">
+                              Crisp NCERT Fact
+                            </th>
+                            <th className="py-2 px-2.5 w-[15%] min-w-[72px] font-mono text-[11px] font-bold uppercase tracking-wider text-right">
+                              Ref
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-zinc-200/80 dark:divide-zinc-800">
+                          {section.correctedFacts.map((fact, fIdx) => {
+                            const row = splitMistakeFactForTable(fact);
+                            return (
+                              <tr
+                                key={fIdx}
+                                className={
+                                  fIdx % 2 === 1
+                                    ? tone.zebraRow
+                                    : 'bg-white dark:bg-[#131316]'
+                                }
+                              >
+                                <td className="py-2.5 px-2.5 text-center font-mono text-[11px] font-bold text-zinc-400 dark:text-zinc-500 align-top">
+                                  {fIdx + 1}
+                                </td>
+                                <td
+                                  className={`py-2.5 px-3 font-semibold align-top leading-snug ${tone.conceptText}`}
+                                >
+                                  <AiMarkdownText inline text={row.concept} />
+                                </td>
+                                <td className="py-2.5 px-3 text-zinc-800 dark:text-zinc-200 align-top leading-snug">
+                                  <AiMarkdownText inline text={row.statement} />
+                                </td>
+                                <td className="py-2.5 px-2.5 text-right font-mono text-[11px] text-zinc-500 dark:text-zinc-400 align-top whitespace-nowrap">
+                                  {row.ncertRef || 'NCERT'}
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
 
-                {/* 2. Extra High-Yield NCERT Points */}
-                {section.extraNcertPoints.length > 0 && (
-                  <div className="p-4 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/80 dark:bg-[#0E0E11] space-y-2.5">
-                    <h3 className="text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                      Extra High-Yield NCERT Points
-                    </h3>
-                    <ul className="space-y-2">
-                      {section.extraNcertPoints.map((point, pIdx) => (
-                        <li
-                          key={pIdx}
-                          className="flex items-start gap-2.5 text-[13.5px] text-zinc-700 dark:text-zinc-300 leading-relaxed"
-                        >
-                          <span className="text-zinc-400 dark:text-zinc-500 font-mono text-xs mt-0.5 shrink-0">
-                            —
-                          </span>
-                          <span>
-                            <AiMarkdownText inline text={point} />
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                  {/* 2. High-Yield Rapid-Fire NCERT Pointers Table */}
+                  {section.extraNcertPoints.length > 0 && (
+                    <div className="rounded-lg border border-teal-200/90 dark:border-teal-500/25 overflow-hidden">
+                      <div className="px-3.5 py-2 bg-teal-700 dark:bg-teal-900/80 text-white text-[11px] font-mono font-bold uppercase tracking-wider">
+                        High-Yield Rapid-Fire NCERT Pointers
+                      </div>
+                      <div className="divide-y divide-teal-100 dark:divide-teal-500/15">
+                        {section.extraNcertPoints.map((point, pIdx) => {
+                          const { label, detail } = splitKeyValuePoint(point);
+                          return (
+                            <div
+                              key={pIdx}
+                              className={`px-3.5 py-2 text-xs sm:text-[13px] leading-snug flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 ${
+                                pIdx % 2 === 1
+                                  ? 'bg-teal-50/60 dark:bg-teal-950/25'
+                                  : 'bg-white dark:bg-[#131316]'
+                              }`}
+                            >
+                              {label ? (
+                                <>
+                                  <span className="font-semibold text-teal-900 dark:text-teal-300 sm:w-[28%] sm:shrink-0">
+                                    <AiMarkdownText inline text={label} />
+                                  </span>
+                                  <span className="text-zinc-700 dark:text-zinc-300 flex-1">
+                                    <AiMarkdownText inline text={detail} />
+                                  </span>
+                                </>
+                              ) : (
+                                <span className="text-zinc-700 dark:text-zinc-300 flex items-start gap-2">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-teal-500 mt-1.5 shrink-0" />
+                                  <span>
+                                    <AiMarkdownText inline text={detail} />
+                                  </span>
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
 
-                {/* 3. NEET Trap Alert */}
-                {section.trapAlert && (
-                  <div className="p-3.5 rounded-lg border border-amber-500/25 bg-amber-500/[0.06] flex items-start gap-2.5">
-                    <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-                    <p className="text-xs sm:text-[13px] text-amber-900 dark:text-amber-200/95 leading-relaxed">
-                      <span className="font-semibold">NEET Trap Alert: </span>
-                      <AiMarkdownText inline text={section.trapAlert} />
-                    </p>
-                  </div>
-                )}
-              </div>
-            </motion.section>
-          ))}
+                  {/* 3. Vibrant Amber NEET Trap Alert */}
+                  {section.trapAlert && (
+                    <div className="p-3.5 rounded-lg border border-amber-300/90 dark:border-amber-500/30 border-l-4 border-l-amber-500 bg-amber-50/90 dark:bg-amber-500/[0.08] flex items-start gap-2.5">
+                      <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                      <p className="text-xs sm:text-[13px] text-amber-950 dark:text-amber-200/95 leading-snug">
+                        <span className="inline-block mr-1.5 px-1.5 py-0.5 rounded bg-amber-600 text-white text-[10px] font-mono font-bold uppercase tracking-wider align-middle">
+                          Trap Alert
+                        </span>
+                        <AiMarkdownText inline text={section.trapAlert} />
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </motion.section>
+            );
+          })}
         </div>
 
         {/* Bottom Download Reminder */}

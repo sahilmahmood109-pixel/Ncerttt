@@ -71,6 +71,7 @@ const SECTION_TABS: { id: SectionType; label: string }[] = [
   { id: 'liners', label: 'NCERT Liners (T/F)' },
   { id: 'ar', label: 'Assertion-Reason' },
   { id: 'pyq', label: 'NEET PYQs' },
+  { id: 'module', label: 'Sahil Suggested Module' },
 ];
 
 export const AdminAddQuestionsView: React.FC<AdminAddQuestionsViewProps> = ({

@@ -177,7 +177,7 @@ export default async function handler(
   });
 
   const candidates: { model: string; thinkingLevel?: ThinkingLevel }[] = [
-    { model: 'gemini-3.1-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL },
+    { model: 'gemini-3.5-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL },
     { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW },
   ];
 

@@ -66,6 +66,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
     'ar',
     'mcq',
     'pyq',
+    'module',
   ]);
   const [poolFilter, setPoolFilter] = useState<PoolFilter>('all');
   const [questionCount, setQuestionCount] = useState<number>(45);
@@ -143,6 +144,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
       ar: 0,
       mcq: 0,
       pyq: 0,
+      module: 0,
     };
     for (const q of matchingPool) {
       counts[q.section]++;
@@ -205,7 +207,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
     if (preset === 'neet45Zoo') {
       setSelectedChapterIds(ZOOLOGY_CHAPTERS.map((c) => c.id));
       setChapterListSubject('zoology');
-      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq', 'module']);
       setPoolFilter('all');
       setQuestionCount(45);
       setMode('test');
@@ -215,7 +217,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
     } else if (preset === 'neet45Bot') {
       setSelectedChapterIds(BOTANY_CHAPTERS.map((c) => c.id));
       setChapterListSubject('botany');
-      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq', 'module']);
       setPoolFilter('all');
       setQuestionCount(45);
       setMode('test');
@@ -225,7 +227,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
     } else if (preset === 'neet45Chem') {
       setSelectedChapterIds(CHEMISTRY_CHAPTERS.map((c) => c.id));
       setChapterListSubject('chemistry');
-      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq', 'module']);
       setPoolFilter('all');
       setQuestionCount(45);
       setMode('test');
@@ -235,7 +237,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
     } else if (preset === 'neet45Phy') {
       setSelectedChapterIds(PHYSICS_CHAPTERS.map((c) => c.id));
       setChapterListSubject('physics');
-      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq', 'module']);
       setPoolFilter('all');
       setQuestionCount(45);
       setMode('test');
@@ -245,7 +247,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
     } else if (preset === 'sprint20') {
       setSelectedChapterIds(CHAPTERS.map((c) => c.id));
       setChapterListSubject('all');
-      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq', 'module']);
       setPoolFilter('unattempted');
       setQuestionCount(20);
       setMode('test');
@@ -255,7 +257,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
     } else if (preset === 'mistakes') {
       setSelectedChapterIds(CHAPTERS.map((c) => c.id));
       setChapterListSubject('all');
-      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq', 'module']);
       setPoolFilter('mistakes');
       setQuestionCount(30);
       setMode('study');
@@ -267,7 +269,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
         CHAPTERS.filter((c) => c.classLevel === 'Class XI').map((c) => c.id)
       );
       setChapterListSubject('all');
-      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq', 'module']);
       setPoolFilter('all');
       setQuestionCount(45);
       setMode('test');
@@ -279,7 +281,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
         CHAPTERS.filter((c) => c.classLevel === 'Class XII').map((c) => c.id)
       );
       setChapterListSubject('all');
-      setSelectedSections(['liners', 'ar', 'mcq', 'pyq']);
+      setSelectedSections(['liners', 'ar', 'mcq', 'pyq', 'module']);
       setPoolFilter('all');
       setQuestionCount(45);
       setMode('test');
@@ -570,8 +572,8 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
               <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">
                 Question Formats
               </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {(['liners', 'ar', 'mcq', 'pyq'] as const).map((sec) => {
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                {(['liners', 'ar', 'mcq', 'pyq', 'module'] as const).map((sec) => {
                   const active = selectedSections.includes(sec);
                   return (
                     <button

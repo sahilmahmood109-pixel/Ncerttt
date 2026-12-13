@@ -335,7 +335,7 @@ export function sanitizeWhiteboard(raw: unknown): QuestionWhiteboard | null {
   };
 }
 
-function sanitizeWhiteboards(raw: unknown): Record<string, QuestionWhiteboard> {
+export function sanitizeWhiteboards(raw: unknown): Record<string, QuestionWhiteboard> {
   if (!raw || typeof raw !== 'object') return {};
   const result: Record<string, QuestionWhiteboard> = {};
   for (const [qId, val] of Object.entries(raw as Record<string, unknown>)) {

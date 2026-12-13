@@ -44,18 +44,27 @@ interface ChaptersViewProps {
 
 const STATIC_CHAPTER_SECTION_COUNTS: Record<
   string,
-  { linersCount: number; arCount: number; mcqCount: number; pyqCount: number; latestPyqYear: number | null }
+  {
+    linersCount: number;
+    arCount: number;
+    mcqCount: number;
+    pyqCount: number;
+    moduleCount: number;
+    latestPyqYear: number | null;
+  }
 > = Object.fromEntries(
   CHAPTERS.map((ch) => {
     let linersCount = 0;
     let arCount = 0;
     let mcqCount = 0;
     let pyqCount = 0;
+    let moduleCount = 0;
     let latestPyqYear: number | null = null;
     for (const q of ch.questions) {
       if (q.section === 'liners') linersCount++;
       else if (q.section === 'ar') arCount++;
       else if (q.section === 'mcq') mcqCount++;
+      else if (q.section === 'module') moduleCount++;
       else if (q.section === 'pyq') {
         pyqCount++;
         const m = (q.ncertRef ?? '').match(/(20\d{2}|19\d{2})/);
@@ -65,8 +74,41 @@ const STATIC_CHAPTER_SECTION_COUNTS: Record<
         }
       }
     }
-    return [ch.id, { linersCount, arCount, mcqCount, pyqCount, latestPyqYear }];
+    return [
+      ch.id,
+      { linersCount, arCount, mcqCount, pyqCount, moduleCount, latestPyqYear },
+    ];
   })
+);
+
+const TOTAL_PHYSICS_ALL_QS = PHYSICS_CHAPTERS.reduce(
+  (sum, ch) => sum + ch.questions.length,
+  0
+);
+
+const TOTAL_PHYSICS_MODULE_QS = PHYSICS_CHAPTERS.reduce(
+  (sum, ch) => sum + (STATIC_CHAPTER_SECTION_COUNTS[ch.id]?.moduleCount ?? 0),
+  0
+);
+
+const TOTAL_PHYSICS_PYQ_QS = PHYSICS_CHAPTERS.reduce(
+  (sum, ch) => sum + (STATIC_CHAPTER_SECTION_COUNTS[ch.id]?.pyqCount ?? 0),
+  0
+);
+
+const TOTAL_CHEMISTRY_ALL_QS = CHEMISTRY_CHAPTERS.reduce(
+  (sum, ch) => sum + ch.questions.length,
+  0
+);
+
+const TOTAL_CHEMISTRY_MODULE_QS = CHEMISTRY_CHAPTERS.reduce(
+  (sum, ch) => sum + (STATIC_CHAPTER_SECTION_COUNTS[ch.id]?.moduleCount ?? 0),
+  0
+);
+
+const TOTAL_CHEMISTRY_PYQ_QS = CHEMISTRY_CHAPTERS.reduce(
+  (sum, ch) => sum + (STATIC_CHAPTER_SECTION_COUNTS[ch.id]?.pyqCount ?? 0),
+  0
 );
 
 export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
@@ -74,6 +116,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
     const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>(
       initialSubject ?? 'all'
     );
+    const [physicsSectionFilter, setPhysicsSectionFilter] = useState<'all' | 'module' | 'pyq'>('all');
+    const [chemistrySectionFilter, setChemistrySectionFilter] = useState<'all' | 'module' | 'pyq'>('all');
     const [classFilter, setClassFilter] = useState<'all' | ClassLevel>('all');
     const [sortMode, setSortMode] = useState<ChapterSortMode>('ncert');
     const [query, setQuery] = useState('');
@@ -93,6 +137,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
           arCount: 0,
           mcqCount: 0,
           pyqCount: 0,
+          moduleCount: 0,
           latestPyqYear: null,
         };
 
@@ -106,13 +151,24 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
           ar: 0,
           mcq: 0,
           pyq: 0,
+          module: 0,
+        };
+        const secCorrect: Record<SectionType, number> = {
+          liners: 0,
+          ar: 0,
+          mcq: 0,
+          pyq: 0,
+          module: 0,
         };
 
         for (const q of ch.questions) {
           const att = progress.attempts[q.id];
           if (att) {
             attempted++;
-            if (att.isCorrect) correct++;
+            if (att.isCorrect) {
+              correct++;
+              secCorrect[q.section] = (secCorrect[q.section] ?? 0) + 1;
+            }
             secAttempted[q.section] = (secAttempted[q.section] ?? 0) + 1;
           }
           const m = progress.mistakes[q.id];
@@ -137,12 +193,13 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
         );
         const isLastVisited = progress.lastVisitedChapterId === ch.id;
 
-        // 4-segment progress ratios (Liners, A/R, MCQ, PYQ — or 4 equal quarter slices when single-section)
+        // Multi-segment progress ratios across active sections
         const activeSections: { total: number; done: number }[] = [
           { total: counts.linersCount, done: secAttempted.liners },
           { total: counts.arCount, done: secAttempted.ar },
           { total: counts.mcqCount, done: secAttempted.mcq },
           { total: counts.pyqCount, done: secAttempted.pyq },
+          { total: counts.moduleCount, done: secAttempted.module },
         ].filter((s) => s.total > 0);
 
         const segmentRatios =
@@ -165,6 +222,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
           ...counts,
           attempted,
           correct,
+          secAttempted,
+          secCorrect,
           accuracy,
           completion,
           activeMistakes,
@@ -177,27 +236,30 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
       });
     }, [progress, resumeCursors]);
 
-    const summaryStats = useMemo(() => {
-      let solved = 0;
-      let right = 0;
-      let startedChapters = 0;
-      for (const item of allChapterStats) {
-        const subj = item.chapter.subject ?? 'zoology';
-        if (subjectFilter !== 'all' && subj !== subjectFilter) continue;
-        if (classFilter !== 'all' && item.chapter.classLevel !== classFilter) continue;
-        solved += item.attempted;
-        right += item.correct;
-        if (item.attempted > 0) startedChapters++;
-      }
-      const accuracy = solved > 0 ? Math.round((right / solved) * 100) : 0;
-      return { solved, accuracy, startedChapters };
-    }, [allChapterStats, subjectFilter, classFilter]);
+    const activeSectionScope: SectionType | 'all' =
+      subjectFilter === 'physics' && physicsSectionFilter !== 'all'
+        ? physicsSectionFilter
+        : subjectFilter === 'chemistry' && chemistrySectionFilter !== 'all'
+        ? chemistrySectionFilter
+        : 'all';
 
     const chapterData = useMemo(() => {
       const qLower = query.trim().toLowerCase();
       const filtered = allChapterStats.filter((item) => {
         const subject: SubjectId = item.chapter.subject ?? 'zoology';
         if (subjectFilter !== 'all' && subject !== subjectFilter) {
+          return false;
+        }
+        if (subjectFilter === 'physics' && physicsSectionFilter === 'module' && item.moduleCount === 0) {
+          return false;
+        }
+        if (subjectFilter === 'physics' && physicsSectionFilter === 'pyq' && item.pyqCount === 0) {
+          return false;
+        }
+        if (subjectFilter === 'chemistry' && chemistrySectionFilter === 'module' && item.moduleCount === 0) {
+          return false;
+        }
+        if (subjectFilter === 'chemistry' && chemistrySectionFilter === 'pyq' && item.pyqCount === 0) {
           return false;
         }
         if (classFilter !== 'all' && item.chapter.classLevel !== classFilter) {
@@ -208,7 +270,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
           item.chapter.title.toLowerCase().includes(qLower) ||
           item.chapter.code.toLowerCase().includes(qLower) ||
           item.chapter.classLevel.toLowerCase().includes(qLower) ||
-          SUBJECT_LABELS[subject].toLowerCase().includes(qLower)
+          SUBJECT_LABELS[subject].toLowerCase().includes(qLower) ||
+          (item.moduleCount > 0 && 'sahil suggested module'.includes(qLower))
         );
       });
 
@@ -227,7 +290,28 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
         );
       }
       return filtered;
-    }, [allChapterStats, subjectFilter, classFilter, query, sortMode]);
+    }, [allChapterStats, subjectFilter, physicsSectionFilter, chemistrySectionFilter, classFilter, query, sortMode]);
+
+    const summaryStats = useMemo(() => {
+      let solved = 0;
+      let right = 0;
+      let startedChapters = 0;
+      for (const item of chapterData) {
+        const scopedAttempted =
+          activeSectionScope === 'all'
+            ? item.attempted
+            : item.secAttempted[activeSectionScope] ?? 0;
+        const scopedCorrect =
+          activeSectionScope === 'all'
+            ? item.correct
+            : item.secCorrect[activeSectionScope] ?? 0;
+        solved += scopedAttempted;
+        right += scopedCorrect;
+        if (scopedAttempted > 0) startedChapters++;
+      }
+      const accuracy = solved > 0 ? Math.round((right / solved) * 100) : 0;
+      return { solved, accuracy, startedChapters };
+    }, [chapterData, activeSectionScope]);
 
     const renderChapterCard = (
       item: (typeof chapterData)[number],
@@ -239,8 +323,11 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
         arCount,
         mcqCount,
         pyqCount,
+        moduleCount,
         latestPyqYear,
         attempted,
+        secAttempted,
+        secCorrect,
         accuracy,
         completion,
         activeMistakes,
@@ -251,27 +338,67 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
         avgPerYear,
       } = item;
 
+      const defaultLaunchSection: SectionType | 'all' = activeSectionScope;
+
+      const scopedTotal =
+        defaultLaunchSection === 'module'
+          ? moduleCount
+          : defaultLaunchSection === 'pyq'
+          ? pyqCount
+          : chapter.questions.length;
+      const scopedAttempted =
+        defaultLaunchSection === 'all'
+          ? attempted
+          : secAttempted[defaultLaunchSection] ?? 0;
+      const scopedCorrect =
+        defaultLaunchSection === 'all'
+          ? Math.round((accuracy / 100) * attempted)
+          : secCorrect[defaultLaunchSection] ?? 0;
+      const displayAccuracy =
+        defaultLaunchSection === 'all'
+          ? accuracy
+          : scopedAttempted > 0
+          ? Math.round((scopedCorrect / scopedAttempted) * 100)
+          : 0;
+      const displayCompletion =
+        defaultLaunchSection === 'all'
+          ? completion
+          : scopedTotal > 0
+          ? Math.round((scopedAttempted / scopedTotal) * 100)
+          : 0;
+      const displaySegmentRatios =
+        defaultLaunchSection === 'all'
+          ? segmentRatios
+          : [0, 1, 2, 3].map((idx) => {
+              const start = (idx / 4) * scopedTotal;
+              const sliceSize = scopedTotal / 4;
+              if (sliceSize <= 0) return 0;
+              return Math.max(0, Math.min(1, (scopedAttempted - start) / sliceSize));
+            });
+
       const subjectId: SubjectId = chapter.subject ?? 'zoology';
       const subjectAccent = SUBJECT_ACCENTS[subjectId];
-      const isHighlighted = (isLastVisited && resumePreview.canResume) || (attempted > 0 && completion < 100);
+      const isHighlighted =
+        (isLastVisited && resumePreview.canResume) ||
+        (scopedAttempted > 0 && displayCompletion < 100);
 
       const statusBadge =
-        attempted === 0
+        scopedAttempted === 0
           ? {
               label: 'Not started',
               cls: 'bg-zinc-100 dark:bg-zinc-800/90 text-zinc-500 dark:text-zinc-400',
             }
-          : completion >= 100
+          : displayCompletion >= 100
           ? {
-              label: `${accuracy}% done`,
+              label: `${displayAccuracy}% done`,
               cls: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300',
             }
           : {
-              label: `${accuracy}% right`,
+              label: `${displayAccuracy}% right`,
               cls:
-                accuracy >= 75
+                displayAccuracy >= 75
                   ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-                  : accuracy >= 50
+                  : displayAccuracy >= 50
                   ? 'bg-amber-500/12 text-amber-700 dark:text-amber-300'
                   : 'bg-red-500/12 text-red-700 dark:text-red-300',
             };
@@ -335,7 +462,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
             {/* TrackPrep-Inspired Segmented Progress Bar + Right Count */}
             <div className="flex items-center gap-3">
               <div className="flex-1 flex items-center gap-1.5">
-                {segmentRatios.map((ratio, idx) => (
+                {displaySegmentRatios.map((ratio, idx) => (
                   <div
                     key={idx}
                     className="flex-1 h-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800/90 overflow-hidden"
@@ -354,7 +481,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
                 ))}
               </div>
               <span className="text-xs font-mono font-semibold tabular-nums text-[#1E1B5E] dark:text-indigo-300 shrink-0">
-                {attempted} / {chapter.questions.length}
+                {scopedAttempted} / {scopedTotal}
               </span>
             </div>
           </div>
@@ -364,21 +491,27 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-zinc-500 dark:text-zinc-400">
               {(
                 [
-                  linersCount > 0 ? { sec: 'liners' as const, label: `Liners ${linersCount}`, highlight: false } : null,
-                  arCount > 0 ? { sec: 'ar' as const, label: `A/R ${arCount}`, highlight: false } : null,
-                  mcqCount > 0 ? { sec: 'mcq' as const, label: `MCQ ${mcqCount}`, highlight: false } : null,
-                  pyqCount > 0 ? { sec: 'pyq' as const, label: `PYQ ${pyqCount}`, highlight: true } : null,
-                ].filter(
-                  (x): x is { sec: SectionType; label: string; highlight: boolean } => x !== null
+                  linersCount > 0 ? { sec: 'liners', label: `Liners ${linersCount}`, tone: 'default' } : null,
+                  arCount > 0 ? { sec: 'ar', label: `A/R ${arCount}`, tone: 'default' } : null,
+                  mcqCount > 0 ? { sec: 'mcq', label: `MCQ ${mcqCount}`, tone: 'default' } : null,
+                  pyqCount > 0 ? { sec: 'pyq', label: `PYQ ${pyqCount}`, tone: 'emerald' } : null,
+                  moduleCount > 0 ? { sec: 'module', label: `Sahil Suggested Module ${moduleCount}`, tone: 'blue' } : null,
+                ] as ({ sec: SectionType; label: string; tone: 'default' | 'emerald' | 'blue' } | null)[]
+              )
+                .filter(
+                  (x): x is { sec: SectionType; label: string; tone: 'default' | 'emerald' | 'blue' } =>
+                    x !== null
                 )
-              ).map((secItem, idx) => (
+                .map((secItem, idx) => (
                 <React.Fragment key={secItem.sec}>
                   {idx > 0 && <span className="text-zinc-300 dark:text-zinc-700">·</span>}
                   <button
                     type="button"
                     onClick={() => onStartChapter(chapter.id, 'study', secItem.sec)}
                     className={
-                      secItem.highlight
+                      secItem.tone === 'blue'
+                        ? 'font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer'
+                        : secItem.tone === 'emerald'
                         ? 'font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer'
                         : 'hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer'
                     }
@@ -405,7 +538,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
-                onClick={() => onStartChapter(chapter.id, 'test', 'all')}
+                onClick={() => onStartChapter(chapter.id, 'test', defaultLaunchSection)}
                 className="h-8 px-2.5 text-[11px] font-medium rounded-full border border-zinc-200 dark:border-zinc-700/80 bg-white dark:bg-[#191B24] text-zinc-700 dark:text-zinc-300 hover:border-indigo-400/50 transition-colors whitespace-nowrap inline-flex items-center gap-1 cursor-pointer"
               >
                 <Clock className="w-3 h-3" />
@@ -413,12 +546,12 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
               </button>
               <button
                 type="button"
-                onClick={() => onStartChapter(chapter.id, 'study', 'all')}
+                onClick={() => onStartChapter(chapter.id, 'study', defaultLaunchSection)}
                 className="h-8 px-3.5 text-[11px] font-semibold rounded-full bg-[#1E1B5E] text-white hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 active:scale-[0.98] transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <VectorPlaySolid className="w-2.5 h-2.5" />
                 <span>
-                  {resumePreview.canResume
+                  {resumePreview.canResume && defaultLaunchSection === 'all'
                     ? `Resume Q.${resumePreview.questionNumber}`
                     : attempted > 0
                     ? 'Continue'
@@ -549,13 +682,93 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
               <option value="in-progress">In progress first</option>
             </select>
           </div>
+
+          {/* Dedicated Chemistry Section Selector (Sahil Suggested Module + NEET PYQs) */}
+          {subjectFilter === 'chemistry' && (
+            <div className="p-3 sm:p-3.5 rounded-2xl border border-indigo-200/80 dark:border-indigo-500/25 bg-indigo-50/60 dark:bg-indigo-950/20 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-indigo-900 dark:text-indigo-200">
+                  Chemistry Question Sections
+                </p>
+                <p className="text-[11px] text-indigo-700/80 dark:text-indigo-300/75">
+                  Switch between all Chemistry sets, Sahil Suggested Module (Ex-I, II &amp; III), or 37-Year PYQs
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(
+                  [
+                    ['all', `All Chemistry (${TOTAL_CHEMISTRY_ALL_QS})`],
+                    ['module', `Sahil Suggested Module (${TOTAL_CHEMISTRY_MODULE_QS})`],
+                    ['pyq', `NEET PYQs (${TOTAL_CHEMISTRY_PYQ_QS})`],
+                  ] as const
+                ).map(([secKey, label]) => {
+                  const active = chemistrySectionFilter === secKey;
+                  return (
+                    <button
+                      key={secKey}
+                      type="button"
+                      onClick={() => setChemistrySectionFilter(secKey)}
+                      className={`h-8 px-3 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                        active
+                          ? 'bg-indigo-600 dark:bg-indigo-500 text-white shadow-xs'
+                          : 'bg-white dark:bg-[#14151D] border border-indigo-200/90 dark:border-indigo-500/30 text-indigo-800 dark:text-indigo-200 hover:border-indigo-400'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Dedicated Physics Section Selector (Sahil Suggested Module + NEET PYQs) */}
+          {subjectFilter === 'physics' && (
+            <div className="p-3 sm:p-3.5 rounded-2xl border border-blue-200/80 dark:border-blue-500/25 bg-blue-50/60 dark:bg-blue-950/20 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-blue-900 dark:text-blue-200">
+                  Physics Question Sections
+                </p>
+                <p className="text-[11px] text-blue-700/80 dark:text-blue-300/75">
+                  Switch between all Physics sets, Sahil Suggested Module (Ex-I, II &amp; III), or 37-Year PYQs
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(
+                  [
+                    ['all', `All Physics (${TOTAL_PHYSICS_ALL_QS})`],
+                    ['module', `Sahil Suggested Module (${TOTAL_PHYSICS_MODULE_QS})`],
+                    ['pyq', `NEET PYQs (${TOTAL_PHYSICS_PYQ_QS})`],
+                  ] as const
+                ).map(([secKey, label]) => {
+                  const active = physicsSectionFilter === secKey;
+                  return (
+                    <button
+                      key={secKey}
+                      type="button"
+                      onClick={() => setPhysicsSectionFilter(secKey)}
+                      className={`h-8 px-3 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                        active
+                          ? 'bg-blue-600 dark:bg-blue-500 text-white shadow-xs'
+                          : 'bg-white dark:bg-[#14151D] border border-blue-200/90 dark:border-blue-500/30 text-blue-800 dark:text-blue-200 hover:border-blue-400'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Chapter Cards Grid */}
         {chapterData.length === 0 ? (
           <div className="p-10 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-center">
             <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              No chapters match &ldquo;{query}&rdquo;.
+              {query.trim()
+                ? `No chapters match \u201c${query.trim()}\u201d.`
+                : 'No chapters match the current filter.'}
             </p>
           </div>
         ) : (

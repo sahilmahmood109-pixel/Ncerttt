@@ -1,5 +1,8 @@
 import { ChapterMeta } from '../../types/ncert';
 import { phy07Pyqs } from '../pyq/phy07Pyq';
+import { sp07Module } from '../sahilPhysics/sp07';
+
+const combinedQuestions = [...phy07Pyqs, ...sp07Module];
 
 export const phy07: ChapterMeta = {
   id: 'phy-ch7',
@@ -8,6 +11,6 @@ export const phy07: ChapterMeta = {
   shortTitle: 'Rotational Motion',
   classLevel: 'Class XI',
   subject: 'physics',
-  maxMarks: 432,
-  questions: [...phy07Pyqs],
+  maxMarks: combinedQuestions.length * 4,
+  questions: combinedQuestions,
 };

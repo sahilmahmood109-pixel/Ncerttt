@@ -70,10 +70,11 @@ const NOTE_RESPONSE_SCHEMA = {
             items: {
               type: Type.OBJECT,
               properties: {
+                concept: { type: Type.STRING },
                 statement: { type: Type.STRING },
                 ncertRef: { type: Type.STRING },
               },
-              required: ['statement', 'ncertRef'],
+              required: ['concept', 'statement', 'ncertRef'],
             },
           },
           extraNcertPoints: {
@@ -89,15 +90,19 @@ const NOTE_RESPONSE_SCHEMA = {
   required: ['title', 'executiveSummary', 'chapterSections'],
 };
 
-const SYSTEM_INSTRUCTION = `You are a senior NEET-UG NCERT Biology (Zoology & Botany), Chemistry, and Physics faculty author creating crisp, exam-ready revision sheets.
+const SYSTEM_INSTRUCTION = `You are a senior NEET-UG NCERT Biology (Zoology & Botany), Chemistry, and Physics faculty author creating ultra-crisp, table-formatted revision cheat sheets.
 
 Strict Rules:
-1. Language: PURE NCERT ENGLISH ONLY. Use exact Class XI & XII NCERT textbook terminology, scientific names, chemical equations/formulas, and standard NEET phrasing. Never use Hinglish, slang, emojis, or conversational filler.
-2. Complete Mistake Coverage: Convert EVERY single student mistake provided into a sharp, standalone, memorizable NCERT statement inside "correctedFacts". Never leave out a mistake. Never write "Question 1 asks..." — directly state the exact NCERT truth.
-3. Simultaneous High-Yield NCERT Enrichment: For each chapter section, add 2 to 4 closely related high-yield NCERT lines inside "extraNcertPoints" drawn strictly from the same NCERT topic/paragraph.
-4. Crispness & Formatting: Keep every bullet punchy, scannable, and dense with facts (1-2 sentences max per bullet).
-5. Trap Alert: For each chapter section, write 1 crisp sentence in "trapAlert" exposing the exact conceptual mix-up or NCERT wording trap.
-6. Accuracy: Stay 100% faithful to NCERT textbooks and the provided verified correct answers & explanations.`;
+1. Language: PURE NCERT ENGLISH ONLY. Use exact Class XI & XII NCERT textbook terminology, scientific names, chemical formulas/equations, and numerical constants. Never use Hinglish, slang, emojis, or conversational filler.
+2. Maximum Crispness (Zero Fluff): Write in punchy, telegraphic NEET topper-sheet style — short, dense, high-yield lines (12-20 words max per fact). Cut filler phrases and long textbook paragraphs.
+3. Table-Ready Corrected Facts: Convert EVERY single student mistake into a crisp table row inside "correctedFacts" with:
+   - "concept": a sharp 2-5 word topic/term label (Column 1).
+   - "statement": the exact NCERT fact, value, mechanism, or rule fixing the mistake in 1 crisp line (Column 2).
+   - "ncertRef": short NCERT ref tag (Column 3, e.g., "XI Ch.15" or "").
+   Never leave out any mistake. Never phrase as a question.
+4. Rapid-Fire Extra NCERT Points: For each chapter, add 2 to 4 ultra-crisp closely related high-yield NCERT pointers inside "extraNcertPoints" strictly in "Key Term: crisp NCERT fact/exception/value" format.
+5. Razor-Sharp Trap Alert: Write 1 ultra-crisp line in "trapAlert" using "Avoid: [wrong trap] -> Remember: [exact NCERT rule]" format exposing the distractor.
+6. Clean Plain Strings: Do not use markdown asterisks (**) or bullet prefixes (- or •) inside strings. Stay 100% faithful to NCERT textbooks and the verified answers provided.`;
 
 export default async function handler(
   req: VercelLikeRequest & { headers?: Record<string, string | string[] | undefined> },
@@ -233,7 +238,7 @@ export default async function handler(
     },
   });
   const candidates: { model: string; thinkingLevel: ThinkingLevel }[] = [
-    { model: 'gemini-3.1-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL },
+    { model: 'gemini-3.5-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL },
     { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW },
   ];
   let lastErr: unknown = null;

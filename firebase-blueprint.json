@@ -82,7 +82,7 @@
         },
         "section": {
           "type": "string",
-          "enum": ["liners", "ar", "mcq", "pyq"]
+          "enum": ["liners", "ar", "mcq", "pyq", "module"]
         },
         "selectedIndex": {
           "type": "integer"
@@ -547,7 +547,7 @@
         },
         "section": {
           "type": "string",
-          "enum": ["liners", "ar", "mcq", "pyq"]
+          "enum": ["liners", "ar", "mcq", "pyq", "module"]
         },
         "questionNumber": {
           "type": "integer"
@@ -652,7 +652,7 @@
         },
         "section": {
           "type": "string",
-          "enum": ["liners", "ar", "mcq", "pyq"]
+          "enum": ["liners", "ar", "mcq", "pyq", "module"]
         },
         "prompt": {
           "type": "string",
@@ -689,6 +689,11 @@
           "type": "string",
           "maxLength": 128,
           "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "maxLength": 64,
+          "enum": ["sahilmahmood109@gmail.com"]
         },
         "updatedAtIso": {
           "type": "string",
@@ -1204,7 +1209,7 @@
         },
         "section": {
           "type": "string",
-          "enum": ["liners", "ar", "mcq", "pyq"]
+          "enum": ["liners", "ar", "mcq", "pyq", "module"]
         },
         "number": {
           "type": "integer"

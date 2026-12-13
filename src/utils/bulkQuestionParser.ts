@@ -27,7 +27,7 @@ export interface BulkParseResult {
   parseError: string | null;
 }
 
-const VALID_SECTIONS: SectionType[] = ['mcq', 'liners', 'ar', 'pyq'];
+const VALID_SECTIONS: SectionType[] = ['mcq', 'liners', 'ar', 'pyq', 'module'];
 
 function normalizeSection(raw: unknown, fallback: SectionType): SectionType {
   if (typeof raw !== 'string') return fallback;
@@ -38,6 +38,7 @@ function normalizeSection(raw: unknown, fallback: SectionType): SectionType {
   }
   if (val === 'ar' || val === 'assertion-reason' || val === 'assertion_reason') return 'ar';
   if (val === 'pyq' || val === 'pyqs') return 'pyq';
+  if (val === 'module' || val === 'sahil module' || val === 'sahil suggested module') return 'module';
   return VALID_SECTIONS.includes(val as SectionType) ? (val as SectionType) : fallback;
 }
 

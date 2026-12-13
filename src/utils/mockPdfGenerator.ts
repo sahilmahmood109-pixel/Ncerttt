@@ -96,7 +96,18 @@ const UNICODE_REPLACEMENTS: Array<[RegExp, string]> = [
  * exported PDF never displays garbled characters.
  */
 function sanitizePdfText(raw: string): string {
-  let text = raw;
+  let text = raw
+    .replace(/\[\[IMG:(?:https?:\/\/|\/)[^\]]+\]\]/g, '[Diagram]')
+    .replace(/\[\[TABLE\]\]([\s\S]*?)\[\[\/TABLE\]\]/g, (_, body: string) =>
+      body
+        .split('\n')
+        .map((r) => r.replace(/^\[\[TH\]\]/, '').replace(/\s*\|\|\s*/g, ' | ').trim())
+        .filter(Boolean)
+        .join('\n')
+    )
+    .replace(/\[\[SUB:([\s\S]*?)\]\]/g, '$1')
+    .replace(/\[\[SUP:([\s\S]*?)\]\]/g, '^$1')
+    .replace(/\[\[U:([\s\S]*?)\]\]/g, '$1');
   for (const [pattern, replacement] of UNICODE_REPLACEMENTS) {
     text = text.replace(pattern, replacement);
   }
@@ -284,7 +295,7 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
     const rawPrompt =
       q.section === 'ar' && q.assertion && q.reason
         ? `Assertion (A): ${q.assertion}\nReason (R): ${q.reason}`
-        : q.prompt || '';
+        : q.plainPrompt || q.prompt || '';
     const promptText = sanitizePdfText(rawPrompt);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9.5);

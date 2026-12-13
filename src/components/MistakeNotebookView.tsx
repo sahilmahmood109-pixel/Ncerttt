@@ -184,7 +184,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
       if (!qLower) return true;
       const noteText = (progress.notes[question.id] ?? entry.note ?? '').toLowerCase();
       return (
-        stripTextbookMarkup(question.prompt).toLowerCase().includes(qLower) ||
+        stripTextbookMarkup(question.plainPrompt || question.prompt).toLowerCase().includes(qLower) ||
         (question.assertion?.toLowerCase().includes(qLower) ?? false) ||
         (question.reason?.toLowerCase().includes(qLower) ?? false) ||
         chapter.title.toLowerCase().includes(qLower) ||
@@ -440,6 +440,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
               <option value="ar">Assertion-Reason</option>
               <option value="mcq">MCQs</option>
               <option value="pyq">NEET PYQs</option>
+              <option value="module">Sahil Suggested Module</option>
             </select>
 
             <div className="relative">
@@ -715,7 +716,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
                       noteValue={noteVal}
                       whiteboard={wbVal}
                       initialTab="whiteboard"
-                      questionSummary={stripTextbookMarkup(question.prompt || question.assertion || '')}
+                      questionSummary={stripTextbookMarkup(question.plainPrompt || question.prompt || question.assertion || '')}
                       onUpdateNote={onUpdateNote}
                       onUpdateWhiteboard={onUpdateWhiteboard}
                       onDone={() =>

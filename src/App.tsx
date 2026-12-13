@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Capacitor, SocialLogin } from './utils/capacitorBridge';
 import {
@@ -18,11 +18,11 @@ import {
   Bookmark,
   BookOpen,
   BookOpenText,
-  Cloud,
   CloudOff,
   Download,
   FileCheck2,
   FileText,
+  FlaskConical,
   Gauge,
   LayoutDashboard,
   Loader2,
@@ -40,6 +40,7 @@ import {
   StickyNote,
   Sun,
   Target,
+  Trophy,
   Upload,
   Users,
   Layers,
@@ -48,7 +49,6 @@ import {
 import {
   ALL_QUESTIONS,
   CHAPTERS,
-  CHAPTER_BY_ID,
   QUESTION_BY_ID,
   applyCustomQuestions,
   applyQuestionOverrides,
@@ -152,10 +152,14 @@ import {
   loadUserBackup,
   makeResumeCursorKey,
   removeResumeCursor,
+  sanitizeWhiteboards,
   saveProgress,
   saveTheme,
   saveUserBackup,
 } from './utils/storage';
+import { clearDailyChallengeResults } from './utils/dailyChallenge';
+import { clearSpeedAnalytics } from './utils/speedAnalytics';
+import { clearStudyPathStore } from './utils/studyPath';
 import { DashboardView } from './components/DashboardView';
 import { ChaptersView } from './components/ChaptersView';
 import type { CustomMockLaunchPayload } from './components/MockTestBuilderView';
@@ -188,6 +192,12 @@ const ShortNotesView = lazy(() =>
 );
 const LineWiseView = lazy(() =>
   import('./components/LineWiseView').then((m) => ({ default: m.LineWiseView })),
+);
+const OrganicLabView = lazy(() =>
+  import('./components/OrganicLabView').then((m) => ({ default: m.OrganicLabView })),
+);
+const StudyPathView = lazy(() =>
+  import('./components/StudyPathView').then((m) => ({ default: m.StudyPathView })),
 );
 const RevisionHubView = lazy(() =>
   import('./components/RevisionHubView').then((m) => ({ default: m.RevisionHubView })),
@@ -229,12 +239,15 @@ import {
   loadNeetGoalProfile,
   saveNeetGoalProfile,
 } from './utils/onboardingStorage';
+import { startOrganicLabIntroMusic } from './utils/organicLabAudio';
 
 type AppView =
   | 'dashboard'
   | 'analysis'
   | 'chapters'
+  | 'study-path'
   | 'linewise'
+  | 'organic-lab'
   | 'notes'
   | 'revision'
   | 'pyq'
@@ -268,7 +281,9 @@ export default function App() {
     if (
       param === 'analysis' ||
       param === 'chapters' ||
+      param === 'study-path' ||
       param === 'linewise' ||
+      param === 'organic-lab' ||
       param === 'notes' ||
       param === 'revision' ||
       param === 'pyq' ||
@@ -290,6 +305,7 @@ export default function App() {
   const [activeView, setActiveView] = useState<AppView>(initialShortcutView);
   const [previousView, setPreviousView] =
     useState<Exclude<AppView, 'practice'>>(initialShortcutView);
+  const [organicLabIntroNonce, setOrganicLabIntroNonce] = useState(1);
   const [revisionTab, setRevisionTab] = useState<'flashcards' | 'blitz'>('flashcards');
   const [revisionInitialCardId, setRevisionInitialCardId] = useState<string | null>(null);
   const [shortNotesInitialQuery, setShortNotesInitialQuery] = useState<string>('');
@@ -478,15 +494,50 @@ export default function App() {
     return () => window.clearTimeout(t);
   }, [dailyGoalBanner]);
 
-  // Persist local guest progress when signed out, and mirror per-user offline backup when signed in
+  // Debounced local persistence so rapid option clicks / navigation never block the UI thread with synchronous JSON.stringify
+  const pendingLocalPersistRef = useRef<(() => void) | null>(null);
   useEffect(() => {
     if (!authReady) return;
-    if (!authUser) {
-      saveProgress(progress);
-    } else if (syncState === 'offline' || syncState === 'syncing' || hasPendingCloudBuffers()) {
-      saveUserBackup(authUser.uid, progress);
-    }
+    const persistNow = () => {
+      if (!authUser) {
+        saveProgress(progressRef.current);
+      } else if (syncState === 'offline' || syncState === 'syncing' || hasPendingCloudBuffers()) {
+        saveUserBackup(authUser.uid, progressRef.current);
+      }
+    };
+    pendingLocalPersistRef.current = persistNow;
+    const timer = window.setTimeout(() => {
+      pendingLocalPersistRef.current = null;
+      persistNow();
+    }, 450);
+    return () => {
+      window.clearTimeout(timer);
+    };
   }, [progress, authUser, authReady, syncState]);
+
+  useEffect(() => {
+    const flushPendingPersist = () => {
+      if (pendingLocalPersistRef.current) {
+        const fn = pendingLocalPersistRef.current;
+        pendingLocalPersistRef.current = null;
+        fn();
+      }
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        flushPendingPersist();
+      }
+    };
+    window.addEventListener('pagehide', flushPendingPersist);
+    window.addEventListener('beforeunload', flushPendingPersist);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      flushPendingPersist();
+      window.removeEventListener('pagehide', flushPendingPersist);
+      window.removeEventListener('beforeunload', flushPendingPersist);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, []);
 
   // Global Ctrl+K / Cmd+K shortcut to open NCERT Search
   useEffect(() => {
@@ -1204,10 +1255,40 @@ export default function App() {
   );
 
   const navigateTo = useCallback((view: Exclude<AppView, 'practice'>) => {
+    if (view === 'organic-lab') {
+      startOrganicLabIntroMusic();
+      setOrganicLabIntroNonce((n) => n + 1);
+    }
     setActiveView(view);
     setPreviousView(view);
     setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const handleExitPractice = useCallback(() => {
+    navigateTo(previousView);
+  }, [navigateTo, previousView]);
+
+  const handleReportPracticeQuestion = useCallback((q: Question) => {
+    setReportingQuestion(q);
+  }, []);
+
+  const handleAdminEditPracticeQuestion = useCallback((q: Question) => {
+    setEditingQuestionTarget({ question: q });
+  }, []);
+
+  const handleSwitchPracticeMode = useCallback((newMode: 'study' | 'test') => {
+    setSessionConfig((prev) =>
+      prev
+        ? {
+            ...prev,
+            id: `${prev.source}-${newMode}-${Date.now()}`,
+            mode: newMode,
+            resumeFromLast: newMode === 'study',
+            timeLimitSec: newMode === 'test' ? prev.timeLimitSec : undefined,
+          }
+        : prev
+    );
   }, []);
 
   const startChapterPractice = useCallback(
@@ -1245,19 +1326,21 @@ export default function App() {
       });
       setActiveView('practice');
       setMobileMenuOpen(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
     },
     [activeView, resumeScopeKey]
   );
 
   const handleVisitQuestion = useCallback(
     (chapterId: string, questionId: string) => {
-      setResumeCursorVersion((v) => v + 1);
       const prev = progressRef.current;
       if (
         prev.lastVisitedChapterId === chapterId &&
         prev.lastVisitedQuestionId === questionId
       ) {
+        startTransition(() => {
+          setResumeCursorVersion((v) => v + 1);
+        });
         return;
       }
 
@@ -1267,7 +1350,10 @@ export default function App() {
         lastVisitedQuestionId: questionId,
       };
       progressRef.current = nextProgress;
-      setProgress(nextProgress);
+      startTransition(() => {
+        setResumeCursorVersion((v) => v + 1);
+        setProgress(nextProgress);
+      });
 
       if (authUser) {
         queueUserCheckpoint(authUser, chapterId, questionId, {
@@ -1570,7 +1656,9 @@ export default function App() {
         lastVisitedQuestionId: question.id,
       };
       progressRef.current = nextProgress;
-      setProgress(nextProgress);
+      startTransition(() => {
+        setProgress(nextProgress);
+      });
 
       const activeDailyGoal = prev.dailyGoal ?? DEFAULT_DAILY_GOAL;
       triggerDailyGoalCelebrationIfFirst(
@@ -2179,6 +2267,7 @@ export default function App() {
               : undefined,
           lastVisitedChapterId: parsed.lastVisitedChapterId,
           lastVisitedQuestionId: parsed.lastVisitedQuestionId,
+          whiteboards: sanitizeWhiteboards(parsed.whiteboards),
         };
         progressRef.current = restored;
         setProgress(restored);
@@ -2201,6 +2290,9 @@ export default function App() {
     setProgress(EMPTY_PROGRESS);
     clearResumeCursors(resumeScopeKey);
     clearLegacyRevisionState();
+    clearStudyPathStore();
+    clearSpeedAnalytics();
+    clearDailyChallengeResults();
     setResumeCursorVersion((v) => v + 1);
     setShowResetModal(false);
     if (authUser) {
@@ -2494,6 +2586,11 @@ export default function App() {
           count: CHAPTERS.length,
         },
         {
+          id: 'study-path',
+          label: 'Study Path',
+          icon: <Trophy className="w-4 h-4 text-amber-500" />,
+        },
+        {
           id: 'pyq',
           label: 'NEET PYQs',
           icon: <FileCheck2 className="w-4 h-4" />,
@@ -2509,6 +2606,12 @@ export default function App() {
     {
       groupLabel: 'Revise',
       items: [
+        {
+          id: 'organic-lab',
+          label: 'Organic Lab',
+          icon: <FlaskConical className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
+          count: 328,
+        },
         {
           id: 'linewise',
           label: 'NCERT LineWise',
@@ -2662,8 +2765,12 @@ export default function App() {
       ? 'Performance Analysis'
       : activeView === 'chapters'
       ? 'Chapters'
+      : activeView === 'study-path'
+      ? 'Study Path'
       : activeView === 'linewise'
       ? 'NCERT LineWise'
+      : activeView === 'organic-lab'
+      ? 'Organic Lab'
       : activeView === 'notes'
       ? 'Short Notes (PCB)'
       : activeView === 'revision'
@@ -2992,15 +3099,15 @@ export default function App() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.18 }}
-                className="fixed inset-0 bg-black/60 backdrop-blur-[1px]"
+                transition={{ duration: 0.14 }}
+                className="fixed inset-0 bg-black/55"
                 onClick={() => setMobileMenuOpen(false)}
               />
               <motion.aside
                 initial={{ x: '-100%' }}
                 animate={{ x: 0 }}
                 exit={{ x: '-100%' }}
-                transition={{ type: 'spring', stiffness: 380, damping: 36 }}
+                transition={{ duration: 0.18, ease: MOTION_EASE }}
                 className="relative w-64 max-w-[80vw] bg-white dark:bg-[#101013] border-r border-zinc-200 dark:border-zinc-800 h-full z-10"
               >
                 {renderSidebarContent('mobile')}
@@ -3012,7 +3119,7 @@ export default function App() {
         {/* Main Content Shell */}
         <div className="flex-1 lg:pl-60 flex flex-col min-w-0">
           {/* Top Utility Header */}
-          <header className="sticky top-0 z-20 h-14 px-4 sm:px-8 border-b border-zinc-200/80 dark:border-zinc-800/90 bg-[#F6F7FB]/90 dark:bg-[#0B0C11]/90 backdrop-blur-md flex items-center justify-between gap-3">
+          <header className="sticky top-0 z-20 h-14 px-4 sm:px-8 border-b border-zinc-200/80 dark:border-zinc-800/90 bg-[#F6F7FB]/98 dark:bg-[#0B0C11]/98 lg:bg-[#F6F7FB]/90 lg:dark:bg-[#0B0C11]/90 lg:backdrop-blur-md flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <button
                 onClick={() => setMobileMenuOpen(true)}
@@ -3075,9 +3182,9 @@ export default function App() {
           >
             <motion.div
               key={activeView}
-              initial={{ opacity: 0, y: 6 }}
+              initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.18, ease: MOTION_EASE }}
+              transition={{ duration: 0.12, ease: MOTION_EASE }}
             >
               <Suspense fallback={<ViewLoadingSkeleton />}>
               {activeView === 'dashboard' && (
@@ -3141,6 +3248,16 @@ export default function App() {
                 />
               )}
 
+              {activeView === 'study-path' && (
+                <StudyPathView
+                  progress={progress}
+                  onRecordAttempt={handleRecordAttempt}
+                  onToggleBookmark={handleToggleBookmark}
+                  onSaveSession={handleSaveSession}
+                  onNotify={(msg) => setToastMessage(msg)}
+                />
+              )}
+
               {activeView === 'linewise' && (
                 <LineWiseView
                   authUser={authUser}
@@ -3161,6 +3278,13 @@ export default function App() {
                       pacificDateKey: u.pacificDateKey,
                     })
                   }
+                />
+              )}
+
+              {activeView === 'organic-lab' && (
+                <OrganicLabView
+                  introTriggerNonce={organicLabIntroNonce}
+                  onNotify={(msg) => setToastMessage(msg)}
                 />
               )}
 
@@ -3346,7 +3470,7 @@ export default function App() {
                   progress={progress}
                   resumeScopeKey={resumeScopeKey}
                   overrideVersion={overrideVersion}
-                  onExit={() => navigateTo(previousView)}
+                  onExit={handleExitPractice}
                   onRecordAttempt={handleRecordAttempt}
                   onRecordBatchAttempts={handleRecordBatchAttempts}
                   onVisitQuestion={handleVisitQuestion}
@@ -3355,27 +3479,10 @@ export default function App() {
                   onUpdateNote={handleUpdateNote}
                   onUpdateWhiteboard={handleUpdateWhiteboard}
                   onSaveSession={handleSaveSession}
-                  onReportQuestion={(q) => setReportingQuestion(q)}
-                  onAdminEditQuestion={
-                    isAdmin
-                      ? (q) => setEditingQuestionTarget({ question: q })
-                      : undefined
-                  }
+                  onReportQuestion={handleReportPracticeQuestion}
+                  onAdminEditQuestion={isAdmin ? handleAdminEditPracticeQuestion : undefined}
                   onRecordApiUsage={handleRecordAiApiUsage}
-                  onSwitchMode={(newMode) =>
-                    setSessionConfig((prev) =>
-                      prev
-                        ? {
-                            ...prev,
-                            id: `${prev.source}-${newMode}-${Date.now()}`,
-                            mode: newMode,
-                            resumeFromLast: newMode === 'study',
-                            timeLimitSec:
-                              newMode === 'test' ? prev.timeLimitSec : undefined,
-                          }
-                        : prev
-                    )
-                  }
+                  onSwitchMode={handleSwitchPracticeMode}
                 />
               )}
               </Suspense>
@@ -3383,10 +3490,7 @@ export default function App() {
           </main>
 
           {/* Website Footer */}
-          <motion.footer
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.3, delay: 0.1 }}
+          <footer
             className={`w-full max-w-6xl mx-auto px-4 sm:px-8 py-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400 ${
               activeView === 'practice' ? '' : 'mb-16 lg:mb-0'
             }`}
@@ -3395,14 +3499,14 @@ export default function App() {
             <span className="font-medium text-zinc-700 dark:text-zinc-300">
               Made by Sahil
             </span>
-          </motion.footer>
+          </footer>
         </div>
 
         {/* Persistent Mobile Bottom Navigation Bar */}
         {activeView !== 'practice' && (
           <nav
             aria-label="Mobile navigation"
-            className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-zinc-200/85 dark:border-zinc-800/90 bg-white/95 dark:bg-[#111218]/95 backdrop-blur-md pb-safe shadow-[0_-4px_20px_rgba(30,27,94,0.05)]"
+            className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#111218] pb-safe shadow-[0_-4px_20px_rgba(30,27,94,0.05)]"
           >
             <div className="flex items-center justify-between h-16 px-2 max-w-xl mx-auto">
               {mobileBottomTabs.map((tab) => {

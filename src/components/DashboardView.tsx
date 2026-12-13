@@ -5,6 +5,8 @@ import {
   ArrowRight,
   ChevronRight,
   Clock,
+  FlaskConical,
+  Layers,
   Search,
 } from 'lucide-react';
 import {
@@ -25,6 +27,7 @@ import {
   StudyMascotDoodle,
   ToolkitMockIcon,
   ToolkitNotesIcon,
+  ToolkitOrganicLabIcon,
   ToolkitPyqIcon,
   ToolkitRevealIcon,
   ZoologyDnaIllustration,
@@ -71,6 +74,29 @@ const SUBJECT_SHORT_CODES: Record<SubjectId, string> = {
   physics: 'Phy',
 };
 
+const SubjectTabDnaIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M4.5 2c0 3 7 3 7 6s-7 3-7 6" />
+    <path d="M11.5 2c0 3-7 3-7 6s7 3 7 6" />
+    <path d="M5.5 4.5h5M5.5 11.5h5" />
+  </svg>
+);
+
+const SubjectTabLeafIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M13 3C7.5 3 3.5 6.2 3.5 11.5c0 .7.1 1.1.1 1.1s.5.1 1.1.1C10 12.7 13 8.8 13 3Z" />
+    <path d="M3 13l5.5-5.5" />
+  </svg>
+);
+
+const SubjectTabAtomIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none" />
+    <ellipse cx="8" cy="8" rx="6" ry="2.6" transform="rotate(35 8 8)" />
+    <ellipse cx="8" cy="8" rx="6" ry="2.6" transform="rotate(-35 8 8)" />
+  </svg>
+);
+
 const NEET_YEARS: (2026 | 2027 | 2028)[] = [2026, 2027, 2028];
 
 function getNeetCountdownForYear(year: number) {
@@ -116,6 +142,7 @@ interface DashboardViewProps {
     view:
       | 'chapters'
       | 'linewise'
+      | 'organic-lab'
       | 'notes'
       | 'revision'
       | 'analysis'
@@ -271,6 +298,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
         return () => window.clearTimeout(timer);
       }
       prevStreakRef.current = stats.streak;
+      return undefined;
     }, [stats.streak]);
 
     const subjectProgress = useMemo(() => {
@@ -294,7 +322,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
     }, [progress.attempts]);
 
     const sectionStats = useMemo(() => {
-      const sections: SectionType[] = ['liners', 'ar', 'mcq', 'pyq'];
+      const sections: SectionType[] = ['liners', 'ar', 'mcq', 'pyq', 'module'];
       return sections.map((sec) => {
         const secQs = ALL_QUESTIONS.filter((q) => q.section === sec);
         const secAttempts = secQs
@@ -467,12 +495,21 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
     const studyToolkitCards = useMemo(
       () => [
         {
+          id: 'organic-lab' as const,
+          title: 'Organic Lab',
+          desc: 'Tap-to-reveal NCERT organic conversions',
+          metaNumber: '328',
+          metaText: 'reactions',
+          icon: <ToolkitOrganicLabIcon className="w-11 h-11" />,
+          hoverBorder: 'hover:border-teal-400/70 dark:hover:border-teal-400/50',
+        },
+        {
           id: 'linewise' as const,
           title: 'NCERT LineWise',
           desc: 'Tap-to-reveal + Hinglish Audio Tutor',
           metaNumber: '19',
           metaText: 'PDFs',
-          icon: <ToolkitRevealIcon className="w-9 h-9" />,
+          icon: <ToolkitRevealIcon className="w-11 h-11" />,
           hoverBorder: 'hover:border-emerald-400/60 dark:hover:border-emerald-400/45',
         },
         {
@@ -481,7 +518,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           desc: 'High-yield PCB revision sheets',
           metaNumber: `${SHORT_NOTE_CHAPTERS.length}`,
           metaText: 'sheets',
-          icon: <ToolkitNotesIcon className="w-9 h-9" />,
+          icon: <ToolkitNotesIcon className="w-11 h-11" />,
           hoverBorder: 'hover:border-blue-400/60 dark:hover:border-blue-400/45',
         },
         {
@@ -490,7 +527,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           desc: 'Chapterwise NEET archive',
           metaNumber: '1988–2025',
           metaText: '',
-          icon: <ToolkitPyqIcon className="w-9 h-9" />,
+          icon: <ToolkitPyqIcon className="w-11 h-11" />,
           hoverBorder: 'hover:border-indigo-400/60 dark:hover:border-indigo-400/45',
         },
         {
@@ -499,7 +536,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           desc: 'Build a timed NEET exam paper',
           metaNumber: '',
           metaText: 'Timed builder',
-          icon: <ToolkitMockIcon className="w-9 h-9" />,
+          icon: <ToolkitMockIcon className="w-11 h-11" />,
           hoverBorder: 'hover:border-amber-400/60 dark:hover:border-amber-400/45',
         },
       ],
@@ -1089,7 +1126,9 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                 key={card.id}
                 type="button"
                 onClick={() => onOpenView(card.id)}
-                className={`group text-left p-4 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_10px_rgba(30,27,94,0.03)] ${card.hoverBorder} transition-all duration-150 active:scale-[0.98] active:duration-[120ms] cursor-pointer flex items-center justify-between gap-3.5`}
+                className={`group text-left p-4 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_10px_rgba(30,27,94,0.03)] ${card.hoverBorder} transition-all duration-150 active:scale-[0.98] active:duration-[120ms] cursor-pointer flex items-center justify-between gap-3.5 ${
+                  card.id === 'organic-lab' ? 'sm:col-span-2' : ''
+                }`}
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div className="shrink-0 transition-transform duration-200 ease-out group-hover:scale-[1.07]">
@@ -1399,40 +1438,93 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                 <span className="font-mono tabular-nums">{PHYSICS_CHAPTERS.length}</span> Physics active chapters
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-              <div className="flex flex-wrap items-center gap-1 p-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto min-w-0 max-w-full">
+              <div
+                role="tablist"
+                aria-label="Filter chapters by subject"
+                className="flex flex-nowrap items-center gap-1 p-1 rounded-xl bg-zinc-100/90 dark:bg-[#191B26] border border-zinc-200/90 dark:border-zinc-800/90 shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)] max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
                 {(
                   [
-                    ['all', 'All'],
-                    ['zoology', 'Zoology'],
-                    ['botany', 'Botany'],
-                    ['chemistry', 'Chemistry'],
-                    ['physics', 'Physics'],
+                    {
+                      id: 'all' as const,
+                      label: 'All',
+                      count: CHAPTERS.length,
+                      Icon: Layers,
+                      activeBg: 'bg-[#1E1B5E] dark:bg-indigo-500',
+                      iconColor: 'text-zinc-500 dark:text-zinc-400',
+                    },
+                    {
+                      id: 'zoology' as const,
+                      label: 'Zoology',
+                      count: ZOOLOGY_CHAPTERS.length,
+                      Icon: SubjectTabDnaIcon,
+                      activeBg: 'bg-indigo-600 dark:bg-indigo-500',
+                      iconColor: 'text-indigo-500 dark:text-indigo-400',
+                    },
+                    {
+                      id: 'botany' as const,
+                      label: 'Botany',
+                      count: BOTANY_CHAPTERS.length,
+                      Icon: SubjectTabLeafIcon,
+                      activeBg: 'bg-emerald-600 dark:bg-emerald-500',
+                      iconColor: 'text-emerald-500 dark:text-emerald-400',
+                    },
+                    {
+                      id: 'chemistry' as const,
+                      label: 'Chemistry',
+                      count: CHEMISTRY_CHAPTERS.length,
+                      Icon: FlaskConical,
+                      activeBg: 'bg-sky-600 dark:bg-sky-500',
+                      iconColor: 'text-sky-500 dark:text-sky-400',
+                    },
+                    {
+                      id: 'physics' as const,
+                      label: 'Physics',
+                      count: PHYSICS_CHAPTERS.length,
+                      Icon: SubjectTabAtomIcon,
+                      activeBg: 'bg-rose-600 dark:bg-rose-500',
+                      iconColor: 'text-rose-500 dark:text-rose-400',
+                    },
                   ] as const
-                ).map(([subj, label]) => {
+                ).map(({ id: subj, label, count, Icon, activeBg, iconColor }) => {
                   const active = subjectFilter === subj;
                   return (
                     <button
                       key={subj}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
                       onClick={() => setSubjectFilter(subj)}
-                      className={`relative px-2.5 py-1 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`relative h-8 px-3 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60 ${
                         active
                           ? 'text-white'
-                          : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                          : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-white/60 dark:hover:bg-white/[0.04]'
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="dash-subject-pill"
-                          transition={{ duration: 0.22, ease: MOTION_EASE }}
-                          className="absolute inset-0 rounded-full bg-[#1E1B5E] dark:bg-indigo-500 shadow-xs"
+                          transition={{ duration: 0.2, ease: MOTION_EASE }}
+                          className={`absolute inset-0 rounded-lg shadow-xs ${activeBg}`}
                         />
                       )}
                       <span className="relative z-10 inline-flex items-center gap-1.5">
-                        {subj !== 'all' && !active && (
-                          <span className={`w-1.5 h-1.5 rounded-full ${SUBJECT_ACCENTS[subj].dot}`} />
-                        )}
-                        {label}
+                        <Icon
+                          className={`w-3.5 h-3.5 shrink-0 ${
+                            active ? 'text-white/95' : iconColor
+                          }`}
+                        />
+                        <span>{label}</span>
+                        <span
+                          className={`font-mono text-[10px] tabular-nums ${
+                            active
+                              ? 'text-white/80'
+                              : 'text-zinc-400 dark:text-zinc-500'
+                          }`}
+                        >
+                          {count}
+                        </span>
                       </span>
                     </button>
                   );

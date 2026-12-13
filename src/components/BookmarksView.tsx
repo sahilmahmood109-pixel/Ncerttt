@@ -114,7 +114,7 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
       if (!qLower) return true;
       const noteText = (progress.notes[question.id] ?? '').toLowerCase();
       return (
-        stripTextbookMarkup(question.prompt).toLowerCase().includes(qLower) ||
+        stripTextbookMarkup(question.plainPrompt || question.prompt).toLowerCase().includes(qLower) ||
         (question.assertion?.toLowerCase().includes(qLower) ?? false) ||
         (question.reason?.toLowerCase().includes(qLower) ?? false) ||
         chapter.title.toLowerCase().includes(qLower) ||
@@ -257,6 +257,7 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
             <option value="ar">Assertion-Reason</option>
             <option value="mcq">MCQs</option>
             <option value="pyq">NEET PYQs</option>
+            <option value="module">Sahil Suggested Module</option>
           </select>
 
           <div className="relative flex-1 sm:flex-none">
@@ -491,7 +492,7 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
                     noteValue={noteVal}
                     whiteboard={wbVal}
                     initialTab="whiteboard"
-                    questionSummary={stripTextbookMarkup(question.prompt || question.assertion || '')}
+                    questionSummary={stripTextbookMarkup(question.plainPrompt || question.prompt || question.assertion || '')}
                     onUpdateNote={onUpdateNote}
                     onUpdateWhiteboard={onUpdateWhiteboard}
                     onDone={() =>

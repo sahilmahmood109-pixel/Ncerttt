@@ -1,5 +1,6 @@
 import { ChapterMeta } from '../../types/ncert';
 import { ar, mcq, tf } from '../builders';
+import { sc29Module } from '../sahilChemistry/sc29';
 
 const ID = 'chem-ch29';
 
@@ -97,5 +98,7 @@ export const chem29: ChapterMeta = {
       1,
       'Solid chloride salt heated with K₂Cr₂O₇ and conc. H₂SO₄ evolves reddish-brown vapours of chromyl chloride (CrO₂Cl₂), which dissolve in NaOH to give a yellow solution of Na₂CrO₄.'
     ),
+    // SECTION-V: Sahil Suggested Module (Ex-I, II & III)
+    ...sc29Module,
   ],
 };

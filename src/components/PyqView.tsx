@@ -243,7 +243,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
           SUBJECT_LABELS[subj].toLowerCase().includes(qLower) ||
           item.pyqQs.some(
             (q) =>
-              q.prompt.toLowerCase().includes(qLower) ||
+              (q.plainPrompt || q.prompt).toLowerCase().includes(qLower) ||
               (q.ncertRef ?? '').toLowerCase().includes(qLower)
           )
         );
