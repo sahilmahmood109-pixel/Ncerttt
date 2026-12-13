@@ -1,49 +1,20 @@
 import React, { Suspense, lazy, startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { Capacitor, SocialLogin } from './utils/capacitorBridge';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import type { User } from 'firebase/auth';
 import {
-  GoogleAuthProvider,
-  User,
-  createUserWithEmailAndPassword,
-  onAuthStateChanged,
-  sendPasswordResetEmail,
-  signInWithCredential,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  signOut,
-  updateProfile,
-} from 'firebase/auth';
-import {
-  BarChart3,
-  Bookmark,
-  BookOpen,
-  BookOpenText,
   CloudOff,
   Download,
-  FileCheck2,
-  FileText,
-  FlaskConical,
-  Gauge,
-  LayoutDashboard,
   Loader2,
   LogIn,
   LogOut,
   Menu,
   Moon,
-  NotebookPen,
-  PlusCircle,
   RotateCcw,
   Search,
-  ShieldCheck,
-  SlidersHorizontal,
-  Sparkles,
-  StickyNote,
   Sun,
   Target,
-  Trophy,
   Upload,
-  Users,
-  Layers,
   X,
 } from 'lucide-react';
 import {
@@ -58,15 +29,11 @@ import {
 } from './data';
 import {
   auth,
-  firebaseOAuthClientId,
-  googleProvider,
   isFirestoreWriteQuotaExhausted,
-  isQuotaExceededError,
   isTransientNetworkError,
 } from './firebase';
 import {
   AiMistakeNote,
-  AiUsageLogRecord,
   CustomQuestionRecord,
   FlashcardStatus,
   MistakeEntry,
@@ -74,56 +41,38 @@ import {
   Question,
   QuestionOverride,
   QuestionReport,
-  QuestionReportStatus,
   QuestionWhiteboard,
   SectionType,
   StudySession,
   SubjectId,
   UserProgressState,
-  UserSignupRecord,
 } from './types/ncert';
 import {
   RecordAiUsageLogInput,
   SaveCustomQuestionInput,
   SaveQuestionOverrideInput,
   SubmitQuestionReportInput,
-  clearProfileReadyCache,
   deleteAiMistakeNoteInCloud,
-  deleteAiUsageLogByAdmin,
   deleteCustomQuestionInCloud,
   deleteMistakeInCloud,
   deleteQuestionOverrideInCloud,
-  deleteQuestionReportByAdmin,
-  ensureAdminRecordInCloud,
   ensureProfileReady,
-  ensureUserProfile,
-  ensureUserSignupRegistered,
-  fetchAdminAiUsageLogs,
-  fetchAdminUserSignups,
   flushPendingCloudBuffers,
-  hasAnyProgress,
   hasPendingCloudBuffers,
   incrementDailyActivityInCloud,
-  isAdminUser,
   mergeProgressToCloud,
   queueDailyActivityDelta,
   queueUserCheckpoint,
   recordAiUsageLogInCloud,
-  refreshAdminVerificationIfNeeded,
   resetCloudProgress,
   saveAiMistakeNoteInCloud,
   saveCustomQuestionInCloud,
   saveQuestionOverrideInCloud,
   saveSessionInCloud,
   submitQuestionReportInCloud,
-  subscribeToAdminAiUsageLogs,
-  subscribeToAdminQuestionReports,
-  subscribeToAdminUserSignups,
   subscribeToCustomQuestions,
   subscribeToQuestionOverrides,
-  subscribeToUserProgress,
   syncBookmarkInCloud,
-  syncUserSignupDirectoryRecord,
   updateAiMistakeNoteTimestampsInCloud,
   updateBlitzStatsInCloud,
   updateDailyGoalInCloud,
@@ -135,7 +84,6 @@ import {
   upsertMistakeInCloud,
   upsertNoteInCloud,
   upsertWhiteboardInCloud,
-  waitForPendingSignupRegistrations,
 } from './utils/cloudSync';
 import { hasWhiteboardContent } from './utils/whiteboardPages';
 import {
@@ -146,15 +94,11 @@ import {
   clearUserBackup,
   getMistakeFingerprint,
   getTodayKey,
-  loadProgress,
   loadResumeCursors,
-  loadTheme,
-  loadUserBackup,
   makeResumeCursorKey,
   removeResumeCursor,
   sanitizeWhiteboards,
   saveProgress,
-  saveTheme,
   saveUserBackup,
 } from './utils/storage';
 import { clearDailyChallengeResults } from './utils/dailyChallenge';
@@ -167,7 +111,14 @@ import {
   PracticeSessionConfig,
   PracticeSessionView,
 } from './components/PracticeSessionView';
-import { CURATED_NCERT_FLASHCARDS } from './data/flashcards';
+import { ViewErrorBoundary } from './components/ViewErrorBoundary';
+import { getNavGroups, mobileBottomTabs } from './config/navigation';
+import { useAdminData } from './hooks/useAdminData';
+import { useAuth } from './hooks/useAuth';
+import { useProgressSync } from './hooks/useProgressSync';
+import { useTheme } from './hooks/useTheme';
+import { useToast } from './hooks/useToast';
+import type { AppView } from './types/app';
 
 const MockTestBuilderView = lazy(() =>
   import('./components/MockTestBuilderView').then((m) => ({ default: m.MockTestBuilderView })),
@@ -241,71 +192,64 @@ import {
 } from './utils/onboardingStorage';
 import { startOrganicLabIntroMusic } from './utils/organicLabAudio';
 
-type AppView =
-  | 'dashboard'
-  | 'analysis'
-  | 'chapters'
-  | 'study-path'
-  | 'linewise'
-  | 'organic-lab'
-  | 'notes'
-  | 'revision'
-  | 'pyq'
-  | 'builder'
-  | 'mistakes'
-  | 'ai-notes'
-  | 'my-notes'
-  | 'bookmarks'
-  | 'admin-add-questions'
-  | 'admin-users'
-  | 'admin-reports'
-  | 'admin-api'
-  | 'practice';
-type SyncState = 'local' | 'connecting' | 'syncing' | 'synced' | 'offline' | 'error';
+const VIEW_PATHS: Record<AppView, string> = {
+  dashboard: '/dashboard',
+  chapters: '/chapters',
+  'study-path': '/study-path',
+  pyq: '/pyq',
+  builder: '/builder',
+  linewise: '/linewise',
+  'organic-lab': '/organic-lab',
+  notes: '/notes',
+  revision: '/revision',
+  mistakes: '/mistakes',
+  'ai-notes': '/ai-notes',
+  'my-notes': '/my-notes',
+  bookmarks: '/bookmarks',
+  analysis: '/analysis',
+  'admin-add-questions': '/admin/add-questions',
+  'admin-users': '/admin/users',
+  'admin-reports': '/admin/reports',
+  'admin-api': '/admin/api',
+  practice: '/practice',
+};
+
+const PATH_TO_VIEW: Record<string, AppView> = Object.fromEntries(
+  Object.entries(VIEW_PATHS).map(([view, routePath]) => [routePath, view as AppView])
+) as Record<string, AppView>;
 
 export default function App() {
-  const [progress, setProgress] = useState<UserProgressState>(() => loadProgress());
-  const progressRef = useRef<UserProgressState>(progress);
-  progressRef.current = progress;
+  const { theme, handleToggleTheme } = useTheme();
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  const [authUser, setAuthUser] = useState<User | null>(null);
-  const [authReady, setAuthReady] = useState(false);
-  const [authBusy, setAuthBusy] = useState(false);
-  const [syncState, setSyncState] = useState<SyncState>('local');
-  const [cloudSyncUnavailable, setCloudSyncUnavailable] = useState(false);
-  const [cloudBannerDismissed, setCloudBannerDismissed] = useState(false);
+  const legacyViewRedirect = useMemo(() => {
+    const params = new URLSearchParams(location.search);
+    const viewParam = params.get('view');
+    if (!viewParam) return null;
+    const targetPath =
+      viewParam !== 'practice' && viewParam in VIEW_PATHS
+        ? VIEW_PATHS[viewParam as Exclude<AppView, 'practice'>]
+        : '/dashboard';
+    params.delete('view');
+    const remainingSearch = params.toString();
+    return `${targetPath}${remainingSearch ? `?${remainingSearch}` : ''}${location.hash}`;
+  }, [location.search, location.hash]);
 
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => loadTheme());
-  const initialShortcutView = useMemo<Exclude<AppView, 'practice'>>(() => {
-    if (typeof window === 'undefined') return 'dashboard';
-    const param = new URLSearchParams(window.location.search).get('view');
-    if (
-      param === 'analysis' ||
-      param === 'chapters' ||
-      param === 'study-path' ||
-      param === 'linewise' ||
-      param === 'organic-lab' ||
-      param === 'notes' ||
-      param === 'revision' ||
-      param === 'pyq' ||
-      param === 'builder' ||
-      param === 'mistakes' ||
-      param === 'ai-notes' ||
-      param === 'my-notes' ||
-      param === 'bookmarks' ||
-      param === 'admin-add-questions' ||
-      param === 'admin-reports' ||
-      param === 'admin-users' ||
-      param === 'admin-api' ||
-      param === 'dashboard'
-    ) {
-      return param;
+  const activeView = useMemo<AppView>(() => {
+    const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
+    return PATH_TO_VIEW[normalizedPath] ?? 'dashboard';
+  }, [location.pathname]);
+
+  const [previousView, setPreviousView] = useState<Exclude<AppView, 'practice'>>(() =>
+    activeView !== 'practice' ? activeView : 'dashboard'
+  );
+  useEffect(() => {
+    if (activeView !== 'practice') {
+      setPreviousView(activeView);
     }
-    return 'dashboard';
-  }, []);
-  const [activeView, setActiveView] = useState<AppView>(initialShortcutView);
-  const [previousView, setPreviousView] =
-    useState<Exclude<AppView, 'practice'>>(initialShortcutView);
+  }, [activeView]);
+
   const [organicLabIntroNonce, setOrganicLabIntroNonce] = useState(1);
   const [revisionTab, setRevisionTab] = useState<'flashcards' | 'blitz'>('flashcards');
   const [revisionInitialCardId, setRevisionInitialCardId] = useState<string | null>(null);
@@ -315,23 +259,17 @@ export default function App() {
   const [sessionConfig, setSessionConfig] = useState<PracticeSessionConfig | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showResetModal, setShowResetModal] = useState(false);
-  const [showAuthModal, setShowAuthModal] = useState(false);
   const [neetProfile, setNeetProfile] = useState<NeetGoalProfile>(() => loadNeetGoalProfile());
   const [showOnboardingModal, setShowOnboardingModal] = useState(false);
   const [showShareCardModal, setShowShareCardModal] = useState(false);
-  const [authModalMode, setAuthModalMode] = useState<'signin' | 'signup'>('signin');
-  const [authEmail, setAuthEmail] = useState('');
-  const [authPassword, setAuthPassword] = useState('');
-  const [authName, setAuthName] = useState('');
-  const [authFormError, setAuthFormError] = useState<string | null>(null);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [dailyGoalBanner, setDailyGoalBanner] = useState<{ goal: number } | null>(
-    null
-  );
+  const {
+    toastMessage,
+    setToastMessage,
+    dailyGoalBanner,
+    setDailyGoalBanner,
+    triggerDailyGoalCelebrationIfFirst,
+  } = useToast();
   const [reportingQuestion, setReportingQuestion] = useState<Question | null>(null);
-  const [adminReports, setAdminReports] = useState<QuestionReport[]>([]);
-  const [adminUsers, setAdminUsers] = useState<UserSignupRecord[]>([]);
-  const [adminAiUsageLogs, setAdminAiUsageLogs] = useState<AiUsageLogRecord[]>([]);
   const [customQuestions, setCustomQuestions] = useState<CustomQuestionRecord[]>(() =>
     getActiveCustomQuestions()
   );
@@ -341,26 +279,118 @@ export default function App() {
     report?: QuestionReport | null;
   } | null>(null);
 
-  // Clean shortcut ?view= parameter after applying initial route
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const url = new URL(window.location.href);
-    if (url.searchParams.has('view')) {
-      url.searchParams.delete('view');
-      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
-    }
-  }, []);
-
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const noteTimersRef = useRef<Record<string, number>>({});
   const whiteboardTimersRef = useRef<Record<string, number>>({});
-  const cloudSubscribedRef = useRef(false);
-  const inFlightWritesRef = useRef(0);
-  const deferredCloudStateRef = useRef<UserProgressState | null>(null);
-  const autoRetryCountRef = useRef(0);
-  const nativeSocialInitRef = useRef(false);
-  const [syncRetryNonce, setSyncRetryNonce] = useState(0);
   const [resumeCursorVersion, setResumeCursorVersion] = useState(0);
+
+  const syncBridgeRef = useRef<{
+    handleSyncFailure: (err: unknown) => void;
+    triggerSyncRetry: () => void;
+    handleSignedOutReset: () => void;
+    handleSignedInHydrate: (user: User) => void;
+  } | null>(null);
+
+  const handleBridgeSyncFailure = useCallback(
+    (err: unknown) => syncBridgeRef.current?.handleSyncFailure(err),
+    []
+  );
+  const handleBridgeSyncRetry = useCallback(
+    () => syncBridgeRef.current?.triggerSyncRetry(),
+    []
+  );
+  const handleBridgeSignedOut = useCallback(
+    () => syncBridgeRef.current?.handleSignedOutReset(),
+    []
+  );
+  const handleBridgeSignedInDetected = useCallback(
+    (user: User) => syncBridgeRef.current?.handleSignedInHydrate(user),
+    []
+  );
+
+  const {
+    authUser,
+    setAuthUser,
+    authReady,
+    authBusy,
+    showAuthModal,
+    setShowAuthModal,
+    authModalMode,
+    setAuthModalMode,
+    authEmail,
+    setAuthEmail,
+    authPassword,
+    setAuthPassword,
+    authName,
+    setAuthName,
+    authFormError,
+    setAuthFormError,
+    handleSignIn,
+    handleEmailAuth,
+    handlePasswordReset,
+    handleSignOut,
+    handleRefreshAuthUser,
+  } = useAuth({
+    setToastMessage,
+    handleSyncFailure: handleBridgeSyncFailure,
+    onSyncRetry: handleBridgeSyncRetry,
+    onSignedOut: handleBridgeSignedOut,
+    onSignedInDetected: handleBridgeSignedInDetected,
+  });
+
+  const {
+    progress,
+    setProgress,
+    progressRef,
+    syncState,
+    setSyncState,
+    cloudSyncUnavailable,
+    cloudBannerDismissed,
+    setCloudBannerDismissed,
+    inFlightWritesRef,
+    autoRetryCountRef,
+    syncRetryNonce,
+    setSyncRetryNonce,
+    flushDeferredCloudStateIfIdle,
+    handleSyncFailure,
+    runCloudWrite,
+    handleSignedOutReset,
+    handleSignedInHydrate,
+  } = useProgressSync({
+    authUser,
+    authReady,
+    setToastMessage,
+  });
+
+  syncBridgeRef.current = {
+    handleSyncFailure,
+    triggerSyncRetry: () => setSyncRetryNonce((n) => n + 1),
+    handleSignedOutReset,
+    handleSignedInHydrate,
+  };
+
+  const {
+    isAdmin,
+    adminReports,
+    adminUsers,
+    adminAiUsageLogs,
+    pendingAdminReportCount,
+    handleRefreshAdminUsers,
+    handleRefreshAdminAiUsageLogs,
+    handleDeleteAdminAiUsageLog,
+    handleUpdateReportStatus,
+    handleUpdateReportAdminNote,
+    handleDeleteReport,
+  } = useAdminData({
+    authUser,
+    activeView,
+    syncRetryNonce,
+    setAuthUser,
+    onSyncRetry: () => setSyncRetryNonce((n) => n + 1),
+    handleSyncFailure,
+    handleRefreshAuthUser,
+    setToastMessage,
+  });
 
   const resumeScopeKey = authUser ? authUser.uid : 'guest';
   const resumeCursors = useMemo(
@@ -369,179 +399,6 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [resumeScopeKey, resumeCursorVersion, progress.lastVisitedQuestionId]
   );
-
-  const flushDeferredCloudStateIfIdle = useCallback(() => {
-    if (
-      inFlightWritesRef.current === 0 &&
-      !hasPendingCloudBuffers() &&
-      deferredCloudStateRef.current
-    ) {
-      const latest = deferredCloudStateRef.current;
-      deferredCloudStateRef.current = null;
-      progressRef.current = latest;
-      setProgress(latest);
-    }
-  }, []);
-  const handleSyncFailure = useCallback((err: unknown) => {
-    const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
-    if (isQuotaExceededError(err)) {
-      console.warn('[Cloud Sync] Firestore quota reached:', err);
-      setSyncState('error');
-      setToastMessage('Sync thodi der ke liye ruka hai. Aapka data is device par safe hai.');
-    } else if (isTransientNetworkError(err)) {
-      setSyncState('offline');
-    } else if (
-      msg.includes('permission-denied') ||
-      msg.includes('missing or insufficient permissions')
-    ) {
-      console.warn('[Cloud Sync] Firestore permission denied; continuing in local mode:', err);
-      setSyncState('local');
-      setCloudSyncUnavailable(true);
-    } else {
-      // Keep active study session uninterrupted on unexpected transient sync glitches
-      console.warn('[Cloud Sync] Unexpected sync glitch; continuing in offline/local mode:', err);
-      setSyncState('offline');
-      setToastMessage('Cloud sync paused briefly. Your local answers are safe.');
-    }
-  }, []);
-
-  // Sync dark/light class on <html> and PWA status-bar theme-color
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) {
-      themeMeta.setAttribute('content', theme === 'dark' ? '#0A0A0B' : '#FAFAFA');
-    }
-    saveTheme(theme);
-  }, [theme]);
-
-  // Circular View Transitions API theme toggle anchored to the button click point
-  const handleToggleTheme = useCallback(
-    (e?: React.MouseEvent<HTMLButtonElement>) => {
-      const nextTheme: 'dark' | 'light' = theme === 'dark' ? 'light' : 'dark';
-      const prefersReduced =
-        typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const docWithTransition = document as Document & {
-        startViewTransition?: (cb: () => void) => {
-          ready?: Promise<unknown>;
-          finished?: Promise<unknown>;
-          updateCallbackDone?: Promise<unknown>;
-        };
-      };
-
-      if (
-        !prefersReduced &&
-        document.visibilityState === 'visible' &&
-        typeof docWithTransition.startViewTransition === 'function'
-      ) {
-        let x = window.innerWidth / 2;
-        let y = 28;
-        if (e) {
-          const rect = e.currentTarget.getBoundingClientRect();
-          x = e.clientX || rect.left + rect.width / 2;
-          y = e.clientY || rect.top + rect.height / 2;
-        }
-        document.documentElement.style.setProperty('--theme-reveal-x', `${x}px`);
-        document.documentElement.style.setProperty('--theme-reveal-y', `${y}px`);
-        try {
-          const transition = docWithTransition.startViewTransition(() => {
-            document.documentElement.classList.toggle('dark', nextTheme === 'dark');
-            setTheme(nextTheme);
-          });
-          // Safely silence expected browser aborts (e.g. viewport resize / mobile address bar shift)
-          transition?.ready?.catch(() => undefined);
-          transition?.finished?.catch(() => undefined);
-          transition?.updateCallbackDone?.catch(() => undefined);
-        } catch {
-          document.documentElement.classList.toggle('dark', nextTheme === 'dark');
-          setTheme(nextTheme);
-        }
-      } else {
-        setTheme(nextTheme);
-      }
-    },
-    [theme]
-  );
-
-  // Trigger non-blocking Daily Goal celebration banner once per calendar day
-  const triggerDailyGoalCelebrationIfFirst = useCallback(
-    (todayKey: string, prevAttempted: number, nextAttempted: number, goal: number) => {
-      if (prevAttempted >= goal || nextAttempted < goal) return;
-      try {
-        const storageKey = 'knowyourncert_goal_celebrated_date';
-        if (window.localStorage.getItem(storageKey) === todayKey) return;
-        window.localStorage.setItem(storageKey, todayKey);
-      } catch {
-        // ignore storage errors
-      }
-      setDailyGoalBanner({ goal });
-    },
-    []
-  );
-
-  // Auto-dismiss Daily Goal Hit banner cleanly after 4.5s
-  useEffect(() => {
-    if (!dailyGoalBanner) return;
-    const t = window.setTimeout(() => setDailyGoalBanner(null), 4500);
-    return () => window.clearTimeout(t);
-  }, [dailyGoalBanner]);
-
-  // Debounced local persistence so rapid option clicks / navigation never block the UI thread with synchronous JSON.stringify
-  const pendingLocalPersistRef = useRef<(() => void) | null>(null);
-  useEffect(() => {
-    if (!authReady) return;
-    const persistNow = () => {
-      if (!authUser) {
-        saveProgress(progressRef.current);
-      } else if (
-        syncState === 'local' ||
-        syncState === 'offline' ||
-        syncState === 'syncing' ||
-        syncState === 'error' ||
-        hasPendingCloudBuffers()
-      ) {
-        saveUserBackup(authUser.uid, progressRef.current);
-      }
-    };
-    pendingLocalPersistRef.current = persistNow;
-    const timer = window.setTimeout(() => {
-      pendingLocalPersistRef.current = null;
-      persistNow();
-    }, 450);
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [progress, authUser, authReady, syncState]);
-
-  useEffect(() => {
-    const flushPendingPersist = () => {
-      if (pendingLocalPersistRef.current) {
-        const fn = pendingLocalPersistRef.current;
-        pendingLocalPersistRef.current = null;
-        fn();
-      }
-    };
-    const onVisibilityChange = () => {
-      if (document.visibilityState === 'hidden') {
-        flushPendingPersist();
-      }
-    };
-    window.addEventListener('pagehide', flushPendingPersist);
-    window.addEventListener('beforeunload', flushPendingPersist);
-    document.addEventListener('visibilitychange', onVisibilityChange);
-    return () => {
-      flushPendingPersist();
-      window.removeEventListener('pagehide', flushPendingPersist);
-      window.removeEventListener('beforeunload', flushPendingPersist);
-      document.removeEventListener('visibilitychange', onVisibilityChange);
-    };
-  }, []);
 
   // Global Ctrl+K / Cmd+K shortcut to open NCERT Search
   useEffect(() => {
@@ -554,83 +411,6 @@ export default function App() {
     window.addEventListener('keydown', onGlobalKeyDown);
     return () => window.removeEventListener('keydown', onGlobalKeyDown);
   }, []);
-
-  // Android hardware back button & browser history back navigation handler
-  const prevHistoryDepthRef = useRef(0);
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const isModalOpen =
-      showAuthModal ||
-      showResetModal ||
-      mobileMenuOpen ||
-      showGlobalSearch ||
-      Boolean(reportingQuestion) ||
-      Boolean(editingQuestionTarget);
-    const depth = (activeView !== 'dashboard' ? 1 : 0) + (isModalOpen ? 1 : 0);
-    if (depth > prevHistoryDepthRef.current) {
-      window.history.pushState({ knowYourNcertGuard: true }, '');
-    }
-    prevHistoryDepthRef.current = depth;
-  }, [
-    activeView,
-    showAuthModal,
-    showResetModal,
-    mobileMenuOpen,
-    showGlobalSearch,
-    reportingQuestion,
-    editingQuestionTarget,
-  ]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const onPopState = () => {
-      if (editingQuestionTarget) {
-        setEditingQuestionTarget(null);
-        return;
-      }
-      if (reportingQuestion) {
-        setReportingQuestion(null);
-        return;
-      }
-      if (showGlobalSearch) {
-        setShowGlobalSearch(false);
-        return;
-      }
-      if (showAuthModal) {
-        setShowAuthModal(false);
-        return;
-      }
-      if (showResetModal) {
-        setShowResetModal(false);
-        return;
-      }
-      if (mobileMenuOpen) {
-        setMobileMenuOpen(false);
-        return;
-      }
-      if (activeView === 'practice') {
-        setActiveView(previousView);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      if (activeView !== 'dashboard') {
-        setActiveView('dashboard');
-        setPreviousView('dashboard');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, [
-    activeView,
-    previousView,
-    showAuthModal,
-    showResetModal,
-    mobileMenuOpen,
-    showGlobalSearch,
-    reportingQuestion,
-    editingQuestionTarget,
-  ]);
 
   // Clear pending debounced note timers & flush cloud buffers on page hide/unmount
   useEffect(() => {
@@ -657,144 +437,6 @@ export default function App() {
       void flushPendingCloudBuffers();
     };
   }, []);
-
-  // Auto-dismiss subtle toast message
-  useEffect(() => {
-    if (!toastMessage) return;
-    const t = window.setTimeout(() => setToastMessage(null), 3600);
-    return () => window.clearTimeout(t);
-  }, [toastMessage]);
-
-  // Retry cloud sync automatically when browser regains network connectivity or after a transient timeout
-  useEffect(() => {
-    const onOnline = () => {
-      autoRetryCountRef.current = 0;
-      if (authUser && !cloudSubscribedRef.current) {
-        setSyncRetryNonce((n) => n + 1);
-      }
-    };
-    window.addEventListener('online', onOnline);
-    return () => window.removeEventListener('online', onOnline);
-  }, [authUser]);
-
-  useEffect(() => {
-    if (!authUser || syncState !== 'offline' || cloudSubscribedRef.current) return;
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
-    const delays = [6000, 12000, 20000, 30000];
-    if (autoRetryCountRef.current >= delays.length) return;
-
-    const delayMs = delays[autoRetryCountRef.current];
-    const timer = window.setTimeout(() => {
-      autoRetryCountRef.current += 1;
-      setSyncRetryNonce((n) => n + 1);
-    }, delayMs);
-    return () => window.clearTimeout(timer);
-  }, [authUser, syncState, syncRetryNonce]);
-
-  // Firebase Auth listener
-  useEffect(() => {
-    const unsubAuth = onAuthStateChanged(auth, (user) => {
-      setAuthUser(user);
-      setAuthReady(true);
-
-      if (!user) {
-        clearProfileReadyCache();
-        cloudSubscribedRef.current = false;
-        deferredCloudStateRef.current = null;
-        inFlightWritesRef.current = 0;
-        setSyncState('local');
-        setCloudSyncUnavailable(false);
-        setCloudBannerDismissed(false);
-        const guestState = loadProgress();
-        progressRef.current = guestState;
-        setProgress(guestState);
-      } else if (!hasAnyProgress(progressRef.current)) {
-        const localUserBackup = loadUserBackup(user.uid);
-        if (hasAnyProgress(localUserBackup)) {
-          progressRef.current = localUserBackup;
-          setProgress(localUserBackup);
-        }
-      }
-    });
-
-    return () => unsubAuth();
-  }, []);
-
-  // Real-time Firestore Cross-Device Sync tied to signed-in user
-  useEffect(() => {
-    if (!authUser) return;
-    let unsubscribeCloud: (() => void) | null = null;
-    let cancelled = false;
-    cloudSubscribedRef.current = false;
-
-    const bootstrapSync = async () => {
-      setSyncState('connecting');
-
-      try {
-        await ensureProfileReady(authUser);
-        if (cancelled) return;
-        // Guarantee /userSignups/{uid} is registered even on returning Email/Password logins or after reconnect
-        void ensureUserSignupRegistered(authUser).catch((err) => {
-          console.error('Could not register user signup record:', err);
-        });
-
-        // Merge any pre-sign-in local guest progress or offline user backup seamlessly into the user's cloud account
-        const localGuest = loadProgress();
-        if (hasAnyProgress(localGuest)) {
-          setSyncState('syncing');
-          await mergeProgressToCloud(authUser, localGuest);
-          if (cancelled) return;
-          saveProgress(EMPTY_PROGRESS);
-          clearLegacyRevisionState();
-          setToastMessage('Local progress merged and synced to your account.');
-        }
-
-        const offlineUserBackup = loadUserBackup(authUser.uid);
-        if (hasAnyProgress(offlineUserBackup)) {
-          setSyncState('syncing');
-          await mergeProgressToCloud(authUser, offlineUserBackup);
-          if (cancelled) return;
-          clearUserBackup(authUser.uid);
-        }
-
-        // Subscribe live across all subcollections for instant cross-device updates
-        unsubscribeCloud = subscribeToUserProgress(
-          authUser.uid,
-          (cloudState) => {
-            if (cancelled) return;
-            cloudSubscribedRef.current = true;
-            // During rapid speed-drilling bursts, defer applying intermediate echoes until local writes settle
-            if (inFlightWritesRef.current > 0 || hasPendingCloudBuffers()) {
-              deferredCloudStateRef.current = cloudState;
-              return;
-            }
-            deferredCloudStateRef.current = null;
-            autoRetryCountRef.current = 0;
-            clearUserBackup(authUser.uid);
-            progressRef.current = cloudState;
-            setProgress(cloudState);
-            setSyncState('synced');
-            setCloudSyncUnavailable(false);
-          },
-          (err) => {
-            if (cancelled) return;
-            handleSyncFailure(err);
-          }
-        );
-      } catch (err) {
-        if (cancelled) return;
-        handleSyncFailure(err);
-      }
-    };
-
-    void bootstrapSync();
-
-    return () => {
-      cancelled = true;
-      cloudSubscribedRef.current = false;
-      if (unsubscribeCloud) unsubscribeCloud();
-    };
-  }, [authUser, syncRetryNonce, handleSyncFailure]);
 
   // Reconciles local & cloud student attempts/mistakes when a live override changes a question's answer key
   const reconcileAttemptsWithOverrides = useCallback(
@@ -858,93 +500,6 @@ export default function App() {
     [authUser]
   );
 
-  // Real-time Admin Question Reports, User Sign-Ups & AI API Usage Logs listeners (exclusively active for admin sahilmahmood109@gmail.com)
-  useEffect(() => {
-    if (!authUser || !isAdminUser(authUser)) {
-      setAdminReports([]);
-      setAdminUsers([]);
-      setAdminAiUsageLogs([]);
-      return;
-    }
-    if (!authUser.emailVerified) {
-      setAdminReports([]);
-      setAdminUsers([]);
-      setAdminAiUsageLogs([]);
-      void refreshAdminVerificationIfNeeded(authUser).then((verified) => {
-        if (verified && auth.currentUser) {
-          setAuthUser(auth.currentUser);
-          setSyncRetryNonce((n) => n + 1);
-        }
-      });
-      return;
-    }
-
-    void ensureAdminRecordInCloud(authUser).catch(() => undefined);
-
-    const unsubReports = subscribeToAdminQuestionReports(
-      authUser,
-      (list) => {
-        setAdminReports(list);
-      },
-      (err) => {
-        handleSyncFailure(err);
-      }
-    );
-
-    const unsubUsers = subscribeToAdminUserSignups(
-      authUser,
-      (list) => {
-        setAdminUsers(list);
-      },
-      (err) => {
-        handleSyncFailure(err);
-      }
-    );
-
-    const unsubAiLogs = subscribeToAdminAiUsageLogs(
-      authUser,
-      (list) => {
-        setAdminAiUsageLogs(list);
-      },
-      (err) => {
-        handleSyncFailure(err);
-      }
-    );
-
-    return () => {
-      unsubReports();
-      unsubUsers();
-      unsubAiLogs();
-    };
-  }, [authUser, authUser?.emailVerified, syncRetryNonce, handleSyncFailure]);
-
-  // Pull fresh /userSignups directly from Firestore whenever the verified admin opens Admin Users
-  useEffect(() => {
-    if (
-      activeView !== 'admin-users' ||
-      !authUser ||
-      !isAdminUser(authUser) ||
-      !authUser.emailVerified
-    ) {
-      return;
-    }
-    let cancelled = false;
-    void fetchAdminUserSignups(authUser)
-      .then((latest) => {
-        if (!cancelled) {
-          setAdminUsers(latest);
-        }
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          handleSyncFailure(err);
-        }
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [activeView, authUser, authUser?.emailVerified, handleSyncFailure]);
-
   // Real-time Question Overrides listener (syncs admin's live question corrections to ALL devices, including guest & signed-in students)
   useEffect(() => {
     const unsubOverrides = subscribeToQuestionOverrides(
@@ -983,238 +538,6 @@ export default function App() {
       unsubCustom();
     };
   }, [syncRetryNonce, handleSyncFailure]);
-
-  const runCloudWrite = useCallback(
-    async (task: (user: User) => Promise<void>) => {
-      if (!authUser || isFirestoreWriteQuotaExhausted()) return;
-      inFlightWritesRef.current += 1;
-      setSyncState('syncing');
-      try {
-        // Guarantee /users/{uid} exists on Firestore before any subcollection read/write
-        await ensureProfileReady(authUser);
-        await task(authUser);
-        if (inFlightWritesRef.current <= 1 && !hasPendingCloudBuffers()) {
-          setSyncState('synced');
-          setCloudSyncUnavailable(false);
-        }
-        if (!cloudSubscribedRef.current) {
-          setSyncRetryNonce((n) => n + 1);
-        }
-      } catch (err) {
-        handleSyncFailure(err);
-      } finally {
-        inFlightWritesRef.current = Math.max(0, inFlightWritesRef.current - 1);
-        flushDeferredCloudStateIfIdle();
-      }
-    },
-    [authUser, handleSyncFailure, flushDeferredCloudStateIfIdle]
-  );
-
-  const handleSignIn = async () => {
-    setAuthBusy(true);
-    try {
-      let signedInUser: User | null = null;
-      if (Capacitor.isNativePlatform()) {
-        if (!nativeSocialInitRef.current) {
-          await SocialLogin.initialize({
-            google: {
-              webClientId: firebaseOAuthClientId,
-              mode: 'online',
-              skipAuthOnlyAuthorizationAfterSignIn: true,
-            },
-          });
-          nativeSocialInitRef.current = true;
-        }
-        const res = await SocialLogin.login({
-          provider: 'google',
-          options: {
-            style: 'standard',
-          },
-        });
-        const idToken =
-          res.result.responseType === 'online' ? res.result.idToken : null;
-        if (!idToken) {
-          throw new Error('Missing Google ID token from native sign-in.');
-        }
-        const credential = GoogleAuthProvider.credential(idToken);
-        const cred = await signInWithCredential(auth, credential);
-        signedInUser = cred.user;
-      } else {
-        const cred = await signInWithPopup(auth, googleProvider);
-        signedInUser = cred.user;
-      }
-      if (signedInUser) {
-        await syncUserSignupDirectoryRecord(signedInUser, {
-          providerHint: 'google',
-        }).catch((err) => {
-          console.error('Google signup directory sync failed:', err);
-        });
-      }
-      setShowAuthModal(false);
-      setAuthFormError(null);
-      setToastMessage('Signed in — cloud sync is active.');
-    } catch (err) {
-      const code = String((err as { code?: string })?.code ?? '');
-      const message = String(err instanceof Error ? err.message : err).toLowerCase();
-      const wasCancelled =
-        code === 'auth/popup-closed-by-user' ||
-        code === 'auth/cancelled-popup-request' ||
-        code === 'USER_CANCELLED' ||
-        message.includes('cancel');
-      if (!wasCancelled) {
-        if (Capacitor.isNativePlatform()) {
-          setShowAuthModal(true);
-          setAuthFormError(
-            'Native Google Sign-In is restricted on Starter Tier projects. Sign in with your email & password below to sync across devices!'
-          );
-        } else {
-          setToastMessage('Sign-in could not be completed. Please allow popups and try again.');
-        }
-      }
-    } finally {
-      setAuthBusy(false);
-    }
-  };
-
-  const handleEmailAuth = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmedEmail = authEmail.trim();
-    const trimmedName = authName.trim();
-    if (!trimmedEmail || !authPassword) {
-      setAuthFormError('Please enter both your email and password.');
-      return;
-    }
-    if (authPassword.length < 6) {
-      setAuthFormError('Password must be at least 6 characters.');
-      return;
-    }
-    setAuthBusy(true);
-    setAuthFormError(null);
-    try {
-      if (authModalMode === 'signup') {
-        const cred = await createUserWithEmailAndPassword(auth, trimmedEmail, authPassword);
-        if (trimmedName) {
-          await updateProfile(cred.user, { displayName: trimmedName }).catch(() => undefined);
-          await cred.user.reload().catch(() => undefined);
-        }
-        if (typeof auth.authStateReady === 'function') {
-          await auth.authStateReady().catch(() => undefined);
-        }
-        const activeUser = auth.currentUser ?? cred.user;
-        await activeUser.getIdToken(true).catch(() => undefined);
-        setAuthUser(activeUser);
-
-        let registrationError: unknown = null;
-        await syncUserSignupDirectoryRecord(activeUser, {
-          providerHint: 'password',
-          displayNameOverride: trimmedName || undefined,
-        }).catch((err) => {
-          registrationError = err;
-          console.error('Email signup directory registration failed:', err);
-        });
-        await ensureUserProfile(activeUser, {
-          providerHint: 'password',
-          displayNameOverride: trimmedName || undefined,
-        }).catch((err) => {
-          console.error('Email signup profile sync failed:', err);
-        });
-
-        if (registrationError) {
-          handleSyncFailure(registrationError);
-        } else {
-          setToastMessage('Account created — cloud sync is active.');
-        }
-      } else {
-        const cred = await signInWithEmailAndPassword(auth, trimmedEmail, authPassword);
-        if (typeof auth.authStateReady === 'function') {
-          await auth.authStateReady().catch(() => undefined);
-        }
-        const activeUser = auth.currentUser ?? cred.user;
-        await activeUser.getIdToken(true).catch(() => undefined);
-        setAuthUser(activeUser);
-
-        let registrationError: unknown = null;
-        await syncUserSignupDirectoryRecord(activeUser, {
-          providerHint: 'password',
-        }).catch((err) => {
-          registrationError = err;
-          console.error('Email sign-in directory registration failed:', err);
-        });
-        await ensureUserProfile(activeUser, {
-          providerHint: 'password',
-        }).catch((err) => {
-          console.error('Email sign-in profile sync failed:', err);
-        });
-
-        if (registrationError) {
-          handleSyncFailure(registrationError);
-        } else {
-          setToastMessage('Signed in — cloud sync is active.');
-        }
-      }
-      setShowAuthModal(false);
-      setAuthPassword('');
-      setAuthName('');
-    } catch (err) {
-      const code = String((err as { code?: string })?.code ?? '');
-      if (code === 'auth/email-already-in-use') {
-        setAuthFormError('This email already has an account. Switch to "Sign in" below.');
-      } else if (
-        code === 'auth/invalid-credential' ||
-        code === 'auth/wrong-password' ||
-        code === 'auth/user-not-found'
-      ) {
-        setAuthFormError('Incorrect email or password (or tap "Create account" if new).');
-      } else if (code === 'auth/operation-not-allowed') {
-        setAuthFormError(
-          'Please enable Email/Password in Firebase Console → Authentication → Sign-in method → Add new provider → Email/Password.'
-        );
-      } else if (code === 'auth/invalid-email') {
-        setAuthFormError('Please enter a valid email address.');
-      } else {
-        setAuthFormError(err instanceof Error ? err.message : 'Could not sign in right now.');
-      }
-    } finally {
-      setAuthBusy(false);
-    }
-  };
-
-  const handlePasswordReset = async () => {
-    const trimmedEmail = authEmail.trim();
-    if (!trimmedEmail) {
-      setAuthFormError('Enter your email address above first, then tap "Forgot password?".');
-      return;
-    }
-    setAuthBusy(true);
-    setAuthFormError(null);
-    try {
-      await sendPasswordResetEmail(auth, trimmedEmail);
-      setToastMessage(`Password reset link sent to ${trimmedEmail}.`);
-    } catch {
-      setAuthFormError('Could not send reset email. Check the email address and try again.');
-    } finally {
-      setAuthBusy(false);
-    }
-  };
-
-  const handleSignOut = async () => {
-    setAuthBusy(true);
-    try {
-      await Promise.all([
-        flushPendingCloudBuffers(),
-        waitForPendingSignupRegistrations(),
-      ]);
-      await signOut(auth);
-      if (Capacitor.isNativePlatform()) {
-        await SocialLogin.logout({ provider: 'google' }).catch(() => undefined);
-      }
-      setToastMessage('Signed out. Practicing in local mode.');
-    } catch {
-      setToastMessage('Could not sign out right now.');
-    } finally {
-      setAuthBusy(false);
-    }
-  };
 
   const activeMistakeCount = useMemo(
     () =>
@@ -1268,20 +591,33 @@ export default function App() {
     [progress.attempts]
   );
 
-  const navigateTo = useCallback((view: Exclude<AppView, 'practice'>) => {
-    if (view === 'organic-lab') {
-      startOrganicLabIntroMusic();
-      setOrganicLabIntroNonce((n) => n + 1);
-    }
-    setActiveView(view);
-    setPreviousView(view);
-    setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+  const navigateTo = useCallback(
+    (view: Exclude<AppView, 'practice'>) => {
+      if (view === 'organic-lab') {
+        startOrganicLabIntroMusic();
+        setOrganicLabIntroNonce((n) => n + 1);
+      }
+      setPreviousView(view);
+      setMobileMenuOpen(false);
+      navigate(VIEW_PATHS[view]);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    },
+    [navigate]
+  );
 
   const handleExitPractice = useCallback(() => {
     navigateTo(previousView);
   }, [navigateTo, previousView]);
+
+  const handlePracticeBoundaryError = useCallback(() => {
+    const latest = progressRef.current;
+    if (!authUser) {
+      saveProgress(latest);
+    } else {
+      saveUserBackup(authUser.uid, latest);
+    }
+    void flushPendingCloudBuffers();
+  }, [authUser, progressRef]);
 
   const handleReportPracticeQuestion = useCallback((q: Question) => {
     setReportingQuestion(q);
@@ -1338,11 +674,11 @@ export default function App() {
           : options?.resumeQuestionId,
         exactQuestionJump: Boolean(options?.exactQuestionJump),
       });
-      setActiveView('practice');
+      navigate('/practice');
       setMobileMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'auto' });
     },
-    [activeView, resumeScopeKey]
+    [activeView, navigate, resumeScopeKey]
   );
 
   const handleVisitQuestion = useCallback(
@@ -1412,11 +748,11 @@ export default function App() {
           mistakeStatusScope: scope,
         });
       }
-      setActiveView('practice');
+      navigate('/practice');
       setMobileMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [activeView]
+    [activeView, navigate]
   );
 
   const startBookmarkDrill = useCallback(
@@ -1442,11 +778,11 @@ export default function App() {
           initialSection: 'all',
         });
       }
-      setActiveView('practice');
+      navigate('/practice');
       setMobileMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [activeView]
+    [activeView, navigate]
   );
 
   const startNotesDrill = useCallback(
@@ -1463,11 +799,11 @@ export default function App() {
         mode: 'study',
         initialSection: 'all',
       });
-      setActiveView('practice');
+      navigate('/practice');
       setMobileMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [activeView]
+    [activeView, navigate]
   );
 
   const startCustomMock = useCallback(
@@ -1485,11 +821,11 @@ export default function App() {
         mode: payload.mode,
         initialSection: 'all',
       });
-      setActiveView('practice');
+      navigate('/practice');
       setMobileMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [activeView]
+    [activeView, navigate]
   );
 
   const startDailyChallenge = useCallback(() => {
@@ -1506,10 +842,10 @@ export default function App() {
       mode: 'study',
       initialSection: 'all',
     });
-    setActiveView('practice');
+    navigate('/practice');
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activeView]);
+  }, [activeView, navigate]);
 
   const handleUpdateDailyGoal = useCallback(
     (goal: number) => {
@@ -2195,29 +1531,6 @@ export default function App() {
     [authUser]
   );
 
-  const handleRefreshAdminAiUsageLogs = useCallback(async () => {
-    const activeUser = auth.currentUser ?? authUser;
-    if (!activeUser || !isAdminUser(activeUser) || !activeUser.emailVerified) return;
-    try {
-      const latest = await fetchAdminAiUsageLogs(activeUser);
-      setAdminAiUsageLogs(latest);
-    } catch (err) {
-      handleSyncFailure(err);
-    }
-  }, [authUser, handleSyncFailure]);
-
-  const handleDeleteAdminAiUsageLog = useCallback(
-    async (logId: string) => {
-      try {
-        await deleteAiUsageLogByAdmin(logId);
-        setToastMessage('API usage log deleted.');
-      } catch (err) {
-        handleSyncFailure(err);
-      }
-    },
-    [handleSyncFailure]
-  );
-
   const handleExportProgress = () => {
     const blob = new Blob([JSON.stringify(progress, null, 2)], {
       type: 'application/json',
@@ -2336,12 +1649,6 @@ export default function App() {
     [overrideVersion]
   );
 
-  const isAdmin = isAdminUser(authUser);
-  const pendingAdminReportCount = useMemo(
-    () => adminReports.filter((r) => r.status === 'pending').length,
-    [adminReports]
-  );
-
   const handleSubmitQuestionReport = useCallback(
     async (input: SubmitQuestionReportInput) => {
       if (!authUser) {
@@ -2353,71 +1660,6 @@ export default function App() {
     },
     [authUser]
   );
-
-  const handleUpdateReportStatus = useCallback(
-    async (reportId: string, status: QuestionReportStatus) => {
-      try {
-        await updateQuestionReportByAdmin(reportId, { status });
-        setToastMessage(`Report marked as ${status}.`);
-      } catch (err) {
-        handleSyncFailure(err);
-      }
-    },
-    [handleSyncFailure]
-  );
-
-  const handleUpdateReportAdminNote = useCallback(
-    async (reportId: string, adminNote: string) => {
-      try {
-        await updateQuestionReportByAdmin(reportId, { adminNote });
-      } catch (err) {
-        handleSyncFailure(err);
-      }
-    },
-    [handleSyncFailure]
-  );
-
-  const handleDeleteReport = useCallback(
-    async (reportId: string) => {
-      try {
-        await deleteQuestionReportByAdmin(reportId);
-        setToastMessage('Question report deleted.');
-      } catch (err) {
-        handleSyncFailure(err);
-      }
-    },
-    [handleSyncFailure]
-  );
-
-  const handleRefreshAuthUser = useCallback(async () => {
-    if (!auth.currentUser) return;
-    await auth.currentUser.reload();
-    await auth.currentUser.getIdToken(true);
-    setAuthUser(auth.currentUser);
-    setSyncRetryNonce((n) => n + 1);
-    if (auth.currentUser.emailVerified) {
-      setToastMessage('Admin email verified! Loading admin directory...');
-    } else {
-      setToastMessage('Email not verified yet. Please click the link in your inbox first.');
-    }
-  }, []);
-
-  const handleRefreshAdminUsers = useCallback(async () => {
-    const activeUser = auth.currentUser ?? authUser;
-    if (!activeUser || !isAdminUser(activeUser)) return;
-    if (!activeUser.emailVerified) {
-      await handleRefreshAuthUser();
-      return;
-    }
-    try {
-      const latest = await fetchAdminUserSignups(activeUser);
-      setAdminUsers(latest);
-      setSyncRetryNonce((n) => n + 1);
-      setToastMessage(`Synced ${latest.length} registered user(s) from Firestore.`);
-    } catch (err) {
-      handleSyncFailure(err);
-    }
-  }, [authUser, handleRefreshAuthUser, handleSyncFailure]);
 
   const handleSaveCustomQuestion = useCallback(
     async (input: SaveCustomQuestionInput): Promise<CustomQuestionRecord> => {
@@ -2576,170 +1818,19 @@ export default function App() {
     [authUser, handleSaveQuestionOverride]
   );
 
-  const navGroups: {
-    groupLabel: string;
-    items: {
-      id: Exclude<AppView, 'practice'>;
-      label: string;
-      icon: React.ReactNode;
-      count?: number;
-    }[];
-  }[] = [
-    {
-      groupLabel: 'Study',
-      items: [
-        {
-          id: 'dashboard',
-          label: 'Dashboard',
-          icon: <LayoutDashboard className="w-4 h-4" />,
-        },
-        {
-          id: 'chapters',
-          label: 'Chapters',
-          icon: <BookOpen className="w-4 h-4" />,
-          count: CHAPTERS.length,
-        },
-        {
-          id: 'study-path',
-          label: 'Study Path',
-          icon: <Trophy className="w-4 h-4 text-amber-500" />,
-        },
-        {
-          id: 'pyq',
-          label: 'NEET PYQs',
-          icon: <FileCheck2 className="w-4 h-4" />,
-          count: totalPyqCount,
-        },
-        {
-          id: 'builder',
-          label: 'Mock Builder',
-          icon: <SlidersHorizontal className="w-4 h-4" />,
-        },
-      ],
-    },
-    {
-      groupLabel: 'Revise',
-      items: [
-        {
-          id: 'organic-lab',
-          label: 'Organic Lab',
-          icon: <FlaskConical className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
-          count: 328,
-        },
-        {
-          id: 'linewise',
-          label: 'NCERT LineWise',
-          icon: <BookOpenText className="w-4 h-4" />,
-        },
-        {
-          id: 'revision',
-          label: 'Flashcards',
-          icon: <Layers className="w-4 h-4" />,
-          count: CURATED_NCERT_FLASHCARDS.length,
-        },
-        {
-          id: 'mistakes',
-          label: 'Mistake Notebook',
-          icon: <NotebookPen className="w-4 h-4" />,
-          count: activeMistakeCount > 0 ? activeMistakeCount : undefined,
-        },
-      ],
-    },
-    {
-      groupLabel: 'Notes & AI',
-      items: [
-        {
-          id: 'notes',
-          label: 'Short Notes',
-          icon: <FileText className="w-4 h-4" />,
-        },
-        {
-          id: 'ai-notes',
-          label: 'AI Mistake Notes',
-          icon: <Sparkles className="w-4 h-4" />,
-          count: unanalyzedMistakeCount > 0 ? unanalyzedMistakeCount : undefined,
-        },
-        {
-          id: 'my-notes',
-          label: 'My Notes',
-          icon: (
-            <StickyNote
-              className={`w-4 h-4 ${
-                notedQuestionCount > 0 ? 'text-emerald-600 dark:text-[#39FF14]' : ''
-              }`}
-            />
-          ),
-          count: notedQuestionCount > 0 ? notedQuestionCount : undefined,
-        },
-        {
-          id: 'bookmarks',
-          label: 'Bookmarks',
-          icon: <Bookmark className="w-4 h-4" />,
-          count: progress.bookmarks.length > 0 ? progress.bookmarks.length : undefined,
-        },
-      ],
-    },
-    {
-      groupLabel: 'Insights',
-      items: [
-        {
-          id: 'analysis',
-          label: 'Performance Analysis',
-          icon: <BarChart3 className="w-4 h-4" />,
-        },
-      ],
-    },
-    ...(isAdmin
-      ? [
-          {
-            groupLabel: 'Admin',
-            items: [
-              {
-                id: 'admin-add-questions' as const,
-                label: 'Add Questions',
-                icon: <PlusCircle className="w-4 h-4 text-emerald-500" />,
-                count: customQuestions.length > 0 ? customQuestions.length : undefined,
-              },
-              {
-                id: 'admin-users' as const,
-                label: 'Registered Users',
-                icon: <Users className="w-4 h-4 text-emerald-500" />,
-                count: adminUsers.length > 0 ? adminUsers.length : undefined,
-              },
-              {
-                id: 'admin-reports' as const,
-                label: 'Question Reports',
-                icon: <ShieldCheck className="w-4 h-4 text-emerald-500" />,
-                count:
-                  pendingAdminReportCount > 0
-                    ? pendingAdminReportCount
-                    : adminReports.length > 0
-                    ? adminReports.length
-                    : undefined,
-              },
-              {
-                id: 'admin-api' as const,
-                label: 'Gemini API Limits',
-                icon: <Gauge className="w-4 h-4 text-emerald-500" />,
-                count: adminAiUsageLogs.length > 0 ? adminAiUsageLogs.length : undefined,
-              },
-            ],
-          },
-        ]
-      : []),
-  ];
-
-  const mobileBottomTabs: {
-    id: Exclude<AppView, 'practice'>;
-    label: string;
-    icon: React.ReactNode;
-  }[] = [
-    { id: 'dashboard', label: 'Home', icon: <LayoutDashboard className="w-4 h-4" /> },
-    { id: 'chapters', label: 'Chapters', icon: <BookOpen className="w-4 h-4" /> },
-    { id: 'linewise', label: 'LineWise', icon: <BookOpenText className="w-4 h-4" /> },
-    { id: 'pyq', label: 'PYQs', icon: <FileCheck2 className="w-4 h-4" /> },
-    { id: 'analysis', label: 'Analysis', icon: <BarChart3 className="w-4 h-4" /> },
-  ];
+  const navGroups = getNavGroups({
+    isAdmin,
+    totalPyqCount,
+    activeMistakeCount,
+    unanalyzedMistakeCount,
+    notedQuestionCount,
+    bookmarksCount: progress.bookmarks.length,
+    customQuestionsCount: customQuestions.length,
+    adminUsersCount: adminUsers.length,
+    pendingAdminReportCount,
+    adminReportsCount: adminReports.length,
+    adminAiUsageLogsCount: adminAiUsageLogs.length,
+  });
 
   const shareCardMetrics = useMemo(() => {
     const attemptList = Object.values(progress.attempts);
@@ -3248,303 +2339,420 @@ export default function App() {
               transition={{ duration: 0.12, ease: MOTION_EASE }}
             >
               <Suspense fallback={<ViewLoadingSkeleton />}>
-              {activeView === 'dashboard' && (
-                <DashboardView
-                  progress={progress}
-                  resumeCursors={resumeCursors}
-                  isAdmin={isAdmin}
-                  authUser={authUser}
-                  neetProfile={neetProfile}
-                  onStartChapter={startChapterPractice}
-                  onStartMistakeDrill={(customQs) =>
-                    customQs && customQs.length > 0
-                      ? startMistakeDrill(undefined, 'active', customQs)
-                      : startMistakeDrill()
-                  }
-                  onStartDailyChallenge={startDailyChallenge}
-                  onOpenGoalSetup={() => setShowOnboardingModal(true)}
-                  onSelectTargetYear={(yr) => {
-                    const next = {
-                      ...neetProfile,
-                      targetYear: yr,
-                      completed: true,
-                      updatedAtIso: new Date().toISOString(),
-                    };
-                    setNeetProfile(next);
-                    saveNeetGoalProfile(next);
-                  }}
-                  onOpenGlobalSearch={() => setShowGlobalSearch(true)}
-                  onOpenChaptersWithSubject={(subj) => {
-                    setChaptersInitialSubject(subj);
-                    navigateTo('chapters');
-                  }}
-                  onOpenShareCard={() => setShowShareCardModal(true)}
-                  onOpenView={navigateTo}
-                  onOpenRevisionHub={(tab) => {
-                    setRevisionTab(tab);
-                    navigateTo('revision');
-                  }}
-                  onRecordAttempt={handleRecordAttempt}
-                  onUpdateDailyGoal={handleUpdateDailyGoal}
-                  onNotify={(msg) => setToastMessage(msg)}
-                />
-              )}
-
-              {activeView === 'analysis' && (
-                <AnalysisView
-                  progress={progress}
-                  onStartChapter={startChapterPractice}
-                  onStartMistakeDrill={() => startMistakeDrill()}
-                  onUpdateDailyGoal={handleUpdateDailyGoal}
-                />
-              )}
-
-              {activeView === 'chapters' && (
-                <ChaptersView
-                  progress={progress}
-                  resumeCursors={resumeCursors}
-                  initialSubject={chaptersInitialSubject}
-                  onClearInitialSubject={() => setChaptersInitialSubject(undefined)}
-                  onStartChapter={startChapterPractice}
-                />
-              )}
-
-              {activeView === 'study-path' && (
-                <StudyPathView
-                  progress={progress}
-                  onRecordAttempt={handleRecordAttempt}
-                  onToggleBookmark={handleToggleBookmark}
-                  onSaveSession={handleSaveSession}
-                  onNotify={(msg) => setToastMessage(msg)}
-                />
-              )}
-
-              {activeView === 'linewise' && (
-                <LineWiseView
-                  authUser={authUser}
-                  isAdmin={isAdmin}
-                  onNotify={(msg) => setToastMessage(msg)}
-                  onRecordApiUsage={(u) =>
-                    handleRecordAiApiUsage({
-                      id: u.requestId,
-                      model: u.model,
-                      subjectScope: 'all',
-                      mistakesCount: 0,
-                      promptTokens: u.promptTokens,
-                      outputTokens: u.outputTokens,
-                      totalTokens: u.totalTokens,
-                      latencyMs: u.latencyMs,
-                      status: u.status,
-                      httpStatus: u.httpStatus,
-                      pacificDateKey: u.pacificDateKey,
-                    })
-                  }
-                />
-              )}
-
-              {activeView === 'organic-lab' && (
-                <OrganicLabView
-                  introTriggerNonce={organicLabIntroNonce}
-                  onNotify={(msg) => setToastMessage(msg)}
-                />
-              )}
-
-              {activeView === 'notes' && (
-                <ShortNotesView
-                  isAdmin={isAdmin}
-                  authUser={authUser}
-                  initialSearchQuery={shortNotesInitialQuery}
-                  onClearInitialSearchQuery={() => setShortNotesInitialQuery('')}
-                  onStartChapter={startChapterPractice}
-                  onNotify={(msg) => setToastMessage(msg)}
-                />
-              )}
-
-              {activeView === 'revision' && (
-                <RevisionHubView
-                  progress={progress}
-                  initialTab={revisionTab}
-                  initialCardId={revisionInitialCardId}
-                  onClearInitialCardId={() => setRevisionInitialCardId(null)}
-                  onStartChapter={startChapterPractice}
-                  onRecordAttempt={handleRecordAttempt}
-                  onUpdateFlashcardStatus={handleUpdateFlashcardStatus}
-                  onRecordBlitzFinish={handleRecordBlitzFinish}
-                  onNotify={(msg) => setToastMessage(msg)}
-                />
-              )}
-
-              {activeView === 'pyq' && (
-                <PyqView
-                  progress={progress}
-                  resumeCursors={resumeCursors}
-                  onStartChapter={startChapterPractice}
-                  onStartCustomMock={startCustomMock}
-                />
-              )}
-
-              {activeView === 'builder' && (
-                <MockTestBuilderView
-                  progress={progress}
-                  onStartCustomMock={startCustomMock}
-                />
-              )}
-
-              {activeView === 'mistakes' && (
-                <MistakeNotebookView
-                  progress={progress}
-                  overrideVersion={overrideVersion}
-                  onStartMistakeDrill={startMistakeDrill}
-                  onUpdateMistakeStatus={handleUpdateMistakeStatus}
-                  onRemoveMistake={handleRemoveMistake}
-                  onToggleBookmark={handleToggleBookmark}
-                  onUpdateNote={handleUpdateNote}
-                  onUpdateWhiteboard={handleUpdateWhiteboard}
-                  onBrowseChapters={() => navigateTo('chapters')}
-                  onReportQuestion={(q) => setReportingQuestion(q)}
-                  onAdminEditQuestion={
-                    isAdmin
-                      ? (q) => setEditingQuestionTarget({ question: q })
-                      : undefined
-                  }
-                />
-              )}
-
-              {activeView === 'ai-notes' && (
-                <AiMistakeAnalysisView
-                  progress={progress}
-                  overrideVersion={overrideVersion}
-                  onSaveGeneratedNote={handleSaveAiMistakeNote}
-                  onMarkNoteAction={handleMarkAiMistakeNoteAction}
-                  onDeleteNote={handleDeleteAiMistakeNote}
-                  onRecordApiUsage={handleRecordAiApiUsage}
-                  onBrowseChapters={() => navigateTo('chapters')}
-                  onNotify={(msg) => setToastMessage(msg)}
-                />
-              )}
-
-              {activeView === 'my-notes' && (
-                <MyNotesView
-                  progress={progress}
-                  overrideVersion={overrideVersion}
-                  onStartNotesDrill={startNotesDrill}
-                  onToggleBookmark={handleToggleBookmark}
-                  onToggleMistake={handleToggleMistake}
-                  onUpdateNote={handleUpdateNote}
-                  onUpdateWhiteboard={handleUpdateWhiteboard}
-                  onBrowseChapters={() => navigateTo('chapters')}
-                  onReportQuestion={(q) => setReportingQuestion(q)}
-                  onAdminEditQuestion={
-                    isAdmin
-                      ? (q) => setEditingQuestionTarget({ question: q })
-                      : undefined
-                  }
-                />
-              )}
-
-              {activeView === 'bookmarks' && (
-                <BookmarksView
-                  progress={progress}
-                  overrideVersion={overrideVersion}
-                  onStartBookmarkDrill={startBookmarkDrill}
-                  onToggleBookmark={handleToggleBookmark}
-                  onToggleMistake={handleToggleMistake}
-                  onUpdateNote={handleUpdateNote}
-                  onUpdateWhiteboard={handleUpdateWhiteboard}
-                  onBrowseChapters={() => navigateTo('chapters')}
-                  onReportQuestion={(q) => setReportingQuestion(q)}
-                  onAdminEditQuestion={
-                    isAdmin
-                      ? (q) => setEditingQuestionTarget({ question: q })
-                      : undefined
-                  }
-                />
-              )}
-
-              {activeView === 'admin-add-questions' && (
-                <AdminAddQuestionsView
-                  authUser={authUser}
-                  customQuestions={customQuestions}
-                  overrideVersion={overrideVersion}
-                  onSaveCustomQuestion={handleSaveCustomQuestion}
-                  onDeleteCustomQuestion={handleDeleteCustomQuestion}
-                  onOpenQuestionInPractice={(chId, sec, qId) =>
-                    startChapterPractice(chId, 'study', sec, {
-                      resumeQuestionId: qId,
-                      exactQuestionJump: true,
-                    })
-                  }
-                  onRefreshAuthUser={handleRefreshAuthUser}
-                  onNotify={(msg) => setToastMessage(msg)}
-                />
-              )}
-
-              {activeView === 'admin-users' && (
-                <AdminUsersView
-                  authUser={authUser}
-                  users={adminUsers}
-                  reports={adminReports}
-                  onRefreshUsers={handleRefreshAdminUsers}
-                  onRefreshAuthUser={handleRefreshAuthUser}
-                  onNotify={(msg) => setToastMessage(msg)}
-                />
-              )}
-
-              {activeView === 'admin-reports' && (
-                <AdminReportsView
-                  authUser={authUser}
-                  reports={adminReports}
-                  overrideVersion={overrideVersion}
-                  onUpdateStatus={handleUpdateReportStatus}
-                  onUpdateAdminNote={handleUpdateReportAdminNote}
-                  onDeleteReport={handleDeleteReport}
-                  onEditQuestion={(q, rep) =>
-                    setEditingQuestionTarget({ question: q, report: rep })
-                  }
-                  onQuickApplySuggestedOption={handleQuickApplySuggestedOption}
-                  onOpenQuestionInPractice={(chId, sec, qId) =>
-                    startChapterPractice(chId, 'study', sec, {
-                      resumeQuestionId: qId,
-                      exactQuestionJump: true,
-                    })
-                  }
-                  onRefreshAuthUser={handleRefreshAuthUser}
-                  onNotify={(msg) => setToastMessage(msg)}
-                />
-              )}
-
-              {activeView === 'admin-api' && (
-                <AdminApiUsageView
-                  authUser={authUser}
-                  usageLogs={adminAiUsageLogs}
-                  onRefreshLogs={handleRefreshAdminAiUsageLogs}
-                  onDeleteLog={handleDeleteAdminAiUsageLog}
-                  onRefreshAuthUser={handleRefreshAuthUser}
-                  onNotify={(msg) => setToastMessage(msg)}
-                />
-              )}
-
-              {activeView === 'practice' && sessionConfig && (
-                <PracticeSessionView
-                  key={sessionConfig.id}
-                  config={sessionConfig}
-                  progress={progress}
-                  resumeScopeKey={resumeScopeKey}
-                  overrideVersion={overrideVersion}
-                  onExit={handleExitPractice}
-                  onRecordAttempt={handleRecordAttempt}
-                  onRecordBatchAttempts={handleRecordBatchAttempts}
-                  onVisitQuestion={handleVisitQuestion}
-                  onToggleBookmark={handleToggleBookmark}
-                  onToggleMistake={handleToggleMistake}
-                  onUpdateNote={handleUpdateNote}
-                  onUpdateWhiteboard={handleUpdateWhiteboard}
-                  onSaveSession={handleSaveSession}
-                  onReportQuestion={handleReportPracticeQuestion}
-                  onAdminEditQuestion={isAdmin ? handleAdminEditPracticeQuestion : undefined}
-                  onRecordApiUsage={handleRecordAiApiUsage}
-                  onSwitchMode={handleSwitchPracticeMode}
-                />
+              {legacyViewRedirect ? (
+                <Navigate to={legacyViewRedirect} replace />
+              ) : (
+                <Routes>
+                  <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                  <Route
+                    path="/dashboard"
+                    element={
+                      <ViewErrorBoundary viewName="Dashboard" resetKey={location.pathname}>
+                        <DashboardView
+                          progress={progress}
+                        resumeCursors={resumeCursors}
+                        isAdmin={isAdmin}
+                        authUser={authUser}
+                        neetProfile={neetProfile}
+                        onStartChapter={startChapterPractice}
+                        onStartMistakeDrill={(customQs) =>
+                          customQs && customQs.length > 0
+                            ? startMistakeDrill(undefined, 'active', customQs)
+                            : startMistakeDrill()
+                        }
+                        onStartDailyChallenge={startDailyChallenge}
+                        onOpenGoalSetup={() => setShowOnboardingModal(true)}
+                        onSelectTargetYear={(yr) => {
+                          const next = {
+                            ...neetProfile,
+                            targetYear: yr,
+                            completed: true,
+                            updatedAtIso: new Date().toISOString(),
+                          };
+                          setNeetProfile(next);
+                          saveNeetGoalProfile(next);
+                        }}
+                        onOpenGlobalSearch={() => setShowGlobalSearch(true)}
+                        onOpenChaptersWithSubject={(subj) => {
+                          setChaptersInitialSubject(subj);
+                          navigateTo('chapters');
+                        }}
+                        onOpenShareCard={() => setShowShareCardModal(true)}
+                        onOpenView={navigateTo}
+                        onOpenRevisionHub={(tab) => {
+                          setRevisionTab(tab);
+                          navigateTo('revision');
+                        }}
+                        onRecordAttempt={handleRecordAttempt}
+                        onUpdateDailyGoal={handleUpdateDailyGoal}
+                        onNotify={(msg) => setToastMessage(msg)}
+                      />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/analysis"
+                    element={
+                      <ViewErrorBoundary viewName="Analysis" resetKey={location.pathname}>
+                        <AnalysisView
+                          progress={progress}
+                          onStartChapter={startChapterPractice}
+                          onStartMistakeDrill={() => startMistakeDrill()}
+                          onUpdateDailyGoal={handleUpdateDailyGoal}
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/chapters"
+                    element={
+                      <ViewErrorBoundary viewName="Chapters" resetKey={location.pathname}>
+                        <ChaptersView
+                          progress={progress}
+                          resumeCursors={resumeCursors}
+                          initialSubject={chaptersInitialSubject}
+                          onClearInitialSubject={() => setChaptersInitialSubject(undefined)}
+                          onStartChapter={startChapterPractice}
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/study-path"
+                    element={
+                      <ViewErrorBoundary viewName="Study Path" resetKey={location.pathname}>
+                        <StudyPathView
+                          progress={progress}
+                          onRecordAttempt={handleRecordAttempt}
+                          onToggleBookmark={handleToggleBookmark}
+                          onSaveSession={handleSaveSession}
+                          onNotify={(msg) => setToastMessage(msg)}
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/linewise"
+                    element={
+                      <ViewErrorBoundary viewName="LineWise" resetKey={location.pathname}>
+                        <LineWiseView
+                          authUser={authUser}
+                          isAdmin={isAdmin}
+                          onNotify={(msg) => setToastMessage(msg)}
+                          onRecordApiUsage={(u) =>
+                            handleRecordAiApiUsage({
+                              id: u.requestId,
+                              model: u.model,
+                              subjectScope: 'all',
+                              mistakesCount: 0,
+                              promptTokens: u.promptTokens,
+                              outputTokens: u.outputTokens,
+                              totalTokens: u.totalTokens,
+                              latencyMs: u.latencyMs,
+                              status: u.status,
+                              httpStatus: u.httpStatus,
+                              pacificDateKey: u.pacificDateKey,
+                            })
+                          }
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/organic-lab"
+                    element={
+                      <ViewErrorBoundary viewName="Organic Lab" resetKey={location.pathname}>
+                        <OrganicLabView
+                          introTriggerNonce={organicLabIntroNonce}
+                          onNotify={(msg) => setToastMessage(msg)}
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/notes"
+                    element={
+                      <ViewErrorBoundary viewName="Short Notes" resetKey={location.pathname}>
+                        <ShortNotesView
+                          isAdmin={isAdmin}
+                          authUser={authUser}
+                          initialSearchQuery={shortNotesInitialQuery}
+                          onClearInitialSearchQuery={() => setShortNotesInitialQuery('')}
+                          onStartChapter={startChapterPractice}
+                          onNotify={(msg) => setToastMessage(msg)}
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/revision"
+                    element={
+                      <ViewErrorBoundary viewName="Revision Hub" resetKey={location.pathname}>
+                        <RevisionHubView
+                          progress={progress}
+                          initialTab={revisionTab}
+                          initialCardId={revisionInitialCardId}
+                          onClearInitialCardId={() => setRevisionInitialCardId(null)}
+                          onStartChapter={startChapterPractice}
+                          onRecordAttempt={handleRecordAttempt}
+                          onUpdateFlashcardStatus={handleUpdateFlashcardStatus}
+                          onRecordBlitzFinish={handleRecordBlitzFinish}
+                          onNotify={(msg) => setToastMessage(msg)}
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/pyq"
+                    element={
+                      <ViewErrorBoundary viewName="PYQ" resetKey={location.pathname}>
+                        <PyqView
+                          progress={progress}
+                          resumeCursors={resumeCursors}
+                          onStartChapter={startChapterPractice}
+                          onStartCustomMock={startCustomMock}
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/builder"
+                    element={
+                      <ViewErrorBoundary viewName="Mock Test Builder" resetKey={location.pathname}>
+                        <MockTestBuilderView
+                          progress={progress}
+                          onStartCustomMock={startCustomMock}
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/mistakes"
+                    element={
+                      <ViewErrorBoundary viewName="Mistake Notebook" resetKey={location.pathname}>
+                        <MistakeNotebookView
+                          progress={progress}
+                          overrideVersion={overrideVersion}
+                          onStartMistakeDrill={startMistakeDrill}
+                          onUpdateMistakeStatus={handleUpdateMistakeStatus}
+                          onRemoveMistake={handleRemoveMistake}
+                          onToggleBookmark={handleToggleBookmark}
+                          onUpdateNote={handleUpdateNote}
+                          onUpdateWhiteboard={handleUpdateWhiteboard}
+                          onBrowseChapters={() => navigateTo('chapters')}
+                          onReportQuestion={(q) => setReportingQuestion(q)}
+                          onAdminEditQuestion={
+                            isAdmin
+                              ? (q) => setEditingQuestionTarget({ question: q })
+                              : undefined
+                          }
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/ai-notes"
+                    element={
+                      <ViewErrorBoundary viewName="AI Mistake Analysis" resetKey={location.pathname}>
+                        <AiMistakeAnalysisView
+                          progress={progress}
+                          overrideVersion={overrideVersion}
+                          onSaveGeneratedNote={handleSaveAiMistakeNote}
+                          onMarkNoteAction={handleMarkAiMistakeNoteAction}
+                          onDeleteNote={handleDeleteAiMistakeNote}
+                          onRecordApiUsage={handleRecordAiApiUsage}
+                          onBrowseChapters={() => navigateTo('chapters')}
+                          onNotify={(msg) => setToastMessage(msg)}
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/my-notes"
+                    element={
+                      <ViewErrorBoundary viewName="My Notes" resetKey={location.pathname}>
+                        <MyNotesView
+                          progress={progress}
+                          overrideVersion={overrideVersion}
+                          onStartNotesDrill={startNotesDrill}
+                          onToggleBookmark={handleToggleBookmark}
+                          onToggleMistake={handleToggleMistake}
+                          onUpdateNote={handleUpdateNote}
+                          onUpdateWhiteboard={handleUpdateWhiteboard}
+                          onBrowseChapters={() => navigateTo('chapters')}
+                          onReportQuestion={(q) => setReportingQuestion(q)}
+                          onAdminEditQuestion={
+                            isAdmin
+                              ? (q) => setEditingQuestionTarget({ question: q })
+                              : undefined
+                          }
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/bookmarks"
+                    element={
+                      <ViewErrorBoundary viewName="Bookmarks" resetKey={location.pathname}>
+                        <BookmarksView
+                          progress={progress}
+                          overrideVersion={overrideVersion}
+                          onStartBookmarkDrill={startBookmarkDrill}
+                          onToggleBookmark={handleToggleBookmark}
+                          onToggleMistake={handleToggleMistake}
+                          onUpdateNote={handleUpdateNote}
+                          onUpdateWhiteboard={handleUpdateWhiteboard}
+                          onBrowseChapters={() => navigateTo('chapters')}
+                          onReportQuestion={(q) => setReportingQuestion(q)}
+                          onAdminEditQuestion={
+                            isAdmin
+                              ? (q) => setEditingQuestionTarget({ question: q })
+                              : undefined
+                          }
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/admin/add-questions"
+                    element={
+                      !authReady ? (
+                        <ViewLoadingSkeleton />
+                      ) : !isAdmin ? (
+                        <Navigate to="/dashboard" replace />
+                      ) : (
+                        <ViewErrorBoundary viewName="Admin Add Questions" resetKey={location.pathname}>
+                          <AdminAddQuestionsView
+                            authUser={authUser}
+                            customQuestions={customQuestions}
+                            overrideVersion={overrideVersion}
+                            onSaveCustomQuestion={handleSaveCustomQuestion}
+                            onDeleteCustomQuestion={handleDeleteCustomQuestion}
+                            onOpenQuestionInPractice={(chId, sec, qId) =>
+                              startChapterPractice(chId, 'study', sec, {
+                                resumeQuestionId: qId,
+                                exactQuestionJump: true,
+                              })
+                            }
+                            onRefreshAuthUser={handleRefreshAuthUser}
+                            onNotify={(msg) => setToastMessage(msg)}
+                          />
+                        </ViewErrorBoundary>
+                      )
+                    }
+                  />
+                  <Route
+                    path="/admin/users"
+                    element={
+                      !authReady ? (
+                        <ViewLoadingSkeleton />
+                      ) : !isAdmin ? (
+                        <Navigate to="/dashboard" replace />
+                      ) : (
+                        <ViewErrorBoundary viewName="Admin Users" resetKey={location.pathname}>
+                          <AdminUsersView
+                            authUser={authUser}
+                            users={adminUsers}
+                            reports={adminReports}
+                            onRefreshUsers={handleRefreshAdminUsers}
+                            onRefreshAuthUser={handleRefreshAuthUser}
+                            onNotify={(msg) => setToastMessage(msg)}
+                          />
+                        </ViewErrorBoundary>
+                      )
+                    }
+                  />
+                  <Route
+                    path="/admin/reports"
+                    element={
+                      !authReady ? (
+                        <ViewLoadingSkeleton />
+                      ) : !isAdmin ? (
+                        <Navigate to="/dashboard" replace />
+                      ) : (
+                        <ViewErrorBoundary viewName="Admin Reports" resetKey={location.pathname}>
+                          <AdminReportsView
+                            authUser={authUser}
+                            reports={adminReports}
+                            overrideVersion={overrideVersion}
+                            onUpdateStatus={handleUpdateReportStatus}
+                            onUpdateAdminNote={handleUpdateReportAdminNote}
+                            onDeleteReport={handleDeleteReport}
+                            onEditQuestion={(q, rep) =>
+                              setEditingQuestionTarget({ question: q, report: rep })
+                            }
+                            onQuickApplySuggestedOption={handleQuickApplySuggestedOption}
+                            onOpenQuestionInPractice={(chId, sec, qId) =>
+                              startChapterPractice(chId, 'study', sec, {
+                                resumeQuestionId: qId,
+                                exactQuestionJump: true,
+                              })
+                            }
+                            onRefreshAuthUser={handleRefreshAuthUser}
+                            onNotify={(msg) => setToastMessage(msg)}
+                          />
+                        </ViewErrorBoundary>
+                      )
+                    }
+                  />
+                  <Route
+                    path="/admin/api"
+                    element={
+                      !authReady ? (
+                        <ViewLoadingSkeleton />
+                      ) : !isAdmin ? (
+                        <Navigate to="/dashboard" replace />
+                      ) : (
+                        <ViewErrorBoundary viewName="Admin API Usage" resetKey={location.pathname}>
+                          <AdminApiUsageView
+                            authUser={authUser}
+                            usageLogs={adminAiUsageLogs}
+                            onRefreshLogs={handleRefreshAdminAiUsageLogs}
+                            onDeleteLog={handleDeleteAdminAiUsageLog}
+                            onRefreshAuthUser={handleRefreshAuthUser}
+                            onNotify={(msg) => setToastMessage(msg)}
+                          />
+                        </ViewErrorBoundary>
+                      )
+                    }
+                  />
+                  <Route
+                    path="/practice"
+                    element={
+                      sessionConfig ? (
+                        <ViewErrorBoundary
+                          viewName="Practice Session"
+                          resetKey={sessionConfig.id}
+                          onError={handlePracticeBoundaryError}
+                        >
+                          <PracticeSessionView
+                            key={sessionConfig.id}
+                            config={sessionConfig}
+                            progress={progress}
+                            resumeScopeKey={resumeScopeKey}
+                            overrideVersion={overrideVersion}
+                            onExit={handleExitPractice}
+                            onRecordAttempt={handleRecordAttempt}
+                            onRecordBatchAttempts={handleRecordBatchAttempts}
+                            onVisitQuestion={handleVisitQuestion}
+                            onToggleBookmark={handleToggleBookmark}
+                            onToggleMistake={handleToggleMistake}
+                            onUpdateNote={handleUpdateNote}
+                            onUpdateWhiteboard={handleUpdateWhiteboard}
+                            onSaveSession={handleSaveSession}
+                            onReportQuestion={handleReportPracticeQuestion}
+                            onAdminEditQuestion={isAdmin ? handleAdminEditPracticeQuestion : undefined}
+                            onRecordApiUsage={handleRecordAiApiUsage}
+                            onSwitchMode={handleSwitchPracticeMode}
+                          />
+                        </ViewErrorBoundary>
+                      ) : (
+                        <Navigate to="/dashboard" replace />
+                      )
+                    }
+                  />
+                  <Route path="*" element={<Navigate to="/dashboard" replace />} />
+                </Routes>
               )}
               </Suspense>
             </motion.div>
