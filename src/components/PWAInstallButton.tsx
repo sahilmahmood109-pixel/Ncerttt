@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { usePWAInstall, usePWAReadiness } from '../hooks/usePWAInstall';
+import { useBackButtonLayer } from '../utils/backNavigation';
 
 interface PWAInstallButtonProps {
   variant?: 'header' | 'sidebar';
@@ -26,6 +27,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   const [showGuideModal, setShowGuideModal] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
   const readiness = usePWAReadiness(showGuideModal);
+
+  useBackButtonLayer(showGuideModal, () => setShowGuideModal(false));
 
   // Automatically hide once running as an installed standalone PWA
   if (isInstalled) {

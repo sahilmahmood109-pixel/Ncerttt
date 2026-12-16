@@ -40,6 +40,7 @@ import {
   StudyPathLessonResult,
   StudyPathLessonRunner,
 } from './StudyPathLessonFlow';
+import { useBackButtonLayer } from '../utils/backNavigation';
 
 interface StudyPathViewProps {
   progress: UserProgressState;
@@ -305,6 +306,12 @@ export const StudyPathView: React.FC<StudyPathViewProps> = ({
     isMistakeReview?: boolean;
   } | null>(null);
   const [completedResult, setCompletedResult] = useState<StudyPathLessonResult | null>(null);
+
+  useBackButtonLayer(subjectMenuOpen, () => setSubjectMenuOpen(false));
+  useBackButtonLayer(Boolean(selectedLessonId), () => setSelectedLessonId(null));
+  useBackButtonLayer(Boolean(overviewUnit), () => setOverviewUnit(null));
+  useBackButtonLayer(Boolean(activeRun), () => setActiveRun(null));
+  useBackButtonLayer(Boolean(completedResult), () => setCompletedResult(null));
 
   const activeNodeRef = useRef<HTMLDivElement | null>(null);
   const subjectMenuRef = useRef<HTMLDivElement | null>(null);

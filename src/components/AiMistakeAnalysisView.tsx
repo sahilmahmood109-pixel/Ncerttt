@@ -39,6 +39,7 @@ import {
   splitMistakeFactForTable,
 } from '../utils/mistakeNotePdfGenerator';
 import { getMistakeFingerprint } from '../utils/storage';
+import { useBackButtonLayer } from '../utils/backNavigation';
 import {
   MOTION_EASE,
   MistakeFreeSparkles,
@@ -206,6 +207,12 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
   const [pdfBusyNoteId, setPdfBusyNoteId] = useState<string | null>(null);
   const [copiedNoteId, setCopiedNoteId] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+
+  useBackButtonLayer(Boolean(activeNoteId || justGeneratedNote), () => {
+    setActiveNoteId(null);
+    setJustGeneratedNote(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   const pastNotes = useMemo(
     () =>

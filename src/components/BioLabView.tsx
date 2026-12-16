@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Eye,
   EyeOff,
+  FileUp,
   Layers,
   List,
   Loader2,
@@ -19,6 +20,7 @@ import {
   Shuffle,
   SquareDashedMousePointer,
   Trash2,
+  Upload,
   X,
   ZoomIn,
   ZoomOut,
@@ -31,11 +33,17 @@ import {
   BioVisualKind,
 } from '../data/bioLabData';
 import { BIO_LAB_AUTO_MASKS } from '../data/bioLabMasks';
+import { useBackButtonLayer } from '../utils/backNavigation';
 import {
+  BIO_LAB_REQUIRED_PAGES,
+  MissingBioLabPdfError,
   RenderedBioVisual,
+  clearLocalBioLabPdf,
+  getBioLabLocalPdfStatus,
   getCachedBioVisualImage,
   prefetchBioVisual,
   renderBioVisualImage,
+  saveLocalBioLabPdf,
 } from '../utils/bioLabPdfCache';
 import { BioLabIntro } from './BioLabIntro';
 import { MOTION_EASE } from './MotionPrimitives';
@@ -171,6 +179,9 @@ interface BioVisualPlateProps {
   onRemoveMask?: (mask: ActiveLabelMask) => void;
   onInspectZoom?: () => void;
   maxImageHeightClass?: string;
+  pdfRevision?: number;
+  onMissingPdf?: (classLevel: BioClassLevel) => void;
+  onLoadPdfClick?: (classLevel: BioClassLevel) => void;
 }
 
 const BioVisualPlate: React.FC<BioVisualPlateProps> = React.memo(
@@ -186,6 +197,9 @@ const BioVisualPlate: React.FC<BioVisualPlateProps> = React.memo(
     onRemoveMask,
     onInspectZoom,
     maxImageHeightClass = 'max-h-[460px] sm:max-h-[540px]',
+    pdfRevision = 0,
+    onMissingPdf,
+    onLoadPdfClick,
   }) => {
     const targetW = highRes ? 1500 : 1040;
     const [rendered, setRendered] = useState<RenderedBioVisual | null>(() =>
@@ -195,6 +209,7 @@ const BioVisualPlate: React.FC<BioVisualPlateProps> = React.memo(
       () => !getCachedBioVisualImage(visual.id, targetW)
     );
     const [error, setError] = useState<string | null>(null);
+    const [isMissingPdf, setIsMissingPdf] = useState(false);
     const [retryNonce, setRetryNonce] = useState(0);
 
     const overlayRef = useRef<HTMLDivElement | null>(null);
@@ -212,22 +227,30 @@ const BioVisualPlate: React.FC<BioVisualPlateProps> = React.memo(
         setRendered(cached);
         setLoading(false);
         setError(null);
+        setIsMissingPdf(false);
         return;
       }
 
       setRendered(null);
       setLoading(true);
       setError(null);
+      setIsMissingPdf(false);
 
       void renderBioVisualImage(visual, targetW)
         .then((img) => {
           if (!cancelled) {
             setRendered(img);
             setLoading(false);
+            setIsMissingPdf(false);
           }
         })
         .catch((err) => {
           if (!cancelled) {
+            const missing = err instanceof MissingBioLabPdfError;
+            setIsMissingPdf(missing);
+            if (missing) {
+              onMissingPdf?.(visual.classLevel);
+            }
             setError(err instanceof Error ? err.message : 'Unable to load NCERT visual.');
             setLoading(false);
           }
@@ -236,7 +259,7 @@ const BioVisualPlate: React.FC<BioVisualPlateProps> = React.memo(
       return () => {
         cancelled = true;
       };
-    }, [visual, targetW, retryNonce]);
+    }, [visual, targetW, retryNonce, pdfRevision, onMissingPdf]);
 
     const getNormPt = (e: React.PointerEvent<HTMLDivElement>) => {
       const rect = overlayRef.current?.getBoundingClientRect();
@@ -308,19 +331,32 @@ const BioVisualPlate: React.FC<BioVisualPlateProps> = React.memo(
     }
 
     if (error || !rendered) {
+      const classLabel = visual.classLevel === 11 ? 'XI' : 'XII';
       return (
-        <div className="w-full min-h-[180px] rounded-xl bg-white border border-zinc-200 dark:border-zinc-700/80 flex flex-col items-center justify-center gap-2.5 p-6 text-center">
-          <p className="text-xs font-medium text-rose-600">
+        <div className="w-full min-h-[190px] rounded-xl bg-white border border-zinc-200 dark:border-zinc-700/80 flex flex-col items-center justify-center gap-3 p-6 text-center">
+          <p className="text-xs font-medium text-rose-600 max-w-md">
             {error || 'Could not render this NCERT visual.'}
           </p>
-          <button
-            type="button"
-            onClick={() => setRetryNonce((n) => n + 1)}
-            className="h-8 px-3 rounded-lg border border-zinc-200 bg-zinc-50 text-xs font-medium text-zinc-700 inline-flex items-center gap-1.5 cursor-pointer hover:bg-zinc-100"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Retry</span>
-          </button>
+          <div className="flex items-center justify-center gap-2 flex-wrap">
+            {isMissingPdf && onLoadPdfClick && (
+              <button
+                type="button"
+                onClick={() => onLoadPdfClick(visual.classLevel)}
+                className="h-8 px-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              >
+                <Upload className="w-3.5 h-3.5" />
+                <span>Load Class {classLabel} Diagrams PDF</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setRetryNonce((n) => n + 1)}
+              className="h-8 px-3 rounded-lg border border-zinc-200 bg-zinc-50 text-xs font-medium text-zinc-700 inline-flex items-center gap-1.5 cursor-pointer hover:bg-zinc-100"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Retry</span>
+            </button>
+          </div>
         </div>
       );
     }
@@ -441,6 +477,9 @@ interface BioRevealSecondImageSlotProps {
   onToggleReveal: (id: string) => void;
   onSetStatus: (id: string, next?: SlotStatus) => void;
   onZoomOriginal: () => void;
+  pdfRevision?: number;
+  onMissingPdf?: (classLevel: BioClassLevel) => void;
+  onLoadPdfClick?: (classLevel: BioClassLevel) => void;
 }
 
 /**
@@ -450,7 +489,18 @@ interface BioRevealSecondImageSlotProps {
  * plus Revise / Got It mastery controls.
  */
 const BioRevealSecondImageSlot: React.FC<BioRevealSecondImageSlotProps> = React.memo(
-  ({ visual, maskCount, revealed, status, onToggleReveal, onSetStatus, onZoomOriginal }) => {
+  ({
+    visual,
+    maskCount,
+    revealed,
+    status,
+    onToggleReveal,
+    onSetStatus,
+    onZoomOriginal,
+    pdfRevision,
+    onMissingPdf,
+    onLoadPdfClick,
+  }) => {
     const hasLabelMasks = maskCount > 0;
 
     return (
@@ -580,6 +630,9 @@ const BioRevealSecondImageSlot: React.FC<BioRevealSecondImageSlotProps> = React.
               masked={false}
               onInspectZoom={onZoomOriginal}
               maxImageHeightClass="max-h-[480px] sm:max-h-[560px]"
+              pdfRevision={pdfRevision}
+              onMissingPdf={onMissingPdf}
+              onLoadPdfClick={onLoadPdfClick}
             />
 
             {/* Mastery Action Row (matches Organic Lab) */}
@@ -664,7 +717,79 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
   } | null>(null);
   const [lightboxScale, setLightboxScale] = useState(1);
 
+  useBackButtonLayer(confirmReset, () => setConfirmReset(false));
+  useBackButtonLayer(Boolean(editMaskVisualId), () => setEditMaskVisualId(null));
+  useBackButtonLayer(Boolean(zoomState), () => {
+    setZoomState(null);
+    setLightboxScale(1);
+  });
+
+  // Missing-PDF resilience & persistent IndexedDB PDF loader
+  const [pdfRevision, setPdfRevision] = useState(0);
+  const [missingClassPdfs, setMissingClassPdfs] = useState<Partial<Record<BioClassLevel, boolean>>>(
+    {}
+  );
+  const [localPdfStatus, setLocalPdfStatus] = useState<Record<BioClassLevel, boolean>>({
+    11: false,
+    12: false,
+  });
+  const [uploadingClassPdf, setUploadingClassPdf] = useState<BioClassLevel | null>(null);
+  const fileInput11Ref = useRef<HTMLInputElement | null>(null);
+  const fileInput12Ref = useRef<HTMLInputElement | null>(null);
+
   const lastHandledNonce = useRef(introTriggerNonce);
+
+  useEffect(() => {
+    void getBioLabLocalPdfStatus().then((status) => setLocalPdfStatus(status));
+  }, [pdfRevision]);
+
+  const handleMissingPdf = useCallback((classLevel: BioClassLevel) => {
+    setMissingClassPdfs((prev) => (prev[classLevel] ? prev : { ...prev, [classLevel]: true }));
+  }, []);
+
+  const handleTriggerPdfUpload = useCallback((classLevel: BioClassLevel) => {
+    if (classLevel === 11) {
+      fileInput11Ref.current?.click();
+    } else {
+      fileInput12Ref.current?.click();
+    }
+  }, []);
+
+  const handlePdfFileSelected = useCallback(
+    async (classLevel: BioClassLevel, e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file) return;
+
+      setUploadingClassPdf(classLevel);
+      try {
+        const { pageCount } = await saveLocalBioLabPdf(classLevel, file);
+        setMissingClassPdfs((prev) => ({ ...prev, [classLevel]: false }));
+        setPdfRevision((r) => r + 1);
+        onNotify?.(
+          `Loaded Class ${classLevel === 11 ? 'XI' : 'XII'} NCERT Diagrams PDF (${pageCount} pages). Saved locally for offline use.`
+        );
+      } catch (err) {
+        onNotify?.(
+          err instanceof Error ? err.message : 'Failed to read the selected PDF file.'
+        );
+      } finally {
+        setUploadingClassPdf(null);
+      }
+    },
+    [onNotify]
+  );
+
+  const handleClearLocalPdf = useCallback(
+    async (classLevel: BioClassLevel) => {
+      await clearLocalBioLabPdf(classLevel);
+      setPdfRevision((r) => r + 1);
+      onNotify?.(
+        `Removed locally stored Class ${classLevel === 11 ? 'XI' : 'XII'} Diagrams PDF.`
+      );
+    },
+    [onNotify]
+  );
 
   useEffect(() => {
     if (introTriggerNonce !== lastHandledNonce.current) {
@@ -1119,6 +1244,9 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
                 setLightboxScale(1);
                 setZoomState({ visual, showMasked: hasLabelMasks });
               }}
+              pdfRevision={pdfRevision}
+              onMissingPdf={handleMissingPdf}
+              onLoadPdfClick={handleTriggerPdfUpload}
             />
           </div>
 
@@ -1134,6 +1262,9 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
               setLightboxScale(1);
               setZoomState({ visual, showMasked: false });
             }}
+            pdfRevision={pdfRevision}
+            onMissingPdf={handleMissingPdf}
+            onLoadPdfClick={handleTriggerPdfUpload}
           />
         </div>
       </div>
@@ -1245,6 +1376,122 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
             </div>
           </div>
         </section>
+
+        {/* Hidden PDF File Inputs for Persistent Local Fallback */}
+        <input
+          ref={fileInput11Ref}
+          type="file"
+          accept="application/pdf,.pdf"
+          className="hidden"
+          onChange={(e) => void handlePdfFileSelected(11, e)}
+        />
+        <input
+          ref={fileInput12Ref}
+          type="file"
+          accept="application/pdf,.pdf"
+          className="hidden"
+          onChange={(e) => void handlePdfFileSelected(12, e)}
+        />
+
+        {/* Missing Server PDFs Setup Banner */}
+        {(missingClassPdfs[11] ||
+          missingClassPdfs[12] ||
+          localPdfStatus[11] ||
+          localPdfStatus[12]) && (
+          <section className="rounded-2xl border border-amber-500/35 bg-amber-500/[0.06] dark:bg-amber-500/[0.08] p-4 shadow-sm space-y-2.5">
+            <div className="flex items-start justify-between gap-3 flex-wrap">
+              <div className="flex items-start gap-2.5 min-w-0">
+                <FileUp className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                <div className="text-xs text-zinc-700 dark:text-zinc-200 space-y-0.5">
+                  <p className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    {missingClassPdfs[11] || missingClassPdfs[12]
+                      ? 'NCERT Biology Diagram PDFs needed on this server'
+                      : 'Using locally saved NCERT Biology Diagram PDFs'}
+                  </p>
+                  <p className="text-zinc-600 dark:text-zinc-400">
+                    {missingClassPdfs[11] || missingClassPdfs[12]
+                      ? 'Select your Class XI (105+ pages) and Class XII (56+ pages) NCERT Diagrams/Charts/Tables PDFs below—they stay saved in your browser offline.'
+                      : 'Loaded from browser storage so all 250 masked diagrams render offline.'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 flex-wrap">
+                <button
+                  type="button"
+                  disabled={uploadingClassPdf === 11}
+                  onClick={() => handleTriggerPdfUpload(11)}
+                  className={`h-8 px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
+                    localPdfStatus[11]
+                      ? 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                      : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                  }`}
+                >
+                  {uploadingClassPdf === 11 ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : localPdfStatus[11] ? (
+                    <Check className="w-3.5 h-3.5" />
+                  ) : (
+                    <Upload className="w-3.5 h-3.5" />
+                  )}
+                  <span>
+                    {localPdfStatus[11]
+                      ? 'Class XI Loaded'
+                      : `Load Class XI PDF (${BIO_LAB_REQUIRED_PAGES[11]}+ p)`}
+                  </span>
+                </button>
+
+                {localPdfStatus[11] && (
+                  <button
+                    type="button"
+                    onClick={() => void handleClearLocalPdf(11)}
+                    className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-500 hover:text-rose-600 inline-flex items-center justify-center cursor-pointer"
+                    title="Remove local Class XI PDF"
+                    aria-label="Remove local Class XI PDF"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  disabled={uploadingClassPdf === 12}
+                  onClick={() => handleTriggerPdfUpload(12)}
+                  className={`h-8 px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
+                    localPdfStatus[12]
+                      ? 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                      : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                  }`}
+                >
+                  {uploadingClassPdf === 12 ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : localPdfStatus[12] ? (
+                    <Check className="w-3.5 h-3.5" />
+                  ) : (
+                    <Upload className="w-3.5 h-3.5" />
+                  )}
+                  <span>
+                    {localPdfStatus[12]
+                      ? 'Class XII Loaded'
+                      : `Load Class XII PDF (${BIO_LAB_REQUIRED_PAGES[12]}+ p)`}
+                  </span>
+                </button>
+
+                {localPdfStatus[12] && (
+                  <button
+                    type="button"
+                    onClick={() => void handleClearLocalPdf(12)}
+                    className="h-8 w-8 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-500 hover:text-rose-600 inline-flex items-center justify-center cursor-pointer"
+                    title="Remove local Class XII PDF"
+                    aria-label="Remove local Class XII PDF"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Controls & Filters */}
         <section className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111218] p-3.5 sm:p-4 space-y-3 shadow-sm">
@@ -1711,6 +1958,9 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
                   persisted.hiddenAutoMasks
                 )}
                 maxImageHeightClass="max-h-[76vh]"
+                pdfRevision={pdfRevision}
+                onMissingPdf={handleMissingPdf}
+                onLoadPdfClick={handleTriggerPdfUpload}
               />
             </div>
           </div>

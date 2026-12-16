@@ -40,6 +40,7 @@ import {
   SUBJECT_LABELS,
   SectionType,
   StudySession,
+  SubjectId,
   UserProgressState,
 } from '../types/ncert';
 import {
@@ -51,6 +52,7 @@ import {
   saveResumeCursor,
 } from '../utils/storage';
 import { hasWhiteboardContent } from '../utils/whiteboardPages';
+import { useBackButtonLayer } from '../utils/backNavigation';
 import { RecordAiUsageLogInput } from '../utils/cloudSync';
 import {
   AnimatedNumber,
@@ -76,7 +78,14 @@ import {
   stopStreakSound,
   unlockStreakAudio,
 } from '../utils/streakAudio';
-import { recordQuestionSpeed } from '../utils/speedAnalytics';
+import {
+  NEET_TARGET_SEC_PER_QUESTION,
+  recordQuestionSpeed,
+} from '../utils/speedAnalytics';
+import {
+  ReviewBehaviorFilter,
+  TestPostAnalysisPanel,
+} from './TestPostAnalysisPanel';
 
 export interface PracticeSessionConfig {
   id: string;
@@ -111,6 +120,12 @@ interface PracticeSessionViewProps {
   onReportQuestion?: (question: Question) => void;
   onAdminEditQuestion?: (question: Question) => void;
   onRecordApiUsage?: (usage: RecordAiUsageLogInput) => void;
+  onStartFocusedDrill?: (
+    title: string,
+    questions: Question[],
+    mode?: 'study' | 'test'
+  ) => void;
+  onOpenChapterStudy?: (chapterId: string) => void;
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
@@ -228,6 +243,8 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
   onReportQuestion,
   onAdminEditQuestion,
   onRecordApiUsage,
+  onStartFocusedDrill,
+  onOpenChapterStudy,
 }) => {
   // Snapshot initial question list for mistake/bookmark drills so items don't vanish mid-session
   const baseQuestions = useMemo(() => {
@@ -336,10 +353,22 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
   );
   const [showPalette, setShowPalette] = useState(false);
   const [showNoteEditor, setShowNoteEditor] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
   const elapsedSecRef = useRef<number>(0);
   const [timerResetKey, setTimerResetKey] = useState(0);
   const [finalTestDurationSec, setFinalTestDurationSec] = useState(0);
   const lastReportedVisitRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setIsMobileViewport(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   // Study mode local session tracking (allows fresh answers & retry while syncing to global progress)
   const [studyAnswers, setStudyAnswers] = useState<Record<string, number>>({});
@@ -353,15 +382,28 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
   const [testSubmitted, setTestSubmitted] = useState(false);
   const [calculatingScore, setCalculatingScore] = useState(false);
   const [autoSubmitted, setAutoSubmitted] = useState(false);
+  const [showBlankSubmitPrompt, setShowBlankSubmitPrompt] = useState(false);
+
+  useBackButtonLayer(showPalette && isMobileViewport, () => setShowPalette(false));
+  useBackButtonLayer(showNoteEditor, () => setShowNoteEditor(false));
+  useBackButtonLayer(showBlankSubmitPrompt, () => setShowBlankSubmitPrompt(false));
   const [reviewFilter, setReviewFilter] = useState<
     'all' | 'incorrect' | 'correct' | 'unattempted'
   >('all');
+  const [reviewSubjectFilter, setReviewSubjectFilter] = useState<SubjectId | 'all'>('all');
+  const [reviewSectionFilter, setReviewSectionFilter] = useState<SectionType | 'all'>('all');
+  const [reviewChapterFilter, setReviewChapterFilter] = useState<string | 'all'>('all');
+  const [reviewBehaviorFilter, setReviewBehaviorFilter] =
+    useState<ReviewBehaviorFilter>('all');
+  const [reviewVisibleLimit, setReviewVisibleLimit] = useState(30);
   const submitTimerRef = useRef<number | null>(null);
   const streakRef = useRef(createInitialStreakState());
   const [liveStreak, setLiveStreak] = useState(0);
   const [sfxEnabled, setSfxEnabled] = useState<boolean>(() => loadSfxEnabled());
   const [eliminatedByQ, setEliminatedByQ] = useState<Record<string, number[]>>({});
   const questionStartMsRef = useRef<number>(Date.now());
+  const testQuestionTimeRef = useRef<Record<string, number>>({});
+  const [finalTestTimeByQ, setFinalTestTimeByQ] = useState<Record<string, number>>({});
   const touchStartRef = useRef<{ x: number; y: number; ignore: boolean } | null>(null);
 
   useEffect(() => {
@@ -420,7 +462,15 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
     setTestSubmitted(false);
     setCalculatingScore(false);
     setAutoSubmitted(false);
+    setShowBlankSubmitPrompt(false);
     setReviewFilter('all');
+    setReviewSubjectFilter('all');
+    setReviewSectionFilter('all');
+    setReviewChapterFilter('all');
+    setReviewBehaviorFilter('all');
+    setReviewVisibleLimit(30);
+    testQuestionTimeRef.current = {};
+    setFinalTestTimeByQ({});
     setShowNoteEditor(false);
     lastReportedVisitRef.current = null;
     streakRef.current = createInitialStreakState();
@@ -469,11 +519,11 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
   const testAnsweredCount = useMemo(() => {
     if (config.mode !== 'test') return 0;
     let count = 0;
-    for (const q of filteredQuestions) {
+    for (const q of baseQuestions) {
       if (testAnswers[q.id] !== undefined) count++;
     }
     return count;
-  }, [config.mode, filteredQuestions, testAnswers]);
+  }, [config.mode, baseQuestions, testAnswers]);
 
   const safeIndex =
     filteredQuestions.length > 0
@@ -484,6 +534,16 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
   useEffect(() => {
     questionStartMsRef.current = Date.now();
   }, [currentQuestion?.id]);
+
+  const flushCurrentQuestionElapsed = () => {
+    if (config.mode !== 'test' || !currentQuestion) return;
+    const deltaSec = Math.max(0, (Date.now() - questionStartMsRef.current) / 1000);
+    if (deltaSec > 0) {
+      testQuestionTimeRef.current[currentQuestion.id] =
+        (testQuestionTimeRef.current[currentQuestion.id] ?? 0) + deltaSec;
+    }
+    questionStartMsRef.current = Date.now();
+  };
 
   const toggleEliminateOption = (questionId: string, optionIndex: number) => {
     setEliminatedByQ((prev) => {
@@ -509,6 +569,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
     if (filteredQuestions.length === 0) return;
     const clamped = Math.max(0, Math.min(filteredQuestions.length - 1, targetIdx));
     if (clamped === safeIndex) return;
+    flushCurrentQuestionElapsed();
     setNavDirection(clamped > safeIndex ? 1 : -1);
     setCurrentIndex(clamped);
     if (!keepResumeBanner) {
@@ -675,6 +736,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
       if (testAnswers[currentQuestion.id] === undefined) {
         window.setTimeout(() => recordQuestionSpeed(qSubject, spentSec), 0);
       }
+      setShowBlankSubmitPrompt(false);
       triggerHaptic(8);
       setTestAnswers((prev) => ({ ...prev, [currentQuestion.id]: optionIndex }));
     }
@@ -743,14 +805,16 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
     setStudySessionSaved(true);
   };
 
-  const handleSubmitTest = () => {
+  const handleSubmitTest = (forceBlank = false) => {
     if (testSubmitted || calculatingScore) return;
+    flushCurrentQuestionElapsed();
+
     let attempted = 0;
     let correct = 0;
     let incorrect = 0;
     const batchEntries: { question: Question; selectedIndex: number }[] = [];
 
-    for (const q of filteredQuestions) {
+    for (const q of baseQuestions) {
       const ans = testAnswers[q.id];
       if (ans !== undefined) {
         attempted++;
@@ -760,18 +824,24 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
       }
     }
 
-    if (batchEntries.length > 0) {
-      if (onRecordBatchAttempts) {
-        onRecordBatchAttempts(batchEntries);
-      } else {
-        for (const entry of batchEntries) {
-          onRecordAttempt(entry.question, entry.selectedIndex);
-        }
-      }
+    if (!forceBlank && attempted === 0 && baseQuestions.length > 0) {
+      setShowBlankSubmitPrompt(true);
+      return;
     }
 
+    setShowBlankSubmitPrompt(false);
+
+    const roundedTimeByQ: Record<string, number> = {};
+    for (const q of baseQuestions) {
+      const rawSec = testQuestionTimeRef.current[q.id];
+      if (typeof rawSec === 'number' && Number.isFinite(rawSec) && rawSec > 0) {
+        roundedTimeByQ[q.id] = Math.max(1, Math.round(rawSec));
+      }
+    }
+    setFinalTestTimeByQ(roundedTimeByQ);
+
     const score = correct * 4 - incorrect;
-    const maxScore = filteredQuestions.length * 4;
+    const maxScore = baseQuestions.length * 4;
     const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
     const durationSec = elapsedSecRef.current;
     setFinalTestDurationSec(durationSec);
@@ -782,7 +852,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
       chapterId: config.chapterId ?? config.source,
       chapterLabel: sessionTitle,
       mode: 'test',
-      totalQuestions: filteredQuestions.length,
+      totalQuestions: baseQuestions.length,
       attempted,
       correct,
       incorrect,
@@ -791,12 +861,33 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
       accuracy,
       durationSec,
     };
-    onSaveSession(session);
+
+    try {
+      if (batchEntries.length > 0) {
+        if (onRecordBatchAttempts) {
+          onRecordBatchAttempts(batchEntries);
+        } else {
+          for (const entry of batchEntries) {
+            onRecordAttempt(entry.question, entry.selectedIndex);
+          }
+        }
+      }
+      onSaveSession(session);
+    } catch (err) {
+      console.error('Failed to persist test session:', err);
+    }
+
+    if (submitTimerRef.current) {
+      window.clearTimeout(submitTimerRef.current);
+      submitTimerRef.current = null;
+    }
     setCalculatingScore(true);
     submitTimerRef.current = window.setTimeout(() => {
+      submitTimerRef.current = null;
       setCalculatingScore(false);
       setTestSubmitted(true);
-    }, 300);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 360);
   };
 
   const hasTimeLimit =
@@ -808,7 +899,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
   onTimeUpRef.current = () => {
     if (hasTimeLimit && !testSubmitted && !calculatingScore) {
       setAutoSubmitted(true);
-      handleSubmitTest();
+      handleSubmitTest(true);
     }
   };
 
@@ -878,6 +969,24 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [currentQuestion, safeIndex, config.mode, testSubmitted, calculatingScore]);
 
+  const availableSectionTabs = useMemo(() => {
+    const present = new Set<SectionType>();
+    for (const q of baseQuestions) {
+      present.add(q.section);
+    }
+    const allOptions: ReadonlyArray<readonly [SectionType | 'all', string]> = [
+      ['all', 'All'],
+      ['liners', 'Liners'],
+      ['ar', 'A/R'],
+      ['mcq', 'MCQs'],
+      ['pyq', 'PYQs'],
+      ['module', 'Sahil Module'],
+    ];
+    return allOptions.filter(
+      ([sec]) => sec === 'all' || present.has(sec) || sectionFilter === sec
+    );
+  }, [baseQuestions, sectionFilter]);
+
   // Brief "Calculating NEET Score..." transition screen before scorecard reveal
   if (config.mode === 'test' && calculatingScore) {
     return (
@@ -903,7 +1012,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
             <motion.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 0.98, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
               className="h-full w-full origin-left bg-emerald-500 dark:bg-emerald-400 rounded-full"
             />
           </div>
@@ -914,11 +1023,9 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
 
   // Test Results Summary Screen
   if (config.mode === 'test' && testSubmitted) {
-    const total = filteredQuestions.length;
-    const attempted = Object.keys(testAnswers).filter((id) =>
-      filteredQuestions.some((q) => q.id === id)
-    ).length;
-    const correct = filteredQuestions.filter(
+    const total = baseQuestions.length;
+    const attempted = baseQuestions.filter((q) => testAnswers[q.id] !== undefined).length;
+    const correct = baseQuestions.filter(
       (q) => testAnswers[q.id] === q.correctIndex
     ).length;
     const incorrect = attempted - correct;
@@ -932,18 +1039,39 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
     const gaugeCircumference = 2 * Math.PI * gaugeRadius;
     const gaugeDashOffset = gaugeCircumference * (1 - scoreRatio);
 
-    const reviewQuestions = filteredQuestions.filter((q) => {
+    const reviewQuestions = baseQuestions.filter((q) => {
       const ans = testAnswers[q.id];
-      if (reviewFilter === 'incorrect') return ans !== undefined && ans !== q.correctIndex;
-      if (reviewFilter === 'correct') return ans === q.correctIndex;
-      if (reviewFilter === 'unattempted') return ans === undefined;
+      if (reviewFilter === 'incorrect' && !(ans !== undefined && ans !== q.correctIndex)) {
+        return false;
+      }
+      if (reviewFilter === 'correct' && ans !== q.correctIndex) return false;
+      if (reviewFilter === 'unattempted' && ans !== undefined) return false;
+
+      const ch = CHAPTER_BY_ID[q.chapterId];
+      const qSubj: SubjectId = ch?.subject ?? 'zoology';
+      if (reviewSubjectFilter !== 'all' && qSubj !== reviewSubjectFilter) return false;
+      if (reviewSectionFilter !== 'all' && q.section !== reviewSectionFilter) return false;
+      if (reviewChapterFilter !== 'all' && q.chapterId !== reviewChapterFilter) return false;
+
+      if (reviewBehaviorFilter === 'rushed-wrong') {
+        const spent = finalTestTimeByQ[q.id] ?? 0;
+        const isWrong = ans !== undefined && ans !== q.correctIndex;
+        if (!(isWrong && spent > 0 && spent <= 8)) return false;
+      } else if (reviewBehaviorFilter === 'slow') {
+        const spent = finalTestTimeByQ[q.id] ?? 0;
+        const targetSec = NEET_TARGET_SEC_PER_QUESTION[qSubj];
+        if (!(spent > targetSec)) return false;
+      }
       return true;
     });
+
+    const visibleReviewQuestions = reviewQuestions.slice(0, reviewVisibleLimit);
 
     return (
       <div className="space-y-6 max-w-4xl mx-auto">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
+            type="button"
             onClick={onExit}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-indigo-500/40 hover:text-[#1E1B5E] dark:hover:text-indigo-200 transition-colors shadow-2xs cursor-pointer"
           >
@@ -952,15 +1080,26 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
           </button>
 
           <button
+            type="button"
             onClick={() => {
               setTestAnswers({});
               setTestSubmitted(false);
               setCalculatingScore(false);
               setAutoSubmitted(false);
+              setShowBlankSubmitPrompt(false);
+              setReviewFilter('all');
+              setReviewSubjectFilter('all');
+              setReviewSectionFilter('all');
+              setReviewChapterFilter('all');
+              setReviewBehaviorFilter('all');
+              setReviewVisibleLimit(30);
+              testQuestionTimeRef.current = {};
+              setFinalTestTimeByQ({});
               elapsedSecRef.current = 0;
               setTimerResetKey((k) => k + 1);
               setFinalTestDurationSec(0);
               setCurrentIndex(0);
+              questionStartMsRef.current = Date.now();
             }}
             className="px-4 py-2 text-xs font-semibold rounded-full bg-[#1E1B5E] hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white transition-colors inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
           >
@@ -987,7 +1126,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                   {autoSubmitted ? "Time's Up · Auto-Submitted" : 'Timed Test Completed'} ·{' '}
                   {sessionTitle} · <span className="font-mono tabular-nums">{formatDuration(finalTestDurationSec)}</span>
                 </p>
-                <h1 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-[#1E1B5E] dark:text-zinc-50">
+                <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-[#1E1B5E] dark:text-zinc-50">
                   NEET Score:{' '}
                   <AnimatedNumber
                     value={score}
@@ -995,7 +1134,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                     format={(v) => (v >= 0 ? `+${v}` : String(v))}
                     className="font-mono"
                   />{' '}
-                  <span className="text-base font-medium text-zinc-400 dark:text-zinc-500 font-mono tabular-nums">
+                  <span className="text-base font-medium text-zinc-500 dark:text-zinc-400 font-mono tabular-nums">
                     / {maxScore}
                   </span>
                 </h1>
@@ -1044,7 +1183,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                   value={accuracy}
                   duration={620}
                   suffix="%"
-                  className="text-base font-bold font-mono text-[#1E1B5E] dark:text-zinc-50 leading-none"
+                  className="text-base font-semibold font-mono text-[#1E1B5E] dark:text-zinc-50 leading-none"
                 />
                 <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 mt-0.5">
                   Accuracy
@@ -1056,25 +1195,25 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-zinc-100 dark:border-zinc-800/80">
             <div className="p-3.5 rounded-2xl bg-[#F4F5FF] dark:bg-indigo-950/25 border border-indigo-200/60 dark:border-indigo-500/20">
               <p className="text-xs font-medium text-indigo-700/80 dark:text-indigo-300/80">Accuracy</p>
-              <p className="mt-1 text-xl font-bold font-mono tabular-nums text-[#1E1B5E] dark:text-indigo-200">
+              <p className="mt-1 text-xl font-semibold font-mono tabular-nums text-[#1E1B5E] dark:text-indigo-200">
                 <AnimatedNumber value={accuracy} duration={560} suffix="%" />
               </p>
             </div>
             <div className="p-3.5 rounded-2xl bg-[#ECFDF5] dark:bg-emerald-950/25 border border-emerald-200/60 dark:border-emerald-500/20">
               <p className="text-xs font-medium text-emerald-700/80 dark:text-emerald-300/80">Correct (+4)</p>
-              <p className="mt-1 text-xl font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+              <p className="mt-1 text-xl font-semibold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
                 <AnimatedNumber value={correct} duration={560} />
               </p>
             </div>
             <div className="p-3.5 rounded-2xl bg-[#FFF1F3] dark:bg-rose-950/25 border border-rose-200/60 dark:border-rose-500/20">
               <p className="text-xs font-medium text-rose-700/80 dark:text-rose-300/80">Incorrect (-1)</p>
-              <p className="mt-1 text-xl font-bold font-mono tabular-nums text-rose-600 dark:text-rose-400">
+              <p className="mt-1 text-xl font-semibold font-mono tabular-nums text-rose-600 dark:text-rose-400">
                 <AnimatedNumber value={incorrect} duration={560} />
               </p>
             </div>
             <div className="p-3.5 rounded-2xl bg-[#F6F7FB] dark:bg-zinc-900/70 border border-zinc-200/70 dark:border-zinc-800">
               <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Skipped (0)</p>
-              <p className="mt-1 text-xl font-bold font-mono tabular-nums text-zinc-700 dark:text-zinc-300">
+              <p className="mt-1 text-xl font-semibold font-mono tabular-nums text-zinc-700 dark:text-zinc-300">
                 <AnimatedNumber value={unattempted} duration={560} />
               </p>
             </div>
@@ -1090,12 +1229,46 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
           )}
         </motion.div>
 
+        {/* Post-Test Diagnostic Analysis */}
+        <TestPostAnalysisPanel
+          questions={baseQuestions}
+          testAnswers={testAnswers}
+          timeByQuestionSec={finalTestTimeByQ}
+          totalDurationSec={finalTestDurationSec}
+          activeSubjectFilter={reviewSubjectFilter}
+          activeSectionFilter={reviewSectionFilter}
+          activeChapterFilter={reviewChapterFilter}
+          activeBehaviorFilter={reviewBehaviorFilter}
+          onFilterBySubject={(subj) => {
+            setReviewSubjectFilter(subj);
+            setReviewVisibleLimit(30);
+          }}
+          onFilterBySection={(sec) => {
+            setReviewSectionFilter(sec);
+            setReviewVisibleLimit(30);
+          }}
+          onFilterByChapter={(chId, status) => {
+            setReviewChapterFilter(chId);
+            if (status) setReviewFilter(status);
+            setReviewVisibleLimit(30);
+          }}
+          onFilterByBehavior={(bf) => {
+            setReviewBehaviorFilter(bf);
+            setReviewVisibleLimit(30);
+          }}
+          onStartFocusedDrill={onStartFocusedDrill}
+          onOpenChapterStudy={onOpenChapterStudy}
+        />
+
         {/* Review Filter */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
-            Answer Key &amp; Review
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+            Answer Key &amp; Review{' '}
+            <span className="text-xs font-mono font-normal tabular-nums text-zinc-500 dark:text-zinc-400">
+              ({reviewQuestions.length} shown)
+            </span>
           </h2>
-          <div className="flex items-center gap-1 p-1 rounded-full bg-white dark:bg-[#14151D] border border-zinc-200/85 dark:border-zinc-800 shadow-2xs">
+          <div className="flex items-center gap-1 p-1 rounded-full bg-white dark:bg-[#14151D] border border-zinc-200/85 dark:border-zinc-800 shadow-2xs overflow-x-auto max-w-full">
             {(
               [
                 ['all', `All (${total})`],
@@ -1105,8 +1278,12 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
               ] as const
             ).map(([val, label]) => (
               <button
+                type="button"
                 key={val}
-                onClick={() => setReviewFilter(val)}
+                onClick={() => {
+                  setReviewFilter(val);
+                  setReviewVisibleLimit(30);
+                }}
                 className={`relative px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   reviewFilter === val
                     ? 'text-white'
@@ -1128,29 +1305,55 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
 
         {/* Question-by-question review list */}
         <div className="space-y-4">
-          {reviewQuestions.map((q) => {
-            const userAns = testAnswers[q.id];
-            const isCorrect = userAns === q.correctIndex;
-            const isSkipped = userAns === undefined;
-            const bookmarked = progress.bookmarks.includes(q.id);
-            const inMistakes = Boolean(
-              progress.mistakes[q.id] && progress.mistakes[q.id].status !== 'mastered'
-            );
-
-            const reviewChapter = CHAPTER_BY_ID[q.chapterId];
-            return (
-              <div
-                key={q.id}
-                className="p-5 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] space-y-3.5"
+          {reviewQuestions.length === 0 ? (
+            <div className="p-8 rounded-2xl border border-zinc-200/85 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-center space-y-2">
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                No questions match the selected review filters.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setReviewFilter('all');
+                  setReviewSubjectFilter('all');
+                  setReviewSectionFilter('all');
+                  setReviewChapterFilter('all');
+                  setReviewBehaviorFilter('all');
+                }}
+                className="px-3.5 py-1.5 rounded-full bg-[#1E1B5E] text-white dark:bg-indigo-500 text-xs font-semibold cursor-pointer"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2.5">
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono tabular-nums">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#EEF0FA] dark:bg-indigo-500/15 text-[#1E1B5E] dark:text-indigo-200 font-semibold">
-                      Q.{q.number}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 font-sans font-medium">
-                      {SECTION_SHORT_LABELS[q.section]}
-                    </span>
+                Show all questions
+              </button>
+            </div>
+          ) : (
+            visibleReviewQuestions.map((q) => {
+              const userAns = testAnswers[q.id];
+              const isCorrect = userAns === q.correctIndex;
+              const isSkipped = userAns === undefined;
+              const bookmarked = progress.bookmarks.includes(q.id);
+              const inMistakes = Boolean(
+                progress.mistakes[q.id] && progress.mistakes[q.id].status !== 'mastered'
+              );
+              const qTimeSec = finalTestTimeByQ[q.id];
+
+              const reviewChapter = CHAPTER_BY_ID[q.chapterId];
+              return (
+                <div
+                  key={q.id}
+                  className="p-5 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] space-y-3.5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono tabular-nums">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#EEF0FA] dark:bg-indigo-500/15 text-[#1E1B5E] dark:text-indigo-200 font-semibold">
+                        Q.{q.number}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 font-sans font-medium">
+                        {SECTION_SHORT_LABELS[q.section]}
+                      </span>
+                      {typeof qTimeSec === 'number' && qTimeSec > 0 && (
+                        <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
+                          {qTimeSec}s
+                        </span>
+                      )}
                     {reviewChapter && config.source !== 'chapter' && (
                       <span className="text-zinc-500 dark:text-zinc-400 font-sans">
                         {SUBJECT_LABELS[reviewChapter.subject ?? 'zoology']} Ch. {reviewChapter.code}
@@ -1281,11 +1484,31 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                       onRecordApiUsage={onRecordApiUsage}
                     />
                   </div>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })
+          )}
         </div>
+
+        {reviewQuestions.length > reviewVisibleLimit && (
+          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            <button
+              type="button"
+              onClick={() => setReviewVisibleLimit((n) => n + 30)}
+              className="h-9 px-4 rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:border-indigo-300 cursor-pointer"
+            >
+              Show next {Math.min(30, reviewQuestions.length - reviewVisibleLimit)} questions
+            </button>
+            <button
+              type="button"
+              onClick={() => setReviewVisibleLimit(reviewQuestions.length)}
+              className="h-9 px-4 rounded-full bg-[#1E1B5E] dark:bg-indigo-500 text-white text-xs font-semibold cursor-pointer"
+            >
+              Show all ({reviewQuestions.length})
+            </button>
+          </div>
+        )}
       </div>
     );
   }
@@ -1319,24 +1542,6 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
     pyq: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-500/30',
     module: 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-200/80 dark:border-blue-500/30',
   };
-
-  const availableSectionTabs = useMemo(() => {
-    const present = new Set<SectionType>();
-    for (const q of baseQuestions) {
-      present.add(q.section);
-    }
-    const allOptions: ReadonlyArray<readonly [SectionType | 'all', string]> = [
-      ['all', 'All'],
-      ['liners', 'Liners'],
-      ['ar', 'A/R'],
-      ['mcq', 'MCQs'],
-      ['pyq', 'PYQs'],
-      ['module', 'Sahil Module'],
-    ];
-    return allOptions.filter(
-      ([sec]) => sec === 'all' || present.has(sec) || sectionFilter === sec
-    );
-  }, [baseQuestions, sectionFilter]);
 
   return (
     <div className="max-w-4xl mx-auto space-y-4 sm:space-y-5">
@@ -1383,7 +1588,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
           />
 
           {/* Study / Test Pill Switch */}
-          <div className="hidden sm:flex items-center gap-0.5 p-0.5 rounded-full bg-[#F3F4FA] dark:bg-[#1A1C26] border border-zinc-200/80 dark:border-zinc-800">
+          <div className="flex items-center gap-0.5 p-0.5 rounded-full bg-[#F3F4FA] dark:bg-[#1A1C26] border border-zinc-200/80 dark:border-zinc-800">
             {(
               [
                 ['study', 'Study'],
@@ -1391,9 +1596,10 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
               ] as const
             ).map(([m, label]) => (
               <button
+                type="button"
                 key={m}
                 onClick={() => onSwitchMode(m)}
-                className={`relative px-3 py-1 text-xs font-semibold rounded-full transition-colors whitespace-nowrap cursor-pointer ${
+                className={`relative px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-full transition-colors whitespace-nowrap cursor-pointer ${
                   config.mode === m
                     ? 'text-white'
                     : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
@@ -1434,6 +1640,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
 
           {/* Colorful Palette Toggle */}
           <button
+            type="button"
             onClick={() => setShowPalette((v) => !v)}
             className={`h-8 px-3 text-xs font-semibold rounded-full border transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
               showPalette
@@ -1447,14 +1654,16 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
 
           {config.mode === 'test' ? (
             <button
-              onClick={handleSubmitTest}
-              className="h-8 px-3.5 text-xs font-semibold rounded-full bg-[#1E1B5E] hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white transition-colors whitespace-nowrap shrink-0 shadow-xs cursor-pointer"
+              type="button"
+              onClick={() => handleSubmitTest(false)}
+              className="h-8 px-3.5 text-xs font-semibold rounded-full bg-[#1E1B5E] hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white transition-colors whitespace-nowrap shrink-0 shadow-xs cursor-pointer font-mono tabular-nums"
             >
-              Submit ({testAnsweredCount}/{filteredQuestions.length})
+              Submit ({testAnsweredCount}/{baseQuestions.length})
             </button>
           ) : (
             studyStats.attempted > 0 && (
               <button
+                type="button"
                 onClick={handleSaveStudySession}
                 disabled={studySessionSaved}
                 className={`h-8 px-3.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
@@ -1470,6 +1679,32 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
           )}
         </div>
       </div>
+
+      {/* Zero-Answer Confirmation Banner in Test Mode */}
+      {config.mode === 'test' && showBlankSubmitPrompt && (
+        <div className="px-4 py-3 rounded-2xl border border-amber-300/80 dark:border-amber-500/35 bg-amber-50 dark:bg-amber-950/30 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs text-amber-900 dark:text-amber-200">
+            <span className="font-semibold">No questions answered yet.</span>{' '}
+            <span>Submit a blank test or continue solving questions?</span>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setShowBlankSubmitPrompt(false)}
+              className="h-8 px-3 rounded-full border border-amber-300/80 dark:border-amber-500/40 bg-white dark:bg-[#191B24] text-xs font-semibold text-amber-900 dark:text-amber-200 cursor-pointer"
+            >
+              Keep Solving
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSubmitTest(true)}
+              className="h-8 px-3.5 rounded-full bg-amber-700 hover:bg-amber-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white text-xs font-semibold cursor-pointer"
+            >
+              Submit Anyway
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Section Filter Pills & Live Telemetry Strip */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
@@ -1600,7 +1835,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
             <span className="h-7 px-3 rounded-full bg-white dark:bg-[#14151D] border border-zinc-200/85 dark:border-zinc-800 inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 shadow-2xs">
               <span className="font-sans text-[11px] text-zinc-500">Answered</span>
               <strong className="text-[#1E1B5E] dark:text-indigo-200">
-                {testAnsweredCount} / {filteredQuestions.length}
+                {testAnsweredCount} / {baseQuestions.length}
               </strong>
             </span>
           )}
@@ -2278,7 +2513,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
           </div>
 
           {/* Bottom Navigation Bar — always mounted outside animated card so rapid Previous/Next taps never stall */}
-          <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-3">
+          <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => navigateToIndex(safeIndex - 1)}
@@ -2293,15 +2528,38 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
               Keys: {currentQuestion.section === 'liners' ? 'T / F' : '1–4'} · ← / → move · B save · M mistake
             </span>
 
-            <button
-              type="button"
-              onClick={() => navigateToIndex(safeIndex + 1)}
-              disabled={safeIndex >= filteredQuestions.length - 1}
-              className="group h-10 px-5 text-xs sm:text-sm font-semibold rounded-full bg-[#1E1B5E] hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-[transform,background-color] duration-150 active:scale-[0.97] flex items-center gap-1.5 shadow-xs cursor-pointer"
-            >
-              <span>Next</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
-            </button>
+            <div className="flex items-center gap-2">
+              {config.mode === 'test' && safeIndex < filteredQuestions.length - 1 && (
+                <button
+                  type="button"
+                  onClick={() => handleSubmitTest(false)}
+                  className="sm:hidden h-10 px-3.5 text-xs font-semibold rounded-full border border-indigo-200 dark:border-indigo-500/35 bg-[#F4F5FF] dark:bg-indigo-950/30 text-[#1E1B5E] dark:text-indigo-200 cursor-pointer"
+                >
+                  Submit ({testAnsweredCount}/{baseQuestions.length})
+                </button>
+              )}
+
+              {config.mode === 'test' && safeIndex >= filteredQuestions.length - 1 ? (
+                <button
+                  type="button"
+                  onClick={() => handleSubmitTest(false)}
+                  className="h-10 px-5 text-xs sm:text-sm font-semibold rounded-full bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white transition-[transform,background-color] duration-150 active:scale-[0.97] flex items-center gap-1.5 shadow-xs cursor-pointer"
+                >
+                  <span>Finish &amp; Submit Test</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => navigateToIndex(safeIndex + 1)}
+                  disabled={safeIndex >= filteredQuestions.length - 1}
+                  className="group h-10 px-5 text-xs sm:text-sm font-semibold rounded-full bg-[#1E1B5E] hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-[transform,background-color] duration-150 active:scale-[0.97] flex items-center gap-1.5 shadow-xs cursor-pointer"
+                >
+                  <span>Next</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}

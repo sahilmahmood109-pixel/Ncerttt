@@ -38,6 +38,7 @@ import {
   saveLocalLineWiseProgress,
   saveUserLineWiseProgress,
 } from '../utils/linewiseStorage';
+import { useBackButtonLayer } from '../utils/backNavigation';
 import {
   PlaybackHandle,
   buildClientStaticClipId,
@@ -96,6 +97,9 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [hintsEnabled, setHintsEnabled] = useState(true);
   const [editMode, setEditMode] = useState(false);
+
+  useBackButtonLayer(panelMode === 'upload', () => setPanelMode('reader'));
+  useBackButtonLayer(mobileDrawerOpen, () => setMobileDrawerOpen(false));
 
   // Audio Tutor state (Sarvam AI primary + permanent static MP3 cache)
   const [audioTutorOn, setAudioTutorOn] = useState(false);

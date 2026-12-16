@@ -37,6 +37,7 @@ import {
 } from '../utils/shortNotePdfs';
 import { DirectPdfViewer } from './DirectPdfViewer';
 import { MOTION_EASE } from './MotionPrimitives';
+import { useBackButtonLayer } from '../utils/backNavigation';
 
 interface ShortNotesViewProps {
   isAdmin?: boolean;
@@ -121,6 +122,16 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
     const [uploadProgress, setUploadProgress] = useState(0);
     const [uploadError, setUploadError] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+    useBackButtonLayer(Boolean(activePdf), () => {
+      setActivePdf(null);
+      setActivePdfBlob(null);
+    });
+    useBackButtonLayer(Boolean(showUploadModal && isAdmin), () => {
+      if (uploading) return false;
+      setShowUploadModal(false);
+      setReplacingPdf(null);
+    });
 
     // Subscribe in real-time to Admin-uploaded PDFs in Firestore
     const [syncWarning, setSyncWarning] = useState<string | null>(null);

@@ -122,7 +122,7 @@ if (Number.isFinite(runNumber) && runNumber > 0 && fs.existsSync(appGradlePath))
   fs.writeFileSync(appGradlePath, gradle);
 }
 
-// 8. Allow async HTML5/WebView audio playback (LineWise Audio Tutor & NCERT Voice) without autoplay blocks
+// 8. Allow async HTML5/WebView audio playback & step-by-step hardware Back navigation
 const mainActivityPath = path.join(
   root,
   'android',
@@ -138,10 +138,42 @@ const mainActivityPath = path.join(
 if (fs.existsSync(mainActivityPath)) {
   const mainActivityJava = `package com.sahil.knowyourncert;
 
+import android.os.Bundle;
 import android.webkit.WebView;
+import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                WebView webView = (bridge != null) ? bridge.getWebView() : null;
+                if (webView == null) {
+                    finish();
+                    return;
+                }
+                webView.evaluateJavascript(
+                    "(function(){if(typeof window.__kynHandleHardwareBack==='function'){return window.__kynHandleHardwareBack();}return 'fallback';})()",
+                    value -> {
+                        if (value != null && value.contains("exit")) {
+                            finish();
+                        } else if (value != null && value.contains("handled")) {
+                            // Handled step-by-step in JS
+                        } else if (webView.canGoBack()) {
+                            webView.goBack();
+                        } else {
+                            finish();
+                        }
+                    }
+                );
+            }
+        });
+    }
+
     @Override
     public void onStart() {
         super.onStart();
@@ -157,4 +189,4 @@ public class MainActivity extends BridgeActivity {
   fs.writeFileSync(mainActivityPath, mainActivityJava);
 }
 
-console.log('Configured Android launcher icons, dark splash screen, theme colors, and WebView audio playback successfully.');
+console.log('Configured Android launcher icons, dark splash screen, theme colors, WebView audio playback, and step-by-step back navigation successfully.');

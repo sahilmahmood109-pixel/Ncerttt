@@ -42,6 +42,7 @@ import {
   upsertUserPdfMasksInCloud,
 } from '../utils/cloudSync';
 import { postApiJson } from '../utils/apiUrl';
+import { useBackButtonLayer } from '../utils/backNavigation';
 import {
   ExtractedPdfPageText,
   NormalizedHighlightRect,
@@ -301,6 +302,8 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
   const [showInspector, setShowInspector] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1280 : true,
   );
+
+  useBackButtonLayer(fullscreen, () => setFullscreen(false));
   const [canvasDims, setCanvasDims] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
   const [viewportNonce, setViewportNonce] = useState<number>(0);
   const lastStageWidthRef = useRef<number>(0);

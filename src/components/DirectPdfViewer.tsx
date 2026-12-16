@@ -9,6 +9,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
+import { useBackButtonLayer } from '../utils/backNavigation';
 
 interface DirectPdfViewerProps {
   blob: Blob;
@@ -188,6 +189,8 @@ export const DirectPdfViewer: React.FC<DirectPdfViewerProps> = ({
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
   const [fitNonce, setFitNonce] = useState(0);
+
+  useBackButtonLayer(fullscreen, () => setFullscreen(false));
 
   useEffect(() => {
     const t = window.setTimeout(() => setFitNonce((n) => n + 1), 60);

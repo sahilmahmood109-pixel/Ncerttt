@@ -219,6 +219,11 @@ import {
 } from './utils/onboardingStorage';
 import { startOrganicLabIntroMusic, stopOrganicLabIntroMusic } from './utils/organicLabAudio';
 import { startBioLabIntroMusic, stopBioLabIntroMusic } from './utils/bioLabAudio';
+import {
+  clearAllBackLayersSync,
+  useBackButtonLayer,
+  useRootBackNavigation,
+} from './utils/backNavigation';
 
 const VIEW_PATHS: Record<AppView, string> = {
   dashboard: '/dashboard',
@@ -728,15 +733,55 @@ export default function App() {
       }
       setPreviousView(view);
       setMobileMenuOpen(false);
-      navigate(VIEW_PATHS[view]);
+      if (activeView !== view) {
+        navigate(VIEW_PATHS[view]);
+      }
       window.scrollTo({ top: 0, behavior: 'auto' });
     },
-    [navigate]
+    [activeView, navigate]
   );
 
   const handleExitPractice = useCallback(() => {
-    navigateTo(previousView);
-  }, [navigateTo, previousView]);
+    const hasGuard = clearAllBackLayersSync();
+    const locState = location.state as { __kynEnteredPracticeFromApp?: boolean } | null;
+    if (locState?.__kynEnteredPracticeFromApp) {
+      navigate(hasGuard ? -2 : -1);
+    } else {
+      navigate(VIEW_PATHS[previousView], { replace: true });
+    }
+  }, [location.state, navigate, previousView]);
+
+  const handleRootNavigateDashboardReplace = useCallback(() => {
+    stopOrganicLabIntroMusic();
+    stopBioLabIntroMusic();
+    setMobileMenuOpen(false);
+    navigate('/dashboard', { replace: true });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [navigate]);
+
+  useRootBackNavigation({
+    isReady: location.pathname !== '/' && !legacyViewRedirect,
+    activeView,
+    onNavigateDashboardReplace: handleRootNavigateDashboardReplace,
+    onExitPrompt: (msg) => setToastMessage(msg),
+  });
+
+  useBackButtonLayer(mobileMenuOpen, () => setMobileMenuOpen(false));
+  useBackButtonLayer(showGlobalSearch, () => setShowGlobalSearch(false));
+  useBackButtonLayer(showOnboardingModal, () => {
+    const next = { ...neetProfile, dismissed: true };
+    setNeetProfile(next);
+    saveNeetGoalProfile(next);
+    setShowOnboardingModal(false);
+  });
+  useBackButtonLayer(showShareCardModal, () => setShowShareCardModal(false));
+  useBackButtonLayer(showResetModal, () => setShowResetModal(false));
+  useBackButtonLayer(Boolean(reportingQuestion), () => setReportingQuestion(null));
+  useBackButtonLayer(Boolean(editingQuestionTarget), () => setEditingQuestionTarget(null));
+  useBackButtonLayer(showAuthModal, () => {
+    if (authBusy) return false;
+    setShowAuthModal(false);
+  });
 
   const handlePracticeBoundaryError = useCallback(() => {
     const latest = progressRef.current;
@@ -803,7 +848,10 @@ export default function App() {
           : options?.resumeQuestionId,
         exactQuestionJump: Boolean(options?.exactQuestionJump),
       });
-      navigate('/practice');
+      navigate('/practice', {
+        replace: activeView === 'practice',
+        state: { __kynEnteredPracticeFromApp: true },
+      });
       setMobileMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'auto' });
     },
@@ -877,7 +925,10 @@ export default function App() {
           mistakeStatusScope: scope,
         });
       }
-      navigate('/practice');
+      navigate('/practice', {
+        replace: activeView === 'practice',
+        state: { __kynEnteredPracticeFromApp: true },
+      });
       setMobileMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
@@ -907,7 +958,10 @@ export default function App() {
           initialSection: 'all',
         });
       }
-      navigate('/practice');
+      navigate('/practice', {
+        replace: activeView === 'practice',
+        state: { __kynEnteredPracticeFromApp: true },
+      });
       setMobileMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
@@ -928,7 +982,10 @@ export default function App() {
         mode: 'study',
         initialSection: 'all',
       });
-      navigate('/practice');
+      navigate('/practice', {
+        replace: activeView === 'practice',
+        state: { __kynEnteredPracticeFromApp: true },
+      });
       setMobileMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
@@ -950,7 +1007,10 @@ export default function App() {
         mode: payload.mode,
         initialSection: 'all',
       });
-      navigate('/practice');
+      navigate('/practice', {
+        replace: activeView === 'practice',
+        state: { __kynEnteredPracticeFromApp: true },
+      });
       setMobileMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
@@ -992,7 +1052,10 @@ export default function App() {
       mode: 'study',
       initialSection: 'all',
     });
-    navigate('/practice');
+    navigate('/practice', {
+      replace: activeView === 'practice',
+      state: { __kynEnteredPracticeFromApp: true },
+    });
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activeView, navigate]);
@@ -2939,6 +3002,12 @@ export default function App() {
                             onAdminEditQuestion={isAdmin ? handleAdminEditPracticeQuestion : undefined}
                             onRecordApiUsage={handleRecordAiApiUsage}
                             onSwitchMode={handleSwitchPracticeMode}
+                            onStartFocusedDrill={(title, questions, mode = 'study') =>
+                              startCustomMock({ title, questions, mode })
+                            }
+                            onOpenChapterStudy={(chapterId) =>
+                              startChapterPractice(chapterId, 'study', 'all')
+                            }
                           />
                         </ViewErrorBoundary>
                       ) : (

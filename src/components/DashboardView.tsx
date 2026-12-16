@@ -3,8 +3,6 @@ import { motion, useReducedMotion } from 'motion/react';
 import { User } from 'firebase/auth';
 import {
   ArrowRight,
-  ChevronRight,
-  Clock,
   Search,
 } from 'lucide-react';
 import {
@@ -16,9 +14,6 @@ import {
   BiologyCellIllustration,
   ChemistryIllustration,
   PhysicsIllustration,
-  QuickAnalysisBookmarkIcon,
-  QuickAnalysisMistakeIcon,
-  QuickAnalysisTrophyIcon,
   ToolkitBioLabIcon,
   ToolkitBioVaultIcon,
   ToolkitOrganicLabIcon,
@@ -47,8 +42,6 @@ import {
 } from '../types/ncert';
 import {
   ResumeCursorEntry,
-  formatDuration,
-  formatShortDate,
   getChapterResumePreview,
   getTodayKey,
   makeResumeCursorKey,
@@ -57,7 +50,6 @@ import { getDueMistakeEntries } from '../utils/spacedRepetitionCore';
 import { loadTodayDailyChallengeResult } from '../utils/dailyChallengeStorage';
 import { NeetGoalProfile } from '../utils/onboardingStorage';
 import { computeEffectiveTotalXp, loadStudyPathStore } from '../utils/studyPathStorage';
-import { StudyGoalAndHeatmap } from './StudyGoalAndHeatmap';
 import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
 
 const NEET_YEARS: (2026 | 2027 | 2028)[] = [2026, 2027, 2028];
@@ -140,7 +132,6 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
     onOpenChaptersWithSubject,
     onOpenView,
     onOpenRevisionHub,
-    onUpdateDailyGoal,
   }) => {
     const [streakIgnited, setStreakIgnited] = useState(false);
     const shouldReduceMotion = useReducedMotion();
@@ -1249,239 +1240,6 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           </div>
         </motion.section>
 
-        {/* 6. Quick Analysis & Performance Card (TrackPrep Grouped Card + Compact Bento Stats) */}
-        <motion.section
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.22, delay: 0.2, ease: MOTION_EASE }}
-          className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] overflow-hidden"
-        >
-          {/* 3-Column Compact Performance Strip */}
-          <div className="grid grid-cols-3 divide-x divide-zinc-100 dark:divide-zinc-800/90 border-b border-zinc-100 dark:border-zinc-800/90">
-            <div className="p-4 text-center">
-              <p className="text-[30px] font-semibold leading-[1.1] tracking-normal tabular-nums text-zinc-900 dark:text-zinc-50">
-                <AnimatedNumber value={stats.totalAttempted} />
-              </p>
-              <p className="mt-0.5 text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400">
-                Solved
-              </p>
-            </div>
-            <div className="p-4 text-center">
-              {stats.totalAttempted === 0 ? (
-                <>
-                  <p className="text-[30px] font-semibold leading-[1.1] tracking-normal tabular-nums text-zinc-400 dark:text-zinc-500">
-                    —
-                  </p>
-                  <p className="mt-0.5 text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400">
-                    Solve 5 Qs to unlock
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p
-                    className={`text-[30px] font-semibold leading-[1.1] tracking-normal tabular-nums ${
-                      stats.accuracy >= 75
-                        ? 'text-emerald-600 dark:text-emerald-400'
-                        : stats.accuracy >= 50
-                        ? 'text-amber-600 dark:text-amber-400'
-                        : 'text-red-500 dark:text-red-400'
-                    }`}
-                  >
-                    <AnimatedNumber value={stats.accuracy} suffix="%" />
-                  </p>
-                  <p className="mt-0.5 text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400">
-                    Right
-                  </p>
-                </>
-              )}
-            </div>
-            <div className="p-4 text-center">
-              {stats.totalAttempted === 0 ? (
-                <>
-                  <p className="text-[30px] font-semibold leading-[1.1] tracking-normal tabular-nums text-zinc-400 dark:text-zinc-500">
-                    —
-                  </p>
-                  <p className="mt-0.5 text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400">
-                    Net NEET score
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p
-                    className={`text-[30px] font-semibold leading-[1.1] tracking-normal tabular-nums ${
-                      stats.netScore >= 0
-                        ? 'text-[#1E1B5E] dark:text-indigo-300'
-                        : 'text-red-500 dark:text-red-400'
-                    }`}
-                  >
-                    <AnimatedNumber
-                      value={stats.netScore}
-                      prefix={stats.netScore > 0 ? '+' : ''}
-                    />
-                  </p>
-                  <p className="mt-0.5 text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400">
-                    Net score (<span className="font-mono text-[12px] tabular-nums">+4/-1</span>)
-                  </p>
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Quick Analysis Rows */}
-          <div className="px-4 sm:px-5 pt-3.5 pb-1">
-            <h2 className="text-[12px] font-semibold uppercase tracking-[0.06em] leading-[1.4] text-zinc-600 dark:text-zinc-400">
-              Quick analysis
-            </h2>
-          </div>
-
-          <div className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
-            <button
-              type="button"
-              onClick={() => onOpenView('mistakes')}
-              className="group w-full px-4 sm:px-5 py-3.5 text-left hover:bg-[#F8F9FD] dark:hover:bg-[#191B24] active:scale-[0.995] transition-all duration-150 flex items-center justify-between gap-4 cursor-pointer"
-            >
-              <div className="flex items-center gap-3.5 min-w-0">
-                <QuickAnalysisMistakeIcon className="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-[1.06]" />
-                <div className="min-w-0">
-                  <p className="text-[15px] font-semibold leading-[1.3] tracking-normal text-zinc-900 dark:text-zinc-100">
-                    Mistake Book
-                  </p>
-                  <p className="text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400 truncate">
-                    {dueMistakes.length > 0 ? (
-                      <>
-                        <span className="font-mono text-[12px] font-normal tabular-nums text-amber-700 dark:text-amber-400">
-                          {dueMistakes.length}
-                        </span>{' '}
-                        due for review ·{' '}
-                        <span className="font-mono text-[12px] font-normal tabular-nums">
-                          {stats.masteredMistakes}
-                        </span>{' '}
-                        mastered
-                      </>
-                    ) : (
-                      'Questions you missed to fix with SRS'
-                    )}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-900 dark:text-zinc-100">
-                  <AnimatedNumber value={stats.activeMistakes} />
-                </span>
-                <ChevronRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-700 dark:group-hover:text-zinc-200 transition-transform duration-150 group-hover:translate-x-1" />
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onOpenView('analysis')}
-              className="group w-full px-4 sm:px-5 py-3.5 text-left hover:bg-[#F8F9FD] dark:hover:bg-[#191B24] active:scale-[0.995] transition-all duration-150 flex items-center justify-between gap-4 cursor-pointer"
-            >
-              <div className="flex items-center gap-3.5 min-w-0">
-                <QuickAnalysisTrophyIcon className="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-[1.06]" />
-                <div className="min-w-0">
-                  <p className="text-[15px] font-semibold leading-[1.3] tracking-normal text-zinc-900 dark:text-zinc-100">
-                    Predicted NEET Score
-                  </p>
-                  <p className="text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400 truncate">
-                    Section accuracy · Mastery matrix · Rank &amp; speed analytics
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-900 dark:text-zinc-100">
-                  {stats.predictedScore !== null ? `${stats.predictedScore}/720` : '—'}
-                </span>
-                <ChevronRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-700 dark:group-hover:text-zinc-200 transition-transform duration-150 group-hover:translate-x-1" />
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onOpenView('bookmarks')}
-              className="group w-full px-4 sm:px-5 py-3.5 text-left hover:bg-[#F8F9FD] dark:hover:bg-[#191B24] active:scale-[0.995] transition-all duration-150 flex items-center justify-between gap-4 cursor-pointer"
-            >
-              <div className="flex items-center gap-3.5 min-w-0">
-                <QuickAnalysisBookmarkIcon className="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-[1.06]" />
-                <div className="min-w-0">
-                  <p className="text-[15px] font-semibold leading-[1.3] tracking-normal text-zinc-900 dark:text-zinc-100">
-                    Bookmarked
-                  </p>
-                  <p className="text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400 truncate">
-                    High-yield NCERT questions you saved
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-900 dark:text-zinc-100">
-                  <AnimatedNumber value={stats.bookmarksCount} />
-                </span>
-                <ChevronRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-700 dark:group-hover:text-zinc-200 transition-transform duration-150 group-hover:translate-x-1" />
-              </div>
-            </button>
-          </div>
-        </motion.section>
-
-        {/* 7. Daily Study Goal */}
-        <StudyGoalAndHeatmap
-          mode="goal-only"
-          dailyActivity={progress.dailyActivity}
-          dailyGoal={progress.dailyGoal}
-          onUpdateDailyGoal={onUpdateDailyGoal}
-        />
-
-        {/* 9. Recent Sessions */}
-        {progress.sessions.length > 0 && (
-          <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] p-5 sm:p-6">
-            <h2 className="text-[19px] font-semibold leading-[1.25] tracking-normal text-zinc-900 dark:text-zinc-100 mb-4 flex items-center gap-2">
-              <Clock className="w-4 h-4 text-zinc-500" />
-              <span>Recent Sessions</span>
-            </h2>
-            <div className="divide-y divide-zinc-100 dark:divide-zinc-800/70">
-              {[...progress.sessions]
-                .reverse()
-                .slice(0, 8)
-                .map((session) => (
-                  <div
-                    key={session.id}
-                    className="py-3 flex flex-wrap items-center justify-between gap-3"
-                  >
-                    <div>
-                      <div className="text-[15px] font-semibold leading-[1.3] tracking-normal text-zinc-900 dark:text-zinc-100">
-                        {session.chapterLabel}
-                      </div>
-                      <div className="text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400 mt-0.5">
-                        {session.mode === 'test' ? 'Timed Test' : 'Study Session'} ·{' '}
-                        {formatShortDate(session.timestamp)} ·{' '}
-                        <span className="font-mono text-[12px] font-normal tabular-nums">
-                          {formatDuration(session.durationSec)}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-4 font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums">
-                      <span className="text-zinc-600 dark:text-zinc-400">
-                        {session.correct}/{session.attempted} right
-                      </span>
-                      <span
-                        className={
-                          session.accuracy >= 75
-                            ? 'text-emerald-700 dark:text-emerald-400'
-                            : session.accuracy >= 50
-                            ? 'text-amber-700 dark:text-amber-400'
-                            : 'text-red-600 dark:text-red-400'
-                        }
-                      >
-                        {session.accuracy}%
-                      </span>
-                      <span className="text-zinc-900 dark:text-zinc-100">
-                        {session.score >= 0 ? `+${session.score}` : session.score} / {session.maxScore}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-            </div>
-          </div>
-        )}
       </div>
     );
   }

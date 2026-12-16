@@ -38,6 +38,7 @@ import {
   getWhiteboardPages,
   hasWhiteboardContent,
 } from '../utils/whiteboardPages';
+import { useBackButtonLayer } from '../utils/backNavigation';
 
 const PEN_COLORS: { hex: string; label: string }[] = [
   { hex: '#18181B', label: 'Ink (Black / White on Dark)' },
@@ -718,6 +719,12 @@ export const QuestionWhiteboardCanvas: React.FC<QuestionWhiteboardCanvasProps> =
       document.body.style.overflow = prevOverflow;
     };
   }, [isFullscreen]);
+
+  useBackButtonLayer(isFullscreen, () => {
+    persistNow(true);
+    setIsFullscreen(false);
+    onCloseFullscreen?.();
+  });
 
   const switchToPage = useCallback(
     (nextIndex: number) => {

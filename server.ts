@@ -3854,6 +3854,13 @@ Return pageOffset 1..${chunkPageCount} for each page in order, preserving every 
   if (!IS_PROD) {
     // Serve public/ and public/assets directly before Vite middleware so new static files, PDFs & diagrams never fall back to index.html when file watching is disabled
     app.use('/assets', express.static(path.resolve(__dirname, 'public', 'assets')));
+    app.use('/assets', (req, res, next) => {
+      if (/\.(?:pdf|mp3|wav|bin|webp|png|jpe?g|svg)$/i.test(req.path) || req.path.startsWith('/aistudio/')) {
+        res.status(404).json({ error: `Static asset not found: /assets${req.path}` });
+        return;
+      }
+      next();
+    });
     app.use(express.static(path.resolve(__dirname, 'public'), { index: false }));
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
