@@ -6,31 +6,74 @@ import {
   BarChart3,
   BookOpen,
   Clock,
+  FlaskConical,
+  Layers,
   NotebookPen,
   Play,
+  Search,
   TrendingUp,
   Trophy,
+  X,
 } from 'lucide-react';
-import { CHAPTERS } from '../data';
 import {
+  ALL_QUESTIONS,
+  BOTANY_CHAPTERS,
+  CHAPTERS,
+  CHEMISTRY_CHAPTERS,
+  PHYSICS_CHAPTERS,
+  ZOOLOGY_CHAPTERS,
+} from '../data';
+import {
+  ChapterMeta,
+  ClassLevel,
+  SECTION_SHORT_LABELS,
   SUBJECT_ACCENTS,
   SUBJECT_LABELS,
   SectionType,
   SubjectId,
   UserProgressState,
 } from '../types/ncert';
-import { formatShortDate } from '../utils/storage';
+import {
+  ResumeCursorEntry,
+  formatShortDate,
+  getChapterResumePreview,
+} from '../utils/storage';
 import {
   NEET_TARGET_SEC_PER_QUESTION,
   loadSpeedAnalytics,
   predictNeetRankBand,
 } from '../utils/speedAnalytics';
 import { MasteryBadges } from './MasteryBadges';
+import { MOTION_EASE } from './MotionPrimitives';
 import { PerformanceTrendChart, TrendPoint } from './PerformanceTrendChart';
 import { StudyGoalAndHeatmap } from './StudyGoalAndHeatmap';
 
+const SubjectTabDnaIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M4.5 2c0 3 7 3 7 6s-7 3-7 6" />
+    <path d="M11.5 2c0 3-7 3-7 6s7 3 7 6" />
+    <path d="M5.5 4.5h5M5.5 11.5h5" />
+  </svg>
+);
+
+const SubjectTabLeafIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M13 3C7.5 3 3.5 6.2 3.5 11.5c0 .7.1 1.1.1 1.1s.5.1 1.1.1C10 12.7 13 8.8 13 3Z" />
+    <path d="M3 13l5.5-5.5" />
+  </svg>
+);
+
+const SubjectTabAtomIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none" />
+    <ellipse cx="8" cy="8" rx="6" ry="2.6" transform="rotate(35 8 8)" />
+    <ellipse cx="8" cy="8" rx="6" ry="2.6" transform="rotate(-35 8 8)" />
+  </svg>
+);
+
 interface AnalysisViewProps {
   progress: UserProgressState;
+  resumeCursors: Record<string, ResumeCursorEntry>;
   onStartChapter: (
     chapterId: string,
     mode: 'study' | 'test',
@@ -44,11 +87,88 @@ interface AnalysisViewProps {
 export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
   ({
     progress,
+    resumeCursors,
     onStartChapter,
     onStartMistakeDrill,
     onUpdateDailyGoal,
   }) => {
     const [trendMode, setTrendMode] = useState<'daily' | 'sessions'>('daily');
+    const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
+    const [classFilter, setClassFilter] = useState<'all' | ClassLevel>('all');
+    const [chapterQuery, setChapterQuery] = useState('');
+
+    const sectionStats = useMemo(() => {
+      const sections: SectionType[] = ['liners', 'ar', 'mcq', 'pyq', 'module'];
+      return sections.map((sec) => {
+        const secQs = ALL_QUESTIONS.filter((q) => q.section === sec);
+        const secAttempts = secQs
+          .map((q) => progress.attempts[q.id])
+          .filter(Boolean);
+        const correct = secAttempts.filter((a) => a.isCorrect).length;
+        const attempted = secAttempts.length;
+        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        return {
+          section: sec,
+          label: SECTION_SHORT_LABELS[sec],
+          total: secQs.length,
+          attempted,
+          correct,
+          accuracy,
+        };
+      });
+    }, [progress.attempts]);
+
+    const chapterRows = useMemo(() => {
+      return CHAPTERS.map((ch: ChapterMeta) => {
+        const attemptedQs = ch.questions.filter((q) => Boolean(progress.attempts[q.id]));
+        const correctQs = attemptedQs.filter((q) => progress.attempts[q.id]?.isCorrect);
+        const attempted = attemptedQs.length;
+        const correct = correctQs.length;
+        const incorrect = attempted - correct;
+        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        const score = correct * 4 - incorrect;
+        const mistakeCount = ch.questions.filter(
+          (q) => progress.mistakes[q.id] && progress.mistakes[q.id].status !== 'mastered'
+        ).length;
+        const completion = Math.round((attempted / ch.questions.length) * 100);
+        const resumePreview = getChapterResumePreview(ch, progress, resumeCursors, 'all');
+        return {
+          chapter: ch,
+          attempted,
+          total: ch.questions.length,
+          correct,
+          incorrect,
+          accuracy,
+          score,
+          mistakeCount,
+          completion,
+          resumePreview,
+        };
+      });
+    }, [progress, resumeCursors]);
+
+    const filteredChapterRows = useMemo(() => {
+      const q = chapterQuery.trim().toLowerCase();
+      return chapterRows.filter((r) => {
+        const subj: SubjectId = r.chapter.subject ?? 'zoology';
+        if (subjectFilter !== 'all' && subj !== subjectFilter) return false;
+        if (classFilter !== 'all' && r.chapter.classLevel !== classFilter) return false;
+        if (
+          q &&
+          !r.chapter.title.toLowerCase().includes(q) &&
+          !r.chapter.code.toLowerCase().includes(q)
+        ) {
+          return false;
+        }
+        return true;
+      });
+    }, [chapterRows, subjectFilter, classFilter, chapterQuery]);
+
+    const weakestChapter = useMemo(() => {
+      const attemptedChapters = chapterRows.filter((r) => r.attempted >= 3);
+      if (attemptedChapters.length === 0) return null;
+      return [...attemptedChapters].sort((a, b) => a.accuracy - b.accuracy)[0];
+    }, [chapterRows]);
 
     // Weak-Topic Priority Radar calculation (Top weak chapters needing immediate focus)
     const weakChapters = useMemo(() => {
@@ -253,7 +373,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
-              DEEP DIAGNOSTICS · PRIORITY RADAR · ACTIVITY &amp; ACCURACY TRENDS
+              DEEP DIAGNOSTICS · SECTION ACCURACY · CHAPTERWISE MASTERY · TRENDS
             </p>
             <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2.5">
               <BarChart3 className="w-6 h-6 text-emerald-500" />
@@ -512,7 +632,357 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
           )}
         </div>
 
-        {/* 2. 16-Week Study Activity Heatmap */}
+        {/* 1B. Section Accuracy Breakdown */}
+        <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h2 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                Section Accuracy
+              </h2>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                Mastery across NCERT Liners, A&amp;R, MCQs &amp; 37 Years PYQs
+              </p>
+            </div>
+            {weakestChapter ? (
+              <div className="flex items-center gap-3 text-xs">
+                <span className="text-zinc-500 dark:text-zinc-400">
+                  Needs focus:{' '}
+                  <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">
+                    {weakestChapter.chapter.shortTitle}
+                  </strong>{' '}
+                  <span className="font-mono tabular-nums">
+                    ({weakestChapter.accuracy}% · {weakestChapter.attempted} Qs)
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onStartChapter(weakestChapter.chapter.id, 'study')}
+                  className="h-8 px-3 rounded-lg text-xs font-semibold bg-[#1E1B5E] text-white hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                >
+                  Revise
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onStartChapter('ch1', 'study')}
+                className="h-8 px-3 rounded-lg text-xs font-semibold bg-[#1E1B5E] text-white hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto transition-colors"
+              >
+                Start Ch. 1
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+            {sectionStats.map((sec) => (
+              <div key={sec.section}>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                    {sec.label}
+                  </span>
+                  <span className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+                    {sec.attempted > 0 ? `${sec.accuracy}%` : '—'} · {sec.attempted}/{sec.total}
+                  </span>
+                </div>
+                <div className="mt-2 h-1.5 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${sec.attempted > 0 ? sec.accuracy : 0}%` }}
+                    transition={{ duration: 0.45, delay: 0.06, ease: MOTION_EASE }}
+                    className={`h-full rounded-full ${
+                      sec.accuracy >= 75
+                        ? 'bg-emerald-500'
+                        : sec.accuracy >= 50
+                        ? 'bg-amber-500'
+                        : sec.attempted > 0
+                        ? 'bg-red-500'
+                        : 'bg-zinc-300 dark:bg-zinc-700'
+                    }`}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 2. Chapterwise Mastery Matrix */}
+        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] overflow-hidden">
+          <div className="p-5 sm:p-6 border-b border-zinc-100 dark:border-zinc-800 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                  Chapterwise Mastery Matrix
+                </h2>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                  <span className="font-mono tabular-nums">{ZOOLOGY_CHAPTERS.length}</span> Zoology ·{' '}
+                  <span className="font-mono tabular-nums">{BOTANY_CHAPTERS.length}</span> Botany ·{' '}
+                  <span className="font-mono tabular-nums">{CHEMISTRY_CHAPTERS.length}</span> Chemistry ·{' '}
+                  <span className="font-mono tabular-nums">{PHYSICS_CHAPTERS.length}</span> Physics active chapters
+                </p>
+              </div>
+
+              {/* Live chapter search */}
+              <div className="relative w-full sm:w-60 shrink-0">
+                <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={chapterQuery}
+                  onChange={(e) => setChapterQuery(e.target.value)}
+                  placeholder="Filter chapters..."
+                  aria-label="Filter chapters in mastery matrix"
+                  className="w-full h-9 pl-8 pr-8 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#181922] text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-400"
+                />
+                {chapterQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setChapterQuery('')}
+                    aria-label="Clear chapter filter"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 min-w-0 max-w-full">
+              <div
+                role="tablist"
+                aria-label="Filter chapters by subject"
+                className="flex flex-nowrap items-center gap-1 p-1 rounded-xl bg-zinc-100/90 dark:bg-[#191B26] border border-zinc-200/90 dark:border-zinc-800/90 shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)] max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {(
+                  [
+                    {
+                      id: 'all' as const,
+                      label: 'All',
+                      count: CHAPTERS.length,
+                      Icon: Layers,
+                      activeBg: 'bg-[#1E1B5E] dark:bg-indigo-500',
+                      iconColor: 'text-zinc-500 dark:text-zinc-400',
+                    },
+                    {
+                      id: 'zoology' as const,
+                      label: 'Zoology',
+                      count: ZOOLOGY_CHAPTERS.length,
+                      Icon: SubjectTabDnaIcon,
+                      activeBg: 'bg-indigo-600 dark:bg-indigo-500',
+                      iconColor: 'text-indigo-500 dark:text-indigo-400',
+                    },
+                    {
+                      id: 'botany' as const,
+                      label: 'Botany',
+                      count: BOTANY_CHAPTERS.length,
+                      Icon: SubjectTabLeafIcon,
+                      activeBg: 'bg-emerald-600 dark:bg-emerald-500',
+                      iconColor: 'text-emerald-500 dark:text-emerald-400',
+                    },
+                    {
+                      id: 'chemistry' as const,
+                      label: 'Chemistry',
+                      count: CHEMISTRY_CHAPTERS.length,
+                      Icon: FlaskConical,
+                      activeBg: 'bg-sky-600 dark:bg-sky-500',
+                      iconColor: 'text-sky-500 dark:text-sky-400',
+                    },
+                    {
+                      id: 'physics' as const,
+                      label: 'Physics',
+                      count: PHYSICS_CHAPTERS.length,
+                      Icon: SubjectTabAtomIcon,
+                      activeBg: 'bg-rose-600 dark:bg-rose-500',
+                      iconColor: 'text-rose-500 dark:text-rose-400',
+                    },
+                  ] as const
+                ).map(({ id: subj, label, count, Icon, activeBg, iconColor }) => {
+                  const active = subjectFilter === subj;
+                  return (
+                    <button
+                      key={subj}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setSubjectFilter(subj)}
+                      className={`relative h-8 px-3 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60 ${
+                        active
+                          ? 'text-white'
+                          : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-white/60 dark:hover:bg-white/[0.04]'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="analysis-subject-pill"
+                          transition={{ duration: 0.2, ease: MOTION_EASE }}
+                          className={`absolute inset-0 rounded-lg shadow-xs ${activeBg}`}
+                        />
+                      )}
+                      <span className="relative z-10 inline-flex items-center gap-1.5">
+                        <Icon
+                          className={`w-3.5 h-3.5 shrink-0 ${
+                            active ? 'text-white/95' : iconColor
+                          }`}
+                        />
+                        <span>{label}</span>
+                        <span
+                          className={`font-mono text-[10px] tabular-nums ${
+                            active
+                              ? 'text-white/80'
+                              : 'text-zinc-400 dark:text-zinc-500'
+                          }`}
+                        >
+                          {count}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+                {(['all', 'Class XI', 'Class XII'] as const).map((lvl) => {
+                  const active = classFilter === lvl;
+                  return (
+                    <button
+                      key={lvl}
+                      type="button"
+                      onClick={() => setClassFilter(lvl)}
+                      className={`relative px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        active
+                          ? 'text-white'
+                          : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="analysis-class-pill"
+                          transition={{ duration: 0.22, ease: MOTION_EASE }}
+                          className="absolute inset-0 rounded-md bg-[#1E1B5E] dark:bg-indigo-500 shadow-xs"
+                        />
+                      )}
+                      <span className="relative z-10">
+                        {lvl === 'all' ? 'All Classes' : lvl}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto">
+            {filteredChapterRows.length === 0 ? (
+              <div className="py-10 px-6 text-center space-y-2">
+                <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                  No chapters match your filter
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubjectFilter('all');
+                    setClassFilter('all');
+                    setChapterQuery('');
+                  }}
+                  className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                >
+                  Reset filters
+                </button>
+              </div>
+            ) : (
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-zinc-100 dark:border-zinc-800 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                    <th className="py-3 px-6">Chapter</th>
+                    <th className="py-3 px-4 text-right">Attempted</th>
+                    <th className="py-3 px-4 text-right">Accuracy</th>
+                    <th className="py-3 px-4 text-right">Net Score</th>
+                    <th className="py-3 px-4 text-right">Mistakes</th>
+                    <th className="py-3 px-6 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/70 text-sm">
+                  {filteredChapterRows.map((row) => (
+                    <tr
+                      key={row.chapter.id}
+                      className="hover:bg-[#F8F9FD] dark:hover:bg-[#191B24] transition-colors"
+                    >
+                      <td className="py-3.5 px-6">
+                        <div className="font-medium text-zinc-900 dark:text-zinc-100">
+                          <span className="font-mono text-xs tabular-nums text-zinc-400 dark:text-zinc-500 mr-2.5">
+                            {row.chapter.code.padStart(2, '0')}
+                          </span>
+                          {row.chapter.title}
+                        </div>
+                        <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 pl-6 flex items-center gap-1.5">
+                          <span
+                            className={`font-medium ${
+                              SUBJECT_ACCENTS[row.chapter.subject ?? 'zoology'].text
+                            }`}
+                          >
+                            {SUBJECT_LABELS[row.chapter.subject ?? 'zoology']}
+                          </span>
+                          <span>
+                            · {row.chapter.classLevel} ·{' '}
+                            <span className="font-mono tabular-nums">{row.completion}%</span> completed
+                          </span>
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-4 text-right font-mono text-xs tabular-nums text-zinc-700 dark:text-zinc-300">
+                        {row.attempted} / {row.total}
+                      </td>
+                      <td className="py-3.5 px-4 text-right font-mono text-xs tabular-nums">
+                        {row.attempted > 0 ? (
+                          <span
+                            className={
+                              row.accuracy >= 75
+                                ? 'text-emerald-600 dark:text-emerald-400 font-medium'
+                                : row.accuracy >= 50
+                                ? 'text-amber-600 dark:text-amber-400 font-medium'
+                                : 'text-red-600 dark:text-red-400 font-medium'
+                            }
+                          >
+                            {row.accuracy}%
+                          </span>
+                        ) : (
+                          <span className="text-zinc-400 dark:text-zinc-600">—</span>
+                        )}
+                      </td>
+                      <td className="py-3.5 px-4 text-right font-mono text-xs tabular-nums text-zinc-700 dark:text-zinc-300">
+                        {row.attempted > 0 ? (row.score >= 0 ? `+${row.score}` : row.score) : '—'}
+                      </td>
+                      <td className="py-3.5 px-4 text-right font-mono text-xs tabular-nums">
+                        {row.mistakeCount > 0 ? (
+                          <span className="text-amber-600 dark:text-amber-400">{row.mistakeCount}</span>
+                        ) : (
+                          <span className="text-zinc-400 dark:text-zinc-600">0</span>
+                        )}
+                      </td>
+                      <td className="py-3.5 px-6 text-right">
+                        <button
+                          type="button"
+                          onClick={() => onStartChapter(row.chapter.id, 'study')}
+                          className="text-xs font-semibold text-[#1E1B5E] dark:text-indigo-300 hover:underline underline-offset-4 whitespace-nowrap cursor-pointer"
+                        >
+                          {row.resumePreview.canResume ? (
+                            <>
+                              Resume{' '}
+                              <span className="font-mono tabular-nums">
+                                Q.{row.resumePreview.questionNumber}
+                              </span>
+                            </>
+                          ) : (
+                            'Practice'
+                          )}
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+
+        {/* 3. 16-Week Study Activity Heatmap */}
         <StudyGoalAndHeatmap
           mode="heatmap-only"
           dailyActivity={progress.dailyActivity}

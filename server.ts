@@ -3867,6 +3867,13 @@ Return pageOffset 1..${chunkPageCount} for each page in order, preserving every 
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     const publicDir = path.resolve(__dirname, 'public');
+    app.use(
+      '/assets',
+      express.static(path.join(distDir, 'assets'), {
+        maxAge: '1y',
+        immutable: true,
+      })
+    );
     app.use(express.static(distDir, { index: false }));
     app.use(express.static(publicDir, { index: false }));
     app.get('*', (req, res, next) => {
@@ -3874,6 +3881,7 @@ Return pageOffset 1..${chunkPageCount} for each page in order, preserving every 
         next();
         return;
       }
+      res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }

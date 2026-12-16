@@ -5,16 +5,11 @@ import {
   ArrowRight,
   ChevronRight,
   Clock,
-  FlaskConical,
-  Layers,
   Search,
 } from 'lucide-react';
 import {
-  VectorBoltSpark,
   VectorPlaySolid,
   VectorResetLoop,
-  VectorShareArrow,
-  VectorStackDue,
   VectorStreakFlame,
 } from './DashboardIcons';
 import {
@@ -24,31 +19,27 @@ import {
   QuickAnalysisBookmarkIcon,
   QuickAnalysisMistakeIcon,
   QuickAnalysisTrophyIcon,
-  StudyMascotDoodle,
-  ToolkitMockIcon,
-  ToolkitNotesIcon,
+  ToolkitBioLabIcon,
+  ToolkitBioVaultIcon,
   ToolkitOrganicLabIcon,
   ToolkitPyqIcon,
   ToolkitRevealIcon,
+  ToolkitStudyPathIcon,
   ZoologyDnaIllustration,
 } from './EdTechIllustrations';
 import {
-  ALL_QUESTIONS,
-  BOTANY_CHAPTERS,
-  CHAPTERS,
-  CHAPTER_BY_ID,
-  CHEMISTRY_CHAPTERS,
-  PHYSICS_CHAPTERS,
-  ZOOLOGY_CHAPTERS,
-} from '../data';
-import { CURATED_NCERT_FLASHCARDS } from '../data/flashcards';
-import { SHORT_NOTE_CHAPTERS } from '../data/shortNotes';
+  CATALOG_CHAPTERS,
+  CATALOG_CHAPTER_BY_ID,
+  CATALOG_COUNTS,
+  CATALOG_SUBJECT_TOTALS,
+  CATALOG_TOTAL_CHAPTERS,
+  CATALOG_TOTAL_PYQ_COUNT,
+  CATALOG_TOTAL_QUESTIONS,
+  type ChapterCatalogEntry,
+} from '../data/catalogMeta';
+import { getLoadedQuestionBank } from '../data/questionBankLoader';
 import {
-  ChapterMeta,
-  ClassLevel,
   Question,
-  SECTION_SHORT_LABELS,
-  SUBJECT_ACCENTS,
   SUBJECT_LABELS,
   SectionType,
   SubjectId,
@@ -60,42 +51,14 @@ import {
   formatShortDate,
   getChapterResumePreview,
   getTodayKey,
+  makeResumeCursorKey,
 } from '../utils/storage';
-import { getDueMistakes } from '../utils/spacedRepetition';
-import { loadTodayDailyChallengeResult } from '../utils/dailyChallenge';
+import { getDueMistakeEntries } from '../utils/spacedRepetitionCore';
+import { loadTodayDailyChallengeResult } from '../utils/dailyChallengeStorage';
 import { NeetGoalProfile } from '../utils/onboardingStorage';
+import { computeEffectiveTotalXp, loadStudyPathStore } from '../utils/studyPathStorage';
 import { StudyGoalAndHeatmap } from './StudyGoalAndHeatmap';
-import { AnimatedGoalRing, AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
-
-const SUBJECT_SHORT_CODES: Record<SubjectId, string> = {
-  zoology: 'Zoo',
-  botany: 'Bot',
-  chemistry: 'Chem',
-  physics: 'Phy',
-};
-
-const SubjectTabDnaIcon: React.FC<{ className?: string }> = ({ className }) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-    <path d="M4.5 2c0 3 7 3 7 6s-7 3-7 6" />
-    <path d="M11.5 2c0 3-7 3-7 6s7 3 7 6" />
-    <path d="M5.5 4.5h5M5.5 11.5h5" />
-  </svg>
-);
-
-const SubjectTabLeafIcon: React.FC<{ className?: string }> = ({ className }) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-    <path d="M13 3C7.5 3 3.5 6.2 3.5 11.5c0 .7.1 1.1.1 1.1s.5.1 1.1.1C10 12.7 13 8.8 13 3Z" />
-    <path d="M3 13l5.5-5.5" />
-  </svg>
-);
-
-const SubjectTabAtomIcon: React.FC<{ className?: string }> = ({ className }) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-    <circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none" />
-    <ellipse cx="8" cy="8" rx="6" ry="2.6" transform="rotate(35 8 8)" />
-    <ellipse cx="8" cy="8" rx="6" ry="2.6" transform="rotate(-35 8 8)" />
-  </svg>
-);
+import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
 
 const NEET_YEARS: (2026 | 2027 | 2028)[] = [2026, 2027, 2028];
 
@@ -132,7 +95,9 @@ interface DashboardViewProps {
     options?: { startFromBeginning?: boolean; resumeQuestionId?: string }
   ) => void;
   onStartMistakeDrill: (customQuestions?: Question[]) => void;
+  onStartDueMistakes?: (questionIds: string[]) => void;
   onStartDailyChallenge?: () => void;
+  questionBankReady?: boolean;
   onOpenGoalSetup?: () => void;
   onSelectTargetYear?: (year: 2026 | 2027 | 2028) => void;
   onOpenGlobalSearch?: () => void;
@@ -141,8 +106,11 @@ interface DashboardViewProps {
   onOpenView: (
     view:
       | 'chapters'
+      | 'study-path'
       | 'linewise'
       | 'organic-lab'
+      | 'bio-lab'
+      | 'bio-vault'
       | 'notes'
       | 'revision'
       | 'analysis'
@@ -164,18 +132,16 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
     neetProfile,
     onStartChapter,
     onStartMistakeDrill,
+    onStartDueMistakes,
     onStartDailyChallenge,
-    onOpenGoalSetup,
+    questionBankReady,
     onSelectTargetYear,
     onOpenGlobalSearch,
     onOpenChaptersWithSubject,
-    onOpenShareCard,
     onOpenView,
     onOpenRevisionHub,
     onUpdateDailyGoal,
   }) => {
-    const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
-    const [classFilter, setClassFilter] = useState<'all' | ClassLevel>('all');
     const [streakIgnited, setStreakIgnited] = useState(false);
     const shouldReduceMotion = useReducedMotion();
 
@@ -216,23 +182,17 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
     const todayKey = getTodayKey();
     const todayAttempted = progress.dailyActivity[todayKey]?.attempted ?? 0;
     const dailyGoal = progress.dailyGoal ?? 50;
-    const dueMistakes = useMemo(() => getDueMistakes(progress), [progress]);
+    const dueMistakes = useMemo(() => getDueMistakeEntries(progress), [progress]);
     const todayChallengeResult = useMemo(
       () => loadTodayDailyChallengeResult(todayKey),
       [todayKey, progress.sessions.length]
     );
 
-    const flashcardCounts = useMemo(() => {
-      let bio = 0;
-      let chem = 0;
-      let phy = 0;
-      for (const c of CURATED_NCERT_FLASHCARDS) {
-        if (c.subject === 'botany' || c.subject === 'zoology') bio++;
-        else if (c.subject === 'chemistry') chem++;
-        else if (c.subject === 'physics') phy++;
-      }
-      return { bio, chem, phy };
-    }, []);
+    const flashcardCounts = {
+      bio: CATALOG_COUNTS.flashcardsBio,
+      chem: CATALOG_COUNTS.flashcardsChem,
+      phy: CATALOG_COUNTS.flashcardsPhy,
+    };
 
     const stats = useMemo(() => {
       const attemptList = Object.values(progress.attempts);
@@ -273,7 +233,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
       }
 
       return {
-        totalQuestions: ALL_QUESTIONS.length,
+        totalQuestions: CATALOG_TOTAL_QUESTIONS,
         totalAttempted,
         totalCorrect,
         totalIncorrect,
@@ -302,106 +262,109 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
     }, [stats.streak]);
 
     const subjectProgress = useMemo(() => {
-      const calc = (chapters: ChapterMeta[]) => {
-        let total = 0;
-        let attempted = 0;
-        for (const ch of chapters) {
-          total += ch.questions.length;
-          for (const q of ch.questions) {
-            if (progress.attempts[q.id]) attempted++;
-          }
+      const attemptedBySubject: Record<SubjectId, number> = {
+        physics: 0,
+        chemistry: 0,
+        botany: 0,
+        zoology: 0,
+      };
+      for (const att of Object.values(progress.attempts)) {
+        const ch = CATALOG_CHAPTER_BY_ID[att.chapterId];
+        if (ch) {
+          attemptedBySubject[ch.subject] += 1;
         }
-        return { chapters: chapters.length, total, attempted };
-      };
+      }
       return {
-        physics: calc(PHYSICS_CHAPTERS),
-        chemistry: calc(CHEMISTRY_CHAPTERS),
-        botany: calc(BOTANY_CHAPTERS),
-        zoology: calc(ZOOLOGY_CHAPTERS),
+        physics: {
+          chapters: CATALOG_SUBJECT_TOTALS.physics.chapters,
+          total: CATALOG_SUBJECT_TOTALS.physics.total,
+          attempted: Math.min(CATALOG_SUBJECT_TOTALS.physics.total, attemptedBySubject.physics),
+        },
+        chemistry: {
+          chapters: CATALOG_SUBJECT_TOTALS.chemistry.chapters,
+          total: CATALOG_SUBJECT_TOTALS.chemistry.total,
+          attempted: Math.min(CATALOG_SUBJECT_TOTALS.chemistry.total, attemptedBySubject.chemistry),
+        },
+        botany: {
+          chapters: CATALOG_SUBJECT_TOTALS.botany.chapters,
+          total: CATALOG_SUBJECT_TOTALS.botany.total,
+          attempted: Math.min(CATALOG_SUBJECT_TOTALS.botany.total, attemptedBySubject.botany),
+        },
+        zoology: {
+          chapters: CATALOG_SUBJECT_TOTALS.zoology.chapters,
+          total: CATALOG_SUBJECT_TOTALS.zoology.total,
+          attempted: Math.min(CATALOG_SUBJECT_TOTALS.zoology.total, attemptedBySubject.zoology),
+        },
       };
     }, [progress.attempts]);
-
-    const sectionStats = useMemo(() => {
-      const sections: SectionType[] = ['liners', 'ar', 'mcq', 'pyq', 'module'];
-      return sections.map((sec) => {
-        const secQs = ALL_QUESTIONS.filter((q) => q.section === sec);
-        const secAttempts = secQs
-          .map((q) => progress.attempts[q.id])
-          .filter(Boolean);
-        const correct = secAttempts.filter((a) => a.isCorrect).length;
-        const attempted = secAttempts.length;
-        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
-        return {
-          section: sec,
-          label: SECTION_SHORT_LABELS[sec],
-          total: secQs.length,
-          attempted,
-          correct,
-          accuracy,
-        };
-      });
-    }, [progress.attempts]);
-
-    const chapterRows = useMemo(() => {
-      return CHAPTERS.map((ch: ChapterMeta) => {
-        const attemptedQs = ch.questions.filter((q) => Boolean(progress.attempts[q.id]));
-        const correctQs = attemptedQs.filter((q) => progress.attempts[q.id]?.isCorrect);
-        const attempted = attemptedQs.length;
-        const correct = correctQs.length;
-        const incorrect = attempted - correct;
-        const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
-        const score = correct * 4 - incorrect;
-        const mistakeCount = ch.questions.filter(
-          (q) => progress.mistakes[q.id] && progress.mistakes[q.id].status !== 'mastered'
-        ).length;
-        const completion = Math.round((attempted / ch.questions.length) * 100);
-        const resumePreview = getChapterResumePreview(ch, progress, resumeCursors, 'all');
-        return {
-          chapter: ch,
-          attempted,
-          total: ch.questions.length,
-          correct,
-          incorrect,
-          accuracy,
-          score,
-          mistakeCount,
-          completion,
-          resumePreview,
-        };
-      });
-    }, [progress, resumeCursors]);
 
     const resumeTarget = useMemo(() => {
-      let targetChapter: ChapterMeta | undefined =
-        progress.lastVisitedChapterId && CHAPTER_BY_ID[progress.lastVisitedChapterId]
-          ? CHAPTER_BY_ID[progress.lastVisitedChapterId]
+      let targetChapter: ChapterCatalogEntry | undefined =
+        progress.lastVisitedChapterId && CATALOG_CHAPTER_BY_ID[progress.lastVisitedChapterId]
+          ? CATALOG_CHAPTER_BY_ID[progress.lastVisitedChapterId]
           : undefined;
 
       if (!targetChapter) {
         let latestTs = '';
         let latestChapterId = '';
         for (const att of Object.values(progress.attempts)) {
-          if (att.lastAttemptedAt >= latestTs && CHAPTER_BY_ID[att.chapterId]) {
+          if (att.lastAttemptedAt >= latestTs && CATALOG_CHAPTER_BY_ID[att.chapterId]) {
             latestTs = att.lastAttemptedAt;
             latestChapterId = att.chapterId;
           }
         }
         if (latestChapterId) {
-          targetChapter = CHAPTER_BY_ID[latestChapterId];
+          targetChapter = CATALOG_CHAPTER_BY_ID[latestChapterId];
         }
       }
 
       if (!targetChapter) return null;
 
-      const preview = getChapterResumePreview(
-        targetChapter,
-        progress,
-        resumeCursors,
-        'all'
-      );
-      const attemptedInChapter = targetChapter.questions.filter((q) =>
-        Boolean(progress.attempts[q.id])
-      ).length;
+      let attemptedInChapter = 0;
+      for (const att of Object.values(progress.attempts)) {
+        if (att.chapterId === targetChapter.id) {
+          attemptedInChapter += 1;
+        }
+      }
+
+      const loadedBank = getLoadedQuestionBank();
+      const loadedChapter = loadedBank?.CHAPTER_BY_ID[targetChapter.id];
+      let preview: {
+        questionNumber: number;
+        questionId?: string;
+        total: number;
+        canResume: boolean;
+      };
+
+      if (loadedChapter) {
+        const fullPreview = getChapterResumePreview(
+          loadedChapter,
+          progress,
+          resumeCursors,
+          'all'
+        );
+        preview = {
+          questionNumber: fullPreview.questionNumber,
+          questionId: fullPreview.questionId,
+          total: fullPreview.total,
+          canResume: fullPreview.canResume,
+        };
+      } else {
+        const cursorKey = makeResumeCursorKey('chapter', targetChapter.id, 'all');
+        const savedCursorId =
+          resumeCursors[cursorKey]?.questionId ??
+          (progress.lastVisitedChapterId === targetChapter.id
+            ? progress.lastVisitedQuestionId
+            : undefined);
+        const total = targetChapter.questionCount;
+        const estimatedNumber = Math.min(total, Math.max(1, attemptedInChapter + 1));
+        preview = {
+          questionNumber: estimatedNumber,
+          questionId: savedCursorId,
+          total,
+          canResume: Boolean(savedCursorId) || attemptedInChapter > 0,
+        };
+      }
 
       if (!preview.canResume && attemptedInChapter === 0 && !progress.lastVisitedChapterId) {
         return null;
@@ -412,38 +375,46 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
         preview,
         attemptedInChapter,
         completion: Math.round(
-          (attemptedInChapter / Math.max(1, targetChapter.questions.length)) * 100
+          (attemptedInChapter / Math.max(1, preview.total)) * 100
         ),
       };
-    }, [progress, resumeCursors]);
+    }, [progress, resumeCursors, questionBankReady]);
 
-    const filteredChapterRows = useMemo(() => {
-      return chapterRows.filter((r) => {
-        const subj: SubjectId = r.chapter.subject ?? 'zoology';
-        if (subjectFilter !== 'all' && subj !== subjectFilter) return false;
-        if (classFilter !== 'all' && r.chapter.classLevel !== classFilter) return false;
-        return true;
-      });
-    }, [chapterRows, subjectFilter, classFilter]);
+    const last7Days = useMemo(() => {
+      const letters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const items: {
+        key: string;
+        letter: string;
+        attempted: number;
+        isToday: boolean;
+        completed: boolean;
+      }[] = [];
+      for (let offset = 6; offset >= 0; offset--) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - offset);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(
+          d.getDate()
+        ).padStart(2, '0')}`;
+        const attempted = progress.dailyActivity[key]?.attempted ?? 0;
+        const isToday = offset === 0;
+        items.push({
+          key,
+          letter: letters[d.getDay()],
+          attempted,
+          isToday,
+          completed: isToday ? attempted >= dailyGoal : attempted > 0,
+        });
+      }
+      return items;
+    }, [progress.dailyActivity, dailyGoal]);
 
-    const weakestChapter = useMemo(() => {
-      const attemptedChapters = chapterRows.filter((r) => r.attempted >= 3);
-      if (attemptedChapters.length === 0) return null;
-      return [...attemptedChapters].sort((a, b) => a.accuracy - b.accuracy)[0];
-    }, [chapterRows]);
-
-    const primaryCtaLabel = useMemo(() => {
-      if (!resumeTarget) return 'Start Chapter 1';
-      const subjShort = SUBJECT_SHORT_CODES[resumeTarget.chapter.subject ?? 'zoology'];
-      const qSuffix = resumeTarget.preview.canResume
-        ? ` · Q.${resumeTarget.preview.questionNumber}`
-        : '';
-      return `Resume ${subjShort} Ch. ${resumeTarget.chapter.code}${qSuffix}`;
-    }, [resumeTarget]);
-
-    const handleYearClick = (yr: 2026 | 2027 | 2028) => {
-      setSelectedYear(yr);
-      onSelectTargetYear?.(yr);
+    const handleCycleYear = () => {
+      const idx = NEET_YEARS.indexOf(selectedYear);
+      const next = NEET_YEARS[(idx + 1) % NEET_YEARS.length];
+      setSelectedYear(next);
+      onSelectTargetYear?.(next);
     };
 
     const handleOpenSubject = (subj: SubjectId) => {
@@ -492,8 +463,22 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
       [subjectProgress]
     );
 
+    const studyPathXp = useMemo(
+      () => computeEffectiveTotalXp(progress, loadStudyPathStore()),
+      [progress]
+    );
+
     const studyToolkitCards = useMemo(
       () => [
+        {
+          id: 'study-path' as const,
+          title: 'Study Path',
+          desc: 'Bite-sized 8-Q chapter quests, stars & XP tiers',
+          metaNumber: studyPathXp > 0 ? studyPathXp.toLocaleString() : String(CATALOG_TOTAL_CHAPTERS),
+          metaText: studyPathXp > 0 ? 'XP' : 'units',
+          icon: <ToolkitStudyPathIcon className="w-11 h-11" />,
+          hoverBorder: 'hover:border-indigo-400/75 dark:hover:border-indigo-400/55',
+        },
         {
           id: 'organic-lab' as const,
           title: 'Organic Lab',
@@ -502,6 +487,24 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           metaText: 'reactions',
           icon: <ToolkitOrganicLabIcon className="w-11 h-11" />,
           hoverBorder: 'hover:border-teal-400/70 dark:hover:border-teal-400/50',
+        },
+        {
+          id: 'bio-lab' as const,
+          title: 'Bio Lab',
+          desc: 'Auto-masked NCERT diagrams with tap-to-reveal',
+          metaNumber: String(CATALOG_COUNTS.bioLabVisuals),
+          metaText: 'visuals',
+          icon: <ToolkitBioLabIcon className="w-11 h-11" />,
+          hoverBorder: 'hover:border-emerald-400/70 dark:hover:border-emerald-400/50',
+        },
+        {
+          id: 'bio-vault' as const,
+          title: 'Bio Vault',
+          desc: 'Examples, Years, Scientists, Shapes & Sizes',
+          metaNumber: String(CATALOG_COUNTS.bioVaultEntries),
+          metaText: 'cards',
+          icon: <ToolkitBioVaultIcon className="w-11 h-11" />,
+          hoverBorder: 'hover:border-amber-400/70 dark:hover:border-amber-400/50',
         },
         {
           id: 'linewise' as const,
@@ -513,291 +516,380 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           hoverBorder: 'hover:border-emerald-400/60 dark:hover:border-emerald-400/45',
         },
         {
-          id: 'notes' as const,
-          title: 'Short Notes',
-          desc: 'High-yield PCB revision sheets',
-          metaNumber: `${SHORT_NOTE_CHAPTERS.length}`,
-          metaText: 'sheets',
-          icon: <ToolkitNotesIcon className="w-11 h-11" />,
-          hoverBorder: 'hover:border-blue-400/60 dark:hover:border-blue-400/45',
-        },
-        {
           id: 'pyq' as const,
-          title: '37-Year PYQs',
-          desc: 'Chapterwise NEET archive',
-          metaNumber: '1988–2025',
-          metaText: '',
+          title: 'NEET PYQs',
+          desc: '39-year solved archive & paper sprints (1988–2026)',
+          metaNumber: CATALOG_TOTAL_PYQ_COUNT.toLocaleString(),
+          metaText: 'PYQs',
           icon: <ToolkitPyqIcon className="w-11 h-11" />,
-          hoverBorder: 'hover:border-indigo-400/60 dark:hover:border-indigo-400/45',
-        },
-        {
-          id: 'builder' as const,
-          title: 'Custom Mock',
-          desc: 'Build a timed NEET exam paper',
-          metaNumber: '',
-          metaText: 'Timed builder',
-          icon: <ToolkitMockIcon className="w-11 h-11" />,
-          hoverBorder: 'hover:border-amber-400/60 dark:hover:border-amber-400/45',
+          hoverBorder: 'hover:border-indigo-400/70 dark:hover:border-indigo-400/50',
         },
       ],
-      []
+      [studyPathXp]
     );
 
     return (
       <div className="space-y-5">
-        {/* 1. TrackPrep-Inspired NEET Countdown + Active Mission Hero Card */}
+        {/* 1. Clean Top Header + Today's Goal + Continue Hero + Revise/Practice Split */}
         <motion.section
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: MOTION_EASE }}
-          className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.04)] overflow-hidden"
+          className="space-y-4"
         >
-          {/* Upper Countdown + Goal Ring Row */}
-          <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-3 min-w-0">
-              <div className="flex items-center gap-3 flex-wrap">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-3xl sm:text-4xl font-bold font-mono tabular-nums tracking-tight text-[#1E1B5E] dark:text-indigo-200 leading-none">
-                    <AnimatedNumber value={countdown.daysLeft} />
-                  </span>
-                  <span className="text-sm font-semibold text-[#1E1B5E] dark:text-indigo-300">
-                    Days
-                  </span>
-                </div>
-                <div className="leading-tight">
-                  <p className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                    left for NEET <span className="font-mono tabular-nums">{selectedYear}</span>
-                  </p>
-                  <p className="text-[11px] italic text-zinc-500 dark:text-zinc-400">
-                    {countdown.dateLabel} · expected
-                  </p>
-                </div>
-              </div>
-
-              {/* Year Selector Pills + Streak Badge + Goal Pill */}
-              <div className="flex flex-wrap items-center gap-1.5">
-                {NEET_YEARS.map((yr) => {
-                  const active = selectedYear === yr;
-                  return (
-                    <button
-                      key={yr}
-                      type="button"
-                      onClick={() => handleYearClick(yr)}
-                      className={`h-7 px-3 rounded-full text-[11px] font-semibold transition-all duration-150 cursor-pointer ${
-                        active
-                          ? 'bg-[#1E1B5E] text-white dark:bg-indigo-500 dark:text-white shadow-xs'
-                          : 'bg-zinc-100/90 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/80 dark:hover:bg-zinc-700/80'
-                      }`}
-                    >
-                      NEET <span className="font-mono tabular-nums">{yr}</span>
-                    </button>
-                  );
-                })}
-
-                <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full text-[11px] border border-amber-500/25 bg-amber-50/90 dark:bg-amber-500/10 text-zinc-800 dark:text-zinc-200">
-                  <VectorStreakFlame
-                    className={`w-3.5 h-3.5 shrink-0 ${
-                      stats.streak > 0
-                        ? 'text-amber-500'
-                        : 'text-zinc-400 dark:text-zinc-500'
-                    } ${streakIgnited ? 'animate-ember-pulse' : ''}`}
-                  />
-                  <span className="font-mono font-semibold tabular-nums">
-                    {stats.streak}
-                  </span>
-                  <span className="text-zinc-600 dark:text-zinc-400">day streak</span>
-                </span>
-
-                {onOpenGoalSetup && (
-                  <button
-                    type="button"
-                    onClick={onOpenGoalSetup}
-                    className="h-7 px-2.5 rounded-full text-[11px] font-medium border border-zinc-200 dark:border-zinc-700/80 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-indigo-400/60 transition-colors cursor-pointer"
-                  >
-                    Target <span className="font-mono tabular-nums font-semibold text-[#1E1B5E] dark:text-indigo-300">{neetProfile?.targetScore ?? 650}+</span>
-                  </button>
-                )}
-
-                {onOpenShareCard && (
-                  <button
-                    type="button"
-                    onClick={onOpenShareCard}
-                    aria-label="Share progress card"
-                    title="Share progress card"
-                    className="h-7 px-2.5 rounded-full text-[11px] font-medium border border-zinc-200 dark:border-zinc-700/80 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-indigo-400/60 inline-flex items-center gap-1 transition-colors cursor-pointer"
-                  >
-                    <VectorShareArrow className="w-3 h-3 shrink-0" />
-                    <span>Share</span>
-                  </button>
-                )}
-              </div>
+          {/* Top Header: NEET Year + Dashboard Title + Indigo Days Left Badge */}
+          <div className="flex items-center justify-between gap-4 px-0.5">
+            <div className="min-w-0">
+              <button
+                type="button"
+                onClick={handleCycleYear}
+                title={`Target: ${countdown.dateLabel} (expected) — tap to switch year`}
+                className="text-[12px] font-semibold uppercase tracking-[0.06em] leading-[1.4] text-zinc-600 dark:text-zinc-400 hover:text-[#1E1A66] dark:hover:text-indigo-300 transition-colors cursor-pointer tabular-nums"
+              >
+                NEET <span className="tabular-nums">{selectedYear}</span>
+              </button>
+              <h1 className="text-[22px] font-semibold leading-[1.2] tracking-normal text-[#1A1652] dark:text-zinc-50">
+                Dashboard
+              </h1>
             </div>
 
-            {/* Right Side: Playful Mascot + Compact Daily Ring */}
-            <div className="flex items-center justify-between sm:justify-end gap-3.5 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-zinc-100 dark:border-zinc-800/80">
-              <div className="flex items-center gap-3">
-                <AnimatedGoalRing
-                  value={todayAttempted}
-                  goal={dailyGoal}
-                  size={78}
-                  strokeWidth={7}
-                />
-                <div className="leading-tight sm:hidden md:block">
-                  <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                    {todayAttempted >= dailyGoal ? 'Goal hit!' : 'Daily sprint'}
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-                    {todayAttempted >= dailyGoal ? (
-                      'Streak safe'
-                    ) : (
-                      <>
-                        <span className="font-mono tabular-nums font-medium text-zinc-700 dark:text-zinc-300">
-                          {Math.max(0, dailyGoal - todayAttempted)}
-                        </span>{' '}
-                        Qs left
-                      </>
-                    )}
-                  </p>
-                </div>
-              </div>
-              <StudyMascotDoodle className="w-16 h-16 text-zinc-800 dark:text-zinc-200 shrink-0 hidden xs:block sm:block" />
-            </div>
+            <button
+              type="button"
+              onClick={handleCycleYear}
+              title={`NEET ${selectedYear}: ${countdown.dateLabel} (expected) — tap to switch year`}
+              className="shrink-0 min-w-[82px] px-4 py-2.5 rounded-2xl bg-[#1E1A66] hover:bg-[#27227C] dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-center shadow-[0_6px_18px_rgba(30,26,102,0.18)] transition-colors active:scale-[0.98] cursor-pointer"
+            >
+              <p className="text-[20px] font-semibold leading-[1.1] tracking-normal tabular-nums">
+                <AnimatedNumber value={countdown.daysLeft} />
+              </p>
+              <p className="text-[12px] font-medium leading-[1.3] tracking-normal text-indigo-100 mt-1 whitespace-nowrap">
+                days left
+              </p>
+            </button>
           </div>
 
-          {/* Lower Active Sprint Strip (Soft Indigo/Mint Tint) */}
-          <div className="px-4 sm:px-5 py-3.5 bg-[#F6F7FD] dark:bg-[#191B26] border-t border-zinc-200/70 dark:border-zinc-800/80 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div className="min-w-0 flex-1 space-y-1.5">
-              {resumeTarget ? (
-                <>
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
-                    <span className="font-semibold text-zinc-900 dark:text-zinc-50 truncate">
-                      {resumeTarget.chapter.title}
-                    </span>
-                    <span
-                      className={`inline-flex items-center gap-1 font-medium ${
-                        SUBJECT_ACCENTS[resumeTarget.chapter.subject ?? 'zoology'].text
-                      }`}
-                    >
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          SUBJECT_ACCENTS[resumeTarget.chapter.subject ?? 'zoology'].dot
-                        }`}
-                      />
-                      {SUBJECT_LABELS[resumeTarget.chapter.subject ?? 'zoology']}
-                    </span>
-                    <span className="font-mono tabular-nums text-[11px] text-zinc-500 dark:text-zinc-400">
-                      Ch. {resumeTarget.chapter.code.padStart(2, '0')} · Q.
-                      {resumeTarget.preview.questionNumber}/{resumeTarget.preview.total}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2.5 max-w-sm">
-                    <div className="flex-1 h-1.5 rounded-full bg-zinc-200/90 dark:bg-zinc-800 overflow-hidden">
-                      <motion.div
-                        initial={{ scaleX: 0 }}
-                        animate={{
-                          scaleX: Math.min(
-                            1,
-                            resumeTarget.attemptedInChapter /
-                              Math.max(1, resumeTarget.chapter.questions.length)
-                          ),
-                        }}
-                        transition={{ duration: 0.45, ease: MOTION_EASE }}
-                        className="h-full w-full origin-left rounded-full bg-[#1E1B5E] dark:bg-indigo-400"
-                      />
+          {/* Primary Row: Today's Goal + 7-Day Streak (left) & Deep Indigo Continue Card (right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            {/* Today's Goal + 7-Day Streak Card */}
+            {(() => {
+              const goalRadius = 38;
+              const goalCirc = 2 * Math.PI * goalRadius;
+              const goalPct = Math.min(1, todayAttempted / Math.max(1, dailyGoal));
+              const goalOffset = goalCirc * (1 - goalPct);
+              const remainingQs = Math.max(0, dailyGoal - todayAttempted);
+
+              return (
+                <div className="lg:col-span-5 rounded-[22px] border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_6px_24px_rgba(26,22,82,0.05)] p-5 sm:p-6 flex flex-col justify-between gap-5">
+                  <div className="flex items-center gap-4 sm:gap-5">
+                    {/* Emerald Progress Ring */}
+                    <div className="relative w-[88px] h-[88px] shrink-0">
+                      <svg className="w-full h-full -rotate-90" viewBox="0 0 92 92" aria-hidden="true">
+                        <circle
+                          cx="46"
+                          cy="46"
+                          r={goalRadius}
+                          fill="none"
+                          strokeWidth="7.5"
+                          className="stroke-zinc-200/85 dark:stroke-zinc-800"
+                        />
+                        <motion.circle
+                          cx="46"
+                          cy="46"
+                          r={goalRadius}
+                          fill="none"
+                          strokeWidth="7.5"
+                          strokeLinecap="round"
+                          strokeDasharray={goalCirc}
+                          initial={{ strokeDashoffset: goalCirc }}
+                          animate={{ strokeDashoffset: goalOffset }}
+                          transition={{ duration: 0.65, ease: MOTION_EASE }}
+                          className="stroke-[#0E7A53] dark:stroke-emerald-400"
+                        />
+                      </svg>
+                      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                        <span className="text-[20px] font-semibold leading-[1.1] tracking-normal tabular-nums text-[#1A1652] dark:text-zinc-50">
+                          <AnimatedNumber value={todayAttempted} />
+                        </span>
+                        <span className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-600 dark:text-zinc-400 mt-1">
+                          of {dailyGoal}
+                        </span>
+                      </div>
                     </div>
-                    <span className="text-[11px] text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
-                      <span className="font-mono tabular-nums font-semibold text-zinc-800 dark:text-zinc-200">
-                        {resumeTarget.completion}%
-                      </span>{' '}
-                      done
-                    </span>
+
+                    {/* Goal Copy & Streak */}
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <p className="text-[12px] font-semibold uppercase tracking-[0.06em] leading-[1.4] text-zinc-600 dark:text-zinc-400">
+                        Today&apos;s Goal
+                      </p>
+                      <p className="text-[19px] font-semibold leading-[1.25] tracking-normal tabular-nums text-[#1A1652] dark:text-zinc-50">
+                        {remainingQs === 0 ? (
+                          'Daily goal complete!'
+                        ) : (
+                          <>
+                            <span className="tabular-nums">{remainingQs}</span>{' '}
+                            {remainingQs === 1 ? 'question' : 'questions'} to go
+                          </>
+                        )}
+                      </p>
+                      <p className="pt-0.5 inline-flex items-center gap-1.5 text-[13px] font-medium leading-[1.4] tracking-normal tabular-nums text-[#8C5319] dark:text-amber-300">
+                        <VectorStreakFlame
+                          className={`w-3.5 h-3.5 shrink-0 ${
+                            stats.streak > 0
+                              ? 'text-[#A16207] dark:text-amber-400'
+                              : 'text-zinc-400 dark:text-zinc-500'
+                          } ${streakIgnited ? 'animate-ember-pulse' : ''}`}
+                        />
+                        <span>
+                          {stats.streak > 0 ? (
+                            <>
+                              <span className="tabular-nums">{stats.streak}</span>-day
+                              streak. Keep it alive!
+                            </>
+                          ) : (
+                            'Solve 1 question to ignite streak'
+                          )}
+                        </span>
+                      </p>
+                    </div>
                   </div>
-                </>
-              ) : (
-                <div>
-                  <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-                    Ready for your first NCERT sprint?
-                  </p>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                    Start Chapter 1 or solve today&apos;s{' '}
-                    <span className="font-mono tabular-nums">10</span> high-yield NCERT traps.
-                  </p>
+
+                  {/* 7-Day Activity Checkmark Strip */}
+                  <div className="grid grid-cols-7 gap-1.5 pt-1">
+                    {last7Days.map((day) => (
+                      <div key={day.key} className="flex flex-col items-center gap-1.5">
+                        <div
+                          title={`${day.key}: ${day.attempted} Qs`}
+                          className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-colors ${
+                            day.completed
+                              ? 'bg-[#0E7A53] dark:bg-emerald-500 text-white'
+                              : day.isToday
+                              ? 'bg-[#E6F6F0] dark:bg-emerald-500/15 border-2 border-[#0E7A53] dark:border-emerald-400 text-[#0E7A53] dark:text-emerald-300'
+                              : 'bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/90 dark:border-zinc-700/80 text-zinc-400'
+                          }`}
+                        >
+                          {day.completed ? (
+                            <svg
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              className="w-4 h-4"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M3.5 8.4L6.6 11.4L12.7 5.2"
+                                stroke="currentColor"
+                                strokeWidth="2.2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          ) : null}
+                        </div>
+                        <span
+                          className={`text-[12px] font-semibold leading-[1.4] tracking-normal ${
+                            day.isToday
+                              ? 'text-[#1A1652] dark:text-zinc-100'
+                              : 'text-zinc-600 dark:text-zinc-400'
+                          }`}
+                        >
+                          {day.letter}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              )}
+              );
+            })()}
+
+            {/* Deep Indigo "Continue Where You Left" Card */}
+            {(() => {
+              const fallbackCh = CATALOG_CHAPTER_BY_ID['ch1'] ?? CATALOG_CHAPTERS[0];
+              const activeChapter = resumeTarget?.chapter ?? fallbackCh;
+              const activeSubj = activeChapter?.subject ?? 'zoology';
+              const qCurrent = resumeTarget?.preview.questionNumber ?? 1;
+              const qTotal = resumeTarget?.preview.total ?? activeChapter?.questionCount ?? 0;
+              const completionPct = resumeTarget?.completion ?? 0;
+              const progressRatio = resumeTarget
+                ? Math.min(
+                    1,
+                    resumeTarget.attemptedInChapter /
+                      Math.max(1, resumeTarget.preview.total)
+                  )
+                : 0;
+
+              return (
+                <div className="lg:col-span-7 rounded-[24px] bg-[#1E1A66] dark:bg-[#1C185B] text-white p-5 sm:p-6 shadow-[0_12px_32px_rgba(30,26,102,0.18)] flex flex-col justify-between gap-5">
+                  <div className="space-y-4">
+                    {/* Top Badge & Restart Trigger */}
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-white/10 text-[12px] font-medium leading-[1.4] tracking-normal text-[#6EE7B7] whitespace-nowrap">
+                        {SUBJECT_LABELS[activeSubj]} · Ch.{' '}
+                        <span className="font-mono font-normal tabular-nums ml-0.5">
+                          {(activeChapter?.code ?? '01').padStart(2, '0')}
+                        </span>
+                      </span>
+
+                      {resumeTarget?.preview.canResume && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onStartChapter(resumeTarget.chapter.id, 'study', 'all', {
+                              startFromBeginning: true,
+                            })
+                          }
+                          className="inline-flex items-center gap-1.5 text-[13px] font-medium leading-[1.4] tracking-normal text-indigo-100 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 px-1.5 rounded-lg"
+                        >
+                          <VectorResetLoop className="w-3.5 h-3.5 shrink-0" />
+                          <span>Restart</span>
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Chapter Title */}
+                    <div>
+                      <p className="text-[12px] font-semibold uppercase tracking-[0.06em] leading-[1.4] text-indigo-200">
+                        {resumeTarget ? 'Continue Where You Left' : 'Start Your First Sprint'}
+                      </p>
+                      <h2 className="mt-1 text-[19px] font-semibold leading-[1.25] tracking-normal text-white">
+                        {activeChapter?.title ?? 'Animal Kingdom'}
+                      </h2>
+                    </div>
+
+                    {/* Emerald-on-Indigo Progress Bar */}
+                    <div>
+                      <div className="h-2 w-full rounded-full bg-white/15 overflow-hidden">
+                        <motion.div
+                          initial={{ scaleX: 0 }}
+                          animate={{
+                            scaleX: progressRatio > 0 ? Math.max(0.06, progressRatio) : 0,
+                          }}
+                          transition={{ duration: 0.45, ease: MOTION_EASE }}
+                          className="h-full w-full origin-left rounded-full bg-[#22C58B]"
+                        />
+                      </div>
+                      <div className="mt-2 flex items-center justify-between font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-indigo-100">
+                        <span>
+                          {resumeTarget
+                            ? `Q.${qCurrent} of ${qTotal}`
+                            : `${qTotal} NCERT questions`}
+                        </span>
+                        <span>{completionPct}% done</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Crisp Full-Width White Primary CTA */}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      resumeTarget
+                        ? onStartChapter(resumeTarget.chapter.id, 'study', 'all', {
+                            resumeQuestionId: resumeTarget.preview.questionId,
+                          })
+                        : onStartChapter(activeChapter?.id ?? 'ch1', 'study', 'all')
+                    }
+                    className="w-full h-12 sm:h-[52px] rounded-2xl bg-white hover:bg-indigo-50 text-[#1A1652] text-[15px] font-semibold leading-[1.3] tracking-normal tabular-nums shadow-sm active:scale-[0.985] transition-all duration-150 inline-flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <VectorPlaySolid className="w-3.5 h-3.5 shrink-0" />
+                    <span>
+                      {resumeTarget
+                        ? resumeTarget.preview.canResume
+                          ? `Resume Q.${resumeTarget.preview.questionNumber}`
+                          : `Continue Ch. ${resumeTarget.chapter.code}`
+                        : 'Start Chapter 1'}
+                    </span>
+                  </button>
+                </div>
+              );
+            })()}
+          </div>
+
+          {/* Secondary Action Pair: REVISE (Warm Cream) & PRACTICE (Crisp White + Emerald Outline) */}
+          <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+            {/* Left: REVISE Card */}
+            <div className="rounded-[22px] bg-[#FDF5DC] dark:bg-amber-950/30 border border-[#F3E2AE] dark:border-amber-500/25 p-4 sm:p-5 flex flex-col justify-between gap-4">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.06em] leading-[1.4] text-[#8A510F] dark:text-amber-300">
+                  Revise
+                </p>
+                <p className="mt-1.5 text-[30px] font-semibold leading-[1.1] tracking-normal tabular-nums text-[#6B3B06] dark:text-amber-100">
+                  <AnimatedNumber
+                    value={
+                      dueMistakes.length > 0
+                        ? dueMistakes.length
+                        : stats.activeMistakes > 0
+                        ? stats.activeMistakes
+                        : CATALOG_COUNTS.flashcardsTotal
+                    }
+                  />
+                </p>
+                <p className="mt-1.5 text-[13px] font-normal leading-[1.4] tracking-normal text-[#7A4409] dark:text-amber-200">
+                  {dueMistakes.length > 0
+                    ? dueMistakes.length === 1
+                      ? 'card due today'
+                      : 'cards due today'
+                    : stats.activeMistakes > 0
+                    ? 'mistakes to review'
+                    : 'cards ready today'}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  if (dueMistakes.length > 0) {
+                    if (onStartDueMistakes) {
+                      onStartDueMistakes(dueMistakes.map((d) => d.entry.questionId));
+                    } else {
+                      onStartMistakeDrill();
+                    }
+                  } else if (stats.activeMistakes > 0) {
+                    onOpenView('mistakes');
+                  } else if (onOpenRevisionHub) {
+                    onOpenRevisionHub('flashcards');
+                  } else {
+                    onOpenView('revision');
+                  }
+                }}
+                className="w-full h-11 rounded-2xl bg-[#8A4F0B] hover:bg-[#734007] dark:bg-amber-600 dark:hover:bg-amber-500 text-white text-[14px] font-semibold leading-[1.3] tracking-normal transition-colors active:scale-[0.98] cursor-pointer whitespace-nowrap"
+              >
+                Review now
+              </button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {/* Right: PRACTICE Card */}
+            <div className="rounded-[22px] bg-white dark:bg-[#14151D] border border-zinc-200/80 dark:border-zinc-800/90 shadow-[0_6px_20px_rgba(26,22,82,0.04)] p-4 sm:p-5 flex flex-col justify-between gap-4">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.06em] leading-[1.4] text-[#0E7A53] dark:text-emerald-400">
+                  Practice
+                </p>
+                <p className="mt-1.5 text-[30px] font-semibold leading-[1.1] tracking-normal tabular-nums text-[#1A1652] dark:text-zinc-50">
+                  {todayChallengeResult ? (
+                    <>
+                      {todayChallengeResult.correct}
+                      <span className="text-[20px] font-semibold text-zinc-600 dark:text-zinc-400">
+                        /10
+                      </span>
+                    </>
+                  ) : (
+                    '10'
+                  )}
+                </p>
+                <p className="mt-1.5 text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400">
+                  {todayChallengeResult ? 'Daily traps done' : 'Daily traps'}
+                </p>
+              </div>
+
               <button
                 type="button"
                 onClick={() =>
-                  resumeTarget
-                    ? onStartChapter(resumeTarget.chapter.id, 'study', 'all', {
-                        resumeQuestionId: resumeTarget.preview.questionId,
-                      })
+                  onStartDailyChallenge
+                    ? onStartDailyChallenge()
                     : onStartChapter('ch1', 'study', 'all')
                 }
-                className="h-9 px-3.5 text-xs font-semibold rounded-full bg-[#1E1B5E] text-white hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 active:scale-[0.98] transition-all duration-150 whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
+                className="w-full h-11 rounded-2xl border-2 border-[#0E7A53] dark:border-emerald-500/80 bg-white dark:bg-transparent hover:bg-emerald-50 dark:hover:bg-emerald-500/10 text-[#0E7A53] dark:text-emerald-400 text-[14px] font-semibold leading-[1.3] tracking-normal transition-colors active:scale-[0.98] cursor-pointer whitespace-nowrap"
               >
-                <VectorPlaySolid className="w-3 h-3 shrink-0" />
-                <span>{primaryCtaLabel}</span>
+                {todayChallengeResult ? 'Retry' : 'Start'}
               </button>
-
-              {onStartDailyChallenge && (
-                <button
-                  type="button"
-                  onClick={onStartDailyChallenge}
-                  className={`h-9 px-3 text-xs font-medium rounded-full border active:scale-[0.98] transition-all duration-150 whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${
-                    todayChallengeResult
-                      ? 'border-emerald-500/35 bg-emerald-500/12 text-emerald-800 dark:text-emerald-300'
-                      : 'border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#14151D] text-zinc-800 dark:text-zinc-100 hover:border-indigo-400/50'
-                  }`}
-                >
-                  <VectorBoltSpark className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  <span>
-                    {todayChallengeResult ? (
-                      <>
-                        Daily 10 ·{' '}
-                        <span className="font-mono tabular-nums">
-                          {todayChallengeResult.correct}/10
-                        </span>
-                      </>
-                    ) : (
-                      'Daily 10 Traps'
-                    )}
-                  </span>
-                </button>
-              )}
-
-              {dueMistakes.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    onStartMistakeDrill(dueMistakes.map((d) => d.question))
-                  }
-                  className="h-9 px-3 text-xs font-medium rounded-full border border-amber-500/35 bg-amber-50 dark:bg-amber-500/12 text-amber-800 dark:text-amber-300 hover:bg-amber-100/80 dark:hover:bg-amber-500/20 active:scale-[0.98] transition-all duration-150 whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <VectorStackDue className="w-3.5 h-3.5 shrink-0" />
-                  <span>
-                    <span className="font-mono tabular-nums">{dueMistakes.length}</span> due
-                  </span>
-                </button>
-              )}
-
-              {resumeTarget?.preview.canResume && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    onStartChapter(resumeTarget.chapter.id, 'study', 'all', {
-                      startFromBeginning: true,
-                    })
-                  }
-                  title="Restart from Q.1"
-                  className="h-9 px-2 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 inline-flex items-center gap-1 transition-colors cursor-pointer"
-                >
-                  <VectorResetLoop className="w-3.5 h-3.5 shrink-0" />
-                  <span className="hidden sm:inline">Q.1</span>
-                </button>
-              )}
             </div>
           </div>
         </motion.section>
@@ -811,15 +903,14 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
         >
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-[19px] font-semibold leading-[1.25] tracking-normal text-zinc-900 dark:text-zinc-100">
                 Quick practice
               </h2>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                <span className="font-mono tabular-nums">{CHAPTERS.length}</span> NCERT chapters ·{' '}
-                <span className="font-mono tabular-nums">{stats.totalQuestions.toLocaleString()}</span> questions
+              <p className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-600 dark:text-zinc-400">
+                {CATALOG_TOTAL_CHAPTERS} NCERT chapters · {stats.totalQuestions.toLocaleString()} questions
               </p>
             </div>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">
+            <span className="px-2.5 py-0.5 rounded-full text-[12px] font-semibold leading-[1.4] tracking-normal bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">
               NCERT + PYQs
             </span>
           </div>
@@ -841,14 +932,11 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                     {subj.illustration}
                   </div>
                   <div className="w-full space-y-1">
-                    <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    <p className="text-[15px] font-semibold leading-[1.3] tracking-normal text-zinc-900 dark:text-zinc-100">
                       {subj.label}
                     </p>
-                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                      <span className="font-mono tabular-nums">{subj.stat.chapters}</span> ch ·{' '}
-                      <span className="font-mono tabular-nums">
-                        {subj.stat.attempted}/{subj.stat.total}
-                      </span>
+                    <p className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-600 dark:text-zinc-400">
+                      {subj.stat.chapters} ch · {subj.stat.attempted}/{subj.stat.total}
                     </p>
                     <div className="mx-auto max-w-[92px] h-1 rounded-full bg-black/[0.06] dark:bg-white/10 overflow-hidden">
                       <div
@@ -872,10 +960,10 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
             className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] p-4 sm:p-5 space-y-3"
           >
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.06em] leading-[1.4] text-zinc-600 dark:text-zinc-400">
                 Instant NCERT Navigator
               </p>
-              <span className="text-[11px] font-mono tabular-nums text-zinc-400 dark:text-zinc-500">
+              <span className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-600 dark:text-zinc-400">
                 ⌘K
               </span>
             </div>
@@ -885,8 +973,8 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
               onClick={onOpenGlobalSearch}
               className="w-full h-12 pl-4 pr-2 rounded-full border border-zinc-200 dark:border-zinc-700/80 bg-[#FAFAFD] dark:bg-[#191B24] hover:border-indigo-400/60 dark:hover:border-indigo-400/50 transition-colors flex items-center justify-between gap-3 text-left cursor-pointer group"
             >
-              <span className="flex items-center gap-2.5 text-xs sm:text-sm text-zinc-400 dark:text-zinc-500 truncate">
-                <Search className="w-4 h-4 shrink-0 text-zinc-400" />
+              <span className="flex items-center gap-2.5 text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400 truncate">
+                <Search className="w-4 h-4 shrink-0 text-zinc-500 dark:text-zinc-400" />
                 <span className="truncate">
                   Jump to any chapter, NEET PYQ year, flashcard, or short note...
                 </span>
@@ -908,7 +996,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                   key={chip.label}
                   type="button"
                   onClick={chip.onClick}
-                  className="px-3 py-1 rounded-full text-[11px] font-medium border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#181922] text-zinc-600 dark:text-zinc-300 hover:border-indigo-400/50 hover:text-[#1E1B5E] dark:hover:text-indigo-300 transition-colors cursor-pointer"
+                  className="px-3 py-1 rounded-full text-[12px] font-medium leading-[1.4] tracking-normal border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#181922] text-zinc-600 dark:text-zinc-300 hover:border-indigo-400/50 hover:text-[#1E1B5E] dark:hover:text-indigo-300 transition-colors cursor-pointer"
                 >
                   {chip.label}
                 </button>
@@ -942,14 +1030,14 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="space-y-2.5 md:max-w-[210px] shrink-0">
               <div>
-                <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.06em] leading-[1.4] text-zinc-600 dark:text-zinc-400">
                   Revise with
                 </p>
-                <h2 className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+                <h2 className="text-[19px] font-semibold leading-[1.25] tracking-normal text-zinc-900 dark:text-zinc-50">
                   Flash Cards
                 </h2>
               </div>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              <p className="text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400">
                 Flip high-yield NCERT tables, exceptions &amp; reactions in 2 minutes.
               </p>
               <button
@@ -957,7 +1045,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                 onClick={() =>
                   onOpenRevisionHub ? onOpenRevisionHub('flashcards') : onOpenView('revision')
                 }
-                className="h-8 px-3.5 rounded-full text-xs font-semibold bg-[#1E1B5E] hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="h-8 px-3.5 rounded-full text-[14px] font-semibold leading-[1.3] tracking-normal bg-[#1E1B5E] hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <span>Open Flashcards</span>
                 <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -1098,11 +1186,11 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                   <div className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-translate-y-0.5">
                     {deck.illustration}
                   </div>
-                  <p className="mt-2 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                  <p className="mt-2 text-[15px] font-semibold leading-[1.3] tracking-normal text-zinc-900 dark:text-zinc-100">
                     {deck.title}
                   </p>
-                  <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
-                    <span className="font-mono tabular-nums">{deck.count}</span> cards
+                  <p className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-600 dark:text-zinc-400">
+                    {deck.count} cards
                   </p>
                 </motion.button>
               ))}
@@ -1117,7 +1205,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           transition={{ duration: 0.22, delay: 0.16, ease: MOTION_EASE }}
           className="space-y-2.5"
         >
-          <h2 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400 dark:text-zinc-500 px-1">
+          <h2 className="text-[12px] font-semibold uppercase tracking-[0.06em] leading-[1.4] text-zinc-600 dark:text-zinc-400 px-1">
             Study Modes
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1127,7 +1215,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                 type="button"
                 onClick={() => onOpenView(card.id)}
                 className={`group text-left p-4 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_10px_rgba(30,27,94,0.03)] ${card.hoverBorder} transition-all duration-150 active:scale-[0.98] active:duration-[120ms] cursor-pointer flex items-center justify-between gap-3.5 ${
-                  card.id === 'organic-lab' ? 'sm:col-span-2' : ''
+                  studyToolkitCards.length % 2 === 1 && card.id === 'study-path' ? 'sm:col-span-2' : ''
                 }`}
               >
                 <div className="flex items-center gap-3.5 min-w-0">
@@ -1135,24 +1223,24 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                     {card.icon}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                    <p className="text-[15px] font-semibold leading-[1.3] tracking-normal text-zinc-900 dark:text-zinc-100 truncate">
                       {card.title}
                     </p>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">
+                    <p className="text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400 mt-0.5 truncate">
                       {card.desc}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800/90 text-[11px] text-zinc-600 dark:text-zinc-300 whitespace-nowrap">
+                  <span className="px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800/90 text-[12px] font-medium leading-[1.4] tracking-normal text-zinc-700 dark:text-zinc-300 whitespace-nowrap">
                     {card.metaNumber && (
-                      <span className="font-mono tabular-nums font-semibold">
+                      <span className="font-mono font-normal tabular-nums">
                         {card.metaNumber}
                       </span>
                     )}
                     {card.metaNumber && card.metaText ? ' ' : ''}
-                    {card.metaText && <span className="font-sans">{card.metaText}</span>}
+                    {card.metaText && <span>{card.metaText}</span>}
                   </span>
                   <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-[#1E1B5E] dark:group-hover:text-indigo-300 transition-transform duration-200 ease-out group-hover:translate-x-1 shrink-0" />
                 </div>
@@ -1171,27 +1259,27 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           {/* 3-Column Compact Performance Strip */}
           <div className="grid grid-cols-3 divide-x divide-zinc-100 dark:divide-zinc-800/90 border-b border-zinc-100 dark:border-zinc-800/90">
             <div className="p-4 text-center">
-              <p className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
+              <p className="text-[30px] font-semibold leading-[1.1] tracking-normal tabular-nums text-zinc-900 dark:text-zinc-50">
                 <AnimatedNumber value={stats.totalAttempted} />
               </p>
-              <p className="mt-0.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+              <p className="mt-0.5 text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400">
                 Solved
               </p>
             </div>
             <div className="p-4 text-center">
               {stats.totalAttempted === 0 ? (
                 <>
-                  <p className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-zinc-400 dark:text-zinc-600">
+                  <p className="text-[30px] font-semibold leading-[1.1] tracking-normal tabular-nums text-zinc-400 dark:text-zinc-500">
                     —
                   </p>
-                  <p className="mt-0.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                  <p className="mt-0.5 text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400">
                     Solve 5 Qs to unlock
                   </p>
                 </>
               ) : (
                 <>
                   <p
-                    className={`text-xl sm:text-2xl font-bold font-mono tabular-nums ${
+                    className={`text-[30px] font-semibold leading-[1.1] tracking-normal tabular-nums ${
                       stats.accuracy >= 75
                         ? 'text-emerald-600 dark:text-emerald-400'
                         : stats.accuracy >= 50
@@ -1201,7 +1289,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                   >
                     <AnimatedNumber value={stats.accuracy} suffix="%" />
                   </p>
-                  <p className="mt-0.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                  <p className="mt-0.5 text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400">
                     Right
                   </p>
                 </>
@@ -1210,17 +1298,17 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
             <div className="p-4 text-center">
               {stats.totalAttempted === 0 ? (
                 <>
-                  <p className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-zinc-400 dark:text-zinc-600">
+                  <p className="text-[30px] font-semibold leading-[1.1] tracking-normal tabular-nums text-zinc-400 dark:text-zinc-500">
                     —
                   </p>
-                  <p className="mt-0.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                  <p className="mt-0.5 text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400">
                     Net NEET score
                   </p>
                 </>
               ) : (
                 <>
                   <p
-                    className={`text-xl sm:text-2xl font-bold font-mono tabular-nums ${
+                    className={`text-[30px] font-semibold leading-[1.1] tracking-normal tabular-nums ${
                       stats.netScore >= 0
                         ? 'text-[#1E1B5E] dark:text-indigo-300'
                         : 'text-red-500 dark:text-red-400'
@@ -1231,8 +1319,8 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                       prefix={stats.netScore > 0 ? '+' : ''}
                     />
                   </p>
-                  <p className="mt-0.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
-                    Net score (<span className="font-mono">+4/-1</span>)
+                  <p className="mt-0.5 text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400">
+                    Net score (<span className="font-mono text-[12px] tabular-nums">+4/-1</span>)
                   </p>
                 </>
               )}
@@ -1241,7 +1329,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
 
           {/* Quick Analysis Rows */}
           <div className="px-4 sm:px-5 pt-3.5 pb-1">
-            <h2 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.06em] leading-[1.4] text-zinc-600 dark:text-zinc-400">
               Quick analysis
             </h2>
           </div>
@@ -1255,17 +1343,17 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
               <div className="flex items-center gap-3.5 min-w-0">
                 <QuickAnalysisMistakeIcon className="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-[1.06]" />
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <p className="text-[15px] font-semibold leading-[1.3] tracking-normal text-zinc-900 dark:text-zinc-100">
                     Mistake Book
                   </p>
-                  <p className="text-xs italic text-zinc-500 dark:text-zinc-400 truncate">
+                  <p className="text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400 truncate">
                     {dueMistakes.length > 0 ? (
                       <>
-                        <span className="not-italic font-mono tabular-nums font-medium text-amber-600 dark:text-amber-400">
+                        <span className="font-mono text-[12px] font-normal tabular-nums text-amber-700 dark:text-amber-400">
                           {dueMistakes.length}
                         </span>{' '}
                         due for review ·{' '}
-                        <span className="not-italic font-mono tabular-nums">
+                        <span className="font-mono text-[12px] font-normal tabular-nums">
                           {stats.masteredMistakes}
                         </span>{' '}
                         mastered
@@ -1277,7 +1365,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-sm font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-100">
+                <span className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-900 dark:text-zinc-100">
                   <AnimatedNumber value={stats.activeMistakes} />
                 </span>
                 <ChevronRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-700 dark:group-hover:text-zinc-200 transition-transform duration-150 group-hover:translate-x-1" />
@@ -1292,16 +1380,16 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
               <div className="flex items-center gap-3.5 min-w-0">
                 <QuickAnalysisTrophyIcon className="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-[1.06]" />
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <p className="text-[15px] font-semibold leading-[1.3] tracking-normal text-zinc-900 dark:text-zinc-100">
                     Predicted NEET Score
                   </p>
-                  <p className="text-xs italic text-zinc-500 dark:text-zinc-400 truncate">
-                    Speed analytics · Rank predictor &amp; accuracy trends
+                  <p className="text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400 truncate">
+                    Section accuracy · Mastery matrix · Rank &amp; speed analytics
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-sm font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-100">
+                <span className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-900 dark:text-zinc-100">
                   {stats.predictedScore !== null ? `${stats.predictedScore}/720` : '—'}
                 </span>
                 <ChevronRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-700 dark:group-hover:text-zinc-200 transition-transform duration-150 group-hover:translate-x-1" />
@@ -1316,16 +1404,16 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
               <div className="flex items-center gap-3.5 min-w-0">
                 <QuickAnalysisBookmarkIcon className="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-[1.06]" />
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <p className="text-[15px] font-semibold leading-[1.3] tracking-normal text-zinc-900 dark:text-zinc-100">
                     Bookmarked
                   </p>
-                  <p className="text-xs italic text-zinc-500 dark:text-zinc-400 truncate">
+                  <p className="text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400 truncate">
                     High-yield NCERT questions you saved
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-sm font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-100">
+                <span className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-900 dark:text-zinc-100">
                   <AnimatedNumber value={stats.bookmarksCount} />
                 </span>
                 <ChevronRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-700 dark:group-hover:text-zinc-200 transition-transform duration-150 group-hover:translate-x-1" />
@@ -1334,334 +1422,18 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           </div>
         </motion.section>
 
-        {/* 7. Daily Study Goal & Section-wise Breakdown */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <StudyGoalAndHeatmap
-            mode="goal-only"
-            dailyActivity={progress.dailyActivity}
-            dailyGoal={progress.dailyGoal}
-            onUpdateDailyGoal={onUpdateDailyGoal}
-          />
-
-          <div className="p-5 sm:p-6 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] flex flex-col justify-between gap-6">
-            <div>
-              <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                Section Accuracy
-              </h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                Mastery across NCERT Liners, A&amp;R, MCQs &amp; 37 Years PYQs
-              </p>
-
-              <div className="mt-5 space-y-4">
-                {sectionStats.map((sec) => (
-                  <div key={sec.section}>
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="font-medium text-zinc-800 dark:text-zinc-200">
-                        {sec.label}
-                      </span>
-                      <span className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
-                        {sec.attempted > 0 ? `${sec.accuracy}%` : '—'} · {sec.attempted}/{sec.total}
-                      </span>
-                    </div>
-                    <div className="mt-2 h-1.5 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: `${sec.attempted > 0 ? sec.accuracy : 0}%` }}
-                        transition={{ duration: 0.45, delay: 0.08, ease: MOTION_EASE }}
-                        className={`h-full rounded-full ${
-                          sec.accuracy >= 75
-                            ? 'bg-emerald-500'
-                            : sec.accuracy >= 50
-                            ? 'bg-amber-500'
-                            : sec.attempted > 0
-                            ? 'bg-red-500'
-                            : 'bg-zinc-300'
-                        }`}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800">
-              {weakestChapter ? (
-                <div className="flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-                      Needs focus
-                    </p>
-                    <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
-                      {weakestChapter.chapter.shortTitle}
-                    </p>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                      <span className="font-mono tabular-nums">{weakestChapter.accuracy}%</span>{' '}
-                      across{' '}
-                      <span className="font-mono tabular-nums">{weakestChapter.attempted}</span> Qs
-                    </p>
-                  </div>
-                  <button
-                    onClick={() => onStartChapter(weakestChapter.chapter.id, 'study')}
-                    className="h-8 px-3 rounded-full text-xs font-semibold bg-[#1E1B5E] text-white hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    Revise
-                  </button>
-                </div>
-              ) : (
-                <div className="flex items-center justify-between gap-3">
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                    Start Chapter 1: Animal Kingdom to build your accuracy profile.
-                  </p>
-                  <button
-                    onClick={() => onStartChapter('ch1', 'study')}
-                    className="h-8 px-3 rounded-full text-xs font-semibold bg-[#1E1B5E] text-white hover:bg-[#2A267A] dark:bg-indigo-500 whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    Start Ch. 1
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* 8. Chapterwise Mastery Table */}
-        <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] overflow-hidden">
-          <div className="p-5 sm:p-6 border-b border-zinc-100 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                Chapterwise Mastery Matrix
-              </h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                <span className="font-mono tabular-nums">{ZOOLOGY_CHAPTERS.length}</span> Zoology,{' '}
-                <span className="font-mono tabular-nums">{BOTANY_CHAPTERS.length}</span> Botany,{' '}
-                <span className="font-mono tabular-nums">{CHEMISTRY_CHAPTERS.length}</span> Chemistry &amp;{' '}
-                <span className="font-mono tabular-nums">{PHYSICS_CHAPTERS.length}</span> Physics active chapters
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto min-w-0 max-w-full">
-              <div
-                role="tablist"
-                aria-label="Filter chapters by subject"
-                className="flex flex-nowrap items-center gap-1 p-1 rounded-xl bg-zinc-100/90 dark:bg-[#191B26] border border-zinc-200/90 dark:border-zinc-800/90 shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)] max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              >
-                {(
-                  [
-                    {
-                      id: 'all' as const,
-                      label: 'All',
-                      count: CHAPTERS.length,
-                      Icon: Layers,
-                      activeBg: 'bg-[#1E1B5E] dark:bg-indigo-500',
-                      iconColor: 'text-zinc-500 dark:text-zinc-400',
-                    },
-                    {
-                      id: 'zoology' as const,
-                      label: 'Zoology',
-                      count: ZOOLOGY_CHAPTERS.length,
-                      Icon: SubjectTabDnaIcon,
-                      activeBg: 'bg-indigo-600 dark:bg-indigo-500',
-                      iconColor: 'text-indigo-500 dark:text-indigo-400',
-                    },
-                    {
-                      id: 'botany' as const,
-                      label: 'Botany',
-                      count: BOTANY_CHAPTERS.length,
-                      Icon: SubjectTabLeafIcon,
-                      activeBg: 'bg-emerald-600 dark:bg-emerald-500',
-                      iconColor: 'text-emerald-500 dark:text-emerald-400',
-                    },
-                    {
-                      id: 'chemistry' as const,
-                      label: 'Chemistry',
-                      count: CHEMISTRY_CHAPTERS.length,
-                      Icon: FlaskConical,
-                      activeBg: 'bg-sky-600 dark:bg-sky-500',
-                      iconColor: 'text-sky-500 dark:text-sky-400',
-                    },
-                    {
-                      id: 'physics' as const,
-                      label: 'Physics',
-                      count: PHYSICS_CHAPTERS.length,
-                      Icon: SubjectTabAtomIcon,
-                      activeBg: 'bg-rose-600 dark:bg-rose-500',
-                      iconColor: 'text-rose-500 dark:text-rose-400',
-                    },
-                  ] as const
-                ).map(({ id: subj, label, count, Icon, activeBg, iconColor }) => {
-                  const active = subjectFilter === subj;
-                  return (
-                    <button
-                      key={subj}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setSubjectFilter(subj)}
-                      className={`relative h-8 px-3 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60 ${
-                        active
-                          ? 'text-white'
-                          : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-white/60 dark:hover:bg-white/[0.04]'
-                      }`}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="dash-subject-pill"
-                          transition={{ duration: 0.2, ease: MOTION_EASE }}
-                          className={`absolute inset-0 rounded-lg shadow-xs ${activeBg}`}
-                        />
-                      )}
-                      <span className="relative z-10 inline-flex items-center gap-1.5">
-                        <Icon
-                          className={`w-3.5 h-3.5 shrink-0 ${
-                            active ? 'text-white/95' : iconColor
-                          }`}
-                        />
-                        <span>{label}</span>
-                        <span
-                          className={`font-mono text-[10px] tabular-nums ${
-                            active
-                              ? 'text-white/80'
-                              : 'text-zinc-400 dark:text-zinc-500'
-                          }`}
-                        >
-                          {count}
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="flex items-center gap-1 p-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
-                {(['all', 'Class XI', 'Class XII'] as const).map((lvl) => {
-                  const active = classFilter === lvl;
-                  return (
-                    <button
-                      key={lvl}
-                      onClick={() => setClassFilter(lvl)}
-                      className={`relative px-2.5 py-1 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        active
-                          ? 'text-white'
-                          : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                      }`}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="dash-class-pill"
-                          transition={{ duration: 0.22, ease: MOTION_EASE }}
-                          className="absolute inset-0 rounded-full bg-[#1E1B5E] dark:bg-indigo-500 shadow-xs"
-                        />
-                      )}
-                      <span className="relative z-10">
-                        {lvl === 'all' ? 'All Classes' : lvl}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-zinc-100 dark:border-zinc-800 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                  <th className="py-3 px-6">Chapter</th>
-                  <th className="py-3 px-4 text-right">Attempted</th>
-                  <th className="py-3 px-4 text-right">Accuracy</th>
-                  <th className="py-3 px-4 text-right">Net Score</th>
-                  <th className="py-3 px-4 text-right">Mistakes</th>
-                  <th className="py-3 px-6 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/70 text-sm">
-                {filteredChapterRows.map((row) => (
-                  <tr
-                    key={row.chapter.id}
-                    className="hover:bg-[#F8F9FD] dark:hover:bg-[#191B24] transition-colors"
-                  >
-                    <td className="py-3.5 px-6">
-                      <div className="font-medium text-zinc-900 dark:text-zinc-100">
-                        <span className="font-mono text-xs tabular-nums text-zinc-400 dark:text-zinc-500 mr-2.5">
-                          {row.chapter.code.padStart(2, '0')}
-                        </span>
-                        {row.chapter.title}
-                      </div>
-                      <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 pl-6 flex items-center gap-1.5">
-                        <span
-                          className={`inline-flex items-center gap-1 font-medium ${
-                            SUBJECT_ACCENTS[row.chapter.subject ?? 'zoology'].text
-                          }`}
-                        >
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full ${
-                              SUBJECT_ACCENTS[row.chapter.subject ?? 'zoology'].dot
-                            }`}
-                          />
-                          {SUBJECT_LABELS[row.chapter.subject ?? 'zoology']}
-                        </span>
-                        <span>
-                          · {row.chapter.classLevel} ·{' '}
-                          <span className="font-mono tabular-nums">{row.completion}%</span> completed
-                        </span>
-                      </div>
-                    </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-xs tabular-nums text-zinc-700 dark:text-zinc-300">
-                      {row.attempted} / {row.total}
-                    </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-xs tabular-nums">
-                      {row.attempted > 0 ? (
-                        <span
-                          className={
-                            row.accuracy >= 75
-                              ? 'text-emerald-600 dark:text-emerald-400 font-medium'
-                              : row.accuracy >= 50
-                              ? 'text-amber-600 dark:text-amber-400 font-medium'
-                              : 'text-red-600 dark:text-red-400 font-medium'
-                          }
-                        >
-                          {row.accuracy}%
-                        </span>
-                      ) : (
-                        <span className="text-zinc-400 dark:text-zinc-600">—</span>
-                      )}
-                    </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-xs tabular-nums text-zinc-700 dark:text-zinc-300">
-                      {row.attempted > 0 ? (row.score >= 0 ? `+${row.score}` : row.score) : '—'}
-                    </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-xs tabular-nums">
-                      {row.mistakeCount > 0 ? (
-                        <span className="text-amber-600 dark:text-amber-400">{row.mistakeCount}</span>
-                      ) : (
-                        <span className="text-zinc-400 dark:text-zinc-600">0</span>
-                      )}
-                    </td>
-                    <td className="py-3.5 px-6 text-right">
-                      <button
-                        onClick={() => onStartChapter(row.chapter.id, 'study')}
-                        className="text-xs font-semibold text-[#1E1B5E] dark:text-indigo-300 hover:underline underline-offset-4 whitespace-nowrap cursor-pointer"
-                      >
-                        {row.resumePreview.canResume ? (
-                          <>
-                            Resume{' '}
-                            <span className="font-mono tabular-nums">
-                              Q.{row.resumePreview.questionNumber}
-                            </span>
-                          </>
-                        ) : (
-                          'Practice'
-                        )}
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        {/* 7. Daily Study Goal */}
+        <StudyGoalAndHeatmap
+          mode="goal-only"
+          dailyActivity={progress.dailyActivity}
+          dailyGoal={progress.dailyGoal}
+          onUpdateDailyGoal={onUpdateDailyGoal}
+        />
 
         {/* 9. Recent Sessions */}
         {progress.sessions.length > 0 && (
           <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] p-5 sm:p-6">
-            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 mb-4 flex items-center gap-2">
+            <h2 className="text-[19px] font-semibold leading-[1.25] tracking-normal text-zinc-900 dark:text-zinc-100 mb-4 flex items-center gap-2">
               <Clock className="w-4 h-4 text-zinc-500" />
               <span>Recent Sessions</span>
             </h2>
@@ -1672,39 +1444,36 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                 .map((session) => (
                   <div
                     key={session.id}
-                    className="py-3 flex flex-wrap items-center justify-between gap-3 text-sm"
+                    className="py-3 flex flex-wrap items-center justify-between gap-3"
                   >
                     <div>
-                      <div className="font-medium text-zinc-900 dark:text-zinc-100">
+                      <div className="text-[15px] font-semibold leading-[1.3] tracking-normal text-zinc-900 dark:text-zinc-100">
                         {session.chapterLabel}
                       </div>
-                      <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                      <div className="text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400 mt-0.5">
                         {session.mode === 'test' ? 'Timed Test' : 'Study Session'} ·{' '}
                         {formatShortDate(session.timestamp)} ·{' '}
-                        <span className="font-mono tabular-nums">
+                        <span className="font-mono text-[12px] font-normal tabular-nums">
                           {formatDuration(session.durationSec)}
                         </span>
                       </div>
                     </div>
-                    <div className="flex items-center gap-4 text-xs">
+                    <div className="flex items-center gap-4 font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums">
                       <span className="text-zinc-600 dark:text-zinc-400">
-                        <span className="font-mono tabular-nums">
-                          {session.correct}/{session.attempted}
-                        </span>{' '}
-                        right
+                        {session.correct}/{session.attempted} right
                       </span>
                       <span
-                        className={`font-mono tabular-nums ${
+                        className={
                           session.accuracy >= 75
-                            ? 'text-emerald-600 dark:text-emerald-400 font-medium'
+                            ? 'text-emerald-700 dark:text-emerald-400'
                             : session.accuracy >= 50
-                            ? 'text-amber-600 dark:text-amber-400 font-medium'
-                            : 'text-red-600 dark:text-red-400 font-medium'
-                        }`}
+                            ? 'text-amber-700 dark:text-amber-400'
+                            : 'text-red-600 dark:text-red-400'
+                        }
                       >
                         {session.accuracy}%
                       </span>
-                      <span className="font-mono tabular-nums text-zinc-900 dark:text-zinc-100 font-medium">
+                      <span className="text-zinc-900 dark:text-zinc-100">
                         {session.score >= 0 ? `+${session.score}` : session.score} / {session.maxScore}
                       </span>
                     </div>

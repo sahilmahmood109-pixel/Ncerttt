@@ -14,7 +14,20 @@ import {
 } from '../types/ncert';
 
 export const STUDY_PATH_LESSON_SIZE = 8;
-const STUDY_PATH_STORAGE_KEY = 'kyn_study_path_records_v1';
+
+export {
+  type StudyPathLessonRecord,
+  type StudyPathStore,
+  loadStudyPathStore,
+  saveStudyPathStore,
+  clearStudyPathStore,
+  computeEffectiveTotalXp,
+} from './studyPathStorage';
+import {
+  saveStudyPathStore,
+  type StudyPathLessonRecord,
+  type StudyPathStore,
+} from './studyPathStorage';
 
 export interface StudyPathLesson {
   id: string;
@@ -38,23 +51,6 @@ export interface StudyPathUnit {
   unitNumber: number; // 1-based within subject
   lessons: StudyPathLesson[];
   totalLessons: number;
-}
-
-export interface StudyPathLessonRecord {
-  lessonId: string;
-  completedCount: number;
-  bestMarks: number;
-  bestAccuracy: number;
-  bestTimeSec: number;
-  xpEarnedTotal: number;
-  lastCompletedAtIso: string;
-}
-
-export interface StudyPathStore {
-  records: Record<string, StudyPathLessonRecord>;
-  totalXp: number;
-  lastSubject?: SubjectId;
-  lastLessonId?: string;
 }
 
 export interface StudyPathLessonStatus {
@@ -108,42 +104,7 @@ export function getRankTierForXp(xp: number): {
   };
 }
 
-export function loadStudyPathStore(): StudyPathStore {
-  if (typeof window === 'undefined') {
-    return { records: {}, totalXp: 0 };
-  }
-  try {
-    const raw = window.localStorage.getItem(STUDY_PATH_STORAGE_KEY);
-    if (!raw) return { records: {}, totalXp: 0 };
-    const parsed = JSON.parse(raw) as Partial<StudyPathStore>;
-    return {
-      records: parsed.records && typeof parsed.records === 'object' ? parsed.records : {},
-      totalXp: typeof parsed.totalXp === 'number' && Number.isFinite(parsed.totalXp) ? parsed.totalXp : 0,
-      lastSubject: parsed.lastSubject,
-      lastLessonId: parsed.lastLessonId,
-    };
-  } catch {
-    return { records: {}, totalXp: 0 };
-  }
-}
 
-export function saveStudyPathStore(store: StudyPathStore): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(STUDY_PATH_STORAGE_KEY, JSON.stringify(store));
-  } catch {
-    // Ignore storage quota errors
-  }
-}
-
-export function clearStudyPathStore(): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.removeItem(STUDY_PATH_STORAGE_KEY);
-  } catch {
-    // Ignore storage errors
-  }
-}
 
 export function calculateLessonXp(params: {
   correct: number;
@@ -346,15 +307,7 @@ export function getLessonStatus(
   };
 }
 
-export function computeEffectiveTotalXp(
-  progress: UserProgressState,
-  store: StudyPathStore
-): number {
-  const attempts = Object.values(progress.attempts);
-  const derivedBaseXp = attempts.reduce((acc, a) => acc + (a.isCorrect ? 8 : 2), 0);
-  // Combine earned Study Path bonus XP with baseline question XP cleanly without double-counting harshly
-  return Math.max(store.totalXp, derivedBaseXp + Math.round(store.totalXp * 0.35));
-}
+
 
 export function computeStudyStreakDays(progress: UserProgressState): number {
   let streak = 0;

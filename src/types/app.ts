@@ -5,6 +5,8 @@ export type AppView =
   | 'study-path'
   | 'linewise'
   | 'organic-lab'
+  | 'bio-lab'
+  | 'bio-vault'
   | 'notes'
   | 'revision'
   | 'pyq'

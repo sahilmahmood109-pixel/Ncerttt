@@ -18,15 +18,14 @@ import {
   X,
 } from 'lucide-react';
 import {
-  ALL_QUESTIONS,
-  CHAPTERS,
-  QUESTION_BY_ID,
-  applyCustomQuestions,
-  applyQuestionOverrides,
-  getActiveCustomQuestions,
-  getActiveQuestionOverrides,
-  isCustomQuestion,
-} from './data';
+  CATALOG_TOTAL_CHAPTERS,
+  CATALOG_TOTAL_PYQ_COUNT,
+  CATALOG_TOTAL_QUESTIONS,
+} from './data/catalogMeta';
+import {
+  getLoadedQuestionBank,
+  loadQuestionBank,
+} from './data/questionBankLoader';
 import {
   auth,
   isFirestoreWriteQuotaExhausted,
@@ -101,16 +100,15 @@ import {
   saveProgress,
   saveUserBackup,
 } from './utils/storage';
-import { clearDailyChallengeResults } from './utils/dailyChallenge';
-import { clearSpeedAnalytics } from './utils/speedAnalytics';
-import { clearStudyPathStore } from './utils/studyPath';
-import { DashboardView } from './components/DashboardView';
-import { ChaptersView } from './components/ChaptersView';
-import type { CustomMockLaunchPayload } from './components/MockTestBuilderView';
 import {
-  PracticeSessionConfig,
-  PracticeSessionView,
-} from './components/PracticeSessionView';
+  clearDailyChallengeResults,
+  saveTodayDailyChallengeResult,
+} from './utils/dailyChallengeStorage';
+import { clearSpeedAnalytics } from './utils/speedAnalytics';
+import { clearStudyPathStore } from './utils/studyPathStorage';
+import { DashboardView } from './components/DashboardView';
+import type { CustomMockLaunchPayload } from './components/MockTestBuilderView';
+import type { PracticeSessionConfig } from './components/PracticeSessionView';
 import { ViewErrorBoundary } from './components/ViewErrorBoundary';
 import { getNavGroups, mobileBottomTabs } from './config/navigation';
 import { useAdminData } from './hooks/useAdminData';
@@ -119,6 +117,13 @@ import { useProgressSync } from './hooks/useProgressSync';
 import { useTheme } from './hooks/useTheme';
 import { useToast } from './hooks/useToast';
 import type { AppView } from './types/app';
+
+const ChaptersView = lazy(() =>
+  import('./components/ChaptersView').then((m) => ({ default: m.ChaptersView })),
+);
+const PracticeSessionView = lazy(() =>
+  import('./components/PracticeSessionView').then((m) => ({ default: m.PracticeSessionView })),
+);
 
 const MockTestBuilderView = lazy(() =>
   import('./components/MockTestBuilderView').then((m) => ({ default: m.MockTestBuilderView })),
@@ -147,6 +152,12 @@ const LineWiseView = lazy(() =>
 const OrganicLabView = lazy(() =>
   import('./components/OrganicLabView').then((m) => ({ default: m.OrganicLabView })),
 );
+const BioLabView = lazy(() =>
+  import('./components/BioLabView').then((m) => ({ default: m.BioLabView })),
+);
+const BioVaultView = lazy(() =>
+  import('./components/BioVaultView').then((m) => ({ default: m.BioVaultView })),
+);
 const StudyPathView = lazy(() =>
   import('./components/StudyPathView').then((m) => ({ default: m.StudyPathView })),
 );
@@ -168,11 +179,31 @@ const AdminApiUsageView = lazy(() =>
 const AdminAddQuestionsView = lazy(() =>
   import('./components/AdminAddQuestionsView').then((m) => ({ default: m.AdminAddQuestionsView })),
 );
-import { AdminQuestionEditorModal } from './components/AdminQuestionEditorModal';
-import { ReportQuestionModal } from './components/ReportQuestionModal';
-import { GlobalSearchModal } from './components/GlobalSearchModal';
-import { OnboardingGoalModal } from './components/OnboardingGoalModal';
-import { ShareProgressCardModal } from './components/ShareProgressCardModal';
+const AdminQuestionEditorModal = lazy(() =>
+  import('./components/AdminQuestionEditorModal').then((m) => ({
+    default: m.AdminQuestionEditorModal,
+  })),
+);
+const ReportQuestionModal = lazy(() =>
+  import('./components/ReportQuestionModal').then((m) => ({
+    default: m.ReportQuestionModal,
+  })),
+);
+const GlobalSearchModal = lazy(() =>
+  import('./components/GlobalSearchModal').then((m) => ({
+    default: m.GlobalSearchModal,
+  })),
+);
+const OnboardingGoalModal = lazy(() =>
+  import('./components/OnboardingGoalModal').then((m) => ({
+    default: m.OnboardingGoalModal,
+  })),
+);
+const ShareProgressCardModal = lazy(() =>
+  import('./components/ShareProgressCardModal').then((m) => ({
+    default: m.ShareProgressCardModal,
+  })),
+);
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import {
@@ -182,15 +213,12 @@ import {
   ViewLoadingSkeleton,
 } from './components/MotionPrimitives';
 import {
-  getDailyTenTrapQuestions,
-  saveTodayDailyChallengeResult,
-} from './utils/dailyChallenge';
-import {
   NeetGoalProfile,
   loadNeetGoalProfile,
   saveNeetGoalProfile,
 } from './utils/onboardingStorage';
-import { startOrganicLabIntroMusic } from './utils/organicLabAudio';
+import { startOrganicLabIntroMusic, stopOrganicLabIntroMusic } from './utils/organicLabAudio';
+import { startBioLabIntroMusic, stopBioLabIntroMusic } from './utils/bioLabAudio';
 
 const VIEW_PATHS: Record<AppView, string> = {
   dashboard: '/dashboard',
@@ -200,6 +228,8 @@ const VIEW_PATHS: Record<AppView, string> = {
   builder: '/builder',
   linewise: '/linewise',
   'organic-lab': '/organic-lab',
+  'bio-lab': '/bio-lab',
+  'bio-vault': '/bio-vault',
   notes: '/notes',
   revision: '/revision',
   mistakes: '/mistakes',
@@ -251,6 +281,7 @@ export default function App() {
   }, [activeView]);
 
   const [organicLabIntroNonce, setOrganicLabIntroNonce] = useState(1);
+  const [bioLabIntroNonce, setBioLabIntroNonce] = useState(1);
   const [revisionTab, setRevisionTab] = useState<'flashcards' | 'blitz'>('flashcards');
   const [revisionInitialCardId, setRevisionInitialCardId] = useState<string | null>(null);
   const [shortNotesInitialQuery, setShortNotesInitialQuery] = useState<string>('');
@@ -270,10 +301,15 @@ export default function App() {
     triggerDailyGoalCelebrationIfFirst,
   } = useToast();
   const [reportingQuestion, setReportingQuestion] = useState<Question | null>(null);
-  const [customQuestions, setCustomQuestions] = useState<CustomQuestionRecord[]>(() =>
-    getActiveCustomQuestions()
+  const [questionBankReady, setQuestionBankReady] = useState<boolean>(() =>
+    Boolean(getLoadedQuestionBank())
+  );
+  const [customQuestions, setCustomQuestions] = useState<CustomQuestionRecord[]>(
+    () => getLoadedQuestionBank()?.getActiveCustomQuestions() ?? []
   );
   const [overrideVersion, setOverrideVersion] = useState(0);
+  const pendingCloudOverridesRef = useRef<Record<string, QuestionOverride> | null>(null);
+  const pendingCloudCustomRef = useRef<CustomQuestionRecord[] | null>(null);
   const [editingQuestionTarget, setEditingQuestionTarget] = useState<{
     question: Question;
     report?: QuestionReport | null;
@@ -438,9 +474,47 @@ export default function App() {
     };
   }, []);
 
+  // Preload full 16,000+ question bank smoothly after Dashboard first paint so reloads stay instant
+  useEffect(() => {
+    let cancelled = false;
+    const triggerLoad = () => {
+      void loadQuestionBank().then((bank) => {
+        if (cancelled) return;
+        setCustomQuestions(bank.getActiveCustomQuestions());
+        setQuestionBankReady(true);
+      });
+    };
+
+    if (activeView !== 'dashboard') {
+      triggerLoad();
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const idleId = win.requestIdleCallback(triggerLoad, { timeout: 1500 });
+      return () => {
+        cancelled = true;
+        win.cancelIdleCallback?.(idleId);
+      };
+    }
+    const timer = window.setTimeout(triggerLoad, 900);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [activeView]);
+
   // Reconciles local & cloud student attempts/mistakes when a live override changes a question's answer key
   const reconcileAttemptsWithOverrides = useCallback(
     (overridesMap: Record<string, QuestionOverride>) => {
+      const bank = getLoadedQuestionBank();
+      if (!bank) return;
       const prev = progressRef.current;
       let changed = false;
       const nextAttempts = { ...prev.attempts };
@@ -449,7 +523,7 @@ export default function App() {
       const removedMistakeIds: string[] = [];
 
       for (const qId of Object.keys(overridesMap)) {
-        const liveQ = QUESTION_BY_ID[qId];
+        const liveQ = bank.QUESTION_BY_ID[qId];
         const existingAttempt = nextAttempts[qId];
         if (!liveQ || !existingAttempt) continue;
 
@@ -500,11 +574,48 @@ export default function App() {
     [authUser]
   );
 
+  // Flush any Firestore overrides or custom questions received before the question bank finished loading
+  useEffect(() => {
+    if (!questionBankReady) return;
+    const bank = getLoadedQuestionBank();
+    if (!bank) return;
+    let applied = false;
+
+    if (pendingCloudOverridesRef.current) {
+      const pendingOverrides = pendingCloudOverridesRef.current;
+      pendingCloudOverridesRef.current = null;
+      bank.applyQuestionOverrides(pendingOverrides);
+      reconcileAttemptsWithOverrides(pendingOverrides);
+      applied = true;
+    }
+
+    if (pendingCloudCustomRef.current) {
+      const pendingCustom = pendingCloudCustomRef.current;
+      pendingCloudCustomRef.current = null;
+      bank.applyCustomQuestions(pendingCustom);
+      setCustomQuestions(pendingCustom);
+      applied = true;
+    }
+
+    if (applied) {
+      setOverrideVersion((v) => v + 1);
+    }
+  }, [questionBankReady, reconcileAttemptsWithOverrides]);
+
   // Real-time Question Overrides listener (syncs admin's live question corrections to ALL devices, including guest & signed-in students)
   useEffect(() => {
     const unsubOverrides = subscribeToQuestionOverrides(
       (overridesMap) => {
-        applyQuestionOverrides(overridesMap);
+        const bank = getLoadedQuestionBank();
+        if (!bank) {
+          // Defer applying until the lazy question bank finishes loading so Dashboard paint stays instant
+          if (Object.keys(overridesMap).length > 0) {
+            pendingCloudOverridesRef.current = overridesMap;
+          }
+          return;
+        }
+        pendingCloudOverridesRef.current = null;
+        bank.applyQuestionOverrides(overridesMap);
         reconcileAttemptsWithOverrides(overridesMap);
         setOverrideVersion((v) => v + 1);
       },
@@ -524,8 +635,16 @@ export default function App() {
   useEffect(() => {
     const unsubCustom = subscribeToCustomQuestions(
       (records) => {
-        applyCustomQuestions(records);
         setCustomQuestions(records);
+        const bank = getLoadedQuestionBank();
+        if (!bank) {
+          if (records.length > 0) {
+            pendingCloudCustomRef.current = records;
+          }
+          return;
+        }
+        pendingCloudCustomRef.current = null;
+        bank.applyCustomQuestions(records);
         setOverrideVersion((v) => v + 1);
       },
       (err) => {
@@ -546,9 +665,10 @@ export default function App() {
   );
 
   const notedQuestionCount = useMemo(() => {
+    const qMap = getLoadedQuestionBank()?.QUESTION_BY_ID;
     const ids = new Set<string>();
     for (const [id, text] of Object.entries(progress.notes)) {
-      if (typeof text === 'string' && text.trim().length > 0 && QUESTION_BY_ID[id]) {
+      if (typeof text === 'string' && text.trim().length > 0 && (!qMap || qMap[id])) {
         ids.add(id);
       }
     }
@@ -557,34 +677,35 @@ export default function App() {
         entry &&
         typeof entry.note === 'string' &&
         entry.note.trim().length > 0 &&
-        QUESTION_BY_ID[id]
+        (!qMap || qMap[id])
       ) {
         ids.add(id);
       }
     }
     if (progress.whiteboards) {
       for (const [id, wb] of Object.entries(progress.whiteboards)) {
-        if (hasWhiteboardContent(wb) && QUESTION_BY_ID[id]) {
+        if (hasWhiteboardContent(wb) && (!qMap || qMap[id])) {
           ids.add(id);
         }
       }
     }
     return ids.size;
-  }, [progress.notes, progress.mistakes, progress.whiteboards]);
+  }, [progress.notes, progress.mistakes, progress.whiteboards, questionBankReady]);
 
   const unanalyzedMistakeCount = useMemo(() => {
+    const qMap = getLoadedQuestionBank()?.QUESTION_BY_ID;
     const analyzed = progress.aiAnalyzedMistakes ?? {};
     let count = 0;
     for (const entry of Object.values(progress.mistakes)) {
       if (entry.status === 'mastered') continue;
-      if (!QUESTION_BY_ID[entry.questionId]) continue;
+      if (qMap && !qMap[entry.questionId]) continue;
       const fp = getMistakeFingerprint(entry, progress.attempts[entry.questionId]);
       if (analyzed[entry.questionId] !== fp) {
         count += 1;
       }
     }
     return count;
-  }, [progress.mistakes, progress.attempts, progress.aiAnalyzedMistakes]);
+  }, [progress.mistakes, progress.attempts, progress.aiAnalyzedMistakes, questionBankReady]);
 
   const totalAttempted = useMemo(
     () => Object.keys(progress.attempts).length,
@@ -594,8 +715,16 @@ export default function App() {
   const navigateTo = useCallback(
     (view: Exclude<AppView, 'practice'>) => {
       if (view === 'organic-lab') {
+        stopBioLabIntroMusic();
         startOrganicLabIntroMusic();
         setOrganicLabIntroNonce((n) => n + 1);
+      } else if (view === 'bio-lab') {
+        stopOrganicLabIntroMusic();
+        startBioLabIntroMusic();
+        setBioLabIntroNonce((n) => n + 1);
+      } else {
+        stopOrganicLabIntroMusic();
+        stopBioLabIntroMusic();
       }
       setPreviousView(view);
       setMobileMenuOpen(false);
@@ -828,7 +957,28 @@ export default function App() {
     [activeView, navigate]
   );
 
-  const startDailyChallenge = useCallback(() => {
+  const startDueMistakesDrill = useCallback(
+    async (questionIds: string[]) => {
+      if (questionIds.length === 0) {
+        startMistakeDrill();
+        return;
+      }
+      const bank = await loadQuestionBank();
+      setQuestionBankReady(true);
+      const qs = questionIds
+        .map((id) => bank.QUESTION_BY_ID[id])
+        .filter((q): q is Question => Boolean(q));
+      if (qs.length > 0) {
+        startMistakeDrill(undefined, 'active', qs);
+      } else {
+        startMistakeDrill();
+      }
+    },
+    [startMistakeDrill]
+  );
+
+  const startDailyChallenge = useCallback(async () => {
+    const { getDailyTenTrapQuestions } = await import('./utils/dailyChallenge');
     const questions = getDailyTenTrapQuestions(getTodayKey());
     if (questions.length === 0) return;
     if (activeView !== 'practice') {
@@ -1241,8 +1391,12 @@ export default function App() {
 
   const handleToggleMistake = useCallback(
     (questionId: string) => {
-      const q = QUESTION_BY_ID[questionId];
-      if (!q) return;
+      const bank = getLoadedQuestionBank();
+      const q = bank?.QUESTION_BY_ID[questionId];
+      if (!q) {
+        void loadQuestionBank().then(() => setQuestionBankReady(true));
+        return;
+      }
       const prev = progressRef.current;
       const existing = prev.mistakes[questionId];
       const nextMistakes = { ...prev.mistakes };
@@ -1644,10 +1798,16 @@ export default function App() {
     return Math.round((targetDate.getTime() - todayMidnight.getTime()) / (24 * 60 * 60 * 1000));
   }, []);
 
-  const totalPyqCount = useMemo(
-    () => ALL_QUESTIONS.filter((q) => q.section === 'pyq').length,
-    [overrideVersion]
-  );
+  const totalQuestionsCount = useMemo(() => {
+    const bank = getLoadedQuestionBank();
+    return bank ? bank.ALL_QUESTIONS.length : CATALOG_TOTAL_QUESTIONS;
+  }, [overrideVersion, questionBankReady]);
+
+  const totalPyqCount = useMemo(() => {
+    const bank = getLoadedQuestionBank();
+    if (!bank) return CATALOG_TOTAL_PYQ_COUNT;
+    return bank.ALL_QUESTIONS.filter((q) => q.section === 'pyq').length;
+  }, [overrideVersion, questionBankReady]);
 
   const handleSubmitQuestionReport = useCallback(
     async (input: SubmitQuestionReportInput) => {
@@ -1666,6 +1826,7 @@ export default function App() {
       if (!authUser) {
         throw new Error('Please sign in as admin to add or update questions.');
       }
+      const bank = await loadQuestionBank();
       const saved = await saveCustomQuestionInCloud(authUser, input);
       if (auth.currentUser && auth.currentUser.emailVerified && !authUser.emailVerified) {
         setAuthUser(auth.currentUser);
@@ -1673,10 +1834,11 @@ export default function App() {
       }
       const nextList = [
         saved,
-        ...getActiveCustomQuestions().filter((q) => q.questionId !== saved.questionId),
+        ...bank.getActiveCustomQuestions().filter((q) => q.questionId !== saved.questionId),
       ].sort((a, b) => b.createdAtIso.localeCompare(a.createdAtIso));
-      applyCustomQuestions(nextList);
+      bank.applyCustomQuestions(nextList);
       setCustomQuestions(nextList);
+      setQuestionBankReady(true);
       setOverrideVersion((v) => v + 1);
       return saved;
     },
@@ -1688,12 +1850,14 @@ export default function App() {
       if (!authUser) {
         throw new Error('Please sign in as admin to delete custom questions.');
       }
+      const bank = await loadQuestionBank();
       await deleteCustomQuestionInCloud(authUser, questionId);
-      const nextList = getActiveCustomQuestions().filter(
+      const nextList = bank.getActiveCustomQuestions().filter(
         (q) => q.questionId !== questionId
       );
-      applyCustomQuestions(nextList);
+      bank.applyCustomQuestions(nextList);
       setCustomQuestions(nextList);
+      setQuestionBankReady(true);
       setOverrideVersion((v) => v + 1);
       setToastMessage('Custom question deleted from live question bank.');
     },
@@ -1703,10 +1867,11 @@ export default function App() {
   const handleSaveQuestionOverride = useCallback(
     async (input: SaveQuestionOverrideInput, linkedReportId?: string) => {
       if (!authUser) return;
+      const bank = await loadQuestionBank();
 
       // If admin uses "Fix Live" on an admin-created custom question, update the custom question directly
-      if (isCustomQuestion(input.questionId)) {
-        const existing = getActiveCustomQuestions().find(
+      if (bank.isCustomQuestion(input.questionId)) {
+        const existing = bank.getActiveCustomQuestions().find(
           (q) => q.questionId === input.questionId
         );
         if (existing) {
@@ -1743,11 +1908,12 @@ export default function App() {
         setSyncRetryNonce((n) => n + 1);
       }
       const nextOverrides = {
-        ...getActiveQuestionOverrides(),
+        ...bank.getActiveQuestionOverrides(),
         [saved.questionId]: saved,
       };
-      applyQuestionOverrides(nextOverrides);
+      bank.applyQuestionOverrides(nextOverrides);
       reconcileAttemptsWithOverrides(nextOverrides);
+      setQuestionBankReady(true);
       setOverrideVersion((v) => v + 1);
 
       if (linkedReportId) {
@@ -1767,10 +1933,12 @@ export default function App() {
   const handleRevertQuestionOverride = useCallback(
     async (questionId: string) => {
       if (!authUser) return;
+      const bank = await loadQuestionBank();
       await deleteQuestionOverrideInCloud(authUser, questionId);
-      const next = { ...getActiveQuestionOverrides() };
+      const next = { ...bank.getActiveQuestionOverrides() };
       delete next[questionId];
-      applyQuestionOverrides(next);
+      bank.applyQuestionOverrides(next);
+      setQuestionBankReady(true);
       setOverrideVersion((v) => v + 1);
       setToastMessage('Question reverted to its factory NCERT original.');
     },
@@ -1780,7 +1948,8 @@ export default function App() {
   const handleQuickApplySuggestedOption = useCallback(
     async (report: QuestionReport) => {
       if (!authUser) return;
-      const liveQ = QUESTION_BY_ID[report.questionId];
+      const bank = await loadQuestionBank();
+      const liveQ = bank.QUESTION_BY_ID[report.questionId];
       if (!liveQ) {
         setToastMessage('Could not locate question in memory.');
         return;
@@ -1880,6 +2049,10 @@ export default function App() {
       ? 'NCERT LineWise'
       : activeView === 'organic-lab'
       ? 'Organic Lab'
+      : activeView === 'bio-lab'
+      ? 'Bio Lab'
+      : activeView === 'bio-vault'
+      ? 'Bio Master Vault'
       : activeView === 'notes'
       ? 'Short Notes (PCB)'
       : activeView === 'revision'
@@ -1932,7 +2105,7 @@ export default function App() {
               Know Your NCERT
             </div>
             <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
-              NEET PCB · {CHAPTERS.length} Ch.
+              NEET PCB · {CATALOG_TOTAL_CHAPTERS} Ch.
             </div>
           </div>
         </button>
@@ -2135,7 +2308,7 @@ export default function App() {
           <div className="flex items-center justify-between text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
             <span>Syllabus Progress</span>
             <span>
-              {totalAttempted}/{ALL_QUESTIONS.length}
+              {totalAttempted}/{totalQuestionsCount}
             </span>
           </div>
           <div className="h-1 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
@@ -2144,7 +2317,7 @@ export default function App() {
               style={{
                 width: `${Math.min(
                   100,
-                  (totalAttempted / ALL_QUESTIONS.length) * 100
+                  (totalAttempted / totalQuestionsCount) * 100
                 )}%`,
               }}
             />
@@ -2360,7 +2533,9 @@ export default function App() {
                             ? startMistakeDrill(undefined, 'active', customQs)
                             : startMistakeDrill()
                         }
-                        onStartDailyChallenge={startDailyChallenge}
+                        onStartDueMistakes={(ids) => void startDueMistakesDrill(ids)}
+                        onStartDailyChallenge={() => void startDailyChallenge()}
+                        questionBankReady={questionBankReady}
                         onOpenGoalSetup={() => setShowOnboardingModal(true)}
                         onSelectTargetYear={(yr) => {
                           const next = {
@@ -2396,6 +2571,7 @@ export default function App() {
                       <ViewErrorBoundary viewName="Analysis" resetKey={location.pathname}>
                         <AnalysisView
                           progress={progress}
+                          resumeCursors={resumeCursors}
                           onStartChapter={startChapterPractice}
                           onStartMistakeDrill={() => startMistakeDrill()}
                           onUpdateDailyGoal={handleUpdateDailyGoal}
@@ -2466,6 +2642,25 @@ export default function App() {
                           introTriggerNonce={organicLabIntroNonce}
                           onNotify={(msg) => setToastMessage(msg)}
                         />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/bio-lab"
+                    element={
+                      <ViewErrorBoundary viewName="Bio Lab" resetKey={location.pathname}>
+                        <BioLabView
+                          introTriggerNonce={bioLabIntroNonce}
+                          onNotify={(msg) => setToastMessage(msg)}
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/bio-vault"
+                    element={
+                      <ViewErrorBoundary viewName="Bio Master Vault" resetKey={location.pathname}>
+                        <BioVaultView onNotify={(msg) => setToastMessage(msg)} />
                       </ViewErrorBoundary>
                     }
                   />
@@ -2787,7 +2982,7 @@ export default function App() {
                     key={tab.id}
                     type="button"
                     onClick={() => navigateTo(tab.id)}
-                    className={`relative flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-colors cursor-pointer ${
+                    className={`relative flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-semibold leading-[1.2] tracking-normal transition-colors cursor-pointer ${
                       isActive
                         ? 'text-[#1E1B5E] dark:text-indigo-300'
                         : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
@@ -2810,27 +3005,35 @@ export default function App() {
         )}
 
         {/* Question Error Report & Suggestion Modal */}
-        <ReportQuestionModal
-          question={reportingQuestion}
-          authUser={authUser}
-          onClose={() => setReportingQuestion(null)}
-          onRequestSignIn={() => {
-            setAuthFormError(null);
-            setShowAuthModal(true);
-          }}
-          onSubmitReport={handleSubmitQuestionReport}
-        />
+        {reportingQuestion && (
+          <Suspense fallback={null}>
+            <ReportQuestionModal
+              question={reportingQuestion}
+              authUser={authUser}
+              onClose={() => setReportingQuestion(null)}
+              onRequestSignIn={() => {
+                setAuthFormError(null);
+                setShowAuthModal(true);
+              }}
+              onSubmitReport={handleSubmitQuestionReport}
+            />
+          </Suspense>
+        )}
 
         {/* Admin Live Question Editor Modal */}
-        <AdminQuestionEditorModal
-          question={editingQuestionTarget?.question ?? null}
-          report={editingQuestionTarget?.report ?? null}
-          authUser={authUser}
-          onRefreshAuthUser={handleRefreshAuthUser}
-          onClose={() => setEditingQuestionTarget(null)}
-          onSaveOverride={handleSaveQuestionOverride}
-          onRevertOverride={handleRevertQuestionOverride}
-        />
+        {editingQuestionTarget && (
+          <Suspense fallback={null}>
+            <AdminQuestionEditorModal
+              question={editingQuestionTarget.question}
+              report={editingQuestionTarget.report ?? null}
+              authUser={authUser}
+              onRefreshAuthUser={handleRefreshAuthUser}
+              onClose={() => setEditingQuestionTarget(null)}
+              onSaveOverride={handleSaveQuestionOverride}
+              onRevertOverride={handleRevertQuestionOverride}
+            />
+          </Suspense>
+        )}
 
         {/* Offline Mode Indicator */}
         <OfflineIndicator />
@@ -3085,60 +3288,72 @@ export default function App() {
         </AnimatePresence>
 
         {/* Global NCERT Search Modal (Ctrl+K) */}
-        <GlobalSearchModal
-          isOpen={showGlobalSearch}
-          progress={progress}
-          overrideVersion={overrideVersion}
-          onClose={() => setShowGlobalSearch(false)}
-          onSelectChapter={startChapterPractice}
-          onSelectFlashcard={(cardId) => {
-            setRevisionTab('flashcards');
-            setRevisionInitialCardId(cardId);
-            navigateTo('revision');
-          }}
-          onSelectShortNote={(noteTitle) => {
-            setShortNotesInitialQuery(noteTitle);
-            navigateTo('notes');
-          }}
-        />
+        {showGlobalSearch && (
+          <Suspense fallback={null}>
+            <GlobalSearchModal
+              isOpen={showGlobalSearch}
+              progress={progress}
+              overrideVersion={overrideVersion}
+              onClose={() => setShowGlobalSearch(false)}
+              onSelectChapter={startChapterPractice}
+              onSelectFlashcard={(cardId) => {
+                setRevisionTab('flashcards');
+                setRevisionInitialCardId(cardId);
+                navigateTo('revision');
+              }}
+              onSelectShortNote={(noteTitle) => {
+                setShortNotesInitialQuery(noteTitle);
+                navigateTo('notes');
+              }}
+            />
+          </Suspense>
+        )}
 
         {/* 20-Second NEET Goal Onboarding Modal */}
-        <OnboardingGoalModal
-          isOpen={showOnboardingModal}
-          initialProfile={neetProfile}
-          currentDailyGoal={progress.dailyGoal ?? 50}
-          onSave={(profile, newDailyGoal) => {
-            setNeetProfile(profile);
-            saveNeetGoalProfile(profile);
-            handleUpdateDailyGoal(newDailyGoal);
-            setShowOnboardingModal(false);
-            setToastMessage(
-              `NEET ${profile.targetYear} goal (${profile.targetScore}+ · ${newDailyGoal} Qs/day) saved!`
-            );
-          }}
-          onDismiss={() => {
-            const next = { ...neetProfile, dismissed: true };
-            setNeetProfile(next);
-            saveNeetGoalProfile(next);
-            setShowOnboardingModal(false);
-          }}
-        />
+        {showOnboardingModal && (
+          <Suspense fallback={null}>
+            <OnboardingGoalModal
+              isOpen={showOnboardingModal}
+              initialProfile={neetProfile}
+              currentDailyGoal={progress.dailyGoal ?? 50}
+              onSave={(profile, newDailyGoal) => {
+                setNeetProfile(profile);
+                saveNeetGoalProfile(profile);
+                handleUpdateDailyGoal(newDailyGoal);
+                setShowOnboardingModal(false);
+                setToastMessage(
+                  `NEET ${profile.targetYear} goal (${profile.targetScore}+ · ${newDailyGoal} Qs/day) saved!`
+                );
+              }}
+              onDismiss={() => {
+                const next = { ...neetProfile, dismissed: true };
+                setNeetProfile(next);
+                saveNeetGoalProfile(next);
+                setShowOnboardingModal(false);
+              }}
+            />
+          </Suspense>
+        )}
 
         {/* 1-Tap Shareable NEET Streak & Accuracy Card Modal */}
-        <ShareProgressCardModal
-          isOpen={showShareCardModal}
-          studentName={authUser?.displayName || 'NEET Aspirant'}
-          streak={shareCardMetrics.streak}
-          todayAttempted={shareCardMetrics.todayAttempted}
-          dailyGoal={progress.dailyGoal ?? 50}
-          totalAttempted={shareCardMetrics.totalAttempted}
-          totalQuestions={ALL_QUESTIONS.length}
-          accuracy={shareCardMetrics.accuracy}
-          projectedScore={shareCardMetrics.projectedScore}
-          profile={neetProfile}
-          onClose={() => setShowShareCardModal(false)}
-          onNotify={(msg) => setToastMessage(msg)}
-        />
+        {showShareCardModal && (
+          <Suspense fallback={null}>
+            <ShareProgressCardModal
+              isOpen={showShareCardModal}
+              studentName={authUser?.displayName || 'NEET Aspirant'}
+              streak={shareCardMetrics.streak}
+              todayAttempted={shareCardMetrics.todayAttempted}
+              dailyGoal={progress.dailyGoal ?? 50}
+              totalAttempted={shareCardMetrics.totalAttempted}
+              totalQuestions={totalQuestionsCount}
+              accuracy={shareCardMetrics.accuracy}
+              projectedScore={shareCardMetrics.projectedScore}
+              profile={neetProfile}
+              onClose={() => setShowShareCardModal(false)}
+              onNotify={(msg) => setToastMessage(msg)}
+            />
+          </Suspense>
+        )}
       </div>
     </MotionConfig>
   );

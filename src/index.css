@@ -3,10 +3,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "DM Sans", system-ui, sans-serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
-  --font-serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-serif: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 600;
 }
 
 .katex {
@@ -40,6 +43,11 @@
     overscroll-behavior-y: contain;
   }
 
+  b,
+  strong {
+    font-weight: 600;
+  }
+
   button,
   a,
   [role="button"] {
@@ -48,12 +56,8 @@
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     text-wrap: balance;
-  }
-
-  .dark body {
-    letter-spacing: 0.005em;
   }
 }
 
@@ -81,6 +85,15 @@
 
 .dark ::-webkit-scrollbar-thumb:hover {
   background: #3f3f46;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .flashcard-scene {

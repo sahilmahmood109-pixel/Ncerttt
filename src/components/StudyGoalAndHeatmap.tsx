@@ -234,11 +234,11 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
       <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] flex flex-col justify-between gap-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            <h2 className="text-[19px] font-semibold leading-[1.25] tracking-normal text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
               <Target className="w-4 h-4 text-emerald-500" />
               <span>Daily Study Goal</span>
             </h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+            <p className="text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400 mt-0.5">
               Set your daily NCERT question target
             </p>
           </div>
@@ -295,10 +295,10 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-lg font-semibold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 leading-none">
+              <span className="text-[20px] font-semibold leading-[1.1] tracking-normal tabular-nums text-zinc-900 dark:text-zinc-50">
                 <AnimatedNumber value={todayStats.attempted} />
               </span>
-              <span className="text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400 mt-1">
+              <span className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-600 dark:text-zinc-400 mt-1">
                 / {goal}
               </span>
             </div>
@@ -306,35 +306,35 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
 
           <div className="min-w-0 flex-1 space-y-1.5">
             {todayStats.goalMet ? (
-              <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+              <p className="text-[15px] font-semibold leading-[1.3] tracking-normal text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>Daily goal achieved</span>
               </p>
             ) : (
-              <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                <span className="font-mono tabular-nums">{todayStats.remaining}</span>{' '}
+              <p className="text-[15px] font-semibold leading-[1.3] tracking-normal tabular-nums text-zinc-900 dark:text-zinc-100">
+                <span className="tabular-nums">{todayStats.remaining}</span>{' '}
                 more to reach today&apos;s goal
               </p>
             )}
-            <p className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+            <p className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-600 dark:text-zinc-400">
               {todayStats.attempted > 0
                 ? `${todayStats.accuracy}% today · ${
                     todayStats.scoreDelta >= 0 ? '+' : ''
                   }${todayStats.scoreDelta} pts`
                 : 'No questions answered yet today'}
             </p>
-            <p className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
-              Goal streak: <strong className="text-zinc-800 dark:text-zinc-200">{heatmapData.goalStreak}d</strong> · Best:{' '}
-              <strong className="text-zinc-800 dark:text-zinc-200">{heatmapData.bestDayCount}</strong>/day
+            <p className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-600 dark:text-zinc-400">
+              Goal streak: <span className="font-semibold text-zinc-800 dark:text-zinc-200">{heatmapData.goalStreak}d</span> · Best:{' '}
+              <span className="font-semibold text-zinc-800 dark:text-zinc-200">{heatmapData.bestDayCount}</span>/day
             </p>
           </div>
         </div>
 
         {/* Quick Preset Selector */}
         <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800/80 space-y-2">
-          <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="flex items-center justify-between text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400">
             <span>Daily target preset</span>
-            <span className="font-mono tabular-nums text-zinc-700 dark:text-zinc-300">
+            <span className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-700 dark:text-zinc-300">
               {goal} Qs/day
             </span>
           </div>
@@ -346,10 +346,10 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
                   key={preset}
                   type="button"
                   onClick={() => onUpdateDailyGoal(preset)}
-                  className={`relative py-1.5 text-xs font-mono font-medium rounded-md transition-colors cursor-pointer ${
+                  className={`relative py-1.5 text-[13px] font-semibold leading-[1.3] tracking-normal tabular-nums rounded-md transition-colors cursor-pointer ${
                     active
                       ? 'text-zinc-900 dark:text-zinc-100'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                   }`}
                 >
                   {active && (

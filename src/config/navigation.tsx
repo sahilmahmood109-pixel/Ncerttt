@@ -3,6 +3,7 @@ import {
   BarChart3,
   Bookmark,
   BookOpen,
+  BookOpenCheck,
   BookOpenText,
   FileCheck2,
   FileText,
@@ -10,6 +11,7 @@ import {
   Gauge,
   Layers,
   LayoutDashboard,
+  Microscope,
   NotebookPen,
   PlusCircle,
   ShieldCheck,
@@ -19,8 +21,7 @@ import {
   Trophy,
   Users,
 } from 'lucide-react';
-import { CHAPTERS } from '../data';
-import { CURATED_NCERT_FLASHCARDS } from '../data/flashcards';
+import { CATALOG_COUNTS, CATALOG_TOTAL_CHAPTERS } from '../data/catalogMeta';
 import type { AppView } from '../types/app';
 
 export interface NavItem {
@@ -81,7 +82,7 @@ export function getNavGroups({
           id: 'chapters',
           label: 'Chapters',
           icon: <BookOpen className="w-4 h-4" />,
-          count: CHAPTERS.length,
+          count: CATALOG_TOTAL_CHAPTERS,
         },
         {
           id: 'study-path',
@@ -111,6 +112,18 @@ export function getNavGroups({
           count: 328,
         },
         {
+          id: 'bio-lab',
+          label: 'Bio Lab',
+          icon: <Microscope className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
+          count: CATALOG_COUNTS.bioLabVisuals,
+        },
+        {
+          id: 'bio-vault',
+          label: 'Bio Vault',
+          icon: <BookOpenCheck className="w-4 h-4 text-amber-600 dark:text-amber-400" />,
+          count: CATALOG_COUNTS.bioVaultEntries,
+        },
+        {
           id: 'linewise',
           label: 'NCERT LineWise',
           icon: <BookOpenText className="w-4 h-4" />,
@@ -119,7 +132,7 @@ export function getNavGroups({
           id: 'revision',
           label: 'Flashcards',
           icon: <Layers className="w-4 h-4" />,
-          count: CURATED_NCERT_FLASHCARDS.length,
+          count: CATALOG_COUNTS.flashcardsTotal,
         },
         {
           id: 'mistakes',

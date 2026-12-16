@@ -727,6 +727,59 @@ export const ToolkitOrganicLabIcon: React.FC<IllustrationProps> = ({
   </svg>
 );
 
+/**
+ * Studio-grade layered vector Biology Lab Compound Microscope + DNA Helix icon.
+ */
+export const ToolkitBioLabIcon: React.FC<IllustrationProps> = ({
+  className = 'w-11 h-11',
+}) => (
+  <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+    <defs>
+      <linearGradient id="tk-bio-bg" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#ECFDF5" />
+        <stop offset="100%" stopColor="#D1FAE5" />
+      </linearGradient>
+      <linearGradient id="tk-bio-beam" x1="18" y1="30" x2="18" y2="21" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#10B981" stopOpacity="0.6" />
+        <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.1" />
+      </linearGradient>
+    </defs>
+    {/* Squircle badge */}
+    <rect x="3" y="3" width="42" height="42" rx="12" fill="url(#tk-bio-bg)" stroke="#6EE7B7" strokeWidth="1.2" />
+    {/* Ambient DNA mini-helix motif in top-right */}
+    <g opacity="0.9">
+      <path d="M32 10.5c3.5 1.8-3.5 5 0 6.8s-3.5 5 0 6.8" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M37.5 10.5c-3.5 1.8 3.5 5 0 6.8s3.5 5 0 6.8" stroke="#0284C7" strokeWidth="1.5" strokeLinecap="round" />
+      <line x1="33" y1="13.8" x2="36.5" y2="13.8" stroke="#10B981" strokeWidth="1.1" strokeLinecap="round" />
+      <line x1="33" y1="17.3" x2="36.5" y2="17.3" stroke="#0EA5E9" strokeWidth="1.1" strokeLinecap="round" />
+      <line x1="33" y1="20.8" x2="36.5" y2="20.8" stroke="#10B981" strokeWidth="1.1" strokeLinecap="round" />
+    </g>
+    {/* Microscope condenser glow */}
+    <polygon points="15.5,31.5 22.5,31.5 24,25 14,25" fill="url(#tk-bio-beam)" />
+    {/* Microscope base */}
+    <path d="M11 35.5h20a1.5 1.5 0 0 1 0 3H11a1.5 1.5 0 0 1 0-3Z" fill="#065F46" />
+    {/* Curved microscope arm */}
+    <path
+      d="M25.5 35.5c3.4-3.4 3.6-10.6-1.2-15.4"
+      stroke="#047857"
+      strokeWidth="2.8"
+      strokeLinecap="round"
+    />
+    {/* Specimen stage & glowing slide */}
+    <line x1="12.5" y1="30.5" x2="25.5" y2="30.5" stroke="#064E3B" strokeWidth="2.2" strokeLinecap="round" />
+    <rect x="15.2" y="28.3" width="7.6" height="2" rx="0.8" fill="#10B981" />
+    {/* Optical body tube + ocular + objective */}
+    <g transform="rotate(-18 20 19)">
+      <rect x="17.5" y="10.5" width="5" height="12.5" rx="1.6" fill="#FFFFFF" stroke="#065F46" strokeWidth="1.6" />
+      <rect x="16.5" y="9" width="7" height="2.4" rx="1" fill="#059669" />
+      <rect x="18.6" y="23" width="2.8" height="3.2" rx="0.8" fill="#10B981" />
+    </g>
+    {/* Focus knob */}
+    <circle cx="27.2" cy="28.8" r="2.6" fill="#FFFFFF" stroke="#047857" strokeWidth="1.5" />
+    <circle cx="27.2" cy="28.8" r="1" fill="#10B981" />
+  </svg>
+);
+
 /* ============================================================================
  * QUESTION PRACTICE ARENA — COLORFUL CUSTOM FLAT-VECTOR SVG ICONS
  * ============================================================================ */
@@ -995,4 +1048,103 @@ export const PracticeTrophySummaryIcon: React.FC<IllustrationProps> = ({
     <rect x="19" y="49.5" width="26" height="4" rx="2" fill="#4F46E5" />
   </svg>
 );
+
+/**
+ * Botanical Herbarium & Archival Folio vector icon for Bio Master Vault.
+ */
+export const ToolkitBioVaultIcon: React.FC<IllustrationProps> = ({
+  className = 'w-11 h-11',
+}) => (
+  <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+    <defs>
+      <linearGradient id="tk-bv-bg" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FEF9E7" />
+        <stop offset="100%" stopColor="#E6F4EA" />
+      </linearGradient>
+      <linearGradient id="tk-bv-cover" x1="11" y1="10" x2="35" y2="38" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#0F5132" />
+        <stop offset="100%" stopColor="#065F46" />
+      </linearGradient>
+    </defs>
+    {/* Warm botanical squircle */}
+    <rect x="3" y="3" width="42" height="42" rx="12" fill="url(#tk-bv-bg)" stroke="#A7D7B8" strokeWidth="1.2" />
+    {/* Archival ledger spine + cover */}
+    <rect x="11" y="9.5" width="24" height="29" rx="4" fill="url(#tk-bv-cover)" />
+    <rect x="14.5" y="12.5" width="17.5" height="23" rx="2.2" fill="#FCFBF7" />
+    {/* Brass bookmark ribbon */}
+    <path d="M27.5 9.5v8.8l2-1.5 2 1.5V9.5h-4Z" fill="#D97706" />
+    {/* Botanical specimen leaf & ledger lines */}
+    <path
+      d="M25.5 18.5c-4.2 0-7.2 2.4-7.2 6.3 0 .4.1.8.1.8s.4.1.9.1c3.8 0 6.2-2.9 6.2-7.2Z"
+      fill="#10B981"
+      stroke="#047857"
+      strokeWidth="1.1"
+    />
+    <path d="M18.2 25.8l4.1-4.1" stroke="#064E3B" strokeWidth="1.1" strokeLinecap="round" />
+    <path d="M17.5 29.3h11.5M17.5 32.3h8.2" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" />
+    {/* Brass timeline seal */}
+    <circle cx="34.5" cy="33.5" r="5.5" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.6" />
+    <path d="M34.5 31v2.6l1.8 1.1" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+/**
+ * Studio-grade layered vector Study Path (Winding Quest Nodes + Golden Trophy) icon.
+ */
+export const ToolkitStudyPathIcon: React.FC<IllustrationProps> = ({
+  className = 'w-11 h-11',
+}) => (
+  <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+    <defs>
+      <linearGradient id="tk-sp-bg" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FFFBEB" />
+        <stop offset="100%" stopColor="#EEF2FF" />
+      </linearGradient>
+      <linearGradient id="tk-sp-path" x1="12" y1="36" x2="36" y2="12" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#10B981" />
+        <stop offset="55%" stopColor="#6366F1" />
+        <stop offset="100%" stopColor="#F59E0B" />
+      </linearGradient>
+    </defs>
+    {/* Squircle badge */}
+    <rect x="3" y="3" width="42" height="42" rx="12" fill="url(#tk-sp-bg)" stroke="#C7D2FE" strokeWidth="1.2" />
+    {/* Winding Duolingo-style S-curve path */}
+    <path
+      d="M14 36.5C14 31 32 32 32 25.5C32 19.5 17 20.5 17 14.5C17 11.8 22.5 11.2 28.5 12"
+      stroke="url(#tk-sp-path)"
+      strokeWidth="3.2"
+      strokeLinecap="round"
+      strokeDasharray="0.1 0"
+    />
+    {/* Completed emerald milestone node (bottom-left) */}
+    <circle cx="14.5" cy="35.5" r="4.3" fill="#10B981" stroke="#FFFFFF" strokeWidth="1.6" />
+    <path
+      d="M12.9 35.5l1.1 1.1 2.2-2.2"
+      stroke="#FFFFFF"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    {/* Active indigo lesson node (mid-right) */}
+    <circle cx="31.5" cy="25.5" r="4.8" fill="#4F46E5" stroke="#FFFFFF" strokeWidth="1.8" />
+    <path d="M30.4 23.6l3 1.9-3 1.9v-3.8Z" fill="#FFFFFF" />
+    {/* Next node (upper-left) */}
+    <circle cx="17.2" cy="14.8" r="3.4" fill="#FFFFFF" stroke="#6366F1" strokeWidth="1.7" />
+    <circle cx="17.2" cy="14.8" r="1.2" fill="#6366F1" />
+    {/* Golden Trophy Milestone at Summit (top-right) */}
+    <g transform="translate(27, 7.5)">
+      <path
+        d="M3.5 2h8v4.2a4 4 0 0 1-8 0V2Z"
+        fill="#FBBF24"
+        stroke="#B45309"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <path d="M3.5 3.3H2a1.6 1.6 0 0 0 1.5 2.4M11.5 3.3H13a1.6 1.6 0 0 1-1.5 2.4" stroke="#B45309" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M7.5 10.2V12.2M5.2 12.5h4.6" stroke="#B45309" strokeWidth="1.4" strokeLinecap="round" />
+    </g>
+  </svg>
+);
+
+
 

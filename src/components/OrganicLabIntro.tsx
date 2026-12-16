@@ -91,12 +91,22 @@ export const OrganicLabIntro: React.FC<OrganicLabIntroProps> = ({ onComplete }) 
     }
   };
 
-  const handleSkip = () => {
+  const handleSkip = useCallback(() => {
     if (exiting || completedRef.current) return;
     stopOrganicLabIntroMusic();
     setExiting(true);
     skipTimerRef.current = window.setTimeout(finishOnce, 220);
-  };
+  }, [exiting, finishOnce]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        handleSkip();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleSkip]);
 
   return (
     <motion.div
@@ -704,7 +714,7 @@ export const OrganicLabIntro: React.FC<OrganicLabIntroProps> = ({ onComplete }) 
                       cy: [278, 311, 344, 355, 405],
                       opacity: [0, 1, 1, 1, 0],
                     }
-                  : { opacity: 0 }
+                  : { cx: 548, cy: 278, opacity: 0 }
               }
               transition={{ duration: 1.35, repeat: Infinity, ease: 'easeInOut' }}
             />

@@ -243,15 +243,21 @@ export const CHAPTER_BY_ID: Record<string, ChapterMeta> = Object.fromEntries(
 
 const QUESTION_OVERRIDES_STORAGE_KEY = 'knowyourncert_question_overrides_v1';
 
-const ORIGINAL_QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(
-  ALL_QUESTIONS.map((q) => [
-    q.id,
-    {
-      ...q,
-      options: [...q.options],
-    },
-  ])
-);
+const ORIGINAL_QUESTION_BY_ID: Record<string, Question> = {};
+
+function ensureOriginalSnapshot(questionId: string): Question | undefined {
+  if (ORIGINAL_QUESTION_BY_ID[questionId]) {
+    return ORIGINAL_QUESTION_BY_ID[questionId];
+  }
+  const live = QUESTION_BY_ID[questionId];
+  if (!live) return undefined;
+  const snapshot: Question = {
+    ...live,
+    options: [...live.options],
+  };
+  ORIGINAL_QUESTION_BY_ID[questionId] = snapshot;
+  return snapshot;
+}
 
 let activeQuestionOverrides: Record<string, QuestionOverride> = {};
 
@@ -260,7 +266,7 @@ function patchSingleQuestionInMemory(
   override: QuestionOverride | undefined
 ): void {
   const target = QUESTION_BY_ID[questionId];
-  const original = ORIGINAL_QUESTION_BY_ID[questionId];
+  const original = ensureOriginalSnapshot(questionId);
   if (!target || !original) return;
 
   if (!override) {
@@ -341,7 +347,7 @@ export function applyQuestionOverrides(
 }
 
 export function getOriginalQuestion(questionId: string): Question | undefined {
-  const orig = ORIGINAL_QUESTION_BY_ID[questionId];
+  const orig = ensureOriginalSnapshot(questionId);
   if (!orig) return undefined;
   return {
     ...orig,
