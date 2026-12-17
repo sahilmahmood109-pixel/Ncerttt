@@ -107,11 +107,14 @@ export default defineConfig(() => {
     },
     optimizeDeps: {
       exclude: ['firebase/app', 'firebase/auth', 'firebase/firestore'],
+      include: ['@vercel/analytics/react'],
     },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
         'lucide-react': path.resolve(__dirname, 'src/components/LucideIcons.tsx'),
+        react: path.resolve(__dirname, 'node_modules/react'),
+        'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
       },
     },
     server: {

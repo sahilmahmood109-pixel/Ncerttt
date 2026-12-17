@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import type { User } from 'firebase/auth';
@@ -3424,6 +3425,7 @@ export default function App() {
           </Suspense>
         )}
       </div>
+      <Analytics />
     </MotionConfig>
   );
 }
