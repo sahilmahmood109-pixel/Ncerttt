@@ -76,6 +76,8 @@ declare module 'firebase/auth' {
     completed?: () => void
   ): Unsubscribe;
   export function signInWithPopup(auth: Auth, provider: GoogleAuthProvider): Promise<UserCredential>;
+  export function signInWithRedirect(auth: Auth, provider: GoogleAuthProvider): Promise<never>;
+  export function getRedirectResult(auth: Auth): Promise<UserCredential | null>;
   export function signInWithCredential(auth: Auth, credential: AuthCredential): Promise<UserCredential>;
   export function signInWithEmailAndPassword(
     auth: Auth,

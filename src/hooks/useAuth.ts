@@ -5,11 +5,13 @@ import {
   GoogleAuthProvider,
   User,
   createUserWithEmailAndPassword,
+  getRedirectResult,
   onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithCredential,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   updateProfile,
 } from 'firebase/auth';
@@ -20,6 +22,14 @@ import {
   syncUserSignupDirectoryRecord,
   waitForPendingSignupRegistrations,
 } from '../utils/cloudSync';
+
+function isEmbeddedFrame(): boolean {
+  try {
+    return typeof window !== 'undefined' && window.self !== window.top;
+  } catch {
+    return true;
+  }
+}
 
 export interface UseAuthOptions {
   setToastMessage: (msg: string | null) => void;
@@ -46,6 +56,7 @@ export function useAuth({
   const [authPassword, setAuthPassword] = useState('');
   const [authName, setAuthName] = useState('');
   const [authFormError, setAuthFormError] = useState<string | null>(null);
+  const [authOfferNewTab, setAuthOfferNewTab] = useState(false);
 
   const nativeSocialInitRef = useRef(false);
 
@@ -57,6 +68,172 @@ export function useAuth({
   setToastMessageRef.current = setToastMessage;
   const onSyncRetryRef = useRef(onSyncRetry);
   onSyncRetryRef.current = onSyncRetry;
+  const handleSyncFailureRef = useRef(handleSyncFailure);
+  handleSyncFailureRef.current = handleSyncFailure;
+
+  const formatGoogleAuthError = useCallback(
+    (err: unknown, elapsedMs = 9999): { message: string; offerNewTab: boolean; cancelled: boolean } => {
+      const code = String((err as { code?: string })?.code ?? '');
+      const rawMessage = String(err instanceof Error ? err.message : err);
+      const lower = rawMessage.toLowerCase();
+      const embedded = isEmbeddedFrame();
+      const host = typeof window !== 'undefined' ? window.location.hostname : '';
+
+      if (Capacitor.isNativePlatform()) {
+        const detail = [code, rawMessage].filter(Boolean).join(': ');
+        const isUserCancelled =
+          code === 'USER_CANCELLED' ||
+          code === '12501' ||
+          code === '16' ||
+          lower.includes('user_cancelled') ||
+          lower.includes('user cancelled') ||
+          lower.includes('canceled by user') ||
+          lower.includes('cancelled by user') ||
+          lower.includes('activity is cancelled');
+        if (isUserCancelled) {
+          return { message: '', offerNewTab: false, cancelled: true };
+        }
+        if (lower.includes('no credential') || lower.includes('cannot find a matching credential') || lower.includes('16:')) {
+          return {
+            message: `No Google account credential could be retrieved on this device (${detail || 'NoCredential'}). Check that a Google account is signed in on this phone (and OAuth consent screen allows your account), or use Email & Password above.`,
+            offerNewTab: false,
+            cancelled: false,
+          };
+        }
+        if (
+          lower.includes('developer_error') ||
+          lower.includes('developer console') ||
+          lower.includes('28444') ||
+          lower.includes('10:') ||
+          lower.includes('sha') ||
+          lower.includes('missing google id token')
+        ) {
+          return {
+            message: `Android Google Sign-In configuration error (${detail || '10/28444'}). Verify the latest GitHub Actions APK SHA-1 & package com.sahil.knowyourncert match Firebase/Google Cloud Console, or sign in with Email & Password above.`,
+            offerNewTab: false,
+            cancelled: false,
+          };
+        }
+        return {
+          message: `Google Sign-In failed on Android (${detail || 'native error'}). Sign in with your Email & Password above to sync across devices.`,
+          offerNewTab: false,
+          cancelled: false,
+        };
+      }
+
+      if (code === 'auth/cancelled-popup-request') {
+        return { message: '', offerNewTab: false, cancelled: true };
+      }
+
+      if (code === 'auth/popup-closed-by-user') {
+        if (elapsedMs < 1500) {
+          return {
+            message: embedded
+              ? 'Your browser blocked or immediately closed the Google Sign-In popup inside this preview frame. Allow popups, open the app in a full browser tab below, or use Email & Password above.'
+              : 'The Google Sign-In popup closed immediately. Allow popups for this site or try again.',
+            offerNewTab: embedded,
+            cancelled: false,
+          };
+        }
+        return { message: '', offerNewTab: false, cancelled: true };
+      }
+
+      if (
+        code === 'auth/popup-blocked' ||
+        code === 'auth/operation-not-supported-in-this-environment'
+      ) {
+        return {
+          message: embedded
+            ? 'Your browser blocked the Google Sign-In popup inside this embedded preview. Tap "Open in full browser tab" below to sign in with Google, or use Email & Password above.'
+            : 'Popups are blocked in this browser. Allow popups and try again, or use Email & Password above.',
+          offerNewTab: embedded,
+          cancelled: false,
+        };
+      }
+
+      if (code === 'auth/unauthorized-domain') {
+        return {
+          message: `Domain "${host}" is not in Firebase Authorized Domains. Add it in Firebase Console → Authentication → Settings → Authorized domains, or sign in with Email & Password above.`,
+          offerNewTab: false,
+          cancelled: false,
+        };
+      }
+
+      if (code === 'auth/operation-not-allowed') {
+        return {
+          message:
+            'Google Sign-In is disabled in Firebase Console → Authentication → Sign-in method → Google.',
+          offerNewTab: false,
+          cancelled: false,
+        };
+      }
+
+      if (code === 'auth/account-exists-with-different-credential') {
+        return {
+          message:
+            'An account with this email already exists using Email & Password. Please sign in with your email and password above.',
+          offerNewTab: false,
+          cancelled: false,
+        };
+      }
+
+      if (code === 'auth/network-request-failed' || lower.includes('network')) {
+        return {
+          message: 'Network error while connecting to Google Sign-In. Check your internet connection and try again.',
+          offerNewTab: false,
+          cancelled: false,
+        };
+      }
+
+      if (code === 'auth/web-storage-unsupported' || lower.includes('storage')) {
+        return {
+          message: embedded
+            ? 'Browser storage/cookies are restricted inside this embedded frame. Open the app in a full browser tab below to sign in with Google.'
+            : 'Third-party cookies/storage are blocked in your browser settings. Enable site data or use Email & Password above.',
+          offerNewTab: embedded,
+          cancelled: false,
+        };
+      }
+
+      return {
+        message: `Google Sign-In failed${code ? ` (${code})` : ''}. ${rawMessage || 'Please try again or sign in with Email & Password above.'}`,
+        offerNewTab: embedded,
+        cancelled: false,
+      };
+    },
+    []
+  );
+
+  const finalizeGoogleSignIn = useCallback(async (user: User) => {
+    if (typeof auth.authStateReady === 'function') {
+      await auth.authStateReady().catch(() => undefined);
+    }
+    const activeUser = auth.currentUser ?? user;
+    await activeUser.getIdToken(true).catch(() => undefined);
+    setAuthUser(activeUser);
+
+    let registrationError: unknown = null;
+    await syncUserSignupDirectoryRecord(activeUser, {
+      providerHint: 'google',
+    }).catch((err) => {
+      registrationError = err;
+      console.error('Google signup directory sync failed:', err);
+    });
+    await ensureUserProfile(activeUser, {
+      providerHint: 'google',
+    }).catch((err) => {
+      console.error('Google profile sync failed:', err);
+    });
+
+    setShowAuthModal(false);
+    setAuthFormError(null);
+    setAuthOfferNewTab(false);
+    if (registrationError) {
+      handleSyncFailureRef.current(registrationError);
+    } else {
+      setToastMessageRef.current('Signed in with Google — cloud sync is active.');
+    }
+  }, []);
 
   // Firebase Auth listener
   useEffect(() => {
@@ -74,8 +251,35 @@ export function useAuth({
     return () => unsubAuth();
   }, []);
 
+  // Complete Google redirect sign-in if mobile browser / standalone PWA used redirect fallback
+  useEffect(() => {
+    if (Capacitor.isNativePlatform()) return;
+    let active = true;
+    void getRedirectResult(auth)
+      .then(async (result) => {
+        if (!active || !result?.user) return;
+        await finalizeGoogleSignIn(result.user);
+      })
+      .catch((err) => {
+        if (!active) return;
+        console.error('[Google Redirect Sign-In]', err);
+        const formatted = formatGoogleAuthError(err);
+        if (!formatted.cancelled && formatted.message) {
+          setShowAuthModal(true);
+          setAuthFormError(formatted.message);
+          setAuthOfferNewTab(formatted.offerNewTab);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [finalizeGoogleSignIn, formatGoogleAuthError]);
+
   const handleSignIn = async () => {
     setAuthBusy(true);
+    setAuthFormError(null);
+    setAuthOfferNewTab(false);
+    const startedAt = Date.now();
     try {
       let signedInUser: User | null = null;
       if (Capacitor.isNativePlatform()) {
@@ -89,51 +293,81 @@ export function useAuth({
           });
           nativeSocialInitRef.current = true;
         }
-        const res = await SocialLogin.login({
-          provider: 'google',
-          options: {
-            style: 'standard',
-          },
-        });
+        let res;
+        try {
+          res = await SocialLogin.login({
+            provider: 'google',
+            options: {
+              style: 'bottom',
+              filterByAuthorizedAccounts: false,
+              autoSelectEnabled: false,
+            },
+          });
+        } catch (bottomErr) {
+          const bottomMsg = String(
+            bottomErr instanceof Error ? bottomErr.message : bottomErr
+          ).toLowerCase();
+          const bottomCode = String((bottomErr as { code?: string })?.code ?? '');
+          const userCancelledBottom =
+            bottomCode === 'USER_CANCELLED' ||
+            bottomCode === '12501' ||
+            bottomMsg.includes('cancel');
+          if (userCancelledBottom) {
+            throw bottomErr;
+          }
+          res = await SocialLogin.login({
+            provider: 'google',
+            options: {
+              style: 'standard',
+            },
+          });
+        }
         const idToken =
-          res.result.responseType === 'online' ? res.result.idToken : null;
-        if (!idToken) {
+          typeof res.result?.idToken === 'string' && res.result.idToken.trim()
+            ? res.result.idToken.trim()
+            : null;
+        const accessToken =
+          typeof res.result?.accessToken?.token === 'string' &&
+          res.result.accessToken.token.trim()
+            ? res.result.accessToken.token.trim()
+            : null;
+        if (!idToken && !accessToken) {
           throw new Error('Missing Google ID token from native sign-in.');
         }
-        const credential = GoogleAuthProvider.credential(idToken);
+        const credential = GoogleAuthProvider.credential(idToken, accessToken);
         const cred = await signInWithCredential(auth, credential);
         signedInUser = cred.user;
       } else {
-        const cred = await signInWithPopup(auth, googleProvider);
-        signedInUser = cred.user;
+        try {
+          const cred = await signInWithPopup(auth, googleProvider);
+          signedInUser = cred.user;
+        } catch (popupErr) {
+          const popupCode = String((popupErr as { code?: string })?.code ?? '');
+          const elapsed = Date.now() - startedAt;
+          const shouldFallbackToRedirect =
+            !isEmbeddedFrame() &&
+            (popupCode === 'auth/popup-blocked' ||
+              popupCode === 'auth/operation-not-supported-in-this-environment' ||
+              (popupCode === 'auth/popup-closed-by-user' && elapsed < 1200));
+          if (shouldFallbackToRedirect) {
+            await signInWithRedirect(auth, googleProvider);
+            return;
+          }
+          throw popupErr;
+        }
       }
       if (signedInUser) {
-        await syncUserSignupDirectoryRecord(signedInUser, {
-          providerHint: 'google',
-        }).catch((err) => {
-          console.error('Google signup directory sync failed:', err);
-        });
+        await finalizeGoogleSignIn(signedInUser);
       }
-      setShowAuthModal(false);
-      setAuthFormError(null);
-      setToastMessage('Signed in — cloud sync is active.');
     } catch (err) {
-      const code = String((err as { code?: string })?.code ?? '');
-      const message = String(err instanceof Error ? err.message : err).toLowerCase();
-      const wasCancelled =
-        code === 'auth/popup-closed-by-user' ||
-        code === 'auth/cancelled-popup-request' ||
-        code === 'USER_CANCELLED' ||
-        message.includes('cancel');
-      if (!wasCancelled) {
-        if (Capacitor.isNativePlatform()) {
-          setShowAuthModal(true);
-          setAuthFormError(
-            'Native Google Sign-In is restricted on Starter Tier projects. Sign in with your email & password below to sync across devices!'
-          );
-        } else {
-          setToastMessage('Sign-in could not be completed. Please allow popups and try again.');
-        }
+      console.error('[Google Sign-In]', err);
+      const elapsed = Date.now() - startedAt;
+      const formatted = formatGoogleAuthError(err, elapsed);
+      if (!formatted.cancelled && formatted.message) {
+        setShowAuthModal(true);
+        setAuthFormError(formatted.message);
+        setAuthOfferNewTab(formatted.offerNewTab);
+        setToastMessageRef.current(formatted.message);
       }
     } finally {
       setAuthBusy(false);
@@ -217,6 +451,7 @@ export function useAuth({
         }
       }
       setShowAuthModal(false);
+      setAuthOfferNewTab(false);
       setAuthPassword('');
       setAuthName('');
     } catch (err) {
@@ -312,6 +547,8 @@ export function useAuth({
     setAuthName,
     authFormError,
     setAuthFormError,
+    authOfferNewTab,
+    setAuthOfferNewTab,
     handleSignIn,
     handleEmailAuth,
     handlePasswordReset,

@@ -366,6 +366,8 @@ export default function App() {
     setAuthName,
     authFormError,
     setAuthFormError,
+    authOfferNewTab,
+    setAuthOfferNewTab,
     handleSignIn,
     handleEmailAuth,
     handlePasswordReset,
@@ -2342,6 +2344,7 @@ export default function App() {
             <button
               onClick={() => {
                 setAuthFormError(null);
+                setAuthOfferNewTab(false);
                 setShowAuthModal(true);
               }}
               disabled={authBusy || !authReady}
@@ -3082,6 +3085,7 @@ export default function App() {
               onClose={() => setReportingQuestion(null)}
               onRequestSignIn={() => {
                 setAuthFormError(null);
+                setAuthOfferNewTab(false);
                 setShowAuthModal(true);
               }}
               onSubmitReport={handleSubmitQuestionReport}
@@ -3202,8 +3206,18 @@ export default function App() {
                 </div>
 
                 {authFormError && (
-                  <div className="p-3 rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">
-                    {authFormError}
+                  <div className="p-3 rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs text-amber-700 dark:text-amber-300 leading-relaxed space-y-2">
+                    <p>{authFormError}</p>
+                    {authOfferNewTab && typeof window !== 'undefined' && (
+                      <a
+                        href={window.location.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-amber-600 text-white hover:bg-amber-700 text-[11px] font-medium transition-colors"
+                      >
+                        <span>Open in full browser tab</span>
+                      </a>
+                    )}
                   </div>
                 )}
 
@@ -3281,6 +3295,7 @@ export default function App() {
                     type="button"
                     onClick={() => {
                       setAuthFormError(null);
+                      setAuthOfferNewTab(false);
                       setAuthModalMode((m) => (m === 'signin' ? 'signup' : 'signin'));
                     }}
                     className="font-medium text-zinc-900 dark:text-zinc-100 hover:underline cursor-pointer"
@@ -3304,8 +3319,12 @@ export default function App() {
                   disabled={authBusy}
                   className="w-full py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#18181C] hover:bg-zinc-50 dark:hover:bg-[#1F1F24] text-xs font-medium text-zinc-800 dark:text-zinc-200 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
-                  <LogIn className="w-3.5 h-3.5" />
-                  <span>Continue with Google</span>
+                  {authBusy ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <LogIn className="w-3.5 h-3.5" />
+                  )}
+                  <span>{authBusy ? 'Connecting to Google...' : 'Continue with Google'}</span>
                 </button>
               </motion.div>
             </motion.div>
