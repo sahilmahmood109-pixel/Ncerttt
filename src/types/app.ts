@@ -2,7 +2,6 @@ export type AppView =
   | 'dashboard'
   | 'analysis'
   | 'chapters'
-  | 'study-path'
   | 'linewise'
   | 'organic-lab'
   | 'bio-lab'

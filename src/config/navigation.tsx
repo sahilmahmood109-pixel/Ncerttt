@@ -18,7 +18,6 @@ import {
   SlidersHorizontal,
   Sparkles,
   StickyNote,
-  Trophy,
   Users,
 } from 'lucide-react';
 import { CATALOG_COUNTS, CATALOG_TOTAL_CHAPTERS } from '../data/catalogMeta';
@@ -84,11 +83,7 @@ export function getNavGroups({
           icon: <BookOpen className="w-4 h-4" />,
           count: CATALOG_TOTAL_CHAPTERS,
         },
-        {
-          id: 'study-path',
-          label: 'Study Path',
-          icon: <Trophy className="w-4 h-4 text-amber-500" />,
-        },
+
         {
           id: 'pyq',
           label: 'NEET PYQs',

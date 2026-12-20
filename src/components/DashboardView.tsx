@@ -19,7 +19,6 @@ import {
   ToolkitOrganicLabIcon,
   ToolkitPyqIcon,
   ToolkitRevealIcon,
-  ToolkitStudyPathIcon,
   ZoologyDnaIllustration,
 } from './EdTechIllustrations';
 import {
@@ -49,7 +48,6 @@ import {
 import { getDueMistakeEntries } from '../utils/spacedRepetitionCore';
 import { loadTodayDailyChallengeResult } from '../utils/dailyChallengeStorage';
 import { NeetGoalProfile } from '../utils/onboardingStorage';
-import { computeEffectiveTotalXp, loadStudyPathStore } from '../utils/studyPathStorage';
 import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
 
 const NEET_YEARS: (2026 | 2027 | 2028)[] = [2026, 2027, 2028];
@@ -98,7 +96,6 @@ interface DashboardViewProps {
   onOpenView: (
     view:
       | 'chapters'
-      | 'study-path'
       | 'linewise'
       | 'organic-lab'
       | 'bio-lab'
@@ -454,22 +451,8 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
       [subjectProgress]
     );
 
-    const studyPathXp = useMemo(
-      () => computeEffectiveTotalXp(progress, loadStudyPathStore()),
-      [progress]
-    );
-
     const studyToolkitCards = useMemo(
       () => [
-        {
-          id: 'study-path' as const,
-          title: 'Study Path',
-          desc: 'Bite-sized 8-Q chapter quests, stars & XP tiers',
-          metaNumber: studyPathXp > 0 ? studyPathXp.toLocaleString() : String(CATALOG_TOTAL_CHAPTERS),
-          metaText: studyPathXp > 0 ? 'XP' : 'units',
-          icon: <ToolkitStudyPathIcon className="w-11 h-11" />,
-          hoverBorder: 'hover:border-indigo-400/75 dark:hover:border-indigo-400/55',
-        },
         {
           id: 'organic-lab' as const,
           title: 'Organic Lab',
@@ -516,7 +499,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           hoverBorder: 'hover:border-indigo-400/70 dark:hover:border-indigo-400/50',
         },
       ],
-      [studyPathXp]
+      []
     );
 
     return (
@@ -1210,7 +1193,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                 type="button"
                 onClick={() => onOpenView(card.id)}
                 className={`group text-left p-4 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_10px_rgba(30,27,94,0.03)] ${card.hoverBorder} transition-all duration-150 active:scale-[0.98] active:duration-[120ms] cursor-pointer flex items-center justify-between gap-3.5 ${
-                  studyToolkitCards.length % 2 === 1 && card.id === 'study-path' ? 'sm:col-span-2' : ''
+                  studyToolkitCards.length % 2 === 1 && card.id === 'pyq' ? 'sm:col-span-2' : ''
                 }`}
               >
                 <div className="flex items-center gap-3.5 min-w-0">

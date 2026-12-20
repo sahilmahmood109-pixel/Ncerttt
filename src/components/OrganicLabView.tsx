@@ -11,7 +11,6 @@ import {
   FlaskConical,
   Layers,
   List,
-  Play,
   RotateCcw,
   Search,
   Shuffle,
@@ -28,9 +27,7 @@ import {
   ORGANIC_LAB_QUESTIONS,
 } from '../data/organicLabData';
 import { OrganicChemRenderer } from './OrganicChemRenderer';
-import { OrganicLabIntro } from './OrganicLabIntro';
 import { MOTION_EASE } from './MotionPrimitives';
-import { startOrganicLabIntroMusic } from '../utils/organicLabAudio';
 
 type SlotStatus = 'mastered' | 'revise';
 type FilterStatus = 'all' | 'unmastered' | 'revise' | 'mastered';
@@ -235,16 +232,10 @@ const OrganicAnswerSlot: React.FC<OrganicAnswerSlotProps> = React.memo(
 );
 
 interface OrganicLabViewProps {
-  introTriggerNonce: number;
   onNotify?: (message: string) => void;
 }
 
-export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
-  introTriggerNonce,
-  onNotify,
-}) => {
-  const [showIntro, setShowIntro] = useState(true);
-  const [introKey, setIntroKey] = useState(introTriggerNonce);
+export const OrganicLabView: React.FC<OrganicLabViewProps> = ({ onNotify }) => {
   const [persisted, setPersisted] = useState<PersistedOrganicLabState>(() => loadProgress());
   const [topicFilter, setTopicFilter] = useState<'all' | OrganicConversionTopicId>('all');
   const [statusFilter, setStatusFilter] = useState<FilterStatus>('all');
@@ -258,12 +249,6 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
   const [jumpInput, setJumpInput] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
   const initializedFromStorageRef = useRef(false);
-
-  // Replay full-screen animated lab intro every time user clicks Organic Lab
-  useEffect(() => {
-    setIntroKey(introTriggerNonce);
-    setShowIntro(true);
-  }, [introTriggerNonce]);
 
   // Persist mastery state cleanly
   useEffect(() => {
@@ -419,7 +404,7 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
 
   // Keyboard shortcuts in Focus Mode (Space to reveal next hidden blank, ArrowLeft/Right to navigate)
   useEffect(() => {
-    if (showIntro || viewMode !== 'focus' || !activeCard) return;
+    if (viewMode !== 'focus' || !activeCard) return;
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (
@@ -449,7 +434,6 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [
-    showIntro,
     viewMode,
     activeCard,
     filteredCards.length,
@@ -468,14 +452,6 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
 
   return (
     <div className="space-y-5">
-      {/* Full-Screen Animated Chemistry Lab Intro */}
-      {showIntro && (
-        <OrganicLabIntro
-          key={introKey}
-          onComplete={() => setShowIntro(false)}
-        />
-      )}
-
       {/* Header & Progress Overview */}
       <section className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
@@ -494,19 +470,6 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
           </div>
 
           <div className="flex items-center gap-2 shrink-0 flex-wrap">
-            <button
-              type="button"
-              onClick={() => {
-                startOrganicLabIntroMusic();
-                setIntroKey((k) => k + 1);
-                setShowIntro(true);
-              }}
-              className="h-9 px-3.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-medium text-zinc-700 dark:text-zinc-200 inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <Play className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>Replay Intro</span>
-            </button>
-
             {/* Focus vs List Segmented Switch */}
             <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
               <button

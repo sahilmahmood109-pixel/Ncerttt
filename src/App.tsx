@@ -105,7 +105,6 @@ import {
   saveTodayDailyChallengeResult,
 } from './utils/dailyChallengeStorage';
 import { clearSpeedAnalytics } from './utils/speedAnalytics';
-import { clearStudyPathStore } from './utils/studyPathStorage';
 import { DashboardView } from './components/DashboardView';
 import type { CustomMockLaunchPayload } from './components/MockTestBuilderView';
 import type { PracticeSessionConfig } from './components/PracticeSessionView';
@@ -157,9 +156,6 @@ const BioLabView = lazy(() =>
 );
 const BioVaultView = lazy(() =>
   import('./components/BioVaultView').then((m) => ({ default: m.BioVaultView })),
-);
-const StudyPathView = lazy(() =>
-  import('./components/StudyPathView').then((m) => ({ default: m.StudyPathView })),
 );
 const RevisionHubView = lazy(() =>
   import('./components/RevisionHubView').then((m) => ({ default: m.RevisionHubView })),
@@ -217,7 +213,6 @@ import {
   loadNeetGoalProfile,
   saveNeetGoalProfile,
 } from './utils/onboardingStorage';
-import { startOrganicLabIntroMusic, stopOrganicLabIntroMusic } from './utils/organicLabAudio';
 import { startBioLabIntroMusic, stopBioLabIntroMusic } from './utils/bioLabAudio';
 import {
   clearAllBackLayersSync,
@@ -228,7 +223,6 @@ import {
 const VIEW_PATHS: Record<AppView, string> = {
   dashboard: '/dashboard',
   chapters: '/chapters',
-  'study-path': '/study-path',
   pyq: '/pyq',
   builder: '/builder',
   linewise: '/linewise',
@@ -285,7 +279,6 @@ export default function App() {
     }
   }, [activeView]);
 
-  const [organicLabIntroNonce, setOrganicLabIntroNonce] = useState(1);
   const [bioLabIntroNonce, setBioLabIntroNonce] = useState(1);
   const [revisionTab, setRevisionTab] = useState<'flashcards' | 'blitz'>('flashcards');
   const [revisionInitialCardId, setRevisionInitialCardId] = useState<string | null>(null);
@@ -721,16 +714,10 @@ export default function App() {
 
   const navigateTo = useCallback(
     (view: Exclude<AppView, 'practice'>) => {
-      if (view === 'organic-lab') {
-        stopBioLabIntroMusic();
-        startOrganicLabIntroMusic();
-        setOrganicLabIntroNonce((n) => n + 1);
-      } else if (view === 'bio-lab') {
-        stopOrganicLabIntroMusic();
+      if (view === 'bio-lab') {
         startBioLabIntroMusic();
         setBioLabIntroNonce((n) => n + 1);
       } else {
-        stopOrganicLabIntroMusic();
         stopBioLabIntroMusic();
       }
       setPreviousView(view);
@@ -754,7 +741,6 @@ export default function App() {
   }, [location.state, navigate, previousView]);
 
   const handleRootNavigateDashboardReplace = useCallback(() => {
-    stopOrganicLabIntroMusic();
     stopBioLabIntroMusic();
     setMobileMenuOpen(false);
     navigate('/dashboard', { replace: true });
@@ -1836,7 +1822,6 @@ export default function App() {
     setProgress(EMPTY_PROGRESS);
     clearResumeCursors(resumeScopeKey);
     clearLegacyRevisionState();
-    clearStudyPathStore();
     clearSpeedAnalytics();
     clearDailyChallengeResults();
     setResumeCursorVersion((v) => v + 1);
@@ -2108,8 +2093,6 @@ export default function App() {
       ? 'Performance Analysis'
       : activeView === 'chapters'
       ? 'Chapters'
-      : activeView === 'study-path'
-      ? 'Study Path'
       : activeView === 'linewise'
       ? 'NCERT LineWise'
       : activeView === 'organic-lab'
@@ -2660,20 +2643,6 @@ export default function App() {
                     }
                   />
                   <Route
-                    path="/study-path"
-                    element={
-                      <ViewErrorBoundary viewName="Study Path" resetKey={location.pathname}>
-                        <StudyPathView
-                          progress={progress}
-                          onRecordAttempt={handleRecordAttempt}
-                          onToggleBookmark={handleToggleBookmark}
-                          onSaveSession={handleSaveSession}
-                          onNotify={(msg) => setToastMessage(msg)}
-                        />
-                      </ViewErrorBoundary>
-                    }
-                  />
-                  <Route
                     path="/linewise"
                     element={
                       <ViewErrorBoundary viewName="LineWise" resetKey={location.pathname}>
@@ -2705,7 +2674,6 @@ export default function App() {
                     element={
                       <ViewErrorBoundary viewName="Organic Lab" resetKey={location.pathname}>
                         <OrganicLabView
-                          introTriggerNonce={organicLabIntroNonce}
                           onNotify={(msg) => setToastMessage(msg)}
                         />
                       </ViewErrorBoundary>
