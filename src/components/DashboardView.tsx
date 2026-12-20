@@ -16,6 +16,7 @@ import {
   PhysicsIllustration,
   ToolkitBioLabIcon,
   ToolkitBioVaultIcon,
+  ToolkitInorganicVaultIcon,
   ToolkitOrganicLabIcon,
   ToolkitPyqIcon,
   ToolkitRevealIcon,
@@ -103,6 +104,7 @@ interface DashboardViewProps {
       | 'organic-lab'
       | 'bio-lab'
       | 'bio-vault'
+      | 'inorganic-vault'
       | 'notes'
       | 'revision'
       | 'analysis'
@@ -496,6 +498,15 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           metaText: 'cards',
           icon: <ToolkitBioVaultIcon className="w-11 h-11" />,
           hoverBorder: 'hover:border-amber-400/70 dark:hover:border-amber-400/50',
+        },
+        {
+          id: 'inorganic-vault' as const,
+          title: 'Inorganic Vault',
+          desc: 'Trends, exceptions & 14 oxoacid structures',
+          metaNumber: String(CATALOG_COUNTS.inorganicVaultEntries),
+          metaText: 'cards',
+          icon: <ToolkitInorganicVaultIcon className="w-11 h-11" />,
+          hoverBorder: 'hover:border-teal-400/70 dark:hover:border-teal-400/50',
         },
         {
           id: 'linewise' as const,

@@ -158,6 +158,9 @@ const BioLabView = lazy(() =>
 const BioVaultView = lazy(() =>
   import('./components/BioVaultView').then((m) => ({ default: m.BioVaultView })),
 );
+const InorganicVaultView = lazy(() =>
+  import('./components/InorganicVaultView').then((m) => ({ default: m.InorganicVaultView })),
+);
 const StudyPathView = lazy(() =>
   import('./components/StudyPathView').then((m) => ({ default: m.StudyPathView })),
 );
@@ -235,6 +238,7 @@ const VIEW_PATHS: Record<AppView, string> = {
   'organic-lab': '/organic-lab',
   'bio-lab': '/bio-lab',
   'bio-vault': '/bio-vault',
+  'inorganic-vault': '/inorganic-vault',
   notes: '/notes',
   revision: '/revision',
   mistakes: '/mistakes',
@@ -2118,6 +2122,8 @@ export default function App() {
       ? 'Bio Lab'
       : activeView === 'bio-vault'
       ? 'Bio Master Vault'
+      : activeView === 'inorganic-vault'
+      ? 'Inorganic Master Vault'
       : activeView === 'notes'
       ? 'Short Notes (PCB)'
       : activeView === 'revision'
@@ -2727,6 +2733,14 @@ export default function App() {
                     element={
                       <ViewErrorBoundary viewName="Bio Master Vault" resetKey={location.pathname}>
                         <BioVaultView onNotify={(msg) => setToastMessage(msg)} />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/inorganic-vault"
+                    element={
+                      <ViewErrorBoundary viewName="Inorganic Master Vault" resetKey={location.pathname}>
+                        <InorganicVaultView onNotify={(msg) => setToastMessage(msg)} />
                       </ViewErrorBoundary>
                     }
                   />

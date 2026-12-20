@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import {
+  Atom,
   BarChart3,
   Bookmark,
   BookOpen,
@@ -122,6 +123,12 @@ export function getNavGroups({
           label: 'Bio Vault',
           icon: <BookOpenCheck className="w-4 h-4 text-amber-600 dark:text-amber-400" />,
           count: CATALOG_COUNTS.bioVaultEntries,
+        },
+        {
+          id: 'inorganic-vault',
+          label: 'Inorganic Vault',
+          icon: <Atom className="w-4 h-4 text-teal-700 dark:text-teal-400" />,
+          count: CATALOG_COUNTS.inorganicVaultEntries,
         },
         {
           id: 'linewise',

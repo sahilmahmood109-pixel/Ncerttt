@@ -17,6 +17,7 @@ export const CATALOG_TOTAL_PYQ_COUNT = 3006;
 export const CATALOG_COUNTS = {
   "bioLabVisuals": 250,
   "bioVaultEntries": 256,
+  "inorganicVaultEntries": 137,
   "flashcardsTotal": 20,
   "flashcardsBio": 11,
   "flashcardsChem": 5,

@@ -1089,6 +1089,41 @@ export const ToolkitBioVaultIcon: React.FC<IllustrationProps> = ({
 );
 
 /**
+ * Mineral Crystal & Periodic Trends Folio vector icon for Inorganic Master Vault.
+ */
+export const ToolkitInorganicVaultIcon: React.FC<IllustrationProps> = ({
+  className = 'w-11 h-11',
+}) => (
+  <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+    <defs>
+      <linearGradient id="tk-iv-bg" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#F0FDFA" />
+        <stop offset="100%" stopColor="#FEF2F2" />
+      </linearGradient>
+      <linearGradient id="tk-iv-cover" x1="11" y1="10" x2="35" y2="38" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#0F766E" />
+        <stop offset="100%" stopColor="#1E293B" />
+      </linearGradient>
+    </defs>
+    <rect x="3" y="3" width="42" height="42" rx="12" fill="url(#tk-iv-bg)" stroke="#99F6E4" strokeWidth="1.2" />
+    <rect x="11" y="9.5" width="24" height="29" rx="4" fill="url(#tk-iv-cover)" />
+    <rect x="14.5" y="12.5" width="17.5" height="23" rx="2.2" fill="#F8FAFC" />
+    {/* Periodic blocks grid */}
+    <rect x="17" y="16" width="3.8" height="4.2" rx="0.8" fill="#0F766E" />
+    <rect x="21.6" y="16" width="3.8" height="4.2" rx="0.8" fill="#334155" />
+    <rect x="26.2" y="16" width="3.8" height="4.2" rx="0.8" fill="#B91C1C" />
+    <rect x="17" y="21.2" width="3.8" height="4.2" rx="0.8" fill="#64748B" />
+    <rect x="21.6" y="21.2" width="3.8" height="4.2" rx="0.8" fill="#0D9488" />
+    <rect x="26.2" y="21.2" width="3.8" height="4.2" rx="0.8" fill="#475569" />
+    {/* Trend arrow */}
+    <path d="M17.5 31.2L21.5 28.4L24.5 29.8L29 26.8" stroke="#0F766E" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    {/* Exception seal */}
+    <circle cx="34.5" cy="33.5" r="5.5" fill="#B91C1C" stroke="#FFFFFF" strokeWidth="1.6" />
+    <path d="M34.5 30.8v3.1M34.5 36.1h.01" stroke="#FFFFFF" strokeWidth="1.7" strokeLinecap="round" />
+  </svg>
+);
+
+/**
  * Studio-grade layered vector Study Path (Winding Quest Nodes + Golden Trophy) icon.
  */
 export const ToolkitStudyPathIcon: React.FC<IllustrationProps> = ({

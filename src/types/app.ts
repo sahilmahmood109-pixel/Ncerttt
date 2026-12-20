@@ -7,6 +7,7 @@ export type AppView =
   | 'organic-lab'
   | 'bio-lab'
   | 'bio-vault'
+  | 'inorganic-vault'
   | 'notes'
   | 'revision'
   | 'pyq'
