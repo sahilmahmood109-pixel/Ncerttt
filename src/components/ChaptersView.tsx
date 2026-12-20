@@ -439,16 +439,9 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
                     {SUBJECT_LABELS[subjectId]}
                   </span>
                   <span>·</span>
-                  {avgPerYear !== null ? (
-                    <span>
-                      Asked ~{avgPerYear} Qs/yr
-                      {latestPyqYear ? ` · last in NEET ${latestPyqYear}` : ''}
-                    </span>
-                  ) : (
-                    <span>
-                      {chapter.classLevel} NCERT · {chapter.questions.length} Qs
-                    </span>
-                  )}
+                  <span>
+                    {chapter.classLevel} NCERT · {chapter.questions.length} Qs
+                  </span>
                 </p>
               </div>
 
@@ -690,9 +683,6 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
                 <p className="text-xs font-bold text-indigo-900 dark:text-indigo-200">
                   Chemistry Question Sections
                 </p>
-                <p className="text-[11px] text-indigo-700/80 dark:text-indigo-300/75">
-                  Switch between all Chemistry sets, Sahil Suggested Module (Ex-I, II &amp; III), or 37-Year PYQs
-                </p>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
                 {(
@@ -728,9 +718,6 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
               <div className="min-w-0">
                 <p className="text-xs font-bold text-blue-900 dark:text-blue-200">
                   Physics Question Sections
-                </p>
-                <p className="text-[11px] text-blue-700/80 dark:text-blue-300/75">
-                  Switch between all Physics sets, Sahil Suggested Module (Ex-I, II &amp; III), or 37-Year PYQs
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">

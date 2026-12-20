@@ -229,10 +229,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            Personal Text Notes &amp; Saved Whiteboards · All Noted Questions in One Place
-          </p>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
             My Notes
           </h1>
           {notedItems.length > 0 && (

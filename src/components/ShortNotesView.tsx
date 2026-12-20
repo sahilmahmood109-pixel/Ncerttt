@@ -847,10 +847,7 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
         {/* Top Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              Direct PDF View &amp; One-Tap Download · Cached locally for instant repeat opening
-            </p>
-            <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
               Short Notes PDFs
             </h1>
           </div>

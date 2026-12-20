@@ -14,13 +14,6 @@ import {
   BiologyCellIllustration,
   ChemistryIllustration,
   PhysicsIllustration,
-  ToolkitBioLabIcon,
-  ToolkitBioVaultIcon,
-  ToolkitInorganicVaultIcon,
-  ToolkitOrganicLabIcon,
-  ToolkitPyqIcon,
-  ToolkitRevealIcon,
-  ToolkitStudyPathIcon,
   ZoologyDnaIllustration,
 } from './EdTechIllustrations';
 import {
@@ -29,7 +22,6 @@ import {
   CATALOG_COUNTS,
   CATALOG_SUBJECT_TOTALS,
   CATALOG_TOTAL_CHAPTERS,
-  CATALOG_TOTAL_PYQ_COUNT,
   CATALOG_TOTAL_QUESTIONS,
   type ChapterCatalogEntry,
 } from '../data/catalogMeta';
@@ -50,7 +42,6 @@ import {
 import { getDueMistakeEntries } from '../utils/spacedRepetitionCore';
 import { loadTodayDailyChallengeResult } from '../utils/dailyChallengeStorage';
 import { NeetGoalProfile } from '../utils/onboardingStorage';
-import { computeEffectiveTotalXp, loadStudyPathStore } from '../utils/studyPathStorage';
 import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
 
 const NEET_YEARS: (2026 | 2027 | 2028)[] = [2026, 2027, 2028];
@@ -454,80 +445,6 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
         },
       ],
       [subjectProgress]
-    );
-
-    const studyPathXp = useMemo(
-      () => computeEffectiveTotalXp(progress, loadStudyPathStore()),
-      [progress]
-    );
-
-    const studyToolkitCards = useMemo(
-      () => [
-        {
-          id: 'study-path' as const,
-          title: 'Study Path',
-          desc: 'Bite-sized 8-Q chapter quests, stars & XP tiers',
-          metaNumber: studyPathXp > 0 ? studyPathXp.toLocaleString() : String(CATALOG_TOTAL_CHAPTERS),
-          metaText: studyPathXp > 0 ? 'XP' : 'units',
-          icon: <ToolkitStudyPathIcon className="w-11 h-11" />,
-          hoverBorder: 'hover:border-indigo-400/75 dark:hover:border-indigo-400/55',
-        },
-        {
-          id: 'organic-lab' as const,
-          title: 'Organic Lab',
-          desc: 'Tap-to-reveal NCERT organic conversions',
-          metaNumber: '328',
-          metaText: 'reactions',
-          icon: <ToolkitOrganicLabIcon className="w-11 h-11" />,
-          hoverBorder: 'hover:border-teal-400/70 dark:hover:border-teal-400/50',
-        },
-        {
-          id: 'bio-lab' as const,
-          title: 'Bio Lab',
-          desc: 'Auto-masked NCERT diagrams with tap-to-reveal',
-          metaNumber: String(CATALOG_COUNTS.bioLabVisuals),
-          metaText: 'visuals',
-          icon: <ToolkitBioLabIcon className="w-11 h-11" />,
-          hoverBorder: 'hover:border-emerald-400/70 dark:hover:border-emerald-400/50',
-        },
-        {
-          id: 'bio-vault' as const,
-          title: 'Bio Vault',
-          desc: 'Examples, Years, Scientists, Shapes & Sizes',
-          metaNumber: String(CATALOG_COUNTS.bioVaultEntries),
-          metaText: 'cards',
-          icon: <ToolkitBioVaultIcon className="w-11 h-11" />,
-          hoverBorder: 'hover:border-amber-400/70 dark:hover:border-amber-400/50',
-        },
-        {
-          id: 'inorganic-vault' as const,
-          title: 'Inorganic Vault',
-          desc: 'Trends, exceptions & 14 oxoacid structures',
-          metaNumber: String(CATALOG_COUNTS.inorganicVaultEntries),
-          metaText: 'cards',
-          icon: <ToolkitInorganicVaultIcon className="w-11 h-11" />,
-          hoverBorder: 'hover:border-teal-400/70 dark:hover:border-teal-400/50',
-        },
-        {
-          id: 'linewise' as const,
-          title: 'NCERT LineWise',
-          desc: 'Tap-to-reveal + Hinglish Audio Tutor',
-          metaNumber: '19',
-          metaText: 'PDFs',
-          icon: <ToolkitRevealIcon className="w-11 h-11" />,
-          hoverBorder: 'hover:border-emerald-400/60 dark:hover:border-emerald-400/45',
-        },
-        {
-          id: 'pyq' as const,
-          title: 'NEET PYQs',
-          desc: '39-year solved archive & paper sprints (1988–2026)',
-          metaNumber: CATALOG_TOTAL_PYQ_COUNT.toLocaleString(),
-          metaText: 'PYQs',
-          icon: <ToolkitPyqIcon className="w-11 h-11" />,
-          hoverBorder: 'hover:border-indigo-400/70 dark:hover:border-indigo-400/50',
-        },
-      ],
-      [studyPathXp]
     );
 
     return (
@@ -1201,57 +1118,6 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                 </motion.button>
               ))}
             </div>
-          </div>
-        </motion.section>
-
-        {/* 5. Study Modes Toolkit (2x2 Tactile Cards) */}
-        <motion.section
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.22, delay: 0.16, ease: MOTION_EASE }}
-          className="space-y-2.5"
-        >
-          <h2 className="text-[12px] font-semibold uppercase tracking-[0.06em] leading-[1.4] text-zinc-600 dark:text-zinc-400 px-1">
-            Study Modes
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {studyToolkitCards.map((card) => (
-              <button
-                key={card.id}
-                type="button"
-                onClick={() => onOpenView(card.id)}
-                className={`group text-left p-4 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_10px_rgba(30,27,94,0.03)] ${card.hoverBorder} transition-all duration-150 active:scale-[0.98] active:duration-[120ms] cursor-pointer flex items-center justify-between gap-3.5 ${
-                  studyToolkitCards.length % 2 === 1 && card.id === 'study-path' ? 'sm:col-span-2' : ''
-                }`}
-              >
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="shrink-0 transition-transform duration-200 ease-out group-hover:scale-[1.07]">
-                    {card.icon}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[15px] font-semibold leading-[1.3] tracking-normal text-zinc-900 dark:text-zinc-100 truncate">
-                      {card.title}
-                    </p>
-                    <p className="text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400 mt-0.5 truncate">
-                      {card.desc}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <span className="px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800/90 text-[12px] font-medium leading-[1.4] tracking-normal text-zinc-700 dark:text-zinc-300 whitespace-nowrap">
-                    {card.metaNumber && (
-                      <span className="font-mono font-normal tabular-nums">
-                        {card.metaNumber}
-                      </span>
-                    )}
-                    {card.metaNumber && card.metaText ? ' ' : ''}
-                    {card.metaText && <span>{card.metaText}</span>}
-                  </span>
-                  <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-[#1E1B5E] dark:group-hover:text-indigo-300 transition-transform duration-200 ease-out group-hover:translate-x-1 shrink-0" />
-                </div>
-              </button>
-            ))}
           </div>
         </motion.section>
 

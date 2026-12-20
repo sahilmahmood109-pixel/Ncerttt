@@ -210,6 +210,11 @@ const ShareProgressCardModal = lazy(() =>
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import {
+  VAULT_MENU_VIEW_IDS,
+  VaultCenterButton,
+  VaultRadialOverlay,
+} from './components/VaultRadialMenu';
+import {
   ConfettiBurst,
   MOTION_EASE,
   SyncCheckIcon,
@@ -220,8 +225,6 @@ import {
   loadNeetGoalProfile,
   saveNeetGoalProfile,
 } from './utils/onboardingStorage';
-import { startOrganicLabIntroMusic, stopOrganicLabIntroMusic } from './utils/organicLabAudio';
-import { startBioLabIntroMusic, stopBioLabIntroMusic } from './utils/bioLabAudio';
 import {
   clearAllBackLayersSync,
   useBackButtonLayer,
@@ -298,6 +301,7 @@ export default function App() {
   const [showGlobalSearch, setShowGlobalSearch] = useState(false);
   const [sessionConfig, setSessionConfig] = useState<PracticeSessionConfig | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [vaultMenuOpen, setVaultMenuOpen] = useState(false);
   const [showResetModal, setShowResetModal] = useState(false);
   const [neetProfile, setNeetProfile] = useState<NeetGoalProfile>(() => loadNeetGoalProfile());
   const [showOnboardingModal, setShowOnboardingModal] = useState(false);
@@ -503,18 +507,29 @@ export default function App() {
       };
     }
 
+    const navConn = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }
+    ).connection;
+    if (navConn?.saveData || navConn?.effectiveType === 'slow-2g' || navConn?.effectiveType === '2g') {
+      return () => {
+        cancelled = true;
+      };
+    }
+
     const win = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
     };
     if (typeof win.requestIdleCallback === 'function') {
-      const idleId = win.requestIdleCallback(triggerLoad, { timeout: 1500 });
+      const idleId = win.requestIdleCallback(triggerLoad, { timeout: 4000 });
       return () => {
         cancelled = true;
         win.cancelIdleCallback?.(idleId);
       };
     }
-    const timer = window.setTimeout(triggerLoad, 900);
+    const timer = window.setTimeout(triggerLoad, 2500);
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
@@ -726,19 +741,13 @@ export default function App() {
   const navigateTo = useCallback(
     (view: Exclude<AppView, 'practice'>) => {
       if (view === 'organic-lab') {
-        stopBioLabIntroMusic();
-        startOrganicLabIntroMusic();
         setOrganicLabIntroNonce((n) => n + 1);
       } else if (view === 'bio-lab') {
-        stopOrganicLabIntroMusic();
-        startBioLabIntroMusic();
         setBioLabIntroNonce((n) => n + 1);
-      } else {
-        stopOrganicLabIntroMusic();
-        stopBioLabIntroMusic();
       }
       setPreviousView(view);
       setMobileMenuOpen(false);
+      setVaultMenuOpen(false);
       if (activeView !== view) {
         navigate(VIEW_PATHS[view]);
       }
@@ -758,9 +767,8 @@ export default function App() {
   }, [location.state, navigate, previousView]);
 
   const handleRootNavigateDashboardReplace = useCallback(() => {
-    stopOrganicLabIntroMusic();
-    stopBioLabIntroMusic();
     setMobileMenuOpen(false);
+    setVaultMenuOpen(false);
     navigate('/dashboard', { replace: true });
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [navigate]);
@@ -773,6 +781,7 @@ export default function App() {
   });
 
   useBackButtonLayer(mobileMenuOpen, () => setMobileMenuOpen(false));
+  useBackButtonLayer(vaultMenuOpen, () => setVaultMenuOpen(false));
   useBackButtonLayer(showGlobalSearch, () => setShowGlobalSearch(false));
   useBackButtonLayer(showOnboardingModal, () => {
     const next = { ...neetProfile, dismissed: true };
@@ -2193,8 +2202,8 @@ export default function App() {
       {/* Grouped Main Navigation */}
       <nav className="flex-1 px-3 py-3.5 space-y-4 overflow-y-auto">
         {navGroups.map((group) => (
-          <div key={group.groupLabel} className="space-y-0.5">
-            <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-400 dark:text-zinc-500">
+          <div key={group.groupLabel} className="space-y-1">
+            <p className="px-3 pb-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-zinc-400 dark:text-zinc-500">
               {group.groupLabel}
             </p>
             {group.items.map((item) => {
@@ -2205,27 +2214,31 @@ export default function App() {
                 <button
                   key={item.id}
                   onClick={() => navigateTo(item.id)}
-                  className={`relative w-full px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center justify-between gap-2 whitespace-nowrap cursor-pointer ${
+                  className={`relative w-full px-3 py-2 rounded-xl text-sm transition-colors flex items-center justify-between gap-2 whitespace-nowrap cursor-pointer border-2 ${
                     isActive
-                      ? 'text-zinc-950 dark:text-zinc-50'
-                      : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100/70 dark:hover:bg-[#19191D]/70 hover:text-zinc-900 dark:hover:text-zinc-100'
+                      ? 'border-transparent text-emerald-700 dark:text-emerald-300 font-extrabold'
+                      : 'border-transparent text-zinc-600 dark:text-zinc-400 font-bold hover:bg-zinc-100/80 dark:hover:bg-[#19191D]/80 hover:text-zinc-900 dark:hover:text-zinc-100'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId={`${layoutPrefix}-sidebar-active-bg`}
                       transition={{ type: 'spring', stiffness: 460, damping: 36 }}
-                      className="absolute inset-0 rounded-lg bg-zinc-900/[0.06] dark:bg-zinc-800/90"
-                    >
-                      <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-emerald-500 dark:bg-emerald-400" />
-                    </motion.span>
+                      className="absolute inset-0 rounded-xl border-2 border-emerald-300/80 dark:border-emerald-700/70 bg-emerald-50 dark:bg-emerald-950/40"
+                    />
                   )}
                   <span className="relative z-10 flex items-center gap-2.5">
                     {item.icon}
                     <span>{item.label}</span>
                   </span>
                   {item.count !== undefined && (
-                    <span className="relative z-10 text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                    <span
+                      className={`relative z-10 text-xs font-mono font-bold tabular-nums ${
+                        isActive
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : 'text-zinc-500 dark:text-zinc-400'
+                      }`}
+                    >
                       {item.count}
                     </span>
                   )}
@@ -2237,7 +2250,7 @@ export default function App() {
       </nav>
 
       {/* Bottom Account, Progress & Utility Footer */}
-      <div className="p-4 border-t border-zinc-200 dark:border-zinc-800/90 space-y-3.5 shrink-0">
+      <div className="p-4 border-t-2 border-zinc-200 dark:border-zinc-800/90 space-y-3.5 shrink-0">
         {/* Account & Cross-Device Sync Block */}
         {authUser ? (
           <div className="p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#151519] space-y-2">
@@ -2354,7 +2367,7 @@ export default function App() {
                 setShowAuthModal(true);
               }}
               disabled={authBusy || !authReady}
-              className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#151519] hover:bg-zinc-50 dark:hover:bg-[#1B1B20] text-xs font-medium text-zinc-800 dark:text-zinc-100 transition-colors flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-50"
+              className="w-full px-3 py-2 rounded-xl border-2 border-b-4 border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#151519] hover:bg-zinc-50 dark:hover:bg-[#1B1B20] active:translate-y-0.5 active:border-b-2 text-xs font-extrabold text-zinc-800 dark:text-zinc-100 transition-all flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-50"
             >
               {authBusy ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -2383,9 +2396,9 @@ export default function App() {
               {totalAttempted}/{totalQuestionsCount}
             </span>
           </div>
-          <div className="h-1 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+          <div className="h-2.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
             <div
-              className="h-full bg-zinc-900 dark:bg-zinc-100 transition-all duration-300"
+              className="h-full rounded-full bg-emerald-500 transition-all duration-300"
               style={{
                 width: `${Math.min(
                   100,
@@ -2400,7 +2413,7 @@ export default function App() {
           <button
             onClick={handleToggleTheme}
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-[#1A1A1F] flex items-center justify-center transition-colors cursor-pointer"
+            className="p-2 rounded-xl border-2 border-b-4 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#151519] text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] active:translate-y-0.5 active:border-b-2 flex items-center justify-center transition-all cursor-pointer"
           >
             <motion.span
               key={theme}
@@ -2416,7 +2429,7 @@ export default function App() {
           <button
             onClick={handleExportProgress}
             title="Export Progress Backup (JSON)"
-            className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-[#1A1A1F] flex items-center justify-center transition-colors cursor-pointer"
+            className="p-2 rounded-xl border-2 border-b-4 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#151519] text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] active:translate-y-0.5 active:border-b-2 flex items-center justify-center transition-all cursor-pointer"
           >
             <Download className="w-4 h-4" />
           </button>
@@ -2424,7 +2437,7 @@ export default function App() {
           <button
             onClick={() => fileInputRef.current?.click()}
             title="Import Progress Backup (JSON)"
-            className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-[#1A1A1F] flex items-center justify-center transition-colors cursor-pointer"
+            className="p-2 rounded-xl border-2 border-b-4 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#151519] text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] active:translate-y-0.5 active:border-b-2 flex items-center justify-center transition-all cursor-pointer"
           >
             <Upload className="w-4 h-4" />
           </button>
@@ -2432,7 +2445,7 @@ export default function App() {
           <button
             onClick={() => setShowResetModal(true)}
             title="Reset All Progress"
-            className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-red-500 hover:border-red-500/40 flex items-center justify-center transition-colors cursor-pointer"
+            className="p-2 rounded-xl border-2 border-b-4 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#151519] text-zinc-600 dark:text-zinc-400 hover:text-red-500 hover:border-red-500/40 active:translate-y-0.5 active:border-b-2 flex items-center justify-center transition-all cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -2453,7 +2466,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#F6F7FB] dark:bg-[#0B0C11] text-zinc-900 dark:text-zinc-100 flex">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:flex lg:flex-col w-60 fixed inset-y-0 left-0 border-r border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#111218] z-30">
+        <aside className="hidden lg:flex lg:flex-col w-60 fixed inset-y-0 left-0 border-r-2 border-zinc-200/90 dark:border-zinc-800/90 bg-white dark:bg-[#111218] z-30">
           {renderSidebarContent('desktop')}
         </aside>
 
@@ -2474,7 +2487,7 @@ export default function App() {
                 animate={{ x: 0 }}
                 exit={{ x: '-100%' }}
                 transition={{ duration: 0.18, ease: MOTION_EASE }}
-                className="relative w-64 max-w-[80vw] bg-white dark:bg-[#101013] border-r border-zinc-200 dark:border-zinc-800 h-full pt-safe pb-safe z-10"
+                className="relative w-64 max-w-[80vw] bg-white dark:bg-[#101013] border-r-2 border-zinc-200 dark:border-zinc-800 h-full pt-safe pb-safe z-10"
               >
                 {renderSidebarContent('mobile')}
               </motion.aside>
@@ -2485,24 +2498,24 @@ export default function App() {
         {/* Main Content Shell */}
         <div className="flex-1 lg:pl-60 flex flex-col min-w-0">
           {/* Top Utility Header */}
-          <header className="sticky top-0 z-20 h-[calc(3.5rem+env(safe-area-inset-top,0px))] pt-safe px-4 sm:px-8 border-b border-zinc-200/80 dark:border-zinc-800/90 bg-[#F6F7FB]/98 dark:bg-[#0B0C11]/98 lg:bg-[#F6F7FB]/90 lg:dark:bg-[#0B0C11]/90 lg:backdrop-blur-md flex items-center justify-between gap-3">
+          <header className="sticky top-0 z-20 h-[calc(3.5rem+env(safe-area-inset-top,0px))] pt-safe px-4 sm:px-8 border-b-2 border-zinc-200/90 dark:border-zinc-800/90 bg-[#F6F7FB]/98 dark:bg-[#0B0C11]/98 lg:bg-[#F6F7FB]/90 lg:dark:bg-[#0B0C11]/90 lg:backdrop-blur-md flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <button
                 onClick={() => setMobileMenuOpen(true)}
-                className="lg:hidden p-2 -ml-2 rounded-lg text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="lg:hidden p-2 -ml-2 rounded-xl text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                 aria-label="Open menu"
               >
                 <Menu className="w-5 h-5" />
               </button>
-              <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+              <span className="text-sm font-extrabold text-zinc-900 dark:text-zinc-100 truncate">
                 {topBarTitle}
               </span>
               <span
                 title="Days remaining to NEET UG"
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs border border-indigo-500/20 bg-indigo-500/8 dark:bg-indigo-500/15 text-[#1E1B5E] dark:text-indigo-200 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border-2 border-emerald-300/70 dark:border-emerald-700/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 whitespace-nowrap shrink-0"
               >
-                <span className="font-mono font-semibold tabular-nums">{neetDaysLeft}d</span>
-                <span className="font-sans opacity-80">to NEET</span>
+                <span className="font-mono font-extrabold tabular-nums">{neetDaysLeft}d</span>
+                <span className="font-sans opacity-85">to NEET</span>
               </span>
             </div>
 
@@ -2511,7 +2524,7 @@ export default function App() {
                 type="button"
                 onClick={() => setShowGlobalSearch(true)}
                 aria-label="Search NCERT"
-                className="h-9 px-2.5 sm:px-3 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-9 px-2.5 sm:px-3 text-xs font-bold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#131316] text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-600 active:translate-y-0.5 active:border-b-2 transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5 shrink-0" />
                 <span className="hidden sm:inline font-sans">Search</span>
@@ -2523,7 +2536,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleToggleTheme}
-                className="h-9 w-9 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+                className="h-9 w-9 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#131316] text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-600 active:translate-y-0.5 active:border-b-2 transition-all flex items-center justify-center shrink-0 cursor-pointer"
                 aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
                 title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               >
@@ -3054,33 +3067,62 @@ export default function App() {
           </footer>
         </div>
 
+        {/* Animated Radial Vault Popup Menu (mobile) */}
+        {activeView !== 'practice' && (
+          <VaultRadialOverlay
+            open={vaultMenuOpen}
+            activeView={activeView}
+            onClose={() => setVaultMenuOpen(false)}
+            onSelect={(view) => {
+              setVaultMenuOpen(false);
+              navigateTo(view);
+            }}
+          />
+        )}
+
         {/* Persistent Mobile Bottom Navigation Bar */}
         {activeView !== 'practice' && (
           <nav
             aria-label="Mobile navigation"
-            className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#111218] pb-safe shadow-[0_-4px_20px_rgba(30,27,94,0.05)]"
+            className="lg:hidden fixed bottom-0 inset-x-0 z-50 border-t-2 border-zinc-200/90 dark:border-zinc-800/90 bg-white dark:bg-[#111218] pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.04)]"
           >
-            <div className="flex items-center justify-between h-16 px-2 max-w-xl mx-auto">
-              {mobileBottomTabs.map((tab) => {
+            <div className="flex items-center justify-between h-16 px-2 gap-1 max-w-xl mx-auto">
+              {mobileBottomTabs.slice(0, 2).map((tab) => {
                 const isActive = activeView === tab.id;
                 return (
                   <button
                     key={tab.id}
                     type="button"
                     onClick={() => navigateTo(tab.id)}
-                    className={`relative flex-1 flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-semibold leading-[1.2] tracking-normal transition-colors cursor-pointer ${
+                    className={`relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl border-2 text-[11px] leading-[1.2] tracking-normal transition-colors cursor-pointer ${
                       isActive
-                        ? 'text-[#1E1B5E] dark:text-indigo-300'
-                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                        ? 'border-emerald-300/80 dark:border-emerald-700/70 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-extrabold'
+                        : 'border-transparent text-zinc-500 dark:text-zinc-400 font-bold hover:text-zinc-900 dark:hover:text-zinc-200'
                     }`}
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="mobile-bottom-tab-indicator"
-                        transition={{ type: 'spring', stiffness: 480, damping: 36 }}
-                        className="absolute top-0 left-1/2 -translate-x-1/2 w-7 h-[2.5px] rounded-full bg-[#1E1B5E] dark:bg-indigo-400"
-                      />
-                    )}
+                    {tab.icon}
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+              <VaultCenterButton
+                open={vaultMenuOpen}
+                isVaultViewActive={VAULT_MENU_VIEW_IDS.has(activeView)}
+                onToggle={() => setVaultMenuOpen((o) => !o)}
+              />
+              {mobileBottomTabs.slice(2).map((tab) => {
+                const isActive = activeView === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => navigateTo(tab.id)}
+                    className={`relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl border-2 text-[11px] leading-[1.2] tracking-normal transition-colors cursor-pointer ${
+                      isActive
+                        ? 'border-emerald-300/80 dark:border-emerald-700/70 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-extrabold'
+                        : 'border-transparent text-zinc-500 dark:text-zinc-400 font-bold hover:text-zinc-900 dark:hover:text-zinc-200'
+                    }`}
+                  >
                     {tab.icon}
                     <span>{tab.label}</span>
                   </button>

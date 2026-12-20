@@ -372,10 +372,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
-              DEEP DIAGNOSTICS · SECTION ACCURACY · CHAPTERWISE MASTERY · TRENDS
-            </p>
-            <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2.5">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2.5">
               <BarChart3 className="w-6 h-6 text-emerald-500" />
               <span>Performance Analysis</span>
             </h1>

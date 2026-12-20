@@ -14,7 +14,6 @@ import {
   Loader2,
   Maximize2,
   Microscope,
-  Play,
   RotateCcw,
   Search,
   Shuffle,
@@ -45,9 +44,7 @@ import {
   renderBioVisualImage,
   saveLocalBioLabPdf,
 } from '../utils/bioLabPdfCache';
-import { BioLabIntro } from './BioLabIntro';
 import { MOTION_EASE } from './MotionPrimitives';
-import { startBioLabIntroMusic } from '../utils/bioLabAudio';
 
 type SlotStatus = 'mastered' | 'revise';
 type FilterStatus = 'all' | 'unmastered' | 'revise' | 'mastered';
@@ -389,6 +386,7 @@ const BioVisualPlate: React.FC<BioVisualPlateProps> = React.memo(
             src={rendered.dataUrl}
             alt={`${visual.code} — ${visual.caption}`}
             draggable={false}
+            decoding="async"
             className={`block max-w-full ${maxImageHeightClass} w-auto h-auto object-contain rounded-sm`}
           />
 
@@ -505,21 +503,21 @@ const BioRevealSecondImageSlot: React.FC<BioRevealSecondImageSlotProps> = React.
 
     return (
       <div
-        className={`rounded-xl border transition-colors duration-150 ${
+        className={`rounded-2xl border-2 border-b-4 transition-colors duration-150 ${
           revealed
             ? status === 'mastered'
-              ? 'border-emerald-500/45 bg-emerald-500/[0.04] dark:bg-emerald-500/[0.06]'
+              ? 'border-emerald-400 dark:border-emerald-600/80 bg-emerald-50/40 dark:bg-emerald-500/[0.06]'
               : status === 'revise'
-              ? 'border-amber-500/45 bg-amber-500/[0.04] dark:bg-amber-500/[0.06]'
-              : 'border-emerald-500/35 bg-zinc-50/75 dark:bg-[#16171E]'
-            : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-[#16171E]'
+              ? 'border-amber-400 dark:border-amber-600/80 bg-amber-50/40 dark:bg-amber-500/[0.06]'
+              : 'border-emerald-300 dark:border-emerald-700/70 bg-zinc-50/80 dark:bg-[#16171E]'
+            : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-zinc-50/90 dark:bg-[#16171E]'
         }`}
       >
         {!revealed ? (
           <button
             type="button"
             onClick={() => onToggleReveal(visual.id)}
-            className="w-full min-h-[72px] px-4 py-3.5 rounded-xl flex items-center justify-between gap-3 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 hover:bg-zinc-100/90 dark:hover:bg-zinc-800/70 transition-colors"
+            className="w-full min-h-[72px] px-4 py-3.5 rounded-2xl flex items-center justify-between gap-3 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 hover:bg-zinc-100/90 dark:hover:bg-zinc-800/70 transition-colors"
             aria-expanded={false}
             aria-label={`Tap to reveal labeled diagram for ${visual.code}`}
           >
@@ -647,10 +645,10 @@ const BioRevealSecondImageSlot: React.FC<BioRevealSecondImageSlotProps> = React.
                   onClick={() =>
                     onSetStatus(visual.id, status === 'revise' ? undefined : 'revise')
                   }
-                  className={`h-9 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`h-9 px-3.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 border border-b-4 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     status === 'revise'
-                      ? 'border-amber-500 bg-amber-500 text-white'
-                      : 'border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:border-amber-400 hover:text-amber-600 dark:hover:text-amber-400'
+                      ? 'border-amber-600 border-b-amber-700 bg-amber-400 text-zinc-950'
+                      : 'border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:border-amber-400'
                   }`}
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -662,10 +660,10 @@ const BioRevealSecondImageSlot: React.FC<BioRevealSecondImageSlotProps> = React.
                   onClick={() =>
                     onSetStatus(visual.id, status === 'mastered' ? undefined : 'mastered')
                   }
-                  className={`h-9 px-3.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`h-9 px-4 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 border border-b-4 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     status === 'mastered'
-                      ? 'border-emerald-600 bg-emerald-600 text-white'
-                      : 'border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400'
+                      ? 'border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white'
+                      : 'border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400'
                   }`}
                 >
                   <Check className="w-3.5 h-3.5" />
@@ -681,13 +679,11 @@ const BioRevealSecondImageSlot: React.FC<BioRevealSecondImageSlotProps> = React.
 );
 
 interface BioLabViewProps {
-  introTriggerNonce: number;
+  introTriggerNonce?: number;
   onNotify?: (message: string) => void;
 }
 
-export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNotify }) => {
-  const [showIntro, setShowIntro] = useState(true);
-  const [introKey, setIntroKey] = useState(introTriggerNonce);
+export const BioLabView: React.FC<BioLabViewProps> = ({ onNotify }) => {
   const [persisted, setPersisted] = useState<PersistedBioLabState>(() => loadProgress());
 
   const [classFilter, setClassFilter] = useState<'all' | BioClassLevel>('all');
@@ -736,8 +732,6 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
   const [uploadingClassPdf, setUploadingClassPdf] = useState<BioClassLevel | null>(null);
   const fileInput11Ref = useRef<HTMLInputElement | null>(null);
   const fileInput12Ref = useRef<HTMLInputElement | null>(null);
-
-  const lastHandledNonce = useRef(introTriggerNonce);
 
   useEffect(() => {
     void getBioLabLocalPdfStatus().then((status) => setLocalPdfStatus(status));
@@ -791,27 +785,17 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
     [onNotify]
   );
 
+  const didMountSaveRef = useRef(false);
   useEffect(() => {
-    if (introTriggerNonce !== lastHandledNonce.current) {
-      lastHandledNonce.current = introTriggerNonce;
-      setIntroKey(introTriggerNonce);
-      setShowIntro(true);
+    if (!didMountSaveRef.current) {
+      didMountSaveRef.current = true;
+      return;
     }
-  }, [introTriggerNonce]);
-
-  useEffect(() => {
-    saveProgress(persisted);
+    const timer = window.setTimeout(() => {
+      saveProgress(persisted);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [persisted]);
-
-  const handleIntroComplete = useCallback(() => {
-    setShowIntro(false);
-  }, []);
-
-  const handleReplayIntro = useCallback(() => {
-    startBioLabIntroMusic();
-    setIntroKey((k) => k + 1);
-    setShowIntro(true);
-  }, []);
 
   // Reset chapter filter if class filter hides currently selected chapter
   useEffect(() => {
@@ -1084,7 +1068,6 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
   // Keyboard shortcuts: Space reveals/hides second image; Left/Right navigates; Escape closes lightbox
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (showIntro) return;
       if (zoomState) {
         if (e.key === 'Escape') {
           setZoomState(null);
@@ -1111,7 +1094,7 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showIntro, zoomState, viewMode, currentFocusVisual, filteredVisuals.length, handleToggleReveal]);
+  }, [zoomState, viewMode, currentFocusVisual, filteredVisuals.length, handleToggleReveal]);
 
   const renderVisualCard = (visual: BioLabVisual) => {
     const revealed = Boolean(revealedIds[visual.id]);
@@ -1132,7 +1115,7 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
     return (
       <div
         key={visual.id}
-        className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111218] shadow-sm overflow-hidden"
+        className="rounded-3xl border-2 border-b-4 border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] overflow-hidden"
       >
         {/* Card Header — Clean Metadata, Zero Pill Clutter */}
         <div className="px-4 sm:px-5 py-3 border-b border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-2 flex-wrap">
@@ -1282,43 +1265,30 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
 
   return (
     <>
-      {showIntro && <BioLabIntro key={introKey} onComplete={handleIntroComplete} />}
-
-      <div className="max-w-5xl mx-auto pb-16 space-y-5">
-        {/* Header + Mastery Progress */}
-        <section className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111218] p-4 sm:p-5 shadow-sm">
+      <div className="max-w-5xl mx-auto pb-20 space-y-5">
+        {/* Duolingo-Style Compact Header */}
+        <section className="rounded-3xl border-2 border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-4 sm:p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-600/12 dark:bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center shrink-0 mt-0.5">
-                <Microscope className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-500 border-b-4 border-emerald-700 flex items-center justify-center text-white shrink-0">
+                <Microscope className="w-5 h-5" />
               </div>
-              <div>
-                <h1 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-                  NCERT Biology Diagram Lab
+              <div className="min-w-0">
+                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-none truncate">
+                  Bio Lab
                 </h1>
-                <p className="mt-0.5 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-                  {BIO_LAB_VISUALS.length} NCERT Class XI &amp; XII diagrams &amp; tables ·{' '}
-                  {TOTAL_AUTO_MASKS.toLocaleString()} auto-masked labels · Tap to reveal original
-                  labeled image
+                <p className="mt-1 text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums">
+                  {BIO_LAB_VISUALS.length} diagrams · {stats.mastered} mastered
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
-              <button
-                type="button"
-                onClick={handleReplayIntro}
-                className="h-9 px-3 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <Play className="w-3.5 h-3.5" />
-                <span>Replay Intro</span>
-              </button>
-
               {!confirmReset ? (
                 <button
                   type="button"
                   onClick={() => setConfirmReset(true)}
-                  className="h-9 px-3 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-300 dark:hover:border-rose-800 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="h-9 px-3 rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-xs font-extrabold text-zinc-600 dark:text-zinc-300 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-300 dark:hover:border-rose-800 inline-flex items-center gap-1.5 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Reset</span>
@@ -1328,14 +1298,14 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
                   <button
                     type="button"
                     onClick={handleResetProgress}
-                    className="h-9 px-3 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+                    className="h-9 px-3 rounded-xl bg-rose-500 hover:bg-rose-400 border-b-4 border-rose-700 text-white text-xs font-extrabold transition-all cursor-pointer"
                   >
-                    Confirm Reset
+                    Confirm
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmReset(false)}
-                    className="h-9 px-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-600 dark:text-zinc-300 cursor-pointer"
+                    className="h-9 px-2.5 rounded-xl border-2 border-zinc-200 dark:border-zinc-700 text-xs font-bold text-zinc-600 dark:text-zinc-300 cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -1345,30 +1315,30 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
           </div>
 
           {/* Mastery Progress Bar */}
-          <div className="mt-4 pt-3.5 border-t border-zinc-100 dark:border-zinc-800/80">
+          <div className="pt-3 border-t-2 border-zinc-100 dark:border-zinc-800/80">
             <div className="flex items-center justify-between text-xs mb-1.5 gap-2 flex-wrap">
-              <div className="flex items-center gap-3 text-zinc-600 dark:text-zinc-300 tabular-nums flex-wrap">
+              <div className="flex items-center gap-3 text-zinc-600 dark:text-zinc-400 font-semibold tabular-nums flex-wrap">
                 <span>
-                  <strong className="text-emerald-600 dark:text-emerald-400">
+                  <strong className="font-mono text-emerald-600 dark:text-emerald-400">
                     {stats.mastered}
                   </strong>{' '}
                   Mastered
                 </span>
                 <span className="text-zinc-300 dark:text-zinc-700">|</span>
                 <span>
-                  <strong className="text-amber-600 dark:text-amber-400">{stats.revise}</strong>{' '}
+                  <strong className="font-mono text-amber-600 dark:text-amber-400">{stats.revise}</strong>{' '}
                   Revise
                 </span>
                 <span className="text-zinc-300 dark:text-zinc-700">|</span>
                 <span>
-                  <strong>{stats.unmastered}</strong> Remaining
+                  <strong className="font-mono">{stats.unmastered}</strong> Remaining
                 </span>
               </div>
-              <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
+              <span className="font-mono font-extrabold text-zinc-900 dark:text-zinc-100 tabular-nums">
                 {stats.pct}%
               </span>
             </div>
-            <div className="h-2 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+            <div className="h-3 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden p-0.5">
               <div
                 className="h-full rounded-full bg-emerald-500 transition-all duration-300"
                 style={{ width: `${stats.pct}%` }}
@@ -1494,11 +1464,11 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
         )}
 
         {/* Controls & Filters */}
-        <section className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111218] p-3.5 sm:p-4 space-y-3 shadow-sm">
+        <section className="rounded-3xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-3.5 sm:p-4 space-y-3">
           {/* Row 1: Class, Visual Kind, Chapter Dropdown, View Mode */}
           <div className="flex flex-wrap items-center gap-2">
             {/* Class Toggle */}
-            <div className="inline-flex rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-0.5">
+            <div className="inline-flex rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 p-0.5">
               {(
                 [
                   { id: 'all', label: 'All (250)' },
@@ -1510,9 +1480,9 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
                   key={String(opt.id)}
                   type="button"
                   onClick={() => setClassFilter(opt.id)}
-                  className={`h-8 px-2.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`h-8 px-2.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap ${
                     classFilter === opt.id
-                      ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 shadow-xs'
+                      ? 'bg-emerald-500 text-white shadow-2xs'
                       : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                   }`}
                 >
@@ -1522,7 +1492,7 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
             </div>
 
             {/* Type Toggle */}
-            <div className="inline-flex rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-0.5 overflow-x-auto no-scrollbar max-w-full">
+            <div className="inline-flex rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 p-0.5 overflow-x-auto no-scrollbar max-w-full">
               {(
                 [
                   { id: 'all', label: 'All Types' },
@@ -1535,9 +1505,9 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
                   key={opt.id}
                   type="button"
                   onClick={() => setKindFilter(opt.id)}
-                  className={`h-8 px-2.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`h-8 px-2.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap ${
                     kindFilter === opt.id
-                      ? 'bg-emerald-600 text-white shadow-xs'
+                      ? 'bg-emerald-500 text-white shadow-2xs'
                       : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                   }`}
                 >
@@ -1551,10 +1521,10 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
               value={chapterFilter}
               onChange={(e) => setChapterFilter(e.target.value)}
               aria-label="Filter by NCERT Biology chapter"
-              className="h-9 flex-1 min-w-[200px] rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-3 text-xs font-medium text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+              className="h-9 flex-1 min-w-[200px] rounded-xl border-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 text-xs font-bold text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
             >
               <option value="all">
-                All Chapters ({availableChapters.length} chapters)
+                All Chapters ({availableChapters.length})
               </option>
               {classFilter !== 12 && (
                 <optgroup label="Class XI Biology (19 Chapters)">
@@ -1581,13 +1551,13 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
             </select>
 
             {/* Lab Bench vs All List Mode */}
-            <div className="inline-flex rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-0.5 ml-auto">
+            <div className="inline-flex rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 p-0.5 ml-auto">
               <button
                 type="button"
                 onClick={() => setViewMode('focus')}
-                className={`h-8 px-2.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                className={`h-8 px-3 rounded-lg text-xs font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                   viewMode === 'focus'
-                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950'
+                    ? 'bg-emerald-500 text-white shadow-2xs'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                 }`}
               >
@@ -1597,9 +1567,9 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
               <button
                 type="button"
                 onClick={() => setViewMode('sequence')}
-                className={`h-8 px-2.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                className={`h-8 px-3 rounded-lg text-xs font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                   viewMode === 'sequence'
-                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950'
+                    ? 'bg-emerald-500 text-white shadow-2xs'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                 }`}
               >
@@ -1618,7 +1588,7 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search figure, cell, nephron, heart, DNA..."
-                className="w-full h-9 pl-8 pr-8 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full h-9 pl-8 pr-8 rounded-xl border-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-semibold text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
               {searchQuery && (
                 <button
@@ -1632,7 +1602,7 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
               )}
             </div>
 
-            <div className="inline-flex rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-0.5">
+            <div className="inline-flex rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 p-0.5">
               {(
                 [
                   { id: 'all', label: 'All' },
@@ -1645,9 +1615,9 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
                   key={opt.id}
                   type="button"
                   onClick={() => setStatusFilter(opt.id)}
-                  className={`h-8 px-2.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                  className={`h-8 px-2.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
                     statusFilter === opt.id
-                      ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950'
+                      ? 'bg-emerald-500 text-white shadow-2xs'
                       : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                   }`}
                 >
@@ -1659,17 +1629,17 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
             <button
               type="button"
               onClick={handleShuffle}
-              className={`h-9 px-3 rounded-lg border text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+              className={`h-9 px-3 rounded-xl border border-b-4 active:translate-y-0.5 active:border-b-2 text-xs font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                 shuffledOrder
-                  ? 'border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-                  : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800'
+                  ? 'border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white'
+                  : 'border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800'
               }`}
             >
               <Shuffle className="w-3.5 h-3.5" />
               <span>{shuffledOrder ? 'Shuffled' : 'Shuffle'}</span>
             </button>
 
-            <form onSubmit={handleJumpToOrder} className="inline-flex items-center gap-1">
+            <form onSubmit={handleJumpToOrder} className="inline-flex items-center gap-1.5">
               <input
                 type="number"
                 min={1}
@@ -1677,11 +1647,11 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
                 value={jumpInput}
                 onChange={(e) => setJumpInput(e.target.value)}
                 placeholder="#1–250"
-                className="w-20 h-9 px-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-xs font-mono tabular-nums text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-20 h-9 px-2.5 rounded-xl border-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-mono font-bold tabular-nums text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
               <button
                 type="submit"
-                className="h-9 px-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer"
+                className="h-9 px-3 rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-xs font-extrabold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
               >
                 Go
               </button>
@@ -1691,7 +1661,7 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
               <button
                 type="button"
                 onClick={handleRevealPageAll}
-                className="h-9 px-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 inline-flex items-center gap-1.5 cursor-pointer"
+                className="h-9 px-3 rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-xs font-extrabold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 inline-flex items-center gap-1.5 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
               >
                 {isPageAllRevealed ? (
                   <>
@@ -1776,8 +1746,8 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
 
             {renderVisualCard(currentFocusVisual)}
 
-            {/* Bottom Prev / Next Bar */}
-            <div className="flex items-center justify-between gap-3 pt-1">
+            {/* Sticky Bottom Prev / Next Bar */}
+            <div className="sticky bottom-3 z-20 flex items-center justify-between gap-2.5 p-2 rounded-2xl border-2 border-zinc-200 dark:border-zinc-700/90 bg-white/98 dark:bg-[#14151D]/98 lg:bg-white/95 lg:dark:bg-[#14151D]/95 lg:backdrop-blur-sm shadow-lg">
               <button
                 type="button"
                 disabled={focusIndex <= 0}
@@ -1785,11 +1755,15 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
                   setEditMaskVisualId(null);
                   setFocusIndex((i) => Math.max(0, i - 1));
                 }}
-                className="h-10 px-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111218] text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-900 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="flex-1 sm:flex-none sm:min-w-[136px] h-10 px-4 rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-xs sm:text-sm font-extrabold text-zinc-800 dark:text-zinc-100 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
-                <span>Previous Diagram</span>
+                <span>Prev</span>
               </button>
+
+              <span className="font-mono text-xs sm:text-sm font-extrabold tabular-nums text-zinc-500 dark:text-zinc-400 px-2 whitespace-nowrap">
+                {focusIndex + 1} / {filteredVisuals.length}
+              </span>
 
               <button
                 type="button"
@@ -1798,9 +1772,9 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ introTriggerNonce, onNot
                   setEditMaskVisualId(null);
                   setFocusIndex((i) => Math.min(filteredVisuals.length - 1, i + 1));
                 }}
-                className="h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="flex-1 sm:flex-none sm:min-w-[136px] h-10 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 border border-emerald-600 border-b-4 border-b-emerald-700 text-white text-xs sm:text-sm font-extrabold disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
               >
-                <span>Next Diagram</span>
+                <span>Next</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>

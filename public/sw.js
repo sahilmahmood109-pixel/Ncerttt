@@ -1,8 +1,8 @@
-const CACHE_VERSION = 'kyn-pwa-v5';
+const CACHE_VERSION = 'kyn-pwa-v6';
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
 const CACHE_FIRST_PATTERNS = [
-  /\/assets\/[^/]+\.(?:js|css)$/i,
+  /\/assets\/[^/]+\.(?:js|css|woff2?|ttf)$/i,
   /\/assets\/vendor\/.*/i,
   /\/assets\/biology-audio\/.*\.(?:mp3|wav)$/i,
   /\/assets\/linewise-audio\/.*\.(?:mp3|wav)$/i,

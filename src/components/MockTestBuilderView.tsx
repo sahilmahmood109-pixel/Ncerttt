@@ -350,11 +350,8 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            Assemble multi-chapter Zoology, Botany, Chemistry &amp; Physics papers · Printable PDF or live timed test
-          </p>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-            Custom Mock Test Builder
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
+            Mock Test Builder
           </h1>
         </div>
       </div>

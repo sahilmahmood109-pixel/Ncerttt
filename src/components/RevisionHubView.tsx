@@ -734,33 +734,27 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
       return () => window.removeEventListener('keydown', onKeyDown);
     }, [currentCard, filteredCards.length, handleMarkCard]);
 
-    const masteryPct =
-      allFlashcards.length > 0
-        ? Math.min(
-            100,
-            Math.round((masteredCardIds.length / allFlashcards.length) * 100)
-          )
-        : 0;
-    const ringRadius = 36;
-    const ringCircumference = 2 * Math.PI * ringRadius;
-    const ringOffset = ringCircumference * (1 - masteryPct / 100);
-
     return (
       <div className="space-y-5">
-        {/* Top Header */}
+        {/* Duolingo-Style Clean Header */}
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: MOTION_EASE }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-3"
+          className="rounded-3xl border-2 border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
-          <div>
-            <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-              Active Recall Decks · NCERT Formulas, Exceptions &amp; Personal Cards
-            </p>
-            <h1 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-[#1E1B5E] dark:text-zinc-50">
-              NCERT Flashcards
-            </h1>
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-11 h-11 rounded-2xl bg-indigo-500 border-b-4 border-indigo-700 flex items-center justify-center text-white shrink-0">
+              <Layers className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-none truncate">
+                Flashcards
+              </h1>
+              <p className="mt-1 text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums">
+                {allFlashcards.length} cards
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
@@ -772,32 +766,27 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.8 }}
                   transition={{ type: 'spring', stiffness: 480, damping: 22 }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-500/15 border border-amber-300/80 dark:border-amber-500/35 text-xs font-mono font-bold text-amber-800 dark:text-amber-300 shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-500/15 border-2 border-amber-300 dark:border-amber-500/40 text-xs font-mono font-extrabold text-amber-800 dark:text-amber-300"
                 >
                   <PracticeStreakIcon className="w-4 h-4" />
-                  <span>{sessionStreak}x Recall Streak</span>
+                  <span>{sessionStreak}x Streak</span>
                 </motion.div>
               )}
             </AnimatePresence>
-
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#14151D] border border-zinc-200/85 dark:border-zinc-800 shadow-2xs text-xs font-mono font-semibold tabular-nums text-[#1E1B5E] dark:text-indigo-200">
-              <Layers className="w-3.5 h-3.5 text-indigo-500" />
-              <span>{allFlashcards.length} Cards Ready</span>
-            </div>
           </div>
         </motion.div>
 
-        {/* Deck Filter Pill Bars */}
+        {/* Tactile Deck Filter Bars */}
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, delay: 0.04, ease: MOTION_EASE }}
           className="flex flex-wrap items-center justify-between gap-2.5"
         >
-          <div className="flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-white dark:bg-[#14151D] border border-zinc-200/85 dark:border-zinc-800 shadow-2xs">
+          <div className="flex flex-wrap items-center gap-1.5">
             {(
               [
-                ['all', `All (${allFlashcards.length})`, 'bg-[#4F46E5]'],
+                ['all', `All (${allFlashcards.length})`, 'bg-indigo-500'],
                 ['chemistry', 'Chemistry', 'bg-sky-500'],
                 ['physics', 'Physics', 'bg-rose-500'],
                 ['botany', 'Botany', 'bg-emerald-500'],
@@ -812,62 +801,46 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                   key={key}
                   type="button"
                   onClick={() => setDeckSubject(key)}
-                  className={`relative px-3 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${
+                  className={`h-9 px-3.5 rounded-xl text-xs font-extrabold border border-b-4 active:translate-y-0.5 active:border-b-2 transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${
                     active
-                      ? 'text-white'
-                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
+                      ? 'bg-indigo-500 border-indigo-600 border-b-indigo-700 text-white'
+                      : 'bg-white dark:bg-[#14151D] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800'
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="flashcard-subject-pill"
-                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-[#1E1B5E] dark:bg-indigo-500 shadow-xs"
-                    />
-                  )}
                   <span
-                    className={`relative z-10 w-1.5 h-1.5 rounded-full ${
+                    className={`w-2 h-2 rounded-full ${
                       active ? 'bg-white/90' : dotClass
                     }`}
                   />
-                  <span className="relative z-10">{label}</span>
+                  <span>{label}</span>
                 </button>
               );
             })}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-0.5 p-1 rounded-full bg-white dark:bg-[#14151D] border border-zinc-200/85 dark:border-zinc-800 shadow-2xs">
+            <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border-2 border-zinc-200 dark:border-zinc-800">
               {(['all', 'Class XI', 'Class XII'] as const).map((lvl) => (
                 <button
                   key={lvl}
                   type="button"
                   onClick={() => setDeckClass(lvl)}
-                  className={`relative px-3 py-1 text-xs font-semibold rounded-full transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`h-8 px-3 text-xs font-extrabold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                     deckClass === lvl
-                      ? 'text-white'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                      ? 'bg-indigo-500 text-white shadow-2xs'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                   }`}
                 >
-                  {deckClass === lvl && (
-                    <motion.span
-                      layoutId="flashcard-class-pill"
-                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-[#4F46E5] dark:bg-indigo-500 shadow-2xs"
-                    />
-                  )}
-                  <span className="relative z-10">
-                    {lvl === 'all' ? 'All Classes' : lvl}
-                  </span>
+                  {lvl === 'all' ? 'All Classes' : lvl}
                 </button>
               ))}
             </div>
 
-            <div className="flex items-center gap-0.5 p-1 rounded-full bg-white dark:bg-[#14151D] border border-zinc-200/85 dark:border-zinc-800 shadow-2xs">
+            <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border-2 border-zinc-200 dark:border-zinc-800">
               {(
                 [
                   ['all', 'All'],
-                  ['review', 'Unmastered'],
+                  ['review', 'Pending'],
                   ['mastered', 'Mastered'],
                 ] as const
               ).map(([st, label]) => (
@@ -875,34 +848,26 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                   key={st}
                   type="button"
                   onClick={() => setStatusFilter(st)}
-                  className={`relative px-3 py-1 text-xs font-semibold rounded-full transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`h-8 px-3 text-xs font-extrabold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                     statusFilter === st
-                      ? 'text-white'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                      ? 'bg-emerald-500 text-white shadow-2xs'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                   }`}
                 >
-                  {statusFilter === st && (
-                    <motion.span
-                      layoutId="flashcard-status-pill"
-                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-[#4F46E5] dark:bg-indigo-500 shadow-2xs"
-                    />
-                  )}
-                  <span className="relative z-10">{label}</span>
+                  {label}
                 </button>
               ))}
             </div>
           </div>
         </motion.div>
 
-        {/* Two-Zone Sandbox Layout (Interactive Stacked 3D Stage + Mastery Ring Panel) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* Left Zone: Interactive 3D Stacked Flashcard Stage */}
+        {/* Centered Interactive 3D Stacked Flashcard Stage */}
+        <div className="max-w-3xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.24, delay: 0.08, ease: MOTION_EASE }}
-            className="lg:col-span-8 space-y-4"
+            className="space-y-4"
           >
             {!currentCard ? (
               <div className="p-12 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_4px_24px_rgba(30,27,94,0.04)] text-center space-y-3.5">
@@ -952,7 +917,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                     : 0;
 
                 return (
-                  <div className="relative p-4 sm:p-6 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_4px_24px_rgba(30,27,94,0.05)] space-y-5 overflow-hidden">
+                  <div className="relative p-4 sm:p-6 rounded-3xl border-2 border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] space-y-5 overflow-hidden">
                     {/* Micro Celebration Confetti Burst on Mastered */}
                     {celebrateBurstKey > 0 && (
                       <ConfettiBurst
@@ -963,28 +928,26 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                       />
                     )}
 
-                    {/* Top Meta Bar + Spring Deck Progress Rail */}
+                    {/* Top Meta Bar + Thick Duolingo Deck Progress Rail */}
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span
-                            className={`px-2.5 py-0.5 rounded-full border font-semibold ${cardTheme.pillBg}`}
+                            className={`px-2.5 py-1 rounded-xl border-2 font-extrabold ${cardTheme.pillBg}`}
                           >
                             {SUBJECT_LABELS[currentCard.subject]}
                           </span>
-                          <span className="px-2 py-0.5 rounded-full bg-[#F6F7FB] dark:bg-[#1B1D27] text-zinc-600 dark:text-zinc-300 font-mono text-[11px]">
+                          <span className="px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 font-mono font-bold text-[11px]">
                             {currentCard.classLevel} · Ch. {currentCard.chapterCode}
                           </span>
                         </div>
 
-                        <div className="font-mono tabular-nums flex items-center gap-2">
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#1E1B5E] dark:bg-indigo-500 text-white font-semibold text-[11px]">
-                            Card {clampedCardPosition} / {filteredCards.length}
-                          </span>
-                        </div>
+                        <span className="px-3 py-1 rounded-xl bg-indigo-500 text-white font-mono font-extrabold text-[11px] tabular-nums">
+                          {clampedCardPosition} / {filteredCards.length}
+                        </span>
                       </div>
 
-                      <div className="h-2 w-full rounded-full bg-[#ECEEF7] dark:bg-zinc-800/90 overflow-hidden">
+                      <div className="h-3 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden p-0.5">
                         <motion.div
                           initial={false}
                           animate={{ scaleX: deckRatio }}
@@ -1043,7 +1006,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                     {/* Gesture Guidance & Animated Status Toast */}
                     <div className="flex flex-wrap items-center justify-between gap-2 min-h-[20px] text-[11px] text-zinc-500 dark:text-zinc-400">
                       <span>
-                        Swipe left to review · Tap to 3D flip · Swipe right when mastered
+                        Tap card to flip · Use Prev / Next to browse
                       </span>
                       <AnimatePresence mode="wait">
                         {swipeFeedback && (
@@ -1067,243 +1030,63 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                       </AnimatePresence>
                     </div>
 
-                    {/* Tactile Rounded-Pill Action Controls Bar */}
-                    <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <motion.button
-                          type="button"
-                          whileTap={{ scale: 0.94 }}
-                          onClick={() => {
-                            setCardExitDir(-1);
-                            setIsFlipped(false);
-                            setCardIndex(
-                              (prev) =>
-                                (prev - 1 + filteredCards.length) %
-                                filteredCards.length
-                            );
-                          }}
-                          className="h-9 px-3.5 text-xs font-semibold rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-[#F6F7FB] dark:bg-[#1B1D27] text-[#1E1B5E] dark:text-zinc-200 hover:bg-[#EEF0FA] dark:hover:bg-indigo-500/15 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-                        >
-                          <ArrowLeft className="w-3.5 h-3.5" />
-                          <span>Prev</span>
-                        </motion.button>
+                    {/* Tactile Duolingo Action Controls Bar */}
+                    <div className="pt-4 border-t-2 border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCardExitDir(-1);
+                          setIsFlipped(false);
+                          setCardIndex(
+                            (prev) =>
+                              (prev - 1 + filteredCards.length) %
+                              filteredCards.length
+                          );
+                        }}
+                        className="h-10 px-4 text-xs font-extrabold rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 active:translate-y-0.5 active:border-b-2 transition-all inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      >
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                        <span>Prev</span>
+                      </button>
 
-                        <motion.button
-                          type="button"
-                          whileTap={{ scale: 0.94 }}
-                          onClick={() => setIsFlipped((f) => !f)}
-                          className="h-9 px-4 text-xs font-semibold rounded-full border border-indigo-200/90 dark:border-indigo-500/35 bg-[#F4F5FF] dark:bg-indigo-500/15 text-[#1E1B5E] dark:text-indigo-200 hover:bg-indigo-100/80 dark:hover:bg-indigo-500/25 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-                        >
-                          <motion.span
-                            animate={{ rotate: isFlipped ? 180 : 0 }}
-                            transition={{
-                              type: 'spring',
-                              stiffness: 360,
-                              damping: 22,
-                            }}
-                            className="inline-flex"
-                          >
-                            <RotateCw className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-300" />
-                          </motion.span>
-                          <span>{isFlipped ? 'Question' : 'Flip Card'}</span>
-                        </motion.button>
+                      <button
+                        type="button"
+                        onClick={() => setIsFlipped((f) => !f)}
+                        className="h-10 px-5 text-xs font-extrabold rounded-xl border border-b-4 border-indigo-200 dark:border-indigo-700 border-b-indigo-300 dark:border-b-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-200 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 active:translate-y-0.5 active:border-b-2 transition-all inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      >
+                        <RotateCw className="w-3.5 h-3.5" />
+                        <span>{isFlipped ? 'Question' : 'Flip'}</span>
+                      </button>
 
-                        <motion.button
-                          type="button"
-                          whileTap={{ scale: 0.94 }}
-                          onClick={() => {
-                            setCardExitDir(1);
-                            setIsFlipped(false);
-                            setCardIndex(
-                              (prev) => (prev + 1) % filteredCards.length
-                            );
-                          }}
-                          className="h-9 px-3.5 text-xs font-semibold rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-[#F6F7FB] dark:bg-[#1B1D27] text-[#1E1B5E] dark:text-zinc-200 hover:bg-[#EEF0FA] dark:hover:bg-indigo-500/15 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-                        >
-                          <span>Next</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </motion.button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCardExitDir(1);
+                          setIsFlipped(false);
+                          setCardIndex(
+                            (prev) => (prev + 1) % filteredCards.length
+                          );
+                        }}
+                        className="h-10 px-4 text-xs font-extrabold rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800 active:translate-y-0.5 active:border-b-2 transition-all inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      >
+                        <span>Next</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
 
-                        <motion.button
-                          type="button"
-                          whileTap={{ scale: 0.92 }}
-                          onClick={handleShuffle}
-                          title="Shuffle deck order"
-                          className="h-9 px-3 text-xs font-semibold rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#191B24] text-zinc-600 dark:text-zinc-300 hover:border-indigo-300 hover:text-[#1E1B5E] dark:hover:text-indigo-200 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-                        >
-                          <motion.span
-                            key={`shuf-${shufflePulse}`}
-                            initial={{ rotate: 0 }}
-                            animate={{ rotate: shufflePulse > 0 ? 180 : 0 }}
-                            transition={{ duration: 0.32, ease: MOTION_EASE }}
-                            className="inline-flex"
-                          >
-                            <Shuffle className="w-3.5 h-3.5" />
-                          </motion.span>
-                          <span className="hidden sm:inline">Shuffle</span>
-                        </motion.button>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2">
-                        <motion.button
-                          type="button"
-                          whileHover={prefersReduced ? undefined : { y: -1 }}
-                          whileTap={{ scale: 0.95 }}
-                          onClick={() => handleMarkCard(currentCard.id, 'review')}
-                          className="h-9 px-4 text-xs font-semibold rounded-full border border-amber-300/90 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 hover:bg-amber-100/80 dark:hover:bg-amber-500/25 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-                        >
-                          <RotateCcw className="w-3.5 h-3.5" />
-                          <span>Review (R)</span>
-                        </motion.button>
-
-                        <motion.button
-                          type="button"
-                          whileHover={prefersReduced ? undefined : { y: -1 }}
-                          whileTap={{ scale: 0.95 }}
-                          onClick={() => handleMarkCard(currentCard.id, 'mastered')}
-                          className="h-9 px-4 text-xs font-semibold rounded-full bg-[#1E1B5E] hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shadow-xs cursor-pointer"
-                        >
-                          <PracticeCorrectBadgeIcon className="w-4 h-4 shrink-0" />
-                          <span>Got It (M)</span>
-                        </motion.button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={handleShuffle}
+                        title="Shuffle deck order"
+                        className="h-10 px-3.5 text-xs font-extrabold rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 active:translate-y-0.5 active:border-b-2 transition-all inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      >
+                        <Shuffle className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">Shuffle</span>
+                      </button>
                     </div>
                   </div>
                 );
               })()
             )}
-          </motion.div>
-
-          {/* Right Zone: Animated Circular Mastery Ring & Practice Bridge */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.24, delay: 0.12, ease: MOTION_EASE }}
-            className="lg:col-span-4 space-y-4"
-          >
-            <div className="p-5 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_4px_24px_rgba(30,27,94,0.04)] space-y-5">
-              {/* Circular Animated Mastery Ring Header */}
-              <div className="flex items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
-                    Deck Mastery
-                  </p>
-                  <h3 className="text-base font-bold text-[#1E1B5E] dark:text-zinc-100">
-                    Recall Progress
-                  </h3>
-                  <p className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
-                    <AnimatedNumber value={masteredCardIds.length} /> /{' '}
-                    {allFlashcards.length} Mastered
-                  </p>
-                </div>
-
-                <div className="relative w-20 h-20 shrink-0">
-                  <svg className="w-20 h-20 -rotate-90" viewBox="0 0 88 88">
-                    <circle
-                      cx="44"
-                      cy="44"
-                      r={ringRadius}
-                      fill="none"
-                      strokeWidth="7"
-                      className="stroke-[#EEF0FA] dark:stroke-zinc-800"
-                    />
-                    <motion.circle
-                      cx="44"
-                      cy="44"
-                      r={ringRadius}
-                      fill="none"
-                      strokeWidth="7"
-                      strokeLinecap="round"
-                      strokeDasharray={ringCircumference}
-                      initial={false}
-                      animate={{ strokeDashoffset: ringOffset }}
-                      transition={{
-                        duration: 0.65,
-                        ease: [0.34, 1.56, 0.64, 1],
-                      }}
-                      className="stroke-emerald-500 dark:stroke-emerald-400"
-                    />
-                  </svg>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <AnimatedNumber
-                      value={masteryPct}
-                      suffix="%"
-                      className="text-sm font-bold font-mono text-[#1E1B5E] dark:text-zinc-50"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Pastel Stat Boxes */}
-              <div className="grid grid-cols-2 gap-2.5 text-xs">
-                <div className="p-3.5 rounded-2xl border border-emerald-200/70 dark:border-emerald-500/20 bg-[#ECFDF5] dark:bg-emerald-950/25">
-                  <div className="font-medium text-emerald-700/85 dark:text-emerald-300/85">
-                    Mastered
-                  </div>
-                  <div className="mt-1 text-xl font-mono font-bold tabular-nums text-emerald-700 dark:text-emerald-300">
-                    <AnimatedNumber value={masteredCardIds.length} />
-                  </div>
-                </div>
-
-                <div className="p-3.5 rounded-2xl border border-amber-200/70 dark:border-amber-500/20 bg-[#FFFBEB] dark:bg-amber-950/25">
-                  <div className="font-medium text-amber-800/85 dark:text-amber-300/85">
-                    Needs Review
-                  </div>
-                  <div className="mt-1 text-xl font-mono font-bold tabular-nums text-amber-700 dark:text-amber-300">
-                    <AnimatedNumber value={reviewCardIds.length} />
-                  </div>
-                </div>
-              </div>
-
-              {/* Jump straight to Chapter MCQ Practice */}
-              {currentCard?.linkedChapterId && (
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() =>
-                    onStartChapter(
-                      currentCard.linkedChapterId!,
-                      'study',
-                      'all'
-                    )
-                  }
-                  className="group w-full h-10 px-4 text-xs font-semibold rounded-full bg-[#F4F5FF] hover:bg-[#E8EAFF] dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 border border-indigo-200/80 dark:border-indigo-500/30 text-[#1E1B5E] dark:text-indigo-200 transition-colors inline-flex items-center justify-between gap-2 cursor-pointer"
-                >
-                  <span className="inline-flex items-center gap-2 truncate">
-                    <PracticeNcertBookIcon className="w-4 h-4 shrink-0" />
-                    <span className="truncate">
-                      Practice {currentCard.chapterTitle}
-                    </span>
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
-                </motion.button>
-              )}
-
-              {/* Compact Gesture & Keyboard Keycap Legend */}
-              <div className="pt-3.5 border-t border-zinc-100 dark:border-zinc-800/80 space-y-2 text-xs text-zinc-500 dark:text-zinc-400">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
-                  Gestures &amp; Shortcuts
-                </div>
-                {[
-                  ['Flip 3D Card', 'Tap / Space'],
-                  ['Mark Mastered', 'Swipe → / M'],
-                  ['Review Again', 'Swipe ← / R'],
-                  ['Prev / Next', '← / →'],
-                ].map(([action, keyLabel]) => (
-                  <div
-                    key={action}
-                    className="flex items-center justify-between gap-2"
-                  >
-                    <span className="text-zinc-600 dark:text-zinc-300">
-                      {action}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-md bg-[#F6F7FB] dark:bg-[#1B1D27] border border-zinc-200/80 dark:border-zinc-800 font-mono text-[10px] font-semibold text-[#1E1B5E] dark:text-indigo-200">
-                      {keyLabel}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
           </motion.div>
         </div>
       </div>

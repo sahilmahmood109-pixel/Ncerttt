@@ -777,18 +777,10 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
       {/* Page Header */}
-      <div className="space-y-1.5">
-        <div className="flex items-center gap-2 text-xs font-mono text-emerald-600 dark:text-emerald-400">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Pure NCERT English · Personalized Revision</span>
-        </div>
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+      <div>
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
           AI Mistake Analysis
         </h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-2xl">
-          Converts your recent mistakes into crisp, chapter-wise NCERT revision notes with
-          closely related high-yield NCERT lines ready to read or export as PDF.
-        </p>
       </div>
 
       {/* Primary Workspace Card */}

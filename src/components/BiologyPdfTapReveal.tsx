@@ -2206,10 +2206,10 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
                             width: `${mask.w * 100}%`,
                             height: `${mask.h * 100}%`,
                           }}
-                          className={`group pointer-events-auto absolute rounded-[4px] border transition-all duration-[220ms] ease-out cursor-pointer flex items-center justify-center overflow-hidden ${
+                          className={`group pointer-events-auto absolute rounded-[4px] border transition-[transform,opacity,background-color,border-color] duration-200 ease-out cursor-pointer flex items-center justify-center overflow-hidden ${
                             isRevealed
-                              ? `${style.revealedBg} border-dashed backdrop-blur-0 scale-100`
-                              : `${style.maskedBg} backdrop-blur-[4px] scale-[0.99]`
+                              ? `${style.revealedBg} border-dashed scale-100`
+                              : `${style.maskedBg} scale-[0.99]`
                           } ${
                             isSelected
                               ? 'ring-2 ring-offset-1 ring-amber-400 z-30'

@@ -115,6 +115,7 @@ const PackedSolutionImg: React.FC<{
       src={url}
       alt={alt}
       loading="lazy"
+      decoding="async"
       className={className}
     />
   );
@@ -122,6 +123,7 @@ const PackedSolutionImg: React.FC<{
 
 PackedSolutionImg.displayName = 'PackedSolutionImg';
 
+const MAX_KATEX_CACHE_ENTRIES = 800;
 const katexCache = new Map<string, string>();
 
 function renderKatexHtml(tex: string, displayMode: boolean): string {
@@ -145,8 +147,9 @@ function renderKatexHtml(tex: string, displayMode: boolean): string {
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
   }
-  if (katexCache.size > 4000) {
-    katexCache.clear();
+  if (katexCache.size >= MAX_KATEX_CACHE_ENTRIES) {
+    const oldestKey = katexCache.keys().next().value;
+    if (oldestKey !== undefined) katexCache.delete(oldestKey);
   }
   katexCache.set(key, html);
   return html;
@@ -324,6 +327,7 @@ function renderInlineSegments(
               src={src}
               alt="Question diagram"
               loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className={imgClass}
             />
@@ -471,6 +475,7 @@ export const TextbookText: React.FC<TextbookTextProps> = React.memo(
                 src={imgMatch[1]}
                 alt="Question diagram"
                 loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className={imgClass}
               />

@@ -235,9 +235,8 @@ export function getNavGroups({
 }
 
 export const mobileBottomTabs: MobileBottomTab[] = [
-  { id: 'dashboard', label: 'Home', icon: <LayoutDashboard className="w-4 h-4" /> },
-  { id: 'chapters', label: 'Chapters', icon: <BookOpen className="w-4 h-4" /> },
-  { id: 'linewise', label: 'LineWise', icon: <BookOpenText className="w-4 h-4" /> },
-  { id: 'pyq', label: 'PYQs', icon: <FileCheck2 className="w-4 h-4" /> },
-  { id: 'analysis', label: 'Analysis', icon: <BarChart3 className="w-4 h-4" /> },
+  { id: 'dashboard', label: 'Home', icon: <LayoutDashboard className="w-5 h-5 stroke-[2.2]" /> },
+  { id: 'chapters', label: 'Chapters', icon: <BookOpen className="w-5 h-5 stroke-[2.2]" /> },
+  { id: 'pyq', label: 'PYQs', icon: <FileCheck2 className="w-5 h-5 stroke-[2.2]" /> },
+  { id: 'analysis', label: 'Analysis', icon: <BarChart3 className="w-5 h-5 stroke-[2.2]" /> },
 ];

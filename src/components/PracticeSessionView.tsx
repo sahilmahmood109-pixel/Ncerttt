@@ -980,7 +980,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
       ['ar', 'A/R'],
       ['mcq', 'MCQs'],
       ['pyq', 'PYQs'],
-      ['module', 'Sahil Module'],
+      ['module', 'Module'],
     ];
     return allOptions.filter(
       ([sec]) => sec === 'all' || present.has(sec) || sectionFilter === sec
@@ -1346,9 +1346,11 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                       <span className="px-2.5 py-0.5 rounded-full bg-[#EEF0FA] dark:bg-indigo-500/15 text-[#1E1B5E] dark:text-indigo-200 font-semibold">
                         Q.{q.number}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 font-sans font-medium">
-                        {SECTION_SHORT_LABELS[q.section]}
-                      </span>
+                      {q.section !== 'module' && (
+                        <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 font-sans font-medium">
+                          {SECTION_SHORT_LABELS[q.section]}
+                        </span>
+                      )}
                       {typeof qTimeSec === 'number' && qTimeSec > 0 && (
                         <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
                           {qTimeSec}s
@@ -1356,10 +1358,10 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                       )}
                     {reviewChapter && config.source !== 'chapter' && (
                       <span className="text-zinc-500 dark:text-zinc-400 font-sans">
-                        {SUBJECT_LABELS[reviewChapter.subject ?? 'zoology']} Ch. {reviewChapter.code}
+                        {reviewChapter.shortTitle}
                       </span>
                     )}
-                    {q.ncertRef && (
+                    {q.ncertRef && q.section !== 'module' && (
                       <span className="text-zinc-500 dark:text-zinc-400">
                         · {q.ncertRef}
                       </span>
@@ -2063,35 +2065,36 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                   <span className="px-2.5 py-1 rounded-full bg-[#1E1B5E] dark:bg-indigo-500 text-white font-mono font-semibold tabular-nums">
                     Q.{safeIndex + 1} / {filteredQuestions.length}
                   </span>
-                  <span
-                    className={`px-2.5 py-1 rounded-full border font-semibold ${sectionBadgeTone[currentQuestion.section]}`}
-                  >
-                    {SECTION_LABELS[currentQuestion.section]}
-                  </span>
-                  <span className="px-2 py-1 rounded-full bg-[#F6F7FB] dark:bg-[#1B1D27] text-zinc-500 dark:text-zinc-400 font-mono tabular-nums text-[11px]">
-                    {currentQuestion.section === 'pyq'
-                      ? `PYQ #${currentQuestion.number}`
-                      : currentQuestion.section === 'module'
-                      ? `Module Q.${currentQuestion.number}`
-                      : `Book Q.${currentQuestion.number}`}
-                  </span>
-                  {(currentQuestion.section === 'pyq' || currentQuestion.section === 'module') &&
-                    currentQuestion.ncertRef && (
-                      <span
-                        className={`px-2.5 py-1 rounded-full border font-mono font-semibold text-[11px] ${
-                          currentQuestion.section === 'module'
-                            ? 'border-blue-300/70 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
-                            : 'border-emerald-300/70 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                        }`}
-                      >
-                        {currentQuestion.ncertRef}
+                  {currentQuestion.section === 'module' ? (
+                    currentChapter && (
+                      <span className="px-2.5 py-1 rounded-full border border-zinc-200/90 dark:border-zinc-700 bg-[#F6F7FB] dark:bg-[#1B1D27] text-zinc-800 dark:text-zinc-200 font-semibold">
+                        {currentChapter.shortTitle}
                       </span>
-                    )}
-                  {currentChapter && config.source !== 'chapter' && (
-                    <span className="text-zinc-500 dark:text-zinc-400 font-medium pl-0.5">
-                      · {SUBJECT_LABELS[currentChapter.subject ?? 'zoology']} Ch. {currentChapter.code}{' '}
-                      {currentChapter.shortTitle}
-                    </span>
+                    )
+                  ) : (
+                    <>
+                      <span
+                        className={`px-2.5 py-1 rounded-full border font-semibold ${sectionBadgeTone[currentQuestion.section]}`}
+                      >
+                        {SECTION_LABELS[currentQuestion.section]}
+                      </span>
+                      <span className="px-2 py-1 rounded-full bg-[#F6F7FB] dark:bg-[#1B1D27] text-zinc-500 dark:text-zinc-400 font-mono tabular-nums text-[11px]">
+                        {currentQuestion.section === 'pyq'
+                          ? `PYQ #${currentQuestion.number}`
+                          : `Book Q.${currentQuestion.number}`}
+                      </span>
+                      {currentQuestion.section === 'pyq' && currentQuestion.ncertRef && (
+                        <span className="px-2.5 py-1 rounded-full border font-mono font-semibold text-[11px] border-emerald-300/70 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                          {currentQuestion.ncertRef}
+                        </span>
+                      )}
+                      {currentChapter && config.source !== 'chapter' && (
+                        <span className="text-zinc-500 dark:text-zinc-400 font-medium pl-0.5">
+                          · {SUBJECT_LABELS[currentChapter.subject ?? 'zoology']} Ch. {currentChapter.code}{' '}
+                          {currentChapter.shortTitle}
+                        </span>
+                      )}
+                    </>
                   )}
                 </div>
 
@@ -2452,7 +2455,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                       </span>
                     </div>
 
-                    {currentQuestion.ncertRef && (
+                    {currentQuestion.ncertRef && currentQuestion.section !== 'module' && (
                       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 dark:bg-[#14151D] border border-indigo-200/70 dark:border-indigo-500/25 text-xs font-mono text-[#1E1B5E] dark:text-indigo-200">
                         <PracticeNcertBookIcon className="w-4 h-4 shrink-0" />
                         <span>NCERT Ref: {currentQuestion.ncertRef}</span>
@@ -2462,9 +2465,18 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                     {currentQuestion.explanation && (
                       <div className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 pt-0.5 whitespace-pre-line">
                         <span className="font-semibold text-[#1E1B5E] dark:text-indigo-200">
-                          {currentQuestion.section === 'module' ? 'Module Solution: ' : 'NCERT Explanation: '}
+                          {currentQuestion.section === 'module' ? 'Solution: ' : 'NCERT Explanation: '}
                         </span>
-                        <TextbookText text={currentQuestion.explanation} />
+                        <TextbookText
+                          text={
+                            currentQuestion.section === 'module'
+                              ? currentQuestion.explanation.replace(
+                                  /\s*·\s*Sahil Suggested Module\s*\([^)]*\)/gi,
+                                  ''
+                                )
+                              : currentQuestion.explanation
+                          }
+                        />
                       </div>
                     )}
 

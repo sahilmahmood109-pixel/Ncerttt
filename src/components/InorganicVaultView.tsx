@@ -26,6 +26,8 @@ import {
   Shuffle,
   SlidersHorizontal,
   Table2,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 import {
@@ -41,6 +43,12 @@ import {
   type InorganicVaultEntry,
 } from '../data/inorganicVaultData';
 import { OxoacidDiagram } from './OxoacidStructures';
+import {
+  playCorrectSfx,
+  playLessonCompleteSfx,
+  playTapSfx,
+  playWrongSfx,
+} from '../utils/organicGameSounds';
 
 type SlotStatus = 'mastered' | 'revise';
 type FlowStep = 'read' | 'recall' | 'quiz';
@@ -51,6 +59,7 @@ type OxoFamilyFilter = 'all' | 'Nitrogen' | 'Phosphorus' | 'Sulphur' | 'Halogens
 interface PersistedInorganicState {
   slotStatus: Record<string, SlotStatus>;
   lastEntryId?: string;
+  soundMuted?: boolean;
 }
 
 const STORAGE_KEY = 'ncert_inorganic_vault_progress_v1';
@@ -88,6 +97,7 @@ function loadProgress(): PersistedInorganicState {
       slotStatus:
         parsed.slotStatus && typeof parsed.slotStatus === 'object' ? parsed.slotStatus : {},
       lastEntryId: typeof parsed.lastEntryId === 'string' ? parsed.lastEntryId : undefined,
+      soundMuted: Boolean(parsed.soundMuted),
     };
   } catch {
     return { slotStatus: {} };
@@ -323,26 +333,36 @@ const VaultReadCard: React.FC<VaultReadCardProps> = React.memo(
   ({ entry, status, diagramOpen, onMarkStatus, onToggleDiagram }) => {
     return (
       <article
-        className={`rounded-xl border p-4 flex flex-col justify-between gap-3 [content-visibility:auto] [contain-intrinsic-size:auto_152px] ${
-          entry.isException
-            ? 'border-rose-200 dark:border-rose-900/70 bg-white dark:bg-[#0E1519]'
-            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1519]'
+        className={`rounded-2xl border-2 border-b-4 p-4 flex flex-col justify-between gap-3 [content-visibility:auto] [contain-intrinsic-size:auto_156px] transition-colors ${
+          status === 'mastered'
+            ? 'border-teal-400/80 dark:border-teal-600/80 bg-white dark:bg-[#14151D]'
+            : status === 'revise'
+            ? 'border-amber-400/80 dark:border-amber-600/80 bg-white dark:bg-[#14151D]'
+            : entry.isException
+            ? 'border-rose-300/90 dark:border-rose-900/80 bg-white dark:bg-[#14151D]'
+            : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D]'
         }`}
       >
         <div className="space-y-2">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="text-[14px] font-semibold text-slate-900 dark:text-slate-100 leading-snug">
+            <h3 className="text-[14px] font-extrabold text-zinc-900 dark:text-zinc-100 leading-snug">
               {entry.property}
             </h3>
-            <span className="text-[11px] font-medium whitespace-nowrap shrink-0 flex items-center gap-1.5">
+            <span className="text-[10.5px] font-extrabold uppercase tracking-wider whitespace-nowrap shrink-0 flex items-center gap-1.5">
               {entry.isException && (
-                <span className="text-rose-700 dark:text-rose-400 font-bold">Exception</span>
+                <span className="px-2 py-0.5 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">
+                  Exception
+                </span>
               )}
               {entry.isNcertAddition && (
-                <span className="text-teal-700 dark:text-teal-400 font-semibold">NCERT</span>
+                <span className="px-2 py-0.5 rounded-lg bg-teal-100 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300">
+                  NCERT
+                </span>
               )}
               {entry.isPeroxy && (
-                <span className="text-amber-700 dark:text-amber-400 font-semibold">Peroxy</span>
+                <span className="px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
+                  Peroxy
+                </span>
               )}
             </span>
           </div>
@@ -364,13 +384,13 @@ const VaultReadCard: React.FC<VaultReadCardProps> = React.memo(
               <button
                 type="button"
                 onClick={() => onToggleDiagram(entry.id)}
-                className="text-[12px] font-medium text-teal-700 dark:text-teal-400 hover:underline inline-flex items-center gap-1"
+                className="text-[12px] font-bold text-teal-700 dark:text-teal-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
               >
                 <Atom className="w-3.5 h-3.5" />
                 <span>{diagramOpen ? 'Hide structure' : 'View structure'}</span>
               </button>
               {diagramOpen && (
-                <div className="mt-2 p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40">
+                <div className="mt-2 p-2.5 rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50">
                   <OxoacidDiagram structureKey={entry.structureKey} compact />
                 </div>
               )}
@@ -378,31 +398,33 @@ const VaultReadCard: React.FC<VaultReadCardProps> = React.memo(
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[12px]">
-          <span className="text-slate-400 dark:text-slate-500 tabular-nums">#{entry.order}</span>
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between gap-2 pt-2.5 border-t-2 border-zinc-100 dark:border-zinc-800/80 text-[12px]">
+          <span className="font-mono font-bold text-zinc-400 dark:text-zinc-500 tabular-nums">
+            #{entry.order}
+          </span>
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => onMarkStatus(entry.id, 'revise')}
-              className={`font-medium transition-colors ${
+              className={`h-8 px-2.5 rounded-xl border border-b-2 active:translate-y-0.5 text-xs font-extrabold transition-all cursor-pointer ${
                 status === 'revise'
-                  ? 'text-amber-700 dark:text-amber-400 font-bold'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-300'
+                  ? 'border-amber-600 bg-amber-400 text-zinc-950'
+                  : 'border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-amber-400'
               }`}
             >
-              {status === 'revise' ? 'Marked revise' : 'Revise'}
+              {status === 'revise' ? 'Revise' : 'Revise'}
             </button>
             <button
               type="button"
               onClick={() => onMarkStatus(entry.id, 'mastered')}
-              className={`inline-flex items-center gap-1 font-medium transition-colors ${
+              className={`h-8 px-2.5 rounded-xl border border-b-2 active:translate-y-0.5 text-xs font-extrabold inline-flex items-center gap-1 transition-all cursor-pointer ${
                 status === 'mastered'
-                  ? 'text-teal-700 dark:text-teal-400 font-bold'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-teal-700 dark:hover:text-teal-300'
+                  ? 'border-teal-700 bg-teal-500 text-white'
+                  : 'border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-teal-400'
               }`}
             >
               <Check className="w-3.5 h-3.5" />
-              <span>{status === 'mastered' ? 'Got it' : 'Mark got it'}</span>
+              <span>Got it</span>
             </button>
           </div>
         </div>
@@ -741,21 +763,33 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
   );
 
   // Stable callbacks so React.memo on VaultReadCard skips unrelated cards
-  const handleMarkStatus = useCallback((entryId: string, next: SlotStatus) => {
-    setPersisted((prev) => {
-      const current = prev.slotStatus[entryId];
-      const copy = { ...prev.slotStatus };
-      if (current === next) {
-        delete copy[entryId];
+  const soundMuted = Boolean(persisted.soundMuted);
+  const handleMarkStatus = useCallback(
+    (entryId: string, next: SlotStatus) => {
+      const current = persisted.slotStatus[entryId];
+      if (next === 'mastered' && current !== 'mastered') {
+        playCorrectSfx(soundMuted, 1);
       } else {
-        copy[entryId] = next;
+        playTapSfx(soundMuted);
       }
-      return { ...prev, slotStatus: copy, lastEntryId: entryId };
-    });
-  }, []);
+      setPersisted((prev) => {
+        const cur = prev.slotStatus[entryId];
+        const copy = { ...prev.slotStatus };
+        if (cur === next) {
+          delete copy[entryId];
+        } else {
+          copy[entryId] = next;
+        }
+        return { ...prev, slotStatus: copy, lastEntryId: entryId };
+      });
+    },
+    [persisted.slotStatus, soundMuted]
+  );
 
   const handleMarkStatusAndAdvance = useCallback(
     (entryId: string, next: SlotStatus) => {
+      if (next === 'mastered') playCorrectSfx(soundMuted, 1);
+      else playTapSfx(soundMuted);
       setPersisted((prev) => {
         const copy = { ...prev.slotStatus, [entryId]: next };
         return { ...prev, slotStatus: copy, lastEntryId: entryId };
@@ -764,7 +798,7 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
       setRevealed(false);
       setShowHint(false);
     },
-    [filteredEntries.length]
+    [filteredEntries.length, soundMuted]
   );
 
   const handleToggleDiagram = useCallback((entryId: string) => {
@@ -867,118 +901,145 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
   const sectionLabel = activeSection === 'all' ? 'All Chapters' : SECTION_MAP[activeSection].title;
 
   return (
-    <div className="max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4 sm:space-y-5 pb-16">
-      {/* 1. CLEAN MINIMAL HEADER */}
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
-        <div className="space-y-1 min-w-0">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
-            <Atom className="w-5 h-5 text-teal-600 dark:text-teal-400 shrink-0" />
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight truncate">
-              Inorganic Vault
-            </h1>
-          </div>
-          <p className="text-[13px] text-slate-600 dark:text-slate-400 tabular-nums">
-            {stats.total} bite-sized trends · {INORGANIC_EXCEPTION_COUNT} exceptions ·{' '}
-            <span className="font-semibold text-teal-700 dark:text-teal-400">
-              {stats.mastered}/{stats.total} mastered ({stats.pct}%)
-            </span>
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap shrink-0">
-          <a
-            href={INORGANIC_VAULT_PDF_URL}
-            download
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[12.5px] font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0E1519] text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>PDF</span>
-          </a>
-
-          {confirmReset ? (
-            <div className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/40 px-2.5 py-1 text-[12px]">
-              <span className="text-rose-800 dark:text-rose-200 font-medium whitespace-nowrap">
-                Clear all?
-              </span>
-              <button
-                type="button"
-                onClick={handleResetProgress}
-                className="font-bold text-rose-700 dark:text-rose-300 hover:underline whitespace-nowrap"
-              >
-                Yes
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmReset(false)}
-                className="text-slate-600 dark:text-slate-400 hover:underline whitespace-nowrap"
-              >
-                No
-              </button>
+    <div className="max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4 sm:space-y-5 pb-20">
+      {/* 1. DUOLINGO-STYLE COMPACT HEADER */}
+      <section className="rounded-3xl border-2 border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-4 sm:p-5 space-y-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-11 h-11 rounded-2xl bg-teal-500 border-b-4 border-teal-700 flex items-center justify-center text-white shrink-0">
+              <Atom className="w-5 h-5" />
             </div>
-          ) : (
+            <div className="min-w-0">
+              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-none truncate">
+                Inorganic Vault
+              </h1>
+              <div className="mt-1.5 flex items-center gap-2.5 flex-wrap">
+                <div className="w-24 sm:w-32 h-2.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-teal-500 transition-[width] duration-300"
+                    style={{ width: `${stats.pct}%` }}
+                  />
+                </div>
+                <span className="text-[11px] font-mono font-extrabold tabular-nums text-zinc-500 dark:text-zinc-400">
+                  {stats.mastered}/{stats.total} · {INORGANIC_EXCEPTION_COUNT} exceptions
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap shrink-0">
             <button
               type="button"
-              onClick={() => setConfirmReset(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[12.5px] font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0E1519] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+              onClick={() =>
+                setPersisted((prev) => ({ ...prev, soundMuted: !prev.soundMuted }))
+              }
+              aria-label={soundMuted ? 'Unmute sounds' : 'Mute sounds'}
+              className="w-9 h-9 rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 transition-colors cursor-pointer shrink-0"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset</span>
+              {soundMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
             </button>
-          )}
-        </div>
-      </header>
 
-      {/* 2. PRIMARY LEARN + PRACTICE BAR + COLLAPSIBLE FILTERS BUTTON */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="inline-flex items-center p-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/70">
-          <button
-            type="button"
-            onClick={() => setFlowStep('read')}
-            className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-[13.5px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
-              isLearnMode
-                ? 'bg-white dark:bg-[#0E1519] text-slate-900 dark:text-slate-100 shadow-xs border border-slate-200/80 dark:border-slate-700'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-            }`}
-          >
-            <BookOpen className="w-4 h-4" />
-            <span>Learn</span>
-          </button>
+            <a
+              href={INORGANIC_VAULT_PDF_URL}
+              download
+              className="h-9 px-3 rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-xs font-extrabold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 inline-flex items-center gap-1.5 active:translate-y-0.5 active:border-b-2 transition-all whitespace-nowrap shrink-0"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>PDF</span>
+            </a>
+
+            {confirmReset ? (
+              <div className="inline-flex items-center gap-1.5 rounded-xl border-2 border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/40 px-2.5 h-9 text-xs">
+                <span className="text-rose-800 dark:text-rose-200 font-bold whitespace-nowrap">
+                  Clear all?
+                </span>
+                <button
+                  type="button"
+                  onClick={handleResetProgress}
+                  className="font-extrabold text-rose-700 dark:text-rose-300 hover:underline whitespace-nowrap cursor-pointer"
+                >
+                  Yes
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(false)}
+                  className="text-zinc-600 dark:text-zinc-400 hover:underline whitespace-nowrap cursor-pointer"
+                >
+                  No
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirmReset(true)}
+                className="h-9 px-3 rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-xs font-extrabold text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 inline-flex items-center gap-1.5 active:translate-y-0.5 active:border-b-2 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Reset</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* 2. PRIMARY LEARN + PRACTICE BAR + COLLAPSIBLE FILTERS BUTTON */}
+        <div className="pt-3 border-t-2 border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                playTapSfx(soundMuted);
+                setFlowStep('read');
+              }}
+              className={`h-10 px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 border border-b-4 active:translate-y-0.5 active:border-b-2 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                isLearnMode
+                  ? 'bg-teal-500 border-teal-600 border-b-teal-700 text-white'
+                  : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800'
+              }`}
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>Learn</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                playTapSfx(soundMuted);
+                if (!isPracticeMode) setFlowStep('recall');
+              }}
+              className={`h-10 px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 border border-b-4 active:translate-y-0.5 active:border-b-2 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                isPracticeMode
+                  ? 'bg-teal-500 border-teal-600 border-b-teal-700 text-white'
+                  : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800'
+              }`}
+            >
+              <EyeOff className="w-4 h-4" />
+              <span>Practice</span>
+            </button>
+          </div>
 
           <button
             type="button"
             onClick={() => {
-              if (!isPracticeMode) setFlowStep('recall');
+              playTapSfx(soundMuted);
+              setFiltersOpen((o) => !o);
             }}
-            className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-[13.5px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
-              isPracticeMode
-                ? 'bg-teal-600 text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            className={`h-10 px-3.5 rounded-xl border border-b-4 active:translate-y-0.5 active:border-b-2 text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+              filtersOpen || activeFilterCount > 0
+                ? 'border-teal-400 dark:border-teal-700 border-b-teal-500 dark:border-b-teal-800 bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-200'
+                : 'border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200'
             }`}
           >
-            <EyeOff className="w-4 h-4" />
-            <span>Practice</span>
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span>Filters{activeFilterCount > 0 ? ` · ${activeFilterCount}` : ''}</span>
+            {filtersOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setFiltersOpen((o) => !o)}
-          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 ${
-            filtersOpen || activeFilterCount > 0
-              ? 'border-teal-300 dark:border-teal-700 bg-teal-50/70 dark:bg-teal-950/30 text-teal-800 dark:text-teal-200'
-              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1519] text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
-          }`}
-        >
-          <SlidersHorizontal className="w-3.5 h-3.5" />
-          <span>Filters{activeFilterCount > 0 ? ` · ${activeFilterCount}` : ''}</span>
-          {filtersOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-        </button>
-      </div>
+      </section>
 
       {/* 3. GUIDED 3-STEP FLOW STRIP */}
       <nav
         aria-label="Study flow steps"
-        className="grid grid-cols-3 gap-1.5 sm:gap-2 p-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1519]"
+        className="grid grid-cols-3 gap-2"
       >
         {(
           [
@@ -993,6 +1054,7 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
               key={step.id}
               type="button"
               onClick={() => {
+                playTapSfx(soundMuted);
                 if (step.id === 'quiz') {
                   if (quizQuestions.length === 0 || quizDone) {
                     startQuiz();
@@ -1003,20 +1065,20 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                   setFlowStep(step.id);
                 }
               }}
-              className={`flex flex-col sm:flex-row sm:items-center sm:justify-center gap-0.5 sm:gap-2 px-2 py-2 rounded-lg text-left sm:text-center transition-colors border ${
+              className={`flex flex-col sm:flex-row sm:items-center sm:justify-center gap-0.5 sm:gap-2 px-2.5 py-2.5 rounded-2xl text-left sm:text-center border-2 border-b-4 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer ${
                 active
-                  ? 'border-teal-500/70 dark:border-teal-500/60 bg-teal-50/70 dark:bg-teal-950/35 text-teal-900 dark:text-teal-100'
-                  : 'border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-600 dark:text-slate-400'
+                  ? 'border-teal-500 border-b-teal-700 bg-teal-50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-100'
+                  : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800/70'
               }`}
             >
               <span
-                className={`text-[12px] font-bold tabular-nums ${
-                  active ? 'text-teal-700 dark:text-teal-300' : 'text-slate-400 dark:text-slate-500'
+                className={`text-[12.5px] font-extrabold tabular-nums ${
+                  active ? 'text-teal-700 dark:text-teal-300' : 'text-zinc-700 dark:text-zinc-300'
                 }`}
               >
                 {step.num}. {step.label}
               </span>
-              <span className="hidden md:inline text-[11.5px] text-slate-500 dark:text-slate-400 truncate">
+              <span className="hidden md:inline text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 truncate">
                 {step.desc}
               </span>
             </button>
@@ -1029,10 +1091,10 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
         <button
           type="button"
           onClick={() => setActiveSection('all')}
-          className={`px-3 py-1.5 rounded-lg border text-[12.5px] font-medium whitespace-nowrap shrink-0 transition-colors tabular-nums ${
+          className={`h-9 px-3.5 rounded-xl border border-b-4 active:translate-y-0.5 active:border-b-2 text-xs font-extrabold whitespace-nowrap shrink-0 transition-all tabular-nums cursor-pointer ${
             activeSection === 'all'
-              ? 'border-slate-900 dark:border-slate-100 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
-              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1519] text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+              ? 'border-teal-600 border-b-teal-700 bg-teal-500 text-white'
+              : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-300'
           }`}
         >
           All · {stats.total}
@@ -1047,16 +1109,16 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
               key={sec.id}
               type="button"
               onClick={() => setActiveSection(sec.id)}
-              className={`px-3 py-1.5 rounded-lg border text-[12.5px] font-medium whitespace-nowrap shrink-0 transition-colors tabular-nums inline-flex items-center gap-1.5 ${
+              className={`h-9 px-3.5 rounded-xl border border-b-4 active:translate-y-0.5 active:border-b-2 text-xs font-extrabold whitespace-nowrap shrink-0 transition-all tabular-nums inline-flex items-center gap-1.5 cursor-pointer ${
                 selected
-                  ? 'border-teal-600 dark:border-teal-400 bg-teal-600 dark:bg-teal-500 text-white'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1519] text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  ? 'border-teal-600 border-b-teal-700 bg-teal-500 text-white'
+                  : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-300'
               }`}
             >
               <span>{sec.shortLabel}</span>
               <span
-                className={`text-[11px] ${
-                  selected ? 'text-teal-100' : 'text-slate-400 dark:text-slate-500'
+                className={`text-[11px] font-mono ${
+                  selected ? 'text-teal-100' : 'text-zinc-400 dark:text-zinc-500'
                 }`}
               >
                 {mastered > 0 ? `${mastered}/${total}` : total}
@@ -1395,24 +1457,25 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                 </div>
               )}
 
-              <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-teal-200 dark:border-teal-900/70 bg-teal-50/60 dark:bg-teal-950/25 px-5 py-4">
+              <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-3xl border-2 border-teal-300 dark:border-teal-800 bg-teal-50/70 dark:bg-teal-950/30 px-5 py-4">
                 <div>
-                  <p className="text-[14px] font-bold text-slate-900 dark:text-slate-100">
+                  <p className="text-[14px] font-extrabold text-zinc-900 dark:text-zinc-100">
                     Finished reading {sectionLabel}?
                   </p>
-                  <p className="text-[12.5px] text-slate-600 dark:text-slate-400">
+                  <p className="text-[12.5px] text-zinc-600 dark:text-zinc-400">
                     Next, test your memory one trend at a time without peeking.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => {
+                    playTapSfx(soundMuted);
                     setFlowStep('recall');
                     setRevealed(false);
                     setShowHint(false);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[13.5px] font-semibold transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 border border-teal-600 border-b-4 border-b-teal-700 active:translate-y-0.5 active:border-b-2 text-white text-[13.5px] font-extrabold transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>Step 2: Hide & Recall</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1467,9 +1530,9 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1519] p-5 sm:p-7 space-y-5">
+              <div className="rounded-3xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-5 sm:p-7 space-y-5">
                 <div className="flex items-center justify-between gap-2 text-[12px]">
-                  <span className="font-medium text-slate-500 dark:text-slate-400">
+                  <span className="font-semibold text-zinc-500 dark:text-zinc-400">
                     {reverseMode ? 'Guess the property for this trend' : 'Recall the exact order / fact'}
                   </span>
                   <div className="flex items-center gap-2 shrink-0">
@@ -1494,7 +1557,7 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                       size="lg"
                     />
                   ) : (
-                    <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-zinc-950 dark:text-zinc-50 leading-snug">
                       {currentCard.property}
                     </h2>
                   )}
@@ -1505,13 +1568,13 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                     <button
                       type="button"
                       onClick={() => setShowHint((h) => !h)}
-                      className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-slate-500 dark:text-slate-400 hover:text-teal-700 dark:hover:text-teal-300"
+                      className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-zinc-500 dark:text-zinc-400 hover:text-teal-700 dark:hover:text-teal-300 cursor-pointer"
                     >
                       <HelpCircle className="w-3.5 h-3.5" />
                       <span>{showHint ? 'Hide hint' : 'Need a hint? (H)'}</span>
                     </button>
                     {showHint && (
-                      <p className="text-[13px] text-slate-600 dark:text-slate-300 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 px-3.5 py-2.5">
+                      <p className="text-[13px] text-zinc-600 dark:text-zinc-300 rounded-xl border-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/60 px-3.5 py-2.5">
                         {currentCard.hint}
                       </p>
                     )}
@@ -1521,16 +1584,19 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                 {!revealed ? (
                   <button
                     type="button"
-                    onClick={() => setRevealed(true)}
-                    className="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 font-semibold text-[14px] inline-flex items-center justify-center gap-2 transition-colors"
+                    onClick={() => {
+                      playTapSfx(soundMuted);
+                      setRevealed(true);
+                    }}
+                    className="w-full py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white border-b-4 border-zinc-950 dark:border-zinc-400 active:translate-y-0.5 active:border-b-2 text-white dark:text-zinc-900 font-extrabold text-[14px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
                   >
                     <Eye className="w-4 h-4" />
                     <span>Reveal Answer (Space)</span>
                   </button>
                 ) : (
-                  <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+                  <div className="space-y-4 pt-4 border-t-2 border-zinc-100 dark:border-zinc-800">
                     {reverseMode ? (
-                      <p className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                      <p className="text-lg font-extrabold text-zinc-900 dark:text-zinc-100">
                         {currentCard.property}
                       </p>
                     ) : (
@@ -1543,13 +1609,13 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                       />
                     )}
 
-                    <p className="text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                      <span className="font-semibold text-slate-800 dark:text-slate-100">Why: </span>
+                    <p className="text-[13.5px] text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                      <span className="font-bold text-zinc-800 dark:text-zinc-100">Why: </span>
                       {currentCard.reason}
                     </p>
 
                     {currentCard.structureKey && (
-                      <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40">
+                      <div className="p-3 rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/40">
                         <OxoacidDiagram structureKey={currentCard.structureKey} />
                       </div>
                     )}
@@ -1558,14 +1624,14 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                       <button
                         type="button"
                         onClick={() => handleMarkStatusAndAdvance(currentCard.id, 'revise')}
-                        className="py-2.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/35 text-amber-800 dark:text-amber-200 text-[13.5px] font-semibold hover:bg-amber-100 dark:hover:bg-amber-950/60 transition-colors"
+                        className="py-3 rounded-2xl border-2 border-b-4 border-amber-300 dark:border-amber-700 border-b-amber-400 dark:border-b-amber-800 bg-amber-50 dark:bg-amber-950/35 text-amber-800 dark:text-amber-200 text-[13.5px] font-extrabold hover:bg-amber-100 dark:hover:bg-amber-950/60 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
                       >
                         Revise Later (R)
                       </button>
                       <button
                         type="button"
                         onClick={() => handleMarkStatusAndAdvance(currentCard.id, 'mastered')}
-                        className="py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                        className="py-3 rounded-2xl bg-teal-500 hover:bg-teal-400 border border-teal-600 border-b-4 border-b-teal-700 active:translate-y-0.5 active:border-b-2 text-white text-[13.5px] font-extrabold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                       >
                         <Check className="w-4 h-4" />
                         <span>Got It (M)</span>
@@ -1578,8 +1644,11 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
               <div className="flex justify-end px-0.5">
                 <button
                   type="button"
-                  onClick={() => startQuiz()}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-teal-700 dark:text-teal-400 hover:underline whitespace-nowrap"
+                  onClick={() => {
+                    playTapSfx(soundMuted);
+                    startQuiz();
+                  }}
+                  className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-teal-700 dark:text-teal-400 hover:underline whitespace-nowrap cursor-pointer"
                 >
                   <span>Step 3: Take Quiz</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1587,18 +1656,18 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
               </div>
 
               {/* Easy thumb-zone sticky Prev / Next bar */}
-              <div className="sticky bottom-3 z-20 flex items-center justify-between gap-2.5 p-2 rounded-2xl border border-slate-200/90 dark:border-slate-700/90 bg-white/95 dark:bg-[#0E1519]/95 backdrop-blur-sm shadow-lg">
+              <div className="sticky bottom-3 z-20 flex items-center justify-between gap-2.5 p-2 rounded-2xl border-2 border-zinc-200 dark:border-zinc-700/90 bg-white/95 dark:bg-[#14151D]/95 backdrop-blur-sm shadow-lg">
                 <button
                   type="button"
                   onClick={handlePrev}
                   disabled={safeIdx === 0}
-                  className="flex-1 sm:flex-none sm:min-w-[128px] py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-[13.5px] font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-colors active:scale-[0.98]"
+                  className="flex-1 sm:flex-none sm:min-w-[128px] py-2.5 px-4 rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-[13.5px] font-extrabold text-zinc-800 dark:text-zinc-100 inline-flex items-center justify-center gap-1.5 disabled:opacity-40 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Prev</span>
                 </button>
 
-                <span className="text-[12.5px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums shrink-0 px-2">
+                <span className="font-mono text-[12.5px] font-extrabold text-zinc-500 dark:text-zinc-400 tabular-nums shrink-0 px-2">
                   {safeIdx + 1} / {filteredEntries.length}
                 </span>
 
@@ -1606,7 +1675,7 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                   type="button"
                   onClick={handleNext}
                   disabled={safeIdx >= filteredEntries.length - 1}
-                  className="flex-1 sm:flex-none sm:min-w-[128px] py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-40 transition-colors active:scale-[0.98]"
+                  className="flex-1 sm:flex-none sm:min-w-[128px] py-2.5 px-4 rounded-xl bg-teal-500 hover:bg-teal-400 border border-teal-600 border-b-4 border-b-teal-700 text-white text-[13.5px] font-extrabold inline-flex items-center justify-center gap-1.5 disabled:opacity-40 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
                 >
                   <span>Next</span>
                   <ChevronRight className="w-4 h-4" />
@@ -1623,26 +1692,26 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
       {flowStep === 'quiz' && (
         <div className="max-w-2xl mx-auto space-y-4">
           {quizQuestions.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1519] p-8 text-center space-y-3">
-              <p className="text-[14px] text-slate-700 dark:text-slate-300">
+            <div className="rounded-3xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-8 text-center space-y-4">
+              <p className="text-[14px] font-bold text-zinc-700 dark:text-zinc-200">
                 Start a 10-question quick check for <strong>{sectionLabel}</strong>.
               </p>
               <button
                 type="button"
                 onClick={() => startQuiz()}
-                className="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[13.5px] font-semibold"
+                className="px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 border border-teal-600 border-b-4 border-b-teal-700 active:translate-y-0.5 active:border-b-2 text-white text-[13.5px] font-extrabold transition-all cursor-pointer"
               >
                 Start Quiz
               </button>
             </div>
           ) : quizDone ? (
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1519] p-5 sm:p-6 space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+            <div className="rounded-3xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-5 sm:p-6 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-zinc-100 dark:border-zinc-800 pb-4">
                 <div>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                  <h2 className="text-2xl font-black text-zinc-900 dark:text-zinc-100 tabular-nums">
                     Score: {quizScore} / {quizQuestions.length}
                   </h2>
-                  <p className="text-[13px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[13px] font-semibold text-zinc-500 dark:text-zinc-400">
                     {sectionLabel} ·{' '}
                     {quizScore >= 8
                       ? 'Solid recall — keep revising exceptions.'
@@ -1652,15 +1721,21 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setFlowStep('read')}
-                    className="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-[13px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    onClick={() => {
+                      playTapSfx(soundMuted);
+                      setFlowStep('read');
+                    }}
+                    className="px-3.5 py-2 rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-[13px] font-extrabold text-zinc-700 dark:text-zinc-200 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
                   >
                     1. Read
                   </button>
                   <button
                     type="button"
-                    onClick={() => startQuiz()}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[13px] font-semibold"
+                    onClick={() => {
+                      playTapSfx(soundMuted);
+                      startQuiz();
+                    }}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 border border-teal-600 border-b-4 border-b-teal-700 text-white text-[13px] font-extrabold active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Retake Quiz</span>
@@ -1675,20 +1750,20 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                   return (
                     <div
                       key={`${q.entry.id}-${idx}`}
-                      className={`rounded-xl border p-3.5 space-y-2 ${
+                      className={`rounded-2xl border-2 border-b-4 p-3.5 space-y-2 ${
                         isCorrect
-                          ? 'border-teal-200 dark:border-teal-900/60 bg-teal-50/30 dark:bg-teal-950/15'
-                          : 'border-rose-200 dark:border-rose-900/70 bg-rose-50/30 dark:bg-rose-950/20'
+                          ? 'border-emerald-300 dark:border-emerald-700/70 bg-emerald-50/40 dark:bg-emerald-950/20'
+                          : 'border-rose-300 dark:border-rose-700/70 bg-rose-50/40 dark:bg-rose-950/20'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2 text-[13px]">
-                        <span className="font-semibold text-slate-900 dark:text-slate-100">
+                        <span className="font-extrabold text-zinc-900 dark:text-zinc-100">
                           {idx + 1}. {q.entry.property}
                         </span>
                         <span
-                          className={`text-[11.5px] font-bold shrink-0 ${
+                          className={`text-[11px] font-extrabold uppercase tracking-wide shrink-0 ${
                             isCorrect
-                              ? 'text-teal-700 dark:text-teal-400'
+                              ? 'text-emerald-700 dark:text-emerald-400'
                               : 'text-rose-700 dark:text-rose-400'
                           }`}
                         >
@@ -1705,8 +1780,8 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                       />
 
                       {!isCorrect && picked && (
-                        <p className="text-[12px] text-slate-500 dark:text-slate-400">
-                          Your pick: <span className="font-mono">{picked}</span>
+                        <p className="text-[12px] font-semibold text-zinc-500 dark:text-zinc-400">
+                          Your pick: <span className="font-mono font-bold text-rose-600 dark:text-rose-400">{picked}</span>
                         </p>
                       )}
                     </div>
@@ -1716,47 +1791,55 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
             </div>
           ) : (
             activeQuizQ && (
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1519] p-5 sm:p-6 space-y-5">
-                <div className="flex items-center justify-between gap-2 text-[12.5px] text-slate-500 dark:text-slate-400 tabular-nums">
-                  <span>
-                    Question{' '}
-                    <span className="font-bold text-slate-900 dark:text-slate-100">
-                      {quizIdx + 1}
-                    </span>{' '}
-                    of {quizQuestions.length}
-                  </span>
-                  <span>{SECTION_MAP[activeQuizQ.entry.section].shortLabel}</span>
+              <div className="rounded-3xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-5 sm:p-6 space-y-5">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-[12.5px] text-zinc-500 dark:text-zinc-400 tabular-nums">
+                    <span>
+                      Question{' '}
+                      <span className="font-extrabold text-zinc-900 dark:text-zinc-100">
+                        {quizIdx + 1}
+                      </span>{' '}
+                      of {quizQuestions.length}
+                    </span>
+                    <span className="font-bold">{SECTION_MAP[activeQuizQ.entry.section].shortLabel}</span>
+                  </div>
+                  <div className="h-3 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden p-0.5">
+                    <div
+                      className="h-full rounded-full bg-teal-500 transition-[width] duration-300"
+                      style={{ width: `${Math.round(((quizIdx + 1) / quizQuestions.length) * 100)}%` }}
+                    />
+                  </div>
                 </div>
 
                 <div className="space-y-1">
                   {activeQuizQ.entry.isException && (
-                    <p className="text-[11.5px] font-bold text-rose-700 dark:text-rose-400">
+                    <span className="inline-block px-2 py-0.5 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-[10.5px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">
                       Exception Trend
-                    </p>
+                    </span>
                   )}
-                  <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                  <h2 className="text-lg sm:text-xl font-extrabold text-zinc-950 dark:text-zinc-50 leading-snug">
                     {activeQuizQ.entry.property}
                   </h2>
                 </div>
 
                 <div className="space-y-2.5">
-                  {activeQuizQ.options.map((opt) => {
+                  {activeQuizQ.options.map((opt, oIdx) => {
                     const answered = selectedOption !== null;
                     const isPicked = selectedOption === opt;
                     const isRight = opt === activeQuizQ.correctAnswer;
 
                     let style =
-                      'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/40 text-slate-900 dark:text-slate-100 hover:border-teal-400';
+                      'border-zinc-200 dark:border-zinc-700/90 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-[#181A24] text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800/80';
                     if (answered) {
                       if (isRight) {
                         style =
-                          'border-teal-500 bg-teal-50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-100';
+                          'border-teal-500 border-b-teal-700 bg-teal-50 dark:bg-teal-950/45 text-teal-900 dark:text-teal-100';
                       } else if (isPicked) {
                         style =
-                          'border-rose-400 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100';
+                          'border-rose-500 border-b-rose-700 bg-rose-50 dark:bg-rose-950/45 text-rose-900 dark:text-rose-100';
                       } else {
                         style =
-                          'border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 opacity-70';
+                          'border-zinc-200 dark:border-zinc-800 border-b-zinc-200 dark:border-b-zinc-800 text-zinc-400 dark:text-zinc-500 opacity-60';
                       }
                     }
 
@@ -1766,29 +1849,43 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                         type="button"
                         disabled={answered}
                         onClick={() => {
+                          if (opt === activeQuizQ.correctAnswer) {
+                            playCorrectSfx(soundMuted, 1);
+                          } else {
+                            playWrongSfx(soundMuted);
+                          }
                           setSelectedOption(opt);
                           setQuizAnswers((prev) => ({ ...prev, [quizIdx]: opt }));
                         }}
-                        className={`w-full text-left px-4 py-3 rounded-xl border font-mono text-[13.5px] leading-snug transition-colors ${style}`}
+                        className={`w-full text-left px-4 py-3.5 rounded-2xl border-2 border-b-4 active:translate-y-0.5 active:border-b-2 font-mono text-[13.5px] font-bold leading-snug transition-all flex items-center gap-3 cursor-pointer disabled:cursor-default ${style}`}
                       >
-                        {opt}
+                        <span className="w-6 h-6 rounded-lg border border-current/25 text-[11px] font-black flex items-center justify-center shrink-0">
+                          {oIdx + 1}
+                        </span>
+                        <span className="flex-1">{opt}</span>
                       </button>
                     );
                   })}
                 </div>
 
                 {selectedOption !== null && (
-                  <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                  <div
+                    className={`rounded-2xl border-2 p-4 space-y-3 ${
+                      selectedOption === activeQuizQ.correctAnswer
+                        ? 'border-teal-300 dark:border-teal-700 bg-teal-50/80 dark:bg-teal-950/35'
+                        : 'border-rose-300 dark:border-rose-700 bg-rose-50/80 dark:bg-rose-950/35'
+                    }`}
+                  >
                     <div className="space-y-1.5">
                       <p
-                        className={`text-[12.5px] font-bold ${
+                        className={`text-[13.5px] font-extrabold ${
                           selectedOption === activeQuizQ.correctAnswer
-                            ? 'text-teal-700 dark:text-teal-400'
-                            : 'text-rose-700 dark:text-rose-400'
+                            ? 'text-teal-800 dark:text-teal-200'
+                            : 'text-rose-800 dark:text-rose-200'
                         }`}
                       >
                         {selectedOption === activeQuizQ.correctAnswer
-                          ? 'Correct!'
+                          ? 'Awesome! Exact trend.'
                           : 'Watch the exception:'}
                       </p>
                       <TrendVisual
@@ -1798,7 +1895,7 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                         isException={activeQuizQ.entry.isException}
                         size="sm"
                       />
-                      <p className="text-[12.5px] text-slate-600 dark:text-slate-400">
+                      <p className="text-[12.5px] text-zinc-700 dark:text-zinc-300">
                         {activeQuizQ.entry.reason}
                       </p>
                     </div>
@@ -1807,15 +1904,21 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                       type="button"
                       onClick={() => {
                         if (quizIdx < quizQuestions.length - 1) {
+                          playTapSfx(soundMuted);
                           setQuizIdx((i) => i + 1);
                           setSelectedOption(null);
                         } else {
+                          playLessonCompleteSfx(soundMuted);
                           setQuizDone(true);
                         }
                       }}
-                      className="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[13.5px] font-semibold transition-colors"
+                      className={`w-full py-3 rounded-2xl border border-b-4 active:translate-y-0.5 active:border-b-2 text-white text-[13.5px] font-extrabold uppercase tracking-wide transition-all cursor-pointer ${
+                        selectedOption === activeQuizQ.correctAnswer
+                          ? 'bg-teal-500 hover:bg-teal-400 border-teal-600 border-b-teal-700'
+                          : 'bg-rose-500 hover:bg-rose-400 border-rose-600 border-b-rose-700'
+                      }`}
                     >
-                      {quizIdx < quizQuestions.length - 1 ? 'Next Question' : 'View Score Summary'}
+                      {quizIdx < quizQuestions.length - 1 ? 'Continue' : 'View Score Summary'}
                     </button>
                   </div>
                 )}

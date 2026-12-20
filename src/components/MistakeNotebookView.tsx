@@ -222,10 +222,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            Error Log &amp; Mastery Tracker · Auto-captured Wrong Answers &amp; Flagged Questions
-          </p>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
             Mistake Notebook
           </h1>
         </div>

@@ -363,8 +363,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
                   </span>
                   <span>·</span>
                   <span>
-                    Asked ~{avgPerYear} times a year
-                    {latestYear ? ` · last in NEET ${latestYear}` : ''}
+                    {chapter.questions.length} PYQs
                   </span>
                 </p>
               </div>

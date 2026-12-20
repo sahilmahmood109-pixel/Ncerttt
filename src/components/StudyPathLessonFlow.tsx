@@ -275,7 +275,7 @@ export const StudyPathLessonRunner: React.FC<StudyPathLessonRunnerProps> = ({
   return (
     <div className="max-w-3xl mx-auto pb-[calc(2rem+env(safe-area-inset-bottom,0px))] space-y-5">
       {/* Top Duolingo-style Progress & Telemetry Header */}
-      <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top,0px))] z-10 -mx-2 px-2 py-2.5 bg-[#F6F7FB]/95 dark:bg-[#0B0C11]/95 backdrop-blur-md">
+      <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top,0px))] z-10 -mx-2 px-2 py-2.5 bg-[#F6F7FB]/98 dark:bg-[#0B0C11]/98 lg:bg-[#F6F7FB]/95 lg:dark:bg-[#0B0C11]/95 lg:backdrop-blur-md">
         <div className="flex items-center gap-3">
           <button
             type="button"

@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
@@ -894,6 +895,109 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number, label: string): 
 async function startServer() {
   const app = express();
   app.disable('x-powered-by');
+
+  // Lightweight streaming gzip compression for JS/CSS/HTML/JSON/SVG/text assets
+  const COMPRESSIBLE_MIME_RE = /^(?:text\/|application\/(?:javascript|x-javascript|json|xml|wasm)|image\/svg\+xml)/i;
+  const SKIP_COMPRESS_PATH_RE = /\.(?:mp3|wav|ogg|m4a|png|jpe?g|webp|gif|avif|ico|woff2?|ttf|pdf|bin|zip)$/i;
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'POST') {
+      next();
+      return;
+    }
+    const acceptEncoding = String(req.headers['accept-encoding'] || '');
+    if (!/\bgzip\b/i.test(acceptEncoding)) {
+      next();
+      return;
+    }
+    if (
+      req.headers.range ||
+      req.path.startsWith('/api/') ||
+      String(req.headers.accept || '').includes('text/event-stream') ||
+      SKIP_COMPRESS_PATH_RE.test(req.path)
+    ) {
+      next();
+      return;
+    }
+
+    const origWrite = res.write.bind(res);
+    const origEnd = res.end.bind(res);
+    let gzipStream: zlib.Gzip | null = null;
+    let decided = false;
+
+    const shouldCompress = () => {
+      if (res.headersSent) return false;
+      if (res.getHeader('content-encoding')) return false;
+      const contentType = String(res.getHeader('content-type') || '');
+      if (!contentType || contentType.includes('text/event-stream')) return false;
+      if (!COMPRESSIBLE_MIME_RE.test(contentType)) return false;
+      const contentLen = Number(res.getHeader('content-length') || 0);
+      if (contentLen > 0 && contentLen < 1024) return false;
+      return true;
+    };
+
+    const ensureStream = () => {
+      if (decided) return gzipStream;
+      decided = true;
+      if (!shouldCompress()) return null;
+      res.setHeader('Content-Encoding', 'gzip');
+      res.removeHeader('Content-Length');
+      res.append('Vary', 'Accept-Encoding');
+      gzipStream = zlib.createGzip({ level: 6 });
+      gzipStream.on('data', (chunk: Buffer) => {
+        origWrite(chunk);
+      });
+      gzipStream.on('end', () => {
+        origEnd();
+      });
+      gzipStream.on('error', () => {
+        try {
+          res.destroy();
+        } catch {
+          // ignore
+        }
+      });
+      res.on('close', () => {
+        if (gzipStream && !gzipStream.destroyed) {
+          gzipStream.destroy();
+        }
+      });
+      return gzipStream;
+    };
+
+    // Intercept writes/ends cleanly for both buffered and streamed responses
+    res.write = ((chunk: any, encoding?: any, cb?: any): boolean => {
+      const stream = ensureStream();
+      if (stream) {
+        return stream.write(chunk, encoding, cb);
+      }
+      return origWrite(chunk, encoding, cb);
+    }) as typeof res.write;
+
+    res.end = ((chunk?: any, encoding?: any, cb?: any): express.Response => {
+      const hasBody = chunk !== undefined && chunk !== null && typeof chunk !== 'function';
+      if (!decided && hasBody) {
+        const byteLen = Buffer.isBuffer(chunk) ? chunk.length : Buffer.byteLength(String(chunk), typeof encoding === 'string' ? (encoding as BufferEncoding) : 'utf8');
+        if (byteLen < 1024) {
+          decided = true;
+          return origEnd(chunk, encoding, cb);
+        }
+      }
+      const stream = ensureStream();
+      if (stream) {
+        if (typeof chunk === 'function') {
+          stream.end(chunk);
+        } else if (hasBody) {
+          stream.end(chunk, encoding, cb);
+        } else {
+          stream.end();
+        }
+        return res;
+      }
+      return origEnd(chunk, encoding, cb);
+    }) as typeof res.end;
+
+    next();
+  });
 
   // Allow cross-origin API calls from Capacitor Android WebView (https://localhost), Firebase Hosting, and web clients
   app.use('/api', (req, res, next) => {

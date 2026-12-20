@@ -16,7 +16,7 @@ let dbInstance: Firestore;
 try {
   dbInstance = initializeFirestore(
     app,
-    { experimentalForceLongPolling: true },
+    { experimentalAutoDetectLongPolling: true },
     firebaseConfig.firestoreDatabaseId
   );
 } catch {
@@ -212,46 +212,81 @@ export function isTransientNetworkError(error: unknown): boolean {
   );
 }
 
-async function testConnection() {
-  if (
+let connectionTestStarted = false;
+let reconnectListenerAttached = false;
+
+function shouldSkipConnectionProbe(): boolean {
+  return (
     networkPausedForQuota ||
+    isFirestoreWriteQuotaExhausted() ||
     (typeof navigator !== 'undefined' && navigator.onLine === false)
-  ) {
+  );
+}
+
+function attachReconnectListener() {
+  if (typeof window === 'undefined' || reconnectListenerAttached) return;
+  reconnectListenerAttached = true;
+  const handleReconnect = () => {
+    window.removeEventListener('online', handleReconnect);
+    reconnectListenerAttached = false;
+    connectionTestStarted = false;
+    if (!networkPausedForQuota && !isFirestoreWriteQuotaExhausted()) {
+      void enableNetwork(db)
+        .catch(() => undefined)
+        .then(() => testConnection());
+    }
+  };
+  window.addEventListener('online', handleReconnect, { once: true });
+}
+
+async function testConnection() {
+  if (connectionTestStarted) return;
+  if (networkPausedForQuota || isFirestoreWriteQuotaExhausted()) return;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    attachReconnectListener();
     return;
   }
-  const attemptProbe = async () => {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  };
+  connectionTestStarted = true;
   try {
-    await attemptProbe();
+    await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      if (
-        networkPausedForQuota ||
-        (typeof navigator !== 'undefined' && navigator.onLine === false)
-      ) {
-        return;
+    if (shouldSkipConnectionProbe()) {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        attachReconnectListener();
       }
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      if (
-        networkPausedForQuota ||
-        (typeof navigator !== 'undefined' && navigator.onLine === false)
-      ) {
-        return;
-      }
-      try {
-        await attemptProbe();
-      } catch (retryError) {
-        if (
-          retryError instanceof Error &&
-          retryError.message.includes('the client is offline') &&
-          (typeof navigator === 'undefined' || navigator.onLine !== false)
-        ) {
-          console.error('Please check your Firebase configuration.');
-        }
-      }
+      return;
+    }
+    const msg = error instanceof Error ? error.message.toLowerCase() : String(error).toLowerCase();
+    const code = String((error as { code?: string })?.code ?? '').toLowerCase();
+    if (code === 'permission-denied') {
+      // Fast rule rejection confirms Firestore backend is reachable and healthy.
+      return;
+    }
+    if (
+      msg.includes('the client is offline') ||
+      msg.includes('could not reach cloud firestore') ||
+      msg.includes("backend didn't respond")
+    ) {
+      // Avoid firing a duplicate getDocFromServer back-to-back after a 10s timeout;
+      // re-enable network and re-test only once the browser reports coming back online.
+      attachReconnectListener();
+      console.warn('Firestore is currently operating in offline mode; will reconnect automatically.');
     }
   }
 }
 
-void testConnection();
+function scheduleConnectionTest() {
+  if (typeof window === 'undefined') return;
+  const run = () => {
+    window.setTimeout(() => {
+      void testConnection();
+    }, 1500);
+  };
+  if (document.readyState === 'complete') {
+    run();
+  } else {
+    window.addEventListener('load', run, { once: true });
+  }
+}
+
+scheduleConnectionTest();

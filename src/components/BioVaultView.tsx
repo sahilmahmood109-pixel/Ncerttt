@@ -22,6 +22,8 @@ import {
   Shuffle,
   Sparkles,
   Target,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 import {
@@ -37,6 +39,7 @@ import {
   buildQuestionFrame,
   buildSubFactHint,
 } from '../utils/bioVaultHints';
+import { playCorrectSfx, playTapSfx } from '../utils/organicGameSounds';
 import { MOTION_EASE } from './MotionPrimitives';
 
 type SlotStatus = 'mastered' | 'revise';
@@ -47,6 +50,7 @@ type ViewMode = 'focus' | 'ledger';
 interface PersistedBioVaultState {
   slotStatus: Record<string, SlotStatus>;
   lastEntryId?: string;
+  soundMuted?: boolean;
 }
 
 const STORAGE_KEY = 'ncert_bio_vault_progress_v1';
@@ -74,8 +78,8 @@ const PART_THEMES: Record<BioVaultPart, PartTheme> = {
   examples: {
     id: 'examples',
     shortLabel: 'Examples',
-    title: 'Biological Examples',
-    subtitle: '29 NCERT Chapters · XI & XII',
+    title: 'Examples',
+    subtitle: '',
     count: BIO_VAULT_PART_COUNTS.examples,
     icon: <BookOpen className="w-4 h-4" />,
     accentBar: 'bg-emerald-700 dark:bg-emerald-500',
@@ -91,8 +95,8 @@ const PART_THEMES: Record<BioVaultPart, PartTheme> = {
   years: {
     id: 'years',
     shortLabel: 'Years',
-    title: 'Key Years & Milestones',
-    subtitle: 'Chronological · 3.8 BYA to 2017',
+    title: 'Years',
+    subtitle: '',
     count: BIO_VAULT_PART_COUNTS.years,
     icon: <Calendar className="w-4 h-4" />,
     accentBar: 'bg-amber-600 dark:bg-amber-400',
@@ -109,7 +113,7 @@ const PART_THEMES: Record<BioVaultPart, PartTheme> = {
     id: 'scientists',
     shortLabel: 'Scientists',
     title: 'Scientists & Discoveries',
-    subtitle: 'Unit Biographies & In-Text',
+    subtitle: '',
     count: BIO_VAULT_PART_COUNTS.scientists,
     icon: <Award className="w-4 h-4" />,
     accentBar: 'bg-indigo-700 dark:bg-indigo-400',
@@ -126,7 +130,7 @@ const PART_THEMES: Record<BioVaultPart, PartTheme> = {
     id: 'shapes-sizes',
     shortLabel: 'Shapes & Sizes',
     title: 'Shapes & Sizes',
-    subtitle: '29 Sizes · 16 Shapes',
+    subtitle: '',
     count: BIO_VAULT_PART_COUNTS['shapes-sizes'],
     icon: <Target className="w-4 h-4" />,
     accentBar: 'bg-teal-700 dark:bg-teal-400',
@@ -153,6 +157,7 @@ function loadProgress(): PersistedBioVaultState {
       slotStatus:
         parsed.slotStatus && typeof parsed.slotStatus === 'object' ? parsed.slotStatus : {},
       lastEntryId: typeof parsed.lastEntryId === 'string' ? parsed.lastEntryId : undefined,
+      soundMuted: Boolean(parsed.soundMuted),
     };
   } catch {
     return { slotStatus: {} };
@@ -254,16 +259,16 @@ const SpecimenCard: React.FC<SpecimenCardProps> = React.memo(
 
     return (
       <article
-        className={`relative rounded-2xl border overflow-hidden transition-colors duration-150 bg-[#FCFBF7] dark:bg-[#0F1513] ${
+        className={`relative rounded-3xl border-2 border-b-4 overflow-hidden transition-colors duration-150 bg-white dark:bg-[#14151D] ${
           status === 'mastered'
-            ? 'border-emerald-600/45 dark:border-emerald-500/45 shadow-[0_2px_14px_rgba(16,185,129,0.08)]'
+            ? 'border-emerald-400/90 dark:border-emerald-600/80 border-b-emerald-600 dark:border-b-emerald-800'
             : status === 'revise'
-            ? 'border-amber-500/50 dark:border-amber-400/45 shadow-[0_2px_14px_rgba(245,158,11,0.08)]'
-            : 'border-[#E5E2D7] dark:border-[#212D29] shadow-[0_2px_12px_rgba(15,23,20,0.04)]'
+            ? 'border-amber-400/90 dark:border-amber-600/80 border-b-amber-600 dark:border-b-amber-800'
+            : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900'
         }`}
       >
-        {/* Top Botanical Archival Accent Rule */}
-        <div className={`h-1 w-full ${theme.accentBar}`} />
+        {/* Top Colored Accent Strip */}
+        <div className={`h-1.5 w-full ${theme.accentBar}`} />
 
         {/* Card Header Bar */}
         <div className="px-4 sm:px-5 pt-3.5 pb-2.5 border-b border-[#EAE7DC] dark:border-[#1D2824] flex items-center justify-between gap-2 flex-wrap">
@@ -583,10 +588,10 @@ const SpecimenCard: React.FC<SpecimenCardProps> = React.memo(
                 onClick={() =>
                   onSetStatus(entry.id, status === 'revise' ? undefined : 'revise')
                 }
-                className={`h-9 px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 border transition-colors cursor-pointer ${
+                className={`h-9 px-3.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 border border-b-4 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer ${
                   status === 'revise'
-                    ? 'border-amber-600 bg-amber-600 text-white'
-                    : 'border-[#DDD8CA] dark:border-[#293732] bg-white dark:bg-[#15201D] text-[#45504A] dark:text-[#C9D6D0] hover:border-amber-500 hover:text-amber-700 dark:hover:text-amber-300'
+                    ? 'border-amber-600 border-b-amber-700 bg-amber-400 text-zinc-950'
+                    : 'border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:border-amber-400'
                 }`}
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -598,10 +603,10 @@ const SpecimenCard: React.FC<SpecimenCardProps> = React.memo(
                 onClick={() =>
                   onSetStatus(entry.id, status === 'mastered' ? undefined : 'mastered')
                 }
-                className={`h-9 px-3.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 border transition-colors cursor-pointer ${
+                className={`h-9 px-4 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 border border-b-4 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer ${
                   status === 'mastered'
-                    ? 'border-emerald-700 bg-emerald-700 text-white'
-                    : 'border-[#DDD8CA] dark:border-[#293732] bg-white dark:bg-[#15201D] text-[#45504A] dark:text-[#C9D6D0] hover:border-emerald-600 hover:text-emerald-700 dark:hover:text-emerald-300'
+                    ? 'border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white'
+                    : 'border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:border-emerald-500'
                 }`}
               >
                 <Check className="w-3.5 h-3.5" />
@@ -641,8 +646,16 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
   const [jumpInput, setJumpInput] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
 
+  const didMountSaveRef = useRef(false);
   useEffect(() => {
-    saveProgress(persisted);
+    if (!didMountSaveRef.current) {
+      didMountSaveRef.current = true;
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      saveProgress(persisted);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [persisted]);
 
   // Clear subpart filter when leaving Shapes & Sizes
@@ -752,28 +765,35 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
     return filteredEntries.slice(start, start + PAGE_SIZE);
   }, [filteredEntries, listPage]);
 
-  const handleToggleRevealAll = useCallback((id: string, factCount: number) => {
-    setRevealedIds((prev) => {
-      const nextOpen = !prev[id];
-      if (factCount > 0) {
-        setSubFactReveals((subPrev) => {
-          const nextSub = { ...subPrev };
-          if (!nextOpen) {
-            delete nextSub[id];
-          } else {
-            const map: Record<number, boolean> = {};
-            for (let i = 0; i < factCount; i++) map[i] = true;
-            nextSub[id] = map;
-          }
-          return nextSub;
-        });
-      }
-      return { ...prev, [id]: nextOpen };
-    });
-  }, []);
+  const soundMuted = Boolean(persisted.soundMuted);
+
+  const handleToggleRevealAll = useCallback(
+    (id: string, factCount: number) => {
+      playTapSfx(soundMuted);
+      setRevealedIds((prev) => {
+        const nextOpen = !prev[id];
+        if (factCount > 0) {
+          setSubFactReveals((subPrev) => {
+            const nextSub = { ...subPrev };
+            if (!nextOpen) {
+              delete nextSub[id];
+            } else {
+              const map: Record<number, boolean> = {};
+              for (let i = 0; i < factCount; i++) map[i] = true;
+              nextSub[id] = map;
+            }
+            return nextSub;
+          });
+        }
+        return { ...prev, [id]: nextOpen };
+      });
+    },
+    [soundMuted]
+  );
 
   const handleToggleSubFact = useCallback(
     (id: string, factIdx: number, totalFacts: number) => {
+      playTapSfx(soundMuted);
       setRevealedIds((prevFull) => {
         const wasFull = Boolean(prevFull[id]);
         setSubFactReveals((prevSub) => {
@@ -790,17 +810,26 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
         return prevFull;
       });
     },
-    []
+    [soundMuted]
   );
 
-  const handleSetStatus = useCallback((id: string, next?: SlotStatus) => {
-    setPersisted((prev) => {
-      const nextMap = { ...prev.slotStatus };
-      if (!next) delete nextMap[id];
-      else nextMap[id] = next;
-      return { ...prev, slotStatus: nextMap };
-    });
-  }, []);
+  const handleSetStatus = useCallback(
+    (id: string, next?: SlotStatus) => {
+      const prevStatus = persisted.slotStatus[id];
+      if (next === 'mastered' && prevStatus !== 'mastered') {
+        playCorrectSfx(soundMuted, 1);
+      } else {
+        playTapSfx(soundMuted);
+      }
+      setPersisted((prev) => {
+        const nextMap = { ...prev.slotStatus };
+        if (!next) delete nextMap[id];
+        else nextMap[id] = next;
+        return { ...prev, slotStatus: nextMap };
+      });
+    },
+    [persisted.slotStatus, soundMuted]
+  );
 
   const handleShuffle = useCallback(() => {
     if (shuffledOrder) {
@@ -958,45 +987,48 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
   ]);
 
   return (
-    <div className="max-w-5xl mx-auto pb-16 space-y-5">
-      {/* Archival Botanical Header */}
-      <section className="relative rounded-2xl border border-[#DFDBD0] dark:border-[#1E2B26] bg-[#FCFBF7] dark:bg-[#0E1513] overflow-hidden shadow-sm">
-        <div className="h-1.5 w-full bg-gradient-to-r from-emerald-800 via-teal-700 to-amber-600" />
-        <div className="p-4 sm:p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-            <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-xl bg-emerald-900 text-[#FCFBF7] dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-800/30 dark:border-emerald-400/30 flex items-center justify-center shrink-0">
+    <div className="max-w-5xl mx-auto pb-20 space-y-5">
+      {/* Duolingo-Style Header */}
+      <section className="rounded-3xl border-2 border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] overflow-hidden">
+        <div className="p-4 sm:p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-500 border-b-4 border-emerald-700 flex items-center justify-center text-white shrink-0">
                 <BookOpenCheck className="w-5 h-5" />
               </div>
-              <div>
-                <p className="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-amber-700 dark:text-amber-400">
-                  NCERT UG High-Yield Compendium
-                </p>
-                <h1 className="mt-0.5 text-xl sm:text-2xl font-extrabold tracking-tight text-[#12201A] dark:text-[#F2F7F4]">
-                  Bio Master Vault
+              <div className="min-w-0">
+                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-none truncate">
+                  Bio Vault
                 </h1>
-                <p className="mt-0.5 text-xs sm:text-sm text-[#56615B] dark:text-[#93A69E]">
-                  243 source-grounded tap-to-reveal cards across 29 NCERT Biology chapters —
-                  Examples, Years, Scientists, Shapes &amp; Sizes.
-                </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 self-start shrink-0 flex-wrap">
+            <div className="flex items-center gap-1.5 sm:gap-2 self-start shrink-0 flex-wrap">
+              <button
+                type="button"
+                onClick={() =>
+                  setPersisted((prev) => ({ ...prev, soundMuted: !prev.soundMuted }))
+                }
+                aria-label={soundMuted ? 'Unmute sounds' : 'Mute sounds'}
+                className="w-9 h-9 rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 transition-colors cursor-pointer shrink-0"
+              >
+                {soundMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              </button>
+
               <a
                 href={BIO_VAULT_PDF_URL}
                 download="NCERT_Biology_Master_Revision_Compendium.pdf"
-                className="h-9 px-3 rounded-lg border border-[#DCD8CB] dark:border-[#24342E] bg-white dark:bg-[#141E1B] text-xs font-medium text-[#2E3A34] dark:text-[#D5E1DC] hover:bg-[#F3F0E6] dark:hover:bg-[#1A2723] inline-flex items-center gap-1.5 transition-colors"
+                className="h-9 px-3 rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-xs font-extrabold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 inline-flex items-center gap-1.5 active:translate-y-0.5 active:border-b-2 transition-all"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Source PDF</span>
+                <span>PDF</span>
               </a>
 
               {!confirmReset ? (
                 <button
                   type="button"
                   onClick={() => setConfirmReset(true)}
-                  className="h-9 px-3 rounded-lg border border-[#DCD8CB] dark:border-[#24342E] bg-white dark:bg-[#141E1B] text-xs font-medium text-[#5E6862] dark:text-[#93A59D] hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-300 dark:hover:border-rose-800 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="h-9 px-3 rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-xs font-extrabold text-zinc-600 dark:text-zinc-300 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-300 dark:hover:border-rose-800 inline-flex items-center gap-1.5 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Reset</span>
@@ -1006,14 +1038,14 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
                   <button
                     type="button"
                     onClick={handleResetProgress}
-                    className="h-9 px-3 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer"
+                    className="h-9 px-3 rounded-xl bg-rose-500 hover:bg-rose-400 border-b-4 border-rose-700 text-white text-xs font-extrabold cursor-pointer"
                   >
-                    Confirm Reset
+                    Confirm
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmReset(false)}
-                    className="h-9 px-2.5 rounded-lg border border-[#DCD8CB] dark:border-[#24342E] text-xs font-medium text-[#5E6862] dark:text-[#9BB0A7] cursor-pointer"
+                    className="h-9 px-2.5 rounded-xl border-2 border-zinc-200 dark:border-zinc-700 text-xs font-bold text-zinc-600 dark:text-zinc-300 cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -1022,7 +1054,7 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
             </div>
           </div>
 
-          {/* 4-Part Interactive Herbarium Index Tiles */}
+          {/* 4-Part Chunky Tactile Index Tiles */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
             {PART_ORDER.map((partId) => {
               const t = PART_THEMES[partId];
@@ -1034,37 +1066,37 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
                 <button
                   key={partId}
                   type="button"
-                  onClick={() => setPartFilter(isSelected ? 'all' : partId)}
-                  className={`text-left rounded-xl p-3 border transition-all cursor-pointer bg-white dark:bg-[#131C19] ${
+                  onClick={() => {
+                    playTapSfx(soundMuted);
+                    setPartFilter(isSelected ? 'all' : partId);
+                  }}
+                  className={`text-left rounded-2xl p-3 border-2 border-b-4 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer bg-white dark:bg-[#191B25] ${
                     isSelected
-                      ? `${t.accentBorder} ${t.activeRing} shadow-xs`
-                      : 'border-[#E6E2D6] dark:border-[#1E2B26] hover:border-[#CBC5B5] dark:hover:border-[#2C3E37]'
+                      ? `${t.accentBorder} ${t.activeRing} border-b-emerald-600 dark:border-b-emerald-500`
+                      : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-700'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`w-7 h-7 rounded-lg flex items-center justify-center ${t.accentSoft} ${t.accentText}`}
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center ${t.accentSoft} ${t.accentText}`}
                     >
                       {t.icon}
                     </span>
-                    <span className="font-mono text-lg font-extrabold text-[#12201A] dark:text-[#F1F6F3] tabular-nums">
+                    <span className="font-mono text-lg font-extrabold text-zinc-950 dark:text-zinc-50 tabular-nums">
                       {t.count}
                     </span>
                   </div>
-                  <p className="mt-2 text-xs font-bold text-[#192620] dark:text-[#EAF1EE] truncate">
+                  <p className="mt-2 text-xs sm:text-[13px] font-extrabold text-zinc-900 dark:text-zinc-100 truncate">
                     {t.title}
                   </p>
-                  <p className="text-[11px] text-[#66716B] dark:text-[#84978F] truncate">
-                    {t.subtitle}
-                  </p>
                   <div className="mt-2.5 flex items-center gap-2">
-                    <div className="flex-1 h-1.5 rounded-full bg-[#ECE8DC] dark:bg-[#1D2A25] overflow-hidden">
+                    <div className="flex-1 h-2 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${t.accentBar}`}
                         style={{ width: `${partPct}%` }}
                       />
                     </div>
-                    <span className="font-mono text-[10px] font-semibold text-[#5B6660] dark:text-[#8EA29A] tabular-nums">
+                    <span className="font-mono text-[10.5px] font-extrabold text-zinc-500 dark:text-zinc-400 tabular-nums">
                       {masteredInPart}/{t.count}
                     </span>
                   </div>
@@ -1074,32 +1106,34 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
           </div>
 
           {/* Overall Mastery Progress Strip */}
-          <div className="pt-2 border-t border-[#EAE6DA] dark:border-[#1C2824]">
+          <div className="pt-3 border-t-2 border-zinc-100 dark:border-zinc-800/80">
             <div className="flex items-center justify-between text-xs mb-1.5 gap-2 flex-wrap">
-              <div className="flex items-center gap-3 text-[#4E5953] dark:text-[#9DB0A8] tabular-nums flex-wrap">
+              <div className="flex items-center gap-3 text-zinc-600 dark:text-zinc-400 font-semibold tabular-nums flex-wrap">
                 <span>
-                  <strong className="text-emerald-700 dark:text-emerald-400">
+                  <strong className="font-mono text-emerald-600 dark:text-emerald-400">
                     {stats.mastered}
                   </strong>{' '}
                   Mastered
                 </span>
-                <span className="text-[#D2CEC1] dark:text-[#2A3934]">|</span>
+                <span className="text-zinc-300 dark:text-zinc-700">|</span>
                 <span>
-                  <strong className="text-amber-700 dark:text-amber-400">{stats.revise}</strong>{' '}
+                  <strong className="font-mono text-amber-600 dark:text-amber-400">
+                    {stats.revise}
+                  </strong>{' '}
                   Revise
                 </span>
-                <span className="text-[#D2CEC1] dark:text-[#2A3934]">|</span>
+                <span className="text-zinc-300 dark:text-zinc-700">|</span>
                 <span>
-                  <strong>{stats.remaining}</strong> Remaining
+                  <strong className="font-mono">{stats.remaining}</strong> Remaining
                 </span>
               </div>
-              <span className="font-mono font-bold text-[#14201B] dark:text-[#EFF4F1] tabular-nums">
+              <span className="font-mono font-extrabold text-zinc-900 dark:text-zinc-100 tabular-nums">
                 {stats.pct}% Complete
               </span>
             </div>
-            <div className="h-2 rounded-full bg-[#EAE6DA] dark:bg-[#1B2723] overflow-hidden">
+            <div className="h-3 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden p-0.5">
               <div
-                className="h-full rounded-full bg-emerald-700 dark:bg-emerald-400 transition-all duration-300"
+                className="h-full rounded-full bg-emerald-500 transition-all duration-300"
                 style={{ width: `${stats.pct}%` }}
               />
             </div>
@@ -1108,10 +1142,10 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
       </section>
 
       {/* Filter & Study Mode Controls */}
-      <section className="rounded-2xl border border-[#E4E0D4] dark:border-[#1E2B26] bg-[#FCFBF7] dark:bg-[#0E1513] p-3.5 sm:p-4 space-y-3 shadow-xs">
+      <section className="rounded-3xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-3.5 sm:p-4 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           {/* Class Filter */}
-          <div className="inline-flex rounded-lg border border-[#E2DDD0] dark:border-[#23322C] bg-[#F3F0E6] dark:bg-[#141E1B] p-0.5">
+          <div className="inline-flex rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 p-0.5">
             {(
               [
                 { id: 'all', label: 'All Classes' },
@@ -1123,10 +1157,10 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
                 key={String(opt.id)}
                 type="button"
                 onClick={() => setClassFilter(opt.id)}
-                className={`h-8 px-2.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`h-8 px-3 rounded-lg text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap ${
                   classFilter === opt.id
-                    ? 'bg-emerald-900 text-[#FCFBF7] dark:bg-emerald-400 dark:text-[#0B1410]'
-                    : 'text-[#59645E] dark:text-[#96A9A1] hover:text-[#16221D] dark:hover:text-white'
+                    ? 'bg-emerald-500 text-white shadow-2xs'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
                 {opt.label}
@@ -1136,7 +1170,7 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
 
           {/* Subpart Toggle when Shapes & Sizes is selected */}
           {partFilter === 'shapes-sizes' && (
-            <div className="inline-flex rounded-lg border border-teal-700/25 dark:border-teal-400/25 bg-teal-900/[0.05] dark:bg-teal-400/[0.08] p-0.5">
+            <div className="inline-flex rounded-xl border-2 border-teal-300 dark:border-teal-700/70 bg-teal-50 dark:bg-teal-950/35 p-0.5">
               {(
                 [
                   { id: 'all', label: 'All (45)' },
@@ -1148,10 +1182,10 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
                   key={opt.id}
                   type="button"
                   onClick={() => setSubpartFilter(opt.id)}
-                  className={`h-8 px-2.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`h-8 px-2.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap ${
                     subpartFilter === opt.id
-                      ? 'bg-teal-700 text-white dark:bg-teal-400 dark:text-[#0B1410]'
-                      : 'text-teal-800 dark:text-teal-300 hover:bg-teal-700/10'
+                      ? 'bg-teal-500 text-white'
+                      : 'text-teal-800 dark:text-teal-300 hover:bg-teal-500/10'
                   }`}
                 >
                   {opt.label}
@@ -1164,10 +1198,10 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
           <button
             type="button"
             onClick={handleFlipDirection}
-            className={`h-9 px-3 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+            className={`h-9 px-3 rounded-xl border border-b-4 active:translate-y-0.5 active:border-b-2 text-xs font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
               reverseMode
-                ? 'border-amber-600 bg-amber-600 text-white'
-                : 'border-[#DDD8CA] dark:border-[#24342E] bg-white dark:bg-[#141E1B] text-[#2F3B35] dark:text-[#D5E1DC] hover:border-amber-500'
+                ? 'border-amber-600 border-b-amber-700 bg-amber-400 text-zinc-950'
+                : 'border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:border-amber-400'
             }`}
             title="Swap front prompt and hidden answer (Shortcut: R)"
           >
@@ -1175,15 +1209,15 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
             <span>{reverseMode ? 'Reverse Quiz: ON' : 'Reverse Quiz'}</span>
           </button>
 
-          {/* Focus Folio vs Compendium Ledger Mode */}
-          <div className="inline-flex rounded-lg border border-[#E2DDD0] dark:border-[#23322C] bg-[#F3F0E6] dark:bg-[#141E1B] p-0.5 ml-auto">
+          {/* Focus Card vs Ledger List Mode */}
+          <div className="inline-flex rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 p-0.5 ml-auto">
             <button
               type="button"
               onClick={() => setViewMode('focus')}
-              className={`h-8 px-2.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+              className={`h-8 px-3 rounded-lg text-xs font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                 viewMode === 'focus'
-                  ? 'bg-emerald-900 text-[#FCFBF7] dark:bg-emerald-400 dark:text-[#0B1410]'
-                  : 'text-[#59645E] dark:text-[#96A9A1]'
+                  ? 'bg-emerald-500 text-white shadow-2xs'
+                  : 'text-zinc-600 dark:text-zinc-400'
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -1192,10 +1226,10 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
             <button
               type="button"
               onClick={() => setViewMode('ledger')}
-              className={`h-8 px-2.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+              className={`h-8 px-3 rounded-lg text-xs font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                 viewMode === 'ledger'
-                  ? 'bg-emerald-900 text-[#FCFBF7] dark:bg-emerald-400 dark:text-[#0B1410]'
-                  : 'text-[#59645E] dark:text-[#96A9A1]'
+                  ? 'bg-emerald-500 text-white shadow-2xs'
+                  : 'text-zinc-600 dark:text-zinc-400'
               }`}
             >
               <Grid className="w-3.5 h-3.5" />
@@ -1207,19 +1241,19 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
         {/* Row 2: Search, Status Filter, Shuffle, Quick Jump */}
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative flex-1 min-w-[190px]">
-            <Search className="w-3.5 h-3.5 text-[#7A847E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search year (1953), scientist (Mendel, Calvin), shape, example..."
-              className="w-full h-9 pl-8 pr-8 rounded-lg border border-[#DDD8CA] dark:border-[#24342E] bg-white dark:bg-[#141E1B] text-xs text-[#16221D] dark:text-[#EFF4F1] placeholder:text-[#86908A] focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              className="w-full h-9 pl-8 pr-8 rounded-xl border-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-semibold text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-[#7A847E] hover:text-[#16221D] dark:hover:text-white cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-800 dark:hover:text-white cursor-pointer"
                 aria-label="Clear search"
               >
                 <X className="w-3.5 h-3.5" />
@@ -1227,7 +1261,7 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
             )}
           </div>
 
-          <div className="inline-flex rounded-lg border border-[#E2DDD0] dark:border-[#23322C] bg-[#F3F0E6] dark:bg-[#141E1B] p-0.5">
+          <div className="inline-flex rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 p-0.5">
             {(
               [
                 { id: 'all', label: 'All' },
@@ -1240,10 +1274,10 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
                 key={opt.id}
                 type="button"
                 onClick={() => setStatusFilter(opt.id)}
-                className={`h-8 px-2.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                className={`h-8 px-2.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
                   statusFilter === opt.id
-                    ? 'bg-emerald-900 text-[#FCFBF7] dark:bg-emerald-400 dark:text-[#0B1410]'
-                    : 'text-[#59645E] dark:text-[#96A9A1]'
+                    ? 'bg-emerald-500 text-white shadow-2xs'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
                 {opt.label}
@@ -1254,17 +1288,17 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
           <button
             type="button"
             onClick={handleShuffle}
-            className={`h-9 px-3 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+            className={`h-9 px-3 rounded-xl border border-b-4 active:translate-y-0.5 active:border-b-2 text-xs font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
               shuffledOrder
-                ? 'border-emerald-700 bg-emerald-900/10 dark:bg-emerald-400/15 text-emerald-800 dark:text-emerald-300'
-                : 'border-[#DDD8CA] dark:border-[#24342E] bg-white dark:bg-[#141E1B] text-[#3B4640] dark:text-[#C9D6D0]'
+                ? 'border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white'
+                : 'border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800'
             }`}
           >
             <Shuffle className="w-3.5 h-3.5" />
             <span>{shuffledOrder ? 'Shuffled' : 'Shuffle'}</span>
           </button>
 
-          <form onSubmit={handleJump} className="inline-flex items-center gap-1">
+          <form onSubmit={handleJump} className="inline-flex items-center gap-1.5">
             <input
               type="number"
               min={1}
@@ -1272,11 +1306,11 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
               value={jumpInput}
               onChange={(e) => setJumpInput(e.target.value)}
               placeholder="#1–243"
-              className="w-20 h-9 px-2.5 rounded-lg border border-[#DDD8CA] dark:border-[#24342E] bg-white dark:bg-[#141E1B] text-xs font-mono tabular-nums text-[#16221D] dark:text-[#EFF4F1] placeholder:text-[#86908A] focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              className="w-20 h-9 px-2.5 rounded-xl border-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-mono font-bold tabular-nums text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
             />
             <button
               type="submit"
-              className="h-9 px-2.5 rounded-lg border border-[#DDD8CA] dark:border-[#24342E] bg-white dark:bg-[#141E1B] text-xs font-semibold text-[#2E3A34] dark:text-[#D5E1DC] hover:bg-[#F3F0E6] dark:hover:bg-[#1A2723] cursor-pointer"
+              className="h-9 px-3 rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-extrabold text-zinc-700 dark:text-zinc-200 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
             >
               Go
             </button>
@@ -1286,7 +1320,7 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
             <button
               type="button"
               onClick={handleToggleRevealPage}
-              className="h-9 px-3 rounded-lg border border-[#DDD8CA] dark:border-[#24342E] bg-white dark:bg-[#141E1B] text-xs font-semibold text-[#2E3A34] dark:text-[#D5E1DC] hover:bg-[#F3F0E6] dark:hover:bg-[#1A2723] inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-9 px-3 rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-extrabold text-zinc-700 dark:text-zinc-200 inline-flex items-center gap-1.5 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
             >
               {isPageAllRevealed ? (
                 <>
@@ -1306,20 +1340,21 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
 
       {/* Main Content Area */}
       {filteredEntries.length === 0 ? (
-        <div className="rounded-2xl border border-[#E4E0D4] dark:border-[#1E2B26] bg-[#FCFBF7] dark:bg-[#0E1513] p-10 text-center space-y-3">
-          <p className="text-sm font-semibold text-[#16221D] dark:text-[#EEF3F0]">
+        <div className="rounded-3xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-10 text-center space-y-4">
+          <p className="text-sm font-extrabold text-zinc-800 dark:text-zinc-100">
             No entries match your current filter.
           </p>
           <button
             type="button"
             onClick={() => {
+              playTapSfx(soundMuted);
               setPartFilter('all');
               setSubpartFilter('all');
               setClassFilter('all');
               setStatusFilter('all');
               setSearchQuery('');
             }}
-            className="h-9 px-4 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold cursor-pointer"
+            className="h-10 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 border border-emerald-600 border-b-4 border-b-emerald-700 active:translate-y-0.5 active:border-b-2 text-white text-xs font-extrabold transition-all cursor-pointer"
           >
             Clear All Filters
           </button>
@@ -1393,24 +1428,35 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
             onSetStatus={handleSetStatus}
           />
 
-          <div className="flex items-center justify-between gap-3 pt-1">
+          {/* Easy thumb-zone sticky Prev / Next bar */}
+          <div className="sticky bottom-3 z-20 flex items-center justify-between gap-2.5 p-2 rounded-2xl border-2 border-zinc-200 dark:border-zinc-700/90 bg-white/95 dark:bg-[#14151D]/95 backdrop-blur-sm shadow-lg">
             <button
               type="button"
               disabled={focusIndex <= 0}
-              onClick={() => setFocusIndex((i) => Math.max(0, i - 1))}
-              className="h-10 px-4 rounded-xl border border-[#DDD8CA] dark:border-[#24342E] bg-[#FCFBF7] dark:bg-[#131C19] text-xs font-semibold text-[#2E3A34] dark:text-[#D5E1DC] disabled:opacity-40 inline-flex items-center gap-1.5 cursor-pointer"
+              onClick={() => {
+                playTapSfx(soundMuted);
+                setFocusIndex((i) => Math.max(0, i - 1));
+              }}
+              className="flex-1 sm:flex-none sm:min-w-[136px] h-10 px-4 rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-xs sm:text-sm font-extrabold text-zinc-800 dark:text-zinc-100 disabled:opacity-40 inline-flex items-center justify-center gap-1.5 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
-              <span>Previous Card</span>
+              <span>Prev</span>
             </button>
+
+            <span className="font-mono text-xs font-extrabold text-zinc-500 dark:text-zinc-400 tabular-nums shrink-0 px-2">
+              {focusIndex + 1} / {filteredEntries.length}
+            </span>
 
             <button
               type="button"
               disabled={focusIndex >= filteredEntries.length - 1}
-              onClick={() => setFocusIndex((i) => Math.min(filteredEntries.length - 1, i + 1))}
-              className="h-10 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-[#0B1410] text-xs font-bold disabled:opacity-40 inline-flex items-center gap-1.5 cursor-pointer"
+              onClick={() => {
+                playTapSfx(soundMuted);
+                setFocusIndex((i) => Math.min(filteredEntries.length - 1, i + 1));
+              }}
+              className="flex-1 sm:flex-none sm:min-w-[136px] h-10 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 border border-emerald-600 border-b-4 border-b-emerald-700 text-white text-xs sm:text-sm font-extrabold disabled:opacity-40 inline-flex items-center justify-center gap-1.5 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
             >
-              <span>Next Card</span>
+              <span>Next</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>

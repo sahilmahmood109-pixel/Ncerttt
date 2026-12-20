@@ -599,17 +599,9 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
       {/* Page Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            Active Recall Studio · Biology NCERT PDF &amp; {TOTAL_TAP_REVEAL_ITEMS} Chemistry Conversions Live
-          </p>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
             Tap to Reveal
           </h1>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
-            {selectedSubject === 'biology'
-              ? 'Read real NCERT Biology chapters with key NEET points masked directly on the PDF. Tap to reveal, let AI auto-mask any page, or mask your own points.'
-              : 'Every product and answer stays hidden until you tap. Recall the reagents, intermediates, and structures in exact NCERT sequence, then tap to verify.'}
-          </p>
         </div>
 
         {/* Subject Selector */}

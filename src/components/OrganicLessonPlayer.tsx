@@ -167,8 +167,8 @@ export const OrganicLessonPlayer: React.FC<OrganicLessonPlayerProps> = ({
   const [cursor, setCursor] = useState(0);
   const [selectedNum, setSelectedNum] = useState<number | null>(null);
   const [checkedState, setCheckedState] = useState<'idle' | 'correct' | 'wrong'>('idle');
-  const [practiceNoHearts, setPracticeNoHearts] = useState(isPractice);
-  const [hearts, setHearts] = useState(initialHearts);
+  const [practiceNoHearts] = useState(true);
+  const [hearts] = useState(initialHearts);
   const [combo, setCombo] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
   const [firstTryCorrect, setFirstTryCorrect] = useState(0);
@@ -281,9 +281,6 @@ export const OrganicLessonPlayer: React.FC<OrganicLessonPlayerProps> = ({
         return [...prev, { ...currentItem, id: `${currentItem.id}-retry-${prev.length}` }];
       });
 
-      if (!practiceNoHearts) {
-        setHearts((h) => Math.max(0, h - 1));
-      }
     }
   }, [
     currentItem,
@@ -293,17 +290,11 @@ export const OrganicLessonPlayer: React.FC<OrganicLessonPlayerProps> = ({
     combo,
     bestCombo,
     soundMuted,
-    practiceNoHearts,
     totalUnique,
   ]);
 
   const handleContinue = useCallback(() => {
     if (!currentItem || checkedState === 'idle') return;
-
-    if (checkedState === 'wrong' && !practiceNoHearts && hearts === 0) {
-      setOutOfHearts(true);
-      return;
-    }
 
     if (cursor >= queue.length - 1) {
       finishLesson(xpSoFar, bestCombo, hearts);
@@ -378,14 +369,10 @@ export const OrganicLessonPlayer: React.FC<OrganicLessonPlayerProps> = ({
             <h2 className="text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-zinc-50 tracking-tight">
               {finalResult.perfect
                 ? 'Perfect Lesson!'
-                : isPractice
-                ? 'Heart Refilled!'
                 : 'Lesson Complete!'}
             </h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              {isPractice
-                ? `You earned back +${finalResult.heartsRestored} heart and sharpened your recall.`
-                : `${lesson.title} conquered.`}
+              {`${lesson.title} conquered.`}
             </p>
           </div>
 
@@ -410,16 +397,7 @@ export const OrganicLessonPlayer: React.FC<OrganicLessonPlayerProps> = ({
           </div>
 
           {/* Reward Stat Cards */}
-          <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-            <div className="rounded-2xl border-2 border-amber-400/70 bg-amber-50 dark:bg-amber-950/30 p-3">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-                Total XP
-              </div>
-              <div className="mt-1 inline-flex items-center gap-1 text-xl font-bold text-amber-800 dark:text-amber-200 tabular-nums">
-                <Zap className="w-4 h-4" />+{finalResult.xpEarned}
-              </div>
-            </div>
-
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
             <div className="rounded-2xl border-2 border-sky-400/70 bg-sky-50 dark:bg-sky-950/30 p-3">
               <div className="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
                 Gems
@@ -439,27 +417,6 @@ export const OrganicLessonPlayer: React.FC<OrganicLessonPlayerProps> = ({
             </div>
           </div>
 
-          {/* Daily Goal progress */}
-          <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-4 space-y-2 text-left">
-            <div className="flex items-center justify-between text-xs font-semibold text-zinc-700 dark:text-zinc-300 tabular-nums">
-              <span className="inline-flex items-center gap-1.5">
-                <Flame className="w-4 h-4 text-orange-500" />
-                Daily Goal Progress
-              </span>
-              <span>
-                {projectedDaily} / {dailyGoalXp} XP
-              </span>
-            </div>
-            <div className="h-3 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: `${dailyPct}%` }}
-                transition={{ duration: 0.45, ease: MOTION_EASE }}
-                className="h-full rounded-full bg-emerald-500"
-              />
-            </div>
-          </div>
-
           <button
             type="button"
             onClick={() => onComplete(finalResult)}
@@ -468,71 +425,6 @@ export const OrganicLessonPlayer: React.FC<OrganicLessonPlayerProps> = ({
             Continue to Path
           </button>
         </motion.div>
-      </div>
-    );
-  }
-
-  // OUT OF HEARTS FRIENDLY RECOVERY SHEET
-  if (outOfHearts) {
-    const canAfford = gems >= HEART_REFILL_COST;
-    return (
-      <div className="max-w-md mx-auto px-4 py-10">
-        <div className="rounded-3xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-6 text-center space-y-5">
-          <div className="mx-auto w-16 h-16 rounded-2xl bg-rose-100 dark:bg-rose-950/50 flex items-center justify-center">
-            <Heart className="w-9 h-9 text-rose-500" />
-          </div>
-
-          <div className="space-y-1">
-            <h2 className="text-xl font-bold text-zinc-950 dark:text-zinc-50">
-              Out of hearts!
-            </h2>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              Refill hearts with gems or keep learning with zero penalty.
-            </p>
-          </div>
-
-          <div className="space-y-2.5">
-            <button
-              type="button"
-              disabled={!canAfford}
-              onClick={() => {
-                if (onRefillHearts()) {
-                  setHearts(MAX_HEARTS);
-                  setOutOfHearts(false);
-                  setCheckedState('idle');
-                  setSelectedNum(null);
-                  setCursor((c) => Math.min(c + 1, queue.length - 1));
-                }
-              }}
-              className="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 disabled:opacity-45 text-white font-bold text-sm border-b-4 border-sky-700 inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
-            >
-              <Gem className="w-4 h-4" />
-              <span>Refill 5 Hearts ({HEART_REFILL_COST} Gems)</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setPracticeNoHearts(true);
-                setOutOfHearts(false);
-                setCheckedState('idle');
-                setSelectedNum(null);
-                setCursor((c) => Math.min(c + 1, queue.length - 1));
-              }}
-              className="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm border-b-4 border-emerald-700 transition-all cursor-pointer"
-            >
-              Keep Practicing (Free)
-            </button>
-
-            <button
-              type="button"
-              onClick={onExit}
-              className="w-full py-2.5 text-sm font-semibold text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
-            >
-              Back to Path
-            </button>
-          </div>
-        </div>
       </div>
     );
   }
@@ -585,16 +477,6 @@ export const OrganicLessonPlayer: React.FC<OrganicLessonPlayerProps> = ({
         >
           {soundMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
         </button>
-
-        {/* Hearts Counter */}
-        <div
-          className={`inline-flex items-center gap-1 font-bold text-sm tabular-nums shrink-0 ${
-            practiceNoHearts ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'
-          }`}
-        >
-          <Heart className={`w-5 h-5 ${practiceNoHearts ? '' : 'fill-rose-500'}`} />
-          <span>{practiceNoHearts ? '∞' : hearts}</span>
-        </div>
       </div>
 
       {/* Question Stage */}
@@ -602,7 +484,7 @@ export const OrganicLessonPlayer: React.FC<OrganicLessonPlayerProps> = ({
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="space-y-0.5 min-w-0">
             <p className={`text-xs font-bold uppercase tracking-wider ${unitTheme.accentText}`}>
-              {isPractice ? 'Heart Recovery Practice' : `Unit ${lesson.unitNumber} · ${unitTheme.shortTitle}`}
+              {isPractice ? 'Practice Mode' : `Unit ${lesson.unitNumber} · ${unitTheme.shortTitle}`}
               {combo >= 2 ? ` · ${combo} in a row!` : ''}
             </p>
             <h2 className="text-lg sm:text-xl font-bold text-zinc-950 dark:text-zinc-50 leading-snug">
@@ -735,9 +617,6 @@ export const OrganicLessonPlayer: React.FC<OrganicLessonPlayerProps> = ({
                 <div className="min-w-0">
                   <p className="text-base font-bold text-emerald-800 dark:text-emerald-200">
                     {combo >= 3 ? `Streak! ${combo} in a row!` : 'Awesome! Exact product.'}
-                  </p>
-                  <p className="text-xs font-semibold text-emerald-700/80 dark:text-emerald-300/90 tabular-nums">
-                    +{combo >= 3 ? 6 : 4} XP earned
                   </p>
                 </div>
               </div>

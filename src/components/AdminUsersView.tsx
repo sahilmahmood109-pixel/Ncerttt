@@ -569,6 +569,8 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
                               <img
                                 src={userItem.photoURL}
                                 alt={userItem.displayName}
+                                loading="lazy"
+                                decoding="async"
                                 referrerPolicy="no-referrer"
                                 className="w-8 h-8 rounded-full object-cover border border-zinc-200 dark:border-zinc-700 shrink-0"
                               />
