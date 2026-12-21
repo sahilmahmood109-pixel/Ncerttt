@@ -568,9 +568,9 @@ export const AdminAddQuestionsView: React.FC<AdminAddQuestionsViewProps> = ({
 
   if (!isAdmin) {
     return (
-      <div className="max-w-xl mx-auto p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-center space-y-2">
+      <div className="max-w-xl mx-auto p-8 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-center space-y-2">
         <ShieldCheck className="w-8 h-8 text-zinc-400 mx-auto" />
-        <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+        <h2 className="text-base font-black text-zinc-900 dark:text-zinc-100">
           Administrator Access Required
         </h2>
         <p className="text-xs text-zinc-500 dark:text-zinc-400">
@@ -588,7 +588,7 @@ export const AdminAddQuestionsView: React.FC<AdminAddQuestionsViewProps> = ({
           <p className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
             Admin Studio · Live Question Publisher
           </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <h1 className="mt-1 text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50">
             Add Questions Directly
           </h1>
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
@@ -660,11 +660,11 @@ export const AdminAddQuestionsView: React.FC<AdminAddQuestionsViewProps> = ({
       {/* Main Two-Zone Studio */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Zone: Direct Question Composer OR Bulk Paste & Import */}
-        <div className="lg:col-span-7 p-5 sm:p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] space-y-5">
+        <div className="lg:col-span-7 p-5 sm:p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] space-y-5">
           {/* Top Mode Switcher: Single vs Bulk Paste / Import */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-zinc-100 dark:border-zinc-800/80">
             <div>
-              <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-base font-black text-zinc-900 dark:text-zinc-100">
                 {composerMode === 'bulk'
                   ? 'Bulk Paste & JSON / CSV Import'
                   : editingId
@@ -1079,7 +1079,7 @@ export const AdminAddQuestionsView: React.FC<AdminAddQuestionsViewProps> = ({
                   type="button"
                   onClick={() => resetComposerFields(true)}
                   disabled={saving}
-                  className="px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-3.5 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-900 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#1E202B] active:translate-y-[1px] active:border-b-2 transition-all inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Clear Form</span>
@@ -1088,7 +1088,7 @@ export const AdminAddQuestionsView: React.FC<AdminAddQuestionsViewProps> = ({
                 <button
                   type="submit"
                   disabled={saving || !isVerifiedAdmin}
-                  className="px-4 py-2 text-xs sm:text-sm font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 text-xs sm:text-sm font-extrabold rounded-xl bg-emerald-500 hover:bg-emerald-400 border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 text-white active:translate-y-[2px] active:border-b-2 transition-all inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer disabled:opacity-50"
                 >
                   {saving ? (
                     <Loader2 className="w-4 h-4 animate-spin" />

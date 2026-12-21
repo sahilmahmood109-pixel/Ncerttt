@@ -256,12 +256,12 @@ export const LineWiseReader: React.FC<LineWiseReaderProps> = ({
           Page {pageIndex + 1} of {totalPages} · NCERT Page {page.ncertPage}
         </p>
 
-        <h2 className="text-[22px] sm:text-[28px] font-display font-bold tracking-tight text-[#191815] dark:text-zinc-50 leading-tight">
+        <h2 className="text-[22px] sm:text-[28px] font-black tracking-tight text-[#191815] dark:text-zinc-50 leading-tight">
           {pageHeadingTitle}
         </h2>
 
         <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
-          <span className="text-xs font-medium text-[#5C5952] dark:text-zinc-400 tabular-nums">
+          <span className="text-xs font-bold text-[#5C5952] dark:text-zinc-400 tabular-nums">
             {pageQuestionCount} {pageQuestionCount === 1 ? 'question' : 'questions'}
           </span>
           <span className="text-[#D4D0C7] dark:text-zinc-700" aria-hidden="true">
@@ -270,10 +270,10 @@ export const LineWiseReader: React.FC<LineWiseReaderProps> = ({
           <button
             type="button"
             onClick={onListenPage}
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border-2 border-b-[3px] text-xs font-extrabold active:translate-y-[1px] transition-all cursor-pointer whitespace-nowrap ${
               audioTutorOn
-                ? 'bg-[#4338CA] border-[#4338CA] text-white'
-                : 'bg-[#EEF2FF] hover:bg-[#E0E7FF] border-[#C7D2FE] text-[#3730A3] dark:bg-indigo-950/50 dark:border-indigo-700/70 dark:text-indigo-200'
+                ? 'bg-indigo-500 border-indigo-600 border-b-indigo-700 text-white'
+                : 'bg-indigo-50 hover:bg-indigo-100 border-indigo-200 border-b-indigo-300 text-indigo-700 dark:bg-indigo-950/50 dark:border-indigo-700/70 dark:text-indigo-200'
             }`}
           >
             <PlayCircle className="w-3.5 h-3.5 shrink-0" />
@@ -373,12 +373,12 @@ export const LineWiseReader: React.FC<LineWiseReaderProps> = ({
                             ? 'Tap to hide answer'
                             : 'Tap to reveal NCERT answer'
                         }
-                        className={`inline align-baseline mx-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309] dark:focus-visible:ring-amber-400 ${
+                        className={`inline align-baseline mx-0.5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
                           editMode
-                            ? 'px-2 py-0.5 rounded-lg border border-dashed border-[#D97706] bg-[#FEF3C7]/75 dark:bg-amber-950/45 text-[#191815] dark:text-amber-100 hover:bg-[#FDE68A]/80 font-sans text-[14px]'
+                            ? 'px-2 py-0.5 rounded-xl border-2 border-dashed border-amber-500 bg-amber-50 dark:bg-amber-950/45 text-[#191815] dark:text-amber-100 hover:bg-amber-100 font-sans text-[14px]'
                             : isRevealed
-                            ? 'px-2 py-0.5 rounded-lg border border-[#86EFAC] dark:border-emerald-700/70 bg-[#DCFCE7]/90 dark:bg-emerald-950/45 text-[#14532D] dark:text-emerald-200 font-serif font-semibold hover:bg-[#BBF7D0]/85'
-                            : 'px-2 py-[3px] rounded-lg border border-[#F3C969] dark:border-amber-700/75 bg-[#FEF3C7] dark:bg-amber-950/55 text-[#854D0E] dark:text-amber-200 hover:bg-[#FDE68A] hover:border-[#EAB308] dark:hover:bg-amber-900/60 font-sans text-[13.5px] sm:text-[14px] font-medium leading-snug'
+                            ? 'px-2 py-0.5 rounded-xl border-2 border-b-[3px] border-emerald-400 dark:border-emerald-700/70 border-b-emerald-500 dark:border-b-emerald-800 bg-emerald-100 dark:bg-emerald-950/45 text-emerald-900 dark:text-emerald-200 font-serif font-bold hover:bg-emerald-200/80'
+                            : 'px-2 py-[3px] rounded-xl border-2 border-b-[3px] border-amber-300 dark:border-amber-700/75 border-b-amber-400 dark:border-b-amber-800 bg-amber-100/90 dark:bg-amber-950/55 text-amber-900 dark:text-amber-200 hover:bg-amber-200/90 dark:hover:bg-amber-900/60 font-sans text-[13.5px] sm:text-[14px] font-bold leading-snug'
                         }`}
                       >
                         {editMode ? (

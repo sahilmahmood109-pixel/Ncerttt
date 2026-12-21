@@ -351,34 +351,34 @@ export const ZoologyDnaIllustration: React.FC<IllustrationProps> = ({
   className = 'w-12 h-12',
 }) => (
   <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-    <circle cx="32" cy="32" r="22" fill="#818CF8" fillOpacity="0.14" />
+    <circle cx="32" cy="32" r="22" fill="#FB7185" fillOpacity="0.16" />
     {/* Base pair rungs */}
     <path
       d="M23 19h18M25 25h14M25 39h14M23 45h18"
-      stroke="#10B981"
+      stroke="#F59E0B"
       strokeWidth="2.4"
       strokeLinecap="round"
     />
     {/* Left-to-right helix strand */}
     <path
       d="M21 12c0 12 22 10 22 20s-22 10-22 20"
-      stroke="#4F46E5"
+      stroke="#E11D48"
       strokeWidth="3.2"
       strokeLinecap="round"
     />
     {/* Right-to-left helix strand */}
     <path
       d="M43 12c0 12-22 10-22 20s22 10 22 20"
-      stroke="#6366F1"
+      stroke="#FB7185"
       strokeWidth="3.2"
       strokeLinecap="round"
-      strokeOpacity="0.75"
+      strokeOpacity="0.88"
     />
     {/* End nodes */}
-    <circle cx="21" cy="12" r="3" fill="#4F46E5" />
-    <circle cx="43" cy="12" r="3" fill="#10B981" />
-    <circle cx="21" cy="52" r="3" fill="#10B981" />
-    <circle cx="43" cy="52" r="3" fill="#4F46E5" />
+    <circle cx="21" cy="12" r="3" fill="#E11D48" />
+    <circle cx="43" cy="12" r="3" fill="#F59E0B" />
+    <circle cx="21" cy="52" r="3" fill="#F59E0B" />
+    <circle cx="43" cy="52" r="3" fill="#E11D48" />
   </svg>
 );
 

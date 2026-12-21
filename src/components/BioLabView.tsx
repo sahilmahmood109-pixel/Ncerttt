@@ -1267,14 +1267,14 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ onNotify }) => {
     <>
       <div className="max-w-5xl mx-auto pb-20 space-y-5">
         {/* Duolingo-Style Compact Header */}
-        <section className="rounded-3xl border-2 border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-4 sm:p-5 space-y-4">
+        <section className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-4 sm:p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-11 h-11 rounded-2xl bg-emerald-500 border-b-4 border-emerald-700 flex items-center justify-center text-white shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-500 border-2 border-emerald-400 border-b-4 border-b-emerald-700 flex items-center justify-center text-white shrink-0">
                 <Microscope className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-none truncate">
+                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 leading-none truncate">
                   Bio Lab
                 </h1>
                 <p className="mt-1 text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums">
@@ -1338,11 +1338,13 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ onNotify }) => {
                 {stats.pct}%
               </span>
             </div>
-            <div className="h-3 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden p-0.5">
+            <div className="h-3.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden p-0.5">
               <div
-                className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+                className="relative h-full rounded-full bg-emerald-500 transition-all duration-300 overflow-hidden"
                 style={{ width: `${stats.pct}%` }}
-              />
+              >
+                <div className="h-1 w-full rounded-full bg-white/30 mt-0.5" />
+              </div>
             </div>
           </div>
         </section>
@@ -1464,7 +1466,7 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ onNotify }) => {
         )}
 
         {/* Controls & Filters */}
-        <section className="rounded-3xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-3.5 sm:p-4 space-y-3">
+        <section className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-3.5 sm:p-4 space-y-3">
           {/* Row 1: Class, Visual Kind, Chapter Dropdown, View Mode */}
           <div className="flex flex-wrap items-center gap-2">
             {/* Class Toggle */}
@@ -1681,8 +1683,8 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ onNotify }) => {
 
         {/* Empty State */}
         {filteredVisuals.length === 0 ? (
-          <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111218] p-10 text-center space-y-3">
-            <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-10 text-center space-y-3.5">
+            <p className="text-sm font-black text-zinc-900 dark:text-zinc-100">
               No NCERT diagrams match the current filters.
             </p>
             <button
@@ -1694,7 +1696,7 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ onNotify }) => {
                 setStatusFilter('all');
                 setSearchQuery('');
               }}
-              className="h-9 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+              className="h-10 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 border-2 border-emerald-600 border-b-4 border-b-emerald-700 active:translate-y-0.5 active:border-b-2 text-white text-xs font-extrabold transition-all cursor-pointer"
             >
               Clear All Filters
             </button>
@@ -1724,7 +1726,7 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ onNotify }) => {
                     setEditMaskVisualId(null);
                     setFocusIndex((i) => Math.max(0, i - 1));
                   }}
-                  className="h-9 px-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="h-9 px-3.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-xs font-extrabold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1.5 active:translate-y-[1px] transition-all cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Prev</span>
@@ -1736,7 +1738,7 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ onNotify }) => {
                     setEditMaskVisualId(null);
                     setFocusIndex((i) => Math.min(filteredVisuals.length - 1, i + 1));
                   }}
-                  className="h-9 px-3.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="h-9 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 border-2 border-emerald-600 border-b-[3px] border-b-emerald-700 text-white text-xs font-extrabold disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1.5 active:translate-y-[1px] transition-all cursor-pointer"
                 >
                   <span>Next</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1804,12 +1806,12 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ onNotify }) => {
                     setListPage((p) => Math.max(0, p - 1));
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="h-10 px-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111218] text-xs font-medium text-zinc-700 dark:text-zinc-200 disabled:opacity-40 inline-flex items-center gap-1.5 cursor-pointer"
+                  className="h-10 px-4 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-xs font-extrabold text-zinc-700 dark:text-zinc-200 disabled:opacity-40 inline-flex items-center gap-1.5 active:translate-y-[1px] transition-all cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Prev Page</span>
                 </button>
-                <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
+                <span className="font-mono text-xs font-extrabold text-zinc-500 dark:text-zinc-400 tabular-nums">
                   {listPage + 1} / {totalListPages}
                 </span>
                 <button
@@ -1819,7 +1821,7 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ onNotify }) => {
                     setListPage((p) => Math.min(totalListPages - 1, p + 1));
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="h-10 px-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111218] text-xs font-medium text-zinc-700 dark:text-zinc-200 disabled:opacity-40 inline-flex items-center gap-1.5 cursor-pointer"
+                  className="h-10 px-4 rounded-xl border-2 border-b-[3px] border-emerald-600 border-b-emerald-700 bg-emerald-500 text-xs font-extrabold text-white disabled:opacity-40 inline-flex items-center gap-1.5 active:translate-y-[1px] transition-all cursor-pointer"
                 >
                   <span>Next Page</span>
                   <ChevronRight className="w-4 h-4" />

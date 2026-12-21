@@ -995,26 +995,28 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.22, ease: MOTION_EASE }}
-          className="p-8 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-center space-y-5"
+          className="p-8 rounded-3xl border-2 border-b-[5px] border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#14161D] text-center space-y-5"
         >
           <div className="space-y-1.5">
-            <p className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
+            <p className="text-xs font-extrabold font-mono text-emerald-600 dark:text-emerald-400">
               {sessionTitle}
             </p>
-            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+            <h2 className="text-xl font-black text-zinc-900 dark:text-zinc-50">
               Calculating NEET Score (+4 / -1)...
             </h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
               Checking your responses against verified NCERT keys
             </p>
           </div>
-          <div className="h-2 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+          <div className="h-3.5 w-full rounded-full bg-zinc-200/90 dark:bg-zinc-800 overflow-hidden">
             <motion.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
-              className="h-full w-full origin-left bg-emerald-500 dark:bg-emerald-400 rounded-full"
-            />
+              className="relative h-full w-full origin-left bg-emerald-500 dark:bg-emerald-400 rounded-full"
+            >
+              <span className="absolute inset-x-2 top-0.5 h-1 rounded-full bg-white/35" />
+            </motion.div>
           </div>
         </motion.div>
       </div>
@@ -1073,7 +1075,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
           <button
             type="button"
             onClick={onExit}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-indigo-500/40 hover:text-[#1E1B5E] dark:hover:text-indigo-200 transition-colors shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl border-2 border-b-[3px] border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-white dark:bg-[#161820] text-xs font-extrabold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1F222D] active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Back to Overview</span>
@@ -1101,7 +1103,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
               setCurrentIndex(0);
               questionStartMsRef.current = Date.now();
             }}
-            className="px-4 py-2 text-xs font-semibold rounded-full bg-[#1E1B5E] hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white transition-colors inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
+            className="px-4 py-2 text-xs font-black uppercase tracking-wide rounded-2xl border-2 border-b-[4px] border-indigo-500 border-b-indigo-700 bg-indigo-500 hover:bg-indigo-400 text-white active:translate-y-[2px] active:border-b-2 transition-all inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Retake Test</span>
@@ -1113,7 +1115,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
           initial={{ opacity: 0, y: 12, scale: 0.99 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.22, ease: MOTION_EASE }}
-          className="relative overflow-hidden p-5 sm:p-7 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_4px_24px_rgba(30,27,94,0.05)]"
+          className="relative overflow-hidden p-5 sm:p-7 rounded-3xl border-2 border-b-[5px] border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#14161D]"
         >
           <ConfettiBurst active={highAccuracyMilestone} count={26} />
           <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-5">
@@ -1192,28 +1194,28 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-zinc-100 dark:border-zinc-800/80">
-            <div className="p-3.5 rounded-2xl bg-[#F4F5FF] dark:bg-indigo-950/25 border border-indigo-200/60 dark:border-indigo-500/20">
-              <p className="text-xs font-medium text-indigo-700/80 dark:text-indigo-300/80">Accuracy</p>
-              <p className="mt-1 text-xl font-semibold font-mono tabular-nums text-[#1E1B5E] dark:text-indigo-200">
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t-2 border-zinc-100 dark:border-zinc-800/80">
+            <div className="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border-2 border-b-[4px] border-indigo-200 border-b-indigo-300 dark:border-indigo-500/40 dark:border-b-indigo-700/60">
+              <p className="text-xs font-extrabold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">Accuracy</p>
+              <p className="mt-1 text-xl font-black font-mono tabular-nums text-indigo-900 dark:text-indigo-100">
                 <AnimatedNumber value={accuracy} duration={560} suffix="%" />
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#ECFDF5] dark:bg-emerald-950/25 border border-emerald-200/60 dark:border-emerald-500/20">
-              <p className="text-xs font-medium text-emerald-700/80 dark:text-emerald-300/80">Correct (+4)</p>
-              <p className="mt-1 text-xl font-semibold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+            <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border-2 border-b-[4px] border-emerald-200 border-b-emerald-300 dark:border-emerald-500/40 dark:border-b-emerald-700/60">
+              <p className="text-xs font-extrabold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">Correct (+4)</p>
+              <p className="mt-1 text-xl font-black font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
                 <AnimatedNumber value={correct} duration={560} />
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#FFF1F3] dark:bg-rose-950/25 border border-rose-200/60 dark:border-rose-500/20">
-              <p className="text-xs font-medium text-rose-700/80 dark:text-rose-300/80">Incorrect (-1)</p>
-              <p className="mt-1 text-xl font-semibold font-mono tabular-nums text-rose-600 dark:text-rose-400">
+            <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border-2 border-b-[4px] border-rose-200 border-b-rose-300 dark:border-rose-500/40 dark:border-b-rose-700/60">
+              <p className="text-xs font-extrabold uppercase tracking-wide text-rose-700 dark:text-rose-300">Incorrect (-1)</p>
+              <p className="mt-1 text-xl font-black font-mono tabular-nums text-rose-600 dark:text-rose-400">
                 <AnimatedNumber value={incorrect} duration={560} />
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl bg-[#F6F7FB] dark:bg-zinc-900/70 border border-zinc-200/70 dark:border-zinc-800">
-              <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Skipped (0)</p>
-              <p className="mt-1 text-xl font-semibold font-mono tabular-nums text-zinc-700 dark:text-zinc-300">
+            <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/70 border-2 border-b-[4px] border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900">
+              <p className="text-xs font-extrabold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Skipped (0)</p>
+              <p className="mt-1 text-xl font-black font-mono tabular-nums text-zinc-700 dark:text-zinc-200">
                 <AnimatedNumber value={unattempted} duration={560} />
               </p>
             </div>
@@ -1339,7 +1341,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
               return (
                 <div
                   key={q.id}
-                  className="p-5 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] space-y-3.5"
+                  className="p-5 rounded-3xl border-2 border-b-[5px] border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#14161D] space-y-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2.5">
                     <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono tabular-nums">
@@ -1548,11 +1550,11 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
   return (
     <div className="max-w-4xl mx-auto space-y-4 sm:space-y-5">
       {/* Top Floating Practice Control Bar */}
-      <div className="rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.04)] px-3.5 py-3 sm:px-5 sm:py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-3xl border-2 border-b-[4px] border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#14161D] px-3.5 py-3 sm:px-5 sm:py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <button
             onClick={onExit}
-            className="w-9 h-9 rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-[#F6F7FB] dark:bg-[#1A1C26] text-zinc-600 dark:text-zinc-300 hover:bg-[#EEF0FA] dark:hover:bg-indigo-500/15 hover:text-[#1E1B5E] dark:hover:text-indigo-200 transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+            className="w-10 h-10 rounded-2xl border-2 border-b-[3px] border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-zinc-50 dark:bg-[#1A1D27] text-zinc-700 dark:text-zinc-200 hover:bg-emerald-50 hover:border-emerald-300 dark:hover:bg-emerald-950/35 hover:text-emerald-700 active:translate-y-[1px] active:border-b-2 transition-all flex items-center justify-center shrink-0 cursor-pointer"
             title="Exit practice"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -1644,10 +1646,10 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
           <button
             type="button"
             onClick={() => setShowPalette((v) => !v)}
-            className={`h-8 px-3 text-xs font-semibold rounded-full border transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
+            className={`h-9 px-3.5 text-xs font-extrabold rounded-2xl border-2 border-b-[3px] active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
               showPalette
-                ? 'border-indigo-400/70 dark:border-indigo-500/50 bg-[#EEF0FF] dark:bg-indigo-500/20 text-[#1E1B5E] dark:text-indigo-200'
-                : 'border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#1A1C26] text-zinc-700 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-indigo-500/40'
+                ? 'border-indigo-400 border-b-indigo-500 dark:border-indigo-500/70 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-200'
+                : 'border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-white dark:bg-[#1A1D27] text-zinc-700 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-indigo-500/40'
             }`}
           >
             <PracticePaletteIcon className="w-3.5 h-3.5 shrink-0" />
@@ -1658,7 +1660,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
             <button
               type="button"
               onClick={() => handleSubmitTest(false)}
-              className="h-8 px-3.5 text-xs font-semibold rounded-full bg-[#1E1B5E] hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white transition-colors whitespace-nowrap shrink-0 shadow-xs cursor-pointer font-mono tabular-nums"
+              className="h-9 px-4 text-xs font-black rounded-2xl border-2 border-b-[3px] border-emerald-500 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 text-white active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap shrink-0 cursor-pointer font-mono tabular-nums"
             >
               Submit ({testAnsweredCount}/{baseQuestions.length})
             </button>
@@ -1668,10 +1670,10 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                 type="button"
                 onClick={handleSaveStudySession}
                 disabled={studySessionSaved}
-                className={`h-8 px-3.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
+                className={`h-9 px-4 text-xs font-black rounded-2xl border-2 border-b-[3px] transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
                   studySessionSaved
-                    ? 'border border-emerald-300/80 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 cursor-default'
-                    : 'bg-[#1E1B5E] hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white shadow-xs'
+                    ? 'border-emerald-300 border-b-emerald-400 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 cursor-default'
+                    : 'border-emerald-500 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 text-white active:translate-y-[1px] active:border-b-2'
                 }`}
               >
                 <Save className="w-3.5 h-3.5" />
@@ -1844,19 +1846,21 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
         </div>
       </div>
 
-      {/* Live Deck Position Progress Bar (vibrant subject-colored spring scaleX) */}
+      {/* Live Deck Position Progress Bar (chunky Duolingo glossy bar) */}
       {filteredQuestions.length > 0 && (
-        <div className="h-2 w-full rounded-full bg-[#E8EAF4] dark:bg-zinc-800/90 overflow-hidden">
+        <div className="h-3.5 w-full rounded-full bg-zinc-200/90 dark:bg-zinc-800/90 overflow-hidden">
           <motion.div
             initial={false}
             animate={{
               scaleX: Math.min(1, (safeIndex + 1) / filteredQuestions.length),
             }}
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-            className={`h-full w-full origin-left rounded-full ${
+            className={`relative h-full w-full origin-left rounded-full ${
               SUBJECT_ACCENTS[activeSubject].bar
             }`}
-          />
+          >
+            <span className="absolute inset-x-2 top-0.5 h-1 rounded-full bg-white/35" />
+          </motion.div>
         </div>
       )}
 
@@ -2049,7 +2053,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
               }
             }
           }}
-          className="rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_4px_24px_rgba(30,27,94,0.05)] p-5 sm:p-7 space-y-6 overflow-hidden"
+          className="rounded-3xl border-2 border-b-[5px] border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#14161D] p-5 sm:p-7 space-y-6 overflow-hidden"
         >
           <div
             key={currentQuestion.id}
@@ -2272,25 +2276,25 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                     (eliminatedByQ[currentQuestion.id] ?? []).includes(idx);
 
                   let optionStyle =
-                    'border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#191B24] hover:border-indigo-300/90 dark:hover:border-indigo-500/50 hover:bg-[#FAF9FF] dark:hover:bg-indigo-950/15 text-zinc-800 dark:text-zinc-100';
+                    'border-zinc-200 border-b-zinc-300 dark:border-zinc-700/90 dark:border-b-zinc-900 bg-white dark:bg-[#191C25] hover:border-sky-300 hover:bg-sky-50/50 dark:hover:border-sky-500/50 dark:hover:bg-sky-950/20 text-zinc-800 dark:text-zinc-100';
 
                   if (hasStudyAnswered) {
                     if (isCorrectOption) {
                       optionStyle =
-                        'border-emerald-400/80 dark:border-emerald-500/50 bg-[#EEFCF4] dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-100';
+                        'border-emerald-500 border-b-emerald-600 dark:border-emerald-400 dark:border-b-emerald-600 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-950 dark:text-emerald-100';
                     } else if (isSelected && !isCorrectOption) {
                       optionStyle =
-                        'border-rose-400/80 dark:border-rose-500/50 bg-[#FFF1F3] dark:bg-rose-950/30 text-rose-950 dark:text-rose-100';
+                        'border-rose-500 border-b-rose-600 dark:border-rose-400 dark:border-b-rose-600 bg-rose-50 dark:bg-rose-950/35 text-rose-950 dark:text-rose-100';
                     } else {
                       optionStyle =
-                        'border-zinc-200/60 dark:border-zinc-800/50 bg-zinc-50/40 dark:bg-transparent text-zinc-400 dark:text-zinc-500 opacity-75';
+                        'border-zinc-200/60 border-b-zinc-200/60 dark:border-zinc-800/50 dark:border-b-zinc-800/50 bg-zinc-50/40 dark:bg-transparent text-zinc-400 dark:text-zinc-500 opacity-75';
                     }
                   } else if (isSelected) {
                     optionStyle =
-                      'border-[#4F46E5] dark:border-indigo-400 bg-[#F4F5FF] dark:bg-indigo-500/15 text-[#1E1B5E] dark:text-indigo-100 shadow-2xs';
+                      'border-sky-500 border-b-sky-600 dark:border-sky-400 dark:border-b-sky-600 bg-sky-50 dark:bg-sky-950/35 text-sky-950 dark:text-sky-100';
                   } else if (isEliminated) {
                     optionStyle =
-                      'border-zinc-200/70 dark:border-zinc-800/60 bg-zinc-50/60 dark:bg-[#121215] text-zinc-400 dark:text-zinc-500 opacity-45';
+                      'border-zinc-200/70 border-b-zinc-200/70 dark:border-zinc-800/60 bg-zinc-50/60 dark:bg-[#121215] text-zinc-400 dark:text-zinc-500 opacity-45';
                   }
 
                   return (
@@ -2304,7 +2308,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                           toggleEliminateOption(currentQuestion.id, idx);
                         }}
                         disabled={hasStudyAnswered}
-                        className={`w-full text-left px-4 py-3.5 pr-11 rounded-2xl border transition-[transform,background-color,border-color,opacity] duration-150 ease-out flex items-start gap-3.5 ${optionStyle} ${
+                        className={`w-full text-left px-4 py-3.5 pr-11 rounded-2xl border-2 border-b-[4px] transition-[transform,background-color,border-color,opacity] duration-150 ease-out flex items-start gap-3.5 ${optionStyle} ${
                           hasStudyAnswered && isSelected && isCorrectOption
                             ? 'kyn-opt-pop animate-correct-glow'
                             : hasStudyAnswered && isSelected && !isCorrectOption
@@ -2313,7 +2317,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                         } ${
                           hasStudyAnswered
                             ? 'cursor-default'
-                            : 'cursor-pointer active:scale-[0.988] sm:hover:translate-x-0.5'
+                            : 'cursor-pointer active:translate-y-[2px] active:border-b-2'
                         }`}
                       >
                         <span
@@ -2404,10 +2408,10 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
               {config.mode === 'study' && studySelectedIndex !== undefined && (
                 <div className="kyn-panel-reveal">
                   <div
-                    className={`p-5 rounded-2xl border space-y-3.5 ${
+                    className={`p-5 rounded-3xl border-2 border-b-[4px] space-y-3.5 ${
                       studySelectedIndex === currentQuestion.correctIndex
-                        ? 'border-emerald-200/90 dark:border-emerald-500/30 bg-[#F0FDF7] dark:bg-emerald-950/20'
-                        : 'border-rose-200/90 dark:border-rose-500/30 bg-[#FFF4F6] dark:bg-rose-950/20'
+                        ? 'border-emerald-300 border-b-emerald-400 dark:border-emerald-500/50 dark:border-b-emerald-600 bg-emerald-50 dark:bg-emerald-950/25'
+                        : 'border-rose-300 border-b-rose-400 dark:border-rose-500/50 dark:border-b-rose-600 bg-rose-50 dark:bg-rose-950/25'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2525,18 +2529,18 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
           </div>
 
           {/* Bottom Navigation Bar — always mounted outside animated card so rapid Previous/Next taps never stall */}
-          <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-2.5 sm:gap-3">
+          <div className="pt-4 border-t-2 border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => navigateToIndex(safeIndex - 1)}
               disabled={safeIndex === 0}
-              className="group h-10 px-4 text-xs sm:text-sm font-semibold rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-[#F6F7FB] dark:bg-[#1B1D27] text-[#1E1B5E] dark:text-zinc-200 hover:bg-[#EEF0FA] dark:hover:bg-indigo-500/15 hover:border-indigo-300/80 disabled:opacity-40 disabled:cursor-not-allowed transition-[transform,background-color,border-color] duration-150 active:scale-[0.97] flex items-center gap-1.5 cursor-pointer"
+              className="group h-11 px-4 text-xs sm:text-sm font-extrabold rounded-2xl border-2 border-b-[4px] border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-white dark:bg-[#1A1D27] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#232632] disabled:opacity-40 disabled:cursor-not-allowed transition-all active:translate-y-[2px] active:border-b-2 flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4 transition-transform duration-150 group-hover:-translate-x-0.5" />
               <span>Previous</span>
             </button>
 
-            <span className="hidden md:inline text-[11px] font-mono text-zinc-400 dark:text-zinc-500">
+            <span className="hidden md:inline text-[11px] font-bold font-mono text-zinc-400 dark:text-zinc-500">
               Keys: {currentQuestion.section === 'liners' ? 'T / F' : '1–4'} · ← / → move · B save · M mistake
             </span>
 
@@ -2545,7 +2549,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSubmitTest(false)}
-                  className="sm:hidden h-10 px-3.5 text-xs font-semibold rounded-full border border-indigo-200 dark:border-indigo-500/35 bg-[#F4F5FF] dark:bg-indigo-950/30 text-[#1E1B5E] dark:text-indigo-200 cursor-pointer"
+                  className="sm:hidden h-11 px-3.5 text-xs font-extrabold rounded-2xl border-2 border-b-[3px] border-sky-300 border-b-sky-400 dark:border-sky-500/40 bg-sky-50 dark:bg-sky-950/30 text-sky-800 dark:text-sky-200 active:translate-y-[1px] active:border-b-2 cursor-pointer"
                 >
                   Submit ({testAnsweredCount}/{baseQuestions.length})
                 </button>
@@ -2555,7 +2559,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSubmitTest(false)}
-                  className="h-10 px-5 text-xs sm:text-sm font-semibold rounded-full bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white transition-[transform,background-color] duration-150 active:scale-[0.97] flex items-center gap-1.5 shadow-xs cursor-pointer"
+                  className="h-11 px-5 text-xs sm:text-sm font-black uppercase tracking-wide rounded-2xl border-2 border-b-[4px] border-emerald-500 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 text-white transition-all active:translate-y-[2px] active:border-b-2 flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>Finish &amp; Submit Test</span>
                   <ArrowRight className="w-4 h-4" />
@@ -2565,7 +2569,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                   type="button"
                   onClick={() => navigateToIndex(safeIndex + 1)}
                   disabled={safeIndex >= filteredQuestions.length - 1}
-                  className="group h-10 px-5 text-xs sm:text-sm font-semibold rounded-full bg-[#1E1B5E] hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-[transform,background-color] duration-150 active:scale-[0.97] flex items-center gap-1.5 shadow-xs cursor-pointer"
+                  className="group h-11 px-6 text-xs sm:text-sm font-black uppercase tracking-wide rounded-2xl border-2 border-b-[4px] border-emerald-500 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all active:translate-y-[2px] active:border-b-2 flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>Next</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />

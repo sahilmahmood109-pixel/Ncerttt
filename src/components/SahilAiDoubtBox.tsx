@@ -568,7 +568,7 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
               type="button"
               disabled={loading}
               onClick={() => void askSahilAi(qp.prompt, false)}
-              className="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-700/80 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-300 hover:border-emerald-500/50 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors whitespace-nowrap cursor-pointer disabled:opacity-50"
+              className="px-3 py-1.5 text-xs font-extrabold rounded-2xl border-2 border-b-[3px] border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-white dark:bg-[#161820] text-zinc-700 dark:text-zinc-200 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap cursor-pointer disabled:opacity-50"
             >
               {qp.label}
             </button>
@@ -586,7 +586,7 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-3.5 sm:p-4 space-y-3">
+            <div className="rounded-3xl border-2 border-b-[4px] border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#14161D] p-3.5 sm:p-4 space-y-3">
               {/* Conversation Messages */}
               {messages.length > 0 && (
                 <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
@@ -695,13 +695,13 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
                   maxLength={800}
                   disabled={loading}
                   placeholder="Ask Sahil AI your doubt (English or Hinglish)..."
-                  className="flex-1 px-3 py-2 text-xs sm:text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-[#18181C] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500/60 disabled:opacity-60"
+                  className="flex-1 px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-2xl border-2 border-b-[3px] border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-zinc-50 dark:bg-[#191C25] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-emerald-400 disabled:opacity-60"
                 />
                 {loading ? (
                   <button
                     type="button"
                     onClick={handleStopRequest}
-                    className="px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-3.5 py-2.5 rounded-2xl border-2 border-b-[3px] border-zinc-300 border-b-zinc-400 dark:border-zinc-700 dark:border-b-zinc-900 bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 active:translate-y-[1px] active:border-b-2 transition-all text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-600 dark:text-emerald-400" />
                     <span>Stop</span>
@@ -710,7 +710,7 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
                   <button
                     type="submit"
                     disabled={!input.trim()}
-                    className="px-3.5 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                    className="px-4 py-2.5 rounded-2xl border-2 border-b-[3px] border-emerald-500 border-b-emerald-700 bg-emerald-500 text-white hover:bg-emerald-400 active:translate-y-[1px] active:border-b-2 transition-all text-xs font-black uppercase tracking-wide inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Ask</span>

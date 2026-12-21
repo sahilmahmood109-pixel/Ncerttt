@@ -128,6 +128,9 @@ const PracticeSessionView = lazy(() =>
 const MockTestBuilderView = lazy(() =>
   import('./components/MockTestBuilderView').then((m) => ({ default: m.MockTestBuilderView })),
 );
+const MyTestsView = lazy(() =>
+  import('./components/MyTestsView').then((m) => ({ default: m.MyTestsView })),
+);
 const MistakeNotebookView = lazy(() =>
   import('./components/MistakeNotebookView').then((m) => ({ default: m.MistakeNotebookView })),
 );
@@ -214,6 +217,7 @@ import {
   VaultCenterButton,
   VaultRadialOverlay,
 } from './components/VaultRadialMenu';
+import { triggerHaptic } from './utils/haptics';
 import {
   ConfettiBurst,
   MOTION_EASE,
@@ -237,6 +241,7 @@ const VIEW_PATHS: Record<AppView, string> = {
   'study-path': '/study-path',
   pyq: '/pyq',
   builder: '/builder',
+  'my-tests': '/my-tests',
   linewise: '/linewise',
   'organic-lab': '/organic-lab',
   'bio-lab': '/bio-lab',
@@ -749,7 +754,10 @@ export default function App() {
       setMobileMenuOpen(false);
       setVaultMenuOpen(false);
       if (activeView !== view) {
-        navigate(VIEW_PATHS[view]);
+        triggerHaptic(10);
+        startTransition(() => {
+          navigate(VIEW_PATHS[view]);
+        });
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
     },
@@ -2068,6 +2076,7 @@ export default function App() {
   const navGroups = getNavGroups({
     isAdmin,
     totalPyqCount,
+    sessionsCount: progress.sessions.length,
     activeMistakeCount,
     unanalyzedMistakeCount,
     notedQuestionCount,
@@ -2141,6 +2150,8 @@ export default function App() {
       ? 'NEET PYQs (37 Years)'
       : activeView === 'builder'
       ? 'Mock Test Builder'
+      : activeView === 'my-tests'
+      ? 'My Tests'
       : activeView === 'mistakes'
       ? 'Mistake Notebook'
       : activeView === 'ai-notes'
@@ -2172,19 +2183,19 @@ export default function App() {
   const renderSidebarContent = (layoutPrefix: 'desktop' | 'mobile') => (
     <div className="flex flex-col h-full">
       {/* Brand Header */}
-      <div className="h-14 px-5 flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800/90 shrink-0">
+      <div className="h-16 px-4 flex items-center justify-between border-b-2 border-zinc-200/90 dark:border-zinc-800/90 shrink-0">
         <button
           onClick={() => navigateTo('dashboard')}
-          className="flex items-center gap-2.5 text-left cursor-pointer"
+          className="flex items-center gap-2.5 text-left cursor-pointer group"
         >
-          <span className="w-7 h-7 rounded-lg bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950 flex items-center justify-center text-xs font-mono font-semibold shrink-0">
+          <span className="w-9 h-9 rounded-2xl bg-emerald-500 border-2 border-emerald-600 border-b-[4px] border-b-emerald-700 text-white flex items-center justify-center text-xs font-black tracking-tight shrink-0 transition-transform group-active:translate-y-[2px]">
             KN
           </span>
           <div className="leading-tight">
-            <div className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+            <div className="text-[14.5px] font-black tracking-tight text-zinc-800 dark:text-zinc-50 whitespace-nowrap">
               Know Your NCERT
             </div>
-            <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+            <div className="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400">
               NEET PCB · {CATALOG_TOTAL_CHAPTERS} Ch.
             </div>
           </div>
@@ -2192,10 +2203,10 @@ export default function App() {
 
         <button
           onClick={() => setMobileMenuOpen(false)}
-          className="lg:hidden p-1.5 rounded-md text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+          className="lg:hidden p-1.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 active:translate-y-[1px] active:border-b-2 cursor-pointer"
           aria-label="Close navigation"
         >
-          <X className="w-4 h-4" />
+          <X className="w-4 h-4 stroke-[2.5]" />
         </button>
       </div>
 
@@ -2224,7 +2235,7 @@ export default function App() {
                     <motion.span
                       layoutId={`${layoutPrefix}-sidebar-active-bg`}
                       transition={{ type: 'spring', stiffness: 460, damping: 36 }}
-                      className="absolute inset-0 rounded-xl border-2 border-emerald-300/80 dark:border-emerald-700/70 bg-emerald-50 dark:bg-emerald-950/40"
+                      className="absolute inset-0 rounded-2xl border-2 border-b-[3px] border-emerald-400/90 dark:border-emerald-600/80 border-b-emerald-500 dark:border-b-emerald-800 bg-emerald-50 dark:bg-emerald-950/45"
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-2.5">
@@ -2233,10 +2244,10 @@ export default function App() {
                   </span>
                   {item.count !== undefined && (
                     <span
-                      className={`relative z-10 text-xs font-mono font-bold tabular-nums ${
+                      className={`relative z-10 text-xs font-mono font-extrabold tabular-nums ${
                         isActive
-                          ? 'text-emerald-600 dark:text-emerald-400'
-                          : 'text-zinc-500 dark:text-zinc-400'
+                          ? 'text-emerald-700 dark:text-emerald-300'
+                          : 'text-zinc-400 dark:text-zinc-500'
                       }`}
                     >
                       {item.count}
@@ -2253,17 +2264,17 @@ export default function App() {
       <div className="p-4 border-t-2 border-zinc-200 dark:border-zinc-800/90 space-y-3.5 shrink-0">
         {/* Account & Cross-Device Sync Block */}
         {authUser ? (
-          <div className="p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#151519] space-y-2">
+          <div className="p-3 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-[#15161F] space-y-2">
             <div className="flex items-center gap-2.5 min-w-0">
               {authUser.photoURL ? (
                 <img
                   src={authUser.photoURL}
                   alt={authUser.displayName ?? 'Profile'}
                   referrerPolicy="no-referrer"
-                  className="w-7 h-7 rounded-full border border-zinc-200 dark:border-zinc-700 object-cover shrink-0"
+                  className="w-8 h-8 rounded-full border-2 border-emerald-300 dark:border-emerald-700 object-cover shrink-0"
                 />
               ) : (
-                <span className="w-7 h-7 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 text-[11px] font-mono font-medium flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-full bg-emerald-500 border-b-2 border-emerald-700 text-white text-[11px] font-black flex items-center justify-center shrink-0">
                   {userInitials}
                 </span>
               )}
@@ -2367,16 +2378,16 @@ export default function App() {
                 setShowAuthModal(true);
               }}
               disabled={authBusy || !authReady}
-              className="w-full px-3 py-2 rounded-xl border-2 border-b-4 border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#151519] hover:bg-zinc-50 dark:hover:bg-[#1B1B20] active:translate-y-0.5 active:border-b-2 text-xs font-extrabold text-zinc-800 dark:text-zinc-100 transition-all flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-50"
+              className="w-full px-3 py-2.5 rounded-2xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 text-xs font-black uppercase tracking-wide text-white transition-all flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-50"
             >
               {authBusy ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
               ) : (
-                <LogIn className="w-3.5 h-3.5" />
+                <LogIn className="w-3.5 h-3.5 stroke-[2.5]" />
               )}
               <span>Sign in / Sync</span>
             </button>
-            <p className="text-[11px] text-center text-zinc-500 dark:text-zinc-400">
+            <p className="text-[11px] font-bold text-center text-zinc-400 dark:text-zinc-500">
               Sync progress across devices
             </p>
           </div>
@@ -2390,22 +2401,27 @@ export default function App() {
         />
 
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
-            <span>Syllabus Progress</span>
-            <span>
+          <div className="flex items-center justify-between text-[11px] font-extrabold tabular-nums text-zinc-500 dark:text-zinc-400">
+            <span className="uppercase tracking-wider">Syllabus Progress</span>
+            <span className="text-emerald-600 dark:text-emerald-400">
               {totalAttempted}/{totalQuestionsCount}
             </span>
           </div>
-          <div className="h-2.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+          <div className="h-3 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 p-0.5 overflow-hidden">
             <div
-              className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+              className="relative h-full rounded-full bg-emerald-500 transition-all duration-300 overflow-hidden"
               style={{
                 width: `${Math.min(
                   100,
                   (totalAttempted / totalQuestionsCount) * 100
                 )}%`,
               }}
-            />
+            >
+              <span
+                aria-hidden="true"
+                className="absolute top-[1.5px] left-1 right-1 h-[2.5px] rounded-full bg-white/40"
+              />
+            </div>
           </div>
         </div>
 
@@ -2466,7 +2482,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#F6F7FB] dark:bg-[#0B0C11] text-zinc-900 dark:text-zinc-100 flex">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:flex lg:flex-col w-60 fixed inset-y-0 left-0 border-r-2 border-zinc-200/90 dark:border-zinc-800/90 bg-white dark:bg-[#111218] z-30">
+        <aside className="kyn-app-chrome hidden lg:flex lg:flex-col w-60 fixed inset-y-0 left-0 border-r-2 border-zinc-200/90 dark:border-zinc-800/90 bg-white dark:bg-[#111218] z-30">
           {renderSidebarContent('desktop')}
         </aside>
 
@@ -2496,26 +2512,26 @@ export default function App() {
         </AnimatePresence>
 
         {/* Main Content Shell */}
-        <div className="flex-1 lg:pl-60 flex flex-col min-w-0">
+        <div className="kyn-app-shell flex-1 lg:pl-60 flex flex-col min-w-0">
           {/* Top Utility Header */}
-          <header className="sticky top-0 z-20 h-[calc(3.5rem+env(safe-area-inset-top,0px))] pt-safe px-4 sm:px-8 border-b-2 border-zinc-200/90 dark:border-zinc-800/90 bg-[#F6F7FB]/98 dark:bg-[#0B0C11]/98 lg:bg-[#F6F7FB]/90 lg:dark:bg-[#0B0C11]/90 lg:backdrop-blur-md flex items-center justify-between gap-3">
+          <header className="kyn-app-chrome sticky top-0 z-20 h-[calc(3.75rem+env(safe-area-inset-top,0px))] pt-safe px-4 sm:px-8 border-b-2 border-zinc-200/90 dark:border-zinc-800/90 bg-[#F6F7FB]/98 dark:bg-[#0B0C11]/98 lg:bg-[#F6F7FB]/92 lg:dark:bg-[#0B0C11]/92 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <button
                 onClick={() => setMobileMenuOpen(true)}
-                className="lg:hidden p-2 -ml-2 rounded-xl text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="lg:hidden p-2 -ml-1.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#15161F] text-zinc-700 dark:text-zinc-200 hover:border-emerald-400 active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
                 aria-label="Open menu"
               >
-                <Menu className="w-5 h-5" />
+                <Menu className="w-5 h-5 stroke-[2.4]" />
               </button>
-              <span className="text-sm font-extrabold text-zinc-900 dark:text-zinc-100 truncate">
+              <span className="text-[15px] font-black tracking-tight text-zinc-800 dark:text-zinc-50 truncate">
                 {topBarTitle}
               </span>
               <span
                 title="Days remaining to NEET UG"
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border-2 border-emerald-300/70 dark:border-emerald-700/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-xl text-[11.5px] font-extrabold border-2 border-b-[3px] border-emerald-300 dark:border-emerald-700/80 border-b-emerald-400 dark:border-b-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 whitespace-nowrap shrink-0"
               >
-                <span className="font-mono font-extrabold tabular-nums">{neetDaysLeft}d</span>
-                <span className="font-sans opacity-85">to NEET</span>
+                <span className="font-mono font-black tabular-nums">{neetDaysLeft}d</span>
+                <span className="font-sans opacity-90">to NEET</span>
               </span>
             </div>
 
@@ -2524,11 +2540,11 @@ export default function App() {
                 type="button"
                 onClick={() => setShowGlobalSearch(true)}
                 aria-label="Search NCERT"
-                className="h-9 px-2.5 sm:px-3 text-xs font-bold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#131316] text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-600 active:translate-y-0.5 active:border-b-2 transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-9 px-2.5 sm:px-3 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#15161F] text-zinc-600 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-emerald-300 hover:border-emerald-400 dark:hover:border-emerald-500 active:translate-y-[1px] active:border-b-2 transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <Search className="w-3.5 h-3.5 shrink-0" />
+                <Search className="w-3.5 h-3.5 stroke-[2.5] shrink-0" />
                 <span className="hidden sm:inline font-sans">Search</span>
-                <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono tabular-nums rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400">
+                <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-extrabold tabular-nums rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400">
                   ⌘K
                 </kbd>
               </button>
@@ -2536,7 +2552,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleToggleTheme}
-                className="h-9 w-9 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#131316] text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-600 active:translate-y-0.5 active:border-b-2 transition-all flex items-center justify-center shrink-0 cursor-pointer"
+                className="h-9 w-9 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#15161F] text-zinc-600 dark:text-zinc-300 hover:text-amber-600 dark:hover:text-amber-300 hover:border-amber-300 dark:hover:border-amber-600 active:translate-y-[1px] active:border-b-2 transition-all flex items-center justify-center shrink-0 cursor-pointer"
                 aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
                 title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               >
@@ -2547,7 +2563,7 @@ export default function App() {
                   transition={{ duration: 0.24, ease: MOTION_EASE }}
                   className="inline-flex items-center justify-center"
                 >
-                  {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                  {theme === 'dark' ? <Sun className="w-4 h-4 stroke-[2.4]" /> : <Moon className="w-4 h-4 stroke-[2.4]" />}
                 </motion.span>
               </button>
             </div>
@@ -2584,19 +2600,31 @@ export default function App() {
 
           {/* Main Workspace Container */}
           <main
-            className={`flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-7 ${
+            className={`kyn-app-main flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-7 ${
               activeView === 'practice'
                 ? 'pb-[calc(2rem+env(safe-area-inset-bottom,0px))]'
                 : 'pb-[calc(6rem+env(safe-area-inset-bottom,0px))] lg:pb-8'
             }`}
           >
-            <motion.div
-              key={activeView}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.12, ease: MOTION_EASE }}
-            >
-              <Suspense fallback={<ViewLoadingSkeleton />}>
+            <div key={activeView} className="kyn-tab-enter">
+              <Suspense
+                fallback={
+                  <ViewLoadingSkeleton
+                    variant={
+                      VAULT_MENU_VIEW_IDS.has(activeView)
+                        ? 'vault'
+                        : activeView === 'notes' ||
+                          activeView === 'chapters' ||
+                          activeView === 'pyq' ||
+                          activeView === 'my-notes' ||
+                          activeView === 'bookmarks' ||
+                          activeView === 'mistakes'
+                        ? 'notes'
+                        : 'default'
+                    }
+                  />
+                }
+              >
               {legacyViewRedirect ? (
                 <Navigate to={legacyViewRedirect} replace />
               ) : (
@@ -2810,6 +2838,19 @@ export default function App() {
                         <MockTestBuilderView
                           progress={progress}
                           onStartCustomMock={startCustomMock}
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/my-tests"
+                    element={
+                      <ViewErrorBoundary viewName="My Tests" resetKey={location.pathname}>
+                        <MyTestsView
+                          progress={progress}
+                          onStartChapter={startChapterPractice}
+                          onOpenMockBuilder={() => navigateTo('builder')}
+                          onOpenChapters={() => navigateTo('chapters')}
                         />
                       </ViewErrorBoundary>
                     }
@@ -3049,12 +3090,12 @@ export default function App() {
                 </Routes>
               )}
               </Suspense>
-            </motion.div>
+            </div>
           </main>
 
           {/* Website Footer */}
           <footer
-            className={`w-full max-w-6xl mx-auto px-4 sm:px-8 py-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400 ${
+            className={`kyn-app-chrome w-full max-w-6xl mx-auto px-4 sm:px-8 py-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400 ${
               activeView === 'practice'
                 ? ''
                 : 'mb-[calc(4rem+env(safe-area-inset-bottom,0px))] lg:mb-0'
@@ -3084,7 +3125,7 @@ export default function App() {
         {activeView !== 'practice' && (
           <nav
             aria-label="Mobile navigation"
-            className="lg:hidden fixed bottom-0 inset-x-0 z-50 border-t-2 border-zinc-200/90 dark:border-zinc-800/90 bg-white dark:bg-[#111218] pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.04)]"
+            className="kyn-app-chrome lg:hidden fixed bottom-0 inset-x-0 z-50 border-t-2 border-zinc-200/90 dark:border-zinc-800/90 bg-white dark:bg-[#111218] pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.04)]"
           >
             <div className="flex items-center justify-between h-16 px-2 gap-1 max-w-xl mx-auto">
               {mobileBottomTabs.slice(0, 2).map((tab) => {
@@ -3094,10 +3135,10 @@ export default function App() {
                     key={tab.id}
                     type="button"
                     onClick={() => navigateTo(tab.id)}
-                    className={`relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl border-2 text-[11px] leading-[1.2] tracking-normal transition-colors cursor-pointer ${
+                    className={`relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl border-2 text-[11px] leading-[1.2] tracking-normal transition-all active:translate-y-[1px] cursor-pointer ${
                       isActive
-                        ? 'border-emerald-300/80 dark:border-emerald-700/70 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-extrabold'
-                        : 'border-transparent text-zinc-500 dark:text-zinc-400 font-bold hover:text-zinc-900 dark:hover:text-zinc-200'
+                        ? 'border-emerald-400 dark:border-emerald-600 border-b-[3px] border-b-emerald-500 dark:border-b-emerald-800 bg-emerald-50 dark:bg-emerald-950/55 text-emerald-700 dark:text-emerald-300 font-black'
+                        : 'border-transparent text-zinc-500 dark:text-zinc-400 font-extrabold hover:text-zinc-900 dark:hover:text-zinc-200'
                     }`}
                   >
                     {tab.icon}
@@ -3117,10 +3158,10 @@ export default function App() {
                     key={tab.id}
                     type="button"
                     onClick={() => navigateTo(tab.id)}
-                    className={`relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl border-2 text-[11px] leading-[1.2] tracking-normal transition-colors cursor-pointer ${
+                    className={`relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl border-2 text-[11px] leading-[1.2] tracking-normal transition-all active:translate-y-[1px] cursor-pointer ${
                       isActive
-                        ? 'border-emerald-300/80 dark:border-emerald-700/70 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-extrabold'
-                        : 'border-transparent text-zinc-500 dark:text-zinc-400 font-bold hover:text-zinc-900 dark:hover:text-zinc-200'
+                        ? 'border-emerald-400 dark:border-emerald-600 border-b-[3px] border-b-emerald-500 dark:border-b-emerald-800 bg-emerald-50 dark:bg-emerald-950/55 text-emerald-700 dark:text-emerald-300 font-black'
+                        : 'border-transparent text-zinc-500 dark:text-zinc-400 font-extrabold hover:text-zinc-900 dark:hover:text-zinc-200'
                     }`}
                   >
                     {tab.icon}
@@ -3177,16 +3218,16 @@ export default function App() {
               transition={{ duration: 0.24, ease: MOTION_EASE }}
               className="fixed top-16 left-1/2 -translate-x-1/2 z-40 pointer-events-auto"
             >
-              <div className="relative px-4 py-2.5 rounded-xl border border-emerald-500/40 bg-white/95 dark:bg-[#141716]/95 backdrop-blur-md shadow-xl flex items-center gap-3 overflow-visible">
+              <div className="relative px-4 py-3 rounded-2xl border-2 border-b-[4px] border-emerald-400 border-b-emerald-600 bg-white dark:bg-[#141716] shadow-xl flex items-center gap-3 overflow-visible">
                 <ConfettiBurst active count={18} />
-                <div className="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                  <Target className="w-4 h-4" />
+                <div className="w-8 h-8 rounded-xl bg-emerald-500 border-b-2 border-emerald-700 text-white flex items-center justify-center shrink-0">
+                  <Target className="w-4 h-4 stroke-[2.5]" />
                 </div>
                 <div className="pr-1">
-                  <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-50 whitespace-nowrap">
+                  <p className="text-xs font-black text-zinc-800 dark:text-zinc-50 whitespace-nowrap">
                     Daily Goal Hit!
                   </p>
-                  <p className="text-[11px] font-mono tabular-nums text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                  <p className="text-[11px] font-extrabold tabular-nums text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
                     {dailyGoalBanner.goal} NCERT Qs completed today
                   </p>
                 </div>
@@ -3194,9 +3235,9 @@ export default function App() {
                   type="button"
                   onClick={() => setDailyGoalBanner(null)}
                   aria-label="Dismiss goal celebration"
-                  className="p-1 rounded-md text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer shrink-0"
+                  className="p-1 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer shrink-0"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-3.5 h-3.5 stroke-[2.5]" />
                 </button>
               </div>
             </motion.div>
@@ -3212,14 +3253,14 @@ export default function App() {
               animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
               exit={{ opacity: 0, x: 16, scale: 0.98 }}
               transition={{ duration: 0.2, ease: MOTION_EASE }}
-              className={`fixed right-5 z-50 px-4 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#19191D] text-xs font-medium text-zinc-900 dark:text-zinc-100 shadow-lg overflow-hidden ${
+              className={`fixed right-5 z-50 px-4 py-2.5 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#191B24] text-xs font-extrabold text-zinc-800 dark:text-zinc-100 shadow-lg overflow-hidden ${
                 activeView === 'practice'
                   ? 'bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))]'
                   : 'bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] lg:bottom-5'
               }`}
             >
               <span>{toastMessage}</span>
-              <span className="animate-toast-drain absolute left-0 right-0 bottom-0 h-[2px] bg-emerald-500/80 dark:bg-emerald-400/80" />
+              <span className="animate-toast-drain absolute left-0 right-0 bottom-0 h-[3px] bg-emerald-500 dark:bg-emerald-400" />
             </motion.div>
           )}
         </AnimatePresence>
@@ -3240,36 +3281,36 @@ export default function App() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 4 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full max-w-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-6 space-y-4 shadow-2xl"
+                className="w-full max-w-sm rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-6 space-y-4 shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                    <h2 className="text-[17px] font-black tracking-tight text-zinc-800 dark:text-zinc-50">
                       {authModalMode === 'signup' ? 'Create cloud sync account' : 'Sign in to Know Your NCERT'}
                     </h2>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400 mt-0.5">
                       Sync your NEET progress, bookmarks &amp; mistakes across devices
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowAuthModal(false)}
-                    className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+                    className="p-1.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
                   >
-                    <X className="w-4 h-4" />
+                    <X className="w-4 h-4 stroke-[2.5]" />
                   </button>
                 </div>
 
                 {authFormError && (
-                  <div className="p-3 rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs text-amber-700 dark:text-amber-300 leading-relaxed space-y-2">
+                  <div className="p-3 rounded-2xl border-2 border-amber-300 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/30 text-xs font-bold text-amber-800 dark:text-amber-300 leading-relaxed space-y-2">
                     <p>{authFormError}</p>
                     {authOfferNewTab && typeof window !== 'undefined' && (
                       <a
                         href={window.location.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-amber-600 text-white hover:bg-amber-700 text-[11px] font-medium transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 border-b-[3px] border-amber-700 text-white hover:bg-amber-400 text-[11px] font-black uppercase tracking-wide transition-colors"
                       >
                         <span>Open in full browser tab</span>
                       </a>
@@ -3280,7 +3321,7 @@ export default function App() {
                 <form onSubmit={handleEmailAuth} className="space-y-3">
                   {authModalMode === 'signup' && (
                     <div>
-                      <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                      <label className="block text-xs font-extrabold text-zinc-700 dark:text-zinc-300 mb-1">
                         Your Name
                       </label>
                       <input
@@ -3288,13 +3329,13 @@ export default function App() {
                         value={authName}
                         onChange={(e) => setAuthName(e.target.value)}
                         placeholder="Sahil"
-                        className="w-full px-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181C] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600"
+                        className="w-full px-3.5 py-2.5 text-xs font-bold rounded-2xl border-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-[#191B24] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                   )}
 
                   <div>
-                    <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label className="block text-xs font-extrabold text-zinc-700 dark:text-zinc-300 mb-1">
                       Email address
                     </label>
                     <input
@@ -3303,20 +3344,20 @@ export default function App() {
                       value={authEmail}
                       onChange={(e) => setAuthEmail(e.target.value)}
                       placeholder="you@gmail.com"
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181C] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600"
+                      className="w-full px-3.5 py-2.5 text-xs font-bold rounded-2xl border-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-[#191B24] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-emerald-500"
                     />
                   </div>
 
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                      <label className="block text-xs font-extrabold text-zinc-700 dark:text-zinc-300">
                         Password
                       </label>
                       {authModalMode === 'signin' && (
                         <button
                           type="button"
                           onClick={handlePasswordReset}
-                          className="text-[11px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-pointer"
+                          className="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
                         >
                           Forgot password?
                         </button>
@@ -3329,21 +3370,21 @@ export default function App() {
                       value={authPassword}
                       onChange={(e) => setAuthPassword(e.target.value)}
                       placeholder="At least 6 characters"
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181C] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600"
+                      className="w-full px-3.5 py-2.5 text-xs font-bold rounded-2xl border-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-[#191B24] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-emerald-500"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={authBusy}
-                    className="w-full py-2.5 rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 border-2 border-emerald-600 border-b-[4px] border-b-emerald-700 text-white text-xs font-black uppercase tracking-wide active:translate-y-[2px] active:border-b-2 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {authBusy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>{authModalMode === 'signup' ? 'Create Account & Sync' : 'Sign In with Email'}</span>
                   </button>
                 </form>
 
-                <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 pt-1">
+                <div className="flex items-center justify-between text-xs font-bold text-zinc-500 dark:text-zinc-400 pt-1">
                   <span>
                     {authModalMode === 'signup' ? 'Already have an account?' : 'New here?'}
                   </span>
@@ -3354,7 +3395,7 @@ export default function App() {
                       setAuthOfferNewTab(false);
                       setAuthModalMode((m) => (m === 'signin' ? 'signup' : 'signin'));
                     }}
-                    className="font-medium text-zinc-900 dark:text-zinc-100 hover:underline cursor-pointer"
+                    className="font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
                   >
                     {authModalMode === 'signup' ? 'Sign in instead' : 'Create free account'}
                   </button>
@@ -3362,10 +3403,10 @@ export default function App() {
 
                 <div className="relative py-1">
                   <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-zinc-200 dark:border-zinc-800" />
+                    <div className="w-full border-t-2 border-zinc-100 dark:border-zinc-800" />
                   </div>
-                  <div className="relative flex justify-center text-[11px]">
-                    <span className="px-2 bg-white dark:bg-[#131316] text-zinc-400">or</span>
+                  <div className="relative flex justify-center text-[11px] font-extrabold uppercase">
+                    <span className="px-2.5 bg-white dark:bg-[#14151D] text-zinc-400">or</span>
                   </div>
                 </div>
 
@@ -3373,12 +3414,12 @@ export default function App() {
                   type="button"
                   onClick={handleSignIn}
                   disabled={authBusy}
-                  className="w-full py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#18181C] hover:bg-zinc-50 dark:hover:bg-[#1F1F24] text-xs font-medium text-zinc-800 dark:text-zinc-200 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-2.5 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#191B24] hover:border-emerald-400 text-xs font-extrabold text-zinc-800 dark:text-zinc-100 active:translate-y-[2px] active:border-b-2 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {authBusy ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   ) : (
-                    <LogIn className="w-3.5 h-3.5" />
+                    <LogIn className="w-3.5 h-3.5 stroke-[2.5]" />
                   )}
                   <span>{authBusy ? 'Connecting to Google...' : 'Continue with Google'}</span>
                 </button>
@@ -3402,12 +3443,12 @@ export default function App() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 4 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full max-w-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-6 space-y-4 shadow-2xl"
+                className="w-full max-w-sm rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-6 space-y-4 shadow-2xl"
               >
-                <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                <h2 className="text-[17px] font-black tracking-tight text-zinc-800 dark:text-zinc-50">
                   Reset all study progress?
                 </h2>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                <p className="text-sm font-semibold text-zinc-600 dark:text-zinc-400 leading-relaxed">
                   {authUser
                     ? 'This will clear your synced attempts, performance trends, bookmarks, personal notes, and mistake notebook across all devices for this account. Export a JSON backup first if you want to keep your history.'
                     : 'This will clear your attempted answers, performance trends, bookmarks, personal notes, and mistake notebook from this browser. Export a JSON backup first if you want to keep your history.'}
@@ -3415,13 +3456,13 @@ export default function App() {
                 <div className="flex items-center justify-end gap-2.5 pt-2">
                   <button
                     onClick={() => setShowResetModal(false)}
-                    className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] cursor-pointer"
+                    className="px-4 py-2 text-xs font-extrabold rounded-2xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#191B24] text-zinc-700 dark:text-zinc-200 hover:border-zinc-300 active:translate-y-[1px] active:border-b-2 cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={handleConfirmReset}
-                    className="px-3.5 py-2 text-xs font-medium rounded-lg bg-red-600 text-white hover:bg-red-700 cursor-pointer"
+                    className="px-4 py-2 text-xs font-black uppercase tracking-wide rounded-2xl border-2 border-red-600 border-b-[4px] border-b-red-700 bg-red-500 text-white hover:bg-red-400 active:translate-y-[2px] active:border-b-2 cursor-pointer"
                   >
                     Reset Progress
                   </button>

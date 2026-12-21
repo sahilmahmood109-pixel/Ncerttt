@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { motion } from 'motion/react';
 import {
   Bookmark,
   Clock,
@@ -25,7 +24,8 @@ import {
 } from '../types/ncert';
 import { ResumeCursorEntry, getChapterResumePreview } from '../utils/storage';
 import { VectorPlaySolid } from './DashboardIcons';
-import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
+import { AnimatedNumber } from './MotionPrimitives';
+import { triggerHaptic } from '../utils/haptics';
 
 type ChapterSortMode = 'ncert' | 'most-asked' | 'in-progress';
 
@@ -382,60 +382,85 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
         (isLastVisited && resumePreview.canResume) ||
         (scopedAttempted > 0 && displayCompletion < 100);
 
+      const isChemistry = subjectId === 'chemistry';
+      const isZoology = subjectId === 'zoology';
+      const isPhysics = subjectId === 'physics';
+      const progressBarColor = isPhysics
+        ? 'bg-gradient-to-r from-indigo-500 to-amber-500'
+        : isChemistry
+        ? 'bg-sky-500 dark:bg-sky-400'
+        : isZoology
+        ? 'bg-rose-500 dark:bg-rose-400'
+        : 'bg-emerald-500 dark:bg-emerald-400';
+      const countTextColor = isPhysics
+        ? 'text-indigo-700 dark:text-indigo-300'
+        : isChemistry
+        ? 'text-sky-700 dark:text-sky-300'
+        : isZoology
+        ? 'text-rose-700 dark:text-rose-300'
+        : 'text-emerald-700 dark:text-emerald-300';
+      const activeBorder = isPhysics
+        ? 'border-indigo-400 dark:border-indigo-500 border-b-indigo-500 dark:border-b-indigo-700'
+        : isChemistry
+        ? 'border-sky-400 dark:border-sky-500 border-b-sky-500 dark:border-b-sky-700'
+        : isZoology
+        ? 'border-rose-400 dark:border-rose-500 border-b-rose-500 dark:border-b-rose-700'
+        : 'border-emerald-400 dark:border-emerald-500 border-b-emerald-500 dark:border-b-emerald-700';
+      const ctaButtonCls = isPhysics
+        ? 'bg-indigo-500 hover:bg-indigo-400 border-indigo-600 border-b-indigo-700 text-white'
+        : isChemistry
+        ? 'bg-sky-500 hover:bg-sky-400 border-sky-600 border-b-sky-700 text-white'
+        : isZoology
+        ? 'bg-rose-500 hover:bg-rose-400 border-rose-600 border-b-rose-700 text-white'
+        : 'bg-emerald-500 hover:bg-emerald-400 border-emerald-600 border-b-emerald-700 text-white';
+
       const statusBadge =
         scopedAttempted === 0
           ? {
               label: 'Not started',
-              cls: 'bg-zinc-100 dark:bg-zinc-800/90 text-zinc-500 dark:text-zinc-400',
+              cls: 'bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400',
             }
           : displayCompletion >= 100
           ? {
               label: `${displayAccuracy}% done`,
-              cls: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300',
+              cls: 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300',
             }
           : {
               label: `${displayAccuracy}% right`,
               cls:
                 displayAccuracy >= 75
-                  ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300'
                   : displayAccuracy >= 50
-                  ? 'bg-amber-500/12 text-amber-700 dark:text-amber-300'
-                  : 'bg-red-500/12 text-red-700 dark:text-red-300',
+                  ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300'
+                  : 'bg-red-50 dark:bg-red-950/50 border-red-300 dark:border-red-700 text-red-700 dark:text-red-300',
             };
 
       return (
-        <motion.div
+        <div
           key={`${subjectFilter}-${classFilter}-${sortMode}-${chapter.id}`}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.2,
-            delay: Math.min(0.2, cardIdx * 0.02),
-            ease: MOTION_EASE,
-          }}
-          className={`group p-4 sm:p-5 rounded-2xl border bg-white dark:bg-[#14151D] transition-all duration-150 flex flex-col justify-between gap-3.5 ${
+          className={`group p-4 sm:p-5 rounded-3xl border-2 border-b-[5px] bg-white dark:bg-[#14151D] transition-colors duration-150 flex flex-col justify-between gap-3.5 ${
             isLastVisited && resumePreview.canResume
-              ? 'border-[#1E1B5E] dark:border-indigo-400/80 shadow-[0_4px_18px_rgba(30,27,94,0.08)]'
+              ? activeBorder
               : isHighlighted
-              ? 'border-indigo-300/90 dark:border-indigo-500/40 shadow-[0_2px_12px_rgba(30,27,94,0.04)] hover:border-[#1E1B5E]/70'
-              : 'border-zinc-200/85 dark:border-zinc-800/90 shadow-[0_1px_6px_rgba(30,27,94,0.02)] hover:border-zinc-300 dark:hover:border-zinc-700'
+              ? `${activeBorder} opacity-95 hover:opacity-100`
+              : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-700'
           }`}
         >
           <div className="space-y-3">
             {/* Title & Status Pill Row */}
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h3 className="text-[15px] sm:text-base font-semibold text-zinc-900 dark:text-zinc-50 leading-snug">
-                  <span className="font-mono text-xs tabular-nums text-zinc-400 dark:text-zinc-500 mr-1.5">
+                <h3 className="text-[15.5px] sm:text-base font-black text-zinc-800 dark:text-zinc-50 leading-snug tracking-tight">
+                  <span className="font-mono text-xs font-extrabold tabular-nums text-zinc-400 dark:text-zinc-500 mr-1.5">
                     {chapter.code}.
                   </span>
                   {chapter.title}
                 </h3>
-                <p className="mt-0.5 text-xs italic text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                <p className="mt-0.5 text-xs font-bold text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                   <span
-                    className={`not-italic inline-flex items-center gap-1 font-medium ${subjectAccent.text}`}
+                    className={`inline-flex items-center gap-1 font-extrabold ${subjectAccent.text}`}
                   >
-                    <span className={`w-1.5 h-1.5 rounded-full ${subjectAccent.dot}`} />
+                    <span className={`w-2 h-2 rounded-full ${subjectAccent.dot}`} />
                     {SUBJECT_LABELS[subjectId]}
                   </span>
                   <span>·</span>
@@ -446,42 +471,36 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
               </div>
 
               <span
-                className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold font-mono tabular-nums whitespace-nowrap shrink-0 ${statusBadge.cls}`}
+                className={`px-2.5 py-0.5 rounded-xl border-2 text-[11px] font-extrabold font-mono tabular-nums whitespace-nowrap shrink-0 ${statusBadge.cls}`}
               >
                 {statusBadge.label}
               </span>
             </div>
 
-            {/* TrackPrep-Inspired Segmented Progress Bar + Right Count */}
+            {/* Chunky Duolingo Segmented Progress Bar + Right Count */}
             <div className="flex items-center gap-3">
               <div className="flex-1 flex items-center gap-1.5">
                 {displaySegmentRatios.map((ratio, idx) => (
                   <div
                     key={idx}
-                    className="flex-1 h-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800/90 overflow-hidden"
+                    className="flex-1 h-2.5 rounded-full bg-zinc-200/80 dark:bg-zinc-800 overflow-hidden"
                   >
-                    <motion.div
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: ratio }}
-                      transition={{
-                        duration: 0.4,
-                        delay: Math.min(0.18, cardIdx * 0.015) + idx * 0.04,
-                        ease: MOTION_EASE,
-                      }}
-                      className="h-full w-full origin-left rounded-full bg-[#1E1B5E] dark:bg-indigo-400"
+                    <div
+                      className={`h-full rounded-full transition-[width] duration-300 ${progressBarColor}`}
+                      style={{ width: `${Math.round(Math.max(0, Math.min(1, ratio)) * 100)}%` }}
                     />
                   </div>
                 ))}
               </div>
-              <span className="text-xs font-mono font-semibold tabular-nums text-[#1E1B5E] dark:text-indigo-300 shrink-0">
+              <span className={`text-xs font-mono font-black tabular-nums shrink-0 ${countTextColor}`}>
                 {scopedAttempted} / {scopedTotal}
               </span>
             </div>
           </div>
 
           {/* Compact Footer: Section Quick-Jump + Action Buttons */}
-          <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-zinc-500 dark:text-zinc-400">
+          <div className="pt-3 border-t-2 border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] font-bold text-zinc-500 dark:text-zinc-400">
               {(
                 [
                   linersCount > 0 ? { sec: 'liners', label: `Liners ${linersCount}`, tone: 'default' } : null,
@@ -500,12 +519,15 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
                   {idx > 0 && <span className="text-zinc-300 dark:text-zinc-700">·</span>}
                   <button
                     type="button"
-                    onClick={() => onStartChapter(chapter.id, 'study', secItem.sec)}
+                    onClick={() => {
+                      triggerHaptic(10);
+                      onStartChapter(chapter.id, 'study', secItem.sec);
+                    }}
                     className={
                       secItem.tone === 'blue'
-                        ? 'font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer'
+                        ? 'font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer'
                         : secItem.tone === 'emerald'
-                        ? 'font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer'
+                        ? 'font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer'
                         : 'hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer'
                     }
                   >
@@ -515,32 +537,38 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
               ))}
 
               {activeMistakes > 0 && (
-                <span className="inline-flex items-center gap-0.5 text-amber-600 dark:text-amber-400 font-mono tabular-nums ml-1">
+                <span className="inline-flex items-center gap-0.5 text-amber-600 dark:text-amber-400 font-mono font-extrabold tabular-nums ml-1">
                   <NotebookPen className="w-3 h-3" />
                   {activeMistakes}
                 </span>
               )}
               {bookmarksCount > 0 && (
-                <span className="inline-flex items-center gap-0.5 text-zinc-500 dark:text-zinc-400 font-mono tabular-nums">
+                <span className="inline-flex items-center gap-0.5 text-zinc-500 dark:text-zinc-400 font-mono font-extrabold tabular-nums">
                   <Bookmark className="w-3 h-3" />
                   {bookmarksCount}
                 </span>
               )}
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => onStartChapter(chapter.id, 'test', defaultLaunchSection)}
-                className="h-8 px-2.5 text-[11px] font-medium rounded-full border border-zinc-200 dark:border-zinc-700/80 bg-white dark:bg-[#191B24] text-zinc-700 dark:text-zinc-300 hover:border-indigo-400/50 transition-colors whitespace-nowrap inline-flex items-center gap-1 cursor-pointer"
+                onClick={() => {
+                  triggerHaptic(10);
+                  onStartChapter(chapter.id, 'test', defaultLaunchSection);
+                }}
+                className="h-9 px-3 text-[11.5px] font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#191B24] text-zinc-700 dark:text-zinc-200 hover:border-zinc-300 active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap inline-flex items-center gap-1 cursor-pointer"
               >
-                <Clock className="w-3 h-3" />
+                <Clock className="w-3 h-3 stroke-[2.5]" />
                 <span>Test</span>
               </button>
               <button
                 type="button"
-                onClick={() => onStartChapter(chapter.id, 'study', defaultLaunchSection)}
-                className="h-8 px-3.5 text-[11px] font-semibold rounded-full bg-[#1E1B5E] text-white hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 active:scale-[0.98] transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer"
+                onClick={() => {
+                  triggerHaptic(10);
+                  onStartChapter(chapter.id, 'study', defaultLaunchSection);
+                }}
+                className={`h-9 px-3.5 text-[11.5px] font-black uppercase tracking-wide rounded-xl border-2 border-b-[3px] active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${ctaButtonCls}`}
               >
                 <VectorPlaySolid className="w-2.5 h-2.5" />
                 <span>
@@ -553,25 +581,25 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
               </button>
             </div>
           </div>
-        </motion.div>
+        </div>
       );
     };
 
     return (
       <div className="space-y-5">
-        {/* Top 3-Column Summary Card (TrackPrep Signature) */}
-        <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] grid grid-cols-3 divide-x divide-zinc-100 dark:divide-zinc-800/90">
-          <div className="py-3.5 px-3 text-center">
-            <p className="text-lg sm:text-xl font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
+        {/* Top 3-Column Duolingo Summary Card */}
+        <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] grid grid-cols-3 divide-x-2 divide-zinc-100 dark:divide-zinc-800/90 overflow-hidden">
+          <div className="py-4 px-3 text-center">
+            <p className="text-xl sm:text-2xl font-black font-mono tabular-nums text-zinc-800 dark:text-zinc-50">
               <AnimatedNumber value={summaryStats.solved} />
             </p>
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Solved</p>
+            <p className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 dark:text-zinc-400 mt-0.5">Solved</p>
           </div>
-          <div className="py-3.5 px-3 text-center">
+          <div className="py-4 px-3 text-center">
             <p
-              className={`text-lg sm:text-xl font-bold font-mono tabular-nums ${
+              className={`text-xl sm:text-2xl font-black font-mono tabular-nums ${
                 summaryStats.solved === 0
-                  ? 'text-zinc-400 dark:text-zinc-600'
+                  ? 'text-zinc-300 dark:text-zinc-600'
                   : summaryStats.accuracy >= 75
                   ? 'text-emerald-600 dark:text-emerald-400'
                   : 'text-amber-600 dark:text-amber-400'
@@ -583,40 +611,43 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
                 '—'
               )}
             </p>
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Right</p>
+            <p className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 dark:text-zinc-400 mt-0.5">Right</p>
           </div>
-          <div className="py-3.5 px-3 text-center">
-            <p className="text-lg sm:text-xl font-bold font-mono tabular-nums text-[#1E1B5E] dark:text-indigo-300">
+          <div className="py-4 px-3 text-center">
+            <p className="text-xl sm:text-2xl font-black font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
               <AnimatedNumber value={summaryStats.startedChapters} />
-              <span className="text-xs font-normal text-zinc-400">/{chapterData.length}</span>
+              <span className="text-xs font-extrabold text-zinc-400">/{chapterData.length}</span>
             </p>
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Active chapters</p>
+            <p className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 dark:text-zinc-400 mt-0.5">Active chapters</p>
           </div>
         </div>
 
-        {/* Filters Bar: Subject Pills + Class Pills + Sort Dropdown + Search */}
+        {/* Tactile Duolingo Filters Bar */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               {(
                 [
-                  ['all', `All (${CHAPTERS.length})`],
-                  ['zoology', `Zoology (${ZOOLOGY_CHAPTERS.length})`],
-                  ['botany', `Botany (${BOTANY_CHAPTERS.length})`],
-                  ['chemistry', `Chemistry (${CHEMISTRY_CHAPTERS.length})`],
-                  ['physics', `Physics (${PHYSICS_CHAPTERS.length})`],
+                  ['all', `All (${CHAPTERS.length})`, 'bg-emerald-500 border-emerald-600 border-b-emerald-700 text-white'],
+                  ['zoology', `Zoology (${ZOOLOGY_CHAPTERS.length})`, 'bg-rose-500 border-rose-600 border-b-rose-700 text-white'],
+                  ['botany', `Botany (${BOTANY_CHAPTERS.length})`, 'bg-emerald-500 border-emerald-600 border-b-emerald-700 text-white'],
+                  ['chemistry', `Chemistry (${CHEMISTRY_CHAPTERS.length})`, 'bg-sky-500 border-sky-600 border-b-sky-700 text-white'],
+                  ['physics', `Physics (${PHYSICS_CHAPTERS.length})`, 'bg-indigo-500 border-indigo-600 border-b-indigo-700 text-white'],
                 ] as const
-              ).map(([subj, label]) => {
+              ).map(([subj, label, activeCls]) => {
                 const active = subjectFilter === subj;
                 return (
                   <button
                     key={subj}
                     type="button"
-                    onClick={() => setSubjectFilter(subj)}
-                    className={`h-8 px-3.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                    onClick={() => {
+                      triggerHaptic(10);
+                      setSubjectFilter(subj);
+                    }}
+                    className={`h-9 px-3.5 rounded-2xl border-2 border-b-[3px] text-xs font-extrabold transition-all active:translate-y-[1px] active:border-b-2 cursor-pointer ${
                       active
-                        ? 'bg-[#4F46E5] text-white shadow-xs'
-                        : 'bg-white dark:bg-[#14151D] border border-zinc-200/90 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-indigo-400/50'
+                        ? activeCls
+                        : 'bg-white dark:bg-[#14151D] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-zinc-300'
                     }`}
                   >
                     {label}
@@ -626,19 +657,19 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
             </div>
 
             <div className="relative w-full sm:w-56">
-              <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search chapter..."
-                className="w-full h-8 pl-8 pr-3 text-xs rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-indigo-500"
+                className="w-full h-9 pl-9 pr-3 text-xs font-bold rounded-2xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-emerald-500"
               />
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               {(
                 [
                   ['all', 'All'],
@@ -651,11 +682,14 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
                   <button
                     key={lvl}
                     type="button"
-                    onClick={() => setClassFilter(lvl)}
-                    className={`h-8 px-3.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                    onClick={() => {
+                      triggerHaptic(10);
+                      setClassFilter(lvl);
+                    }}
+                    className={`h-9 px-3.5 rounded-2xl border-2 border-b-[3px] text-xs font-extrabold transition-all active:translate-y-[1px] active:border-b-2 cursor-pointer ${
                       active
-                        ? 'bg-[#1E1B5E] dark:bg-indigo-500 text-white shadow-xs'
-                        : 'bg-white dark:bg-[#14151D] border border-zinc-200/90 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-indigo-400/50'
+                        ? 'bg-zinc-800 dark:bg-zinc-100 border-zinc-900 dark:border-zinc-200 border-b-black dark:border-b-zinc-300 text-white dark:text-zinc-900'
+                        : 'bg-white dark:bg-[#14151D] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-zinc-300'
                     }`}
                   >
                     {label}
@@ -668,7 +702,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
               value={sortMode}
               onChange={(e) => setSortMode(e.target.value as ChapterSortMode)}
               aria-label="Sort chapters"
-              className="h-8 px-3 text-xs font-medium rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-200 focus:outline-none focus:border-indigo-500 cursor-pointer"
+              className="h-9 px-3 text-xs font-extrabold rounded-2xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-200 focus:outline-none focus:border-emerald-500 cursor-pointer"
             >
               <option value="ncert">NCERT Order</option>
               <option value="most-asked">Most asked (High yield)</option>
@@ -676,15 +710,15 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
             </select>
           </div>
 
-          {/* Dedicated Chemistry Section Selector (Sahil Suggested Module + NEET PYQs) */}
+          {/* Dedicated Chemistry Section Selector (Sky Unified Theme) */}
           {subjectFilter === 'chemistry' && (
-            <div className="p-3 sm:p-3.5 rounded-2xl border border-indigo-200/80 dark:border-indigo-500/25 bg-indigo-50/60 dark:bg-indigo-950/20 flex flex-wrap items-center justify-between gap-2.5">
+            <div className="p-3.5 sm:p-4 rounded-3xl border-2 border-b-[4px] border-sky-200 dark:border-sky-800/70 border-b-sky-300 dark:border-b-sky-900 bg-sky-50/75 dark:bg-sky-950/25 flex flex-wrap items-center justify-between gap-2.5">
               <div className="min-w-0">
-                <p className="text-xs font-bold text-indigo-900 dark:text-indigo-200">
+                <p className="text-xs font-black uppercase tracking-wide text-sky-800 dark:text-sky-200">
                   Chemistry Question Sections
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-2">
                 {(
                   [
                     ['all', `All Chemistry (${TOTAL_CHEMISTRY_ALL_QS})`],
@@ -697,11 +731,14 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
                     <button
                       key={secKey}
                       type="button"
-                      onClick={() => setChemistrySectionFilter(secKey)}
-                      className={`h-8 px-3 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                      onClick={() => {
+                        triggerHaptic(10);
+                        setChemistrySectionFilter(secKey);
+                      }}
+                      className={`h-9 px-3.5 rounded-2xl border-2 border-b-[3px] text-xs font-extrabold transition-all active:translate-y-[1px] active:border-b-2 cursor-pointer ${
                         active
-                          ? 'bg-indigo-600 dark:bg-indigo-500 text-white shadow-xs'
-                          : 'bg-white dark:bg-[#14151D] border border-indigo-200/90 dark:border-indigo-500/30 text-indigo-800 dark:text-indigo-200 hover:border-indigo-400'
+                          ? 'bg-sky-500 border-sky-600 border-b-sky-700 text-white'
+                          : 'bg-white dark:bg-[#14151D] border-sky-200 dark:border-sky-700/60 border-b-sky-300 text-sky-800 dark:text-sky-200 hover:border-sky-400'
                       }`}
                     >
                       {label}
@@ -712,15 +749,15 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
             </div>
           )}
 
-          {/* Dedicated Physics Section Selector (Sahil Suggested Module + NEET PYQs) */}
+          {/* Dedicated Physics Section Selector (Indigo + Amber Unified Theme) */}
           {subjectFilter === 'physics' && (
-            <div className="p-3 sm:p-3.5 rounded-2xl border border-blue-200/80 dark:border-blue-500/25 bg-blue-50/60 dark:bg-blue-950/20 flex flex-wrap items-center justify-between gap-2.5">
+            <div className="p-3.5 sm:p-4 rounded-3xl border-2 border-b-[4px] border-indigo-200 dark:border-indigo-800/70 border-b-indigo-300 dark:border-b-indigo-900 bg-indigo-50/75 dark:bg-indigo-950/25 flex flex-wrap items-center justify-between gap-2.5">
               <div className="min-w-0">
-                <p className="text-xs font-bold text-blue-900 dark:text-blue-200">
+                <p className="text-xs font-black uppercase tracking-wide text-indigo-800 dark:text-indigo-200">
                   Physics Question Sections
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-2">
                 {(
                   [
                     ['all', `All Physics (${TOTAL_PHYSICS_ALL_QS})`],
@@ -733,11 +770,14 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
                     <button
                       key={secKey}
                       type="button"
-                      onClick={() => setPhysicsSectionFilter(secKey)}
-                      className={`h-8 px-3 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                      onClick={() => {
+                        triggerHaptic(10);
+                        setPhysicsSectionFilter(secKey);
+                      }}
+                      className={`h-9 px-3.5 rounded-2xl border-2 border-b-[3px] text-xs font-extrabold transition-all active:translate-y-[1px] active:border-b-2 cursor-pointer ${
                         active
-                          ? 'bg-blue-600 dark:bg-blue-500 text-white shadow-xs'
-                          : 'bg-white dark:bg-[#14151D] border border-blue-200/90 dark:border-blue-500/30 text-blue-800 dark:text-blue-200 hover:border-blue-400'
+                          ? 'bg-indigo-500 border-indigo-600 border-b-indigo-700 text-white'
+                          : 'bg-white dark:bg-[#14151D] border-indigo-200 dark:border-indigo-700/60 border-b-indigo-300 text-indigo-800 dark:text-indigo-200 hover:border-amber-400'
                       }`}
                     >
                       {label}
@@ -751,8 +791,8 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
 
         {/* Chapter Cards Grid */}
         {chapterData.length === 0 ? (
-          <div className="p-10 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-center">
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          <div className="p-10 rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-center">
+            <p className="text-sm font-bold text-zinc-600 dark:text-zinc-400">
               {query.trim()
                 ? `No chapters match \u201c${query.trim()}\u201d.`
                 : 'No chapters match the current filter.'}

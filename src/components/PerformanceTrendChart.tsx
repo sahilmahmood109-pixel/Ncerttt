@@ -23,8 +23,8 @@ export const PerformanceTrendChart: React.FC<PerformanceTrendChartProps> = ({
 
   if (points.length === 0) {
     return (
-      <div className="h-56 flex flex-col items-center justify-center text-center px-6 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg">
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-md">{emptyMessage}</p>
+      <div className="h-56 flex flex-col items-center justify-center text-center px-6 border-2 border-dashed border-zinc-300 dark:border-zinc-700 rounded-2xl">
+        <p className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 max-w-md">{emptyMessage}</p>
       </div>
     );
   }

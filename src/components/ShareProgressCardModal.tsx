@@ -187,13 +187,13 @@ export const ShareProgressCardModal: React.FC<ShareProgressCardModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 4 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full max-w-md rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-5 shadow-2xl space-y-4"
+            className="w-full max-w-md rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-5 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Share className="w-4 h-4 text-emerald-500" />
-                <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                <h2 className="text-sm font-black text-zinc-900 dark:text-zinc-100">
                   Share Your NEET Progress Card
                 </h2>
               </div>
@@ -208,7 +208,7 @@ export const ShareProgressCardModal: React.FC<ShareProgressCardModalProps> = ({
             </div>
 
             {/* Live Card Preview */}
-            <div className="relative overflow-hidden rounded-xl border border-zinc-800 bg-gradient-to-br from-[#0B0B0F] via-[#111216] to-[#0B1713] p-5 text-zinc-100 space-y-4">
+            <div className="relative overflow-hidden rounded-2xl border-2 border-b-[4px] border-zinc-800 border-b-zinc-950 bg-gradient-to-br from-[#0B0B0F] via-[#111216] to-[#0B1713] p-5 text-zinc-100 space-y-4">
               <div className="flex items-center justify-between text-[11px] font-mono text-emerald-400">
                 <span>KNOW YOUR NCERT · NEET {profile.targetYear}</span>
                 <span className="inline-flex items-center gap-1 text-amber-400">
@@ -273,7 +273,7 @@ export const ShareProgressCardModal: React.FC<ShareProgressCardModalProps> = ({
               <button
                 type="button"
                 onClick={handleDownloadPng}
-                className="py-2.5 px-3.5 rounded-xl bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className="py-2.5 px-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 text-white text-xs font-extrabold active:translate-y-[2px] active:border-b-2 transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download PNG</span>
@@ -281,7 +281,7 @@ export const ShareProgressCardModal: React.FC<ShareProgressCardModalProps> = ({
               <button
                 type="button"
                 onClick={handleCopyText}
-                className="py-2.5 px-3.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] text-xs font-medium transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className="py-2.5 px-3.5 rounded-xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#1A1C26] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#222532] text-xs font-extrabold active:translate-y-[2px] active:border-b-2 transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? 'Copied!' : 'Copy Summary'}</span>

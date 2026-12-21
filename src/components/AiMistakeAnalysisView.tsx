@@ -150,13 +150,13 @@ const READER_SUBJECT_STYLES: Record<
   }
 > = {
   Zoology: {
-    headerBg: 'bg-indigo-700 dark:bg-indigo-900/80 text-white',
-    numBadge: 'bg-white/95 text-indigo-700',
-    subjectPill: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/25 dark:text-indigo-200',
-    tableHead: 'bg-indigo-600/95 dark:bg-indigo-950/90 text-white',
-    conceptText: 'text-indigo-900 dark:text-indigo-300',
-    zebraRow: 'bg-indigo-50/45 dark:bg-indigo-950/20',
-    borderTone: 'border-indigo-200/80 dark:border-indigo-500/25',
+    headerBg: 'bg-rose-600 dark:bg-rose-900/80 text-white',
+    numBadge: 'bg-white/95 text-rose-700',
+    subjectPill: 'bg-rose-100 text-rose-800 dark:bg-rose-500/25 dark:text-rose-200',
+    tableHead: 'bg-rose-600/95 dark:bg-rose-950/90 text-white',
+    conceptText: 'text-rose-900 dark:text-rose-300',
+    zebraRow: 'bg-rose-50/45 dark:bg-rose-950/20',
+    borderTone: 'border-rose-200/80 dark:border-rose-500/25',
   },
   Botany: {
     headerBg: 'bg-emerald-700 dark:bg-emerald-900/80 text-white',
@@ -168,7 +168,7 @@ const READER_SUBJECT_STYLES: Record<
     borderTone: 'border-emerald-200/80 dark:border-emerald-500/25',
   },
   Chemistry: {
-    headerBg: 'bg-sky-700 dark:bg-sky-900/80 text-white',
+    headerBg: 'bg-sky-600 dark:bg-sky-900/80 text-white',
     numBadge: 'bg-white/95 text-sky-700',
     subjectPill: 'bg-sky-100 text-sky-800 dark:bg-sky-500/25 dark:text-sky-200',
     tableHead: 'bg-sky-600/95 dark:bg-sky-950/90 text-white',
@@ -177,13 +177,13 @@ const READER_SUBJECT_STYLES: Record<
     borderTone: 'border-sky-200/80 dark:border-sky-500/25',
   },
   Physics: {
-    headerBg: 'bg-rose-700 dark:bg-rose-900/80 text-white',
-    numBadge: 'bg-white/95 text-rose-700',
-    subjectPill: 'bg-rose-100 text-rose-800 dark:bg-rose-500/25 dark:text-rose-200',
-    tableHead: 'bg-rose-600/95 dark:bg-rose-950/90 text-white',
-    conceptText: 'text-rose-900 dark:text-rose-300',
-    zebraRow: 'bg-rose-50/45 dark:bg-rose-950/20',
-    borderTone: 'border-rose-200/80 dark:border-rose-500/25',
+    headerBg: 'bg-indigo-700 dark:bg-indigo-900/80 text-white',
+    numBadge: 'bg-white/95 text-indigo-700',
+    subjectPill: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/25 dark:text-indigo-200',
+    tableHead: 'bg-indigo-600/95 dark:bg-indigo-950/90 text-white',
+    conceptText: 'text-indigo-900 dark:text-indigo-300',
+    zebraRow: 'bg-indigo-50/45 dark:bg-indigo-950/20',
+    borderTone: 'border-indigo-200/80 dark:border-indigo-500/25',
   },
 };
 
@@ -533,7 +533,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
           <button
             type="button"
             onClick={handleBackToOverview}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-xs font-extrabold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1E202C] active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Analysis</span>
@@ -543,7 +543,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
             <button
               type="button"
               onClick={() => void handleCopyText(activeNote)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-xs font-extrabold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1E202C] active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               {copiedNoteId === activeNote.id ? (
                 <>
@@ -562,7 +562,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
               type="button"
               onClick={() => void handleDownloadPdf(activeNote)}
               disabled={pdfBusyNoteId === activeNote.id}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 text-xs font-extrabold transition-all whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
             >
               {pdfBusyNoteId === activeNote.id ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -589,7 +589,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
               {activeNote.chapterSections.length}{' '}
               {activeNote.chapterSections.length === 1 ? 'chapter' : 'chapters'}
             </div>
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
               {activeNote.title}
             </h1>
           </div>
@@ -616,7 +616,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.16, delay: Math.min(idx * 0.03, 0.15) }}
-                className={`rounded-xl border ${tone.borderTone} bg-white dark:bg-[#131316] overflow-hidden shadow-xs`}
+                className={`rounded-3xl border-2 border-b-[5px] ${tone.borderTone} bg-white dark:bg-[#14151D] overflow-hidden`}
               >
                 {/* Colourful Subject-Themed Chapter Header */}
                 <div className={`px-4 sm:px-5 py-3 flex items-center justify-between gap-3 ${tone.headerBg}`}>
@@ -778,7 +778,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
     <div className="space-y-8 max-w-4xl mx-auto">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
+        <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
           AI Mistake Analysis
         </h1>
       </div>
@@ -789,7 +789,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
           initial={{ opacity: 0, y: 8, scale: 0.99 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.28, ease: MOTION_EASE }}
-          className="relative overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] px-6 py-12 sm:px-10 sm:py-14 text-center space-y-4"
+          className="relative overflow-hidden rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] px-6 py-12 sm:px-10 sm:py-14 text-center space-y-4"
         >
           <MistakeFreeSparkles />
           <motion.div
@@ -818,7 +818,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
             <button
               type="button"
               onClick={onBrowseChapters}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 text-xs font-extrabold transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               <BookOpen className="w-3.5 h-3.5" />
               <span>Practice Chapters</span>
@@ -830,14 +830,14 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22 }}
-          className="rounded-2xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] p-5 sm:p-6 space-y-5"
+          className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-5 sm:p-6 space-y-5"
         >
           {/* Subject Filter Tabs */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div
               role="tablist"
               aria-label="Filter mistakes by subject"
-              className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-[#0D0D10] border border-zinc-200/80 dark:border-zinc-800"
+              className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl bg-zinc-100 dark:bg-[#0D0D10] border-2 border-b-[3px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950"
             >
               {SCOPE_OPTIONS.map((opt) => {
                 const count = countsByScope[opt.id];
@@ -916,7 +916,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
                     type="button"
                     onClick={() => void handleGenerateNote()}
                     disabled={isGenerating}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 text-xs font-extrabold transition-all whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
                   >
                     {isGenerating ? (
                       <>
@@ -1042,12 +1042,12 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
         </div>
 
         {pastNotes.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 p-6 text-center text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="rounded-3xl border-2 border-dashed border-zinc-300 dark:border-zinc-700 p-6 text-center text-xs font-semibold text-zinc-500 dark:text-zinc-400">
             Your generated NCERT revision sheets will stay archived here for re-reading and PDF
             download anytime.
           </div>
         ) : (
-          <div className="divide-y divide-zinc-200 dark:divide-zinc-800/90 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] overflow-hidden">
+          <div className="divide-y divide-zinc-200 dark:divide-zinc-800/90 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] overflow-hidden">
             {pastNotes.map((note) => (
               <div
                 key={note.id}

@@ -333,14 +333,14 @@ const VaultReadCard: React.FC<VaultReadCardProps> = React.memo(
   ({ entry, status, diagramOpen, onMarkStatus, onToggleDiagram }) => {
     return (
       <article
-        className={`rounded-2xl border-2 border-b-4 p-4 flex flex-col justify-between gap-3 [content-visibility:auto] [contain-intrinsic-size:auto_156px] transition-colors ${
+        className={`rounded-3xl border-2 border-b-[5px] p-4 flex flex-col justify-between gap-3 [content-visibility:auto] [contain-intrinsic-size:auto_156px] transition-colors ${
           status === 'mastered'
-            ? 'border-teal-400/80 dark:border-teal-600/80 bg-white dark:bg-[#14151D]'
+            ? 'border-sky-400/90 dark:border-sky-600/80 border-b-sky-600 dark:border-b-sky-800 bg-white dark:bg-[#14151D]'
             : status === 'revise'
-            ? 'border-amber-400/80 dark:border-amber-600/80 bg-white dark:bg-[#14151D]'
+            ? 'border-amber-400/90 dark:border-amber-600/80 border-b-amber-600 dark:border-b-amber-800 bg-white dark:bg-[#14151D]'
             : entry.isException
-            ? 'border-rose-300/90 dark:border-rose-900/80 bg-white dark:bg-[#14151D]'
-            : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D]'
+            ? 'border-rose-300/90 dark:border-rose-900/80 border-b-rose-400 dark:border-b-rose-950 bg-white dark:bg-[#14151D]'
+            : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D]'
         }`}
       >
         <div className="space-y-2">
@@ -355,7 +355,7 @@ const VaultReadCard: React.FC<VaultReadCardProps> = React.memo(
                 </span>
               )}
               {entry.isNcertAddition && (
-                <span className="px-2 py-0.5 rounded-lg bg-teal-100 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300">
+                <span className="px-2 py-0.5 rounded-lg bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300">
                   NCERT
                 </span>
               )}
@@ -419,8 +419,8 @@ const VaultReadCard: React.FC<VaultReadCardProps> = React.memo(
               onClick={() => onMarkStatus(entry.id, 'mastered')}
               className={`h-8 px-2.5 rounded-xl border border-b-2 active:translate-y-0.5 text-xs font-extrabold inline-flex items-center gap-1 transition-all cursor-pointer ${
                 status === 'mastered'
-                  ? 'border-teal-700 bg-teal-500 text-white'
-                  : 'border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-teal-400'
+                  ? 'border-sky-700 bg-sky-500 text-white'
+                  : 'border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-sky-400'
               }`}
             >
               <Check className="w-3.5 h-3.5" />
@@ -903,22 +903,24 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
   return (
     <div className="max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4 sm:space-y-5 pb-20">
       {/* 1. DUOLINGO-STYLE COMPACT HEADER */}
-      <section className="rounded-3xl border-2 border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-4 sm:p-5 space-y-4">
+      <section className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-4 sm:p-5 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-teal-500 border-b-4 border-teal-700 flex items-center justify-center text-white shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-sky-500 border-2 border-sky-400 border-b-4 border-b-sky-700 flex items-center justify-center text-white shrink-0">
               <Atom className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-none truncate">
+              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 leading-none truncate">
                 Inorganic Vault
               </h1>
               <div className="mt-1.5 flex items-center gap-2.5 flex-wrap">
-                <div className="w-24 sm:w-32 h-2.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                <div className="w-28 sm:w-36 h-3 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden p-0.5">
                   <div
-                    className="h-full rounded-full bg-teal-500 transition-[width] duration-300"
+                    className="relative h-full rounded-full bg-sky-500 transition-[width] duration-300 overflow-hidden"
                     style={{ width: `${stats.pct}%` }}
-                  />
+                  >
+                    <div className="h-0.5 w-full rounded-full bg-white/35 mt-0.5" />
+                  </div>
                 </div>
                 <span className="text-[11px] font-mono font-extrabold tabular-nums text-zinc-500 dark:text-zinc-400">
                   {stats.mastered}/{stats.total} · {INORGANIC_EXCEPTION_COUNT} exceptions
@@ -990,9 +992,9 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                 playTapSfx(soundMuted);
                 setFlowStep('read');
               }}
-              className={`h-10 px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 border border-b-4 active:translate-y-0.5 active:border-b-2 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-10 px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 border-2 border-b-4 active:translate-y-0.5 active:border-b-2 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 isLearnMode
-                  ? 'bg-teal-500 border-teal-600 border-b-teal-700 text-white'
+                  ? 'bg-sky-500 border-sky-600 border-b-sky-700 text-white'
                   : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800'
               }`}
             >
@@ -1006,9 +1008,9 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                 playTapSfx(soundMuted);
                 if (!isPracticeMode) setFlowStep('recall');
               }}
-              className={`h-10 px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 border border-b-4 active:translate-y-0.5 active:border-b-2 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-10 px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 border-2 border-b-4 active:translate-y-0.5 active:border-b-2 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 isPracticeMode
-                  ? 'bg-teal-500 border-teal-600 border-b-teal-700 text-white'
+                  ? 'bg-sky-500 border-sky-600 border-b-sky-700 text-white'
                   : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800'
               }`}
             >
@@ -1023,9 +1025,9 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
               playTapSfx(soundMuted);
               setFiltersOpen((o) => !o);
             }}
-            className={`h-10 px-3.5 rounded-xl border border-b-4 active:translate-y-0.5 active:border-b-2 text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`h-10 px-3.5 rounded-xl border-2 border-b-4 active:translate-y-0.5 active:border-b-2 text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
               filtersOpen || activeFilterCount > 0
-                ? 'border-teal-400 dark:border-teal-700 border-b-teal-500 dark:border-b-teal-800 bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-200'
+                ? 'border-sky-400 dark:border-sky-700 border-b-sky-500 dark:border-b-sky-800 bg-sky-50 dark:bg-sky-950/40 text-sky-800 dark:text-sky-200'
                 : 'border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200'
             }`}
           >
@@ -1067,13 +1069,13 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
               }}
               className={`flex flex-col sm:flex-row sm:items-center sm:justify-center gap-0.5 sm:gap-2 px-2.5 py-2.5 rounded-2xl text-left sm:text-center border-2 border-b-4 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer ${
                 active
-                  ? 'border-teal-500 border-b-teal-700 bg-teal-50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-100'
+                  ? 'border-sky-500 border-b-sky-700 bg-sky-50 dark:bg-sky-950/40 text-sky-900 dark:text-sky-100'
                   : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800/70'
               }`}
             >
               <span
                 className={`text-[12.5px] font-extrabold tabular-nums ${
-                  active ? 'text-teal-700 dark:text-teal-300' : 'text-zinc-700 dark:text-zinc-300'
+                  active ? 'text-sky-700 dark:text-sky-300' : 'text-zinc-700 dark:text-zinc-300'
                 }`}
               >
                 {step.num}. {step.label}
@@ -1091,9 +1093,9 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
         <button
           type="button"
           onClick={() => setActiveSection('all')}
-          className={`h-9 px-3.5 rounded-xl border border-b-4 active:translate-y-0.5 active:border-b-2 text-xs font-extrabold whitespace-nowrap shrink-0 transition-all tabular-nums cursor-pointer ${
+          className={`h-9 px-3.5 rounded-xl border-2 border-b-4 active:translate-y-0.5 active:border-b-2 text-xs font-extrabold whitespace-nowrap shrink-0 transition-all tabular-nums cursor-pointer ${
             activeSection === 'all'
-              ? 'border-teal-600 border-b-teal-700 bg-teal-500 text-white'
+              ? 'border-sky-600 border-b-sky-700 bg-sky-500 text-white'
               : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-300'
           }`}
         >
@@ -1109,16 +1111,16 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
               key={sec.id}
               type="button"
               onClick={() => setActiveSection(sec.id)}
-              className={`h-9 px-3.5 rounded-xl border border-b-4 active:translate-y-0.5 active:border-b-2 text-xs font-extrabold whitespace-nowrap shrink-0 transition-all tabular-nums inline-flex items-center gap-1.5 cursor-pointer ${
+              className={`h-9 px-3.5 rounded-xl border-2 border-b-4 active:translate-y-0.5 active:border-b-2 text-xs font-extrabold whitespace-nowrap shrink-0 transition-all tabular-nums inline-flex items-center gap-1.5 cursor-pointer ${
                 selected
-                  ? 'border-teal-600 border-b-teal-700 bg-teal-500 text-white'
+                  ? 'border-sky-600 border-b-sky-700 bg-sky-500 text-white'
                   : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-300'
               }`}
             >
               <span>{sec.shortLabel}</span>
               <span
                 className={`text-[11px] font-mono ${
-                  selected ? 'text-teal-100' : 'text-zinc-400 dark:text-zinc-500'
+                  selected ? 'text-sky-100' : 'text-zinc-400 dark:text-zinc-500'
                 }`}
               >
                 {mastered > 0 ? `${mastered}/${total}` : total}
@@ -1457,12 +1459,12 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                 </div>
               )}
 
-              <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-3xl border-2 border-teal-300 dark:border-teal-800 bg-teal-50/70 dark:bg-teal-950/30 px-5 py-4">
+              <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-3xl border-2 border-b-[5px] border-sky-300 dark:border-sky-800 border-b-sky-400 dark:border-b-sky-900 bg-sky-50/75 dark:bg-sky-950/30 px-5 py-4">
                 <div>
-                  <p className="text-[14px] font-extrabold text-zinc-900 dark:text-zinc-100">
+                  <p className="text-[14px] font-black text-zinc-900 dark:text-zinc-100">
                     Finished reading {sectionLabel}?
                   </p>
-                  <p className="text-[12.5px] text-zinc-600 dark:text-zinc-400">
+                  <p className="text-[12.5px] font-semibold text-zinc-600 dark:text-zinc-400">
                     Next, test your memory one trend at a time without peeking.
                   </p>
                 </div>
@@ -1475,7 +1477,7 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                     setShowHint(false);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 border border-teal-600 border-b-4 border-b-teal-700 active:translate-y-0.5 active:border-b-2 text-white text-[13.5px] font-extrabold transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 border-2 border-sky-600 border-b-4 border-b-sky-700 active:translate-y-0.5 active:border-b-2 text-white text-[13.5px] font-extrabold transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>Step 2: Hide & Recall</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1520,9 +1522,9 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                     {currentCard.subsection ? ` · ${currentCard.subsection}` : ''}
                   </span>
                 </div>
-                <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div className="h-3 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden p-0.5">
                   <div
-                    className="h-full bg-teal-600 dark:bg-teal-400 transition-all duration-200"
+                    className="h-full rounded-full bg-sky-500 transition-all duration-200"
                     style={{
                       width: `${Math.round(((safeIdx + 1) / filteredEntries.length) * 100)}%`,
                     }}
@@ -1530,7 +1532,7 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                 </div>
               </div>
 
-              <div className="rounded-3xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-5 sm:p-7 space-y-5">
+              <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-5 sm:p-7 space-y-5">
                 <div className="flex items-center justify-between gap-2 text-[12px]">
                   <span className="font-semibold text-zinc-500 dark:text-zinc-400">
                     {reverseMode ? 'Guess the property for this trend' : 'Recall the exact order / fact'}
@@ -1631,7 +1633,7 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                       <button
                         type="button"
                         onClick={() => handleMarkStatusAndAdvance(currentCard.id, 'mastered')}
-                        className="py-3 rounded-2xl bg-teal-500 hover:bg-teal-400 border border-teal-600 border-b-4 border-b-teal-700 active:translate-y-0.5 active:border-b-2 text-white text-[13.5px] font-extrabold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                        className="py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 border border-sky-600 border-b-4 border-b-sky-700 active:translate-y-0.5 active:border-b-2 text-white text-[13.5px] font-extrabold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                       >
                         <Check className="w-4 h-4" />
                         <span>Got It (M)</span>
@@ -1675,7 +1677,7 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
                   type="button"
                   onClick={handleNext}
                   disabled={safeIdx >= filteredEntries.length - 1}
-                  className="flex-1 sm:flex-none sm:min-w-[128px] py-2.5 px-4 rounded-xl bg-teal-500 hover:bg-teal-400 border border-teal-600 border-b-4 border-b-teal-700 text-white text-[13.5px] font-extrabold inline-flex items-center justify-center gap-1.5 disabled:opacity-40 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
+                  className="flex-1 sm:flex-none sm:min-w-[128px] py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 border-2 border-sky-600 border-b-4 border-b-sky-700 text-white text-[13.5px] font-extrabold inline-flex items-center justify-center gap-1.5 disabled:opacity-40 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
                 >
                   <span>Next</span>
                   <ChevronRight className="w-4 h-4" />

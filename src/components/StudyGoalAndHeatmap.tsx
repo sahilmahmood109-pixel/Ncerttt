@@ -231,10 +231,10 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
     >
       {/* Daily Study Goal Panel */}
       {showGoal && (
-      <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] flex flex-col justify-between gap-5">
+      <div className="p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] flex flex-col justify-between gap-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-[19px] font-semibold leading-[1.25] tracking-normal text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            <h2 className="text-[19px] font-black leading-[1.25] tracking-normal text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
               <Target className="w-4 h-4 text-emerald-500" />
               <span>Daily Study Goal</span>
             </h2>
@@ -248,7 +248,7 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
               onClick={() => handleStepGoal(-5)}
               disabled={goal <= 5}
               aria-label="Decrease daily goal by 5"
-              className="p-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800/80 disabled:opacity-40 transition-colors cursor-pointer"
+              className="p-1.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#181922] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 active:translate-y-[1px] active:border-b-2 disabled:opacity-40 transition-all cursor-pointer"
             >
               <Minus className="w-3.5 h-3.5" />
             </button>
@@ -257,7 +257,7 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
               onClick={() => handleStepGoal(5)}
               disabled={goal >= 500}
               aria-label="Increase daily goal by 5"
-              className="p-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800/80 disabled:opacity-40 transition-colors cursor-pointer"
+              className="p-1.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#181922] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 active:translate-y-[1px] active:border-b-2 disabled:opacity-40 transition-all cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
             </button>
@@ -338,7 +338,7 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
               {goal} Qs/day
             </span>
           </div>
-          <div className="grid grid-cols-5 gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+          <div className="grid grid-cols-5 gap-1 p-1.5 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border-2 border-b-[3px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950">
             {GOAL_PRESETS.map((preset) => {
               const active = goal === preset;
               return (
@@ -370,11 +370,11 @@ export const StudyGoalAndHeatmap: React.FC<StudyGoalAndHeatmapProps> = ({
 
       {/* 16-Week Activity Heatmap Panel */}
       {showHeatmap && (
-      <div className={`${mode === 'both' ? 'lg:col-span-2 ' : ''}p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] flex flex-col justify-between gap-5`}>
+      <div className={`${mode === 'both' ? 'lg:col-span-2 ' : ''}p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] flex flex-col justify-between gap-5`}>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-              <CalendarDays className="w-4 h-4 text-zinc-500" />
+            <h2 className="text-base font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+              <CalendarDays className="w-4 h-4 text-emerald-500" />
               <span>Study Activity Heatmap</span>
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 font-mono tabular-nums">

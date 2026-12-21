@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import { motion } from 'motion/react';
 import {
   Bookmark,
   Clock,
@@ -26,7 +25,8 @@ import {
 import { ResumeCursorEntry, getChapterResumePreview } from '../utils/storage';
 import { VectorBoltSpark, VectorPlaySolid } from './DashboardIcons';
 import { CustomMockLaunchPayload } from './MockTestBuilderView';
-import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
+import { AnimatedNumber } from './MotionPrimitives';
+import { triggerHaptic } from '../utils/haptics';
 
 type PyqYearFilter =
   | 'all'
@@ -168,16 +168,41 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
       };
     }, [allPyqQuestions, progress.attempts]);
 
+    const filteredByYearPool = useMemo(() => {
+      if (yearFilter === 'all') return allPyqQuestions;
+      return allPyqQuestions.filter((q) => matchesPyqYear(q.ncertRef, yearFilter));
+    }, [allPyqQuestions, yearFilter]);
+
+    const yearAwareSubjectCounts = useMemo(() => {
+      if (yearFilter === 'all') return subjectPyqCounts;
+      const counts: Record<SubjectId, number> = {
+        chemistry: 0,
+        zoology: 0,
+        botany: 0,
+        physics: 0,
+      };
+      for (const item of STATIC_PYQ_BY_CHAPTER) {
+        const subj: SubjectId = item.chapter.subject ?? 'zoology';
+        counts[subj] += item.pyqQs.filter((q) => matchesPyqYear(q.ncertRef, yearFilter)).length;
+      }
+      return counts;
+    }, [yearFilter, subjectPyqCounts]);
+
     const allChapterPyqStats = useMemo(() => {
       const bookmarkSet = new Set(progress.bookmarks);
       return STATIC_PYQ_BY_CHAPTER.map(
-        ({ chapter, pyqQs, pyqCount, latestYear, avgPerYear, yearTags }) => {
+        ({ chapter, pyqQs, latestYear, avgPerYear, yearTags }) => {
+          const scopedPyqQs =
+            yearFilter === 'all'
+              ? pyqQs
+              : pyqQs.filter((q) => matchesPyqYear(q.ncertRef, yearFilter));
+          const pyqCount = scopedPyqQs.length;
           let attempted = 0;
           let correct = 0;
           let activeMistakes = 0;
           let bookmarksCount = 0;
 
-          for (const q of pyqQs) {
+          for (const q of scopedPyqQs) {
             const att = progress.attempts[q.id];
             if (att) {
               attempted++;
@@ -205,7 +230,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
 
           return {
             chapter,
-            pyqQs,
+            pyqQs: scopedPyqQs,
             pyqCount,
             latestYear,
             avgPerYear,
@@ -220,20 +245,15 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
           };
         }
       );
-    }, [progress, resumeCursors]);
+    }, [progress, resumeCursors, yearFilter]);
 
     const chapterItems = useMemo(() => {
       const qLower = query.trim().toLowerCase();
       const filtered = allChapterPyqStats.filter((item) => {
+        if (item.pyqCount === 0) return false;
         const subj: SubjectId = item.chapter.subject ?? 'zoology';
         if (subjectFilter !== 'all' && subj !== subjectFilter) return false;
         if (classFilter !== 'all' && item.chapter.classLevel !== classFilter) {
-          return false;
-        }
-        if (
-          yearFilter !== 'all' &&
-          !item.pyqQs.some((q) => matchesPyqYear(q.ncertRef, yearFilter))
-        ) {
           return false;
         }
         if (!qLower) return true;
@@ -258,7 +278,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
         );
       }
       return filtered;
-    }, [allChapterPyqStats, subjectFilter, classFilter, yearFilter, query, sortMode]);
+    }, [allChapterPyqStats, subjectFilter, classFilter, query, sortMode]);
 
     const handleLaunchPyqSprint = (
       mode: 'study' | 'test',
@@ -318,119 +338,145 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
       const accent = SUBJECT_ACCENTS[subj];
       const isActiveCard = attempted > 0 && completion < 100;
 
+      const isPhysics = subj === 'physics';
+      const isChemistry = subj === 'chemistry';
+      const isZoology = subj === 'zoology';
+      const progressBarColor = isPhysics
+        ? 'bg-gradient-to-r from-indigo-500 to-amber-500'
+        : isChemistry
+        ? 'bg-sky-500 dark:bg-sky-400'
+        : isZoology
+        ? 'bg-rose-500 dark:bg-rose-400'
+        : 'bg-emerald-500 dark:bg-emerald-400';
+      const countTextColor = isPhysics
+        ? 'text-indigo-700 dark:text-indigo-300'
+        : isChemistry
+        ? 'text-sky-700 dark:text-sky-300'
+        : isZoology
+        ? 'text-rose-700 dark:text-rose-300'
+        : 'text-emerald-700 dark:text-emerald-300';
+      const activeBorder = isPhysics
+        ? 'border-indigo-400 dark:border-indigo-500 border-b-indigo-500 dark:border-b-indigo-700'
+        : isChemistry
+        ? 'border-sky-400 dark:border-sky-500 border-b-sky-500 dark:border-b-sky-700'
+        : isZoology
+        ? 'border-rose-400 dark:border-rose-500 border-b-rose-500 dark:border-b-rose-700'
+        : 'border-emerald-400 dark:border-emerald-500 border-b-emerald-500 dark:border-b-emerald-700';
+      const ctaButtonCls = isPhysics
+        ? 'bg-indigo-500 hover:bg-indigo-400 border-indigo-600 border-b-indigo-700 text-white'
+        : isChemistry
+        ? 'bg-sky-500 hover:bg-sky-400 border-sky-600 border-b-sky-700 text-white'
+        : isZoology
+        ? 'bg-rose-500 hover:bg-rose-400 border-rose-600 border-b-rose-700 text-white'
+        : 'bg-emerald-500 hover:bg-emerald-400 border-emerald-600 border-b-emerald-700 text-white';
+
       const statusBadge =
         attempted === 0
           ? {
               label: 'Not started',
-              cls: 'bg-zinc-100 dark:bg-zinc-800/90 text-zinc-500 dark:text-zinc-400',
+              cls: 'bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400',
             }
           : {
               label: `${accuracy}% right`,
               cls:
                 accuracy >= 75
-                  ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300'
                   : accuracy >= 50
-                  ? 'bg-amber-500/12 text-amber-700 dark:text-amber-300'
-                  : 'bg-red-500/12 text-red-700 dark:text-red-300',
+                  ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300'
+                  : 'bg-red-50 dark:bg-red-950/50 border-red-300 dark:border-red-700 text-red-700 dark:text-red-300',
             };
 
       return (
-        <motion.div
+        <div
           key={`${subjectFilter}-${classFilter}-${yearFilter}-${sortMode}-${chapter.id}`}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.2,
-            delay: Math.min(0.2, cardIdx * 0.02),
-            ease: MOTION_EASE,
-          }}
-          className={`group p-4 sm:p-5 rounded-2xl border bg-white dark:bg-[#14151D] transition-all duration-150 flex flex-col justify-between gap-3.5 ${
+          className={`group p-4 sm:p-5 rounded-3xl border-2 border-b-[5px] bg-white dark:bg-[#14151D] transition-colors duration-150 flex flex-col justify-between gap-3.5 ${
             isActiveCard
-              ? 'border-[#1E1B5E] dark:border-indigo-400/75 shadow-[0_4px_18px_rgba(30,27,94,0.07)]'
-              : 'border-zinc-200/85 dark:border-zinc-800/90 shadow-[0_1px_6px_rgba(30,27,94,0.02)] hover:border-zinc-300 dark:hover:border-zinc-700'
+              ? activeBorder
+              : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-700'
           }`}
         >
           <div className="space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h3 className="text-[15px] sm:text-base font-semibold text-zinc-900 dark:text-zinc-50 leading-snug">
+                <h3 className="text-[15.5px] sm:text-base font-black text-zinc-800 dark:text-zinc-50 leading-snug tracking-tight">
                   {chapter.title}
                 </h3>
-                <p className="mt-0.5 text-xs italic text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-                  <span className={`not-italic inline-flex items-center gap-1 font-medium ${accent.text}`}>
-                    <span className={`w-1.5 h-1.5 rounded-full ${accent.dot}`} />
+                <p className="mt-0.5 text-xs font-bold text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                  <span className={`inline-flex items-center gap-1 font-extrabold ${accent.text}`}>
+                    <span className={`w-2 h-2 rounded-full ${accent.dot}`} />
                     {SUBJECT_LABELS[subj]}
                   </span>
                   <span>·</span>
-                  <span>
-                    {chapter.questions.length} PYQs
+                  <span className="tabular-nums">
+                    {pyqCount} {pyqCount === 1 ? 'PYQ' : 'PYQs'}
+                    {yearFilter !== 'all' ? ` (${yearFilter})` : ''}
                   </span>
                 </p>
               </div>
               <span
-                className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold font-mono tabular-nums whitespace-nowrap shrink-0 ${statusBadge.cls}`}
+                className={`px-2.5 py-0.5 rounded-xl border-2 text-[11px] font-extrabold font-mono tabular-nums whitespace-nowrap shrink-0 ${statusBadge.cls}`}
               >
                 {statusBadge.label}
               </span>
             </div>
 
-            {/* Clean Progress Bar + Right Count (TrackPrep Signature) */}
+            {/* Chunky Duolingo Progress Bar + Right Count */}
             <div className="flex items-center gap-3">
-              <div className="flex-1 h-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: completion / 100 }}
-                  transition={{
-                    duration: 0.4,
-                    delay: Math.min(0.18, cardIdx * 0.015),
-                    ease: MOTION_EASE,
-                  }}
-                  className="h-full w-full origin-left rounded-full bg-[#1E1B5E] dark:bg-indigo-400"
+              <div className="flex-1 h-2.5 rounded-full bg-zinc-200/80 dark:bg-zinc-800 overflow-hidden">
+                <div
+                  className={`h-full rounded-full transition-[width] duration-300 ${progressBarColor}`}
+                  style={{ width: `${Math.max(0, Math.min(100, completion))}%` }}
                 />
               </div>
-              <span className="text-xs font-mono font-semibold tabular-nums text-[#1E1B5E] dark:text-indigo-300 shrink-0">
+              <span className={`text-xs font-mono font-black tabular-nums shrink-0 ${countTextColor}`}>
                 {attempted} / {pyqCount}
               </span>
             </div>
           </div>
 
-          <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-2">
+          <div className="pt-3 border-t-2 border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
               {yearTags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-2 py-0.5 text-[10px] font-mono rounded-full border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50 dark:bg-[#191B24] text-zinc-600 dark:text-zinc-300"
+                  className="px-2 py-0.5 text-[10px] font-mono font-extrabold rounded-lg border-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-[#191B24] text-zinc-600 dark:text-zinc-300"
                 >
                   {tag}
                 </span>
               ))}
               {activeMistakes > 0 && (
-                <span className="inline-flex items-center gap-0.5 text-[11px] text-amber-600 dark:text-amber-400 font-mono tabular-nums">
+                <span className="inline-flex items-center gap-0.5 text-[11px] text-amber-600 dark:text-amber-400 font-mono font-extrabold tabular-nums">
                   <NotebookPen className="w-3 h-3" />
                   {activeMistakes}
                 </span>
               )}
               {bookmarksCount > 0 && (
-                <span className="inline-flex items-center gap-0.5 text-[11px] text-zinc-500 dark:text-zinc-400 font-mono tabular-nums">
+                <span className="inline-flex items-center gap-0.5 text-[11px] text-zinc-500 dark:text-zinc-400 font-mono font-extrabold tabular-nums">
                   <Bookmark className="w-3 h-3" />
                   {bookmarksCount}
                 </span>
               )}
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => onStartChapter(chapter.id, 'test', 'pyq')}
-                className="h-8 px-2.5 text-[11px] font-medium rounded-full border border-zinc-200 dark:border-zinc-700/80 bg-white dark:bg-[#191B24] text-zinc-700 dark:text-zinc-300 hover:border-indigo-400/50 transition-colors whitespace-nowrap inline-flex items-center gap-1 cursor-pointer"
+                onClick={() => {
+                  triggerHaptic(10);
+                  onStartChapter(chapter.id, 'test', 'pyq');
+                }}
+                className="h-9 px-3 text-[11.5px] font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#191B24] text-zinc-700 dark:text-zinc-200 hover:border-zinc-300 active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap inline-flex items-center gap-1 cursor-pointer"
               >
-                <Clock className="w-3 h-3" />
+                <Clock className="w-3 h-3 stroke-[2.5]" />
                 <span>Timed</span>
               </button>
               <button
                 type="button"
-                onClick={() => onStartChapter(chapter.id, 'study', 'pyq')}
-                className="h-8 px-3.5 text-[11px] font-semibold rounded-full bg-[#1E1B5E] text-white hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 active:scale-[0.98] transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer"
+                onClick={() => {
+                  triggerHaptic(10);
+                  onStartChapter(chapter.id, 'study', 'pyq');
+                }}
+                className={`h-9 px-3.5 text-[11.5px] font-black uppercase tracking-wide rounded-xl border-2 border-b-[3px] active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${ctaButtonCls}`}
               >
                 <VectorPlaySolid className="w-2.5 h-2.5" />
                 <span>
@@ -443,26 +489,26 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
               </button>
             </div>
           </div>
-        </motion.div>
+        </div>
       );
     };
 
     return (
       <div className="space-y-5">
-        {/* Top 3-Column Summary Card + Quick Sprints */}
-        <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] overflow-hidden">
-          <div className="grid grid-cols-3 divide-x divide-zinc-100 dark:divide-zinc-800/90 border-b border-zinc-100 dark:border-zinc-800/90">
-            <div className="py-3.5 px-3 text-center">
-              <p className="text-lg sm:text-xl font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
+        {/* Top 3-Column Duolingo Summary Card + Quick Sprints */}
+        <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] overflow-hidden">
+          <div className="grid grid-cols-3 divide-x-2 divide-zinc-100 dark:divide-zinc-800/90 border-b-2 border-zinc-100 dark:border-zinc-800/90">
+            <div className="py-4 px-3 text-center">
+              <p className="text-xl sm:text-2xl font-black font-mono tabular-nums text-zinc-800 dark:text-zinc-50">
                 <AnimatedNumber value={pyqSummary.attempted} />
               </p>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Solved</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 mt-0.5">Solved</p>
             </div>
-            <div className="py-3.5 px-3 text-center">
+            <div className="py-4 px-3 text-center">
               <p
-                className={`text-lg sm:text-xl font-bold font-mono tabular-nums ${
+                className={`text-xl sm:text-2xl font-black font-mono tabular-nums ${
                   pyqSummary.attempted === 0
-                    ? 'text-zinc-400 dark:text-zinc-600'
+                    ? 'text-zinc-300 dark:text-zinc-600'
                     : pyqSummary.accuracy >= 75
                     ? 'text-emerald-600 dark:text-emerald-400'
                     : 'text-amber-600 dark:text-amber-400'
@@ -474,35 +520,41 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
                   '—'
                 )}
               </p>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Right</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 mt-0.5">Right</p>
             </div>
-            <div className="py-3.5 px-3 text-center">
-              <p className="text-lg sm:text-xl font-bold font-mono tabular-nums text-[#1E1B5E] dark:text-indigo-300">
+            <div className="py-4 px-3 text-center">
+              <p className="text-xl sm:text-2xl font-black font-mono tabular-nums text-indigo-600 dark:text-indigo-400">
                 <AnimatedNumber value={pyqSummary.total} />
               </p>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Total PYQs</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 mt-0.5">Total PYQs</p>
             </div>
           </div>
 
-          <div className="px-4 py-3 bg-[#F6F7FD] dark:bg-[#191B26] flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="px-4 py-3.5 bg-zinc-50/90 dark:bg-[#191B26] flex flex-wrap items-center justify-between gap-2.5">
+            <p className="text-xs font-extrabold text-zinc-500 dark:text-zinc-400">
               Quick PYQ sprints · <span className="font-mono tabular-nums">1988–2026</span>
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 disabled={pyqSummary.total === 0}
-                onClick={() => handleLaunchPyqSprint('study', 50, true)}
-                className="h-8 px-3 text-xs font-medium rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#14151D] text-zinc-800 dark:text-zinc-200 hover:border-indigo-400/50 transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
+                onClick={() => {
+                  triggerHaptic(10);
+                  handleLaunchPyqSprint('study', 50, true);
+                }}
+                className="h-9 px-3 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-200 hover:border-emerald-400 active:translate-y-[1px] active:border-b-2 transition-all inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
               >
-                <FileCheck2 className="w-3.5 h-3.5 text-emerald-500" />
+                <FileCheck2 className="w-3.5 h-3.5 text-emerald-500 stroke-[2.5]" />
                 <span>2024–26 Papers</span>
               </button>
               <button
                 type="button"
                 disabled={pyqSummary.total === 0}
-                onClick={() => handleLaunchPyqSprint('study', 25, false)}
-                className="h-8 px-3 text-xs font-medium rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#14151D] text-zinc-800 dark:text-zinc-200 hover:border-indigo-400/50 transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
+                onClick={() => {
+                  triggerHaptic(10);
+                  handleLaunchPyqSprint('study', 25, false);
+                }}
+                className="h-9 px-3 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-200 hover:border-indigo-400 active:translate-y-[1px] active:border-b-2 transition-all inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
               >
                 <VectorBoltSpark className="w-3.5 h-3.5 text-indigo-500" />
                 <span>25-Q Sprint</span>
@@ -510,8 +562,11 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
               <button
                 type="button"
                 disabled={pyqSummary.total === 0}
-                onClick={() => handleLaunchPyqSprint('test', 45, false)}
-                className="h-8 px-3.5 text-xs font-semibold rounded-full bg-[#1E1B5E] text-white hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
+                onClick={() => {
+                  triggerHaptic(10);
+                  handleLaunchPyqSprint('test', 45, false);
+                }}
+                className="h-9 px-3.5 text-xs font-black uppercase tracking-wide rounded-xl border-2 border-indigo-600 border-b-[3px] border-b-indigo-800 bg-indigo-500 text-white hover:bg-indigo-400 active:translate-y-[1px] active:border-b-2 transition-all inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
               >
                 <VectorPlaySolid className="w-3 h-3" />
                 <span>45-Q Timed Mock</span>
@@ -520,31 +575,34 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
           </div>
         </div>
 
-        {/* Filters & Year Strip */}
+        {/* Tactile Duolingo Filters & Year Strip */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               {(
                 [
-                  ['all', `All (${pyqSummary.total})`, pyqSummary.total],
-                  ['chemistry', `Chemistry (${subjectPyqCounts.chemistry})`, subjectPyqCounts.chemistry],
-                  ['zoology', `Zoology (${subjectPyqCounts.zoology})`, subjectPyqCounts.zoology],
-                  ['botany', `Botany (${subjectPyqCounts.botany})`, subjectPyqCounts.botany],
-                  ['physics', `Physics (${subjectPyqCounts.physics})`, subjectPyqCounts.physics],
+                  ['all', `All (${filteredByYearPool.length})`, filteredByYearPool.length, 'bg-emerald-500 border-emerald-600 border-b-emerald-700 text-white'],
+                  ['chemistry', `Chemistry (${yearAwareSubjectCounts.chemistry})`, yearAwareSubjectCounts.chemistry, 'bg-sky-500 border-sky-600 border-b-sky-700 text-white'],
+                  ['zoology', `Zoology (${yearAwareSubjectCounts.zoology})`, yearAwareSubjectCounts.zoology, 'bg-rose-500 border-rose-600 border-b-rose-700 text-white'],
+                  ['botany', `Botany (${yearAwareSubjectCounts.botany})`, yearAwareSubjectCounts.botany, 'bg-emerald-500 border-emerald-600 border-b-emerald-700 text-white'],
+                  ['physics', `Physics (${yearAwareSubjectCounts.physics})`, yearAwareSubjectCounts.physics, 'bg-indigo-500 border-indigo-600 border-b-indigo-700 text-white'],
                 ] as const
               )
                 .filter(([subj, , count]) => subj === 'all' || count > 0)
-                .map(([subj, label]) => {
+                .map(([subj, label, , activeCls]) => {
                   const active = subjectFilter === subj;
                   return (
                     <button
                       key={subj}
                       type="button"
-                      onClick={() => setSubjectFilter(subj)}
-                      className={`h-8 px-3.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                      onClick={() => {
+                        triggerHaptic(10);
+                        setSubjectFilter(subj);
+                      }}
+                      className={`h-9 px-3.5 rounded-2xl border-2 border-b-[3px] text-xs font-extrabold transition-all active:translate-y-[1px] active:border-b-2 cursor-pointer ${
                         active
-                          ? 'bg-[#4F46E5] text-white shadow-xs'
-                          : 'bg-white dark:bg-[#14151D] border border-zinc-200/90 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-indigo-400/50'
+                          ? activeCls
+                          : 'bg-white dark:bg-[#14151D] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-zinc-300'
                       }`}
                     >
                       {label}
@@ -554,19 +612,19 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
             </div>
 
             <div className="relative w-full sm:w-56">
-              <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search chapter or year..."
-                className="w-full h-8 pl-8 pr-3 text-xs rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-indigo-500"
+                className="w-full h-9 pl-9 pr-3 text-xs font-bold rounded-2xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-emerald-500"
               />
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               {(
                 [
                   ['all', 'All'],
@@ -579,11 +637,14 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
                   <button
                     key={lvl}
                     type="button"
-                    onClick={() => setClassFilter(lvl)}
-                    className={`h-8 px-3.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                    onClick={() => {
+                      triggerHaptic(10);
+                      setClassFilter(lvl);
+                    }}
+                    className={`h-9 px-3.5 rounded-2xl border-2 border-b-[3px] text-xs font-extrabold transition-all active:translate-y-[1px] active:border-b-2 cursor-pointer ${
                       active
-                        ? 'bg-[#1E1B5E] dark:bg-indigo-500 text-white shadow-xs'
-                        : 'bg-white dark:bg-[#14151D] border border-zinc-200/90 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-indigo-400/50'
+                        ? 'bg-zinc-800 dark:bg-zinc-100 border-zinc-900 dark:border-zinc-200 border-b-black dark:border-b-zinc-300 text-white dark:text-zinc-900'
+                        : 'bg-white dark:bg-[#14151D] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-zinc-300'
                     }`}
                   >
                     {label}
@@ -596,7 +657,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
               value={sortMode}
               onChange={(e) => setSortMode(e.target.value as PyqSortMode)}
               aria-label="Sort PYQ chapters"
-              className="h-8 px-3 text-xs font-medium rounded-full border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-200 focus:outline-none focus:border-indigo-500 cursor-pointer"
+              className="h-9 px-3 text-xs font-extrabold rounded-2xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-200 focus:outline-none focus:border-emerald-500 cursor-pointer"
             >
               <option value="most-asked">Most asked</option>
               <option value="ncert">NCERT Order</option>
@@ -604,19 +665,22 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
             </select>
           </div>
 
-          {/* Year Timeline Pills */}
-          <div className="flex items-center gap-1 overflow-x-auto pb-1">
+          {/* Year Timeline Buttons */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
             {PYQ_YEAR_TABS.map((tab) => {
               const active = yearFilter === tab.id;
               return (
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setYearFilter(tab.id)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-mono font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  onClick={() => {
+                    triggerHaptic(10);
+                    setYearFilter(tab.id);
+                  }}
+                  className={`px-3 py-1.5 rounded-xl border-2 text-[11px] font-mono font-extrabold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-[#1E1B5E]/10 text-[#1E1B5E] dark:bg-indigo-500/20 dark:text-indigo-200 font-semibold'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                      ? 'border-indigo-400 border-b-[3px] border-b-indigo-600 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:border-indigo-500 dark:text-indigo-200'
+                      : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/70'
                   }`}
                 >
                   {tab.label}
@@ -628,9 +692,9 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
 
         {/* PYQ Chapter Cards */}
         {chapterItems.length === 0 ? (
-          <div className="p-10 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-center space-y-2">
+          <div className="p-10 rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-center space-y-2">
             {query.trim() ? (
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              <p className="text-sm font-bold text-zinc-600 dark:text-zinc-400">
                 No PYQ chapters match &ldquo;{query}&rdquo;.
               </p>
             ) : (

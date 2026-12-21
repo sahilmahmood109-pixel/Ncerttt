@@ -404,26 +404,88 @@ export const AnimatedGoalRing: React.FC<{
 };
 
 /**
- * Shimmer skeleton placeholder while lazy-loaded route chunks mount.
+ * Route-aware shimmer skeleton placeholder while lazy-loaded Vault, Chapter, and Note views mount.
  */
-export const ViewLoadingSkeleton: React.FC = () => (
-  <div className="space-y-6 py-2" aria-busy="true" aria-label="Loading view">
-    <div className="space-y-2.5">
-      <div className="h-3 w-40 rounded-md kyn-skeleton" />
-      <div className="h-8 w-64 max-w-[75%] rounded-lg kyn-skeleton" />
+export const ViewLoadingSkeleton: React.FC<{
+  variant?: 'default' | 'vault' | 'notes';
+}> = ({ variant = 'default' }) => {
+  if (variant === 'vault') {
+    return (
+      <div className="max-w-5xl mx-auto space-y-5 py-1" aria-busy="true" aria-label="Loading vault">
+        <div className="rounded-3xl border-2 border-zinc-200/70 dark:border-zinc-800/80 bg-white dark:bg-[#14151D] p-4 sm:p-5 space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-2xl kyn-skeleton shrink-0" />
+              <div className="space-y-2">
+                <div className="h-5 w-36 rounded-lg kyn-skeleton" />
+                <div className="h-3 w-24 rounded-md kyn-skeleton" />
+              </div>
+            </div>
+            <div className="h-9 w-24 rounded-xl kyn-skeleton" />
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="h-11 rounded-2xl kyn-skeleton" />
+            ))}
+          </div>
+        </div>
+        <div className="h-64 w-full rounded-3xl border-2 border-zinc-200/70 dark:border-zinc-800/80 kyn-skeleton" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="h-24 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/80 kyn-skeleton" />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === 'notes') {
+    return (
+      <div className="space-y-5 py-1" aria-busy="true" aria-label="Loading chapters and notes">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="h-8 w-52 rounded-xl kyn-skeleton" />
+          <div className="h-10 w-full sm:w-64 rounded-xl kyn-skeleton" />
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="h-9 w-24 rounded-xl kyn-skeleton" />
+          ))}
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className="h-36 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/80 p-4 space-y-3 bg-white/60 dark:bg-[#131316]/60">
+              <div className="h-3 w-32 rounded-md kyn-skeleton" />
+              <div className="h-5 w-3/4 rounded-lg kyn-skeleton" />
+              <div className="pt-4 flex gap-2">
+                <div className="h-9 flex-1 rounded-xl kyn-skeleton" />
+                <div className="h-9 w-20 rounded-xl kyn-skeleton" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6 py-2" aria-busy="true" aria-label="Loading view">
+      <div className="space-y-2.5">
+        <div className="h-3 w-40 rounded-md kyn-skeleton" />
+        <div className="h-8 w-64 max-w-[75%] rounded-lg kyn-skeleton" />
+      </div>
+      <div className="h-36 w-full rounded-2xl border border-zinc-200/70 dark:border-zinc-800/80 kyn-skeleton" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        {[0, 1, 2, 3].map((i) => (
+          <div
+            key={i}
+            className="h-24 rounded-xl border border-zinc-200/70 dark:border-zinc-800/80 kyn-skeleton"
+          />
+        ))}
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="h-44 rounded-xl border border-zinc-200/70 dark:border-zinc-800/80 kyn-skeleton" />
+        <div className="h-44 rounded-xl border border-zinc-200/70 dark:border-zinc-800/80 kyn-skeleton" />
+      </div>
     </div>
-    <div className="h-36 w-full rounded-2xl border border-zinc-200/70 dark:border-zinc-800/80 kyn-skeleton" />
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-      {[0, 1, 2, 3].map((i) => (
-        <div
-          key={i}
-          className="h-24 rounded-xl border border-zinc-200/70 dark:border-zinc-800/80 kyn-skeleton"
-        />
-      ))}
-    </div>
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div className="h-44 rounded-xl border border-zinc-200/70 dark:border-zinc-800/80 kyn-skeleton" />
-      <div className="h-44 rounded-xl border border-zinc-200/70 dark:border-zinc-800/80 kyn-skeleton" />
-    </div>
-  </div>
-);
+  );
+};

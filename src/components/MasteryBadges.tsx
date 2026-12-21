@@ -249,10 +249,10 @@ export const MasteryBadges: React.FC<MasteryBadgesProps> = ({
   }, [badges, filter]);
 
   return (
-    <section className="rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] p-6">
+    <section className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
         <div>
-          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+          <h2 className="text-base font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
             <Award className="w-4 h-4 text-amber-500" />
             <span>Mastery Badges</span>
             <span className="text-xs font-mono font-normal tabular-nums text-zinc-500 dark:text-zinc-400">
@@ -264,7 +264,7 @@ export const MasteryBadges: React.FC<MasteryBadgesProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 self-start sm:self-auto">
+        <div className="flex items-center gap-1 p-1.5 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border-2 border-b-[3px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 self-start sm:self-auto">
           {(
             [
               ['all', 'All'],
@@ -275,9 +275,9 @@ export const MasteryBadges: React.FC<MasteryBadgesProps> = ({
             <button
               key={key}
               onClick={() => setFilter(key)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-extrabold rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 filter === key
-                  ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
+                  ? 'bg-emerald-500 text-white border-b-2 border-emerald-700'
                   : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
               }`}
             >
@@ -316,10 +316,10 @@ export const MasteryBadges: React.FC<MasteryBadgesProps> = ({
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   whileHover={{ y: -2 }}
-                  className={`group p-4 rounded-xl border transition-colors flex flex-col justify-between gap-3.5 ${
+                  className={`group p-4 rounded-2xl border-2 border-b-[4px] transition-colors flex flex-col justify-between gap-3.5 ${
                     badge.unlocked
-                      ? `${tierStyle.cardBorder} bg-zinc-50/75 dark:bg-[#17171C]`
-                      : 'border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#131316]'
+                      ? `${tierStyle.cardBorder} bg-zinc-50/80 dark:bg-[#181922]`
+                      : 'border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D]'
                   }`}
                 >
                   <div className="space-y-3">
@@ -360,7 +360,7 @@ export const MasteryBadges: React.FC<MasteryBadgesProps> = ({
 
                     <div>
                       <h3
-                        className={`text-sm font-semibold leading-snug ${
+                        className={`text-sm font-black leading-snug ${
                           badge.unlocked
                             ? 'text-zinc-900 dark:text-zinc-50'
                             : 'text-zinc-700 dark:text-zinc-300'
@@ -381,7 +381,7 @@ export const MasteryBadges: React.FC<MasteryBadgesProps> = ({
                         {badge.current.toLocaleString()} / {badge.target.toLocaleString()} {badge.unitLabel}
                       </span>
                     </div>
-                    <div className="h-1.5 w-full rounded-full bg-zinc-200/80 dark:bg-zinc-800 overflow-hidden">
+                    <div className="h-3 w-full rounded-full bg-zinc-200/80 dark:bg-zinc-800 overflow-hidden p-[2px]">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${pct}%` }}
@@ -390,10 +390,12 @@ export const MasteryBadges: React.FC<MasteryBadgesProps> = ({
                           delay: 0.06 + idx * 0.025,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className={`h-full rounded-full ${
+                        className={`relative h-full rounded-full overflow-hidden ${
                           badge.unlocked ? tierStyle.bar : 'bg-zinc-400 dark:bg-zinc-600'
                         }`}
-                      />
+                      >
+                        <div className="absolute inset-x-1 top-0.5 h-1 rounded-full bg-white/30" />
+                      </motion.div>
                     </div>
                   </div>
                 </motion.div>

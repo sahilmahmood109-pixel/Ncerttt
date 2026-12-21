@@ -336,7 +336,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -4 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-2xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] shadow-2xl overflow-hidden flex flex-col max-h-[78vh]"
+            className="relative z-10 w-full max-w-2xl rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] shadow-2xl overflow-hidden flex flex-col max-h-[78vh]"
           >
             {/* Search Input Header */}
             <div className="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800">
@@ -365,7 +365,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-2 py-1 text-[11px] font-mono rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer shrink-0"
+                className="px-2.5 py-1 text-[11px] font-mono font-bold rounded-lg border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-900 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer shrink-0"
               >
                 ESC
               </button>
@@ -388,9 +388,9 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                     key={cat}
                     type="button"
                     onClick={() => setCategory(cat)}
-                    className={`relative px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`relative px-3 py-1.5 text-xs font-extrabold rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
-                        ? 'text-zinc-50 dark:text-zinc-950'
+                        ? 'text-white'
                         : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/70'
                     }`}
                   >
@@ -398,7 +398,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                       <motion.span
                         layoutId="search-category-pill"
                         transition={{ duration: 0.2, ease: MOTION_EASE }}
-                        className="absolute inset-0 rounded-md bg-zinc-900 dark:bg-zinc-100"
+                        className="absolute inset-0 rounded-xl bg-emerald-500 border-2 border-b-[3px] border-emerald-600 border-b-emerald-700"
                       />
                     )}
                     <span className="relative z-10">{label}</span>
@@ -429,7 +429,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                           setQuery(term);
                           inputRef.current?.focus();
                         }}
-                        className="px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#18181D] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                        className="px-3.5 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-900 bg-zinc-50/80 dark:bg-[#1A1C26] text-zinc-700 dark:text-zinc-200 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 hover:border-emerald-300 dark:hover:border-emerald-700 active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
                       >
                         {term}
                       </button>

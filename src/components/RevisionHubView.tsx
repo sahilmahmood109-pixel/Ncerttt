@@ -741,14 +741,14 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: MOTION_EASE }}
-          className="rounded-3xl border-2 border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-indigo-500 border-b-4 border-indigo-700 flex items-center justify-center text-white shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-indigo-500 border-2 border-indigo-400 border-b-4 border-b-indigo-700 flex items-center justify-center text-white shrink-0">
               <Layers className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-none truncate">
+              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 leading-none truncate">
                 Flashcards
               </h1>
               <p className="mt-1 text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums">
@@ -788,10 +788,10 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
               [
                 ['all', `All (${allFlashcards.length})`, 'bg-indigo-500'],
                 ['chemistry', 'Chemistry', 'bg-sky-500'],
-                ['physics', 'Physics', 'bg-rose-500'],
+                ['physics', 'Physics', 'bg-indigo-500'],
                 ['botany', 'Botany', 'bg-emerald-500'],
-                ['zoology', 'Zoology', 'bg-indigo-500'],
-                ['mistakes', `Mistakes (${mistakeCards.length})`, 'bg-rose-500'],
+                ['zoology', 'Zoology', 'bg-rose-500'],
+                ['mistakes', `Mistakes (${mistakeCards.length})`, 'bg-amber-600'],
                 ['bookmarks', `Saved (${bookmarkCards.length})`, 'bg-amber-500'],
               ] as const
             ).map(([key, label, dotClass]) => {
@@ -870,8 +870,8 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
             className="space-y-4"
           >
             {!currentCard ? (
-              <div className="p-12 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_4px_24px_rgba(30,27,94,0.04)] text-center space-y-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-[#EEF0FA] dark:bg-indigo-500/15 mx-auto flex items-center justify-center">
+              <div className="p-12 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-center space-y-3.5">
+                <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 border-2 border-b-4 border-indigo-200 dark:border-indigo-500/30 mx-auto flex items-center justify-center">
                   {deckSubject === 'mistakes' ? (
                     <PracticeMistakeIcon className="w-6 h-6" active />
                   ) : deckSubject === 'bookmarks' ? (
@@ -880,10 +880,10 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                     <Layers className="w-6 h-6 text-indigo-500" />
                   )}
                 </div>
-                <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+                <h2 className="text-lg font-black text-zinc-900 dark:text-zinc-100">
                   No flashcards in this filter
                 </h2>
-                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm font-semibold text-zinc-500 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
                   {deckSubject === 'mistakes'
                     ? 'Your active Mistake Notebook is currently clear! Practice any chapter to auto-build personal mistake flashcards.'
                     : deckSubject === 'bookmarks'
@@ -897,7 +897,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                     setDeckClass('all');
                     setStatusFilter('all');
                   }}
-                  className="px-4 py-2 text-xs font-semibold rounded-full bg-[#1E1B5E] text-white dark:bg-indigo-500 hover:bg-[#2A267A] transition-colors cursor-pointer"
+                  className="px-5 py-2.5 text-xs font-extrabold rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white border-2 border-b-4 border-indigo-600 border-b-indigo-700 active:translate-y-[2px] active:border-b-2 transition-all cursor-pointer"
                 >
                   Reset Deck Filters
                 </button>
@@ -917,7 +917,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                     : 0;
 
                 return (
-                  <div className="relative p-4 sm:p-6 rounded-3xl border-2 border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] space-y-5 overflow-hidden">
+                  <div className="relative p-4 sm:p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] space-y-5 overflow-hidden">
                     {/* Micro Celebration Confetti Burst on Mastered */}
                     {celebrateBurstKey > 0 && (
                       <ConfettiBurst
@@ -937,17 +937,17 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                           >
                             {SUBJECT_LABELS[currentCard.subject]}
                           </span>
-                          <span className="px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 font-mono font-bold text-[11px]">
+                          <span className="px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 font-mono font-bold text-[11px]">
                             {currentCard.classLevel} · Ch. {currentCard.chapterCode}
                           </span>
                         </div>
 
-                        <span className="px-3 py-1 rounded-xl bg-indigo-500 text-white font-mono font-extrabold text-[11px] tabular-nums">
+                        <span className="px-3 py-1 rounded-xl bg-indigo-500 border-b-2 border-indigo-700 text-white font-mono font-extrabold text-[11px] tabular-nums">
                           {clampedCardPosition} / {filteredCards.length}
                         </span>
                       </div>
 
-                      <div className="h-3 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden p-0.5">
+                      <div className="h-3.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden p-0.5">
                         <motion.div
                           initial={false}
                           animate={{ scaleX: deckRatio }}
@@ -956,8 +956,10 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                             stiffness: 300,
                             damping: 30,
                           }}
-                          className={`h-full w-full origin-left rounded-full ${cardTheme.progressFill}`}
-                        />
+                          className={`relative h-full w-full origin-left rounded-full overflow-hidden ${cardTheme.progressFill}`}
+                        >
+                          <div className="h-1 w-full rounded-full bg-white/30 mt-0.5 mx-1" />
+                        </motion.div>
                       </div>
                     </div>
 

@@ -6,6 +6,7 @@ import {
   BookOpen,
   BookOpenCheck,
   BookOpenText,
+  ListChecks,
   FileCheck2,
   FileText,
   FlaskConical,
@@ -46,6 +47,7 @@ export interface MobileBottomTab {
 export interface GetNavGroupsParams {
   isAdmin: boolean;
   totalPyqCount: number;
+  sessionsCount: number;
   activeMistakeCount: number;
   unanalyzedMistakeCount: number;
   notedQuestionCount: number;
@@ -60,6 +62,7 @@ export interface GetNavGroupsParams {
 export function getNavGroups({
   isAdmin,
   totalPyqCount,
+  sessionsCount,
   activeMistakeCount,
   unanalyzedMistakeCount,
   notedQuestionCount,
@@ -101,6 +104,12 @@ export function getNavGroups({
           label: 'Mock Builder',
           icon: <SlidersHorizontal className="w-4 h-4" />,
         },
+        {
+          id: 'my-tests',
+          label: 'My Tests',
+          icon: <ListChecks className="w-4 h-4 text-sky-500" />,
+          count: sessionsCount > 0 ? sessionsCount : undefined,
+        },
       ],
     },
     {
@@ -109,7 +118,7 @@ export function getNavGroups({
         {
           id: 'organic-lab',
           label: 'Organic Lab',
-          icon: <FlaskConical className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
+          icon: <FlaskConical className="w-4 h-4 text-teal-600 dark:text-teal-400" />,
           count: 328,
         },
         {
@@ -121,19 +130,19 @@ export function getNavGroups({
         {
           id: 'bio-vault',
           label: 'Bio Vault',
-          icon: <BookOpenCheck className="w-4 h-4 text-amber-600 dark:text-amber-400" />,
+          icon: <BookOpenCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
           count: CATALOG_COUNTS.bioVaultEntries,
         },
         {
           id: 'inorganic-vault',
           label: 'Inorganic Vault',
-          icon: <Atom className="w-4 h-4 text-teal-700 dark:text-teal-400" />,
+          icon: <Atom className="w-4 h-4 text-sky-600 dark:text-sky-400" />,
           count: CATALOG_COUNTS.inorganicVaultEntries,
         },
         {
           id: 'linewise',
           label: 'NCERT LineWise',
-          icon: <BookOpenText className="w-4 h-4" />,
+          icon: <BookOpenText className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
         },
         {
           id: 'revision',

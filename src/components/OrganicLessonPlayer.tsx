@@ -359,14 +359,14 @@ export const OrganicLessonPlayer: React.FC<OrganicLessonPlayerProps> = ({
           initial={{ opacity: 0, scale: 0.94, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.3, ease: MOTION_EASE }}
-          className="rounded-3xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-6 sm:p-8 text-center space-y-6"
+          className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-6 sm:p-8 text-center space-y-6"
         >
-          <div className="mx-auto w-20 h-20 rounded-3xl bg-amber-400 border-b-4 border-amber-600 flex items-center justify-center shadow-md">
+          <div className="mx-auto w-20 h-20 rounded-3xl bg-amber-400 border-2 border-amber-300 border-b-4 border-b-amber-600 flex items-center justify-center shadow-md">
             <Crown className="w-10 h-10 text-amber-950" />
           </div>
 
           <div className="space-y-1.5">
-            <h2 className="text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-zinc-50 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-zinc-950 dark:text-zinc-50 tracking-tight">
               {finalResult.perfect
                 ? 'Perfect Lesson!'
                 : 'Lesson Complete!'}
@@ -497,7 +497,7 @@ export const OrganicLessonPlayer: React.FC<OrganicLessonPlayerProps> = ({
         </div>
 
         {/* HD Vector Reaction Prompt Plate */}
-        <div className="rounded-2xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-4 sm:p-6 space-y-2.5">
+        <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-4 sm:p-6 space-y-2.5">
           <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
             {currentItem.card.title}
           </p>

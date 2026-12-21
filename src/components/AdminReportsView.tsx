@@ -110,9 +110,9 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
 
   if (!authUser || !isAdminEmail) {
     return (
-      <div className="p-12 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-center space-y-2">
+      <div className="p-12 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-center space-y-2">
         <ShieldCheck className="w-8 h-8 text-zinc-400 mx-auto" />
-        <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+        <h2 className="text-base font-black text-zinc-900 dark:text-zinc-100">
           Admin Access Only
         </h2>
         <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto">
@@ -175,7 +175,7 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Private Admin Inbox · Visible only to {ADMIN_EMAIL}</span>
           </div>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <h1 className="mt-1 text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50">
             Student Question Reports &amp; Live Corrections
           </h1>
           <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
@@ -220,27 +220,27 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
 
       {/* Summary Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Total Reports</p>
-          <p className="mt-1.5 text-2xl font-semibold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
+        <div className="p-4 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D]">
+          <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Total Reports</p>
+          <p className="mt-1.5 text-2xl font-black font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
             {counts.total}
           </p>
         </div>
-        <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Pending Review</p>
-          <p className="mt-1.5 text-2xl font-semibold font-mono tabular-nums text-amber-600 dark:text-amber-400">
+        <div className="p-4 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D]">
+          <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Pending Review</p>
+          <p className="mt-1.5 text-2xl font-black font-mono tabular-nums text-amber-600 dark:text-amber-400">
             {counts.pending}
           </p>
         </div>
-        <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Reviewed</p>
-          <p className="mt-1.5 text-2xl font-semibold font-mono tabular-nums text-sky-600 dark:text-sky-400">
+        <div className="p-4 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D]">
+          <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Reviewed</p>
+          <p className="mt-1.5 text-2xl font-black font-mono tabular-nums text-sky-600 dark:text-sky-400">
             {counts.reviewed}
           </p>
         </div>
-        <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Resolved / Fixed</p>
-          <p className="mt-1.5 text-2xl font-semibold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+        <div className="p-4 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D]">
+          <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Resolved / Fixed</p>
+          <p className="mt-1.5 text-2xl font-black font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
             {counts.resolved}
           </p>
         </div>
@@ -248,7 +248,7 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
 
       {/* Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-2xl bg-zinc-100 dark:bg-[#181A24] border-2 border-zinc-200/80 dark:border-zinc-800">
           {(
             [
               ['all', `All (${counts.total})`],
@@ -262,10 +262,10 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
               key={st}
               type="button"
               onClick={() => setStatusFilter(st)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-extrabold rounded-xl transition-all whitespace-nowrap cursor-pointer ${
                 statusFilter === st
-                  ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
-                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                  ? 'bg-emerald-500 border-2 border-b-[3px] border-emerald-600 border-b-emerald-700 text-white'
+                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 border-2 border-transparent'
               }`}
             >
               {label}
@@ -306,9 +306,9 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
 
       {/* Report List */}
       {reports.length === 0 ? (
-        <div className="p-12 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] text-center space-y-2.5">
+        <div className="p-12 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-center space-y-2.5">
           <CheckCircle2 className="w-8 h-8 text-emerald-500 mx-auto" />
-          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+          <h2 className="text-base font-black text-zinc-900 dark:text-zinc-100">
             No student question reports yet
           </h2>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
@@ -316,7 +316,7 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
           </p>
         </div>
       ) : filteredReports.length === 0 ? (
-        <div className="p-10 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-center text-sm text-zinc-500 dark:text-zinc-400">
+        <div className="p-10 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-center text-sm font-bold text-zinc-500 dark:text-zinc-400">
           No reports match your current filter.
         </div>
       ) : (
@@ -359,7 +359,7 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.98 }}
-                  className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-4"
+                  className="p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] space-y-4"
                 >
                   {/* Top Bar: Chapter, Question ID, Reporter Info, Actions */}
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -410,7 +410,7 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
                         <button
                           type="button"
                           onClick={() => onEditQuestion(liveQuestion, report)}
-                          className="px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                          className="px-3.5 py-2 text-xs font-extrabold rounded-xl bg-emerald-500 hover:bg-emerald-400 border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 text-white active:translate-y-[2px] active:border-b-2 transition-all inline-flex items-center gap-1.5 cursor-pointer"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                           <span>Edit &amp; Fix Question Live</span>

@@ -244,6 +244,21 @@
   will-change: transform, opacity;
 }
 
+@keyframes kyn-tab-enter {
+  from {
+    opacity: 0.72;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.kyn-tab-enter {
+  animation: kyn-tab-enter 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .kyn-opt-pop {
   animation: kyn-opt-pop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -684,6 +699,45 @@
 
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Reading Font Scaling & Distraction-Free Focus Mode */
+:root {
+  --reading-scale: 1;
+}
+
+.kyn-reading-surface {
+  transition: font-size 150ms ease;
+}
+
+@supports (zoom: 1) {
+  .kyn-reading-scale-content {
+    zoom: var(--reading-scale, 1);
+  }
+}
+
+@supports not (zoom: 1) {
+  .kyn-reading-scale-content {
+    font-size: calc(1rem * var(--reading-scale, 1));
+  }
+}
+
+html[data-reading-focus="true"] .kyn-app-chrome {
+  display: none !important;
+}
+
+html[data-reading-focus="true"] .kyn-app-shell {
+  padding-left: 0 !important;
+}
+
+html[data-reading-focus="true"] .kyn-app-main {
+  padding-top: max(1rem, env(safe-area-inset-top, 0px)) !important;
+  padding-bottom: max(5.5rem, calc(4.75rem + env(safe-area-inset-bottom, 0px))) !important;
+  max-width: 56rem !important;
+}
+
+html[data-reading-focus="true"] .kyn-vault-overlay {
+  display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

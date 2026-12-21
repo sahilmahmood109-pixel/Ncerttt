@@ -12,6 +12,7 @@ export type AppView =
   | 'revision'
   | 'pyq'
   | 'builder'
+  | 'my-tests'
   | 'mistakes'
   | 'ai-notes'
   | 'my-notes'

@@ -312,7 +312,7 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Admin Panel · Registered Users Directory ({ADMIN_EMAIL})</span>
             </div>
-            <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+            <h1 className="mt-1 text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50">
               Registered Users &amp; Sign-Ups
             </h1>
             <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
@@ -329,7 +329,7 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
                 type="button"
                 onClick={handleRefreshList}
                 disabled={refreshingUsers}
-                className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-3.5 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1E202B] active:translate-y-[1px] active:border-b-2 transition-all inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 ${refreshingUsers ? 'animate-spin' : ''}`}
@@ -341,7 +341,7 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
             <button
               type="button"
               onClick={handleCopyAllEmails}
-              className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1E202B] active:translate-y-[1px] active:border-b-2 transition-all inline-flex items-center gap-1.5 cursor-pointer"
             >
               {copiedAll ? (
                 <Check className="w-3.5 h-3.5 text-emerald-500" />
@@ -354,7 +354,7 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
             <button
               type="button"
               onClick={handleExportCsv}
-              className="px-3.5 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 text-xs font-extrabold rounded-xl bg-emerald-500 hover:bg-emerald-400 border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 text-white active:translate-y-[2px] active:border-b-2 transition-all inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export CSV</span>
@@ -411,12 +411,12 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
 
         {/* Summary Metric Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
-            <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="p-4 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D]">
+            <div className="flex items-center justify-between text-xs font-bold text-zinc-500 dark:text-zinc-400">
               <span>Total Signed-Up Users</span>
               <Users className="w-4 h-4 text-zinc-400" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">
+            <div className="mt-2 text-2xl font-mono font-black tabular-nums text-zinc-900 dark:text-zinc-50">
               {stats.total}
             </div>
             <div className="mt-1 text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
@@ -424,12 +424,12 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
             </div>
           </div>
 
-          <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
-            <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="p-4 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D]">
+            <div className="flex items-center justify-between text-xs font-bold text-zinc-500 dark:text-zinc-400">
               <span>New Today (24h)</span>
               <Calendar className="w-4 h-4 text-zinc-400" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">
+            <div className="mt-2 text-2xl font-mono font-black tabular-nums text-zinc-900 dark:text-zinc-50">
               {stats.signedUpToday}
             </div>
             <div className="mt-1 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
@@ -437,12 +437,12 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
             </div>
           </div>
 
-          <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
-            <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="p-4 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D]">
+            <div className="flex items-center justify-between text-xs font-bold text-zinc-500 dark:text-zinc-400">
               <span>Sign-Up Methods</span>
               <Mail className="w-4 h-4 text-zinc-400" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">
+            <div className="mt-2 text-2xl font-mono font-black tabular-nums text-zinc-900 dark:text-zinc-50">
               {stats.googleCount}G / {stats.emailPasswordCount}E
             </div>
             <div className="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400">
@@ -450,12 +450,12 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
             </div>
           </div>
 
-          <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
-            <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="p-4 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D]">
+            <div className="flex items-center justify-between text-xs font-bold text-zinc-500 dark:text-zinc-400">
               <span>Verified Emails</span>
               <UserCheck className="w-4 h-4 text-zinc-400" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">
+            <div className="mt-2 text-2xl font-mono font-black tabular-nums text-zinc-900 dark:text-zinc-50">
               {stats.verifiedCount}
             </div>
             <div className="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400">
@@ -480,7 +480,7 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+            <div className="flex items-center gap-1 p-1 rounded-2xl bg-zinc-100 dark:bg-[#181A24] border-2 border-zinc-200/80 dark:border-zinc-800">
               {(
                 [
                   ['all', 'All Users'],
@@ -492,10 +492,10 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
                   key={key}
                   type="button"
                   onClick={() => setProviderFilter(key)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-extrabold rounded-xl transition-all cursor-pointer ${
                     providerFilter === key
-                      ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                      ? 'bg-emerald-500 border-2 border-b-[3px] border-emerald-600 border-b-emerald-700 text-white'
+                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 border-2 border-transparent'
                   }`}
                 >
                   {label}
@@ -510,7 +510,7 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
                   e.target.value as 'signup-desc' | 'active-desc' | 'name-asc'
                 )
               }
-              className="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-200 focus:outline-none"
+              className="px-3 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-200 focus:outline-none"
             >
               <option value="signup-desc">Sort: Newest Sign-Up</option>
               <option value="active-desc">Sort: Recently Active</option>
@@ -521,9 +521,9 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
 
         {/* Users List / Table */}
         {filteredUsers.length === 0 ? (
-          <div className="p-10 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] text-center space-y-2">
+          <div className="p-10 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-center space-y-2">
             <Users className="w-6 h-6 mx-auto text-zinc-400" />
-            <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            <h2 className="text-sm font-black text-zinc-900 dark:text-zinc-100">
               No matching users found
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto">
@@ -531,7 +531,7 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
             </p>
           </div>
         ) : (
-          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] overflow-hidden">
+          <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>

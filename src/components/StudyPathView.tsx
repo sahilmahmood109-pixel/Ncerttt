@@ -74,14 +74,14 @@ interface UnitPalette {
 const SUBJECT_UNIT_PALETTES: Record<SubjectId, UnitPalette[]> = {
   chemistry: [
     {
-      bannerBg: 'bg-[#6C4CD6] dark:bg-[#5B3EC4]',
-      bannerBorder: 'border-[#5134B3] dark:border-[#3F2896]',
-      nodeActiveBg: 'bg-[#6C4CD6]',
-      nodeActiveBorder: 'border-[#4D30AD]',
-      nodeRing: 'ring-[#6C4CD6]/25',
-      badgeText: 'text-[#6C4CD6] dark:text-violet-300',
-      startBtnBg: 'bg-[#6C4CD6] hover:bg-[#5D3EC8]',
-      startBtnBorder: 'border-[#4A2DA6]',
+      bannerBg: 'bg-[#0D9488] dark:bg-[#0F766E]',
+      bannerBorder: 'border-[#115E59] dark:border-[#134E4A]',
+      nodeActiveBg: 'bg-[#0D9488]',
+      nodeActiveBorder: 'border-[#0F766E]',
+      nodeRing: 'ring-teal-500/25',
+      badgeText: 'text-teal-600 dark:text-teal-300',
+      startBtnBg: 'bg-teal-600 hover:bg-teal-500',
+      startBtnBorder: 'border-teal-800',
     },
     {
       bannerBg: 'bg-[#2563EB] dark:bg-[#1D4ED8]',
@@ -94,14 +94,14 @@ const SUBJECT_UNIT_PALETTES: Record<SubjectId, UnitPalette[]> = {
       startBtnBorder: 'border-blue-800',
     },
     {
-      bannerBg: 'bg-[#0D9488] dark:bg-[#0F766E]',
-      bannerBorder: 'border-[#115E59] dark:border-[#134E4A]',
-      nodeActiveBg: 'bg-[#0D9488]',
-      nodeActiveBorder: 'border-[#0F766E]',
-      nodeRing: 'ring-teal-500/25',
-      badgeText: 'text-teal-600 dark:text-teal-300',
-      startBtnBg: 'bg-teal-600 hover:bg-teal-500',
-      startBtnBorder: 'border-teal-800',
+      bannerBg: 'bg-[#6C4CD6] dark:bg-[#5B3EC4]',
+      bannerBorder: 'border-[#5134B3] dark:border-[#3F2896]',
+      nodeActiveBg: 'bg-[#6C4CD6]',
+      nodeActiveBorder: 'border-[#4D30AD]',
+      nodeRing: 'ring-[#6C4CD6]/25',
+      badgeText: 'text-[#6C4CD6] dark:text-violet-300',
+      startBtnBg: 'bg-[#6C4CD6] hover:bg-[#5D3EC8]',
+      startBtnBorder: 'border-[#4A2DA6]',
     },
   ],
   physics: [
@@ -495,7 +495,7 @@ export const StudyPathView: React.FC<StudyPathViewProps> = ({
 
   // 3) Main Winding S-Curve Learning Path View
   return (
-    <div className="relative -mx-4 sm:-mx-8 -mt-7 pb-24 min-h-[calc(100vh-4rem)]">
+    <div className="relative -mx-4 sm:-mx-8 -mt-7 pb-24 min-h-[calc(100vh-4rem)] overflow-x-clip">
       {/* Subtle Hexagonal Honeycomb Backdrop (Light + Dark) */}
       <div
         aria-hidden="true"
@@ -737,21 +737,23 @@ export const StudyPathView: React.FC<StudyPathViewProps> = ({
                   }
                   className="text-left min-w-0 flex-1 cursor-pointer group"
                 >
-                  <p className="text-[11px] font-bold tracking-wider uppercase text-white/80">
-                    {SUBJECT_LABELS[unit.subject]} · {unit.chapter.classLevel.toUpperCase()} · UNIT{' '}
-                    {unit.unitNumber}
-                  </p>
-                  <h2 className="mt-0.5 text-base sm:text-lg font-extrabold tracking-tight leading-snug flex items-center gap-1.5">
-                    <span className="truncate">{unit.chapter.title}</span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-white/80 shrink-0 transition-transform ${
-                        isCollapsed ? '-rotate-90' : ''
-                      }`}
-                    />
-                  </h2>
-                  <p className="mt-0.5 text-[11px] font-mono tabular-nums text-white/80">
-                    {completedInUnit} of {unit.totalLessons} lessons · {unit.chapter.questions.length} Qs
-                  </p>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[11px] font-bold tracking-wider uppercase text-white/80">
+                      {SUBJECT_LABELS[unit.subject]} · {unit.chapter.classLevel.toUpperCase()} · UNIT{' '}
+                      {unit.unitNumber}
+                    </p>
+                    <h2 className="mt-0.5 text-base sm:text-lg font-extrabold tracking-tight leading-snug flex items-center gap-1.5">
+                      <span className="truncate">{unit.chapter.title}</span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-white/80 shrink-0 transition-transform ${
+                          isCollapsed ? '-rotate-90' : ''
+                        }`}
+                      />
+                    </h2>
+                    <p className="mt-0.5 text-[11px] font-mono tabular-nums text-white/80">
+                      {completedInUnit} of {unit.totalLessons} lessons · {unit.chapter.questions.length} Qs
+                    </p>
+                  </div>
                 </button>
 
                 {/* Unit Overview List Button (matches right square button in Screenshot 2) */}
@@ -771,8 +773,8 @@ export const StudyPathView: React.FC<StudyPathViewProps> = ({
                 <div className="relative flex flex-col items-center pt-2 pb-3">
                   <div
                     className="relative w-[320px] max-w-full mx-auto"
-                    style={{ height: `${trackHeight}px` }}
-                  >
+                      style={{ height: `${trackHeight}px` }}
+                    >
                     {/* Winding Ribbon Connector SVG */}
                     <svg
                       viewBox={`0 0 320 ${trackHeight}`}

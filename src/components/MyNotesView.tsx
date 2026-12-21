@@ -229,7 +229,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50">
             My Notes
           </h1>
           {notedItems.length > 0 && (
@@ -246,7 +246,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
             <button
               type="button"
               onClick={toggleRevealAll}
-              className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#1E202C] active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
             >
               {revealAll ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
               <span>{revealAll ? 'Hide All Answers' : 'Reveal All Answers'}</span>
@@ -258,7 +258,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
                 if (filteredItems.length === 0) return;
                 onStartNotesDrill(filteredItems.map((item) => item.question));
               }}
-              className="px-4 py-2 text-sm font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-4 py-2 text-sm font-extrabold rounded-xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 transition-all whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Play className="w-4 h-4" />
               <span>Practice Noted ({filteredItems.length})</span>
@@ -271,7 +271,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
       {notedItems.length > 0 && (
         <div className="space-y-3">
           {/* Note-Type Segmented Tabs */}
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-[#131316]">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl border-2 border-b-[3px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-zinc-100/80 dark:bg-[#14151D]">
             {(
               [
                 { id: 'all', label: `All (${notedItems.length})` },
@@ -284,9 +284,9 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
                 key={opt.id}
                 type="button"
                 onClick={() => setKindFilter(opt.id)}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
                   kindFilter === opt.id
-                    ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-xs'
+                    ? 'bg-emerald-500 text-white border-b-2 border-emerald-700'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
               >
@@ -373,12 +373,12 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
 
       {/* Empty State or List */}
       {notedItems.length === 0 ? (
-        <div className="p-12 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] text-center space-y-4">
-          <div className="w-11 h-11 rounded-full bg-[#39FF14]/15 border border-[#22c55e]/50 flex items-center justify-center mx-auto shadow-[0_0_16px_rgba(34,197,94,0.28)]">
+        <div className="p-12 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-center space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-[#39FF14]/15 border-2 border-b-[3px] border-[#22c55e]/50 flex items-center justify-center mx-auto shadow-[0_0_16px_rgba(34,197,94,0.22)]">
             <StickyNote className="w-5 h-5 text-emerald-700 dark:text-[#39FF14]" />
           </div>
           <div className="max-w-md mx-auto space-y-1.5">
-            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+            <h2 className="text-base font-black text-zinc-900 dark:text-zinc-100">
               No question notes or whiteboards yet
             </h2>
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
@@ -390,13 +390,13 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
           <button
             type="button"
             onClick={onBrowseChapters}
-            className="px-4 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors cursor-pointer"
+            className="px-4 py-2.5 text-xs font-extrabold rounded-xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 transition-all cursor-pointer"
           >
             Browse Chapters
           </button>
         </div>
       ) : filteredItems.length === 0 ? (
-        <div className="p-10 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-center text-sm text-zinc-500 dark:text-zinc-400">
+        <div className="p-10 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-center text-sm font-semibold text-zinc-500 dark:text-zinc-400">
           No noted questions match your current filters.
         </div>
       ) : (
@@ -430,7 +430,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
                       delay: Math.min(0.18, idx * 0.025),
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="p-5 sm:p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-4"
+                    className="p-5 sm:p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] space-y-4"
                   >
                     {/* Top Row */}
                     <div className="flex flex-wrap items-center justify-between gap-3">

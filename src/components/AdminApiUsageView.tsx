@@ -483,10 +483,10 @@ export const AdminApiUsageView: React.FC<AdminApiUsageViewProps> = ({
 
   if (!authUser.emailVerified) {
     return (
-      <div className="max-w-lg mx-auto py-12 px-6 rounded-2xl border border-amber-500/30 bg-amber-500/[0.06] text-center space-y-4">
+      <div className="max-w-lg mx-auto py-12 px-6 rounded-3xl border-2 border-b-[5px] border-amber-400/50 border-b-amber-600/60 bg-amber-500/[0.06] text-center space-y-4">
         <MailCheck className="w-8 h-8 text-amber-500 mx-auto" />
         <div className="space-y-1.5">
-          <h1 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+          <h1 className="text-base font-black text-zinc-900 dark:text-zinc-100">
             Verify Admin Email to Unlock API Monitor
           </h1>
           <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
@@ -536,7 +536,7 @@ export const AdminApiUsageView: React.FC<AdminApiUsageViewProps> = ({
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Admin Telemetry · {limits.tierLabel} Reference</span>
           </div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
             Gemini API Limits &amp; Usage
           </h1>
           <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -570,7 +570,7 @@ export const AdminApiUsageView: React.FC<AdminApiUsageViewProps> = ({
           <button
             type="button"
             onClick={() => setShowLimitEditor((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-xs font-extrabold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1E202B] active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>Plan Limits</span>
@@ -580,7 +580,7 @@ export const AdminApiUsageView: React.FC<AdminApiUsageViewProps> = ({
             type="button"
             onClick={() => void handleRefreshAll()}
             disabled={loadingServer}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 text-white text-xs font-extrabold active:translate-y-[2px] active:border-b-2 transition-all whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
           >
             {loadingServer ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -594,7 +594,7 @@ export const AdminApiUsageView: React.FC<AdminApiUsageViewProps> = ({
 
       {/* Optional Plan Limit Settings Panel */}
       {showLimitEditor && (
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-4 sm:p-5 space-y-4">
+        <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
@@ -701,7 +701,7 @@ export const AdminApiUsageView: React.FC<AdminApiUsageViewProps> = ({
 
       {/* Live Health Status Strip */}
       <div
-        className={`p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+        className={`p-4 rounded-3xl border-2 border-b-[5px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
           serverSnapshot?.apiKeyConfigured === false
             ? 'border-red-500/30 bg-red-500/[0.06]'
             : hasRateLimitAlert
@@ -748,13 +748,13 @@ export const AdminApiUsageView: React.FC<AdminApiUsageViewProps> = ({
       {/* Primary Quota Gauge Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Card 1: Daily Requests (RPD) */}
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] p-5 space-y-3">
+        <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-5 space-y-3">
           <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
-            <span className="font-medium">Daily Requests (RPD)</span>
+            <span className="font-extrabold">Daily Requests (RPD)</span>
             <Gauge className="w-4 h-4 text-zinc-400" />
           </div>
           <div className="flex items-baseline justify-between gap-2">
-            <div className="text-2xl font-mono font-semibold tabular-nums text-zinc-950 dark:text-zinc-50">
+            <div className="text-2xl font-mono font-black tabular-nums text-zinc-950 dark:text-zinc-50">
               {formatNumber(mergedMetrics.todayRequests)}
               <span className="text-sm font-normal text-zinc-400 dark:text-zinc-500">
                 {' '}
@@ -765,11 +765,13 @@ export const AdminApiUsageView: React.FC<AdminApiUsageViewProps> = ({
               {(rpdRatio * 100).toFixed(1)}%
             </span>
           </div>
-          <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+          <div className="h-3 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
             <div
-              className={`h-full transition-all duration-300 ${getBarColorClass(rpdRatio)}`}
+              className={`relative h-full rounded-full transition-all duration-300 ${getBarColorClass(rpdRatio)}`}
               style={{ width: `${Math.min(100, rpdRatio * 100)}%` }}
-            />
+            >
+              <span className="absolute inset-x-1 top-0.5 h-1 rounded-full bg-white/30" />
+            </div>
           </div>
           <div className="text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
             {formatNumber(rpdRemaining)} left · {mergedMetrics.todayErrors} errors today
@@ -777,13 +779,13 @@ export const AdminApiUsageView: React.FC<AdminApiUsageViewProps> = ({
         </div>
 
         {/* Card 2: Live Requests / Min (RPM) */}
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] p-5 space-y-3">
+        <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-5 space-y-3">
           <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
-            <span className="font-medium">Live 60s Window (RPM)</span>
+            <span className="font-extrabold">Live 60s Window (RPM)</span>
             <Activity className="w-4 h-4 text-zinc-400" />
           </div>
           <div className="flex items-baseline justify-between gap-2">
-            <div className="text-2xl font-mono font-semibold tabular-nums text-zinc-950 dark:text-zinc-50">
+            <div className="text-2xl font-mono font-black tabular-nums text-zinc-950 dark:text-zinc-50">
               {formatNumber(rpmUsed)}
               <span className="text-sm font-normal text-zinc-400 dark:text-zinc-500">
                 {' '}
@@ -794,11 +796,13 @@ export const AdminApiUsageView: React.FC<AdminApiUsageViewProps> = ({
               {(rpmRatio * 100).toFixed(0)}%
             </span>
           </div>
-          <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+          <div className="h-3 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
             <div
-              className={`h-full transition-all duration-300 ${getBarColorClass(rpmRatio)}`}
+              className={`relative h-full rounded-full transition-all duration-300 ${getBarColorClass(rpmRatio)}`}
               style={{ width: `${Math.min(100, rpmRatio * 100)}%` }}
-            />
+            >
+              <span className="absolute inset-x-1 top-0.5 h-1 rounded-full bg-white/30" />
+            </div>
           </div>
           <div className="text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
             {formatNumber(Math.max(0, limits.rpmLimit - rpmUsed))} RPM headroom ·{' '}
@@ -807,26 +811,28 @@ export const AdminApiUsageView: React.FC<AdminApiUsageViewProps> = ({
         </div>
 
         {/* Card 3: Tokens Today & All-Time */}
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] p-5 space-y-3">
+        <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-5 space-y-3">
           <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
-            <span className="font-medium">Tokens Used Today</span>
+            <span className="font-extrabold">Tokens Used Today</span>
             <Zap className="w-4 h-4 text-zinc-400" />
           </div>
           <div className="flex items-baseline justify-between gap-2">
-            <div className="text-2xl font-mono font-semibold tabular-nums text-zinc-950 dark:text-zinc-50">
+            <div className="text-2xl font-mono font-black tabular-nums text-zinc-950 dark:text-zinc-50">
               {formatCompactTokens(mergedMetrics.todayTokens)}
             </div>
             <span className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
               All-time: {formatCompactTokens(mergedMetrics.allTimeTokens)}
             </span>
           </div>
-          <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+          <div className="h-3 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
             <div
-              className={`h-full transition-all duration-300 ${getBarColorClass(tpmRatio)}`}
+              className={`relative h-full rounded-full transition-all duration-300 ${getBarColorClass(tpmRatio)}`}
               style={{
                 width: `${Math.min(100, Math.max(tpmRatio * 100, mergedMetrics.todayTokens > 0 ? 4 : 0))}%`,
               }}
-            />
+            >
+              <span className="absolute inset-x-1 top-0.5 h-1 rounded-full bg-white/30" />
+            </div>
           </div>
           <div className="text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
             In: {formatCompactTokens(mergedMetrics.todayPromptTokens)} · Out:{' '}
@@ -837,11 +843,11 @@ export const AdminApiUsageView: React.FC<AdminApiUsageViewProps> = ({
       </div>
 
       {/* 7-Day Daily Quota History */}
-      <section className="rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] overflow-hidden">
+      <section className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] overflow-hidden">
         <div className="px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800/90 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-zinc-400" />
-            <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            <h2 className="text-sm font-black text-zinc-900 dark:text-zinc-100">
               Daily Usage History (Pacific Reset Days)
             </h2>
           </div>
@@ -881,9 +887,9 @@ export const AdminApiUsageView: React.FC<AdminApiUsageViewProps> = ({
       </section>
 
       {/* Recent API Calls Log */}
-      <section className="rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] overflow-hidden">
+      <section className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] overflow-hidden">
         <div className="px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800/90 flex items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <h2 className="text-sm font-black text-zinc-900 dark:text-zinc-100">
             Recent Gemini API Calls
           </h2>
           <span className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">

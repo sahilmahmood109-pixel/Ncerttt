@@ -141,7 +141,7 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50">
             Bookmarks
           </h1>
         </div>
@@ -150,7 +150,7 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
           <div className="flex items-center gap-2.5">
             <button
               onClick={toggleRevealAll}
-              className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#1E202C] active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
             >
               {revealAll ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
               <span>{revealAll ? 'Hide All Answers' : 'Reveal All Answers'}</span>
@@ -171,7 +171,7 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
                     : undefined
                 );
               }}
-              className="px-4 py-2 text-sm font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-4 py-2 text-sm font-extrabold rounded-xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 transition-all whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Play className="w-4 h-4" />
               <span>Practice Bookmarked ({filteredItems.length})</span>
@@ -272,12 +272,12 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
 
       {/* Empty State or List */}
       {bookmarkedItems.length === 0 ? (
-        <div className="p-12 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] text-center space-y-4">
-          <div className="w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center mx-auto">
-            <Bookmark className="w-5 h-5 text-zinc-500 dark:text-zinc-400" />
+        <div className="p-12 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-center space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-amber-500/15 border-2 border-b-[3px] border-amber-400/50 flex items-center justify-center mx-auto">
+            <Bookmark className="w-5 h-5 text-amber-500" />
           </div>
           <div className="max-w-md mx-auto space-y-1.5">
-            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+            <h2 className="text-base font-black text-zinc-900 dark:text-zinc-100">
               No bookmarked questions yet
             </h2>
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
@@ -286,13 +286,13 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
           </div>
           <button
             onClick={onBrowseChapters}
-            className="px-4 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors cursor-pointer"
+            className="px-4 py-2.5 text-xs font-extrabold rounded-xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 transition-all cursor-pointer"
           >
             Browse Chapters
           </button>
         </div>
       ) : filteredItems.length === 0 ? (
-        <div className="p-10 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-center text-sm text-zinc-500 dark:text-zinc-400">
+        <div className="p-10 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-center text-sm font-semibold text-zinc-500 dark:text-zinc-400">
           No bookmarked questions match your current filters.
         </div>
       ) : (
@@ -322,7 +322,7 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
                     delay: Math.min(0.18, idx * 0.025),
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-4"
+                  className="p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] space-y-4"
                 >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">

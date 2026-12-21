@@ -1016,10 +1016,10 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
   );
 
   return (
-    <div className="rounded-2xl border border-[#E7E4DD] dark:border-zinc-800 bg-[#FAF9F5] dark:bg-[#111216] overflow-hidden min-h-[calc(100vh-8.5rem)] flex flex-col">
+    <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-[#FAF9F5] dark:bg-[#111216] overflow-hidden min-h-[calc(100vh-8.5rem)] flex flex-col">
       {/* Top Editorial Header (Row 1: Menu + Chapter Title + Stepper + Audio Tutor + Study/Edit) */}
       <div className="sticky top-0 z-20 bg-[#FAF9F5]/98 dark:bg-[#13141A]/98 lg:bg-[#FAF9F5]/95 lg:dark:bg-[#13141A]/95 lg:backdrop-blur-md">
-        <div className="border-b border-[#EAE7E0] dark:border-zinc-800 px-3.5 sm:px-6 py-3 flex flex-col gap-2.5">
+        <div className="border-b-2 border-[#EAE7E0] dark:border-zinc-800 px-3.5 sm:px-6 py-3 flex flex-col gap-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             {/* Left: Menu trigger + Kicker + Chapter Title */}
             <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -1028,7 +1028,7 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setSidebarOpen((v) => !v)}
-                    className="hidden lg:inline-flex h-9 w-9 rounded-xl border border-[#E3E0D8] dark:border-zinc-700 bg-white dark:bg-zinc-900 text-[#2E2C28] dark:text-zinc-200 items-center justify-center hover:bg-[#F3F1EC] dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0 shadow-[0_1px_1px_rgba(0,0,0,0.02)]"
+                    className="hidden lg:inline-flex h-9 w-9 rounded-xl border-2 border-b-[3px] border-[#E3E0D8] dark:border-zinc-700 border-b-[#D1CCC0] dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-[#2E2C28] dark:text-zinc-200 items-center justify-center hover:bg-[#F3F1EC] dark:hover:bg-zinc-800 active:translate-y-[1px] transition-all cursor-pointer shrink-0"
                     aria-label={sidebarOpen ? 'Hide chapters sidebar' : 'Show chapters sidebar'}
                     title={sidebarOpen ? 'Hide chapters & pages' : 'Show chapters & pages'}
                   >
@@ -1050,7 +1050,7 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
                 <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#6B675E] dark:text-zinc-400 truncate">
                   NCERT LineWise · Class {activeChapter?.classLevel ?? 11} {shortSubjectCode}
                 </p>
-                <h1 className="text-[15px] sm:text-[16.5px] font-display font-bold tracking-tight text-[#191815] dark:text-zinc-50 truncate leading-snug">
+                <h1 className="text-[15px] sm:text-[17px] font-black tracking-tight text-[#191815] dark:text-zinc-50 truncate leading-snug">
                   {activeChapter
                     ? `Ch ${activeChapter.chapterNumber}: ${activeChapter.title}`
                     : 'NCERT LineWise'}
@@ -1097,10 +1097,10 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
                   <button
                     type="button"
                     onClick={() => handleToggleAudioTutor()}
-                    className={`h-9 px-3.5 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`h-9 px-3.5 rounded-xl border-2 border-b-[3px] text-xs font-extrabold inline-flex items-center gap-1.5 active:translate-y-[1px] transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                       audioTutorOn
-                        ? 'bg-[#4338CA] hover:bg-[#3730A3] border-[#4338CA] text-white shadow-xs'
-                        : 'bg-[#EEF2FF] hover:bg-[#E0E7FF] border-[#C7D2FE] text-[#3730A3] dark:bg-indigo-950/50 dark:hover:bg-indigo-900/60 dark:border-indigo-700/70 dark:text-indigo-200'
+                        ? 'bg-indigo-500 hover:bg-indigo-400 border-indigo-600 border-b-indigo-700 text-white'
+                        : 'bg-indigo-50 hover:bg-indigo-100 border-indigo-200 border-b-indigo-300 text-indigo-700 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/60 dark:border-indigo-700/70 dark:text-indigo-200'
                     }`}
                   >
                     {audioTutorOn ? (
@@ -1189,7 +1189,7 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
 
             {/* Horizontal Chapter Progress Bar */}
             <div
-              className="flex-1 min-w-[64px] h-1.5 rounded-full bg-[#ECE9E2] dark:bg-zinc-800 overflow-hidden"
+              className="flex-1 min-w-[64px] h-3 rounded-full bg-[#ECE9E2] dark:bg-zinc-800 overflow-hidden p-0.5"
               role="progressbar"
               aria-label="Chapter recall progress"
               aria-valuenow={chapterStats.percent}
@@ -1197,9 +1197,11 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
               aria-valuemax={100}
             >
               <div
-                className="h-full rounded-full bg-[#16A34A] dark:bg-emerald-500 transition-all duration-200"
+                className="relative h-full rounded-full bg-emerald-500 transition-all duration-200 overflow-hidden"
                 style={{ width: `${chapterStats.percent}%` }}
-              />
+              >
+                <div className="h-0.5 w-full rounded-full bg-white/35 mt-0.5" />
+              </div>
             </div>
 
             {/* Quick Recall Actions */}
@@ -1209,10 +1211,10 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
                 onClick={() => setHintsEnabled((v) => !v)}
                 disabled={audioTutorOn || editMode}
                 title="Toggle active-recall question hints (OFF = Hard Mode)"
-                className={`h-8 px-3 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45 ${
+                className={`h-8 px-3 rounded-xl border-2 border-b-[3px] text-xs font-extrabold active:translate-y-[1px] transition-all whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45 ${
                   hintsEnabled
-                    ? 'bg-[#FEF3C7] hover:bg-[#FDE68A] border-[#F3C969] text-[#92400E] dark:bg-amber-950/50 dark:border-amber-700/70 dark:text-amber-200'
-                    : 'bg-white hover:bg-[#F4F2EC] border-[#E3E0D8] text-[#4B4842] dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-300'
+                    ? 'bg-amber-100 hover:bg-amber-200 border-amber-300 border-b-amber-400 text-amber-900 dark:bg-amber-950/50 dark:border-amber-700/70 dark:text-amber-200'
+                    : 'bg-white hover:bg-[#F4F2EC] border-[#E3E0D8] border-b-[#CFCAC0] text-[#4B4842] dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-300'
                 }`}
               >
                 Hints: {hintsEnabled ? 'ON' : 'OFF'}
@@ -1222,7 +1224,7 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
                 type="button"
                 onClick={handleRevealAllPage}
                 disabled={audioTutorOn || editMode || pageStats.totalMasks === 0}
-                className="h-8 px-3 rounded-lg border border-[#BBF7D0] dark:border-emerald-800/70 bg-[#DCFCE7] hover:bg-[#BBF7D0]/85 dark:bg-emerald-950/45 dark:hover:bg-emerald-900/50 text-[#166534] dark:text-emerald-200 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45"
+                className="h-8 px-3 rounded-xl border-2 border-b-[3px] border-emerald-300 dark:border-emerald-700/70 border-b-emerald-400 dark:border-b-emerald-800 bg-emerald-100 hover:bg-emerald-200/85 dark:bg-emerald-950/45 dark:hover:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 text-xs font-extrabold active:translate-y-[1px] transition-all whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45"
               >
                 Reveal All
               </button>
@@ -1231,7 +1233,7 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
                 type="button"
                 onClick={handleHideAllPage}
                 disabled={audioTutorOn || editMode || pageStats.revealedMasks === 0}
-                className="h-8 px-3 rounded-lg border border-[#E3E0D8] dark:border-zinc-700 bg-white hover:bg-[#F4F2EC] dark:bg-zinc-900 dark:hover:bg-zinc-800 text-[#3F3D38] dark:text-zinc-200 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45"
+                className="h-8 px-3 rounded-xl border-2 border-b-[3px] border-[#E3E0D8] dark:border-zinc-700 border-b-[#CFCAC0] dark:border-b-zinc-800 bg-white hover:bg-[#F4F2EC] dark:bg-zinc-900 dark:hover:bg-zinc-800 text-[#3F3D38] dark:text-zinc-200 text-xs font-extrabold active:translate-y-[1px] transition-all whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45"
               >
                 Hide All
               </button>
@@ -1298,7 +1300,7 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
             <div className="flex-1 px-3 sm:px-8 py-4 sm:py-7">
               {activeChapter && currentPage ? (
                 <div className="max-w-[46rem] mx-auto">
-                  <article className="rounded-2xl border border-[#EAE7E0] dark:border-zinc-800 bg-white dark:bg-[#16171E] shadow-[0_1px_3px_rgba(25,24,21,0.03)] px-5 py-6 sm:px-10 sm:py-9">
+                  <article className="rounded-3xl border-2 border-b-[5px] border-[#EAE7E0] dark:border-zinc-800 border-b-[#D8D3C8] dark:border-b-zinc-950 bg-white dark:bg-[#16171E] px-5 py-6 sm:px-10 sm:py-9">
                     <LineWiseReader
                       chapterTitle={activeChapter.title}
                       chapterNumber={activeChapter.chapterNumber}
@@ -1329,13 +1331,13 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
                       onClick={() =>
                         handleSelectPage(activeChapter.pages[currentPageIndex - 1].pageNo)
                       }
-                      className="h-10 px-4 rounded-xl border border-[#E3E0D8] dark:border-zinc-800 bg-white dark:bg-[#16171E] text-[#2C2A26] dark:text-zinc-200 text-xs sm:text-sm font-medium inline-flex items-center gap-2 hover:bg-[#F4F2EC] dark:hover:bg-zinc-800 disabled:opacity-40 transition-colors cursor-pointer"
+                      className="h-10 px-4 rounded-xl border-2 border-b-4 border-[#E3E0D8] dark:border-zinc-700 border-b-[#CFCAC0] dark:border-b-zinc-900 bg-white dark:bg-[#16171E] text-[#2C2A26] dark:text-zinc-200 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 hover:bg-[#F4F2EC] dark:hover:bg-zinc-800 active:translate-y-[2px] active:border-b-2 disabled:opacity-40 transition-all cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" />
                       <span>Prev Page</span>
                     </button>
 
-                    <span className="text-xs font-mono tabular-nums text-[#6B675E] dark:text-zinc-400">
+                    <span className="text-xs font-mono font-extrabold tabular-nums text-[#6B675E] dark:text-zinc-400">
                       Page {currentPageIndex + 1} / {activeChapter.pages.length}
                     </span>
 
@@ -1345,7 +1347,7 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
                       onClick={() =>
                         handleSelectPage(activeChapter.pages[currentPageIndex + 1].pageNo)
                       }
-                      className="h-10 px-4 rounded-xl bg-[#191815] hover:bg-[#2F2D28] dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 text-xs sm:text-sm font-medium inline-flex items-center gap-2 disabled:opacity-40 transition-colors cursor-pointer"
+                      className="h-10 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 border-2 border-emerald-600 border-b-4 border-b-emerald-700 text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 active:translate-y-[2px] active:border-b-2 disabled:opacity-40 transition-all cursor-pointer"
                     >
                       <span>Next Page</span>
                       <ChevronRight className="w-4 h-4" />

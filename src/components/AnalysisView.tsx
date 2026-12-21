@@ -372,7 +372,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2.5">
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2.5">
               <BarChart3 className="w-6 h-6 text-emerald-500" />
               <span>Performance Analysis</span>
             </h1>
@@ -382,7 +382,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
             <button
               type="button"
               onClick={onStartMistakeDrill}
-              className="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 text-xs sm:text-sm font-extrabold rounded-xl border-2 border-b-[4px] border-amber-500/70 border-b-amber-600 bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-500/25 active:translate-y-[2px] active:border-b-2 transition-all whitespace-nowrap shrink-0 inline-flex items-center gap-2 cursor-pointer"
             >
               <NotebookPen className="w-4 h-4 text-amber-500" />
               <span>Drill {activeMistakesCount} Active Mistakes</span>
@@ -393,19 +393,19 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
         {/* 0. NEET Score-to-Rank Predictor & Subject Speed Analytics */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* NEET Score-to-Rank Predictor */}
-          <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] flex flex-col justify-between gap-5">
+          <div className="p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] flex flex-col justify-between gap-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-600 dark:text-emerald-400">
+                <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
                   <Trophy className="w-3.5 h-3.5" />
                   <span>NEET SCORE-TO-RANK PREDICTOR</span>
                 </div>
-                <h2 className="mt-1 text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                <h2 className="mt-1 text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-50">
                   Projected All-India Standing
                 </h2>
               </div>
               {rankProjection.hasData && (
-                <span className="px-2.5 py-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-300">
+                <span className="px-2.5 py-1 rounded-xl border-2 border-b-[3px] border-emerald-500/40 bg-emerald-500/10 text-xs font-mono font-extrabold text-emerald-700 dark:text-emerald-300">
                   {rankProjection.prediction.percentileBand}
                 </span>
               )}
@@ -415,19 +415,19 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
               <div className="space-y-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <div>
-                    <p className="text-3xl sm:text-4xl font-semibold font-mono tabular-nums tracking-tight text-zinc-900 dark:text-zinc-50">
+                    <p className="text-3xl sm:text-4xl font-black font-mono tabular-nums tracking-tight text-zinc-900 dark:text-zinc-50">
                       {rankProjection.prediction.projectedScore}
-                      <span className="text-base font-normal text-zinc-400 dark:text-zinc-500">
+                      <span className="text-base font-bold text-zinc-400 dark:text-zinc-500">
                         {' '}
                         / 720
                       </span>
                     </p>
-                    <p className="mt-1 text-xs font-mono text-emerald-600 dark:text-emerald-400 font-medium">
+                    <p className="mt-1 text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold">
                       Est. {rankProjection.prediction.rankBand}
                     </p>
                   </div>
                   <div className="text-left sm:text-right">
-                    <p className="text-xs font-medium text-zinc-800 dark:text-zinc-200">
+                    <p className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
                       {rankProjection.prediction.collegeTier}
                     </p>
                     <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -435,33 +435,35 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
                     </p>
                   </div>
                 </div>
-                <div className="h-2 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                <div className="h-3.5 w-full rounded-full bg-zinc-200/80 dark:bg-zinc-800 overflow-hidden p-[2px]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-amber-500 via-emerald-500 to-emerald-400 transition-all duration-500"
+                    className="relative h-full rounded-full bg-gradient-to-r from-amber-500 via-emerald-500 to-emerald-400 transition-all duration-500 overflow-hidden"
                     style={{
                       width: `${Math.min(
                         100,
                         Math.round((rankProjection.prediction.projectedScore / 720) * 100)
                       )}%`,
                     }}
-                  />
+                  >
+                    <div className="absolute inset-x-1.5 top-0.5 h-1 rounded-full bg-white/30" />
+                  </div>
                 </div>
               </div>
             ) : (
-              <div className="p-4 rounded-xl border border-zinc-200/70 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#17171B] text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              <div className="p-4 rounded-2xl border-2 border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#17171B] text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
                 Attempt at least <strong className="text-zinc-800 dark:text-zinc-200">5 NCERT questions</strong> to unlock your live NEET /720 projected score, percentile, and All-India Rank band.
               </div>
             )}
           </div>
 
           {/* Per-Question Subject Speed Analytics */}
-          <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-4">
+          <div className="p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] space-y-4">
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-mono text-sky-600 dark:text-sky-400">
                 <Clock className="w-3.5 h-3.5" />
                 <span>EXAM SPEED ANALYTICS</span>
               </div>
-              <h2 className="mt-1 text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+              <h2 className="mt-1 text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-50">
                 Avg Seconds / Question vs NEET Pace
               </h2>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -501,11 +503,13 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
                         )}
                       </span>
                     </div>
-                    <div className="h-1.5 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                    <div className="h-3 w-full rounded-full bg-zinc-200/80 dark:bg-zinc-800 overflow-hidden p-[2px]">
                       <div
-                        className={`h-full rounded-full transition-all duration-500 ${row.accent.bar}`}
+                        className={`relative h-full rounded-full transition-all duration-500 overflow-hidden ${row.accent.bar}`}
                         style={{ width: `${row.avgSec !== null ? Math.max(8, ratio) : 0}%` }}
-                      />
+                      >
+                        <div className="absolute inset-x-1 top-0.5 h-1 rounded-full bg-white/30" />
+                      </div>
                     </div>
                   </div>
                 );
@@ -515,14 +519,14 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
         </div>
 
         {/* 1. Weak-Topic Priority Radar */}
-        <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-5">
+        <div className="p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-mono text-amber-600 dark:text-amber-400">
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-amber-600 dark:text-amber-400">
                 <AlertTriangle className="w-3.5 h-3.5" />
                 <span>WEAK-TOPIC PRIORITY RADAR</span>
               </div>
-              <h2 className="mt-1 text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+              <h2 className="mt-1 text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-50">
                 Chapters Needing Immediate Revision
               </h2>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -544,7 +548,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
               <button
                 type="button"
                 onClick={() => onStartChapter('chem-ch1', 'study', 'all')}
-                className="px-3.5 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                className="px-4 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer shrink-0"
               >
                 <Play className="w-3.5 h-3.5" />
                 <span>Start Chapter Practice</span>
@@ -596,9 +600,9 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
                       )}
                     </div>
 
-                    <div className="max-w-md h-1.5 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                    <div className="max-w-md h-3 w-full rounded-full bg-zinc-200/80 dark:bg-zinc-800 overflow-hidden p-[2px]">
                       <div
-                        className={`h-full rounded-full ${
+                        className={`relative h-full rounded-full overflow-hidden ${
                           item.accuracy >= 75
                             ? 'bg-emerald-500'
                             : item.accuracy >= 50
@@ -606,7 +610,9 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
                             : 'bg-red-500'
                         }`}
                         style={{ width: `${Math.max(4, item.accuracy)}%` }}
-                      />
+                      >
+                        <div className="absolute inset-x-1 top-0.5 h-1 rounded-full bg-white/30" />
+                      </div>
                     </div>
                   </div>
 
@@ -616,7 +622,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
                       onClick={() =>
                         onStartChapter(item.chapterId, 'study', 'all')
                       }
-                      className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181D] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer"
+                      className="px-3.5 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-950 bg-zinc-50 dark:bg-[#181922] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-[#1E202C] active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
                       <span>Fix Chapter</span>
@@ -630,10 +636,10 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
         </div>
 
         {/* 1B. Section Accuracy Breakdown */}
-        <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-5">
+        <div className="p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <h2 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100">
                 Section Accuracy
               </h2>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -654,7 +660,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
                 <button
                   type="button"
                   onClick={() => onStartChapter(weakestChapter.chapter.id, 'study')}
-                  className="h-8 px-3 rounded-lg text-xs font-semibold bg-[#1E1B5E] text-white hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                  className="h-9 px-3.5 rounded-xl border-2 border-b-[3px] border-indigo-700 border-b-indigo-800 text-xs font-extrabold bg-indigo-500 text-white hover:bg-indigo-400 active:translate-y-[1px] active:border-b-2 whitespace-nowrap shrink-0 cursor-pointer transition-all"
                 >
                   Revise
                 </button>
@@ -663,7 +669,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
               <button
                 type="button"
                 onClick={() => onStartChapter('ch1', 'study')}
-                className="h-8 px-3 rounded-lg text-xs font-semibold bg-[#1E1B5E] text-white hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto transition-colors"
+                className="h-9 px-3.5 rounded-xl border-2 border-b-[3px] border-indigo-700 border-b-indigo-800 text-xs font-extrabold bg-indigo-500 text-white hover:bg-indigo-400 active:translate-y-[1px] active:border-b-2 whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto transition-all"
               >
                 Start Ch. 1
               </button>
@@ -681,12 +687,12 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
                     {sec.attempted > 0 ? `${sec.accuracy}%` : '—'} · {sec.attempted}/{sec.total}
                   </span>
                 </div>
-                <div className="mt-2 h-1.5 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                <div className="mt-2 h-3 w-full rounded-full bg-zinc-200/80 dark:bg-zinc-800 overflow-hidden p-[2px]">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${sec.attempted > 0 ? sec.accuracy : 0}%` }}
                     transition={{ duration: 0.45, delay: 0.06, ease: MOTION_EASE }}
-                    className={`h-full rounded-full ${
+                    className={`relative h-full rounded-full overflow-hidden ${
                       sec.accuracy >= 75
                         ? 'bg-emerald-500'
                         : sec.accuracy >= 50
@@ -695,7 +701,9 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
                         ? 'bg-red-500'
                         : 'bg-zinc-300 dark:bg-zinc-700'
                     }`}
-                  />
+                  >
+                    <div className="absolute inset-x-1 top-0.5 h-1 rounded-full bg-white/30" />
+                  </motion.div>
                 </div>
               </div>
             ))}
@@ -703,11 +711,11 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
         </div>
 
         {/* 2. Chapterwise Mastery Matrix */}
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] overflow-hidden">
+        <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] overflow-hidden">
           <div className="p-5 sm:p-6 border-b border-zinc-100 dark:border-zinc-800 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-100">
                   Chapterwise Mastery Matrix
                 </h2>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -763,8 +771,8 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
                       label: 'Zoology',
                       count: ZOOLOGY_CHAPTERS.length,
                       Icon: SubjectTabDnaIcon,
-                      activeBg: 'bg-indigo-600 dark:bg-indigo-500',
-                      iconColor: 'text-indigo-500 dark:text-indigo-400',
+                      activeBg: 'bg-rose-500 dark:bg-rose-500',
+                      iconColor: 'text-rose-500 dark:text-rose-400',
                     },
                     {
                       id: 'botany' as const,
@@ -779,7 +787,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
                       label: 'Chemistry',
                       count: CHEMISTRY_CHAPTERS.length,
                       Icon: FlaskConical,
-                      activeBg: 'bg-sky-600 dark:bg-sky-500',
+                      activeBg: 'bg-sky-500 dark:bg-sky-500',
                       iconColor: 'text-sky-500 dark:text-sky-400',
                     },
                     {
@@ -787,8 +795,8 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
                       label: 'Physics',
                       count: PHYSICS_CHAPTERS.length,
                       Icon: SubjectTabAtomIcon,
-                      activeBg: 'bg-rose-600 dark:bg-rose-500',
-                      iconColor: 'text-rose-500 dark:text-rose-400',
+                      activeBg: 'bg-indigo-600 dark:bg-indigo-500',
+                      iconColor: 'text-indigo-500 dark:text-indigo-400',
                     },
                   ] as const
                 ).map(({ id: subj, label, count, Icon, activeBg, iconColor }) => {
@@ -988,11 +996,11 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
         />
 
         {/* 3. Performance Trends Over Time */}
-        <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316]">
+        <div className="p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D]">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
-              <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-zinc-500" />
+              <h2 className="text-base font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+                <TrendingUp className="w-4 h-4 text-emerald-500" />
                 <span>Performance Trends Over Time</span>
               </h2>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">

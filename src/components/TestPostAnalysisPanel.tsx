@@ -541,17 +541,17 @@ export const TestPostAnalysisPanel: React.FC<TestPostAnalysisPanelProps> = React
         className="space-y-4"
       >
         {/* Main Diagnostic Card */}
-        <div className="p-5 sm:p-6 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_18px_rgba(30,27,94,0.04)] space-y-5">
+        <div className="p-5 sm:p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#14161D] space-y-5">
           {/* Header */}
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-indigo-600 dark:text-indigo-400">
+              <p className="text-[11px] font-black uppercase tracking-[0.06em] text-indigo-600 dark:text-indigo-400">
                 Post-Test Analysis
               </p>
-              <h2 className="mt-0.5 text-lg sm:text-[19px] font-semibold text-zinc-900 dark:text-zinc-50 leading-snug">
+              <h2 className="mt-0.5 text-lg sm:text-xl font-black text-zinc-900 dark:text-zinc-50 leading-snug">
                 Score Anatomy &amp; Mark-Loss Breakdown
               </h2>
-              <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">
+              <p className="mt-0.5 text-xs font-semibold text-zinc-600 dark:text-zinc-400">
                 Where you earned marks, where negative marking hurt, and what to revise next.
               </p>
             </div>
@@ -585,27 +585,27 @@ export const TestPostAnalysisPanel: React.FC<TestPostAnalysisPanelProps> = React
           </div>
 
           {/* 4-Column Score Anatomy Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
-            <div className="p-3.5 rounded-xl border border-zinc-200/75 dark:border-zinc-800 bg-[#FAFBFD] dark:bg-[#191B24]">
-              <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t-2 border-zinc-100 dark:border-zinc-800/80">
+            <div className="p-3.5 rounded-2xl border-2 border-b-[4px] border-emerald-200 border-b-emerald-300 dark:border-emerald-700/60 dark:border-b-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/25">
+              <div className="flex items-center justify-between text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
                 <span>Marks Earned</span>
                 <TrendingUp className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               </div>
-              <p className="mt-1 text-xl font-semibold font-mono tabular-nums text-emerald-700 dark:text-emerald-300">
+              <p className="mt-1 text-xl font-black font-mono tabular-nums text-emerald-700 dark:text-emerald-300">
                 +{analytics.positiveMarks}
               </p>
-              <p className="mt-0.5 text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+              <p className="mt-0.5 text-[11px] font-bold font-mono tabular-nums text-emerald-600/80 dark:text-emerald-400/80">
                 {analytics.correct} Qs × +4
               </p>
             </div>
 
-            <div className="p-3.5 rounded-xl border border-zinc-200/75 dark:border-zinc-800 bg-[#FAFBFD] dark:bg-[#191B24]">
-              <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
+            <div className="p-3.5 rounded-2xl border-2 border-b-[4px] border-rose-200 border-b-rose-300 dark:border-rose-700/60 dark:border-b-rose-800/70 bg-rose-50/70 dark:bg-rose-950/25">
+              <div className="flex items-center justify-between text-xs font-extrabold text-rose-700 dark:text-rose-300">
                 <span>Negative Lost</span>
                 <XCircle className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
               </div>
               <p
-                className={`mt-1 text-xl font-semibold font-mono tabular-nums ${
+                className={`mt-1 text-xl font-black font-mono tabular-nums ${
                   analytics.negativeMarksLost > 0
                     ? 'text-rose-600 dark:text-rose-400'
                     : 'text-emerald-700 dark:text-emerald-300'
@@ -615,33 +615,33 @@ export const TestPostAnalysisPanel: React.FC<TestPostAnalysisPanelProps> = React
                   ? `-${analytics.negativeMarksLost}`
                   : '0'}
               </p>
-              <p className="mt-0.5 text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+              <p className="mt-0.5 text-[11px] font-bold font-mono tabular-nums text-rose-600/80 dark:text-rose-400/80">
                 {analytics.incorrect} Qs × -1
               </p>
             </div>
 
-            <div className="p-3.5 rounded-xl border border-zinc-200/75 dark:border-zinc-800 bg-[#FAFBFD] dark:bg-[#191B24]">
-              <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
+            <div className="p-3.5 rounded-2xl border-2 border-b-[4px] border-indigo-200 border-b-indigo-300 dark:border-indigo-700/60 dark:border-b-indigo-800/70 bg-indigo-50/70 dark:bg-indigo-950/25">
+              <div className="flex items-center justify-between text-xs font-extrabold text-indigo-700 dark:text-indigo-300">
                 <span>Attempt Rate</span>
                 <Target className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
               </div>
-              <p className="mt-1 text-xl font-semibold font-mono tabular-nums text-[#1E1B5E] dark:text-indigo-200">
+              <p className="mt-1 text-xl font-black font-mono tabular-nums text-indigo-900 dark:text-indigo-200">
                 {analytics.attemptRate}%
               </p>
-              <p className="mt-0.5 text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+              <p className="mt-0.5 text-[11px] font-bold font-mono tabular-nums text-indigo-700/75 dark:text-indigo-300/75">
                 {analytics.attempted}/{analytics.total} · {analytics.potentialSkippedMarks} marks skipped
               </p>
             </div>
 
-            <div className="p-3.5 rounded-xl border border-zinc-200/75 dark:border-zinc-800 bg-[#FAFBFD] dark:bg-[#191B24]">
-              <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
+            <div className="p-3.5 rounded-2xl border-2 border-b-[4px] border-amber-200 border-b-amber-300 dark:border-amber-700/60 dark:border-b-amber-800/70 bg-amber-50/70 dark:bg-amber-950/25">
+              <div className="flex items-center justify-between text-xs font-extrabold text-amber-700 dark:text-amber-300">
                 <span>Avg Pace / Q</span>
                 <Gauge className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
               </div>
-              <p className="mt-1 text-xl font-semibold font-mono tabular-nums text-zinc-900 dark:text-zinc-100">
+              <p className="mt-1 text-xl font-black font-mono tabular-nums text-zinc-900 dark:text-zinc-100">
                 {analytics.avgSecPerQ > 0 ? `${analytics.avgSecPerQ}s` : '—'}
               </p>
-              <p className="mt-0.5 text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+              <p className="mt-0.5 text-[11px] font-bold font-mono tabular-nums text-amber-700/80 dark:text-amber-300/80">
                 Total {formatDuration(totalDurationSec)}
               </p>
             </div>
@@ -804,7 +804,7 @@ export const TestPostAnalysisPanel: React.FC<TestPostAnalysisPanelProps> = React
                           'study'
                         )
                       }
-                      className="h-9 px-3.5 rounded-full bg-[#1E1B5E] hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
+                      className="h-10 px-4 rounded-2xl border-2 border-b-[4px] border-amber-500 border-b-amber-700 bg-amber-500 hover:bg-amber-400 text-white active:translate-y-[2px] active:border-b-2 text-xs font-black uppercase tracking-wide inline-flex items-center gap-1.5 transition-all cursor-pointer"
                     >
                       <Flame className="w-3.5 h-3.5" />
                       <span>Fix {analytics.wrongQuestions.length} Wrong Qs</span>
@@ -846,7 +846,7 @@ export const TestPostAnalysisPanel: React.FC<TestPostAnalysisPanelProps> = React
         >
           {/* Subject Breakdown (show whenever at least 1 subject exists, especially crisp for multi-subject mocks) */}
           {analytics.subjectRows.length > 0 && (
-            <div className="p-5 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] space-y-3.5">
+            <div className="p-5 rounded-3xl border-2 border-b-[5px] border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#14161D] space-y-3.5">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-zinc-500 dark:text-zinc-400">
@@ -925,7 +925,7 @@ export const TestPostAnalysisPanel: React.FC<TestPostAnalysisPanelProps> = React
 
           {/* Question Format / Section Breakdown */}
           {analytics.sectionRows.length > 0 && (
-            <div className="p-5 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] space-y-3.5">
+            <div className="p-5 rounded-3xl border-2 border-b-[5px] border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#14161D] space-y-3.5">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-zinc-500 dark:text-zinc-400">
@@ -1008,7 +1008,7 @@ export const TestPostAnalysisPanel: React.FC<TestPostAnalysisPanelProps> = React
 
         {/* Chapter-wise Focus Matrix (shown cleanly when multiple chapters or to launch quick study revision) */}
         {analytics.chapterRows.length > 0 && (
-          <div className="p-5 rounded-2xl border border-zinc-200/85 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] space-y-3.5">
+          <div className="p-5 rounded-3xl border-2 border-b-[5px] border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#14161D] space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-zinc-500 dark:text-zinc-400">

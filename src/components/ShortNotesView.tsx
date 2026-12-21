@@ -38,6 +38,8 @@ import {
 import { DirectPdfViewer } from './DirectPdfViewer';
 import { MOTION_EASE } from './MotionPrimitives';
 import { useBackButtonLayer } from '../utils/backNavigation';
+import { resolveSubjectPalette } from '../config/subjectTheme';
+import { ReadingFocusBar } from './ReadingFocusBar';
 
 interface ShortNotesViewProps {
   isAdmin?: boolean;
@@ -465,12 +467,12 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
           }}
         >
           <div
-            className="w-full max-w-md rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-6 space-y-4 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-md rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-6 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                <h2 className="text-base font-black text-zinc-900 dark:text-zinc-100">
                   {replacingPdf
                     ? 'Replace Short Note PDF'
                     : 'Upload Short Note PDF'}
@@ -521,10 +523,14 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
                           handleSelectTemplate(first.id);
                         }
                       }}
-                      className={`py-2 px-3 text-xs font-medium rounded-lg border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                      className={`py-2 px-3 text-xs font-extrabold rounded-xl border-2 border-b-[3px] transition-all active:translate-y-[1px] active:border-b-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                         uploadSubject === s
-                          ? 'border-zinc-900 bg-zinc-900 text-zinc-50 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
-                          : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                          ? s === 'chemistry'
+                            ? 'border-teal-600 border-b-teal-700 bg-teal-500 text-white'
+                            : s === 'physics'
+                            ? 'border-indigo-600 border-b-indigo-700 bg-indigo-500 text-white'
+                            : 'border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white'
+                          : 'border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-950 bg-zinc-50 dark:bg-[#181922] text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100'
                       }`}
                     >
                       {PCB_SUBJECT_LABELS[s]}
@@ -660,11 +666,13 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
                     </span>
                     <span>{uploadProgress}%</span>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                  <div className="h-3 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden p-[2px]">
                     <div
-                      className="h-full bg-zinc-900 dark:bg-zinc-100 transition-all duration-200"
+                      className="relative h-full rounded-full bg-emerald-500 transition-all duration-200 overflow-hidden"
                       style={{ width: `${uploadProgress}%` }}
-                    />
+                    >
+                      <div className="absolute inset-x-1 top-0.5 h-1 rounded-full bg-white/30" />
+                    </div>
                   </div>
                 </div>
               )}
@@ -677,14 +685,14 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
                     setShowUploadModal(false);
                     setReplacingPdf(null);
                   }}
-                  className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] cursor-pointer disabled:opacity-50"
+                  className="px-3.5 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#181922] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#1E202C] active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer disabled:opacity-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={uploading || !selectedFile}
-                  className="px-4 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 transition-all inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {uploading ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -777,14 +785,14 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22, ease: MOTION_EASE }}
-            className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            className="p-5 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
           >
             <div>
               <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
                 {PCB_SUBJECT_LABELS[activePdf.subject]} · {activePdf.branch} ·{' '}
                 {activePdf.classLevel} · Ch. {activePdf.code}
               </p>
-              <h1 className="mt-1 text-lg sm:text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+              <h1 className="mt-1 text-lg sm:text-xl font-black tracking-tight text-zinc-900 dark:text-zinc-50">
                 <span className="ncert-highlight-sweep" data-swept="true">
                   {activePdf.title}
                 </span>
@@ -798,7 +806,7 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
               type="button"
               onClick={() => handleDownloadPdf(activePdf)}
               disabled={isDownloading}
-              className="px-4 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60"
+              className="px-4 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 transition-all inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60"
             >
               {isDownloading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -813,7 +821,7 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
 
           {/* Direct PDF Viewer Canvas Stage */}
           {loadingBlobId === activePdf.noteId || !activePdfBlob ? (
-            <div className="p-16 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] flex flex-col items-center justify-center gap-3 text-center">
+            <div className="p-16 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] flex flex-col items-center justify-center gap-3 text-center">
               <Loader2 className="w-6 h-6 animate-spin text-zinc-600 dark:text-zinc-300" />
               <div className="space-y-1">
                 <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
@@ -843,11 +851,12 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
     // UPLOADED SHORT NOTE PDFs LIST VIEW
     // =========================================================================
     return (
-      <div className="space-y-6">
+      <>
+      <div className="kyn-reading-surface kyn-reading-scale-content space-y-6">
         {/* Top Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50">
               Short Notes PDFs
             </h1>
           </div>
@@ -860,7 +869,7 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search uploaded PDF..."
-                className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600"
+                className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -868,7 +877,7 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
               <button
                 type="button"
                 onClick={() => openUploadModalForChapter()}
-                className="px-3.5 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                className="px-3.5 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 transition-all inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
               >
                 <FileUp className="w-3.5 h-3.5" />
                 <span>Upload Short Note PDF</span>
@@ -892,7 +901,7 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
 
         {/* Filter Bar (Only Uploaded PDFs) */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+          <div className="flex flex-wrap items-center gap-1 p-1.5 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border-2 border-b-[3px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950">
             {(
               [
                 ['all', `All PDFs (${countsBySubject.all})`],
@@ -920,13 +929,21 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
                       className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
                     />
                   )}
-                  <span className="relative z-10">{label}</span>
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    {subjKey !== 'all' && (
+                      <span
+                        aria-hidden="true"
+                        className={`w-2 h-2 rounded-full ${resolveSubjectPalette(subjKey).dot}`}
+                      />
+                    )}
+                    {label}
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+          <div className="flex items-center gap-1 p-1.5 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border-2 border-b-[3px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950">
             {(['all', 'Class XI', 'Class XII'] as const).map((lvl) => {
               const active = classFilter === lvl;
               return (
@@ -958,12 +975,12 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
 
         {/* Uploaded PDF Cards Grid */}
         {filteredPdfs.length === 0 ? (
-          <div className="p-10 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] text-center space-y-3">
-            <div className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center mx-auto text-zinc-500 dark:text-zinc-400">
+          <div className="p-10 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-center space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border-2 border-b-[3px] border-zinc-200 dark:border-zinc-800 flex items-center justify-center mx-auto text-zinc-500 dark:text-zinc-400">
               <FileText className="w-5 h-5" />
             </div>
             <div className="space-y-1">
-              <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-base font-black text-zinc-900 dark:text-zinc-100">
                 No uploaded PDFs in this filter yet
               </h2>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md mx-auto">
@@ -980,7 +997,7 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
                   setClassFilter('all');
                   setQuery('');
                 }}
-                className="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#181922] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1E202C] active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
               >
                 Show All Uploaded PDFs ({countsBySubject.all})
               </button>
@@ -992,6 +1009,7 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
               const isRevised = revisedIds.includes(pdf.noteId);
               const isDownloading = downloadingId === pdf.noteId;
               const isDeleting = deletingId === pdf.noteId;
+              const palette = resolveSubjectPalette(pdf.subject, pdf.branch);
 
               return (
                 <motion.div
@@ -1004,16 +1022,16 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
                     ease: MOTION_EASE,
                   }}
                   whileHover={{ y: -2 }}
-                  className="group p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 bg-white dark:bg-[#131316] transition-colors flex flex-col justify-between gap-4"
+                  className={`group p-5 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 hover:border-zinc-300 dark:hover:border-zinc-700 border-t-[4px] ${palette.topAccent} bg-white dark:bg-[#14151D] transition-colors flex flex-col justify-between gap-4`}
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                        <p className={`text-xs font-mono font-semibold tabular-nums ${palette.text}`}>
                           {PCB_SUBJECT_LABELS[pdf.subject]} · {pdf.classLevel} · Ch.{' '}
                           {pdf.code} · {pdf.branch}
                         </p>
-                        <h3 className="mt-1.5 text-base font-semibold text-zinc-900 dark:text-zinc-100 leading-snug">
+                        <h3 className="mt-1.5 text-base font-black text-zinc-900 dark:text-zinc-100 leading-snug">
                           <span className="ncert-highlight-sweep">
                             {pdf.title}
                           </span>
@@ -1062,7 +1080,13 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
                     <button
                       type="button"
                       onClick={() => handleViewPdf(pdf)}
-                      className="flex-1 px-3.5 py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                      className={`flex-1 px-3.5 py-2.5 text-xs font-extrabold rounded-xl border-2 border-b-[4px] text-white active:translate-y-[2px] active:border-b-2 transition-all whitespace-nowrap inline-flex items-center justify-center gap-1.5 cursor-pointer ${
+                        pdf.subject === 'chemistry'
+                          ? 'bg-teal-500 border-teal-600 border-b-teal-700 hover:bg-teal-400'
+                          : pdf.subject === 'physics'
+                          ? 'bg-indigo-500 border-indigo-600 border-b-indigo-700 hover:bg-indigo-400'
+                          : 'bg-emerald-500 border-emerald-600 border-b-emerald-700 hover:bg-emerald-400'
+                      }`}
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>View PDF</span>
@@ -1072,7 +1096,7 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
                       type="button"
                       onClick={() => handleDownloadPdf(pdf)}
                       disabled={isDownloading}
-                      className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181C] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
+                      className="px-3.5 py-2.5 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-950 bg-zinc-50 dark:bg-[#181922] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-[#1E202C] active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
                     >
                       {isDownloading ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1133,6 +1157,16 @@ export const ShortNotesView: React.FC<ShortNotesViewProps> = React.memo(
 
         {uploadModalElement}
       </div>
+      <ReadingFocusBar
+        accent={
+          subjectFilter === 'physics'
+            ? 'indigo'
+            : subjectFilter === 'chemistry'
+            ? 'teal'
+            : 'emerald'
+        }
+      />
+      </>
     );
   }
 );

@@ -44,16 +44,16 @@ export const QuestionNoteStudio: React.FC<QuestionNoteStudioProps> = ({
   );
 
   return (
-    <div className="p-3.5 sm:p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#18181C] space-y-3">
+    <div className="p-4 rounded-3xl border-2 border-b-[4px] border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-zinc-50 dark:bg-[#161820] space-y-3">
       {/* Studio Mode Tabs + Done */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+        <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-zinc-200/80 dark:bg-[#0F1117] border-2 border-zinc-200 dark:border-zinc-800">
           <button
             type="button"
             onClick={() => setTab('text')}
-            className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${
               tab === 'text'
-                ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-xs'
+                ? 'bg-emerald-500 text-white border-2 border-b-[3px] border-emerald-500 border-b-emerald-600'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
             }`}
           >
@@ -65,9 +65,9 @@ export const QuestionNoteStudio: React.FC<QuestionNoteStudioProps> = ({
           <button
             type="button"
             onClick={() => setTab('whiteboard')}
-            className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${
               tab === 'whiteboard'
-                ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-xs'
+                ? 'bg-emerald-500 text-white border-2 border-b-[3px] border-emerald-500 border-b-emerald-600'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
             }`}
           >
@@ -80,14 +80,14 @@ export const QuestionNoteStudio: React.FC<QuestionNoteStudioProps> = ({
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-[11px] text-zinc-500 dark:text-zinc-400 hidden sm:inline">
+          <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 hidden sm:inline">
             Saved automatically to My Notes
           </span>
           {onDone && (
             <button
               type="button"
               onClick={onDone}
-              className="px-2.5 py-1 rounded-md text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-xl border-2 border-b-[3px] border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-white dark:bg-[#191C25] text-xs font-extrabold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#232632] active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
             >
               Done
             </button>
@@ -104,9 +104,9 @@ export const QuestionNoteStudio: React.FC<QuestionNoteStudioProps> = ({
             rows={3}
             maxLength={2000}
             placeholder="Write an NCERT line reference, formula, mnemonic, or why you missed this question..."
-            className="w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#131316] p-3 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500/60 resize-y"
+            className="w-full rounded-2xl border-2 border-b-[3px] border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-white dark:bg-[#14161D] p-3 text-sm font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-emerald-400 resize-y"
           />
-          <div className="flex items-center justify-between text-[11px] text-zinc-400 dark:text-zinc-500">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-zinc-400 dark:text-zinc-500">
             <span>Switch to Whiteboard tab anytime to solve by hand with pen &amp; shapes.</span>
             <span className="font-mono tabular-nums">{noteValue.length}/2000</span>
           </div>

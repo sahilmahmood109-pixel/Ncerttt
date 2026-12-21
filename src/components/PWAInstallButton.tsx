@@ -91,7 +91,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           type="button"
           whileTap={{ scale: 0.98 }}
           onClick={handleClick}
-          className="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
+          className="px-3 py-1.5 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1E202B] active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
           title="Install Know Your NCERT as an app"
         >
           <Download className="w-3.5 h-3.5" />
@@ -102,7 +102,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           type="button"
           whileTap={{ scale: 0.985 }}
           onClick={handleClick}
-          className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#151519] hover:bg-zinc-50 dark:hover:bg-[#1B1B20] text-xs font-medium text-zinc-800 dark:text-zinc-100 transition-colors flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+          className="w-full px-3 py-2 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#181A24] hover:bg-zinc-50 dark:hover:bg-[#202330] text-xs font-extrabold text-zinc-800 dark:text-zinc-100 active:translate-y-[1px] active:border-b-2 transition-all flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
         >
           <Smartphone className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
           <span>{isIOS ? 'Install on iOS' : 'Install / Android APK'}</span>
@@ -125,15 +125,15 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
               exit={{ opacity: 0, scale: 0.96, y: 6 }}
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-6 space-y-5 shadow-xl max-h-[90vh] overflow-y-auto"
+              className="w-full max-w-md rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-lg bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950 flex items-center justify-center text-xs font-mono font-semibold shrink-0">
+                  <span className="w-8 h-8 rounded-xl bg-emerald-500 border-2 border-b-[3px] border-emerald-600 border-b-emerald-700 text-white flex items-center justify-center text-xs font-mono font-black shrink-0">
                     KN
                   </span>
                   <div>
-                    <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    <h2 className="text-sm font-black text-zinc-900 dark:text-zinc-100">
                       {isIOS
                         ? 'Install on iPhone / iPad'
                         : 'Install App & Android APK Guide'}
@@ -260,7 +260,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                     <button
                       type="button"
                       onClick={handleCopyOrigin}
-                      className="w-full py-2 px-3 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181C] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-2.5 px-3 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-900 bg-zinc-50 dark:bg-[#1A1C26] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-[#222532] active:translate-y-[1px] active:border-b-2 transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       {copiedUrl ? (
                         <>
@@ -281,7 +281,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
               <button
                 type="button"
                 onClick={() => setShowGuideModal(false)}
-                className="w-full py-2 text-xs font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors cursor-pointer"
+                className="w-full py-2.5 text-xs font-extrabold rounded-xl bg-emerald-500 hover:bg-emerald-400 border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 text-white active:translate-y-[2px] active:border-b-2 transition-all cursor-pointer"
               >
                 Got it
               </button>

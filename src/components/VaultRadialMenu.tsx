@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { X } from 'lucide-react';
 import vaultCenterIcon from '../assets/images/vault_center_icon_1797789647495.jpg';
+import { triggerHaptic } from '../utils/haptics';
 import type { AppView } from '../types/app';
 
 export type VaultTargetView = Exclude<AppView, 'practice'>;
@@ -234,9 +235,9 @@ const ARC_ITEMS: ArcItem[] = [
   {
     id: 'organic-lab',
     label: 'Organic',
-    icon: <VaultOrganicIcon className="w-10 h-10" />,
-    x: -126,
-    y: -62,
+    icon: <VaultOrganicIcon className="w-8 h-8" />,
+    x: -134,
+    y: -44,
     surfaceClass:
       'bg-gradient-to-b from-white to-teal-50/70 dark:from-[#1E222E] dark:to-[#162326] border-teal-200/90 dark:border-teal-700/70 border-b-teal-300 dark:border-b-teal-900',
     activeRingClass: 'border-teal-500 border-b-teal-700 ring-2 ring-teal-400/50',
@@ -244,9 +245,9 @@ const ARC_ITEMS: ArcItem[] = [
   {
     id: 'bio-lab',
     label: 'Bio Lab',
-    icon: <VaultBioLabIcon className="w-10 h-10" />,
-    x: -70,
-    y: -126,
+    icon: <VaultBioLabIcon className="w-8 h-8" />,
+    x: -82,
+    y: -134,
     surfaceClass:
       'bg-gradient-to-b from-white to-emerald-50/70 dark:from-[#1E222E] dark:to-[#142420] border-emerald-200/90 dark:border-emerald-700/70 border-b-emerald-300 dark:border-b-emerald-900',
     activeRingClass: 'border-emerald-500 border-b-emerald-700 ring-2 ring-emerald-400/50',
@@ -254,19 +255,19 @@ const ARC_ITEMS: ArcItem[] = [
   {
     id: 'bio-vault',
     label: 'Bio Vault',
-    icon: <VaultBioVaultIcon className="w-10 h-10" />,
+    icon: <VaultBioVaultIcon className="w-8 h-8" />,
     x: 0,
-    y: -150,
+    y: -188,
     surfaceClass:
-      'bg-gradient-to-b from-white to-amber-50/70 dark:from-[#1E222E] dark:to-[#242016] border-amber-200/90 dark:border-amber-700/70 border-b-amber-300 dark:border-b-amber-900',
-    activeRingClass: 'border-amber-500 border-b-amber-700 ring-2 ring-amber-400/50',
+      'bg-gradient-to-b from-white to-emerald-50/70 dark:from-[#1E222E] dark:to-[#142420] border-emerald-200/90 dark:border-emerald-700/70 border-b-emerald-300 dark:border-b-emerald-900',
+    activeRingClass: 'border-emerald-500 border-b-emerald-700 ring-2 ring-emerald-400/50',
   },
   {
     id: 'inorganic-vault',
     label: 'Inorganic',
-    icon: <VaultInorganicIcon className="w-10 h-10" />,
-    x: 70,
-    y: -126,
+    icon: <VaultInorganicIcon className="w-8 h-8" />,
+    x: 82,
+    y: -134,
     surfaceClass:
       'bg-gradient-to-b from-white to-sky-50/70 dark:from-[#1E222E] dark:to-[#15202A] border-sky-200/90 dark:border-sky-700/70 border-b-sky-300 dark:border-b-sky-900',
     activeRingClass: 'border-sky-500 border-b-sky-700 ring-2 ring-sky-400/50',
@@ -274,9 +275,9 @@ const ARC_ITEMS: ArcItem[] = [
   {
     id: 'linewise',
     label: 'LineWise',
-    icon: <VaultLineWiseIcon className="w-10 h-10" />,
-    x: 126,
-    y: -62,
+    icon: <VaultLineWiseIcon className="w-8 h-8" />,
+    x: 134,
+    y: -44,
     surfaceClass:
       'bg-gradient-to-b from-white to-emerald-50/70 dark:from-[#1E222E] dark:to-[#142420] border-emerald-200/90 dark:border-emerald-700/70 border-b-emerald-300 dark:border-b-emerald-900',
     activeRingClass: 'border-emerald-500 border-b-emerald-700 ring-2 ring-emerald-400/50',
@@ -315,7 +316,7 @@ export const VaultRadialOverlay: React.FC<VaultRadialOverlayProps> = ({
     <AnimatePresence>
       {open && (
         <div
-          className="lg:hidden fixed inset-0 z-40 pointer-events-auto"
+          className="kyn-vault-overlay lg:hidden fixed inset-0 z-40 pointer-events-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Study Mode Vault"
@@ -333,14 +334,17 @@ export const VaultRadialOverlay: React.FC<VaultRadialOverlayProps> = ({
           />
 
           {/* Radial anchor centered cleanly above the raised Vault button */}
-          <div className="pointer-events-none fixed left-1/2 bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] -translate-x-1/2 w-[340px] max-w-[100vw] h-[230px] flex items-end justify-center">
+          <div className="pointer-events-none fixed left-1/2 bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] -translate-x-1/2 w-[360px] max-w-[100vw] h-[264px] flex items-end justify-center overflow-visible">
             {ARC_ITEMS.map((item, idx) => {
               const isActive = activeView === item.id;
               return (
                 <motion.button
                   key={item.id}
                   type="button"
-                  onClick={() => onSelect(item.id)}
+                  onClick={() => {
+                    triggerHaptic(10);
+                    onSelect(item.id);
+                  }}
                   initial={{ opacity: 0, x: 0, y: 18, scale: 0.35 }}
                   animate={{ opacity: 1, x: item.x, y: item.y, scale: 1 }}
                   exit={{ opacity: 0, x: 0, y: 18, scale: 0.35 }}
@@ -353,17 +357,17 @@ export const VaultRadialOverlay: React.FC<VaultRadialOverlayProps> = ({
                   }}
                   whileTap={{ scale: 0.9 }}
                   aria-label={item.label}
-                  className="pointer-events-auto transform-gpu will-change-transform absolute bottom-0 left-1/2 -ml-[30px] -mb-[30px] w-[60px] h-[60px] cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-full"
+                  className="pointer-events-auto transform-gpu will-change-transform absolute bottom-0 left-1/2 -ml-[27px] -mb-[27px] w-[54px] h-[54px] cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-full"
                 >
                   <span
-                    className={`w-[60px] h-[60px] rounded-full border-2 border-b-4 shadow-[0_10px_24px_rgba(0,0,0,0.16)] flex items-center justify-center transition-transform duration-150 group-hover:scale-105 ${
+                    className={`w-[54px] h-[54px] rounded-full border-2 border-b-4 shadow-[0_10px_24px_rgba(0,0,0,0.16)] flex items-center justify-center transition-transform duration-150 group-hover:scale-105 ${
                       item.surfaceClass
                     } ${isActive ? item.activeRingClass : ''}`}
                   >
                     {item.icon}
                   </span>
                   <span
-                    className={`absolute top-full left-1/2 -translate-x-1/2 mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold leading-tight whitespace-nowrap shadow-sm ${
+                    className={`absolute top-full left-1/2 -translate-x-1/2 mt-1 px-2 py-0.5 rounded-full text-[10.5px] font-extrabold leading-tight whitespace-nowrap shadow-sm pointer-events-none ${
                       isActive
                         ? 'bg-emerald-500 text-white'
                         : 'bg-white/95 dark:bg-[#181A24]/95 text-zinc-900 dark:text-zinc-100 border border-zinc-200/80 dark:border-zinc-700/80'
@@ -400,7 +404,10 @@ export const VaultCenterButton: React.FC<VaultCenterButtonProps> = ({
   return (
     <button
       type="button"
-      onClick={onToggle}
+      onClick={() => {
+        triggerHaptic(12);
+        onToggle();
+      }}
       aria-expanded={open}
       aria-label={open ? 'Close Vault menu' : 'Open Vault menu'}
       className="relative flex-1 flex flex-col items-center justify-end pb-1.5 cursor-pointer group focus:outline-none"

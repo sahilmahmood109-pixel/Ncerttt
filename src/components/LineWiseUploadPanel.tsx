@@ -383,13 +383,13 @@ export const LineWiseUploadPanel: React.FC<LineWiseUploadPanelProps> = ({
   return (
     <div className="space-y-6">
       {/* Editorial Header + Storage Destination Note */}
-      <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#16171E] p-5 sm:p-6 space-y-5">
+      <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#16171E] p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400 dark:text-zinc-500">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-emerald-600 dark:text-emerald-400">
               Bulk NCERT PDF Pipeline
             </p>
-            <h2 className="mt-1 text-xl font-display font-semibold tracking-tight text-stone-900 dark:text-zinc-50">
+            <h2 className="mt-1 text-xl font-black tracking-tight text-stone-900 dark:text-zinc-50">
               Upload &amp; Auto-Extract NCERT Chapters
             </h2>
             <p className="mt-1 text-sm text-stone-500 dark:text-zinc-400 max-w-2xl">
@@ -511,7 +511,7 @@ export const LineWiseUploadPanel: React.FC<LineWiseUploadPanelProps> = ({
 
       {/* Live Extraction Queue */}
       {jobs.length > 0 && (
-        <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#16171E] p-5 sm:p-6 space-y-4">
+        <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#16171E] p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="text-sm font-semibold text-stone-900 dark:text-zinc-100">
@@ -647,14 +647,14 @@ export const LineWiseUploadPanel: React.FC<LineWiseUploadPanelProps> = ({
                   </div>
 
                   {/* File Progress Bar */}
-                  <div className="h-1.5 w-full rounded-full bg-stone-200 dark:bg-zinc-800 overflow-hidden">
+                  <div className="h-2.5 w-full rounded-full bg-stone-200 dark:bg-zinc-800 overflow-hidden p-0.5">
                     <div
-                      className={`h-full transition-all duration-300 ${
+                      className={`h-full rounded-full transition-all duration-300 ${
                         job.status === 'error'
                           ? 'bg-rose-500'
                           : job.status === 'done'
-                          ? 'bg-emerald-600 dark:bg-emerald-500'
-                          : 'bg-stone-900 dark:bg-zinc-200'
+                          ? 'bg-emerald-500'
+                          : 'bg-emerald-500'
                       }`}
                       style={{ width: `${pct}%` }}
                     />
@@ -700,13 +700,13 @@ export const LineWiseUploadPanel: React.FC<LineWiseUploadPanelProps> = ({
       )}
 
       {/* Pre-attached Class 11 Biology NCERT PDFs (All 19 Chapters Ready for 1-Click Bulk Extraction) */}
-      <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#16171E] p-5 sm:p-6 space-y-4">
+      <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#16171E] p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400 dark:text-zinc-500">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-emerald-600 dark:text-emerald-400">
               Attached NCERT Bundle
             </p>
-            <h3 className="mt-0.5 text-base font-semibold text-stone-900 dark:text-zinc-100">
+            <h3 className="mt-0.5 text-base font-black text-stone-900 dark:text-zinc-100">
               Class 11 Biology PDFs{' '}
               <span className="font-mono tabular-nums text-xs font-normal text-stone-500 dark:text-zinc-400">
                 ({ATTACHED_NCERT_PDFS.length} chapters attached)

@@ -95,7 +95,7 @@ const OrganicAnswerSlot: React.FC<OrganicAnswerSlotProps> = React.memo(
           <button
             type="button"
             onClick={() => onToggleReveal(num)}
-            className="w-full min-h-[68px] px-4 py-3.5 rounded-2xl flex items-center justify-between gap-3 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 hover:bg-zinc-100/90 dark:hover:bg-zinc-800/70 transition-colors"
+            className="w-full min-h-[68px] px-4 py-3.5 rounded-2xl flex items-center justify-between gap-3 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 hover:bg-zinc-100/90 dark:hover:bg-zinc-800/70 transition-colors"
             aria-expanded={false}
             aria-label={`Tap to reveal answer (${num})`}
           >
@@ -129,7 +129,7 @@ const OrganicAnswerSlot: React.FC<OrganicAnswerSlotProps> = React.memo(
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0 text-zinc-600 dark:text-zinc-300 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            <div className="flex items-center gap-1.5 shrink-0 text-zinc-600 dark:text-zinc-300 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
               <Eye className="w-4 h-4" />
               <span className="text-xs font-semibold hidden sm:inline whitespace-nowrap">
                 Reveal
@@ -536,25 +536,27 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
     <div className="space-y-5 pb-24">
 
       {/* Compact Duolingo HUD Header */}
-      <section className="rounded-3xl border-2 border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-4 sm:p-5 space-y-4">
+      <section className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
           {/* Brand + Level */}
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-emerald-500 border-b-4 border-emerald-700 flex items-center justify-center text-white shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-teal-500 border-2 border-teal-400 border-b-4 border-b-teal-700 flex items-center justify-center text-white shrink-0">
               <FlaskConical className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-none">
+              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 leading-none">
                 Organic Lab
               </h1>
               <div className="mt-1.5 flex items-center gap-2">
-                <div className="w-24 sm:w-32 h-2 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                <div className="w-28 sm:w-36 h-3 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden p-0.5">
                   <div
-                    className="h-full rounded-full bg-emerald-500 transition-[width] duration-300"
+                    className="h-full rounded-full bg-teal-500 transition-[width] duration-300 relative overflow-hidden"
                     style={{ width: `${Math.round((masteredCount / TOTAL_BLANKS) * 100)}%` }}
-                  />
+                  >
+                    <div className="h-0.5 w-full rounded-full bg-white/35 mt-0.5" />
+                  </div>
                 </div>
-                <span className="text-[11px] font-mono font-semibold tabular-nums text-zinc-500 dark:text-zinc-400">
+                <span className="text-[11px] font-mono font-extrabold tabular-nums text-zinc-500 dark:text-zinc-400">
                   {masteredCount}/{TOTAL_BLANKS}
                 </span>
               </div>
@@ -646,9 +648,9 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
               <button
                 type="button"
                 onClick={() => setTopicFilter('all')}
-                className={`h-9 px-3.5 rounded-xl text-xs font-bold border border-b-4 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`h-9 px-3.5 rounded-xl text-xs font-extrabold border-2 border-b-4 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   topicFilter === 'all'
-                    ? 'border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white'
+                    ? 'border-teal-600 border-b-teal-700 bg-teal-500 text-white'
                     : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-300'
                 }`}
               >
@@ -661,9 +663,9 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
                     key={topic.id}
                     type="button"
                     onClick={() => setTopicFilter(topic.id)}
-                    className={`h-9 px-3.5 rounded-xl text-xs font-bold border border-b-4 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`h-9 px-3.5 rounded-xl text-xs font-extrabold border-2 border-b-4 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       active
-                        ? 'border-emerald-600 border-b-emerald-700 bg-emerald-500 text-white'
+                        ? 'border-teal-600 border-b-teal-700 bg-teal-500 text-white'
                         : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-300'
                     }`}
                   >
@@ -682,7 +684,7 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search reaction or blank # (e.g. Aldol, 142)..."
-                  className="w-full h-10 pl-10 pr-9 rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-emerald-500"
+                  className="w-full h-10 pl-10 pr-9 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-sm font-semibold text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-teal-500"
                 />
                 {searchQuery && (
                   <button
@@ -758,10 +760,10 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
                       setShuffled(true);
                     }
                   }}
-                  className={`h-10 px-3 rounded-xl border-2 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`h-10 px-3 rounded-xl border-2 border-b-[3px] active:translate-y-[1px] text-xs font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     shuffled
-                      ? 'border-emerald-600 bg-emerald-500 text-white'
-                      : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-300'
+                      ? 'border-teal-600 border-b-teal-700 bg-teal-500 text-white'
+                      : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-300'
                   }`}
                 >
                   <Shuffle className="w-3.5 h-3.5" />
@@ -777,11 +779,11 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
                     onChange={(e) => setJumpInput(e.target.value)}
                     placeholder="#1–328"
                     aria-label="Jump to reaction blank number"
-                    className="w-20 h-10 px-2.5 rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-xs font-mono font-bold tabular-nums text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-emerald-500"
+                    className="w-20 h-10 px-2.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-xs font-mono font-bold tabular-nums text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-teal-500"
                   />
                   <button
                     type="submit"
-                    className="h-10 px-3 rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-bold text-zinc-800 dark:text-zinc-100 cursor-pointer"
+                    className="h-10 px-3 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-extrabold text-zinc-800 dark:text-zinc-100 active:translate-y-[1px] transition-all cursor-pointer"
                   >
                     Go
                   </button>
@@ -791,9 +793,9 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
           </div>
 
           {filteredCards.length === 0 ? (
-            <div className="rounded-3xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-10 text-center space-y-3">
-              <FlaskConical className="w-8 h-8 mx-auto text-zinc-400" />
-              <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+            <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-10 text-center space-y-3">
+              <FlaskConical className="w-8 h-8 mx-auto text-teal-500" />
+              <p className="text-sm font-black text-zinc-900 dark:text-zinc-100">
                 No matching reactions
               </p>
               <button
@@ -804,17 +806,17 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
                   setSearchQuery('');
                   setShuffled(false);
                 }}
-                className="h-10 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 border border-emerald-600 border-b-4 border-b-emerald-700 text-white text-xs font-extrabold cursor-pointer"
+                className="h-10 px-5 rounded-xl bg-teal-500 hover:bg-teal-400 border-2 border-teal-600 border-b-4 border-b-teal-700 active:translate-y-0.5 active:border-b-2 text-white text-xs font-extrabold transition-all cursor-pointer"
               >
                 Show All 328
               </button>
             </div>
           ) : browseMode === 'focus' && activeCard ? (
-            <div className="rounded-3xl border-2 border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] overflow-hidden">
+            <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] overflow-hidden">
               <div className="px-5 py-4 border-b-2 border-zinc-100 dark:border-zinc-800/80 flex items-start justify-between gap-3 flex-wrap">
                 <div className="space-y-1 min-w-0">
                   <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 flex-wrap">
-                    <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
+                    <span className="font-mono font-extrabold text-teal-600 dark:text-teal-400 tabular-nums">
                       {focusIndex + 1} / {filteredCards.length}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -841,7 +843,7 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
                     </>
                   ) : (
                     <>
-                      <Eye className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <Eye className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
                       <span>Reveal All</span>
                     </>
                   )}
@@ -880,13 +882,13 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
                   type="button"
                   disabled={focusIndex <= 0}
                   onClick={() => setFocusIndex((i) => Math.max(0, i - 1))}
-                  className="h-10 px-4 rounded-xl border border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-xs sm:text-sm font-bold text-zinc-800 dark:text-zinc-100 inline-flex items-center gap-1.5 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap shrink-0"
+                  className="h-10 px-4 rounded-xl border-2 border-b-4 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-800 bg-white dark:bg-zinc-900 text-xs sm:text-sm font-extrabold text-zinc-800 dark:text-zinc-100 inline-flex items-center gap-1.5 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap shrink-0"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Prev</span>
                 </button>
 
-                <span className="text-xs font-mono font-bold tabular-nums text-zinc-500 dark:text-zinc-400">
+                <span className="text-xs font-mono font-extrabold tabular-nums text-zinc-500 dark:text-zinc-400">
                   {focusIndex + 1} / {filteredCards.length}
                 </span>
 
@@ -894,7 +896,7 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
                   type="button"
                   disabled={focusIndex >= filteredCards.length - 1}
                   onClick={() => setFocusIndex((i) => Math.min(filteredCards.length - 1, i + 1))}
-                  className="h-10 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 border border-emerald-600 border-b-4 border-b-emerald-700 text-xs sm:text-sm font-extrabold text-white inline-flex items-center gap-1.5 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap shrink-0"
+                  className="h-10 px-4 rounded-xl bg-teal-500 hover:bg-teal-400 border-2 border-teal-600 border-b-4 border-b-teal-700 text-xs sm:text-sm font-extrabold text-white inline-flex items-center gap-1.5 active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap shrink-0"
                 >
                   <span>Next</span>
                   <ArrowRight className="w-4 h-4" />
@@ -908,12 +910,12 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
                 return (
                   <article
                     key={card.id}
-                    className="rounded-3xl border-2 border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#14151D] overflow-hidden"
+                    className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] overflow-hidden"
                   >
                     <div className="px-4 sm:px-5 py-3.5 border-b-2 border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-3 flex-wrap">
                       <div className="min-w-0 space-y-0.5">
                         <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-                          <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
+                          <span className="font-mono font-extrabold text-teal-600 dark:text-teal-400 tabular-nums">
                             {formatBlankRange(card)}
                           </span>
                           <span aria-hidden="true">·</span>
@@ -974,13 +976,13 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
                       setListPage((p) => Math.max(1, p - 1));
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="h-9 px-3.5 rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-xs font-bold text-zinc-700 dark:text-zinc-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="h-10 px-4 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-xs font-extrabold text-zinc-700 dark:text-zinc-200 inline-flex items-center gap-1.5 active:translate-y-[1px] transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     <span>Prev</span>
                   </button>
 
-                  <span className="text-xs font-mono font-bold tabular-nums text-zinc-500 dark:text-zinc-400">
+                  <span className="text-xs font-mono font-extrabold tabular-nums text-zinc-500 dark:text-zinc-400">
                     Page {listPage} / {totalListPages}
                   </span>
 
@@ -991,7 +993,7 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
                       setListPage((p) => Math.min(totalListPages, p + 1));
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="h-9 px-3.5 rounded-xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-xs font-bold text-zinc-700 dark:text-zinc-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="h-10 px-4 rounded-xl border-2 border-b-[3px] border-teal-600 border-b-teal-700 bg-teal-500 text-xs font-extrabold text-white inline-flex items-center gap-1.5 active:translate-y-[1px] transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <span>Next</span>
                     <ChevronRight className="w-4 h-4" />

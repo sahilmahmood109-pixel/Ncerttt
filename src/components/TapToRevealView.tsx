@@ -32,6 +32,7 @@ import { BIOLOGY_PDF_CHAPTERS } from '../data/biologyPdfChapters';
 import { RecordAiUsageLogInput } from '../utils/cloudSync';
 import { BiologyPdfTapReveal } from './BiologyPdfTapReveal';
 import { TapRevealNcertAiPanel } from './TapRevealNcertAiPanel';
+import { ReadingFocusBar } from './ReadingFocusBar';
 
 type SlotStatus = 'mastered' | 'revise';
 type FilterStatus = 'all' | 'unmastered' | 'revise' | 'mastered';
@@ -595,11 +596,12 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
   };
 
   return (
-    <div ref={topRef} className="space-y-6">
+    <>
+    <div ref={topRef} className="kyn-reading-surface kyn-reading-scale-content space-y-6">
       {/* Page Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50">
             Tap to Reveal
           </h1>
         </div>
@@ -608,7 +610,7 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
         <div
           role="tablist"
           aria-label="Subjects"
-          className="inline-flex items-center gap-1 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-[#131316] self-start lg:self-auto overflow-x-auto max-w-full"
+          className="inline-flex items-center gap-1 p-1 rounded-2xl border-2 border-zinc-200 dark:border-zinc-800 bg-zinc-100/90 dark:bg-[#131316] self-start lg:self-auto overflow-x-auto max-w-full"
         >
           {TAP_REVEAL_SUBJECTS.map((subj) => {
             const active = selectedSubject === subj.id;
@@ -625,15 +627,25 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
                 aria-selected={active}
                 type="button"
                 onClick={() => setSelectedSubject(subj.id)}
-                className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3.5 py-2 text-xs sm:text-sm font-extrabold rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5 ${
                   active
-                    ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-sm'
+                    ? subj.id === 'chemistry'
+                      ? 'bg-teal-500 text-white border-b-2 border-teal-700'
+                      : 'bg-emerald-500 text-white border-b-2 border-emerald-700'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
               >
                 <span>{subj.label}</span>
                 {badgeText && (
-                  <span className="text-[11px] font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+                  <span
+                    className={`text-[11px] font-mono tabular-nums ${
+                      active
+                        ? 'text-white/90'
+                        : subj.id === 'chemistry'
+                        ? 'text-teal-600 dark:text-teal-400'
+                        : 'text-emerald-600 dark:text-emerald-400'
+                    }`}
+                  >
                     {badgeText}
                   </span>
                 )}
@@ -689,11 +701,11 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
       ) : (
         <>
           {/* Chemistry Active Deck + Progress Strip */}
-          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-5 space-y-4">
+          <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-5 space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="text-xs text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                  <span className="font-medium text-emerald-700 dark:text-emerald-400">
+                  <span className="font-extrabold text-teal-600 dark:text-teal-400">
                     Organic Chemistry
                   </span>
                   <span aria-hidden="true">·</span>
@@ -701,7 +713,7 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
                   <span aria-hidden="true">·</span>
                   <span className="tabular-nums">220 Reaction Sets · 328 Masked Blanks</span>
                 </div>
-                <h2 className="text-lg sm:text-xl font-semibold text-zinc-900 dark:text-zinc-50">
+                <h2 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-zinc-50">
                   Sequential NCERT Organic Conversions (1)–(328)
                 </h2>
               </div>
@@ -709,22 +721,22 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
               {/* Clean Metric Summary */}
               <div className="flex flex-wrap items-center gap-5 text-sm">
                 <div>
-                  <div className="text-xs text-zinc-500 dark:text-zinc-400">Mastered</div>
-                  <div className="font-semibold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+                  <div className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Mastered</div>
+                  <div className="font-black font-mono tabular-nums text-teal-600 dark:text-teal-400">
                     {stats.mastered} / {TOTAL_TAP_REVEAL_ITEMS}
                   </div>
                 </div>
                 <div className="h-7 w-px bg-zinc-200 dark:bg-zinc-800" aria-hidden="true" />
                 <div>
-                  <div className="text-xs text-zinc-500 dark:text-zinc-400">Revise List</div>
-                  <div className="font-semibold font-mono tabular-nums text-amber-600 dark:text-amber-400">
+                  <div className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Revise List</div>
+                  <div className="font-black font-mono tabular-nums text-amber-600 dark:text-amber-400">
                     {stats.revise}
                   </div>
                 </div>
                 <div className="h-7 w-px bg-zinc-200 dark:bg-zinc-800" aria-hidden="true" />
                 <div>
-                  <div className="text-xs text-zinc-500 dark:text-zinc-400">Completion</div>
-                  <div className="font-semibold font-mono tabular-nums text-zinc-900 dark:text-zinc-100">
+                  <div className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Completion</div>
+                  <div className="font-black font-mono tabular-nums text-zinc-900 dark:text-zinc-100">
                     {stats.pct}%
                   </div>
                 </div>
@@ -733,11 +745,13 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
 
             {/* Linear Mastery Progress Bar */}
             <div className="space-y-1.5">
-              <div className="h-2 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+              <div className="h-3.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden p-0.5">
                 <div
-                  className="h-full bg-emerald-500 transition-all duration-300"
+                  className="relative h-full rounded-full bg-teal-500 transition-all duration-300 overflow-hidden"
                   style={{ width: `${stats.pct}%` }}
-                />
+                >
+                  <div className="h-1 w-full rounded-full bg-white/30 mt-0.5" />
+                </div>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
                 <span>
@@ -762,10 +776,10 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
             <button
               type="button"
               onClick={() => setSelectedTopic('all')}
-              className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3.5 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[3px] active:translate-y-[1px] transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 selectedTopic === 'all'
-                  ? 'border-zinc-900 bg-zinc-900 text-zinc-50 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
-                  : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900'
+                  ? 'border-teal-600 border-b-teal-700 bg-teal-500 text-white'
+                  : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900'
               }`}
             >
               All Chapters ({TOTAL_TAP_REVEAL_ITEMS})
@@ -777,10 +791,10 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
                   key={topic.id}
                   type="button"
                   onClick={() => setSelectedTopic(topic.id)}
-                  className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3.5 py-2 text-xs font-extrabold rounded-xl border-2 border-b-[3px] active:translate-y-[1px] transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'border-zinc-900 bg-zinc-900 text-zinc-50 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
-                      : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900'
+                      ? 'border-teal-600 border-b-teal-700 bg-teal-500 text-white'
+                      : 'border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900'
                   }`}
                 >
                   {topic.shortLabel} ({topicCounts[topic.id]})
@@ -790,7 +804,7 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
           </div>
 
           {/* Search, Filter & Mode Toolbar */}
-          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+          <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
             <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1">
               {/* Search by name or number */}
               <div className="relative flex-1 min-w-0">
@@ -989,7 +1003,7 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
               </div>
 
               {/* Focus Stage Card */}
-              <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-5 sm:p-6 space-y-5">
+              <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-5 sm:p-6 space-y-5">
                 <div className="space-y-1">
                   <div className="text-xs text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
@@ -1118,7 +1132,7 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
                     <article
                       key={card.id}
                       id={`tap-card-${card.id}`}
-                      className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] p-4 sm:p-5 space-y-4 [content-visibility:auto] [contain-intrinsic-size:320px]"
+                      className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] p-4 sm:p-5 space-y-4 [content-visibility:auto] [contain-intrinsic-size:320px]"
                     >
                       {/* Card Editorial Header */}
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -1270,5 +1284,7 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
         </>
       )}
     </div>
+    <ReadingFocusBar accent={selectedSubject === 'chemistry' ? 'teal' : 'emerald'} />
+    </>
   );
 };

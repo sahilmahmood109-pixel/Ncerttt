@@ -27,6 +27,7 @@ import {
   UserProgressState,
 } from '../types/ncert';
 import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
+import { triggerHaptic } from '../utils/haptics';
 
 export interface CustomMockLaunchPayload {
   title: string;
@@ -350,7 +351,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50">
             Mock Test Builder
           </h1>
         </div>
@@ -358,8 +359,8 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
 
       {/* 1-Click Quick Templates */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs text-zinc-500 dark:text-zinc-400 inline-flex items-center gap-1.5 mr-1">
-          <Sparkles className="w-3.5 h-3.5" />
+        <span className="text-xs font-extrabold text-zinc-500 dark:text-zinc-400 inline-flex items-center gap-1.5 mr-1 uppercase tracking-wide">
+          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
           <span>Quick presets:</span>
         </span>
         {(
@@ -373,16 +374,31 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
             ['class11', 'Class XI Mock'],
             ['class12', 'Class XII Mock'],
           ] as const
-        ).map(([key, label]) => (
-          <button
-            key={key}
-            type="button"
-            onClick={() => applyQuickPreset(key)}
-            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#131316] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors whitespace-nowrap cursor-pointer"
-          >
-            {label}
-          </button>
-        ))}
+        ).map(([key, label]) => {
+          const presetTone =
+            key === 'neet45Zoo' || key === 'neet45Bot'
+              ? 'border-emerald-300 border-b-emerald-400 dark:border-emerald-700/80 dark:border-b-emerald-600 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/35'
+              : key === 'neet45Chem'
+              ? 'border-teal-300 border-b-teal-400 dark:border-teal-700/80 dark:border-b-teal-600 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/35'
+              : key === 'neet45Phy'
+              ? 'border-indigo-300 border-b-indigo-400 dark:border-indigo-700/80 dark:border-b-indigo-600 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/35'
+              : key === 'mistakes'
+              ? 'border-amber-300 border-b-amber-400 dark:border-amber-700/80 dark:border-b-amber-600 text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/35'
+              : 'border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1E2028]';
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => {
+                triggerHaptic(10);
+                applyQuickPreset(key);
+              }}
+              className={`px-3.5 py-2 text-xs font-extrabold rounded-2xl border-2 border-b-[3px] active:translate-y-[1px] active:border-b-2 bg-white dark:bg-[#161820] transition-all whitespace-nowrap cursor-pointer ${presetTone}`}
+            >
+              {label}
+            </button>
+          );
+        })}
       </div>
 
       {/* Main Two-Column Builder Layout */}
@@ -390,85 +406,108 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
         {/* Left 2 Columns: Chapters + Rules */}
         <div className="lg:col-span-2 space-y-6">
           {/* Step 1: Chapters */}
-          <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-4">
+          <div className="p-5 sm:p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#14161D] space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                <h2 className="text-base font-black text-zinc-900 dark:text-zinc-50">
                   1. Select Chapters
                 </h2>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 font-mono tabular-nums">
+                <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400 mt-0.5 tabular-nums">
                   {selectedChapterIds.length} of {CHAPTERS.length} selected
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
                 <button
                   type="button"
-                  onClick={() => setSelectedChapterIds(CHAPTERS.map((c) => c.id))}
-                  className="px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer"
+                  onClick={() => {
+                    triggerHaptic(10);
+                    setSelectedChapterIds(CHAPTERS.map((c) => c.id));
+                  }}
+                  className="px-3 py-1.5 font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-white dark:bg-[#1B1D26] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#232632] active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
                 >
                   All {CHAPTERS.length}
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSelectedChapterIds(ZOOLOGY_CHAPTERS.map((c) => c.id))}
-                  className="px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer"
+                  onClick={() => {
+                    triggerHaptic(10);
+                    setSelectedChapterIds(ZOOLOGY_CHAPTERS.map((c) => c.id));
+                  }}
+                  className="px-3 py-1.5 font-extrabold rounded-xl border-2 border-b-[3px] border-emerald-300 border-b-emerald-400 dark:border-emerald-700 dark:border-b-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
                 >
                   Zoology ({ZOOLOGY_CHAPTERS.length})
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSelectedChapterIds(BOTANY_CHAPTERS.map((c) => c.id))}
-                  className="px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer"
+                  onClick={() => {
+                    triggerHaptic(10);
+                    setSelectedChapterIds(BOTANY_CHAPTERS.map((c) => c.id));
+                  }}
+                  className="px-3 py-1.5 font-extrabold rounded-xl border-2 border-b-[3px] border-emerald-300 border-b-emerald-400 dark:border-emerald-700 dark:border-b-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
                 >
                   Botany ({BOTANY_CHAPTERS.length})
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSelectedChapterIds(CHEMISTRY_CHAPTERS.map((c) => c.id))}
-                  className="px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer"
+                  onClick={() => {
+                    triggerHaptic(10);
+                    setSelectedChapterIds(CHEMISTRY_CHAPTERS.map((c) => c.id));
+                  }}
+                  className="px-3 py-1.5 font-extrabold rounded-xl border-2 border-b-[3px] border-teal-300 border-b-teal-400 dark:border-teal-700 dark:border-b-teal-900 bg-teal-50/70 dark:bg-teal-950/30 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/50 active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
                 >
                   Chemistry ({CHEMISTRY_CHAPTERS.length})
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSelectedChapterIds(PHYSICS_CHAPTERS.map((c) => c.id))}
-                  className="px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer"
+                  onClick={() => {
+                    triggerHaptic(10);
+                    setSelectedChapterIds(PHYSICS_CHAPTERS.map((c) => c.id));
+                  }}
+                  className="px-3 py-1.5 font-extrabold rounded-xl border-2 border-b-[3px] border-indigo-300 border-b-indigo-400 dark:border-indigo-700 dark:border-b-indigo-900 bg-indigo-50/70 dark:bg-indigo-950/30 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
                 >
                   Physics ({PHYSICS_CHAPTERS.length})
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
+                    triggerHaptic(10);
                     setSelectedChapterIds(
                       CHAPTERS.filter((c) => c.classLevel === 'Class XI').map((c) => c.id)
-                    )
-                  }
-                  className="px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer"
+                    );
+                  }}
+                  className="px-3 py-1.5 font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-white dark:bg-[#1B1D26] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#232632] active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
                 >
                   Class XI
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
+                    triggerHaptic(10);
                     setSelectedChapterIds(
                       CHAPTERS.filter((c) => c.classLevel === 'Class XII').map((c) => c.id)
-                    )
-                  }
-                  className="px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer"
+                    );
+                  }}
+                  className="px-3 py-1.5 font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-white dark:bg-[#1B1D26] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#232632] active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
                 >
                   Class XII
                 </button>
                 <button
                   type="button"
-                  onClick={selectWeakChapters}
-                  className="px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 text-amber-600 dark:text-amber-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer"
+                  onClick={() => {
+                    triggerHaptic(10);
+                    selectWeakChapters();
+                  }}
+                  className="px-3 py-1.5 font-extrabold rounded-xl border-2 border-b-[3px] border-amber-300 border-b-amber-400 dark:border-amber-700 dark:border-b-amber-900 bg-amber-50/70 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 hover:bg-amber-50 active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
                 >
                   Weak Only
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSelectedChapterIds([])}
-                  className="px-2.5 py-1 rounded-md text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+                  onClick={() => {
+                    triggerHaptic(10);
+                    setSelectedChapterIds([]);
+                  }}
+                  className="px-2.5 py-1.5 font-extrabold rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
                 >
                   Clear
                 </button>
@@ -476,7 +515,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
             </div>
 
             {/* View filter by subject */}
-            <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 w-fit">
+            <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-zinc-100 dark:bg-[#0F1117] border-2 border-zinc-200/80 dark:border-zinc-800 w-fit">
               {(
                 [
                   ['all', `All (${CHAPTERS.length})`],
@@ -487,14 +526,29 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                 ] as const
               ).map(([subj, label]) => {
                 const active = chapterListSubject === subj;
+                const activeBg =
+                  subj === 'zoology'
+                    ? 'bg-rose-500 border-2 border-b-[3px] border-rose-500 border-b-rose-600'
+                    : subj === 'botany'
+                    ? 'bg-emerald-500 border-2 border-b-[3px] border-emerald-500 border-b-emerald-600'
+                    : subj === 'chemistry'
+                    ? 'bg-sky-500 border-2 border-b-[3px] border-sky-500 border-b-sky-600'
+                    : subj === 'physics'
+                    ? 'bg-indigo-500 border-2 border-b-[3px] border-indigo-500 border-b-indigo-600'
+                    : 'bg-zinc-900 dark:bg-zinc-100 border-2 border-b-[3px] border-zinc-900 border-b-zinc-950 dark:border-zinc-100 dark:border-b-zinc-300';
                 return (
                   <button
                     key={subj}
                     type="button"
-                    onClick={() => setChapterListSubject(subj)}
-                    className={`relative px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    onClick={() => {
+                      triggerHaptic(10);
+                      setChapterListSubject(subj);
+                    }}
+                    className={`relative px-3 py-1.5 text-xs font-extrabold rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
-                        ? 'text-zinc-900 dark:text-zinc-100'
+                        ? subj === 'all'
+                          ? 'text-white dark:text-zinc-950'
+                          : 'text-white'
                         : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                     }`}
                   >
@@ -502,7 +556,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                       <motion.span
                         layoutId="mock-subject-pill"
                         transition={{ duration: 0.2, ease: MOTION_EASE }}
-                        className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                        className={`absolute inset-0 rounded-xl ${activeBg}`}
                       />
                     )}
                     <span className="relative z-10">{label}</span>
@@ -511,44 +565,64 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
               })}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-96 overflow-y-auto pr-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-96 overflow-y-auto pr-1">
               {visibleChapters.map((ch) => {
                 const isSelected = selectedChapterIds.includes(ch.id);
                 const availCount = chapterMatchCounts[ch.id] ?? 0;
+                const subj = ch.subject ?? 'zoology';
+                const selectedBox =
+                  subj === 'chemistry'
+                    ? 'border-sky-400 border-b-sky-500 bg-sky-50/70 dark:border-sky-500/70 dark:border-b-sky-600 dark:bg-sky-950/30'
+                    : subj === 'physics'
+                    ? 'border-indigo-400 border-b-indigo-500 bg-indigo-50/70 dark:border-indigo-500/70 dark:border-b-indigo-600 dark:bg-indigo-950/30'
+                    : subj === 'zoology'
+                    ? 'border-rose-400 border-b-rose-500 bg-rose-50/70 dark:border-rose-500/70 dark:border-b-rose-600 dark:bg-rose-950/30'
+                    : 'border-emerald-400 border-b-emerald-500 bg-emerald-50/70 dark:border-emerald-500/70 dark:border-b-emerald-600 dark:bg-emerald-950/30';
+                const checkBox =
+                  subj === 'chemistry'
+                    ? 'border-sky-500 bg-sky-500 text-white'
+                    : subj === 'physics'
+                    ? 'border-indigo-500 bg-indigo-500 text-white'
+                    : subj === 'zoology'
+                    ? 'border-rose-500 bg-rose-500 text-white'
+                    : 'border-emerald-500 bg-emerald-500 text-white';
                 return (
                   <button
                     key={ch.id}
                     type="button"
-                    onClick={() => toggleChapter(ch.id)}
-                    className={`text-left px-3.5 py-2.5 rounded-lg border transition-colors flex items-center justify-between gap-3 cursor-pointer ${
+                    onClick={() => {
+                      triggerHaptic(10);
+                      toggleChapter(ch.id);
+                    }}
+                    className={`text-left px-3.5 py-3 rounded-2xl border-2 border-b-[3px] active:translate-y-[1px] active:border-b-2 transition-all flex items-center justify-between gap-3 cursor-pointer ${
                       isSelected
-                        ? 'border-zinc-900 dark:border-zinc-300 bg-zinc-900/[0.04] dark:bg-zinc-100/[0.06]'
-                        : 'border-zinc-200 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700'
+                        ? selectedBox
+                        : 'border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#191C25] hover:border-zinc-300 dark:hover:border-zinc-700'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span
-                        className={`w-4 h-4 rounded-[4px] border flex items-center justify-center shrink-0 transition-colors ${
+                        className={`w-5 h-5 rounded-lg border-2 flex items-center justify-center shrink-0 transition-colors ${
                           isSelected
-                            ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
-                            : 'border-zinc-300 dark:border-zinc-700'
+                            ? checkBox
+                            : 'border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900'
                         }`}
                       >
-                        {isSelected && <Check className="w-3 h-3 stroke-[2.5]" />}
+                        {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                       </span>
                       <div className="min-w-0">
-                        <p className="text-xs font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                        <p className="text-xs font-extrabold text-zinc-900 dark:text-zinc-100 truncate">
                           <span className="font-mono text-zinc-500 dark:text-zinc-400 mr-1.5">
                             {ch.code.padStart(2, '0')}
                           </span>
                           {ch.shortTitle}
                         </p>
-                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                          {SUBJECT_LABELS[ch.subject ?? 'zoology']} · {ch.classLevel}
+                        <p className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+                          {SUBJECT_LABELS[subj]} · {ch.classLevel}
                         </p>
                       </div>
                     </div>
-                    <span className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400 shrink-0">
+                    <span className="text-xs font-black font-mono tabular-nums text-zinc-600 dark:text-zinc-300 shrink-0">
                       {availCount} Q
                     </span>
                   </button>
@@ -558,15 +632,15 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
           </div>
 
           {/* Step 2: Question Format, Pool & Test Parameters */}
-          <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-6">
-            <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-              <SlidersHorizontal className="w-4 h-4 text-zinc-500" />
+          <div className="p-5 sm:p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#14161D] space-y-6">
+            <h2 className="text-base font-black text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
+              <SlidersHorizontal className="w-4 h-4 text-emerald-500" />
               <span>2. Configure Paper &amp; Timer</span>
             </h2>
 
             {/* Sections */}
             <div className="space-y-2">
-              <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">
+              <label className="text-xs font-extrabold text-zinc-600 dark:text-zinc-400 uppercase tracking-wide block">
                 Question Formats
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -576,15 +650,18 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                     <button
                       key={sec}
                       type="button"
-                      onClick={() => toggleSection(sec)}
-                      className={`px-3.5 py-2.5 rounded-lg border text-xs font-medium transition-colors flex items-center justify-between gap-2 cursor-pointer ${
+                      onClick={() => {
+                        triggerHaptic(10);
+                        toggleSection(sec);
+                      }}
+                      className={`px-3.5 py-2.5 rounded-2xl border-2 border-b-[3px] active:translate-y-[1px] active:border-b-2 text-xs font-extrabold transition-all flex items-center justify-between gap-2 cursor-pointer ${
                         active
-                          ? 'border-zinc-900 dark:border-zinc-200 bg-zinc-900/[0.04] dark:bg-zinc-100/[0.07] text-zinc-900 dark:text-zinc-100'
-                          : 'border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
+                          ? 'border-emerald-400 border-b-emerald-500 dark:border-emerald-500/80 dark:border-b-emerald-600 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-200'
+                          : 'border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#191C25] text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
                       }`}
                     >
                       <span>{SECTION_SHORT_LABELS[sec]}</span>
-                      <span className="font-mono tabular-nums text-[11px] opacity-75">
+                      <span className="font-mono tabular-nums text-[11px] opacity-80">
                         {poolSectionBreakdown[sec]}
                       </span>
                     </button>
@@ -595,10 +672,10 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
 
             {/* Source Pool Filter */}
             <div className="space-y-2">
-              <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">
+              <label className="text-xs font-extrabold text-zinc-600 dark:text-zinc-400 uppercase tracking-wide block">
                 Question Pool
               </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-zinc-100 dark:bg-[#0F1117] border-2 border-zinc-200/80 dark:border-zinc-800">
                 {(
                   [
                     ['all', 'All Matching'],
@@ -612,10 +689,13 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                     <button
                       key={val}
                       type="button"
-                      onClick={() => setPoolFilter(val)}
-                      className={`relative py-2 px-2.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                      onClick={() => {
+                        triggerHaptic(10);
+                        setPoolFilter(val);
+                      }}
+                      className={`relative py-2 px-2.5 text-xs font-extrabold rounded-xl transition-colors whitespace-nowrap cursor-pointer ${
                         active
-                          ? 'text-zinc-900 dark:text-zinc-100'
+                          ? 'text-white'
                           : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                       }`}
                     >
@@ -623,7 +703,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                         <motion.span
                           layoutId="mock-pool-pill"
                           transition={{ duration: 0.2, ease: MOTION_EASE }}
-                          className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                          className="absolute inset-0 rounded-xl bg-emerald-500 border-2 border-b-[3px] border-emerald-500 border-b-emerald-600"
                         />
                       )}
                       <span className="relative z-10">{label}</span>
@@ -636,24 +716,27 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
             {/* Question Count */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between text-xs">
-                <label className="font-medium text-zinc-600 dark:text-zinc-400">
+                <label className="font-extrabold text-zinc-600 dark:text-zinc-400 uppercase tracking-wide">
                   Number of Questions
                 </label>
-                <span className="font-mono tabular-nums text-zinc-900 dark:text-zinc-100 font-medium">
+                <span className="font-mono tabular-nums text-zinc-900 dark:text-zinc-100 font-black">
                   <AnimatedNumber value={effectiveCount} duration={0.28} /> selected (of{' '}
                   <AnimatedNumber value={matchingPool.length} duration={0.28} /> available)
                 </span>
               </div>
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-2">
                 {COUNT_PRESETS.map((n) => (
                   <button
                     key={n}
                     type="button"
-                    onClick={() => setQuestionCount(n)}
-                    className={`px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition-colors cursor-pointer ${
+                    onClick={() => {
+                      triggerHaptic(10);
+                      setQuestionCount(n);
+                    }}
+                    className={`px-3.5 py-2 text-xs font-mono font-black rounded-2xl border-2 border-b-[3px] active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer ${
                       questionCount === n
-                        ? 'border-zinc-900 bg-zinc-900 text-zinc-50 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
-                        : 'border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800'
+                        ? 'border-emerald-500 border-b-emerald-600 bg-emerald-500 text-white'
+                        : 'border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-white dark:bg-[#191C25] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#232632]'
                     }`}
                   >
                     {n}
@@ -661,12 +744,15 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                 ))}
                 <button
                   type="button"
-                  onClick={() => setQuestionCount(Math.max(1, matchingPool.length))}
+                  onClick={() => {
+                    triggerHaptic(10);
+                    setQuestionCount(Math.max(1, matchingPool.length));
+                  }}
                   disabled={matchingPool.length === 0}
-                  className={`px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition-colors cursor-pointer disabled:opacity-40 ${
+                  className={`px-3.5 py-2 text-xs font-mono font-black rounded-2xl border-2 border-b-[3px] active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer disabled:opacity-40 ${
                     matchingPool.length > 0 && questionCount >= matchingPool.length
-                      ? 'border-zinc-900 bg-zinc-900 text-zinc-50 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
-                      : 'border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800'
+                      ? 'border-emerald-500 border-b-emerald-600 bg-emerald-500 text-white'
+                      : 'border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-white dark:bg-[#191C25] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#232632]'
                   }`}
                 >
                   All ({matchingPool.length})
@@ -681,18 +767,18 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                   value={Math.min(Math.max(5, questionCount), Math.min(200, matchingPool.length))}
                   onChange={(e) => setQuestionCount(Number(e.target.value))}
                   aria-label="Custom question count slider"
-                  className="w-full accent-zinc-900 dark:accent-zinc-100 cursor-pointer"
+                  className="w-full h-2.5 accent-emerald-500 cursor-pointer"
                 />
               )}
             </div>
 
             {/* Mode & Countdown Timer */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t-2 border-zinc-100 dark:border-zinc-800/80">
               <div className="space-y-2">
-                <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">
+                <label className="text-xs font-extrabold text-zinc-600 dark:text-zinc-400 uppercase tracking-wide block">
                   Session Mode
                 </label>
-                <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+                <div className="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-zinc-100 dark:bg-[#0F1117] border-2 border-zinc-200/80 dark:border-zinc-800">
                   {(
                     [
                       ['test', 'Timed Test'],
@@ -704,10 +790,13 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                       <button
                         key={m}
                         type="button"
-                        onClick={() => setMode(m)}
-                        className={`relative py-2 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                        onClick={() => {
+                          triggerHaptic(10);
+                          setMode(m);
+                        }}
+                        className={`relative py-2 text-xs font-extrabold rounded-xl transition-colors cursor-pointer ${
                           active
-                            ? 'text-zinc-900 dark:text-zinc-100'
+                            ? 'text-white'
                             : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                         }`}
                       >
@@ -715,7 +804,11 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                           <motion.span
                             layoutId="mock-mode-pill"
                             transition={{ duration: 0.2, ease: MOTION_EASE }}
-                            className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                            className={`absolute inset-0 rounded-xl border-2 border-b-[3px] ${
+                              m === 'test'
+                                ? 'bg-sky-500 border-sky-500 border-b-sky-600'
+                                : 'bg-emerald-500 border-emerald-500 border-b-emerald-600'
+                            }`}
                           />
                         )}
                         <span className="relative z-10">{label}</span>
@@ -726,14 +819,14 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">
+                <label className="text-xs font-extrabold text-zinc-600 dark:text-zinc-400 uppercase tracking-wide block">
                   Countdown Timer {mode === 'study' ? '(Test mode only)' : ''}
                 </label>
                 <select
                   value={mode === 'study' ? 'none' : timerOption}
                   disabled={mode === 'study'}
                   onChange={(e) => setTimerOption(e.target.value as TimerOption)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16161A] text-zinc-900 dark:text-zinc-100 focus:outline-none disabled:opacity-50"
+                  className="w-full px-3.5 py-2.5 text-xs font-bold rounded-2xl border-2 border-b-[3px] border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-white dark:bg-[#191C25] text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-sky-400 disabled:opacity-50"
                 >
                   <option value="auto">Auto (1 min / question)</option>
                   <option value="15">15 minutes</option>
@@ -748,7 +841,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
             {/* Name & Shuffle */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">
+                <label className="text-xs font-extrabold text-zinc-600 dark:text-zinc-400 uppercase tracking-wide block">
                   Custom Title (optional)
                 </label>
                 <input
@@ -757,24 +850,27 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                   value={customName}
                   onChange={(e) => setCustomName(e.target.value)}
                   placeholder="e.g. Human Physiology Revision Mock"
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#16161A] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600"
+                  className="w-full px-3.5 py-2.5 text-xs font-bold rounded-2xl border-2 border-b-[3px] border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-zinc-50 dark:bg-[#191C25] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-emerald-400"
                 />
               </div>
 
               <button
                 type="button"
-                onClick={() => setShuffleOrder((v) => !v)}
-                className={`px-3.5 py-2 rounded-lg border text-xs font-medium transition-colors flex items-center justify-between cursor-pointer ${
+                onClick={() => {
+                  triggerHaptic(10);
+                  setShuffleOrder((v) => !v);
+                }}
+                className={`px-4 py-2.5 rounded-2xl border-2 border-b-[3px] active:translate-y-[1px] active:border-b-2 text-xs font-extrabold transition-all flex items-center justify-between cursor-pointer ${
                   shuffleOrder
-                    ? 'border-zinc-900 dark:border-zinc-300 text-zinc-900 dark:text-zinc-100 bg-zinc-900/[0.04] dark:bg-zinc-100/[0.06]'
-                    : 'border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400'
+                    ? 'border-emerald-400 border-b-emerald-500 dark:border-emerald-500/80 dark:border-b-emerald-600 text-emerald-800 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/35'
+                    : 'border-zinc-200 border-b-zinc-300 dark:border-zinc-700 dark:border-b-zinc-900 bg-white dark:bg-[#191C25] text-zinc-500 dark:text-zinc-400'
                 }`}
               >
                 <span className="inline-flex items-center gap-2">
                   <Shuffle className="w-3.5 h-3.5" />
                   <span>Shuffle Question Order</span>
                 </span>
-                <span className="font-mono text-[11px]">
+                <span className="font-mono text-[11px] font-black">
                   {shuffleOrder ? 'ON' : 'OFF'}
                 </span>
               </button>
@@ -787,47 +883,49 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:sticky lg:top-20 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800/90 bg-white dark:bg-[#131316] space-y-5"
+          className="lg:sticky lg:top-20 p-5 sm:p-6 rounded-3xl border-2 border-b-[5px] border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#14161D] space-y-5"
         >
           <div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">Mock Test Summary</p>
-            <h2 className="mt-1 text-lg font-semibold text-zinc-900 dark:text-zinc-50 truncate">
+            <p className="text-[11px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              Mock Test Summary
+            </p>
+            <h2 className="mt-1 text-lg font-black text-zinc-900 dark:text-zinc-50 truncate">
               {customName.trim() ||
                 `Custom ${mode === 'test' ? 'Mock Test' : 'Study Drill'}`}
             </h2>
           </div>
 
-          <div className="divide-y divide-zinc-100 dark:divide-zinc-800/80 text-xs">
+          <div className="divide-y-2 divide-zinc-100 dark:divide-zinc-800/80 text-xs">
             <div className="py-2.5 flex items-center justify-between">
-              <span className="text-zinc-500 dark:text-zinc-400">Questions</span>
-              <span className="font-mono tabular-nums font-semibold text-zinc-900 dark:text-zinc-100">
+              <span className="font-bold text-zinc-500 dark:text-zinc-400">Questions</span>
+              <span className="font-mono tabular-nums font-black text-zinc-900 dark:text-zinc-100">
                 <AnimatedNumber value={effectiveCount} duration={0.28} />
               </span>
             </div>
             <div className="py-2.5 flex items-center justify-between">
-              <span className="text-zinc-500 dark:text-zinc-400">Max NEET Score</span>
-              <span className="font-mono tabular-nums font-semibold text-zinc-900 dark:text-zinc-100">
+              <span className="font-bold text-zinc-500 dark:text-zinc-400">Max NEET Score</span>
+              <span className="font-mono tabular-nums font-black text-emerald-600 dark:text-emerald-400">
                 <AnimatedNumber value={effectiveCount * 4} duration={0.28} suffix=" marks" />
               </span>
             </div>
             <div className="py-2.5 flex items-center justify-between">
-              <span className="text-zinc-500 dark:text-zinc-400">Chapters Included</span>
-              <span className="font-mono tabular-nums text-zinc-800 dark:text-zinc-200">
+              <span className="font-bold text-zinc-500 dark:text-zinc-400">Chapters Included</span>
+              <span className="font-mono tabular-nums font-black text-zinc-800 dark:text-zinc-200">
                 <AnimatedNumber value={selectedChapterIds.length} duration={0.25} /> / {CHAPTERS.length}
               </span>
             </div>
             <div className="py-2.5 flex items-center justify-between">
-              <span className="text-zinc-500 dark:text-zinc-400">Scoring Scheme</span>
-              <span className="font-mono tabular-nums text-zinc-800 dark:text-zinc-200">
+              <span className="font-bold text-zinc-500 dark:text-zinc-400">Scoring Scheme</span>
+              <span className="font-mono tabular-nums font-black text-zinc-800 dark:text-zinc-200">
                 +4 right / -1 wrong
               </span>
             </div>
             <div className="py-2.5 flex items-center justify-between">
-              <span className="text-zinc-500 dark:text-zinc-400 inline-flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" />
+              <span className="font-bold text-zinc-500 dark:text-zinc-400 inline-flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-sky-500" />
                 <span>Timer</span>
               </span>
-              <span className="font-mono tabular-nums text-zinc-800 dark:text-zinc-200">
+              <span className="font-mono tabular-nums font-black text-zinc-800 dark:text-zinc-200">
                 {computedTimeLimitSec ? (
                   <AnimatedNumber
                     value={Math.round(computedTimeLimitSec / 60)}
@@ -842,61 +940,67 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
           </div>
 
           {effectiveCount === 0 ? (
-            <div className="p-3 rounded-lg border border-amber-500/30 bg-amber-500/5 text-xs text-amber-700 dark:text-amber-400 leading-relaxed">
+            <div className="p-3.5 rounded-2xl border-2 border-b-[3px] border-amber-300 border-b-amber-400 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/30 text-xs font-bold text-amber-800 dark:text-amber-300 leading-relaxed">
               No questions match your current selection. Select at least one chapter or broaden the Question Pool filter.
             </div>
           ) : (
             <div className="space-y-4">
               {/* Two-option Delivery Selector: Attempt Online vs Create PDF */}
               <div className="space-y-2">
-                <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                <p className="text-xs font-extrabold text-zinc-600 dark:text-zinc-400 uppercase tracking-wide">
                   Choose Test Option
                 </p>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2.5">
                   <button
                     type="button"
-                    onClick={() => setDeliveryOption('online')}
-                    className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
+                    onClick={() => {
+                      triggerHaptic(10);
+                      setDeliveryOption('online');
+                    }}
+                    className={`p-3 rounded-2xl border-2 border-b-[4px] active:translate-y-[1px] active:border-b-2 text-left transition-all cursor-pointer ${
                       deliveryOption === 'online'
-                        ? 'border-zinc-900 dark:border-zinc-200 bg-zinc-900/[0.05] dark:bg-zinc-100/[0.08]'
-                        : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
+                        ? 'border-sky-400 border-b-sky-500 dark:border-sky-500/80 dark:border-b-sky-600 bg-sky-50 dark:bg-sky-950/35'
+                        : 'border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#191C25] hover:border-zinc-300 dark:hover:border-zinc-700'
                     }`}
                   >
                     <Monitor
                       className={`w-4 h-4 ${
                         deliveryOption === 'online'
-                          ? 'text-zinc-900 dark:text-zinc-100'
+                          ? 'text-sky-600 dark:text-sky-300'
                           : 'text-zinc-400 dark:text-zinc-500'
                       }`}
                     />
-                    <p className="mt-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                    <p className="mt-1.5 text-xs font-black text-zinc-900 dark:text-zinc-100">
                       Attempt Online
                     </p>
-                    <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400 leading-tight">
+                    <p className="mt-0.5 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 leading-tight">
                       Live timer &amp; analytics
                     </p>
                   </button>
 
                   <button
                     type="button"
-                    onClick={() => setDeliveryOption('pdf')}
-                    className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
+                    onClick={() => {
+                      triggerHaptic(10);
+                      setDeliveryOption('pdf');
+                    }}
+                    className={`p-3 rounded-2xl border-2 border-b-[4px] active:translate-y-[1px] active:border-b-2 text-left transition-all cursor-pointer ${
                       deliveryOption === 'pdf'
-                        ? 'border-zinc-900 dark:border-zinc-200 bg-zinc-900/[0.05] dark:bg-zinc-100/[0.08]'
-                        : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
+                        ? 'border-indigo-400 border-b-indigo-500 dark:border-indigo-500/80 dark:border-b-indigo-600 bg-indigo-50 dark:bg-indigo-950/35'
+                        : 'border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#191C25] hover:border-zinc-300 dark:hover:border-zinc-700'
                     }`}
                   >
                     <FileDown
                       className={`w-4 h-4 ${
                         deliveryOption === 'pdf'
-                          ? 'text-zinc-900 dark:text-zinc-100'
+                          ? 'text-indigo-600 dark:text-indigo-300'
                           : 'text-zinc-400 dark:text-zinc-500'
                       }`}
                     />
-                    <p className="mt-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                    <p className="mt-1.5 text-xs font-black text-zinc-900 dark:text-zinc-100">
                       Create PDF
                     </p>
-                    <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400 leading-tight">
+                    <p className="mt-0.5 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 leading-tight">
                       Printable A4 test paper
                     </p>
                   </button>
@@ -904,7 +1008,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
               </div>
 
               {deliveryOption === 'online' ? (
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 leading-relaxed">
                   {mode === 'test'
                     ? computedTimeLimitSec
                       ? 'Test auto-submits when time expires. Incorrect answers are saved to your Mistake Notebook and results are logged to Performance Trends.'
@@ -912,8 +1016,8 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                     : 'Study Mode reveals the correct NCERT answer and explanation immediately after each question.'}
                 </p>
               ) : (
-                <div className="space-y-2 p-3 rounded-lg border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-[#16161A]">
-                  <p className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400">
+                <div className="space-y-2 p-3.5 rounded-2xl border-2 border-zinc-200/90 dark:border-zinc-800 bg-zinc-50 dark:bg-[#191C25]">
+                  <p className="text-[11px] font-black uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
                     PDF Paper Includes
                   </p>
                   {(
@@ -931,18 +1035,21 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                     <button
                       key={id}
                       type="button"
-                      onClick={() => setter((v) => !v)}
-                      className="w-full flex items-center justify-between gap-2 py-1 text-xs text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 cursor-pointer"
+                      onClick={() => {
+                        triggerHaptic(10);
+                        setter((v) => !v);
+                      }}
+                      className="w-full flex items-center justify-between gap-2 py-1 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 cursor-pointer"
                     >
                       <span>{label}</span>
                       <span
-                        className={`w-4 h-4 rounded-[4px] border flex items-center justify-center shrink-0 transition-colors ${
+                        className={`w-5 h-5 rounded-lg border-2 flex items-center justify-center shrink-0 transition-colors ${
                           checked
-                            ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
-                            : 'border-zinc-300 dark:border-zinc-700'
+                            ? 'border-indigo-500 bg-indigo-500 text-white'
+                            : 'border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900'
                         }`}
                       >
-                        {checked && <Check className="w-3 h-3 stroke-[2.5]" />}
+                        {checked && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                       </span>
                     </button>
                   ))}
@@ -950,14 +1057,14 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
               )}
 
               {pdfStatus === 'done' && (
-                <div className="p-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
+                <div className="p-3 rounded-2xl border-2 border-b-[3px] border-emerald-300 border-b-emerald-400 dark:border-emerald-600/60 bg-emerald-50 dark:bg-emerald-950/35 text-xs font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span className="truncate">Downloaded {lastPdfName}</span>
                 </div>
               )}
 
               {pdfStatus === 'error' && (
-                <div className="p-2.5 rounded-lg border border-red-500/30 bg-red-500/10 text-xs text-red-700 dark:text-red-300">
+                <div className="p-3 rounded-2xl border-2 border-b-[3px] border-red-300 border-b-red-400 dark:border-red-600/60 bg-red-50 dark:bg-red-950/35 text-xs font-bold text-red-700 dark:text-red-300">
                   Could not generate PDF. Please try again.
                 </div>
               )}
@@ -965,27 +1072,29 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
           )}
 
           {deliveryOption === 'online' ? (
-            <motion.button
+            <button
               type="button"
-              whileHover={effectiveCount > 0 ? { y: -1 } : undefined}
-              whileTap={effectiveCount > 0 ? { scale: 0.99 } : undefined}
-              onClick={handleLaunch}
+              onClick={() => {
+                triggerHaptic(12);
+                handleLaunch();
+              }}
               disabled={effectiveCount === 0}
-              className="w-full py-2.5 px-4 rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 px-5 rounded-2xl border-2 border-b-[4px] border-emerald-500 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 text-white active:translate-y-[2px] active:border-b-2 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-black uppercase tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
-              <Play className="w-4 h-4" />
+              <Play className="w-4 h-4 fill-current" />
               <span>
                 {mode === 'test' ? 'Attempt Online (Start Mock)' : 'Attempt Online (Study Drill)'}
               </span>
-            </motion.button>
+            </button>
           ) : (
-            <motion.button
+            <button
               type="button"
-              whileHover={effectiveCount > 0 ? { y: -1 } : undefined}
-              whileTap={effectiveCount > 0 ? { scale: 0.99 } : undefined}
-              onClick={handleCreatePdf}
+              onClick={() => {
+                triggerHaptic(12);
+                handleCreatePdf();
+              }}
               disabled={effectiveCount === 0 || pdfStatus === 'generating'}
-              className="w-full py-2.5 px-4 rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 px-5 rounded-2xl border-2 border-b-[4px] border-indigo-500 border-b-indigo-700 bg-indigo-500 hover:bg-indigo-400 text-white active:translate-y-[2px] active:border-b-2 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-black uppercase tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <FileDown className="w-4 h-4" />
               <span>
@@ -993,7 +1102,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                   ? 'Creating Test PDF...'
                   : 'Create & Download Test PDF'}
               </span>
-            </motion.button>
+            </button>
           )}
         </motion.div>
       </div>

@@ -43,6 +43,7 @@ import { getDueMistakeEntries } from '../utils/spacedRepetitionCore';
 import { loadTodayDailyChallengeResult } from '../utils/dailyChallengeStorage';
 import { NeetGoalProfile } from '../utils/onboardingStorage';
 import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
+import { triggerHaptic } from '../utils/haptics';
 
 const NEET_YEARS: (2026 | 2027 | 2028)[] = [2026, 2027, 2028];
 
@@ -414,32 +415,44 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
         {
           id: 'physics' as const,
           label: 'Physics',
-          bg: 'bg-[#FFF2F4] hover:bg-[#FFE7EB] dark:bg-rose-950/25 dark:hover:bg-rose-950/35 border-rose-200/60 dark:border-rose-500/20',
-          bar: 'bg-blue-500',
+          bg: 'bg-indigo-50/90 hover:bg-indigo-100/80 dark:bg-indigo-950/30 dark:hover:bg-indigo-950/45 border-indigo-200 dark:border-indigo-700/60 border-b-indigo-300 dark:border-b-indigo-800',
+          bar: 'bg-gradient-to-r from-indigo-500 to-amber-500',
+          track: 'bg-indigo-200/70 dark:bg-indigo-900/50',
+          labelColor: 'text-indigo-950 dark:text-indigo-100',
+          countColor: 'text-indigo-700/85 dark:text-indigo-300',
           illustration: <PhysicsIllustration className="w-12 h-12 sm:w-14 sm:h-14" />,
           stat: subjectProgress.physics,
         },
         {
           id: 'chemistry' as const,
           label: 'Chemistry',
-          bg: 'bg-[#EEF7FF] hover:bg-[#E1F0FF] dark:bg-sky-950/25 dark:hover:bg-sky-950/35 border-sky-200/60 dark:border-sky-500/20',
-          bar: 'bg-amber-500',
+          bg: 'bg-sky-50/90 hover:bg-sky-100/80 dark:bg-sky-950/30 dark:hover:bg-sky-950/45 border-sky-200 dark:border-sky-700/60 border-b-sky-300 dark:border-b-sky-800',
+          bar: 'bg-sky-500 dark:bg-sky-400',
+          track: 'bg-sky-200/70 dark:bg-sky-900/50',
+          labelColor: 'text-sky-950 dark:text-sky-100',
+          countColor: 'text-sky-700/85 dark:text-sky-300',
           illustration: <ChemistryIllustration className="w-12 h-12 sm:w-14 sm:h-14" />,
           stat: subjectProgress.chemistry,
         },
         {
           id: 'botany' as const,
           label: 'Botany',
-          bg: 'bg-[#EEFCF3] hover:bg-[#E0F8EA] dark:bg-emerald-950/25 dark:hover:bg-emerald-950/35 border-emerald-200/60 dark:border-emerald-500/20',
-          bar: 'bg-emerald-500',
+          bg: 'bg-emerald-50/90 hover:bg-emerald-100/80 dark:bg-emerald-950/30 dark:hover:bg-emerald-950/45 border-emerald-200 dark:border-emerald-700/60 border-b-emerald-300 dark:border-b-emerald-800',
+          bar: 'bg-emerald-500 dark:bg-emerald-400',
+          track: 'bg-emerald-200/70 dark:bg-emerald-900/50',
+          labelColor: 'text-emerald-950 dark:text-emerald-100',
+          countColor: 'text-emerald-700/85 dark:text-emerald-300',
           illustration: <BiologyCellIllustration className="w-12 h-12 sm:w-14 sm:h-14" />,
           stat: subjectProgress.botany,
         },
         {
           id: 'zoology' as const,
           label: 'Zoology',
-          bg: 'bg-[#F2F1FF] hover:bg-[#E8E6FF] dark:bg-indigo-950/25 dark:hover:bg-indigo-950/35 border-indigo-200/60 dark:border-indigo-500/20',
-          bar: 'bg-indigo-500',
+          bg: 'bg-rose-50/90 hover:bg-rose-100/80 dark:bg-rose-950/30 dark:hover:bg-rose-950/45 border-rose-200 dark:border-rose-700/60 border-b-rose-300 dark:border-b-rose-800',
+          bar: 'bg-rose-500 dark:bg-rose-400',
+          track: 'bg-rose-200/75 dark:bg-rose-900/50',
+          labelColor: 'text-rose-950 dark:text-rose-100',
+          countColor: 'text-rose-700/85 dark:text-rose-300',
           illustration: <ZoologyDnaIllustration className="w-12 h-12 sm:w-14 sm:h-14" />,
           stat: subjectProgress.zoology,
         },
@@ -448,25 +461,28 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
     );
 
     return (
-      <div className="space-y-4">
-        {/* 1. Compact Top Header + Today's Goal + Continue Hero + Revise/Practice Split */}
+      <div className="space-y-4 sm:space-y-5 pb-2">
+        {/* 1. Duolingo Tactile Header + Today's Goal + Continue Hero + Revise/Practice Pair */}
         <motion.section
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: MOTION_EASE }}
-          className="space-y-2.5 sm:space-y-3"
+          className="space-y-3 sm:space-y-4"
         >
-          {/* Compact Top Header: NEET Year + Dashboard Title + Indigo Days Left Badge */}
+          {/* Compact Top Header */}
           <div className="flex items-center justify-between gap-3 px-0.5">
-            <div className="min-w-0 flex items-baseline gap-2.5">
-              <h1 className="text-[19px] sm:text-[21px] font-semibold leading-[1.2] tracking-normal text-[#1A1652] dark:text-zinc-50">
+            <div className="min-w-0 flex items-center gap-2.5 flex-wrap">
+              <h1 className="text-[22px] sm:text-[25px] font-black leading-[1.15] tracking-tight text-zinc-800 dark:text-zinc-50">
                 Dashboard
               </h1>
               <button
                 type="button"
-                onClick={handleCycleYear}
+                onClick={() => {
+                  triggerHaptic(10);
+                  handleCycleYear();
+                }}
                 title={`Target: ${countdown.dateLabel} (expected) — tap to switch year`}
-                className="text-[11px] font-semibold uppercase tracking-[0.06em] leading-[1.3] text-zinc-500 dark:text-zinc-400 hover:text-[#1E1A66] dark:hover:text-indigo-300 transition-colors cursor-pointer tabular-nums whitespace-nowrap"
+                className="px-2.5 py-0.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#181A24] hover:border-emerald-400 dark:hover:border-emerald-500 text-[11px] font-extrabold uppercase tracking-[0.06em] text-zinc-600 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-emerald-300 transition-all active:translate-y-[1px] active:border-b-2 cursor-pointer tabular-nums whitespace-nowrap"
               >
                 NEET <span className="tabular-nums">{selectedYear}</span>
               </button>
@@ -474,21 +490,24 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
 
             <button
               type="button"
-              onClick={handleCycleYear}
+              onClick={() => {
+                triggerHaptic(10);
+                handleCycleYear();
+              }}
               title={`NEET ${selectedYear}: ${countdown.dateLabel} (expected) — tap to switch year`}
-              className="shrink-0 px-3 py-1.5 rounded-xl bg-[#1E1A66] hover:bg-[#27227C] dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white shadow-[0_4px_12px_rgba(30,26,102,0.16)] transition-colors active:scale-[0.98] cursor-pointer inline-flex items-baseline gap-1.5"
+              className="shrink-0 px-3.5 py-1.5 rounded-2xl bg-indigo-500 hover:bg-indigo-400 dark:bg-indigo-600 dark:hover:bg-indigo-500 border-2 border-indigo-600 dark:border-indigo-500 border-b-[4px] border-b-indigo-800 dark:border-b-indigo-900 text-white transition-all active:translate-y-[2px] active:border-b-2 cursor-pointer inline-flex items-baseline gap-1.5"
             >
-              <span className="text-[16px] font-semibold leading-[1.1] tracking-normal tabular-nums">
+              <span className="text-[16px] font-black leading-[1.1] tracking-tight tabular-nums">
                 <AnimatedNumber value={countdown.daysLeft} />
               </span>
-              <span className="text-[11px] font-medium leading-[1.2] tracking-normal text-indigo-100 whitespace-nowrap">
+              <span className="text-[11px] font-extrabold uppercase tracking-wide leading-[1.2] text-indigo-100 whitespace-nowrap">
                 days left
               </span>
             </button>
           </div>
 
-          {/* Primary Row: Today's Goal + 7-Day Streak (left) & Deep Indigo Continue Card (right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3.5 items-stretch">
+          {/* Primary Row: Today's Goal + Streak (left) & Duolingo Emerald Continue Card (right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
             {/* Today's Goal + 7-Day Streak Card */}
             {(() => {
               const goalRadius = 30;
@@ -498,49 +517,49 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
               const remainingQs = Math.max(0, dailyGoal - todayAttempted);
 
               return (
-                <div className="lg:col-span-5 rounded-[18px] border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_4px_18px_rgba(26,22,82,0.04)] p-3.5 sm:p-4 flex flex-col justify-between gap-3">
+                <div className="lg:col-span-5 rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-4 sm:p-5 flex flex-col justify-between gap-3.5">
                   <div className="flex items-center gap-3.5">
-                    {/* Emerald Progress Ring */}
-                    <div className="relative w-[68px] h-[68px] sm:w-[74px] sm:h-[74px] shrink-0">
-                      <svg className="w-full h-full -rotate-90" viewBox="0 0 74 74" aria-hidden="true">
+                    {/* Chunky Duolingo Emerald Progress Ring */}
+                    <div className="relative w-[74px] h-[74px] sm:w-[80px] sm:h-[80px] shrink-0">
+                      <svg className="w-full h-full -rotate-90" viewBox="0 0 76 76" aria-hidden="true">
                         <circle
-                          cx="37"
-                          cy="37"
+                          cx="38"
+                          cy="38"
                           r={goalRadius}
                           fill="none"
-                          strokeWidth="6.5"
-                          className="stroke-zinc-200/85 dark:stroke-zinc-800"
+                          strokeWidth="8.5"
+                          className="stroke-zinc-200/90 dark:stroke-zinc-800"
                         />
                         <motion.circle
-                          cx="37"
-                          cy="37"
+                          cx="38"
+                          cy="38"
                           r={goalRadius}
                           fill="none"
-                          strokeWidth="6.5"
+                          strokeWidth="8.5"
                           strokeLinecap="round"
                           strokeDasharray={goalCirc}
                           initial={{ strokeDashoffset: goalCirc }}
                           animate={{ strokeDashoffset: goalOffset }}
                           transition={{ duration: 0.65, ease: MOTION_EASE }}
-                          className="stroke-[#0E7A53] dark:stroke-emerald-400"
+                          className="stroke-emerald-500 dark:stroke-emerald-400"
                         />
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                        <span className="text-[17px] font-semibold leading-[1.05] tracking-normal tabular-nums text-[#1A1652] dark:text-zinc-50">
+                        <span className="text-[19px] font-black leading-none tracking-tight tabular-nums text-zinc-800 dark:text-zinc-50">
                           <AnimatedNumber value={todayAttempted} />
                         </span>
-                        <span className="font-mono text-[10.5px] font-normal leading-[1.2] tracking-normal tabular-nums text-zinc-600 dark:text-zinc-400 mt-0.5">
+                        <span className="text-[10.5px] font-extrabold leading-[1.2] tracking-normal tabular-nums text-zinc-400 dark:text-zinc-500 mt-0.5">
                           of {dailyGoal}
                         </span>
                       </div>
                     </div>
 
-                    {/* Goal Copy & Streak */}
-                    <div className="min-w-0 flex-1 space-y-0.5">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.06em] leading-[1.3] text-zinc-600 dark:text-zinc-400">
+                    {/* Goal Copy & Tactile Streak Pill */}
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] leading-[1.3] text-zinc-400 dark:text-zinc-400">
                         Today&apos;s Goal
                       </p>
-                      <p className="text-[16px] sm:text-[17px] font-semibold leading-[1.25] tracking-normal tabular-nums text-[#1A1652] dark:text-zinc-50">
+                      <p className="text-[17px] sm:text-[18px] font-black leading-[1.2] tracking-tight tabular-nums text-zinc-800 dark:text-zinc-50">
                         {remainingQs === 0 ? (
                           'Daily goal complete!'
                         ) : (
@@ -550,11 +569,17 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                           </>
                         )}
                       </p>
-                      <p className="pt-0.5 inline-flex items-center gap-1.5 text-[12px] font-medium leading-[1.3] tracking-normal tabular-nums text-[#8C5319] dark:text-amber-300">
+                      <div
+                        className={`mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border-2 border-b-[3px] text-[11.5px] font-extrabold leading-[1.2] tabular-nums ${
+                          stats.streak > 0
+                            ? 'bg-amber-50 dark:bg-amber-950/35 border-amber-200 dark:border-amber-700/70 border-b-amber-300 dark:border-b-amber-800 text-amber-700 dark:text-amber-300'
+                            : 'bg-zinc-50 dark:bg-zinc-800/70 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-900 text-zinc-500 dark:text-zinc-400'
+                        }`}
+                      >
                         <VectorStreakFlame
                           className={`w-3.5 h-3.5 shrink-0 ${
                             stats.streak > 0
-                              ? 'text-[#A16207] dark:text-amber-400'
+                              ? 'text-amber-500 dark:text-amber-400'
                               : 'text-zinc-400 dark:text-zinc-500'
                           } ${streakIgnited ? 'animate-ember-pulse' : ''}`}
                         />
@@ -568,46 +593,48 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                             'Solve 1 question to ignite streak'
                           )}
                         </span>
-                      </p>
+                      </div>
                     </div>
                   </div>
 
-                  {/* Compact 7-Day Activity Checkmark Strip */}
-                  <div className="grid grid-cols-7 gap-1 pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
+                  {/* Tactile 7-Day Activity Discs */}
+                  <div className="grid grid-cols-7 gap-1.5 pt-3 border-t-2 border-zinc-100 dark:border-zinc-800/90">
                     {last7Days.map((day) => (
-                      <div key={day.key} className="flex flex-col items-center gap-1">
+                      <div key={day.key} className="flex flex-col items-center gap-1.5">
                         <div
                           title={`${day.key}: ${day.attempted} Qs`}
-                          className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-colors ${
+                          className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border-2 border-b-[3px] transition-all ${
                             day.completed
-                              ? 'bg-[#0E7A53] dark:bg-emerald-500 text-white'
+                              ? 'bg-emerald-500 border-emerald-600 border-b-emerald-700 text-white'
                               : day.isToday
-                              ? 'bg-[#E6F6F0] dark:bg-emerald-500/15 border-2 border-[#0E7A53] dark:border-emerald-400 text-[#0E7A53] dark:text-emerald-300'
-                              : 'bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/90 dark:border-zinc-700/80 text-zinc-400'
+                              ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-500 dark:border-emerald-400 border-b-emerald-600 text-emerald-600 dark:text-emerald-300'
+                              : 'bg-zinc-100 dark:bg-zinc-800/80 border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-900 text-zinc-400'
                           }`}
                         >
                           {day.completed ? (
                             <svg
                               viewBox="0 0 16 16"
                               fill="none"
-                              className="w-3.5 h-3.5"
+                              className="w-4 h-4"
                               aria-hidden="true"
                             >
                               <path
-                                d="M3.5 8.4L6.6 11.4L12.7 5.2"
+                                d="M3.4 8.5L6.5 11.6L12.8 5.1"
                                 stroke="currentColor"
-                                strokeWidth="2.2"
+                                strokeWidth="2.6"
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
                               />
                             </svg>
+                          ) : day.isToday ? (
+                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
                           ) : null}
                         </div>
                         <span
-                          className={`text-[11px] font-semibold leading-[1.2] tracking-normal ${
+                          className={`text-[11px] font-extrabold leading-[1.2] ${
                             day.isToday
-                              ? 'text-[#1A1652] dark:text-zinc-100'
-                              : 'text-zinc-600 dark:text-zinc-400'
+                              ? 'text-emerald-600 dark:text-emerald-400'
+                              : 'text-zinc-400 dark:text-zinc-500'
                           }`}
                         >
                           {day.letter}
@@ -619,7 +646,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
               );
             })()}
 
-            {/* Compact Deep Indigo "Continue Where You Left" Card */}
+            {/* Vibrant Duolingo Emerald "Continue Where You Left" Hero Card */}
             {(() => {
               const fallbackCh = CATALOG_CHAPTER_BY_ID['ch1'] ?? CATALOG_CHAPTERS[0];
               const activeChapter = resumeTarget?.chapter ?? fallbackCh;
@@ -636,13 +663,23 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                 : 0;
 
               return (
-                <div className="lg:col-span-7 rounded-[20px] bg-[#1E1A66] dark:bg-[#1C185B] text-white p-3.5 sm:p-4 shadow-[0_10px_24px_rgba(30,26,102,0.16)] flex flex-col justify-between gap-3">
-                  <div className="space-y-2.5">
+                <div className="relative overflow-hidden lg:col-span-7 rounded-3xl bg-emerald-500 dark:bg-emerald-600 border-2 border-emerald-600 dark:border-emerald-500 border-b-[6px] border-b-emerald-700 dark:border-b-emerald-800 text-white p-4 sm:p-5 flex flex-col justify-between gap-4">
+                  {/* Playful Duolingo flat geometric circles (zero blur, pure GPU vector) */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-10 -right-8 w-36 h-36 rounded-full bg-white/10"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-6 right-10 w-16 h-16 rounded-full bg-white/10"
+                  />
+
+                  <div className="relative z-10 space-y-3">
                     {/* Top Metadata & Restart Trigger */}
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/10 border border-white/10 text-[11px] font-medium leading-[1.3] tracking-normal text-[#6EE7B7] whitespace-nowrap">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-emerald-700/45 border border-white/25 text-[11px] font-extrabold uppercase tracking-wider leading-[1.2] text-white whitespace-nowrap">
                         {SUBJECT_LABELS[activeSubj]} · Ch.{' '}
-                        <span className="font-mono font-normal tabular-nums ml-0.5">
+                        <span className="tabular-nums ml-1">
                           {(activeChapter?.code ?? '01').padStart(2, '0')}
                         </span>
                       </span>
@@ -650,12 +687,13 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                       {resumeTarget?.preview.canResume && (
                         <button
                           type="button"
-                          onClick={() =>
+                          onClick={() => {
+                            triggerHaptic(10);
                             onStartChapter(resumeTarget.chapter.id, 'study', 'all', {
                               startFromBeginning: true,
-                            })
-                          }
-                          className="inline-flex items-center gap-1 text-[12px] font-medium leading-[1.3] tracking-normal text-indigo-100 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer py-0.5 px-1.5 rounded-lg"
+                            });
+                          }}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-[12px] font-extrabold leading-[1.2] text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer active:scale-95"
                         >
                           <VectorResetLoop className="w-3.5 h-3.5 shrink-0" />
                           <span>Restart</span>
@@ -665,27 +703,32 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
 
                     {/* Chapter Title */}
                     <div className="min-w-0">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.06em] leading-[1.3] text-indigo-200">
+                      <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] leading-[1.3] text-emerald-100">
                         {resumeTarget ? 'Continue Where You Left' : 'Start Your First Sprint'}
                       </p>
-                      <h2 className="mt-0.5 text-[17px] sm:text-[18px] font-semibold leading-[1.25] tracking-normal text-white truncate">
+                      <h2 className="mt-0.5 text-[20px] sm:text-[22px] font-black leading-[1.2] tracking-tight text-white truncate">
                         {activeChapter?.title ?? 'Animal Kingdom'}
                       </h2>
                     </div>
 
-                    {/* Emerald-on-Indigo Progress Bar */}
+                    {/* Chunky Glossy Duolingo Progress Bar */}
                     <div>
-                      <div className="h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
+                      <div className="h-3.5 w-full rounded-full bg-emerald-800/45 p-0.5 overflow-hidden">
                         <motion.div
                           initial={{ scaleX: 0 }}
                           animate={{
                             scaleX: progressRatio > 0 ? Math.max(0.06, progressRatio) : 0,
                           }}
                           transition={{ duration: 0.45, ease: MOTION_EASE }}
-                          className="h-full w-full origin-left rounded-full bg-[#22C58B]"
-                        />
+                          className="relative h-full w-full origin-left rounded-full bg-white overflow-hidden"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="absolute top-[2px] left-1.5 right-1.5 h-[3px] rounded-full bg-emerald-100/70"
+                          />
+                        </motion.div>
                       </div>
-                      <div className="mt-1.5 flex items-center justify-between font-mono text-[11px] font-normal leading-[1.3] tracking-normal tabular-nums text-indigo-100">
+                      <div className="mt-1.5 flex items-center justify-between text-[12px] font-extrabold leading-[1.3] tabular-nums text-emerald-50">
                         <span>
                           {resumeTarget
                             ? `Q.${qCurrent} of ${qTotal}`
@@ -696,17 +739,20 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                     </div>
                   </div>
 
-                  {/* Compact White Primary CTA */}
+                  {/* Chunky White Tactile 3D Primary CTA */}
                   <button
                     type="button"
-                    onClick={() =>
-                      resumeTarget
-                        ? onStartChapter(resumeTarget.chapter.id, 'study', 'all', {
-                            resumeQuestionId: resumeTarget.preview.questionId,
-                          })
-                        : onStartChapter(activeChapter?.id ?? 'ch1', 'study', 'all')
-                    }
-                    className="w-full h-10 sm:h-11 rounded-xl bg-white hover:bg-indigo-50 text-[#1A1652] text-[14px] font-semibold leading-[1.2] tracking-normal tabular-nums shadow-sm active:scale-[0.985] transition-all duration-150 inline-flex items-center justify-center gap-2 cursor-pointer"
+                    onClick={() => {
+                      triggerHaptic(12);
+                      if (resumeTarget) {
+                        onStartChapter(resumeTarget.chapter.id, 'study', 'all', {
+                          resumeQuestionId: resumeTarget.preview.questionId,
+                        });
+                      } else {
+                        onStartChapter(activeChapter?.id ?? 'ch1', 'study', 'all');
+                      }
+                    }}
+                    className="relative z-10 w-full h-12 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-700 border-2 border-emerald-100 border-b-[4px] border-b-emerald-200 text-[14.5px] font-black uppercase tracking-wide leading-[1.2] tabular-nums active:translate-y-[2px] active:border-b-2 transition-all duration-100 inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <VectorPlaySolid className="w-3.5 h-3.5 shrink-0" />
                     <span>
@@ -722,16 +768,16 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
             })()}
           </div>
 
-          {/* Compact Secondary Action Pair: REVISE & PRACTICE */}
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+          {/* Tactile Secondary Action Pair: REVISE (Amber) & PRACTICE (Sky) */}
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
             {/* Left: REVISE Card */}
-            <div className="rounded-[18px] bg-[#FDF5DC] dark:bg-amber-950/30 border border-[#F3E2AE] dark:border-amber-500/25 p-3 sm:p-4 flex flex-col justify-between gap-2.5">
+            <div className="rounded-3xl bg-amber-50 dark:bg-amber-950/30 border-2 border-b-[5px] border-amber-200 dark:border-amber-700/60 border-b-amber-300 dark:border-b-amber-800 p-3.5 sm:p-4 flex flex-col justify-between gap-3">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.06em] leading-[1.3] text-[#8A510F] dark:text-amber-300">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] leading-[1.3] text-amber-700 dark:text-amber-300">
                   Revise
                 </p>
                 <div className="mt-1 flex items-baseline gap-1.5 flex-wrap">
-                  <span className="text-[24px] font-semibold leading-[1.05] tracking-normal tabular-nums text-[#6B3B06] dark:text-amber-100">
+                  <span className="text-[28px] font-black leading-none tracking-tight tabular-nums text-amber-800 dark:text-amber-100">
                     <AnimatedNumber
                       value={
                         dueMistakes.length > 0
@@ -742,7 +788,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                       }
                     />
                   </span>
-                  <span className="text-[12px] font-normal leading-[1.3] tracking-normal text-[#7A4409] dark:text-amber-200">
+                  <span className="text-[12px] font-bold leading-[1.3] text-amber-700/90 dark:text-amber-200">
                     {dueMistakes.length > 0
                       ? dueMistakes.length === 1
                         ? 'card due today'
@@ -757,6 +803,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
               <button
                 type="button"
                 onClick={() => {
+                  triggerHaptic(10);
                   if (dueMistakes.length > 0) {
                     if (onStartDueMistakes) {
                       onStartDueMistakes(dueMistakes.map((d) => d.entry.questionId));
@@ -771,24 +818,24 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                     onOpenView('revision');
                   }
                 }}
-                className="w-full h-10 rounded-xl bg-[#8A4F0B] hover:bg-[#734007] dark:bg-amber-600 dark:hover:bg-amber-500 text-white text-[13px] font-semibold leading-[1.2] tracking-normal transition-colors active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                className="w-full h-11 rounded-2xl bg-amber-500 hover:bg-amber-400 dark:bg-amber-500 dark:hover:bg-amber-400 border-2 border-amber-600 border-b-[4px] border-b-amber-700 text-white text-[13px] font-black uppercase tracking-wide leading-[1.2] transition-all active:translate-y-[2px] active:border-b-2 cursor-pointer whitespace-nowrap"
               >
                 Review now
               </button>
             </div>
 
             {/* Right: PRACTICE Card */}
-            <div className="rounded-[18px] bg-white dark:bg-[#14151D] border border-zinc-200/80 dark:border-zinc-800/90 shadow-[0_4px_16px_rgba(26,22,82,0.04)] p-3 sm:p-4 flex flex-col justify-between gap-2.5">
+            <div className="rounded-3xl bg-sky-50/85 dark:bg-sky-950/30 border-2 border-b-[5px] border-sky-200 dark:border-sky-700/60 border-b-sky-300 dark:border-b-sky-800 p-3.5 sm:p-4 flex flex-col justify-between gap-3">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.06em] leading-[1.3] text-[#0E7A53] dark:text-emerald-400">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] leading-[1.3] text-sky-700 dark:text-sky-300">
                   Practice
                 </p>
                 <div className="mt-1 flex items-baseline gap-1.5 flex-wrap">
-                  <span className="text-[24px] font-semibold leading-[1.05] tracking-normal tabular-nums text-[#1A1652] dark:text-zinc-50">
+                  <span className="text-[28px] font-black leading-none tracking-tight tabular-nums text-sky-900 dark:text-sky-100">
                     {todayChallengeResult ? (
                       <>
                         {todayChallengeResult.correct}
-                        <span className="text-[16px] font-semibold text-zinc-600 dark:text-zinc-400">
+                        <span className="text-[17px] font-extrabold text-sky-600 dark:text-sky-400">
                           /10
                         </span>
                       </>
@@ -796,7 +843,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                       '10'
                     )}
                   </span>
-                  <span className="text-[12px] font-normal leading-[1.3] tracking-normal text-zinc-600 dark:text-zinc-400">
+                  <span className="text-[12px] font-bold leading-[1.3] text-sky-700/90 dark:text-sky-200">
                     {todayChallengeResult ? 'Daily traps done' : 'Daily traps'}
                   </span>
                 </div>
@@ -804,12 +851,15 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
 
               <button
                 type="button"
-                onClick={() =>
-                  onStartDailyChallenge
-                    ? onStartDailyChallenge()
-                    : onStartChapter('ch1', 'study', 'all')
-                }
-                className="w-full h-10 rounded-xl border-2 border-[#0E7A53] dark:border-emerald-500/80 bg-white dark:bg-transparent hover:bg-emerald-50 dark:hover:bg-emerald-500/10 text-[#0E7A53] dark:text-emerald-400 text-[13px] font-semibold leading-[1.2] tracking-normal transition-colors active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                onClick={() => {
+                  triggerHaptic(10);
+                  if (onStartDailyChallenge) {
+                    onStartDailyChallenge();
+                  } else {
+                    onStartChapter('ch1', 'study', 'all');
+                  }
+                }}
+                className="w-full h-11 rounded-2xl bg-sky-500 hover:bg-sky-400 dark:bg-sky-500 dark:hover:bg-sky-400 border-2 border-sky-600 border-b-[4px] border-b-sky-700 text-white text-[13px] font-black uppercase tracking-wide leading-[1.2] transition-all active:translate-y-[2px] active:border-b-2 cursor-pointer whitespace-nowrap"
               >
                 {todayChallengeResult ? 'Retry' : 'Start'}
               </button>
@@ -817,23 +867,23 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           </div>
         </motion.section>
 
-        {/* 2. Quick Practice — Subject Pastel Illustration Cards (TrackPrep Signature, Upgraded!) */}
+        {/* 2. Quick Practice — Unified Color-Coded Duolingo 3D Subject Tiles */}
         <motion.section
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, delay: 0.04, ease: MOTION_EASE }}
-          className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] p-4 sm:p-5 space-y-3.5"
+          className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-4 sm:p-5 space-y-4"
         >
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-[19px] font-semibold leading-[1.25] tracking-normal text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-[20px] font-black leading-[1.2] tracking-tight text-zinc-800 dark:text-zinc-50">
                 Quick practice
               </h2>
-              <p className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-600 dark:text-zinc-400">
+              <p className="text-[12.5px] font-bold leading-[1.4] tabular-nums text-zinc-500 dark:text-zinc-400">
                 {CATALOG_TOTAL_CHAPTERS} NCERT chapters · {stats.totalQuestions.toLocaleString()} questions
               </p>
             </div>
-            <span className="px-2.5 py-0.5 rounded-full text-[12px] font-semibold leading-[1.4] tracking-normal bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">
+            <span className="shrink-0 px-3 py-1 rounded-xl border-2 border-b-[3px] border-emerald-200 dark:border-emerald-700/60 bg-emerald-50 dark:bg-emerald-950/40 text-[11px] font-extrabold uppercase tracking-wide text-emerald-700 dark:text-emerald-300 whitespace-nowrap">
               NCERT + PYQs
             </span>
           </div>
@@ -848,23 +898,26 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                 <button
                   key={subj.id}
                   type="button"
-                  onClick={() => handleOpenSubject(subj.id)}
-                  className={`group rounded-2xl border p-4 text-center transition-all duration-150 active:scale-[0.97] active:duration-[120ms] cursor-pointer flex flex-col items-center justify-between gap-2.5 ${subj.bg}`}
+                  onClick={() => {
+                    triggerHaptic(10);
+                    handleOpenSubject(subj.id);
+                  }}
+                  className={`group rounded-3xl border-2 border-b-[5px] p-4 text-center transition-all duration-100 active:translate-y-[3px] active:border-b-2 cursor-pointer flex flex-col items-center justify-between gap-2.5 ${subj.bg}`}
                 >
                   <div className="transition-transform duration-200 ease-out group-hover:scale-[1.08] group-hover:-translate-y-0.5">
                     {subj.illustration}
                   </div>
-                  <div className="w-full space-y-1">
-                    <p className="text-[15px] font-semibold leading-[1.3] tracking-normal text-zinc-900 dark:text-zinc-100">
+                  <div className="w-full space-y-1.5">
+                    <p className={`text-[15.5px] font-black leading-[1.2] tracking-tight ${subj.labelColor}`}>
                       {subj.label}
                     </p>
-                    <p className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-600 dark:text-zinc-400">
+                    <p className={`text-[12px] font-extrabold leading-[1.3] tabular-nums ${subj.countColor}`}>
                       {subj.stat.chapters} ch · {subj.stat.attempted}/{subj.stat.total}
                     </p>
-                    <div className="mx-auto max-w-[92px] h-1 rounded-full bg-black/[0.06] dark:bg-white/10 overflow-hidden">
+                    <div className={`mx-auto max-w-[104px] h-2.5 rounded-full ${subj.track} overflow-hidden p-[1px]`}>
                       <div
                         className={`h-full rounded-full ${subj.bar} transition-all duration-300`}
-                        style={{ width: `${Math.max(pct > 0 ? 6 : 0, pct)}%` }}
+                        style={{ width: `${Math.max(pct > 0 ? 8 : 0, pct)}%` }}
                       />
                     </div>
                   </div>
@@ -880,34 +933,37 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22, delay: 0.08, ease: MOTION_EASE }}
-            className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] p-4 sm:p-5 space-y-3"
+            className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] p-4 sm:p-5 space-y-3.5"
           >
             <div className="flex items-center justify-between">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.06em] leading-[1.4] text-zinc-600 dark:text-zinc-400">
+              <p className="text-[11.5px] font-extrabold uppercase tracking-[0.08em] leading-[1.4] text-zinc-500 dark:text-zinc-400">
                 Instant NCERT Navigator
               </p>
-              <span className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-600 dark:text-zinc-400">
+              <span className="px-2 py-0.5 rounded-lg border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 font-mono text-[11px] font-extrabold leading-[1.2] tabular-nums text-zinc-500 dark:text-zinc-400">
                 ⌘K
               </span>
             </div>
 
             <button
               type="button"
-              onClick={onOpenGlobalSearch}
-              className="w-full h-12 pl-4 pr-2 rounded-full border border-zinc-200 dark:border-zinc-700/80 bg-[#FAFAFD] dark:bg-[#191B24] hover:border-indigo-400/60 dark:hover:border-indigo-400/50 transition-colors flex items-center justify-between gap-3 text-left cursor-pointer group"
+              onClick={() => {
+                triggerHaptic(10);
+                onOpenGlobalSearch();
+              }}
+              className="w-full h-13 pl-4 pr-2 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-[#191B24] hover:border-emerald-400 dark:hover:border-emerald-500 transition-all active:translate-y-[2px] active:border-b-2 flex items-center justify-between gap-3 text-left cursor-pointer group"
             >
-              <span className="flex items-center gap-2.5 text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400 truncate">
-                <Search className="w-4 h-4 shrink-0 text-zinc-500 dark:text-zinc-400" />
+              <span className="flex items-center gap-2.5 text-[13.5px] font-bold leading-[1.4] text-zinc-500 dark:text-zinc-400 truncate">
+                <Search className="w-4.5 h-4.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
                 <span className="truncate">
                   Jump to any chapter, NEET PYQ year, flashcard, or short note...
                 </span>
               </span>
-              <span className="w-8 h-8 rounded-full bg-[#1E1B5E] dark:bg-indigo-500 text-white flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:translate-x-0.5">
-                <ArrowRight className="w-4 h-4" />
+              <span className="w-9 h-9 rounded-xl bg-emerald-500 border-b-[3px] border-emerald-700 text-white flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:translate-x-0.5">
+                <ArrowRight className="w-4 h-4 stroke-[2.6]" />
               </span>
             </button>
 
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               {[
                 { label: 'NCERT LineWise', onClick: () => onOpenView('linewise') },
                 { label: 'Animal Kingdom', onClick: () => onStartChapter('ch1', 'study', 'all') },
@@ -918,8 +974,11 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                 <button
                   key={chip.label}
                   type="button"
-                  onClick={chip.onClick}
-                  className="px-3 py-1 rounded-full text-[12px] font-medium leading-[1.4] tracking-normal border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#181922] text-zinc-600 dark:text-zinc-300 hover:border-indigo-400/50 hover:text-[#1E1B5E] dark:hover:text-indigo-300 transition-colors cursor-pointer"
+                  onClick={() => {
+                    triggerHaptic(10);
+                    chip.onClick();
+                  }}
+                  className="px-3 py-1.5 rounded-xl text-[12px] font-extrabold leading-[1.2] border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#191B24] text-zinc-600 dark:text-zinc-300 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-emerald-50/70 dark:hover:bg-emerald-950/30 transition-all active:translate-y-[1px] active:border-b-2 cursor-pointer"
                 >
                   {chip.label}
                 </button>
@@ -928,54 +987,60 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
           </motion.section>
         )}
 
-        {/* 4. Hanging Clothesline Flashcards Widget (TrackPrep Signature + Tactile Motion) */}
+        {/* 4. Hanging Clothesline Flashcards Widget (Duolingo Tactile Polaroids) */}
         <motion.section
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, delay: 0.12, ease: MOTION_EASE }}
-          className="relative overflow-hidden rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white dark:bg-[#14151D] shadow-[0_2px_14px_rgba(30,27,94,0.03)] px-5 py-5 sm:px-6 sm:py-6"
+          className="relative overflow-hidden rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] px-5 py-5 sm:px-6 sm:py-6"
         >
-          {/* Delicate Curved Clothesline String SVG */}
+          {/* Curved Clothesline String SVG */}
           <svg
             viewBox="0 0 800 72"
             fill="none"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute top-0 left-0 w-full h-14 text-zinc-300/80 dark:text-zinc-700/80"
+            className="pointer-events-none absolute top-0 left-0 w-full h-14 text-zinc-300 dark:text-zinc-700"
             aria-hidden="true"
           >
             <path
               d="M -10 12 Q 400 54 810 10"
               stroke="currentColor"
-              strokeWidth="1.4"
+              strokeWidth="2.2"
+              strokeDasharray="6 6"
             />
           </svg>
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div className="space-y-2.5 md:max-w-[210px] shrink-0">
+            <div className="space-y-3 md:max-w-[220px] shrink-0">
               <div>
-                <p className="text-[12px] font-semibold uppercase tracking-[0.06em] leading-[1.4] text-zinc-600 dark:text-zinc-400">
+                <p className="text-[11.5px] font-extrabold uppercase tracking-[0.08em] leading-[1.4] text-zinc-400 dark:text-zinc-400">
                   Revise with
                 </p>
-                <h2 className="text-[19px] font-semibold leading-[1.25] tracking-normal text-zinc-900 dark:text-zinc-50">
+                <h2 className="text-[21px] font-black leading-[1.2] tracking-tight text-zinc-800 dark:text-zinc-50">
                   Flash Cards
                 </h2>
               </div>
-              <p className="text-[13px] font-normal leading-[1.4] tracking-normal text-zinc-600 dark:text-zinc-400">
+              <p className="text-[13.5px] font-bold leading-[1.4] text-zinc-500 dark:text-zinc-400">
                 Flip high-yield NCERT tables, exceptions &amp; reactions in 2 minutes.
               </p>
               <button
                 type="button"
-                onClick={() =>
-                  onOpenRevisionHub ? onOpenRevisionHub('flashcards') : onOpenView('revision')
-                }
-                className="h-8 px-3.5 rounded-full text-[14px] font-semibold leading-[1.3] tracking-normal bg-[#1E1B5E] hover:bg-[#2A267A] dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                onClick={() => {
+                  triggerHaptic(10);
+                  if (onOpenRevisionHub) {
+                    onOpenRevisionHub('flashcards');
+                  } else {
+                    onOpenView('revision');
+                  }
+                }}
+                className="h-10 px-4 rounded-2xl text-[12.5px] font-black uppercase tracking-wide leading-[1.2] bg-indigo-500 hover:bg-indigo-400 dark:bg-indigo-600 dark:hover:bg-indigo-500 border-2 border-indigo-600 border-b-[4px] border-b-indigo-800 text-white inline-flex items-center gap-1.5 transition-all active:translate-y-[2px] active:border-b-2 cursor-pointer"
               >
                 <span>Open Flashcards</span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 stroke-[2.8] shrink-0" />
               </button>
             </div>
 
-            {/* 3 Pinned Polaroid Cards */}
+            {/* 3 Pinned Duolingo Polaroid Cards (Unified Subject Colors) */}
             <div className="grid grid-cols-3 gap-2.5 sm:gap-4 flex-1 max-w-lg mx-auto md:mx-0">
               {[
                 {
@@ -985,9 +1050,10 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                   swaySpan: 2.0,
                   swayDuration: 4.6,
                   swayDelay: 0.1,
-                  hoverAccent:
-                    'hover:border-emerald-300/90 dark:hover:border-emerald-500/50 hover:shadow-[0_14px_28px_-6px_rgba(16,185,129,0.22)]',
-                  clipHover: 'group-hover:bg-emerald-400 dark:group-hover:bg-emerald-500',
+                  cardTheme:
+                    'border-emerald-200 border-b-emerald-300 dark:border-emerald-700/70 dark:border-b-emerald-900 bg-emerald-50/40 dark:bg-[#1B1D28] hover:border-emerald-400',
+                  clipColor: 'bg-emerald-500 border-b-2 border-emerald-700',
+                  countColor: 'text-emerald-700 dark:text-emerald-400',
                   illustration: (
                     <BiologyCellIllustration
                       className="w-10 h-10 sm:w-12 sm:h-12"
@@ -1002,9 +1068,10 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                   swaySpan: 1.8,
                   swayDuration: 5.3,
                   swayDelay: 0.55,
-                  hoverAccent:
-                    'hover:border-sky-300/90 dark:hover:border-sky-500/50 hover:shadow-[0_14px_28px_-6px_rgba(14,165,233,0.22)]',
-                  clipHover: 'group-hover:bg-sky-400 dark:group-hover:bg-sky-500',
+                  cardTheme:
+                    'border-sky-200 border-b-sky-300 dark:border-sky-700/70 dark:border-b-sky-900 bg-sky-50/40 dark:bg-[#1B1D28] hover:border-sky-400',
+                  clipColor: 'bg-sky-500 border-b-2 border-sky-700',
+                  countColor: 'text-sky-700 dark:text-sky-400',
                   illustration: (
                     <ChemistryIllustration
                       className="w-10 h-10 sm:w-12 sm:h-12"
@@ -1019,9 +1086,10 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                   swaySpan: 2.1,
                   swayDuration: 4.9,
                   swayDelay: 0.95,
-                  hoverAccent:
-                    'hover:border-rose-300/90 dark:hover:border-rose-500/50 hover:shadow-[0_14px_28px_-6px_rgba(244,63,94,0.22)]',
-                  clipHover: 'group-hover:bg-rose-400 dark:group-hover:bg-rose-500',
+                  cardTheme:
+                    'border-indigo-200 border-b-indigo-300 dark:border-indigo-700/70 dark:border-b-indigo-900 bg-indigo-50/40 dark:bg-[#1B1D28] hover:border-indigo-400',
+                  clipColor: 'bg-indigo-500 border-b-2 border-indigo-700',
+                  countColor: 'text-indigo-700 dark:text-indigo-400',
                   illustration: (
                     <PhysicsIllustration
                       className="w-10 h-10 sm:w-12 sm:h-12"
@@ -1033,9 +1101,14 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                 <motion.button
                   key={deck.title}
                   type="button"
-                  onClick={() =>
-                    onOpenRevisionHub ? onOpenRevisionHub('flashcards') : onOpenView('revision')
-                  }
+                  onClick={() => {
+                    triggerHaptic(10);
+                    if (onOpenRevisionHub) {
+                      onOpenRevisionHub('flashcards');
+                    } else {
+                      onOpenView('revision');
+                    }
+                  }}
                   initial={
                     shouldReduceMotion
                       ? { opacity: 1, y: 0, rotate: deck.baseTilt }
@@ -1099,20 +1172,20 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                           transition: { type: 'spring', stiffness: 520, damping: 24 },
                         }
                   }
-                  className={`group relative origin-top pt-4 pb-3 px-2.5 rounded-xl border border-zinc-200/90 dark:border-zinc-700/80 bg-white dark:bg-[#1B1D28] shadow-[0_6px_18px_rgba(30,27,94,0.06)] ${deck.hoverAccent} transition-[border-color,box-shadow] duration-200 flex flex-col items-center text-center cursor-pointer will-change-transform`}
+                  className={`group relative origin-top pt-4 pb-3 px-2.5 rounded-2xl border-2 border-b-[5px] ${deck.cardTheme} transition-[border-color] duration-150 flex flex-col items-center text-center cursor-pointer will-change-transform`}
                 >
-                  {/* Little clothespin clip */}
+                  {/* Tactile colorful Duolingo clothespin clip */}
                   <span
                     aria-hidden="true"
-                    className={`absolute -top-2.5 left-1/2 -translate-x-1/2 w-2.5 h-4 rounded-sm bg-zinc-300 dark:bg-zinc-600 shadow-2xs transition-colors duration-200 ${deck.clipHover}`}
+                    className={`absolute -top-3 left-1/2 -translate-x-1/2 w-3 h-4.5 rounded-md ${deck.clipColor}`}
                   />
                   <div className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-translate-y-0.5">
                     {deck.illustration}
                   </div>
-                  <p className="mt-2 text-[15px] font-semibold leading-[1.3] tracking-normal text-zinc-900 dark:text-zinc-100">
+                  <p className="mt-2 text-[14.5px] font-black leading-[1.2] tracking-tight text-zinc-800 dark:text-zinc-100">
                     {deck.title}
                   </p>
-                  <p className="font-mono text-[12px] font-normal leading-[1.4] tracking-normal tabular-nums text-zinc-600 dark:text-zinc-400">
+                  <p className={`text-[11.5px] font-extrabold leading-[1.3] tabular-nums ${deck.countColor}`}>
                     {deck.count} cards
                   </p>
                 </motion.button>
@@ -1120,7 +1193,6 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
             </div>
           </div>
         </motion.section>
-
       </div>
     );
   }
