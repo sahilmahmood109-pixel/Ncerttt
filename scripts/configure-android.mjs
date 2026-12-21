@@ -84,25 +84,43 @@ const stylesXml = `<?xml version="1.0" encoding="utf-8"?>
 `;
 fs.writeFileSync(stylesPath, stylesXml);
 
-// 5. Disable unused Facebook SDK in @capgo/capacitor-social-login to keep APK lightweight
+// 5. Disable unused social providers & ensure sufficient Gradle heap for large NCERT assets
 const gradlePropsPath = path.join(root, 'android', 'gradle.properties');
 if (fs.existsSync(gradlePropsPath)) {
-  const existing = fs.readFileSync(gradlePropsPath, 'utf8');
-  if (!existing.includes('socialLogin.facebook.include=')) {
-    fs.appendFileSync(
-      gradlePropsPath,
-      '\n# Keep only Google Sign-In enabled in @capgo/capacitor-social-login\nsocialLogin.facebook.include=false\n'
-    );
+  let props = fs.readFileSync(gradlePropsPath, 'utf8');
+  if (/^org\.gradle\.jvmargs=.*$/m.test(props)) {
+    props = props.replace(/^org\.gradle\.jvmargs=.*$/m, 'org.gradle.jvmargs=-Xmx2048m');
+  } else {
+    props += '\norg.gradle.jvmargs=-Xmx2048m\n';
   }
+  const providerFlags = [
+    ['socialLogin.google.include', 'true'],
+    ['socialLogin.facebook.include', 'false'],
+    ['socialLogin.apple.include', 'false'],
+    ['socialLogin.twitter.include', 'false'],
+  ];
+  for (const [key, value] of providerFlags) {
+    const lineRegex = new RegExp(`^${key.replace(/\./g, '\\.')}=.*$`, 'm');
+    if (lineRegex.test(props)) {
+      props = props.replace(lineRegex, `${key}=${value}`);
+    } else {
+      props += `\n${key}=${value}`;
+    }
+  }
+  fs.writeFileSync(gradlePropsPath, `${props.trimEnd()}\n`);
 }
 
-// 6. Strip PWA service worker files from native APK assets (prevents stale cached bundles across APK updates)
+// 6. Strip PWA service worker files & empty aistudio folder from native APK assets
 const androidPublicDir = path.join(root, 'android', 'app', 'src', 'main', 'assets', 'public');
 if (fs.existsSync(androidPublicDir)) {
   for (const entry of fs.readdirSync(androidPublicDir)) {
     if (entry === 'sw.js' || entry === 'registerSW.js' || entry.startsWith('workbox-')) {
       fs.rmSync(path.join(androidPublicDir, entry), { force: true });
     }
+  }
+  const aistudioAssetsDir = path.join(androidPublicDir, 'assets', 'aistudio');
+  if (fs.existsSync(aistudioAssetsDir)) {
+    fs.rmSync(aistudioAssetsDir, { recursive: true, force: true });
   }
   const androidIndexPath = path.join(androidPublicDir, 'index.html');
   if (fs.existsSync(androidIndexPath)) {
@@ -113,16 +131,18 @@ if (fs.existsSync(androidPublicDir)) {
 }
 
 // 7. Bump versionCode & versionName from CI run number so Android recognizes new APK updates
-const runNumber = Number.parseInt(process.env.GITHUB_RUN_NUMBER || '', 10);
+const rawRunNumber = Number.parseInt(process.env.GITHUB_RUN_NUMBER || '', 10);
+const versionCode = Number.isFinite(rawRunNumber) && rawRunNumber > 0 ? rawRunNumber : null;
 const appGradlePath = path.join(root, 'android', 'app', 'build.gradle');
-if (Number.isFinite(runNumber) && runNumber > 0 && fs.existsSync(appGradlePath)) {
+if (versionCode !== null && fs.existsSync(appGradlePath)) {
   let gradle = fs.readFileSync(appGradlePath, 'utf8');
-  gradle = gradle.replace(/versionCode\s+\d+/, `versionCode ${runNumber}`);
-  gradle = gradle.replace(/versionName\s+"[^"]+"/, `versionName "1.0.${runNumber}"`);
+  gradle = gradle.replace(/versionCode\s+\d+/, `versionCode ${versionCode}`);
+  gradle = gradle.replace(/versionName\s+"[^"]+"/, `versionName "1.0.${versionCode}"`);
   fs.writeFileSync(appGradlePath, gradle);
+  console.log(`Set Android versionCode=${versionCode}, versionName=1.0.${versionCode}`);
 }
 
-// 8. Allow async HTML5/WebView audio playback & step-by-step hardware Back navigation
+// 8. Wire Capgo SocialLogin activity result forwarding, audio playback & step-by-step hardware Back navigation
 const mainActivityPath = path.join(
   root,
   'android',
@@ -138,12 +158,19 @@ const mainActivityPath = path.join(
 if (fs.existsSync(mainActivityPath)) {
   const mainActivityJava = `package com.sahil.knowyourncert;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.webkit.WebView;
 import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginHandle;
+import ee.forgr.capacitor.social.login.GoogleProvider;
+import ee.forgr.capacitor.social.login.ModifiedMainActivityForSocialLoginPlugin;
+import ee.forgr.capacitor.social.login.SocialLoginPlugin;
 
-public class MainActivity extends BridgeActivity {
+public class MainActivity extends BridgeActivity implements ModifiedMainActivityForSocialLoginPlugin {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -184,9 +211,31 @@ public class MainActivity extends BridgeActivity {
             }
         }
     }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode >= GoogleProvider.REQUEST_AUTHORIZE_GOOGLE_MIN && requestCode < GoogleProvider.REQUEST_AUTHORIZE_GOOGLE_MAX) {
+            PluginHandle handle = (getBridge() != null) ? getBridge().getPlugin("SocialLogin") : null;
+            if (handle == null) {
+                Log.i("Google Activity Result", "SocialLogin plugin handle is null");
+                return;
+            }
+            Plugin plugin = handle.getInstance();
+            if (!(plugin instanceof SocialLoginPlugin)) {
+                Log.i("Google Activity Result", "SocialLogin plugin instance is not SocialLoginPlugin");
+                return;
+            }
+            ((SocialLoginPlugin) plugin).handleGoogleLoginIntent(requestCode, data);
+        }
+    }
+
+    @Override
+    public void IHaveModifiedTheMainActivityForTheUseWithSocialLoginPlugin() {}
 }
 `;
   fs.writeFileSync(mainActivityPath, mainActivityJava);
 }
 
-console.log('Configured Android launcher icons, dark splash screen, theme colors, WebView audio playback, and step-by-step back navigation successfully.');
+console.log('Configured Android launcher icons, dark splash screen, theme colors, SocialLogin hook, WebView audio playback, and step-by-step back navigation successfully.');

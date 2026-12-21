@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Know Your NCERT",
   "short_name": "NCERT Prep",
-  "description": "Chapterwise NCERT Zoology, Botany & Chemistry practice with real-time feedback, mistake notebook, and performance analytics.",
+  "description": "Chapterwise NCERT Zoology, Botany, Chemistry & Physics practice with real-time feedback, mistake notebook, and performance analytics.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/",
@@ -60,7 +60,7 @@
     {
       "name": "Browse Chapters",
       "short_name": "Chapters",
-      "description": "Open chapterwise Zoology, Botany, and Chemistry practice",
+      "description": "Open chapterwise Zoology, Botany, Chemistry, and Physics practice",
       "url": "/?view=chapters",
       "icons": [
         {

@@ -7,6 +7,13 @@ on:
       - master
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: build-android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-apk:
     name: Build Know Your NCERT Android APK
@@ -27,11 +34,16 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Accept Android SDK licenses
+      - name: Ensure Android SDK 36 and accept licenses
         run: |
           SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)
           if [ -n "$SDKMANAGER" ]; then
             yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+            if [ ! -d "$ANDROID_HOME/platforms/android-36" ] || [ ! -d "$ANDROID_HOME/build-tools/36.0.0" ]; then
+              "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+            fi
+          else
+            echo "::warning::sdkmanager not found under ANDROID_HOME ($ANDROID_HOME); relying on preinstalled SDK packages."
           fi
 
       - name: Install dependencies
@@ -40,18 +52,24 @@ jobs:
       - name: Build web app
         env:
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || secrets.VITE_API_BASE_URL }}
+          GITHUB_ACTIONS: 'true'
         run: npm run build
 
       - name: Add Android platform and sync Capacitor
         run: |
-          npm install --legacy-peer-deps --no-audit --no-fund @capacitor/cli@^8.6.3 @capacitor/core@^8.6.3 @capacitor/android@^8.6.3 @capgo/capacitor-social-login@^8.7.13
+          npm install --no-save --legacy-peer-deps --no-audit --no-fund @capacitor/cli@8.6.3 @capacitor/core@8.6.3 @capacitor/android@8.6.3 @capgo/capacitor-social-login@8.7.13
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap sync android
-          grep -q "SocialLoginPlugin" android/app/src/main/assets/capacitor.plugins.json
+          grep -q "SocialLoginPlugin" android/app/src/main/assets/capacitor.plugins.json || {
+            echo "::error::SocialLoginPlugin missing from android/app/src/main/assets/capacitor.plugins.json"
+            exit 1
+          }
 
-      - name: Apply app icons and dark theme
+      - name: Apply app icons, dark theme, and Android config
+        env:
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
         run: node scripts/configure-android.mjs
 
       - name: Cache Android debug keystore
@@ -61,9 +79,13 @@ jobs:
           key: know-your-ncert-debug-keystore-v1
 
       - name: Ensure debug keystore and print signing fingerprints
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
           mkdir -p ~/.android
-          if [ ! -f ~/.android/debug.keystore ]; then
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > ~/.android/debug.keystore
+          elif [ ! -f ~/.android/debug.keystore ]; then
             keytool -genkeypair -v \
               -keystore ~/.android/debug.keystore \
               -storepass android \
@@ -80,21 +102,30 @@ jobs:
           echo "- **Package Name:** \`com.sahil.knowyourncert\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **SHA-1:** \`$SHA1\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **SHA-256:** \`$SHA256\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "SHA-1: $SHA1"
+          echo "SHA-256: $SHA256"
 
       - name: Compile Android APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Prepare APK artifact
         run: |
           mkdir -p release-apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk "release-apk/Know-Your-NCERT-v${{ github.run_number }}.apk"
+          APK_SRC="android/app/build/outputs/apk/debug/app-debug.apk"
+          if [ ! -f "$APK_SRC" ]; then
+            echo "::error::Compiled APK not found at $APK_SRC"
+            exit 1
+          fi
+          cp "$APK_SRC" "release-apk/Know-Your-NCERT-v${{ github.run_number }}.apk"
+          ls -lh "release-apk/Know-Your-NCERT-v${{ github.run_number }}.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v6
         with:
           name: Know-Your-NCERT-APK-v${{ github.run_number }}
           path: release-apk/Know-Your-NCERT-v${{ github.run_number }}.apk
+          if-no-files-found: error
           retention-days: 90

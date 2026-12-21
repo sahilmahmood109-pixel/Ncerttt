@@ -39,7 +39,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== 'GET') return;
+  if (req.method !== 'GET' || !req.url.startsWith('http')) return;
 
   const url = new URL(req.url);
   // Never intercept API calls, auth/proxy cookie checks, or live audio manifest JSON

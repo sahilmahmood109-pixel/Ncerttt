@@ -35,15 +35,17 @@ function firebaseCdnPlugin(): Plugin {
  * images, PYQ diagrams, PDF.js/jsPDF vendor files, manifest, sw.js) for Android APK, Firebase Hosting,
  * and Cloud Run deployments WITHOUT doubling disk usage!
  */
-function linkDirectoryFiles(srcDir: string, destDir: string, skipSubpath?: string): void {
+function linkDirectoryFiles(srcDir: string, destDir: string, skipSubpaths: string[] = []): void {
   if (!fs.existsSync(srcDir)) return;
+  const entries = fs.readdirSync(srcDir, { withFileTypes: true });
+  if (entries.length === 0) return;
   fs.mkdirSync(destDir, { recursive: true });
-  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+  for (const entry of entries) {
     const srcPath = path.join(srcDir, entry.name);
     const destPath = path.join(destDir, entry.name);
-    if (skipSubpath && srcPath === skipSubpath) continue;
+    if (skipSubpaths.includes(srcPath)) continue;
     if (entry.isDirectory()) {
-      linkDirectoryFiles(srcPath, destPath, skipSubpath);
+      linkDirectoryFiles(srcPath, destPath, skipSubpaths);
     } else if (entry.isFile()) {
       try {
         if (fs.existsSync(destPath)) {
@@ -72,13 +74,14 @@ export default defineConfig(() => {
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) return;
-          const publicDir = path.resolve(__dirname, 'public');
-          const distDir = path.resolve(__dirname, 'dist');
+          const rootDir = import.meta.dirname;
+          const publicDir = path.resolve(rootDir, 'public');
+          const distDir = path.resolve(rootDir, 'dist');
           const includePublicAssets = Boolean(process.env.VERCEL || process.env.GITHUB_ACTIONS);
-          const heavyPublicAssets = includePublicAssets
-            ? undefined
-            : path.resolve(publicDir, 'assets');
-          linkDirectoryFiles(publicDir, distDir, heavyPublicAssets);
+          const skipPaths = includePublicAssets
+            ? [path.resolve(publicDir, 'assets', 'aistudio')]
+            : [path.resolve(publicDir, 'assets')];
+          linkDirectoryFiles(publicDir, distDir, skipPaths);
         },
       },
       // Copies src/assets into dist/ so root-relative URLs like
@@ -91,8 +94,9 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const rootDir = import.meta.dirname;
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
@@ -110,8 +114,8 @@ export default defineConfig(() => {
     },
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
-        'lucide-react': path.resolve(__dirname, 'src/components/LucideIcons.tsx'),
+        '@': path.resolve(import.meta.dirname, '.'),
+        'lucide-react': path.resolve(import.meta.dirname, 'src/components/LucideIcons.tsx'),
       },
     },
     server: {
