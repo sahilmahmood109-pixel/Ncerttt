@@ -57,13 +57,14 @@ jobs:
 
       - name: Add Android platform and sync Capacitor
         run: |
-          npm install --no-save --legacy-peer-deps --no-audit --no-fund @capacitor/cli@8.6.3 @capacitor/core@8.6.3 @capacitor/android@8.6.3 @capgo/capacitor-social-login@8.7.13
+          npm install --legacy-peer-deps --no-audit --no-fund @capacitor/cli@8.6.3 @capacitor/core@8.6.3 @capacitor/android@8.6.3 @capgo/capacitor-social-login@8.7.13
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap sync android
           grep -q "SocialLoginPlugin" android/app/src/main/assets/capacitor.plugins.json || {
             echo "::error::SocialLoginPlugin missing from android/app/src/main/assets/capacitor.plugins.json"
+            cat android/app/src/main/assets/capacitor.plugins.json 2>/dev/null || true
             exit 1
           }
 
