@@ -208,6 +208,9 @@ public class MainActivity extends BridgeActivity implements ModifiedMainActivity
             WebView webView = this.bridge.getWebView();
             if (webView != null && webView.getSettings() != null) {
                 webView.getSettings().setMediaPlaybackRequiresUserGesture(false);
+                webView.getSettings().setSupportZoom(false);
+                webView.getSettings().setBuiltInZoomControls(false);
+                webView.getSettings().setDisplayZoomControls(false);
             }
         }
     }
