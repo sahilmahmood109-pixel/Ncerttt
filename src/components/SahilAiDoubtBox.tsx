@@ -22,6 +22,8 @@ import {
   postApiJson,
 } from '../utils/apiUrl';
 import { RecordAiUsageLogInput } from '../utils/cloudSync';
+import { auth } from '../firebase';
+import { CuteCatSignInPrompt } from './CuteCatSignInPrompt';
 import { MOTION_EASE, SahilThinkingIndicator } from './MotionPrimitives';
 import { AiMarkdownText } from './TextbookText';
 
@@ -110,6 +112,7 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
   const [loading, setLoading] = useState(false);
   const [waitingFirstToken, setWaitingFirstToken] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [needsSignIn, setNeedsSignIn] = useState(false);
   const [sessionExpired, setSessionExpired] = useState(false);
   const [lastDoubtAsked, setLastDoubtAsked] = useState<string>('');
 
@@ -130,6 +133,7 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
     setLoading(false);
     setWaitingFirstToken(false);
     setErrorMsg(null);
+    setNeedsSignIn(false);
     setSessionExpired(false);
     setLastDoubtAsked('');
   }, [question.id]);
@@ -168,8 +172,16 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
     const trimmed = doubtText.trim();
     if (!trimmed || loading) return;
 
+    if (!auth.currentUser) {
+      setExpanded(true);
+      setErrorMsg(null);
+      setNeedsSignIn(true);
+      return;
+    }
+
     setExpanded(true);
     setErrorMsg(null);
+    setNeedsSignIn(false);
     setInput('');
     setLastDoubtAsked(trimmed);
 
@@ -662,6 +674,14 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
 
                   <div ref={threadEndRef} />
                 </div>
+              )}
+
+              {/* Cute Cat Sign-In Prompt for Guests */}
+              {needsSignIn && (
+                <CuteCatSignInPrompt
+                  compact
+                  subtitle="Sahil AI se doubt poochne ke liye sign in karein."
+                />
               )}
 
               {/* Error Banner with Instant Retry & Session Reload */}

@@ -15,6 +15,8 @@ import { TapRevealCard } from '../data/tapReveal';
 import { AiMistakeSubjectScope } from '../types/ncert';
 import { postApiJson } from '../utils/apiUrl';
 import { RecordAiUsageLogInput } from '../utils/cloudSync';
+import { auth } from '../firebase';
+import { CuteCatSignInPrompt } from './CuteCatSignInPrompt';
 import { AiMarkdownText } from './TextbookText';
 
 export type TapRevealAiMode = 'ncert_lines' | 'reagents' | 'traps' | 'hinglish' | 'custom';
@@ -110,6 +112,7 @@ export const TapRevealNcertAiPanel: React.FC<TapRevealNcertAiPanelProps> = ({
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [needsSignIn, setNeedsSignIn] = useState(false);
   const [sessionExpired, setSessionExpired] = useState(false);
   const [lastRequest, setLastRequest] = useState<{
     mode: TapRevealAiMode;
@@ -161,6 +164,13 @@ export const TapRevealNcertAiPanel: React.FC<TapRevealNcertAiPanelProps> = ({
       baseOverride?: TapAiMessage[],
     ) => {
       if (loading && baseOverride === undefined) return;
+      if (!auth.currentUser) {
+        setExpanded(true);
+        setErrorMsg(null);
+        setNeedsSignIn(true);
+        return;
+      }
+      setNeedsSignIn(false);
       if (abortRef.current) {
         abortRef.current.abort();
         abortRef.current = null;
@@ -477,6 +487,13 @@ export const TapRevealNcertAiPanel: React.FC<TapRevealNcertAiPanelProps> = ({
                 <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                 <span>Reading reaction diagram &amp; locating exact NCERT textbook lines...</span>
               </div>
+            )}
+
+            {needsSignIn && !loading && (
+              <CuteCatSignInPrompt
+                compact
+                subtitle="NCERT AI explanation ke liye sign in karein."
+              />
             )}
 
             {errorMsg && !loading && (

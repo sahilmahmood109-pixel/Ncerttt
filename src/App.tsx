@@ -398,6 +398,12 @@ export default function App() {
     onSignedInDetected: handleBridgeSignedInDetected,
   });
 
+  useEffect(() => {
+    const onOpenAuthModal = () => setShowAuthModal(true);
+    window.addEventListener('kyn:open-auth-modal', onOpenAuthModal);
+    return () => window.removeEventListener('kyn:open-auth-modal', onOpenAuthModal);
+  }, [setShowAuthModal]);
+
   const {
     progress,
     setProgress,

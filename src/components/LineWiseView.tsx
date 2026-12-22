@@ -443,6 +443,12 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
     (startBlockId?: string) => {
       if (!activeChapter || !currentPage) return;
 
+      if (!authUser) {
+        onNotify?.('Login karlo cutie 🐱 — Voice sunne ke liye sign in karein.');
+        window.dispatchEvent(new CustomEvent('kyn:open-auth-modal'));
+        return;
+      }
+
       if (audioTutorOn && !startBlockId) {
         stopPlaybackOnly();
         setAudioTutorOn(false);

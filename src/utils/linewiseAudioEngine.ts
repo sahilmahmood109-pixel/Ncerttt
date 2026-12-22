@@ -518,11 +518,17 @@ export async function resolveLineWiseTtsBlob(params: {
       );
 
       if (!res.ok || !res.data?.audioBase64) {
+        const apiErrText =
+          typeof res.data?.error === 'string' && res.data.error.trim()
+            ? res.data.error.trim()
+            : '';
         lastServerTtsError =
-          res.data?.error ||
+          apiErrText ||
           (res.blockedByAuthProxy
             ? 'Voice backend requires public Vercel API URL.'
-            : `Voice server unavailable (HTTP ${res.status || 0})`);
+            : res.status === 401
+              ? 'Login karlo cutie 🐱 — Voice ke liye sign in karein.'
+              : `Voice server unavailable (HTTP ${res.status || 0})`);
         if (res.status === 429 || res.data?.quotaExhausted) {
           serverTtsCooldownUntil = Date.now() + 2 * 60 * 1000;
         }

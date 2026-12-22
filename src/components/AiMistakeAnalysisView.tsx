@@ -18,6 +18,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import { CHAPTER_BY_ID, QUESTION_BY_ID } from '../data';
+import { auth } from '../firebase';
+import { CuteCatSignInPrompt } from './CuteCatSignInPrompt';
 import {
   AiMistakeChapterSection,
   AiMistakeNote,
@@ -202,6 +204,7 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
   const [justGeneratedNote, setJustGeneratedNote] = useState<AiMistakeNote | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationError, setGenerationError] = useState<string | null>(null);
+  const [needsSignIn, setNeedsSignIn] = useState(false);
   const [generationSessionExpired, setGenerationSessionExpired] = useState(false);
   const [showPreviewList, setShowPreviewList] = useState(false);
   const [pdfBusyNoteId, setPdfBusyNoteId] = useState<string | null>(null);
@@ -345,8 +348,14 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
 
   const handleGenerateNote = async () => {
     if (isGenerating || batchMistakes.length === 0) return;
+    if (!auth.currentUser) {
+      setGenerationError(null);
+      setNeedsSignIn(true);
+      return;
+    }
     setIsGenerating(true);
     setGenerationError(null);
+    setNeedsSignIn(false);
     setGenerationSessionExpired(false);
 
     try {
@@ -393,6 +402,11 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
       const data = apiRes.data;
 
       if (!apiRes.ok || !data.note) {
+        if (apiRes.status === 401) {
+          setNeedsSignIn(true);
+          setGenerationError(null);
+          return;
+        }
         if (apiRes.sessionExpired) {
           setGenerationSessionExpired(true);
         }
@@ -415,10 +429,11 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
             pacificDateKey: data.usage?.pacificDateKey,
           });
         }
-        throw new Error(
-          data.error ||
-            'Could not generate your NCERT revision notes right now. Please try again.'
-        );
+        const safeErr =
+          typeof data.error === 'string' && data.error.trim()
+            ? data.error.trim()
+            : 'Could not generate your NCERT revision notes right now. Please try again.';
+        throw new Error(safeErr);
       }
 
       if (onRecordApiUsage) {
@@ -950,6 +965,11 @@ export const AiMistakeAnalysisView: React.FC<AiMistakeAnalysisViewProps> = ({
                     Compiling pure NCERT English corrections, high-yield lines, and NEET trap alerts.
                   </div>
                 </motion.div>
+              )}
+
+              {/* Cute Cat Sign-In Prompt for Guests */}
+              {needsSignIn && !isGenerating && (
+                <CuteCatSignInPrompt subtitle="AI Mistake Analysis generate karne ke liye sign in karein." />
               )}
 
               {/* Error Banner with Retry & Session Reload */}

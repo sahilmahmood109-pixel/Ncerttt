@@ -1,5 +1,108 @@
+import crypto from 'node:crypto';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
-import { checkUserRateLimit, verifyFirebaseUserToken } from '../_lib/authAndRateLimit';
+
+const FIREBASE_PROJECT_ID = (process.env.FIREBASE_PROJECT_ID || 'know-your-ncert-prod').trim();
+const FIREBASE_CERTS_URL =
+  'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
+let cachedCerts: Record<string, string> | null = null;
+let cachedCertsExpiresAt = 0;
+let lastCertsRefreshAt = 0;
+const rateLimitStore = new Map<string, number[]>();
+
+async function getFirebasePublicCerts(forceRefresh = false): Promise<Record<string, string>> {
+  const now = Date.now();
+  if (!forceRefresh && cachedCerts && now < cachedCertsExpiresAt) return cachedCerts;
+  if (forceRefresh && cachedCerts && now - lastCertsRefreshAt < 15_000) return cachedCerts;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetch(FIREBASE_CERTS_URL, { signal: controller.signal });
+    if (!res.ok) throw new Error(`Cert fetch ${res.status}`);
+    const certs = (await res.json()) as Record<string, string>;
+    const m = (res.headers.get('cache-control') || '').match(/max-age=(\d+)/i);
+    cachedCerts = certs;
+    cachedCertsExpiresAt = now + (m ? Math.max(60, Number(m[1])) : 3600) * 1000;
+    lastCertsRefreshAt = now;
+    return certs;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function decodeBase64UrlJson<T>(segment: string): T | null {
+  try {
+    const norm = segment.replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(Buffer.from(norm + '='.repeat((4 - (norm.length % 4)) % 4), 'base64').toString('utf8')) as T;
+  } catch {
+    return null;
+  }
+}
+
+async function verifyFirebaseUserToken(
+  authHeader: string | string[] | undefined
+): Promise<{ ok: true; uid: string } | { ok: false; status: number; error: string }> {
+  const headerValue = Array.isArray(authHeader) ? authHeader[0] : authHeader;
+  if (!headerValue || !headerValue.startsWith('Bearer ')) {
+    return { ok: false, status: 401, error: 'Please sign in to use AI and audio features.' };
+  }
+  const parts = headerValue.slice(7).trim().split('.');
+  if (parts.length !== 3) return { ok: false, status: 401, error: 'Invalid authentication token format.' };
+  const [headerB64, payloadB64, sigB64] = parts;
+  const header = decodeBase64UrlJson<{ alg?: string; kid?: string }>(headerB64);
+  const payload = decodeBase64UrlJson<{ aud?: string; iss?: string; sub?: string; exp?: number; iat?: number }>(payloadB64);
+  if (!header || !payload || header.alg !== 'RS256' || !header.kid) {
+    return { ok: false, status: 401, error: 'Unsupported or malformed authentication token.' };
+  }
+  try {
+    let certs = await getFirebasePublicCerts();
+    let cert = certs[header.kid];
+    if (!cert) {
+      certs = await getFirebasePublicCerts(true);
+      cert = certs[header.kid];
+    }
+    if (!cert) return { ok: false, status: 401, error: 'Authentication signing key not recognized.' };
+    const verifier = crypto.createVerify('RSA-SHA256');
+    verifier.update(`${headerB64}.${payloadB64}`);
+    verifier.end();
+    const sigNorm = sigB64.replace(/-/g, '+').replace(/_/g, '/');
+    const sigBuf = Buffer.from(sigNorm + '='.repeat((4 - (sigNorm.length % 4)) % 4), 'base64');
+    if (!verifier.verify(cert, sigBuf)) return { ok: false, status: 401, error: 'Invalid authentication token signature.' };
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (
+      payload.aud !== FIREBASE_PROJECT_ID ||
+      payload.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT_ID}` ||
+      !payload.sub ||
+      typeof payload.exp !== 'number' ||
+      payload.exp <= nowSec ||
+      typeof payload.iat !== 'number' ||
+      payload.iat > nowSec + 300
+    ) {
+      return { ok: false, status: 401, error: 'Your session expired. Please sign in again.' };
+    }
+    return { ok: true, uid: payload.sub };
+  } catch {
+    return { ok: false, status: 503, error: 'Could not verify authentication right now.' };
+  }
+}
+
+function checkUserRateLimit(
+  bucket: string,
+  userKey: string,
+  maxRequests: number,
+  windowMs: number
+): { allowed: true } | { allowed: false; retryAfterSec: number } {
+  const now = Date.now();
+  const key = `${bucket}:${userKey}`;
+  const list = (rateLimitStore.get(key) || []).filter((ts) => now - ts < windowMs);
+  if (list.length >= maxRequests) {
+    const retryAfterSec = Math.max(1, Math.ceil((windowMs - (now - (list[0] ?? now))) / 1000));
+    rateLimitStore.set(key, list);
+    return { allowed: false, retryAfterSec };
+  }
+  list.push(now);
+  rateLimitStore.set(key, list);
+  return { allowed: true };
+}
 
 interface VercelLikeRequest {
   method?: string;
