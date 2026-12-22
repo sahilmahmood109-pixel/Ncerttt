@@ -85,6 +85,7 @@ const inFlightSignupPromises = new Map<string, Promise<void>>();
 
 // Tracks verified admin UIDs confirmed in /admins/{uid} (prevents repeated write transactions)
 const confirmedAdminUids = new Set<string>();
+const adminBootstrapDeniedUids = new Set<string>();
 
 // Concurrency limiter (caps simultaneous Firestore writes so speed-drilling never floods mobile connections)
 const MAX_CONCURRENT_WRITES = 4;
@@ -2411,13 +2412,13 @@ function sanitizeReportStatus(val: unknown): QuestionReportStatus {
 export async function ensureAdminRecordInCloud(user: User): Promise<void> {
   if (!isAdminUser(user) || !user.emailVerified) return;
   const uid = user.uid;
-  if (confirmedAdminUids.has(uid)) return;
+  if (confirmedAdminUids.has(uid) || adminBootstrapDeniedUids.has(uid)) return;
 
   const path = `admins/${uid}`;
   const ref = doc(db, 'admins', uid);
 
   return enqueueByKey(path, async () => {
-    if (confirmedAdminUids.has(uid)) return;
+    if (confirmedAdminUids.has(uid) || adminBootstrapDeniedUids.has(uid)) return;
     let op = OperationType.GET;
     try {
       // Read-only check first (0 write units!) — never start a write transaction when admin doc already exists
@@ -2426,6 +2427,8 @@ export async function ensureAdminRecordInCloud(user: User): Promise<void> {
         confirmedAdminUids.add(uid);
         return;
       }
+      // Force-refresh ID token so Firestore evaluates rules with the latest email_verified claim
+      await user.getIdToken(true).catch(() => undefined);
       op = OperationType.CREATE;
       await setDoc(ref, {
         uid,
@@ -2434,12 +2437,21 @@ export async function ensureAdminRecordInCloud(user: User): Promise<void> {
       });
       confirmedAdminUids.add(uid);
     } catch (error) {
-      // Bootstrapped admin rules already authorize via verified JWT email; never crash startup on quota or offline glitches
+      // Bootstrapped admin rules already authorize via verified JWT email; never crash startup on quota, offline, or undeployed rules
       if (isQuotaExceededError(error)) {
         markFirestoreWriteQuotaExhausted(true);
         return;
       }
       if (isTransientNetworkError(error)) {
+        return;
+      }
+      const code = String((error as { code?: string })?.code ?? '').toLowerCase();
+      const msg = (error instanceof Error ? error.message : String(error)).toLowerCase();
+      if (code === 'permission-denied' || msg.includes('missing or insufficient permissions')) {
+        adminBootstrapDeniedUids.add(uid);
+        console.warn(
+          `[Firestore Admin Bootstrap] ${op} on ${path} was denied by Firestore rules. Deploy the latest firestore.rules to your Firebase project so /admins/${uid} can be registered.`
+        );
         return;
       }
       handleFirestoreError(error, op, path);

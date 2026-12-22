@@ -597,6 +597,19 @@ function getHttpStatusForGeminiError(err: unknown): {
       isRateLimit: true,
     };
   }
+  if (
+    lower.includes('timed out') ||
+    lower.includes('timeout') ||
+    lower.includes('deadline exceeded') ||
+    lower.includes('etimedout') ||
+    (err as { name?: string })?.name === 'AbortError'
+  ) {
+    return {
+      status: 504,
+      message: 'AI took too long to respond. Please tap Retry to try again.',
+      isRateLimit: false,
+    };
+  }
   if (rawStatus >= 500 || lower.includes('unavailable') || lower.includes('overloaded')) {
     return {
       status: 503,
@@ -606,7 +619,7 @@ function getHttpStatusForGeminiError(err: unknown): {
   }
   return {
     status: 502,
-    message: 'Could not generate NCERT revision notes right now. Please try again.',
+    message: 'Could not generate an AI response right now. Please try again.',
     isRateLimit: false,
   };
 }
@@ -1542,58 +1555,232 @@ Strict Guidelines:
         },
       });
 
-      // Use gemini-3.5-flash-lite with MINIMAL thinking for <1s interactive doubt resolution,
-      // with gemini-4-hydrogen (LOW thinking) as automatic fallback
+      // Use gemini-3.5-flash-lite with MINIMAL thinking for fast interactive doubt resolution,
+      // with gemini-4-hydrogen (LOW thinking) as automatic fallback.
+      // Give generous per-candidate timeouts and real AbortSignal cancellation so fallback requests
+      // aren't cut off at 11s before finishing.
       const modelCandidates: { model: string; thinkingLevel: ThinkingLevel; timeoutMs: number }[] = [
         {
           model: FALLBACK_FAST_GEMINI_MODEL,
           thinkingLevel: ThinkingLevel.MINIMAL,
-          timeoutMs: 9000,
+          timeoutMs: 14000,
         },
         {
           model: ACTIVE_GEMINI_MODEL,
           thinkingLevel: ThinkingLevel.LOW,
-          timeoutMs: 11000,
+          timeoutMs: 25000,
         },
       ];
+
+      let clientDisconnected = false;
+      let activeController: AbortController | null = null;
+      const onResClose = () => {
+        if (!res.writableEnded) {
+          clientDisconnected = true;
+          activeController?.abort();
+        }
+      };
+      res.on('close', onResClose);
 
       let lastErr: unknown = null;
       let answerText = '';
       let promptTokens = 0;
       let outputTokens = 0;
       let totalTokens = 0;
+      let streamedHeadersSent = false;
 
-      for (const candidate of modelCandidates) {
-        usedModel = candidate.model;
-        try {
-          const response = await withTimeout(
-            ai.models.generateContent({
+      const openSseHeaders = () => {
+        if (streamedHeadersSent || res.headersSent) return;
+        res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache, no-transform');
+        res.setHeader('Connection', 'keep-alive');
+        res.setHeader('X-Accel-Buffering', 'no');
+        res.flushHeaders?.();
+        streamedHeadersSent = true;
+      };
+
+      const recordUsageAndCloseSse = () => {
+        const latencyMs = Date.now() - startedMs;
+        const pacificDateKey = getPacificDateKey();
+        recordServerApiUsage({
+          id: requestId,
+          timestampMs: Date.now(),
+          timestampIso: new Date().toISOString(),
+          pacificDateKey,
+          model: usedModel,
+          subjectScope,
+          mistakesCount: 0,
+          status: 'success',
+          httpStatus: 200,
+          promptTokens,
+          outputTokens,
+          totalTokens,
+          latencyMs,
+        });
+        if (!res.writableEnded && !clientDisconnected) {
+          res.write(
+            `data: ${JSON.stringify({
+              done: true,
+              answer: answerText,
+              usage: {
+                requestId,
+                model: usedModel,
+                subjectScope,
+                promptTokens,
+                outputTokens,
+                totalTokens,
+                latencyMs,
+                pacificDateKey,
+                status: 'success' as const,
+                httpStatus: 200,
+              },
+            })}\n\n`
+          );
+          res.end();
+        }
+      };
+
+      try {
+        for (let i = 0; i < modelCandidates.length; i++) {
+          if (clientDisconnected) break;
+          const candidate = modelCandidates[i];
+          usedModel = candidate.model;
+          const candidateController = new AbortController();
+          activeController = candidateController;
+          let timedOut = false;
+          let timer: ReturnType<typeof setTimeout> | null = null;
+          const resetTimer = (ms: number) => {
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(() => {
+              timedOut = true;
+              candidateController.abort();
+            }, ms);
+          };
+
+          try {
+            resetTimer(candidate.timeoutMs);
+
+            if (wantsStream) {
+              const stream = await ai.models.generateContentStream({
+                model: candidate.model,
+                contents,
+                config: {
+                  systemInstruction: SAHIL_AI_SYSTEM_INSTRUCTION,
+                  abortSignal: candidateController.signal,
+                  thinkingConfig: {
+                    thinkingLevel: candidate.thinkingLevel,
+                  },
+                },
+              });
+
+              let collected = '';
+              for await (const chunk of stream) {
+                if (clientDisconnected) break;
+                const chunkText = chunk.text ?? '';
+                if (chunkText) {
+                  // Reset to a generous per-chunk idle timeout once streaming starts
+                  resetTimer(18000);
+                  collected += chunkText;
+                  if (!streamedHeadersSent) {
+                    openSseHeaders();
+                  }
+                  if (!res.writableEnded) {
+                    res.write(`data: ${JSON.stringify({ delta: chunkText })}\n\n`);
+                  }
+                }
+                const meta = chunk.usageMetadata;
+                if (meta) {
+                  promptTokens = Number(meta.promptTokenCount ?? promptTokens) || promptTokens;
+                  outputTokens =
+                    Number(meta.candidatesTokenCount ?? outputTokens) || outputTokens;
+                  totalTokens =
+                    Number(meta.totalTokenCount ?? 0) || promptTokens + outputTokens;
+                }
+              }
+
+              if (clientDisconnected) break;
+
+              const finalText = collected.trim();
+              if (!finalText) {
+                throw new Error('Empty response received from Sahil AI.');
+              }
+              answerText = finalText;
+              lastErr = null;
+              break;
+            }
+
+            const response = await ai.models.generateContent({
               model: candidate.model,
               contents,
               config: {
                 systemInstruction: SAHIL_AI_SYSTEM_INSTRUCTION,
+                abortSignal: candidateController.signal,
                 thinkingConfig: {
                   thinkingLevel: candidate.thinkingLevel,
                 },
               },
-            }),
-            candidate.timeoutMs,
-            `Sahil AI (${candidate.model})`
-          );
-          const text = (response.text ?? '').trim();
-          if (!text) {
-            throw new Error('Empty response received from Sahil AI.');
+            });
+
+            const text = (response.text ?? '').trim();
+            if (!text) {
+              throw new Error('Empty response received from Sahil AI.');
+            }
+            answerText = text;
+            const meta = response.usageMetadata;
+            promptTokens = Number(meta?.promptTokenCount ?? 0) || 0;
+            outputTokens = Number(meta?.candidatesTokenCount ?? 0) || 0;
+            totalTokens = Number(meta?.totalTokenCount ?? 0) || promptTokens + outputTokens;
+            lastErr = null;
+            break;
+          } catch (err) {
+            if (clientDisconnected) {
+              lastErr = null;
+              break;
+            }
+            const normalizedErr = timedOut
+              ? new Error(
+                  `Sahil AI (${candidate.model}) timed out after ${Math.round(candidate.timeoutMs / 1000)}s`
+                )
+              : err;
+            lastErr = normalizedErr;
+
+            // If we already streamed partial tokens to the client, finalize gracefully instead of retrying mid-sentence
+            if (streamedHeadersSent) {
+              if (!res.writableEnded) {
+                const mapped = getHttpStatusForGeminiError(normalizedErr);
+                res.write(
+                  `data: ${JSON.stringify({
+                    error: mapped.message,
+                  })}\n\n`
+                );
+                res.end();
+              }
+              res.off('close', onResClose);
+              return;
+            }
+
+            if (i < modelCandidates.length - 1) {
+              console.warn(
+                `Sahil AI candidate ${candidate.model} failed, falling back to ${modelCandidates[i + 1].model}:`,
+                normalizedErr instanceof Error ? normalizedErr.message : normalizedErr
+              );
+            }
+          } finally {
+            if (timer) clearTimeout(timer);
+            if (activeController === candidateController) {
+              activeController = null;
+            }
           }
-          answerText = text;
-          const meta = response.usageMetadata;
-          promptTokens = Number(meta?.promptTokenCount ?? 0) || 0;
-          outputTokens = Number(meta?.candidatesTokenCount ?? 0) || 0;
-          totalTokens = Number(meta?.totalTokenCount ?? 0) || promptTokens + outputTokens;
-          lastErr = null;
-          break;
-        } catch (err) {
-          lastErr = err;
         }
+      } finally {
+        res.off('close', onResClose);
+      }
+
+      if (clientDisconnected) {
+        if (!res.writableEnded) {
+          res.end();
+        }
+        return;
       }
 
       if (lastErr) throw lastErr;
@@ -1606,8 +1793,19 @@ Strict Guidelines:
         sahilAiAnswerCache.set(cacheKey, answerText);
       }
 
+      if (wantsStream && streamedHeadersSent) {
+        recordUsageAndCloseSse();
+        return;
+      }
+
       sendAnswerResponse(answerText, promptTokens, outputTokens, totalTokens, false);
     } catch (err) {
+      if (res.headersSent || res.writableEnded) {
+        if (!res.writableEnded) {
+          res.end();
+        }
+        return;
+      }
       console.error('Error in Sahil AI doubt solver:', err);
       const mapped = getHttpStatusForGeminiError(err);
       const latencyMs = Date.now() - startedMs;

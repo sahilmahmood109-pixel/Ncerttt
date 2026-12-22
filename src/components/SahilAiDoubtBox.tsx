@@ -223,7 +223,7 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
     const timeoutId = window.setTimeout(() => {
       timedOut = true;
       controller.abort();
-    }, 22000);
+    }, 45000);
 
     const aiMsgId = `a_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
     let streamedSoFar = '';
@@ -280,7 +280,7 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
           usage?: SahilUsagePayload;
         }>('/api/sahil-ai/ask', requestBody, {
           signal: controller.signal,
-          timeoutMs: 22000,
+          timeoutMs: 45000,
         });
 
         if (abortControllerRef.current !== controller) return;

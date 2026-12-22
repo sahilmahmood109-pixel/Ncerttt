@@ -398,19 +398,28 @@ export default async function handler(
       },
     },
   });
-  const candidates: { model: string; thinkingLevel?: ThinkingLevel }[] = [
-    { model: 'gemini-3.5-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL },
-    { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW },
+  const candidates: { model: string; thinkingLevel?: ThinkingLevel; timeoutMs: number }[] = [
+    { model: 'gemini-3.5-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL, timeoutMs: 14000 },
+    { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW, timeoutMs: 25000 },
   ];
 
   let lastErr: unknown = null;
-  for (const c of candidates) {
+  for (let i = 0; i < candidates.length; i++) {
+    const c = candidates[i];
+    const controller = new AbortController();
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, c.timeoutMs);
+
     try {
       const response = await ai.models.generateContent({
         model: c.model,
         contents,
         config: {
           systemInstruction: SAHIL_AI_SYSTEM_INSTRUCTION,
+          abortSignal: controller.signal,
           ...(c.thinkingLevel
             ? { thinkingConfig: { thinkingLevel: c.thinkingLevel } }
             : {}),
@@ -440,15 +449,28 @@ export default async function handler(
       });
       return;
     } catch (err) {
-      lastErr = err;
+      lastErr = timedOut
+        ? new Error(`Sahil AI (${c.model}) timed out after ${Math.round(c.timeoutMs / 1000)}s`)
+        : err;
+      if (i < candidates.length - 1) {
+        console.warn(
+          `Sahil AI candidate ${c.model} failed, falling back to ${candidates[i + 1].model}:`,
+          lastErr instanceof Error ? lastErr.message : lastErr
+        );
+      }
+    } finally {
+      clearTimeout(timer);
     }
   }
 
   const errMsg = lastErr instanceof Error ? lastErr.message : 'Sahil AI request failed.';
   const isRateLimit = /429|quota|rate.?limit|resource_exhausted/i.test(errMsg);
-  res.status(isRateLimit ? 429 : 502).json({
+  const isTimeout = /timed out|timeout|deadline exceeded|etimedout/i.test(errMsg);
+  res.status(isRateLimit ? 429 : isTimeout ? 504 : 502).json({
     error: isRateLimit
       ? 'Sahil AI is temporarily busy (rate limit reached). Please wait a few seconds and retry.'
-      : 'Sahil AI could not generate a response right now. Please tap Retry.',
+      : isTimeout
+        ? 'Sahil AI took too long to respond. Please tap Retry to try again.'
+        : 'Sahil AI could not generate a response right now. Please tap Retry.',
   });
 }

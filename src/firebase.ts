@@ -14,9 +14,11 @@ import firebaseConfig from '../firebase-applet-config.json';
 const app = initializeApp(firebaseConfig);
 let dbInstance: Firestore;
 try {
+  // Force HTTP long-polling instead of WebChannel streaming, which frequently hangs past
+  // Firestore's 10s timeout in embedded iframes, Android WebViews, and mobile NAT/proxies.
   dbInstance = initializeFirestore(
     app,
-    { experimentalAutoDetectLongPolling: true },
+    { experimentalForceLongPolling: true },
     firebaseConfig.firestoreDatabaseId
   );
 } catch {
@@ -226,9 +228,13 @@ function shouldSkipConnectionProbe(): boolean {
 function attachReconnectListener() {
   if (typeof window === 'undefined' || reconnectListenerAttached) return;
   reconnectListenerAttached = true;
-  const handleReconnect = () => {
+  const cleanup = () => {
     window.removeEventListener('online', handleReconnect);
+    document.removeEventListener('visibilitychange', handleVisibilityReconnect);
     reconnectListenerAttached = false;
+  };
+  const handleReconnect = () => {
+    cleanup();
     connectionTestStarted = false;
     if (!networkPausedForQuota && !isFirestoreWriteQuotaExhausted()) {
       void enableNetwork(db)
@@ -236,7 +242,13 @@ function attachReconnectListener() {
         .then(() => testConnection());
     }
   };
+  const handleVisibilityReconnect = () => {
+    if (document.visibilityState === 'visible' && navigator.onLine !== false) {
+      handleReconnect();
+    }
+  };
   window.addEventListener('online', handleReconnect, { once: true });
+  document.addEventListener('visibilitychange', handleVisibilityReconnect);
 }
 
 async function testConnection() {
