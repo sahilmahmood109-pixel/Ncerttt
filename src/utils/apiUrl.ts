@@ -1,4 +1,22 @@
 import { Capacitor, CapacitorHttp } from './capacitorBridge';
+import { auth } from '../firebase';
+import { reportClientError } from './errorMonitor';
+
+async function getFirebaseAuthHeaders(
+  existingHeaders?: Record<string, string>
+): Promise<Record<string, string>> {
+  if (existingHeaders && (existingHeaders.Authorization || existingHeaders.authorization)) {
+    return {};
+  }
+  const currentUser = auth.currentUser;
+  if (!currentUser) return {};
+  try {
+    const token = await currentUser.getIdToken();
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  } catch {
+    return {};
+  }
+}
 
 const DEFAULT_FALLBACK_ORIGIN =
   'https://ais-pre-5ai3nvaqbznc3vxciz7b23-709727898171.asia-southeast1.run.app';
@@ -172,6 +190,7 @@ export async function fetchApiPost(
 ): Promise<ApiFetchResult> {
   const primaryUrl = resolveApiUrl(path);
   const bodyStr = JSON.stringify(payload);
+  const authHeaders = await getFirebaseAuthHeaders(options?.headers);
 
   const doFetch = async (targetUrl: string): Promise<Response> => {
     const sameOrigin = isSameOriginUrl(targetUrl);
@@ -181,6 +200,7 @@ export async function fetchApiPost(
         'Content-Type': 'application/json',
         Accept: options?.accept ?? 'application/json',
         'X-Requested-With': 'XMLHttpRequest',
+        ...authHeaders,
         ...(options?.headers ?? {}),
       },
       credentials: sameOrigin ? 'include' : 'omit',
@@ -337,10 +357,12 @@ export async function postApiJson<T extends object>(
   }
 ): Promise<ApiJsonResponse<T>> {
   const url = resolveApiUrl(path);
+  const authHeaders = await getFirebaseAuthHeaders(options?.headers);
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     Accept: 'application/json',
     'X-Requested-With': 'XMLHttpRequest',
+    ...authHeaders,
     ...(options?.headers ?? {}),
   };
 
@@ -450,6 +472,12 @@ export async function postApiJson<T extends object>(
       data = {} as T;
     }
 
+    if (fetched.response.status >= 500) {
+      const errMsg =
+        (data as { error?: string })?.error || `HTTP ${fetched.response.status}`;
+      reportClientError('api.post', errMsg, { path, status: fetched.response.status });
+    }
+
     return {
       ok: fetched.response.ok,
       status: fetched.response.status,
@@ -457,7 +485,12 @@ export async function postApiJson<T extends object>(
     };
   } catch (err) {
     if (linkedAbort.didTimeout() && !options?.signal?.aborted) {
-      throw new Error('Request timed out. Please try again.');
+      const timeoutErr = new Error('Request timed out. Please try again.');
+      reportClientError('api.post.timeout', timeoutErr, { path });
+      throw timeoutErr;
+    }
+    if (!(err instanceof DOMException && err.name === 'AbortError')) {
+      reportClientError('api.post.error', err, { path });
     }
     throw err;
   } finally {
@@ -478,9 +511,11 @@ export async function requestApiJson<T extends object>(
   }
 ): Promise<ApiJsonResponse<T>> {
   const primaryUrl = resolveApiUrl(path);
+  const authHeaders = await getFirebaseAuthHeaders(options?.headers);
   const headers: Record<string, string> = {
     Accept: 'application/json',
     'X-Requested-With': 'XMLHttpRequest',
+    ...authHeaders,
     ...(options?.headers ?? {}),
   };
 

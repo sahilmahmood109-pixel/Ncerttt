@@ -12,6 +12,7 @@ import {
 } from 'firebase/firestore';
 import {
   OperationType,
+  auth,
   db,
   handleFirestoreError,
   isFirestoreWriteQuotaExhausted,
@@ -25,7 +26,15 @@ import {
 import { SEED_LINEWISE_CHAPTERS } from '../data/linewiseSeed';
 
 const LOCAL_CHAPTERS_KEY = 'kyn_linewise_chapters_v1';
-const LOCAL_PROGRESS_PREFIX = 'kyn_linewise_progress_v1_';
+const LOCAL_PROGRESS_PREFIX = 'kyn_linewise_progress_v2_';
+
+function getProgressStorageKey(chapterId: string, uid?: string | null): string {
+  const resolvedUid =
+    (typeof uid === 'string' ? uid.trim() : '') ||
+    (auth.currentUser?.uid ? auth.currentUser.uid.trim() : '') ||
+    'guest';
+  return `${LOCAL_PROGRESS_PREFIX}${resolvedUid}_${chapterId}`;
+}
 
 function safeJsonParse<T>(raw: string | null, fallback: T): T {
   if (!raw) return fallback;
@@ -74,7 +83,10 @@ export function deleteLocalLineWiseChapter(chapterId: string): void {
   }
 }
 
-export function loadLocalLineWiseProgress(chapterId: string): UserLineWiseChapterState {
+export function loadLocalLineWiseProgress(
+  chapterId: string,
+  uid?: string | null
+): UserLineWiseChapterState {
   const fallback: UserLineWiseChapterState = {
     chapterId,
     lastPageNo: 1,
@@ -85,7 +97,7 @@ export function loadLocalLineWiseProgress(chapterId: string): UserLineWiseChapte
   if (typeof window === 'undefined') return fallback;
   let rawStored: string | null = null;
   try {
-    rawStored = window.localStorage.getItem(`${LOCAL_PROGRESS_PREFIX}${chapterId}`);
+    rawStored = window.localStorage.getItem(getProgressStorageKey(chapterId, uid));
   } catch {
     return fallback;
   }
@@ -107,11 +119,14 @@ export function loadLocalLineWiseProgress(chapterId: string): UserLineWiseChapte
   };
 }
 
-export function saveLocalLineWiseProgress(state: UserLineWiseChapterState): void {
+export function saveLocalLineWiseProgress(
+  state: UserLineWiseChapterState,
+  uid?: string | null
+): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.setItem(
-      `${LOCAL_PROGRESS_PREFIX}${state.chapterId}`,
+      getProgressStorageKey(state.chapterId, uid),
       JSON.stringify(state)
     );
   } catch {
@@ -297,7 +312,7 @@ export async function loadUserLineWiseProgress(
   chapterId: string,
   uid?: string | null
 ): Promise<UserLineWiseChapterState> {
-  const local = loadLocalLineWiseProgress(chapterId);
+  const local = loadLocalLineWiseProgress(chapterId, uid);
   if (!uid || isFirestoreWriteQuotaExhausted()) return local;
 
   const docPath = `users/${uid}/linewiseProgress/${chapterId}`;
@@ -323,7 +338,7 @@ export async function loadUserLineWiseProgress(
     };
 
     if (!local.updatedAtIso || cloudUpdated >= local.updatedAtIso) {
-      saveLocalLineWiseProgress(cloudState);
+      saveLocalLineWiseProgress(cloudState, uid);
       return cloudState;
     }
     return local;
@@ -357,7 +372,7 @@ export async function saveUserLineWiseProgress(
     updatedAtIso: nowIso,
   };
 
-  saveLocalLineWiseProgress(cleanState);
+  saveLocalLineWiseProgress(cleanState, uid);
 
   if (!uid || isFirestoreWriteQuotaExhausted()) return;
   const docPath = `users/${uid}/linewiseProgress/${cleanState.chapterId}`;

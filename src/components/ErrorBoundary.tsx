@@ -1,11 +1,13 @@
 import React from 'react';
 import { signOut } from 'firebase/auth';
-import { AlertTriangle, CloudOff, RotateCcw } from 'lucide-react';
+import { AlertTriangle, Check, CloudOff, Copy, RotateCcw } from 'lucide-react';
 import { auth } from '../firebase';
+import { formatErrorReportForCopy, reportClientError } from '../utils/errorMonitor';
 
 interface ErrorBoundaryState {
   hasError: boolean;
   message: string;
+  copied: boolean;
 }
 
 export class ErrorBoundary extends React.Component<
@@ -14,10 +16,10 @@ export class ErrorBoundary extends React.Component<
 > {
   constructor(props: { children: React.ReactNode }) {
     super(props);
-    this.state = { hasError: false, message: '' };
+    this.state = { hasError: false, message: '', copied: false };
   }
 
-  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+  static getDerivedStateFromError(error: Error): Partial<ErrorBoundaryState> {
     return {
       hasError: true,
       message: error?.message || 'An unexpected error occurred.',
@@ -26,7 +28,20 @@ export class ErrorBoundary extends React.Component<
 
   componentDidCatch(error: Error, info: React.ErrorInfo): void {
     console.error('Application ErrorBoundary caught:', error, info);
+    reportClientError('ErrorBoundary', error, {
+      componentStack: info?.componentStack?.slice(0, 800),
+    });
   }
+
+  private handleCopyDiagnostics = async () => {
+    try {
+      await navigator.clipboard.writeText(formatErrorReportForCopy(this.state.message));
+      this.setState({ copied: true });
+      setTimeout(() => this.setState({ copied: false }), 2500);
+    } catch {
+      // ignore clipboard failures
+    }
+  };
 
   private handleContinueLocalMode = async () => {
     try {
@@ -34,7 +49,7 @@ export class ErrorBoundary extends React.Component<
     } catch {
       // Ignore signOut errors if offline
     }
-    this.setState({ hasError: false, message: '' });
+    this.setState({ hasError: false, message: '', copied: false });
     window.location.reload();
   };
 
@@ -72,6 +87,13 @@ export class ErrorBoundary extends React.Component<
               >
                 <CloudOff className="w-3.5 h-3.5" />
                 <span>Continue in Local Mode</span>
+              </button>
+              <button
+                onClick={() => void this.handleCopyDiagnostics()}
+                className="px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-[#1A1A1F] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                {this.state.copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{this.state.copied ? 'Copied' : 'Copy Error'}</span>
               </button>
             </div>
           </div>

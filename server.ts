@@ -7,6 +7,10 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+import {
+  checkUserRateLimit,
+  verifyFirebaseUserToken,
+} from './api/_lib/authAndRateLimit.ts';
 import type { EdgeSyncedBioCue, RawGeminiBioSegment } from './serverEdgeTts.ts';
 import { verifyAndSnapSegmentLines } from './serverEdgeTts.ts';
 import {
@@ -1081,6 +1085,20 @@ async function startServer() {
   });
 
   app.post('/api/mistake-notes/generate', async (req, res) => {
+    const authCheck = await verifyFirebaseUserToken(req.headers.authorization);
+    if (!authCheck.ok) {
+      res.status(authCheck.status).json({ error: authCheck.error });
+      return;
+    }
+    const rateCheck = checkUserRateLimit('mistake-notes', authCheck.uid, 10, 15 * 60 * 1000);
+    if (!rateCheck.allowed) {
+      res.setHeader('Retry-After', String(rateCheck.retryAfterSec));
+      res.status(429).json({
+        error: `Too many Mistake Notes requests. Please wait ${rateCheck.retryAfterSec}s before trying again.`,
+      });
+      return;
+    }
+
     const startedMs = Date.now();
     const requestId = `api_${startedMs}_${Math.random().toString(36).slice(2, 7)}`;
     const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
@@ -1237,6 +1255,20 @@ Strict Guidelines:
   const sahilAiAnswerCache = new Map<string, string>();
 
   app.post('/api/sahil-ai/ask', async (req, res) => {
+    const authCheck = await verifyFirebaseUserToken(req.headers.authorization);
+    if (!authCheck.ok) {
+      res.status(authCheck.status).json({ error: authCheck.error });
+      return;
+    }
+    const rateCheck = checkUserRateLimit('sahil-ai', authCheck.uid, 25, 10 * 60 * 1000);
+    if (!rateCheck.allowed) {
+      res.setHeader('Retry-After', String(rateCheck.retryAfterSec));
+      res.status(429).json({
+        error: `Too many AI requests. Please wait ${rateCheck.retryAfterSec}s before trying again.`,
+      });
+      return;
+    }
+
     const startedMs = Date.now();
     const requestId = `sahil_${startedMs}_${Math.random().toString(36).slice(2, 7)}`;
     const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
@@ -1686,6 +1718,20 @@ Strict Formatting & Accuracy Rules:
   }
 
   app.post('/api/tap-reveal/ncert-lines', async (req, res) => {
+    const authCheck = await verifyFirebaseUserToken(req.headers.authorization);
+    if (!authCheck.ok) {
+      res.status(authCheck.status).json({ error: authCheck.error });
+      return;
+    }
+    const rateCheck = checkUserRateLimit('tap-reveal-ai', authCheck.uid, 30, 10 * 60 * 1000);
+    if (!rateCheck.allowed) {
+      res.setHeader('Retry-After', String(rateCheck.retryAfterSec));
+      res.status(429).json({
+        error: `Too many AI requests. Please wait ${rateCheck.retryAfterSec}s before trying again.`,
+      });
+      return;
+    }
+
     const startedMs = Date.now();
     const requestId = `tap_${startedMs}_${Math.random().toString(36).slice(2, 7)}`;
     const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
@@ -3639,6 +3685,20 @@ Return pageOffset 1..${chunkPageCount} for each page in order, preserving every 
   let sarvamLineWiseCooldownUntil = 0;
 
   app.post('/api/linewise/tts', async (req, res) => {
+    const authCheck = await verifyFirebaseUserToken(req.headers.authorization);
+    if (!authCheck.ok) {
+      res.status(authCheck.status).json({ error: authCheck.error });
+      return;
+    }
+    const rateCheck = checkUserRateLimit('linewise-tts', authCheck.uid, 60, 10 * 60 * 1000);
+    if (!rateCheck.allowed) {
+      res.setHeader('Retry-After', String(rateCheck.retryAfterSec));
+      res.status(429).json({
+        error: `Too many audio requests. Please wait ${rateCheck.retryAfterSec}s before trying again.`,
+      });
+      return;
+    }
+
     const startedMs = Date.now();
     const requestId = `lw_tts_${startedMs}_${Math.random().toString(36).slice(2, 7)}`;
     const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<

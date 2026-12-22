@@ -3,7 +3,10 @@ import { BrowserRouter } from 'react-router-dom';
 import { Capacitor } from './utils/capacitorBridge';
 import App from './App.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
+import { installGlobalErrorHandlers } from './utils/errorMonitor';
 import './index.css';
+
+installGlobalErrorHandlers();
 
 if (Capacitor.isNativePlatform()) {
   // Native APK bundles all assets locally — remove any stale SW cache from earlier builds

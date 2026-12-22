@@ -108,6 +108,54 @@ export default defineConfig(() => {
       sourcemap: false,
       copyPublicDir: false,
       chunkSizeWarningLimit: 2500,
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'vendor-react',
+                test: /[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/,
+                priority: 30,
+              },
+              {
+                name: 'vendor-motion',
+                test: /[\\/]node_modules[\\/](motion|framer-motion)[\\/]/,
+                priority: 25,
+              },
+              {
+                name: 'data-zoology',
+                test: /[\\/]src[\\/]data[\\/]chapters[\\/]/,
+                priority: 20,
+              },
+              {
+                name: 'data-botany',
+                test: /[\\/]src[\\/]data[\\/]botany[\\/]/,
+                priority: 20,
+              },
+              {
+                name: 'data-chemistry',
+                test: /[\\/]src[\\/]data[\\/](chemistry|sahilChemistry)[\\/]/,
+                priority: 20,
+              },
+              {
+                name: 'data-physics',
+                test: /[\\/]src[\\/]data[\\/](physics|sahilPhysics)[\\/]/,
+                priority: 20,
+              },
+              {
+                name: 'data-explanations',
+                test: /[\\/]src[\\/]data[\\/]explanations[\\/]/,
+                priority: 20,
+              },
+              {
+                name: 'data-pyq',
+                test: /[\\/]src[\\/]data[\\/]pyq[\\/]/,
+                priority: 20,
+              },
+            ],
+          },
+        },
+      },
     },
     optimizeDeps: {
       exclude: ['firebase/app', 'firebase/auth', 'firebase/firestore'],

@@ -1,4 +1,5 @@
 import { GoogleGenAI } from '@google/genai';
+import { checkUserRateLimit, verifyFirebaseUserToken } from '../_lib/authAndRateLimit';
 
 interface VercelLikeRequest {
   method?: string;
@@ -567,6 +568,20 @@ export default async function handler(
 
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed.' });
+    return;
+  }
+
+  const authCheck = await verifyFirebaseUserToken(req.headers?.authorization);
+  if (!authCheck.ok) {
+    res.status(authCheck.status).json({ error: authCheck.error });
+    return;
+  }
+  const rateCheck = checkUserRateLimit('linewise-tts', authCheck.uid, 60, 10 * 60 * 1000);
+  if (!rateCheck.allowed) {
+    res.setHeader('Retry-After', String(rateCheck.retryAfterSec));
+    res.status(429).json({
+      error: `Too many audio requests. Please wait ${rateCheck.retryAfterSec}s before trying again.`,
+    });
     return;
   }
 

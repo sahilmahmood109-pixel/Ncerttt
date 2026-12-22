@@ -2570,28 +2570,84 @@ export default function App() {
         {/* Main Content Shell */}
         <div className="kyn-app-shell flex-1 lg:pl-60 flex flex-col min-w-0">
           {/* Top Utility Header */}
-          <header className="kyn-app-chrome sticky top-0 z-20 h-[calc(3.75rem+env(safe-area-inset-top,0px))] pt-safe px-4 sm:px-8 border-b-2 border-zinc-200/90 dark:border-zinc-800/90 bg-[#F6F7FB]/98 dark:bg-[#0B0C11]/98 lg:bg-[#F6F7FB]/92 lg:dark:bg-[#0B0C11]/92 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <header className="kyn-app-chrome sticky top-0 z-20 h-[calc(3.75rem+env(safe-area-inset-top,0px))] pt-safe px-3 sm:px-6 lg:px-8 border-b-2 border-zinc-200/90 dark:border-zinc-800/90 bg-[#F6F7FB]/98 dark:bg-[#0B0C11]/98 lg:bg-[#F6F7FB]/92 lg:dark:bg-[#0B0C11]/92 flex items-center justify-between gap-2 sm:gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <button
                 onClick={() => setMobileMenuOpen(true)}
-                className="lg:hidden p-2 -ml-1.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#15161F] text-zinc-700 dark:text-zinc-200 hover:border-emerald-400 active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
+                className="lg:hidden p-2 -ml-1 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#15161F] text-zinc-700 dark:text-zinc-200 hover:border-emerald-400 active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer shrink-0"
                 aria-label="Open menu"
               >
                 <Menu className="w-5 h-5 stroke-[2.4]" />
               </button>
-              <span className="text-[15px] font-black tracking-tight text-zinc-800 dark:text-zinc-50 truncate">
+              <span className="text-[14px] sm:text-[15px] font-black tracking-tight text-zinc-800 dark:text-zinc-50 truncate">
                 {topBarTitle}
               </span>
               <span
                 title="Days remaining to NEET UG"
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-xl text-[11.5px] font-extrabold border-2 border-b-[3px] border-emerald-300 dark:border-emerald-700/80 border-b-emerald-400 dark:border-b-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-xl text-[11px] sm:text-[11.5px] font-extrabold border-2 border-b-[3px] border-emerald-300 dark:border-emerald-700/80 border-b-emerald-400 dark:border-b-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 whitespace-nowrap shrink-0"
               >
                 <span className="font-mono font-black tabular-nums">{neetDaysLeft}d</span>
-                <span className="font-sans opacity-90">to NEET</span>
+                <span className="hidden sm:inline font-sans opacity-90">to NEET</span>
               </span>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              {syncState === 'syncing' || syncState === 'connecting' ? (
+                <span
+                  role="status"
+                  title="Syncing progress to cloud"
+                  className="h-9 px-2 sm:px-2.5 rounded-xl border-2 border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#15161F] text-zinc-500 dark:text-zinc-400 text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                >
+                  <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
+                  <span className="hidden sm:inline">Syncing</span>
+                </span>
+              ) : syncState === 'offline' ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    autoRetryCountRef.current = 0;
+                    setSyncRetryNonce((n) => n + 1);
+                  }}
+                  title="Offline · Tap to retry cloud sync"
+                  className="h-9 px-2 sm:px-2.5 rounded-xl border-2 border-b-[3px] border-amber-300 dark:border-amber-700/80 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer active:translate-y-[1px] active:border-b-2 transition-all"
+                >
+                  <CloudOff className="w-3.5 h-3.5 shrink-0" />
+                  <span className="hidden sm:inline">Offline</span>
+                </button>
+              ) : syncState === 'error' ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    autoRetryCountRef.current = 0;
+                    setSyncRetryNonce((n) => n + 1);
+                  }}
+                  title="Cloud sync paused · Tap to retry"
+                  className="h-9 px-2 sm:px-2.5 rounded-xl border-2 border-b-[3px] border-amber-300 dark:border-amber-700/80 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer active:translate-y-[1px] active:border-b-2 transition-all"
+                >
+                  <CloudOff className="w-3.5 h-3.5 shrink-0" />
+                  <span className="hidden sm:inline">Sync paused</span>
+                </button>
+              ) : !authUser || syncState === 'local' ? (
+                <button
+                  type="button"
+                  onClick={() => setShowAuthModal(true)}
+                  title="Local mode · Sign in to sync across devices"
+                  className="h-9 px-2 sm:px-2.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#15161F] text-zinc-600 dark:text-zinc-300 hover:border-amber-300 text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer active:translate-y-[1px] active:border-b-2 transition-all"
+                >
+                  <CloudOff className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  <span className="hidden sm:inline">Local</span>
+                </button>
+              ) : (
+                <span
+                  role="status"
+                  title="Progress synced to cloud"
+                  className="h-9 px-2 sm:px-2.5 rounded-xl border-2 border-emerald-200 dark:border-emerald-800/80 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                >
+                  <SyncCheckIcon className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                  <span className="hidden sm:inline">Synced</span>
+                </span>
+              )}
+
               <button
                 type="button"
                 onClick={() => setShowGlobalSearch(true)}
@@ -2600,7 +2656,7 @@ export default function App() {
               >
                 <Search className="w-3.5 h-3.5 stroke-[2.5] shrink-0" />
                 <span className="hidden sm:inline font-sans">Search</span>
-                <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-extrabold tabular-nums rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400">
+                <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono font-extrabold tabular-nums rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400">
                   ⌘K
                 </kbd>
               </button>
@@ -2636,7 +2692,7 @@ export default function App() {
                 role="status"
                 className="border-b border-amber-500/25 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200"
               >
-                <div className="max-w-6xl mx-auto px-4 sm:px-8 py-2 flex items-center justify-between gap-3 text-xs font-medium">
+                <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 text-xs font-medium">
                   <div className="flex items-center gap-2 min-w-0">
                     <CloudOff className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                     <span>Cloud sync abhi available nahi hai.</span>
@@ -2656,7 +2712,7 @@ export default function App() {
 
           {/* Main Workspace Container */}
           <main
-            className={`kyn-app-main flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-7 ${
+            className={`kyn-app-main flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 pt-5 sm:pt-7 ${
               activeView === 'practice'
                 ? 'pb-[calc(2rem+env(safe-area-inset-bottom,0px))]'
                 : 'pb-[calc(6rem+env(safe-area-inset-bottom,0px))] lg:pb-8'
