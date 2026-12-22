@@ -147,11 +147,30 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
       pyq: 0,
       module: 0,
     };
-    for (const q of matchingPool) {
-      counts[q.section]++;
+    const selectedSet = new Set(selectedChapterIds);
+    for (const ch of CHAPTERS) {
+      if (!selectedSet.has(ch.id)) continue;
+      for (const q of ch.questions) {
+        if (poolFilter === 'unattempted' && progress.attempts[q.id]) continue;
+        if (poolFilter === 'mistakes') {
+          const m = progress.mistakes[q.id];
+          const a = progress.attempts[q.id];
+          if (!((m && m.status !== 'mastered') || (a && !a.isCorrect))) continue;
+        }
+        if (poolFilter === 'bookmarked' && !progress.bookmarks.includes(q.id)) {
+          continue;
+        }
+        counts[q.section]++;
+      }
     }
     return counts;
-  }, [matchingPool]);
+  }, [
+    selectedChapterIds,
+    poolFilter,
+    progress.attempts,
+    progress.mistakes,
+    progress.bookmarks,
+  ]);
 
   const computedTimeLimitSec = useMemo(() => {
     if (mode !== 'test' || timerOption === 'none' || effectiveCount === 0) {

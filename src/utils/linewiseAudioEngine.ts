@@ -513,7 +513,6 @@ export async function resolveLineWiseTtsBlob(params: {
           blockId: params.blockId,
         },
         {
-          signal: params.signal,
           timeoutMs: 32000,
         }
       );
@@ -751,6 +750,7 @@ export function playLineWisePhase(params: {
   const cleanupHtmlAudioIfOwned = () => {
     clearHtmlAudioStallTimer();
     if (ownedHtmlAudioToken && sharedAudioOwnerId === ownedHtmlAudioToken && sharedHtmlAudio) {
+      sharedAudioOwnerId += 1;
       isSharedAudioActivelyPlaying = false;
       sharedHtmlAudio.onended = null;
       sharedHtmlAudio.onerror = null;
@@ -1042,25 +1042,33 @@ export function playLineWisePhase(params: {
 
       if (!paused) {
         await el.play();
-        if (sharedAudioOwnerId === token) {
-          el.playbackRate = currentRate;
-          startedPlaying = true;
-          htmlAudioUnlocked = true;
-          // Android WebView stall watchdog: if <audio> silently hangs at 0.00s, switch to Web Audio API!
-          clearHtmlAudioStallTimer();
-          htmlAudioStallTimer = window.setTimeout(() => {
-            htmlAudioStallTimer = null;
-            if (
-              sharedAudioOwnerId === token &&
-              !stopped &&
-              !paused &&
-              !timeAdvanced &&
-              el.currentTime < 0.02
-            ) {
-              handoffToWebAudioOrSpeech();
+        if (stopped || paused || sharedAudioOwnerId !== token) {
+          if (sharedAudioOwnerId === token) {
+            try {
+              el.pause();
+            } catch {
+              // ignore
             }
-          }, 2500);
+          }
+          return false;
         }
+        el.playbackRate = currentRate;
+        startedPlaying = true;
+        htmlAudioUnlocked = true;
+        // Android WebView stall watchdog: if <audio> silently hangs at 0.00s, switch to Web Audio API!
+        clearHtmlAudioStallTimer();
+        htmlAudioStallTimer = window.setTimeout(() => {
+          htmlAudioStallTimer = null;
+          if (
+            sharedAudioOwnerId === token &&
+            !stopped &&
+            !paused &&
+            !timeAdvanced &&
+            el.currentTime < 0.02
+          ) {
+            handoffToWebAudioOrSpeech();
+          }
+        }, 2500);
       }
       return true;
     } catch {

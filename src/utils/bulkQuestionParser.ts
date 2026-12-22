@@ -518,7 +518,7 @@ function parsePlainTextBlock(
 
     // Check inline options e.g. "(A) Opt1 (B) Opt2 (C) Opt3 (D) Opt4" on a single line
     const inlineOptionMatches = [
-      ...line.matchAll(/(?:^|\s)(?:\(?([A-Da-d])[\).:-]|\(([1-4])\))\s*([^\n(]+?)(?=(?:\s+\(?[A-Da-d][\).:-]|\s+\([1-4]\)|$))/g),
+      ...line.matchAll(/(?:^|\s)(?:\(?([A-Da-d])[\).:-]|\(([1-4])\))\s*([^\n]+?)(?=(?:\s+\(?[A-Da-d][\).:-]|\s+\([1-4]\)|$))/g),
     ];
     if (inlineOptionMatches.length >= 2) {
       for (const m of inlineOptionMatches) {

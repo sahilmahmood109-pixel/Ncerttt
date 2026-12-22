@@ -742,10 +742,15 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
     }
   }, [filteredEntries, persisted.lastEntryId]);
 
+  const skipNextPageResetRef = useRef(false);
   useEffect(() => {
     setFocusIndex((prev) =>
       filteredEntries.length === 0 ? 0 : Math.min(prev, filteredEntries.length - 1)
     );
+    if (skipNextPageResetRef.current) {
+      skipNextPageResetRef.current = false;
+      return;
+    }
     setListPage(0);
   }, [filteredEntries.length, partFilter, subpartFilter, classFilter, statusFilter, searchQuery]);
 
@@ -896,6 +901,7 @@ export const BioVaultView: React.FC<BioVaultViewProps> = ({ onNotify }) => {
 
       let idx = filteredEntries.findIndex((entry) => entry.order === num);
       if (idx === -1) {
+        skipNextPageResetRef.current = true;
         setPartFilter('all');
         setSubpartFilter('all');
         setClassFilter('all');

@@ -594,7 +594,10 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
   // Debounced persistence of current study position so rapid Next/Prev taps never stall on localStorage or parent re-renders
   const pendingResumeFlushRef = useRef<(() => void) | null>(null);
   useEffect(() => {
-    if (config.mode !== 'study' || config.source === 'custom') return;
+    if (config.mode !== 'study' || config.source === 'custom') {
+      pendingResumeFlushRef.current = null;
+      return;
+    }
     if (statusFilter !== 'all' || !currentQuestion) return;
 
     const flushCursor = () => {
@@ -766,12 +769,12 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
     });
   };
 
-  // Compute live Study session stats
+  // Compute live Study session stats across the whole session (not just the active filter)
   const studyStats = useMemo(() => {
     let attempted = 0;
     let correct = 0;
     let incorrect = 0;
-    for (const q of filteredQuestions) {
+    for (const q of baseQuestions) {
       const ans = studyAnswers[q.id];
       if (ans !== undefined) {
         attempted++;
@@ -782,7 +785,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
     const score = correct * 4 - incorrect;
     const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
     return { attempted, correct, incorrect, score, accuracy };
-  }, [filteredQuestions, studyAnswers]);
+  }, [baseQuestions, studyAnswers]);
 
   const handleSaveStudySession = () => {
     if (studyStats.attempted === 0 || studySessionSaved) return;
@@ -792,7 +795,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
       chapterId: config.chapterId ?? config.source,
       chapterLabel: sessionTitle,
       mode: 'study',
-      totalQuestions: filteredQuestions.length,
+      totalQuestions: baseQuestions.length,
       attempted: studyStats.attempted,
       correct: studyStats.correct,
       incorrect: studyStats.incorrect,
@@ -919,8 +922,12 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
   // Keyboard shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+        return;
+      }
+      if (document.querySelector('[role="dialog"], [aria-modal="true"]')) return;
       if (config.mode === 'test' && (testSubmitted || calculatingScore)) return;
       if (!currentQuestion) return;
 
@@ -1085,6 +1092,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
             type="button"
             onClick={() => {
               setTestAnswers({});
+              setEliminatedByQ({});
               setTestSubmitted(false);
               setCalculatingScore(false);
               setAutoSubmitted(false);

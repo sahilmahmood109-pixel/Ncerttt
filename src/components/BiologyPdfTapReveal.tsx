@@ -110,10 +110,19 @@ async function loadAllCustomPdfsFromIdb(): Promise<CustomUploadedChapter[]> {
       const req = tx.objectStore(CUSTOM_PDF_IDB_STORE).getAll();
       req.onsuccess = () => {
         const rows = Array.isArray(req.result) ? (req.result as CustomUploadedChapter[]) : [];
+        db.close();
         resolve(rows.filter((r) => r && typeof r.id === 'string' && r.buffer instanceof ArrayBuffer && r.buffer.byteLength >= 5));
       };
-      req.onerror = () => resolve([]);
+      req.onerror = () => {
+        db.close();
+        resolve([]);
+      };
+      tx.onabort = () => {
+        db.close();
+        resolve([]);
+      };
     } catch {
+      db.close();
       resolve([]);
     }
   });
@@ -126,9 +135,20 @@ async function saveCustomPdfToIdb(entry: CustomUploadedChapter): Promise<void> {
     try {
       const tx = db.transaction(CUSTOM_PDF_IDB_STORE, 'readwrite');
       tx.objectStore(CUSTOM_PDF_IDB_STORE).put(entry);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => resolve();
+      tx.oncomplete = () => {
+        db.close();
+        resolve();
+      };
+      tx.onerror = () => {
+        db.close();
+        resolve();
+      };
+      tx.onabort = () => {
+        db.close();
+        resolve();
+      };
     } catch {
+      db.close();
       resolve();
     }
   });
@@ -141,9 +161,20 @@ async function deleteCustomPdfFromIdb(id: string): Promise<void> {
     try {
       const tx = db.transaction(CUSTOM_PDF_IDB_STORE, 'readwrite');
       tx.objectStore(CUSTOM_PDF_IDB_STORE).delete(id);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => resolve();
+      tx.oncomplete = () => {
+        db.close();
+        resolve();
+      };
+      tx.onerror = () => {
+        db.close();
+        resolve();
+      };
+      tx.onabort = () => {
+        db.close();
+        resolve();
+      };
     } catch {
+      db.close();
       resolve();
     }
   });
@@ -345,6 +376,9 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
     return () => window.clearTimeout(t);
   }, [statusBanner]);
 
+  const selectedChapterIdRef = useRef(selectedChapterId);
+  const pendingCloudSyncRef = useRef<{ uid: string; chapterId: string; data: PersistedChapterPdfMasks } | null>(null);
+
   // Persist chapterData locally + debounced cloud sync
   const updateChapterData = useCallback(
     (
@@ -367,9 +401,13 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
             window.clearTimeout(cloudSyncTimerRef.current);
           }
           const uid = authUserId;
+          pendingCloudSyncRef.current = { uid, chapterId: next.chapterId, data: next };
           cloudSyncTimerRef.current = window.setTimeout(() => {
             cloudSyncTimerRef.current = null;
-            void upsertUserPdfMasksInCloud(uid, next.chapterId, next);
+            const pending = pendingCloudSyncRef.current;
+            pendingCloudSyncRef.current = null;
+            if (!pending) return;
+            void upsertUserPdfMasksInCloud(pending.uid, pending.chapterId, pending.data);
           }, 1200);
         }
 
@@ -379,17 +417,32 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
     [authUserId],
   );
 
-  // Clean up pending cloud timer on unmount
+  // Flush pending cloud sync and cancel active AI masking on unmount
   useEffect(() => {
     return () => {
+      aiCancelRef.current = true;
       if (cloudSyncTimerRef.current) {
         window.clearTimeout(cloudSyncTimerRef.current);
+        cloudSyncTimerRef.current = null;
+      }
+      const pending = pendingCloudSyncRef.current;
+      pendingCloudSyncRef.current = null;
+      if (pending) {
+        void upsertUserPdfMasksInCloud(pending.uid, pending.chapterId, pending.data).catch(
+          () => undefined,
+        );
       }
     };
   }, []);
 
   // Load local + Firestore masks when switching chapter or user signs in
   useEffect(() => {
+    if (selectedChapterIdRef.current !== selectedChapterId) {
+      aiCancelRef.current = true;
+      selectedChapterIdRef.current = selectedChapterId;
+      setAiLoadingPage(false);
+      setAiBatchProgress(null);
+    }
     const local = loadLocalChapterPdfMasks(selectedChapterId);
     setChapterData(local);
     setUndoStack([]);
@@ -659,11 +712,20 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
   const pageMaskCountMap = useMemo(() => {
     const map: Record<number, number> = {};
     const dismissed = new Set(chapterData.dismissedSeedIds);
+    const dismissedBase = new Set(
+      chapterData.dismissedSeedIds.map((id) => id.replace(/_l\d+$/, '')),
+    );
     const aiReplaced = new Set(chapterData.aiReplacedPages ?? []);
 
     if (activeBuiltInChapter) {
       for (const seed of activeBuiltInChapter.curatedSeeds) {
-        if (aiReplaced.has(seed.page) || dismissed.has(seed.id)) continue;
+        if (
+          aiReplaced.has(seed.page) ||
+          dismissed.has(seed.id) ||
+          dismissedBase.has(seed.id)
+        ) {
+          continue;
+        }
         map[seed.page] = (map[seed.page] ?? 0) + 1;
       }
     }
@@ -782,6 +844,11 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
 
   const handleUndo = useCallback(() => {
     if (undoStack.length === 0) return;
+    if (cloudSyncTimerRef.current) {
+      window.clearTimeout(cloudSyncTimerRef.current);
+      cloudSyncTimerRef.current = null;
+    }
+    pendingCloudSyncRef.current = null;
     const prevSnapshot = undoStack[undoStack.length - 1];
     setUndoStack((u) => u.slice(0, -1));
     setRedoStack((r) => [...r, chapterData]);
@@ -794,6 +861,11 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
 
   const handleRedo = useCallback(() => {
     if (redoStack.length === 0) return;
+    if (cloudSyncTimerRef.current) {
+      window.clearTimeout(cloudSyncTimerRef.current);
+      cloudSyncTimerRef.current = null;
+    }
+    pendingCloudSyncRef.current = null;
     const nextSnapshot = redoStack[redoStack.length - 1];
     setRedoStack((r) => r.slice(0, -1));
     setUndoStack((u) => [...u, chapterData]);
@@ -998,7 +1070,11 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
       pageNum: number,
       intensity: AiMaskIntensity,
     ): Promise<{ added: number; visionUsed?: boolean; error?: string }> => {
+      const targetChapterId = selectedChapterIdRef.current;
       const extracted = await ensurePageText(pageNum);
+      if (selectedChapterIdRef.current !== targetChapterId) {
+        return { added: 0 };
+      }
       const plainText = (extracted?.plainText ?? '').trim();
       const hasDigitalText = Boolean(extracted && plainText.length >= 25 && extracted.words.length >= 5);
 
@@ -1156,6 +1232,10 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
         visionUsed = true;
       }
 
+      if (selectedChapterIdRef.current !== targetChapterId) {
+        return { added: 0, visionUsed, error: undefined };
+      }
+
       updateChapterData((prev) => ({
         ...prev,
         aiMasks: [
@@ -1181,10 +1261,12 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
 
   const handleAiMaskCurrentPage = async () => {
     if (aiLoadingPage || aiBatchProgress) return;
+    const targetChapterId = selectedChapterIdRef.current;
     setAiError(null);
     setAiLoadingPage(true);
     try {
       const res = await runAiMaskForPage(currentPage, aiIntensity);
+      if (selectedChapterIdRef.current !== targetChapterId) return;
       if (res.error) {
         setAiError(res.error);
       } else {
@@ -1195,14 +1277,18 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
         );
       }
     } catch (err) {
+      if (selectedChapterIdRef.current !== targetChapterId) return;
       setAiError(err instanceof Error ? err.message : 'AI Auto-Mask request failed.');
     } finally {
-      setAiLoadingPage(false);
+      if (selectedChapterIdRef.current === targetChapterId) {
+        setAiLoadingPage(false);
+      }
     }
   };
 
   const handleAiMaskWholeChapter = async () => {
     if (aiLoadingPage || aiBatchProgress || !pdfDoc) return;
+    const targetChapterId = selectedChapterIdRef.current;
     setAiError(null);
     aiCancelRef.current = false;
     let totalAdded = 0;
@@ -1214,9 +1300,10 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
 
     try {
       for (let p = 1; p <= total; p++) {
-        if (aiCancelRef.current) break;
+        if (aiCancelRef.current || selectedChapterIdRef.current !== targetChapterId) break;
         setAiBatchProgress({ current: p, total });
         const res = await runAiMaskForPage(p, aiIntensity);
+        if (aiCancelRef.current || selectedChapterIdRef.current !== targetChapterId) break;
         if (res.error) {
           lastErrorMsg = res.error;
           // Stop early only on hard server/auth/quota failures, NOT on blank/cover pages
@@ -1236,7 +1323,7 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
           maskedPages += 1;
         }
       }
-      if (!aiCancelRef.current) {
+      if (!aiCancelRef.current && selectedChapterIdRef.current === targetChapterId) {
         if (totalAdded > 0) {
           setStatusBanner(
             `AI Auto-Mask complete! Masked ${totalAdded} high-yield points across ${maskedPages}/${total} pages.`,
@@ -1248,9 +1335,12 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
         }
       }
     } catch (err) {
+      if (selectedChapterIdRef.current !== targetChapterId) return;
       setAiError(err instanceof Error ? err.message : 'AI Chapter masking interrupted.');
     } finally {
-      setAiBatchProgress(null);
+      if (selectedChapterIdRef.current === targetChapterId) {
+        setAiBatchProgress(null);
+      }
     }
   };
 

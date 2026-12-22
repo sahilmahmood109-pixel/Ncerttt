@@ -360,7 +360,8 @@ export function measureAndCleanMp3Buffer(raw: Buffer): {
     const frameLen =
       Math.floor(((samplesPerFrame / 8) * bitrate) / sampleRate) + padding;
     if (frameLen < 24 || offset + frameLen > end) {
-      break;
+      offset += 1;
+      continue;
     }
 
     const frameSlice = raw.subarray(offset, offset + frameLen);

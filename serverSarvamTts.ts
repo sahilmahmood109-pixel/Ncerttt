@@ -424,13 +424,12 @@ async function resolveAndSynthesizeFirstSegment(
         );
       }
 
-      // If API wants `inputs` array instead of `text`, toggle immediately and retry this same speaker
+      // If API wants `inputs` array instead of `text`, probe with inputs array for this candidate
       if (
         !useInputsArray &&
         attempt.status === 422 &&
         lastErrorText.toLowerCase().includes('inputs')
       ) {
-        useInputsArray = true;
         const retryInputs = await callSarvamTtsOnce(apiKey, text, {
           model: 'bulbul:v4-flash',
           speaker: candidateSpeaker,
@@ -440,6 +439,7 @@ async function resolveAndSynthesizeFirstSegment(
           useStreamEndpoint: useStream,
         });
         if (retryInputs.ok && retryInputs.audioBuffer && retryInputs.audioBuffer.length >= 144) {
+          useInputsArray = true;
           const resolved: ResolvedSarvamSpeaker = {
             model: 'bulbul:v4-flash',
             speaker: candidateSpeaker,
@@ -449,7 +449,18 @@ async function resolveAndSynthesizeFirstSegment(
           resolvedSpeakerCache.set(cacheKey, resolved);
           return { resolved, audioBuffer: retryInputs.audioBuffer };
         }
+        lastStatus = retryInputs.status;
         lastErrorText = retryInputs.errorText || lastErrorText;
+        if (retryInputs.status === 401 || retryInputs.status === 403) {
+          throw new Error(
+            `Sarvam AI authentication failed (${retryInputs.status}). Please verify your SARVAM_API_KEY in Settings > Secrets.`,
+          );
+        }
+        if (retryInputs.status === 429) {
+          throw new Error(
+            `Sarvam AI rate limit / credit quota reached (429): ${lastErrorText.slice(0, 220)}`,
+          );
+        }
       }
 
       // Auto-discover exact valid speaker from Sarvam's validation error message!
@@ -509,6 +520,7 @@ async function synthesizeSegmentWithResolvedSarvam(
 ): Promise<Buffer> {
   let lastErr: unknown = null;
   for (let attempt = 1; attempt <= 3; attempt++) {
+    let fatalErr: Error | null = null;
     try {
       const res = await callSarvamTtsOnce(apiKey, text, {
         model: resolved.model,
@@ -521,12 +533,14 @@ async function synthesizeSegmentWithResolvedSarvam(
         return res.audioBuffer;
       }
       if (res.status === 401 || res.status === 403 || res.status === 429) {
-        throw new Error(`Sarvam AI (${res.status}): ${(res.errorText || '').slice(0, 200)}`);
+        fatalErr = new Error(`Sarvam AI (${res.status}): ${(res.errorText || '').slice(0, 200)}`);
+      } else {
+        lastErr = new Error(`Sarvam segment HTTP ${res.status}: ${(res.errorText || '').slice(0, 180)}`);
       }
-      lastErr = new Error(`Sarvam segment HTTP ${res.status}: ${(res.errorText || '').slice(0, 180)}`);
     } catch (err) {
       lastErr = err;
     }
+    if (fatalErr) throw fatalErr;
     if (attempt < 3) {
       await new Promise((r) => setTimeout(r, 300 * attempt));
     }
@@ -598,8 +612,18 @@ export async function synthesizeSyncedSarvamSegments(
 
   if (firstWavCheck.isWav) {
     const pcmChunks: Buffer[] = [];
-    for (const buf of rawBuffers) {
-      const info = parseWavBufferInfo(buf);
+    for (let idx = 0; idx < rawBuffers.length; idx++) {
+      const info = parseWavBufferInfo(rawBuffers[idx]);
+      if (!info.isWav) {
+        throw new Error(`Sarvam AI returned mixed WAV/non-WAV audio at segment ${idx + 1}.`);
+      }
+      if (
+        info.sampleRate !== firstWavCheck.sampleRate ||
+        info.numChannels !== firstWavCheck.numChannels ||
+        info.bitsPerSample !== firstWavCheck.bitsPerSample
+      ) {
+        throw new Error(`Sarvam AI returned mismatched WAV parameters at segment ${idx + 1}.`);
+      }
       pcmChunks.push(info.pcmData);
       segmentDurationsMs.push(info.durationMs);
     }
@@ -613,7 +637,11 @@ export async function synthesizeSyncedSarvamSegments(
   } else {
     // Pure MP3 frame walking & cleaning -> exact 0.00ms frame durations + seamless playback!
     const mp3Chunks: Buffer[] = [];
-    for (const buf of rawBuffers) {
+    for (let idx = 0; idx < rawBuffers.length; idx++) {
+      const buf = rawBuffers[idx];
+      if (parseWavBufferInfo(buf).isWav) {
+        throw new Error(`Sarvam AI returned mixed MP3/WAV audio at segment ${idx + 1}.`);
+      }
       const measured = measureAndCleanMp3Buffer(buf);
       mp3Chunks.push(measured.framesBuffer);
       segmentDurationsMs.push(measured.durationMs);

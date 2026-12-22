@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -72,9 +73,18 @@ function ensureAudioDir(dirPath: string): void {
 }
 
 function atomicWriteFile(filePath: string, data: Buffer | string): void {
-  const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
-  fs.writeFileSync(tmpPath, data);
-  fs.renameSync(tmpPath, filePath);
+  const tmpPath = `${filePath}.${process.pid}.${crypto.randomUUID()}.tmp`;
+  try {
+    fs.writeFileSync(tmpPath, data);
+    fs.renameSync(tmpPath, filePath);
+  } catch (err) {
+    try {
+      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+    } catch {
+      // ignore temp cleanup errors
+    }
+    throw err;
+  }
 }
 
 /**
@@ -152,6 +162,7 @@ function withManifestLock<T>(fn: () => T | Promise<T>): Promise<T> {
 function scanAudioDirIntoMap(
   dirPath: string,
   target: Record<string, StaticBioAudioManifestEntry>,
+  options?: { onlyMissing?: boolean },
 ): boolean {
   let changed = false;
   if (!fs.existsSync(dirPath)) return false;
@@ -178,6 +189,8 @@ function scanAudioDirIntoMap(
         typeof parsed.audioId === 'string' && SAFE_ID_REGEX.test(parsed.audioId)
           ? parsed.audioId
           : baseId;
+
+      if (options?.onlyMissing && target[audioId]) continue;
 
       const mp3Exists = fs.existsSync(assertSafeChildPath(dirPath, `${audioId}.mp3`));
       const wavExists = fs.existsSync(assertSafeChildPath(dirPath, `${audioId}.wav`));
@@ -259,7 +272,8 @@ export function readStaticBioAudioManifest(): StaticBioAudioManifestFile {
     }
   }
 
-  // Self-heal: prune entries whose audio files no longer exist and index any on-disk page files missing from manifest.json
+  // Self-heal in memory: prune entries whose audio files no longer exist and index any missing on-disk page files.
+  // PUBLIC always takes precedence over DIST so regenerated pages are never shadowed or rewritten on read.
   let dirty = false;
   for (const [audioId, entry] of Object.entries(baseManifest.items)) {
     const ext = entry.mimeType?.toLowerCase().includes('wav') ? 'wav' : 'mp3';
@@ -271,22 +285,15 @@ export function readStaticBioAudioManifest(): StaticBioAudioManifestFile {
     }
   }
 
-  if (scanAudioDirIntoMap(DIST_BIO_AUDIO_DIR, baseManifest.items)) {
+  if (scanAudioDirIntoMap(PUBLIC_BIO_AUDIO_DIR, baseManifest.items)) {
     dirty = true;
   }
-  if (scanAudioDirIntoMap(PUBLIC_BIO_AUDIO_DIR, baseManifest.items)) {
+  if (scanAudioDirIntoMap(DIST_BIO_AUDIO_DIR, baseManifest.items, { onlyMissing: true })) {
     dirty = true;
   }
 
   if (dirty) {
     baseManifest.updatedAtIso = new Date().toISOString();
-    try {
-      ensureAudioDir(PUBLIC_BIO_AUDIO_DIR);
-      const manifestPath = assertSafeChildPath(PUBLIC_BIO_AUDIO_DIR, MANIFEST_FILENAME);
-      atomicWriteFile(manifestPath, JSON.stringify(baseManifest, null, 2));
-    } catch {
-      // read-only filesystem in prod container is fine — return reconciled manifest in memory
-    }
   }
 
   return baseManifest;
@@ -426,12 +433,14 @@ export async function deleteStaticBioPageAudio(rawAudioId: string): Promise<bool
 
   return withManifestLock(() => {
     ensureAudioDir(PUBLIC_BIO_AUDIO_DIR);
-    for (const filename of [`${audioId}.mp3`, `${audioId}.wav`, `${audioId}.json`]) {
-      const target = assertSafeChildPath(PUBLIC_BIO_AUDIO_DIR, filename);
-      try {
-        if (fs.existsSync(target)) fs.unlinkSync(target);
-      } catch {
-        // ignore missing files
+    for (const dir of [PUBLIC_BIO_AUDIO_DIR, DIST_BIO_AUDIO_DIR]) {
+      for (const filename of [`${audioId}.mp3`, `${audioId}.wav`, `${audioId}.json`]) {
+        try {
+          const target = assertSafeChildPath(dir, filename);
+          if (fs.existsSync(target)) fs.unlinkSync(target);
+        } catch {
+          // ignore missing files or read-only dist directory
+        }
       }
     }
 

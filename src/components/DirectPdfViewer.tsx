@@ -136,7 +136,7 @@ const PdfPageCanvas: React.FC<PdfPageCanvasProps> = React.memo(
         ref={containerRef}
         className="w-full flex flex-col items-center justify-center"
       >
-        <div className="relative rounded-lg overflow-hidden shadow-md border border-zinc-200 dark:border-zinc-800 bg-white max-w-full overflow-x-auto min-w-[260px] min-h-[340px] flex items-center justify-center">
+        <div className="relative rounded-lg shadow-md border border-zinc-200 dark:border-zinc-800 bg-white max-w-full overflow-x-auto min-w-[260px] min-h-[340px]">
           {!shouldRender ? (
             <div className="py-24 px-8 text-xs font-mono text-zinc-400">
               Page {pageNumber}

@@ -336,6 +336,10 @@ export default function App() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const noteTimersRef = useRef<Record<string, number>>({});
   const whiteboardTimersRef = useRef<Record<string, number>>({});
+  const pendingNoteWritesRef = useRef<Record<string, { uid: string; note: string }>>({});
+  const pendingWhiteboardWritesRef = useRef<
+    Record<string, { uid: string; whiteboard: QuestionWhiteboard | null }>
+  >({});
   const [resumeCursorVersion, setResumeCursorVersion] = useState(0);
 
   const syncBridgeRef = useRef<{
@@ -468,14 +472,53 @@ export default function App() {
     return () => window.removeEventListener('keydown', onGlobalKeyDown);
   }, []);
 
-  // Clear pending debounced note timers & flush cloud buffers on page hide/unmount
+  const clearPendingEditorTimers = useCallback((opts?: { flush?: boolean }) => {
+    const flush = opts?.flush ?? false;
+    const noteEntries = Object.entries(pendingNoteWritesRef.current);
+    const wbEntries = Object.entries(pendingWhiteboardWritesRef.current);
+
+    for (const timer of Object.values(noteTimersRef.current)) {
+      window.clearTimeout(timer);
+    }
+    noteTimersRef.current = {};
+    pendingNoteWritesRef.current = {};
+
+    for (const timer of Object.values(whiteboardTimersRef.current)) {
+      window.clearTimeout(timer);
+    }
+    whiteboardTimersRef.current = {};
+    pendingWhiteboardWritesRef.current = {};
+
+    if (!flush) return;
+
+    for (const [questionId, entry] of noteEntries) {
+      const hasMistake = Boolean(progressRef.current.mistakes[questionId]);
+      void upsertNoteInCloud(entry.uid, questionId, entry.note, hasMistake).catch(() => undefined);
+    }
+    for (const [questionId, entry] of wbEntries) {
+      void upsertWhiteboardInCloud(entry.uid, questionId, entry.whiteboard).catch(() => undefined);
+    }
+  }, [progressRef]);
+
+  const prevAuthUidRef = useRef<string | null>(null);
+  useEffect(() => {
+    const nextUid = authUser?.uid ?? null;
+    if (prevAuthUidRef.current && prevAuthUidRef.current !== nextUid) {
+      clearPendingEditorTimers({ flush: true });
+    }
+    prevAuthUidRef.current = nextUid;
+  }, [authUser, clearPendingEditorTimers]);
+
+  // Flush pending debounced note/whiteboard writes & cloud buffers on page hide/unmount
   useEffect(() => {
     const onVisibilityOrHide = () => {
       if (document.visibilityState === 'hidden') {
+        clearPendingEditorTimers({ flush: true });
         void flushPendingCloudBuffers();
       }
     };
     const onPageHide = () => {
+      clearPendingEditorTimers({ flush: true });
       void flushPendingCloudBuffers();
     };
     document.addEventListener('visibilitychange', onVisibilityOrHide);
@@ -484,15 +527,10 @@ export default function App() {
     return () => {
       document.removeEventListener('visibilitychange', onVisibilityOrHide);
       window.removeEventListener('pagehide', onPageHide);
-      for (const timer of Object.values(noteTimersRef.current)) {
-        window.clearTimeout(timer);
-      }
-      for (const timer of Object.values(whiteboardTimersRef.current)) {
-        window.clearTimeout(timer);
-      }
+      clearPendingEditorTimers({ flush: true });
       void flushPendingCloudBuffers();
     };
-  }, []);
+  }, [clearPendingEditorTimers]);
 
   // Preload full 16,000+ question bank smoothly after Dashboard first paint so reloads stay instant
   useEffect(() => {
@@ -755,8 +793,9 @@ export default function App() {
       setVaultMenuOpen(false);
       if (activeView !== view) {
         triggerHaptic(10);
+        const hadGuard = clearAllBackLayersSync();
         startTransition(() => {
-          navigate(VIEW_PATHS[view]);
+          navigate(VIEW_PATHS[view], hadGuard ? { replace: true } : undefined);
         });
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -1587,18 +1626,25 @@ export default function App() {
       setProgress(nextProgress);
 
       if (authUser) {
+        const targetUid = authUser.uid;
         if (noteTimersRef.current[questionId]) {
           window.clearTimeout(noteTimersRef.current[questionId]);
         }
+        pendingNoteWritesRef.current[questionId] = { uid: targetUid, note: clipped };
         noteTimersRef.current[questionId] = window.setTimeout(() => {
           delete noteTimersRef.current[questionId];
-          void runCloudWrite((user) =>
-            upsertNoteInCloud(user.uid, questionId, clipped, hasMistake)
-          );
+          const pending = pendingNoteWritesRef.current[questionId];
+          delete pendingNoteWritesRef.current[questionId];
+          if (!pending) return;
+          const latestHasMistake = Boolean(progressRef.current.mistakes[questionId]);
+          void runCloudWrite((user) => {
+            if (user.uid !== pending.uid) return Promise.resolve();
+            return upsertNoteInCloud(user.uid, questionId, pending.note, latestHasMistake);
+          });
         }, 1200);
       }
     },
-    [authUser, runCloudWrite]
+    [authUser, progressRef, runCloudWrite]
   );
 
   const handleUpdateWhiteboard = useCallback(
@@ -1620,19 +1666,28 @@ export default function App() {
       setProgress(nextProgress);
 
       if (authUser) {
+        const targetUid = authUser.uid;
         if (whiteboardTimersRef.current[questionId]) {
           window.clearTimeout(whiteboardTimersRef.current[questionId]);
         }
         const payloadToSync = whiteboard && hasContent ? whiteboard : null;
+        pendingWhiteboardWritesRef.current[questionId] = {
+          uid: targetUid,
+          whiteboard: payloadToSync,
+        };
         whiteboardTimersRef.current[questionId] = window.setTimeout(() => {
           delete whiteboardTimersRef.current[questionId];
-          void runCloudWrite((user) =>
-            upsertWhiteboardInCloud(user.uid, questionId, payloadToSync)
-          );
+          const pending = pendingWhiteboardWritesRef.current[questionId];
+          delete pendingWhiteboardWritesRef.current[questionId];
+          if (!pending) return;
+          void runCloudWrite((user) => {
+            if (user.uid !== pending.uid) return Promise.resolve();
+            return upsertWhiteboardInCloud(user.uid, questionId, pending.whiteboard);
+          });
         }, 700);
       }
     },
-    [authUser, runCloudWrite]
+    [authUser, progressRef, runCloudWrite]
   );
 
   const handleSaveSession = useCallback(
@@ -1780,7 +1835,7 @@ export default function App() {
     a.href = url;
     a.download = `know-your-ncert-backup-${getTodayKey()}.json`;
     a.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 10000);
     setToastMessage('Progress backup exported.');
   };
 
@@ -1853,6 +1908,7 @@ export default function App() {
   };
 
   const handleConfirmReset = () => {
+    clearPendingEditorTimers({ flush: false });
     progressRef.current = EMPTY_PROGRESS;
     setProgress(EMPTY_PROGRESS);
     clearResumeCursors(resumeScopeKey);

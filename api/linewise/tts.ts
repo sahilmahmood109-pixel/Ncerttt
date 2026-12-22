@@ -124,14 +124,54 @@ function computeTextHash(text: string): string {
   return (hash >>> 0).toString(36);
 }
 
+function isTrustedApiOrigin(
+  originHeader: string | undefined,
+  reqHeaders: Record<string, string | string[] | undefined> | undefined
+): boolean {
+  if (!originHeader || originHeader === 'null') return false;
+  const configuredAppUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
+  if (configuredAppUrl && originHeader === configuredAppUrl) return true;
+  const extraOrigins = (process.env.CORS_ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+  if (extraOrigins.includes(originHeader)) return true;
+  try {
+    const u = new URL(originHeader);
+    if (u.protocol === 'capacitor:' && u.hostname === 'localhost') return true;
+    if (u.protocol === 'https:' && u.hostname === 'localhost' && u.port === '') return true;
+    if (process.env.NODE_ENV !== 'production' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1')) {
+      return true;
+    }
+    if (
+      u.protocol === 'https:' &&
+      (u.hostname === 'valued-goods-qsmzh.web.app' ||
+        u.hostname === 'valued-goods-qsmzh.firebaseapp.com')
+    ) {
+      return true;
+    }
+    const rawHost = Array.isArray(reqHeaders?.host) ? reqHeaders?.host[0] : reqHeaders?.host;
+    if (rawHost && u.host === rawHost) return true;
+    const vercelHosts = [
+      process.env.VERCEL_URL,
+      process.env.VERCEL_BRANCH_URL,
+      process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    ].filter((h): h is string => Boolean(h));
+    if (u.protocol === 'https:' && vercelHosts.includes(u.hostname)) return true;
+  } catch {
+    return false;
+  }
+  return false;
+}
+
 function setCorsHeaders(req: VercelLikeRequest, res: VercelLikeResponse): void {
   const originHeader = Array.isArray(req.headers?.origin)
     ? req.headers?.origin[0]
     : req.headers?.origin;
-  if (originHeader && originHeader !== 'null') {
+  if (isTrustedApiOrigin(originHeader, req.headers) && originHeader) {
     res.setHeader('Access-Control-Allow-Origin', originHeader);
     res.setHeader('Access-Control-Allow-Credentials', 'true');
-  } else {
+  } else if (!originHeader) {
     res.setHeader('Access-Control-Allow-Origin', '*');
   }
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -292,7 +332,7 @@ async function callSarvamTtsOnce(
       };
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 22000);
+  const timer = setTimeout(() => controller.abort(), 7000);
   try {
     const res = await fetch(url, {
       method: 'POST',
@@ -386,12 +426,15 @@ async function synthesizeSarvamClip(params: {
         })
       : [...preset.v4Candidates];
 
+  const sarvamDeadlineMs = Date.now() + 21_000;
   for (let i = 0; i < queue.length; i++) {
+    if (Date.now() >= sarvamDeadlineMs) break;
     const candidateSpeaker = queue[i];
     if (triedSpeakers.has(candidateSpeaker)) continue;
     triedSpeakers.add(candidateSpeaker);
 
     for (const useStream of [true, false]) {
+      if (Date.now() >= sarvamDeadlineMs) break;
       const attempt = await callSarvamTtsOnce(params.apiKey, cleaned, {
         model: 'bulbul:v4-flash',
         speaker: candidateSpeaker,
@@ -428,9 +471,9 @@ async function synthesizeSarvamClip(params: {
       if (
         !useInputsArray &&
         attempt.status === 422 &&
-        lastErrorText.toLowerCase().includes('inputs')
+        lastErrorText.toLowerCase().includes('inputs') &&
+        Date.now() < sarvamDeadlineMs
       ) {
-        useInputsArray = true;
         const retryInputs = await callSarvamTtsOnce(params.apiKey, cleaned, {
           model: 'bulbul:v4-flash',
           speaker: candidateSpeaker,
@@ -440,6 +483,7 @@ async function synthesizeSarvamClip(params: {
           useStreamEndpoint: useStream,
         });
         if (retryInputs.ok && retryInputs.audioBuffer && retryInputs.audioBuffer.length >= 128) {
+          useInputsArray = true;
           resolvedSpeakerCache.set(cacheKey, {
             model: 'bulbul:v4-flash',
             speaker: candidateSpeaker,
@@ -455,7 +499,11 @@ async function synthesizeSarvamClip(params: {
             displayVoice: preset.displayName,
           };
         }
+        lastStatus = retryInputs.status;
         lastErrorText = retryInputs.errorText || lastErrorText;
+        if (retryInputs.status === 401 || retryInputs.status === 403 || retryInputs.status === 429) {
+          throw new Error(`Sarvam AI (${retryInputs.status}): ${lastErrorText.slice(0, 200)}`);
+        }
       }
 
       if ((attempt.status === 400 || attempt.status === 422) && lastErrorText) {
@@ -473,6 +521,7 @@ async function synthesizeSarvamClip(params: {
 
   for (const useInputs of [false, true]) {
     for (const useStream of [true, false]) {
+      if (Date.now() >= sarvamDeadlineMs) break;
       const v3Attempt = await callSarvamTtsOnce(params.apiKey, cleaned, {
         model: 'bulbul:v3',
         speaker: preset.v3FallbackSpeaker,

@@ -467,7 +467,12 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
   const totalPages = Math.max(1, Math.ceil(filteredCards.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
 
+  const skipNextPageResetRef = useRef(false);
   useEffect(() => {
+    if (skipNextPageResetRef.current) {
+      skipNextPageResetRef.current = false;
+      return;
+    }
     setPage(1);
     setFocusIndex(0);
   }, [selectedTopic, statusFilter, searchQuery]);
@@ -507,6 +512,9 @@ export const TapToRevealView: React.FC<TapToRevealViewProps> = ({
     e.preventDefault();
     const num = Number(jumpInput.replace(/[^\d]/g, ''));
     if (!num || num < 1 || num > TOTAL_TAP_REVEAL_ITEMS) return;
+    if (selectedTopic !== 'all' || statusFilter !== 'all' || searchQuery !== '') {
+      skipNextPageResetRef.current = true;
+    }
     setSelectedTopic('all');
     setStatusFilter('all');
     setSearchQuery('');

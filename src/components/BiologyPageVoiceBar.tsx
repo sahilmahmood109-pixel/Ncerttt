@@ -217,6 +217,17 @@ export const BiologyPageVoiceBar: React.FC<BiologyPageVoiceBarProps> = ({
     }
   }, [lineHighlightEnabled]);
 
+  // Track active chapter so switching chapters immediately cancels any in-flight batch generation
+  const activeChapterIdRef = useRef(chapterId);
+  useEffect(() => {
+    if (activeChapterIdRef.current !== chapterId) {
+      batchCancelRef.current = true;
+      activeChapterIdRef.current = chapterId;
+      setBatchGenerateState(null);
+      setAdminActionStage(null);
+    }
+  }, [chapterId]);
+
   // Reset player cleanly when chapter or page changes
   useEffect(() => {
     if (abortRef.current) {
@@ -454,13 +465,16 @@ export const BiologyPageVoiceBar: React.FC<BiologyPageVoiceBarProps> = ({
       if (detail.durationSec > 0) setDuration(detail.durationSec);
       setAudioUrl(streamUrl);
     } catch (err) {
+      if (activePageKeyRef.current !== targetKey) return;
       setErrorMsg(
         err instanceof Error
           ? err.message
           : 'Could not load saved audio for this page. Please try again.',
       );
     } finally {
-      setIsLoadingMeta(false);
+      if (activePageKeyRef.current === targetKey) {
+        setIsLoadingMeta(false);
+      }
     }
   }, [
     savedEntry,
@@ -605,6 +619,7 @@ export const BiologyPageVoiceBar: React.FC<BiologyPageVoiceBarProps> = ({
         );
       } catch (err) {
         if ((err as Error)?.name === 'AbortError') return;
+        if (activePageKeyRef.current !== targetKey) return;
         setErrorMsg(
           err instanceof Error ? err.message : 'Could not generate Page audio right now.',
         );
@@ -612,7 +627,9 @@ export const BiologyPageVoiceBar: React.FC<BiologyPageVoiceBarProps> = ({
         if (abortRef.current === controller) {
           abortRef.current = null;
         }
-        setAdminActionStage(null);
+        if (activePageKeyRef.current === targetKey) {
+          setAdminActionStage(null);
+        }
       }
     },
     [
@@ -630,6 +647,7 @@ export const BiologyPageVoiceBar: React.FC<BiologyPageVoiceBarProps> = ({
    */
   const handleAdminGenerateRemainingPages = useCallback(async () => {
     if (!isVerifiedAdmin || adminActionStage || batchGenerateState) return;
+    const targetChapterId = chapterId;
     const remainingPages: number[] = [];
     for (let p = 1; p <= numPages; p++) {
       if (!savedPagesForChapter.has(p)) {
@@ -651,7 +669,7 @@ export const BiologyPageVoiceBar: React.FC<BiologyPageVoiceBarProps> = ({
     setBatchGenerateState({ current: 0, total: remainingPages.length, savedCount: 0 });
     try {
       for (let i = 0; i < remainingPages.length; i++) {
-        if (batchCancelRef.current) break;
+        if (batchCancelRef.current || activeChapterIdRef.current !== targetChapterId) break;
         const pageNum = remainingPages[i];
         setBatchGenerateState({
           current: i + 1,
@@ -661,11 +679,13 @@ export const BiologyPageVoiceBar: React.FC<BiologyPageVoiceBarProps> = ({
         setAdminActionStage('generating');
         try {
           await generateAndSaveStaticPageForAdmin(pageNum, false);
+          if (activeChapterIdRef.current !== targetChapterId) break;
           savedCount += 1;
           if (i + 1 < remainingPages.length && !batchCancelRef.current) {
             await new Promise((r) => window.setTimeout(r, 350));
           }
         } catch (pageErr) {
+          if (activeChapterIdRef.current !== targetChapterId) break;
           const typedErr = pageErr as Error & { status?: number; quotaExhausted?: boolean };
           const msg = typedErr instanceof Error ? typedErr.message : '';
           lastPageError = msg;
@@ -687,25 +707,30 @@ export const BiologyPageVoiceBar: React.FC<BiologyPageVoiceBarProps> = ({
           }
         }
       }
-      if (savedCount > 0) {
-        const skipSuffix =
-          failedPages.length > 0
-            ? ` · Skipped page${failedPages.length === 1 ? '' : 's'} ${failedPages.join(', ')}`
-            : '';
-        setNoticeMsg(
-          `Saved ${savedCount} page${savedCount === 1 ? '' : 's'} into app audio bundle (0 Firestore writes)${skipSuffix}.`,
-        );
-      } else if (failedPages.length > 0 && lastPageError) {
-        setErrorMsg(`Could not generate page ${failedPages[0]}: ${lastPageError}`);
+      if (activeChapterIdRef.current === targetChapterId) {
+        if (savedCount > 0) {
+          const skipSuffix =
+            failedPages.length > 0
+              ? ` · Skipped page${failedPages.length === 1 ? '' : 's'} ${failedPages.join(', ')}`
+              : '';
+          setNoticeMsg(
+            `Saved ${savedCount} page${savedCount === 1 ? '' : 's'} into app audio bundle (0 Firestore writes)${skipSuffix}.`,
+          );
+        } else if (failedPages.length > 0 && lastPageError) {
+          setErrorMsg(`Could not generate page ${failedPages[0]}: ${lastPageError}`);
+        }
       }
     } finally {
-      setAdminActionStage(null);
-      setBatchGenerateState(null);
+      if (activeChapterIdRef.current === targetChapterId) {
+        setAdminActionStage(null);
+        setBatchGenerateState(null);
+      }
     }
   }, [
     isVerifiedAdmin,
     adminActionStage,
     batchGenerateState,
+    chapterId,
     numPages,
     savedPagesForChapter,
     generateAndSaveStaticPageForAdmin,

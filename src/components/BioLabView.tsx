@@ -872,11 +872,16 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ onNotify }) => {
     }
   }, [filteredVisuals, persisted.lastVisualId]);
 
+  const skipNextPageResetRef = useRef(false);
   useEffect(() => {
     setFocusIndex((prev) => {
       if (filteredVisuals.length === 0) return 0;
       return Math.min(prev, filteredVisuals.length - 1);
     });
+    if (skipNextPageResetRef.current) {
+      skipNextPageResetRef.current = false;
+      return;
+    }
     setListPage(0);
   }, [filteredVisuals.length, classFilter, kindFilter, chapterFilter, statusFilter, searchQuery]);
 
@@ -1018,6 +1023,7 @@ export const BioLabView: React.FC<BioLabViewProps> = ({ onNotify }) => {
 
       let targetIdx = filteredVisuals.findIndex((v) => v.order === num);
       if (targetIdx === -1) {
+        skipNextPageResetRef.current = true;
         setClassFilter('all');
         setKindFilter('all');
         setChapterFilter('all');

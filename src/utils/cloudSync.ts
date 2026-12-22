@@ -216,18 +216,45 @@ async function flushDailyBufferKey(key: string): Promise<void> {
   if (delta.attempted === 0 && delta.correct === 0 && delta.incorrect === 0 && delta.scoreDelta === 0) {
     return;
   }
+  if (isFirestoreWriteQuotaExhausted()) {
+    return;
+  }
 
   activeBufferFlushCount++;
   try {
     await ensureProfileReady(buf.user);
     await incrementDailyActivityInCloud(buf.user.uid, buf.dateKey, delta);
   } catch (err) {
+    if (!isQuotaExceededError(err) && !isFirestoreWriteQuotaExhausted()) {
+      const newer = pendingDailyDeltas.get(key);
+      if (newer) {
+        newer.attempted += delta.attempted;
+        newer.correct += delta.correct;
+        newer.incorrect += delta.incorrect;
+        newer.scoreDelta += delta.scoreDelta;
+      } else {
+        const retryBuf: DailyDeltaBuffer = {
+          user: buf.user,
+          dateKey: buf.dateKey,
+          attempted: delta.attempted,
+          correct: delta.correct,
+          incorrect: delta.incorrect,
+          scoreDelta: delta.scoreDelta,
+          timer: null,
+          onError: buf.onError,
+          onSuccess: buf.onSuccess,
+        };
+        pendingDailyDeltas.set(key, retryBuf);
+      }
+    }
     buf.onError?.(err);
     return;
   } finally {
     activeBufferFlushCount = Math.max(0, activeBufferFlushCount - 1);
   }
-  buf.onSuccess?.();
+  if (!isFirestoreWriteQuotaExhausted()) {
+    buf.onSuccess?.();
+  }
 }
 
 async function flushCheckpointBufferKey(uid: string): Promise<void> {
@@ -238,17 +265,33 @@ async function flushCheckpointBufferKey(uid: string): Promise<void> {
   }
   pendingCheckpoints.delete(uid);
 
+  if (isFirestoreWriteQuotaExhausted()) {
+    return;
+  }
+
   activeBufferFlushCount++;
   try {
     await ensureProfileReady(buf.user);
     await updateUserCheckpoint(buf.user, buf.chapterId, buf.questionId);
   } catch (err) {
+    if (!isQuotaExceededError(err) && !isFirestoreWriteQuotaExhausted() && !pendingCheckpoints.has(uid)) {
+      pendingCheckpoints.set(uid, {
+        user: buf.user,
+        chapterId: buf.chapterId,
+        questionId: buf.questionId,
+        timer: null,
+        onError: buf.onError,
+        onSuccess: buf.onSuccess,
+      });
+    }
     buf.onError?.(err);
     return;
   } finally {
     activeBufferFlushCount = Math.max(0, activeBufferFlushCount - 1);
   }
-  buf.onSuccess?.();
+  if (!isFirestoreWriteQuotaExhausted()) {
+    buf.onSuccess?.();
+  }
 }
 
 export function queueDailyActivityDelta(
@@ -262,7 +305,7 @@ export function queueDailyActivityDelta(
   },
   callbacks?: { onSuccess?: () => void; onError?: (err: unknown) => void }
 ): void {
-  if (!isValidDateKey(dateKey)) return;
+  if (!isValidDateKey(dateKey) || isFirestoreWriteQuotaExhausted()) return;
   const key = `${user.uid}:${dateKey}`;
   const existing = pendingDailyDeltas.get(key);
   if (existing) {
@@ -304,6 +347,7 @@ export function queueUserCheckpoint(
   questionId: string,
   callbacks?: { onSuccess?: () => void; onError?: (err: unknown) => void }
 ): void {
+  if (isFirestoreWriteQuotaExhausted()) return;
   const uid = user.uid;
   const existing = pendingCheckpoints.get(uid);
   if (existing && existing.timer !== null) {
@@ -583,7 +627,6 @@ export async function syncUserSignupDirectoryRecord(
           // Trip circuit breaker & stop Firestore SDK write-stream backoff loops until midnight Pacific
           markFirestoreWriteQuotaExhausted(true);
           clearPendingCloudBuffers();
-          confirmedSignupUids.add(uid);
           return;
         }
         if (attempt < 4) {
@@ -729,7 +772,6 @@ export async function ensureUserProfile(
       if (isQuotaExceededError(error)) {
         markFirestoreWriteQuotaExhausted(true);
         clearPendingCloudBuffers();
-        confirmedProfileUids.add(uid);
         return;
       }
       handleFirestoreError(error, op, path);
@@ -938,10 +980,18 @@ export async function upsertDailyActivityInCloud(
         const snap = await tx.get(ref);
         if (snap.exists()) {
           const d = snap.data();
+          const cloudAttempted = Number(d.attempted) || 0;
+          const cloudScore = Number(d.scoreDelta) || 0;
+          const mergedScore =
+            cloudAttempted === 0
+              ? day.scoreDelta
+              : day.attempted > cloudAttempted
+                ? day.scoreDelta
+                : cloudScore;
           op = OperationType.UPDATE;
           tx.update(ref, {
             attempted: clampInt(
-              Math.max(Number(d.attempted) || 0, day.attempted),
+              Math.max(cloudAttempted, day.attempted),
               0,
               10000
             ),
@@ -955,11 +1005,7 @@ export async function upsertDailyActivityInCloud(
               0,
               10000
             ),
-            scoreDelta: clampInt(
-              Math.max(Number(d.scoreDelta) || 0, day.scoreDelta),
-              -10000,
-              40000
-            ),
+            scoreDelta: clampInt(mergedScore, -10000, 40000),
             updatedAt: serverTimestamp(),
           });
         } else {
@@ -2391,7 +2437,6 @@ export async function ensureAdminRecordInCloud(user: User): Promise<void> {
       // Bootstrapped admin rules already authorize via verified JWT email; never crash startup on quota or offline glitches
       if (isQuotaExceededError(error)) {
         markFirestoreWriteQuotaExhausted(true);
-        confirmedAdminUids.add(uid);
         return;
       }
       if (isTransientNetworkError(error)) {

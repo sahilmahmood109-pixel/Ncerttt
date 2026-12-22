@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import {
+  ensureFirestoreNetworkEnabled,
   isFirestoreWriteQuotaExhausted,
   isQuotaExceededError,
   isTransientNetworkError,
@@ -117,17 +118,20 @@ export function useProgressSync({
 
   // Debounced local persistence so rapid option clicks / navigation never block the UI thread with synchronous JSON.stringify
   const pendingLocalPersistRef = useRef<(() => void) | null>(null);
+  const mergingGuestRef = useRef(false);
+  const isBootstrappingRef = useRef(false);
   useEffect(() => {
     if (!authReady) return;
     const persistNow = () => {
       if (!authUser) {
         saveProgress(progressRef.current);
       } else if (
-        syncState === 'local' ||
-        syncState === 'offline' ||
-        syncState === 'syncing' ||
-        syncState === 'error' ||
-        hasPendingCloudBuffers()
+        !mergingGuestRef.current &&
+        (syncState === 'local' ||
+          syncState === 'offline' ||
+          syncState === 'syncing' ||
+          syncState === 'error' ||
+          hasPendingCloudBuffers())
       ) {
         saveUserBackup(authUser.uid, progressRef.current);
       }
@@ -170,6 +174,9 @@ export function useProgressSync({
   useEffect(() => {
     const onOnline = () => {
       autoRetryCountRef.current = 0;
+      if (!isFirestoreWriteQuotaExhausted()) {
+        void ensureFirestoreNetworkEnabled();
+      }
       if (authUser && !cloudSubscribedRef.current) {
         setSyncRetryNonce((n) => n + 1);
       }
@@ -198,11 +205,15 @@ export function useProgressSync({
     let unsubscribeCloud: (() => void) | null = null;
     let cancelled = false;
     cloudSubscribedRef.current = false;
+    isBootstrappingRef.current = true;
 
     const bootstrapSync = async () => {
       setSyncState('connecting');
 
       try {
+        if (!isFirestoreWriteQuotaExhausted()) {
+          await ensureFirestoreNetworkEnabled();
+        }
         await ensureProfileReady(authUser);
         if (cancelled) return;
         // Guarantee /userSignups/{uid} is registered even on returning Email/Password logins or after reconnect
@@ -210,18 +221,25 @@ export function useProgressSync({
           console.error('Could not register user signup record:', err);
         });
 
-        // Merge any pre-sign-in local guest progress or offline user backup seamlessly into the user's cloud account
+        // Snapshot any pre-existing offline user backup BEFORE guest merge so debounced saves cannot duplicate guest progress
+        const offlineUserBackup = loadUserBackup(authUser.uid);
+
+        // Merge any pre-sign-in local guest progress seamlessly into the user's cloud account
         const localGuest = loadProgress();
         if (hasAnyProgress(localGuest)) {
-          setSyncState('syncing');
-          await mergeProgressToCloud(authUser, localGuest);
-          if (cancelled) return;
-          saveProgress(EMPTY_PROGRESS);
-          clearLegacyRevisionState();
-          setToastMessageRef.current('Local progress merged and synced to your account.');
+          mergingGuestRef.current = true;
+          try {
+            setSyncState('syncing');
+            await mergeProgressToCloud(authUser, localGuest);
+            if (cancelled) return;
+            saveProgress(EMPTY_PROGRESS);
+            clearLegacyRevisionState();
+            setToastMessageRef.current('Local progress merged and synced to your account.');
+          } finally {
+            mergingGuestRef.current = false;
+          }
         }
 
-        const offlineUserBackup = loadUserBackup(authUser.uid);
         if (hasAnyProgress(offlineUserBackup)) {
           setSyncState('syncing');
           await mergeProgressToCloud(authUser, offlineUserBackup);
@@ -235,6 +253,7 @@ export function useProgressSync({
           (cloudState) => {
             if (cancelled) return;
             cloudSubscribedRef.current = true;
+            isBootstrappingRef.current = false;
             // During rapid speed-drilling bursts, defer applying intermediate echoes until local writes settle
             if (inFlightWritesRef.current > 0 || hasPendingCloudBuffers()) {
               deferredCloudStateRef.current = cloudState;
@@ -250,11 +269,13 @@ export function useProgressSync({
           },
           (err) => {
             if (cancelled) return;
+            isBootstrappingRef.current = false;
             handleSyncFailure(err);
           }
         );
       } catch (err) {
         if (cancelled) return;
+        isBootstrappingRef.current = false;
         handleSyncFailure(err);
       }
     };
@@ -264,6 +285,8 @@ export function useProgressSync({
     return () => {
       cancelled = true;
       cloudSubscribedRef.current = false;
+      isBootstrappingRef.current = false;
+      mergingGuestRef.current = false;
       if (unsubscribeCloud) unsubscribeCloud();
     };
   }, [authUser, syncRetryNonce, handleSyncFailure]);
@@ -274,6 +297,7 @@ export function useProgressSync({
       inFlightWritesRef.current += 1;
       setSyncState('syncing');
       try {
+        await ensureFirestoreNetworkEnabled();
         // Guarantee /users/{uid} exists on Firestore before any subcollection read/write
         await ensureProfileReady(authUser);
         await task(authUser);
@@ -281,7 +305,7 @@ export function useProgressSync({
           setSyncState('synced');
           setCloudSyncUnavailable(false);
         }
-        if (!cloudSubscribedRef.current) {
+        if (!cloudSubscribedRef.current && !isBootstrappingRef.current) {
           setSyncRetryNonce((n) => n + 1);
         }
       } catch (err) {

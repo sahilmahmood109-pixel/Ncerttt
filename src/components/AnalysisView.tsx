@@ -130,7 +130,8 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
         const mistakeCount = ch.questions.filter(
           (q) => progress.mistakes[q.id] && progress.mistakes[q.id].status !== 'mastered'
         ).length;
-        const completion = Math.round((attempted / ch.questions.length) * 100);
+        const completion =
+          ch.questions.length > 0 ? Math.round((attempted / ch.questions.length) * 100) : 0;
         const resumePreview = getChapterResumePreview(ch, progress, resumeCursors, 'all');
         return {
           chapter: ch,
@@ -358,7 +359,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
       }
       const projectedScore =
         badgeStats.totalAttempted >= 5
-          ? Math.max(0, Math.min(720, Math.round((estimatedAccuracy / 100) * 720)))
+          ? Math.max(0, Math.min(720, Math.round((estimatedAccuracy / 100) * 900 - 180)))
           : 0;
       return {
         hasData: badgeStats.totalAttempted >= 5,

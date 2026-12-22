@@ -215,6 +215,9 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
   );
 
   // Per-chapter debounced cloud sync + immediate local persistence
+  const pendingCloudSavesRef = useRef<
+    Map<string, { state: UserLineWiseChapterState; uid: string }>
+  >(new Map());
   const persistChapterState = useCallback(
     (nextState: UserLineWiseChapterState, skipCloud?: boolean) => {
       saveLocalLineWiseProgress(nextState);
@@ -224,9 +227,13 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
         window.clearTimeout(existingTimer);
       }
       const uid = authUser.uid;
+      pendingCloudSavesRef.current.set(nextState.chapterId, { state: nextState, uid });
       const timerId = window.setTimeout(() => {
         cloudSaveTimersRef.current.delete(nextState.chapterId);
-        void saveUserLineWiseProgress(nextState, uid);
+        const pending = pendingCloudSavesRef.current.get(nextState.chapterId);
+        pendingCloudSavesRef.current.delete(nextState.chapterId);
+        if (!pending) return;
+        void saveUserLineWiseProgress(pending.state, pending.uid);
       }, 1100);
       cloudSaveTimersRef.current.set(nextState.chapterId, timerId);
     },
@@ -239,6 +246,11 @@ export const LineWiseView: React.FC<LineWiseViewProps> = ({
         window.clearTimeout(timerId);
       }
       cloudSaveTimersRef.current.clear();
+      const pendingSaves = Array.from(pendingCloudSavesRef.current.values());
+      pendingCloudSavesRef.current.clear();
+      for (const item of pendingSaves) {
+        void saveUserLineWiseProgress(item.state, item.uid).catch(() => undefined);
+      }
       playbackHandleRef.current?.stop();
       preCacheAbortRef.current?.abort();
     };

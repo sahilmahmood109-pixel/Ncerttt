@@ -116,9 +116,18 @@ function ensureDir(dirPath: string): void {
 }
 
 function atomicWriteFile(filePath: string, data: Buffer | string): void {
-  const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
-  fs.writeFileSync(tmpPath, data);
-  fs.renameSync(tmpPath, filePath);
+  const tmpPath = `${filePath}.${process.pid}.${crypto.randomUUID()}.tmp`;
+  try {
+    fs.writeFileSync(tmpPath, data);
+    fs.renameSync(tmpPath, filePath);
+  } catch (err) {
+    try {
+      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+    } catch {
+      // ignore temp cleanup errors
+    }
+    throw err;
+  }
 }
 
 /**
@@ -234,13 +243,6 @@ export function readLineWiseStaticAudioManifest(): LineWiseStaticAudioManifest {
 
   if (pruned) {
     manifest.updatedAtIso = new Date().toISOString();
-    try {
-      ensureDir(PUBLIC_LINEWISE_AUDIO_DIR);
-      const manifestPath = assertSafeChildPath(PUBLIC_LINEWISE_AUDIO_DIR, MANIFEST_FILENAME);
-      atomicWriteFile(manifestPath, JSON.stringify(manifest, null, 2));
-    } catch {
-      // read-only container in production is safe
-    }
   }
 
   return manifest;

@@ -188,7 +188,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
       const netScore = totalCorrect * 4 - totalIncorrect;
       const predictedScore =
         totalAttempted >= 5
-          ? Math.max(0, Math.min(720, Math.round((accuracy / 100) * 720)))
+          ? Math.max(0, Math.min(720, Math.round((accuracy / 100) * 900 - 180)))
           : null;
       const activeMistakes = Object.values(progress.mistakes).filter(
         (m) => m.status !== 'mastered'

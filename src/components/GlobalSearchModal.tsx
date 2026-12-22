@@ -245,7 +245,6 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               });
             },
           });
-          if (qMatches.length >= maxScanCollect * 2) break;
         }
       }
       qMatches.sort((a, b) => b.score - a.score);

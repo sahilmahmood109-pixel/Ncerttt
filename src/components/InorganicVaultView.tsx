@@ -683,6 +683,15 @@ export const InorganicVaultView: React.FC<InorganicVaultViewProps> = ({ onNotify
     setVisibleReadCount(INITIAL_READ_BATCH);
   }, [activeSection, tagFilter, statusFilter, deferredSearchQuery, shuffledOrder]);
 
+  // Clear any in-progress quiz when switching sections so Step 3 starts fresh for the selected section
+  useEffect(() => {
+    setQuizQuestions([]);
+    setQuizIdx(0);
+    setSelectedOption(null);
+    setQuizAnswers({});
+    setQuizDone(false);
+  }, [activeSection]);
+
   // Only slice what we actually mount in Read view (instant initial paint!)
   const visibleReadEntries = useMemo(() => {
     if (flowStep !== 'read') return [];

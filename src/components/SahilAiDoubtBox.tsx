@@ -324,7 +324,60 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
         let finalUsage: SahilUsagePayload | undefined;
         let streamError: string | null = null;
 
-        while (true) {
+        const processSseEvent = (rawEvent: string): boolean => {
+          const lines = rawEvent
+            .split('\n')
+            .map((l) => l.trim())
+            .filter((l) => l.startsWith('data:'));
+
+          for (const line of lines) {
+            const jsonStr = line.slice(5).trim();
+            if (!jsonStr) continue;
+            try {
+              const payload = JSON.parse(jsonStr) as {
+                delta?: string;
+                done?: boolean;
+                answer?: string;
+                error?: string;
+                usage?: SahilUsagePayload;
+              };
+
+              if (payload.error) {
+                streamError = payload.error;
+                finalUsage = payload.usage;
+                return false;
+              }
+
+              if (payload.delta) {
+                streamedSoFar += payload.delta;
+                setWaitingFirstToken(false);
+                const currentText = streamedSoFar;
+                setMessages([
+                  ...optimisticMessages,
+                  {
+                    id: aiMsgId,
+                    role: 'model',
+                    text: currentText,
+                    streaming: true,
+                  },
+                ]);
+              }
+
+              if (payload.done) {
+                if (payload.answer && !streamedSoFar) {
+                  streamedSoFar = payload.answer;
+                }
+                finalUsage = payload.usage;
+              }
+            } catch {
+              // Ignore malformed SSE frame
+            }
+          }
+          return true;
+        };
+
+        let shouldContinue = true;
+        while (shouldContinue) {
           const { value, done } = await reader.read();
           if (done) break;
           buffer += decoder.decode(value, { stream: true });
@@ -333,55 +386,16 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
           buffer = events.pop() ?? '';
 
           for (const rawEvent of events) {
-            const lines = rawEvent
-              .split('\n')
-              .map((l) => l.trim())
-              .filter((l) => l.startsWith('data:'));
-
-            for (const line of lines) {
-              const jsonStr = line.slice(5).trim();
-              if (!jsonStr) continue;
-              try {
-                const payload = JSON.parse(jsonStr) as {
-                  delta?: string;
-                  done?: boolean;
-                  answer?: string;
-                  error?: string;
-                  usage?: SahilUsagePayload;
-                };
-
-                if (payload.error) {
-                  streamError = payload.error;
-                  finalUsage = payload.usage;
-                  break;
-                }
-
-                if (payload.delta) {
-                  streamedSoFar += payload.delta;
-                  setWaitingFirstToken(false);
-                  const currentText = streamedSoFar;
-                  setMessages([
-                    ...optimisticMessages,
-                    {
-                      id: aiMsgId,
-                      role: 'model',
-                      text: currentText,
-                      streaming: true,
-                    },
-                  ]);
-                }
-
-                if (payload.done) {
-                  if (payload.answer && !streamedSoFar) {
-                    streamedSoFar = payload.answer;
-                  }
-                  finalUsage = payload.usage;
-                }
-              } catch {
-                // Ignore malformed SSE frame
-              }
+            if (!processSseEvent(rawEvent)) {
+              shouldContinue = false;
+              await reader.cancel().catch(() => undefined);
+              break;
             }
           }
+        }
+
+        if (shouldContinue && buffer.trim()) {
+          processSseEvent(buffer);
         }
 
         if (finalUsage) {

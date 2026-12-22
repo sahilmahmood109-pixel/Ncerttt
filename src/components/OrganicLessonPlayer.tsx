@@ -251,9 +251,10 @@ export const OrganicLessonPlayer: React.FC<OrganicLessonPlayerProps> = ({
   const handleCheck = useCallback(() => {
     if (!currentItem || selectedNum === null || checkedState !== 'idle') return;
     const isCorrect = selectedNum === currentItem.targetBlankNum;
-    const isFirstTry = !attemptedIds[currentItem.id];
+    const attemptKey = String(currentItem.targetBlankNum);
+    const isFirstTry = !attemptedIds[attemptKey];
 
-    setAttemptedIds((prev) => ({ ...prev, [currentItem.id]: true }));
+    setAttemptedIds((prev) => ({ ...prev, [attemptKey]: true }));
 
     if (isCorrect) {
       const nextCombo = combo + 1;

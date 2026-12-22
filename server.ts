@@ -82,24 +82,39 @@ const FIREBASE_CERTS_URL =
 
 let cachedFirebaseCerts: Record<string, string> | null = null;
 let cachedFirebaseCertsExpiresAt = 0;
+let lastFirebaseCertsRefreshAt = 0;
 
-async function getFirebasePublicCerts(): Promise<Record<string, string>> {
+async function getFirebasePublicCerts(forceRefresh = false): Promise<Record<string, string>> {
   const now = Date.now();
-  if (cachedFirebaseCerts && now < cachedFirebaseCertsExpiresAt) {
+  if (
+    !forceRefresh &&
+    cachedFirebaseCerts &&
+    now < cachedFirebaseCertsExpiresAt
+  ) {
+    return cachedFirebaseCerts;
+  }
+  if (forceRefresh && cachedFirebaseCerts && now - lastFirebaseCertsRefreshAt < 15_000) {
     return cachedFirebaseCerts;
   }
 
-  const res = await fetch(FIREBASE_CERTS_URL);
-  if (!res.ok) {
-    throw new Error(`Failed to fetch Firebase public certificates (${res.status}).`);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetch(FIREBASE_CERTS_URL, { signal: controller.signal });
+    if (!res.ok) {
+      throw new Error(`Failed to fetch Firebase public certificates (${res.status}).`);
+    }
+    const certs = (await res.json()) as Record<string, string>;
+    const cacheControl = res.headers.get('cache-control') || '';
+    const maxAgeMatch = cacheControl.match(/max-age=(\d+)/i);
+    const maxAgeSec = maxAgeMatch ? Math.max(60, Number(maxAgeMatch[1])) : 3600;
+    cachedFirebaseCerts = certs;
+    cachedFirebaseCertsExpiresAt = now + maxAgeSec * 1000;
+    lastFirebaseCertsRefreshAt = now;
+    return certs;
+  } finally {
+    clearTimeout(timer);
   }
-  const certs = (await res.json()) as Record<string, string>;
-  const cacheControl = res.headers.get('cache-control') || '';
-  const maxAgeMatch = cacheControl.match(/max-age=(\d+)/i);
-  const maxAgeSec = maxAgeMatch ? Math.max(60, Number(maxAgeMatch[1])) : 3600;
-  cachedFirebaseCerts = certs;
-  cachedFirebaseCertsExpiresAt = now + maxAgeSec * 1000;
-  return certs;
 }
 
 function decodeBase64UrlJson<T>(segment: string): T | null {
@@ -145,8 +160,12 @@ async function verifyAdminFirebaseToken(
   }
 
   try {
-    const certs = await getFirebasePublicCerts();
-    const cert = certs[header.kid];
+    let certs = await getFirebasePublicCerts();
+    let cert = certs[header.kid];
+    if (!cert) {
+      certs = await getFirebasePublicCerts(true);
+      cert = certs[header.kid];
+    }
     if (!cert) {
       return { ok: false, status: 401, error: 'Signing key not recognized.' };
     }
@@ -1009,7 +1028,8 @@ async function startServer() {
       try {
         const u = new URL(origin);
         if (u.protocol === 'capacitor:' && u.hostname === 'localhost') return true;
-        if (u.hostname === 'localhost' || u.hostname === '127.0.0.1') return true;
+        if (u.protocol === 'https:' && u.hostname === 'localhost' && u.port === '') return true;
+        if (!IS_PROD && (u.hostname === 'localhost' || u.hostname === '127.0.0.1')) return true;
         if (
           u.protocol === 'https:' &&
           (u.hostname.endsWith('.run.app') ||
@@ -3436,12 +3456,27 @@ Return pageOffset 1..${chunkPageCount} for each page in order, preserving every 
       }
 
       const VALID_BLOCK_TYPES = new Set(['heading', 'paragraph', 'caption', 'list']);
-      const normalizedPages = rawPages.slice(0, chunkPageCount + 1).map((p, pageIdx) => {
+      const usedOffsets = new Set<number>();
+      const pickUniqueOffset = (preferred: number): number => {
+        if (preferred >= 1 && preferred <= chunkPageCount && !usedOffsets.has(preferred)) {
+          usedOffsets.add(preferred);
+          return preferred;
+        }
+        for (let candidate = 1; candidate <= chunkPageCount; candidate++) {
+          if (!usedOffsets.has(candidate)) {
+            usedOffsets.add(candidate);
+            return candidate;
+          }
+        }
+        return preferred;
+      };
+      const normalizedPages = rawPages.slice(0, chunkPageCount).map((p, pageIdx) => {
         const offsetRaw = Number(p?.pageOffset);
-        const safeOffset =
+        const preferredOffset =
           Number.isFinite(offsetRaw) && offsetRaw >= 1 && offsetRaw <= chunkPageCount
             ? Math.round(offsetRaw)
             : pageIdx + 1;
+        const safeOffset = pickUniqueOffset(preferredOffset);
         const pageNo = startPageNo + safeOffset - 1;
         const ncertPageRaw = Number(p?.ncertPage);
         const ncertPage =
@@ -3959,7 +3994,7 @@ Return pageOffset 1..${chunkPageCount} for each page in order, preserving every 
     // Serve public/ and public/assets directly before Vite middleware so new static files, PDFs & diagrams never fall back to index.html when file watching is disabled
     app.use('/assets', express.static(path.resolve(__dirname, 'public', 'assets')));
     app.use('/assets', (req, res, next) => {
-      if (/\.(?:pdf|mp3|wav|bin|webp|png|jpe?g|svg)$/i.test(req.path) || req.path.startsWith('/aistudio/')) {
+      if (/\.(?:pdf|mp3|wav|bin|webp|png|jpe?g|svg|json)$/i.test(req.path) || req.path.startsWith('/aistudio/')) {
         res.status(404).json({ error: `Static asset not found: /assets${req.path}` });
         return;
       }

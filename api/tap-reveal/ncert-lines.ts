@@ -49,6 +49,46 @@ function getPacificDateKey(date = new Date()): string {
   }
 }
 
+function isTrustedApiOrigin(
+  originHeader: string | undefined,
+  reqHeaders: Record<string, string | string[] | undefined> | undefined
+): boolean {
+  if (!originHeader || originHeader === 'null') return false;
+  const configuredAppUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
+  if (configuredAppUrl && originHeader === configuredAppUrl) return true;
+  const extraOrigins = (process.env.CORS_ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+  if (extraOrigins.includes(originHeader)) return true;
+  try {
+    const u = new URL(originHeader);
+    if (u.protocol === 'capacitor:' && u.hostname === 'localhost') return true;
+    if (u.protocol === 'https:' && u.hostname === 'localhost' && u.port === '') return true;
+    if (process.env.NODE_ENV !== 'production' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1')) {
+      return true;
+    }
+    if (
+      u.protocol === 'https:' &&
+      (u.hostname === 'valued-goods-qsmzh.web.app' ||
+        u.hostname === 'valued-goods-qsmzh.firebaseapp.com')
+    ) {
+      return true;
+    }
+    const rawHost = Array.isArray(reqHeaders?.host) ? reqHeaders?.host[0] : reqHeaders?.host;
+    if (rawHost && u.host === rawHost) return true;
+    const vercelHosts = [
+      process.env.VERCEL_URL,
+      process.env.VERCEL_BRANCH_URL,
+      process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    ].filter((h): h is string => Boolean(h));
+    if (u.protocol === 'https:' && vercelHosts.includes(u.hostname)) return true;
+  } catch {
+    return false;
+  }
+  return false;
+}
+
 export default async function handler(
   req: VercelLikeRequest,
   res: VercelLikeResponse
@@ -56,10 +96,10 @@ export default async function handler(
   const originHeader = Array.isArray(req.headers?.origin)
     ? req.headers?.origin[0]
     : req.headers?.origin;
-  if (originHeader && originHeader !== 'null') {
+  if (isTrustedApiOrigin(originHeader, req.headers) && originHeader) {
     res.setHeader('Access-Control-Allow-Origin', originHeader);
     res.setHeader('Access-Control-Allow-Credentials', 'true');
-  } else {
+  } else if (!originHeader) {
     res.setHeader('Access-Control-Allow-Origin', '*');
   }
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');

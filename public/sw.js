@@ -18,8 +18,13 @@ const CACHE_FIRST_PATTERNS = [
   /^https:\/\/unpkg\.com\/(?:pdfjs-dist|jspdf|pdf-lib)@.*/i,
 ];
 
-self.addEventListener('install', () => {
-  self.skipWaiting();
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(RUNTIME_CACHE)
+      .then((cache) => cache.add('/').catch(() => undefined))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener('activate', (event) => {
@@ -53,7 +58,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  const isCacheFirst = CACHE_FIRST_PATTERNS.some((re) => re.test(req.url) || re.test(url.pathname));
+  const isCacheFirst =
+    !req.headers.has('range') &&
+    CACHE_FIRST_PATTERNS.some((re) => re.test(req.url) || re.test(url.pathname));
   if (isCacheFirst) {
     event.respondWith(
       caches.open(RUNTIME_CACHE).then(async (cache) => {
