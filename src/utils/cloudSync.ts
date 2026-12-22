@@ -2924,6 +2924,43 @@ export async function fetchAdminUserSignups(
   }
 }
 
+export async function fetchAdminUserSessions(
+  adminUser: User,
+  targetUid: string
+): Promise<StudySession[]> {
+  if (!isAdminUser(adminUser) || !adminUser.emailVerified || !targetUid) {
+    return [];
+  }
+  const colPath = `users/${targetUid}/sessions`;
+  const ref = collection(db, 'users', targetUid, 'sessions');
+  try {
+    const snap = await getDocsFromServer(ref).catch(() => getDocs(ref));
+    const list: StudySession[] = [];
+    snap.forEach((docSnap) => {
+      const d = docSnap.data() as Record<string, unknown>;
+      list.push({
+        id: typeof d.id === 'string' ? d.id : docSnap.id,
+        timestamp: typeof d.timestamp === 'string' ? d.timestamp : '',
+        chapterId: typeof d.chapterId === 'string' ? d.chapterId : '',
+        chapterLabel: typeof d.chapterLabel === 'string' ? d.chapterLabel : 'Practice Session',
+        mode: d.mode === 'test' ? 'test' : 'study',
+        totalQuestions: Number(d.totalQuestions ?? 0) || 0,
+        attempted: Number(d.attempted ?? 0) || 0,
+        correct: Number(d.correct ?? 0) || 0,
+        incorrect: Number(d.incorrect ?? 0) || 0,
+        score: Number(d.score ?? 0) || 0,
+        maxScore: Number(d.maxScore ?? 0) || 0,
+        accuracy: Number(d.accuracy ?? 0) || 0,
+        durationSec: Number(d.durationSec ?? 0) || 0,
+      });
+    });
+    list.sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
+    return list;
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, colPath);
+  }
+}
+
 export function subscribeToAdminUserSignups(
   user: User,
   onUsers: (users: UserSignupRecord[]) => void,

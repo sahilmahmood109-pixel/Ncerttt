@@ -77,7 +77,9 @@ export default defineConfig(() => {
           const rootDir = import.meta.dirname;
           const publicDir = path.resolve(rootDir, 'public');
           const distDir = path.resolve(rootDir, 'dist');
-          const includePublicAssets = Boolean(process.env.VERCEL || process.env.GITHUB_ACTIONS);
+          const includePublicAssets =
+            Boolean(process.env.VERCEL || process.env.GITHUB_ACTIONS) &&
+            process.env.VITE_LITE_APK !== 'true';
           const skipPaths = includePublicAssets
             ? [path.resolve(publicDir, 'assets', 'aistudio')]
             : [path.resolve(publicDir, 'assets')];

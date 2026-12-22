@@ -571,7 +571,7 @@ service cloud.firestore {
 
     // 1. User Root Profile
     match /users/{userId} {
-      allow get: if isOwner(userId) && isValidId(userId);
+      allow get: if (isOwner(userId) || isAdmin()) && isValidId(userId);
       allow list: if false;
       allow create: if isOwner(userId)
         && isValidId(userId)
@@ -744,8 +744,8 @@ service cloud.firestore {
 
       // 6. Study Sessions Subcollection (Append-only logs; deletable on reset)
       match /sessions/{sessionId} {
-        allow get: if isOwner(userId) && isValidId(sessionId) && hasParentUser(userId);
-        allow list: if isOwner(userId) && existing().uid == request.auth.uid;
+        allow get: if (isOwner(userId) || isAdmin()) && isValidId(sessionId) && hasParentUser(userId);
+        allow list: if (isOwner(userId) && existing().uid == request.auth.uid) || isAdmin();
         allow create: if isOwner(userId)
           && isValidId(sessionId)
           && isValidStudySession(incoming(), userId, sessionId)

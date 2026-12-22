@@ -52,6 +52,8 @@ jobs:
       - name: Build web app
         env:
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || secrets.VITE_API_BASE_URL }}
+          VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN || secrets.VITE_SENTRY_DSN }}
+          VITE_LITE_APK: ${{ vars.VITE_LITE_APK || '' }}
           GITHUB_ACTIONS: 'true'
         run: npm run build
 

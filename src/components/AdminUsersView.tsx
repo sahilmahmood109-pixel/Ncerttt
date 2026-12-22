@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { User, sendEmailVerification } from 'firebase/auth';
 import {
   AlertTriangle,
+  BarChart3,
   Calendar,
   Check,
   CheckCircle2,
@@ -17,13 +18,16 @@ import {
   ShieldCheck,
   UserCheck,
   Users,
+  X,
 } from 'lucide-react';
 import {
   ADMIN_EMAIL,
   AuthProviderType,
   QuestionReport,
+  StudySession,
   UserSignupRecord,
 } from '../types/ncert';
+import { fetchAdminUserSessions } from '../utils/cloudSync';
 
 interface AdminUsersViewProps {
   authUser: User | null;
@@ -91,6 +95,32 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
     const [refreshingUsers, setRefreshingUsers] = useState(false);
     const [sendingVerification, setSendingVerification] = useState(false);
     const [refreshingVerification, setRefreshingVerification] = useState(false);
+    const [selectedUserForTests, setSelectedUserForTests] =
+      useState<UserSignupRecord | null>(null);
+    const [userSessions, setUserSessions] = useState<StudySession[]>([]);
+    const [loadingSessions, setLoadingSessions] = useState(false);
+    const [sessionsError, setSessionsError] = useState<string | null>(null);
+    const [sessionModeFilter, setSessionModeFilter] = useState<'all' | 'test'>('all');
+
+    const handleOpenUserTests = async (targetUser: UserSignupRecord) => {
+      if (!authUser) return;
+      setSelectedUserForTests(targetUser);
+      setLoadingSessions(true);
+      setSessionsError(null);
+      setUserSessions([]);
+      try {
+        const sessions = await fetchAdminUserSessions(authUser, targetUser.uid);
+        setUserSessions(sessions);
+      } catch (err) {
+        const msg =
+          err instanceof Error
+            ? err.message
+            : 'Could not load student mock test sessions.';
+        setSessionsError(msg);
+      } finally {
+        setLoadingSessions(false);
+      }
+    };
 
     const handleRefreshList = async () => {
       if (!onRefreshUsers || refreshingUsers) return;
@@ -542,6 +572,7 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
                     <th className="py-3 px-4">Signed Up On</th>
                     <th className="py-3 px-4">Last Seen</th>
                     <th className="py-3 px-4">Sign-In Method</th>
+                    <th className="py-3 px-4 text-right">Mock Tests</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-zinc-200/70 dark:divide-zinc-800/80 text-xs">
@@ -664,11 +695,182 @@ export const AdminUsersView: React.FC<AdminUsersViewProps> = React.memo(
                             </span>
                           </div>
                         </td>
+
+                        <td className="py-3.5 px-4 text-right">
+                          <button
+                            type="button"
+                            onClick={() => void handleOpenUserTests(userItem)}
+                            className="px-2.5 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-[#191B24] hover:border-emerald-400 text-zinc-700 dark:text-zinc-200 hover:text-emerald-700 dark:hover:text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                          >
+                            <BarChart3 className="w-3.5 h-3.5" />
+                            <span>View Tests</span>
+                          </button>
+                        </td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
+            </div>
+          </div>
+        )}
+
+        {/* Student Mock Test Analytics Modal */}
+        {selectedUserForTests && (
+          <div className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-3 sm:p-6">
+            <div className="w-full max-w-3xl max-h-[88vh] flex flex-col rounded-3xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] overflow-hidden shadow-2xl">
+              <div className="px-5 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <h2 className="text-base font-black text-zinc-900 dark:text-zinc-50 truncate">
+                    {selectedUserForTests.displayName || 'Student'} · Test Analytics
+                  </h2>
+                  <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 truncate">
+                    {selectedUserForTests.email || selectedUserForTests.uid}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedUserForTests(null)}
+                  className="p-2 rounded-xl border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer shrink-0"
+                  aria-label="Close test analytics"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="p-4 sm:p-5 overflow-y-auto space-y-4">
+                {loadingSessions ? (
+                  <div className="py-12 flex flex-col items-center justify-center gap-2 text-xs text-zinc-500">
+                    <Loader2 className="w-5 h-5 animate-spin text-emerald-500" />
+                    <span>Loading student mock tests...</span>
+                  </div>
+                ) : sessionsError ? (
+                  <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 text-xs text-amber-800 dark:text-amber-200 space-y-1">
+                    <div className="font-bold">Could not load sessions</div>
+                    <div>{sessionsError}</div>
+                    <div className="text-[11px] opacity-80">
+                      (Make sure updated firestore.rules with admin read access are published.)
+                    </div>
+                  </div>
+                ) : (
+                  (() => {
+                    const mockOnly = userSessions.filter((s) => s.mode === 'test');
+                    const visibleSessions =
+                      sessionModeFilter === 'test' ? mockOnly : userSessions;
+                    const avgAcc =
+                      visibleSessions.length > 0
+                        ? Math.round(
+                            visibleSessions.reduce((acc, s) => acc + s.accuracy, 0) /
+                              visibleSessions.length
+                          )
+                        : 0;
+                    const bestScore =
+                      visibleSessions.length > 0
+                        ? Math.max(...visibleSessions.map((s) => s.score))
+                        : 0;
+
+                    return (
+                      <>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                          <div className="p-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#191B24]">
+                            <div className="text-[11px] text-zinc-500">Total Sessions</div>
+                            <div className="text-lg font-black font-mono text-zinc-900 dark:text-zinc-50">
+                              {userSessions.length}
+                            </div>
+                          </div>
+                          <div className="p-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#191B24]">
+                            <div className="text-[11px] text-zinc-500">Mock Tests</div>
+                            <div className="text-lg font-black font-mono text-emerald-600 dark:text-emerald-400">
+                              {mockOnly.length}
+                            </div>
+                          </div>
+                          <div className="p-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#191B24]">
+                            <div className="text-[11px] text-zinc-500">Avg Accuracy</div>
+                            <div className="text-lg font-black font-mono text-zinc-900 dark:text-zinc-50">
+                              {avgAcc}%
+                            </div>
+                          </div>
+                          <div className="p-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#191B24]">
+                            <div className="text-[11px] text-zinc-500">Best Score</div>
+                            <div className="text-lg font-black font-mono text-zinc-900 dark:text-zinc-50">
+                              {bestScore}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setSessionModeFilter('all')}
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
+                              sessionModeFilter === 'all'
+                                ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950'
+                                : 'border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300'
+                            }`}
+                          >
+                            All ({userSessions.length})
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setSessionModeFilter('test')}
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
+                              sessionModeFilter === 'test'
+                                ? 'bg-emerald-600 text-white'
+                                : 'border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300'
+                            }`}
+                          >
+                            Mock Tests ({mockOnly.length})
+                          </button>
+                        </div>
+
+                        {visibleSessions.length === 0 ? (
+                          <div className="py-10 text-center text-xs text-zinc-500">
+                            No {sessionModeFilter === 'test' ? 'mock tests' : 'sessions'} recorded yet for this student.
+                          </div>
+                        ) : (
+                          <div className="space-y-2">
+                            {visibleSessions.map((s) => (
+                              <div
+                                key={s.id}
+                                className="p-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-xs"
+                              >
+                                <div className="min-w-0">
+                                  <div className="font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+                                    <span className="truncate">{s.chapterLabel}</span>
+                                    <span
+                                      className={`px-2 py-0.5 rounded-md text-[10px] font-mono uppercase ${
+                                        s.mode === 'test'
+                                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                                          : 'bg-zinc-500/15 text-zinc-600 dark:text-zinc-300'
+                                      }`}
+                                    >
+                                      {s.mode === 'test' ? 'Mock Test' : 'Study'}
+                                    </span>
+                                  </div>
+                                  <div className="text-[11px] text-zinc-500 font-mono">
+                                    {formatDateTime(s.timestamp)} · {Math.round(s.durationSec / 60)}m {s.durationSec % 60}s
+                                  </div>
+                                </div>
+                                <div className="flex items-center gap-3 font-mono shrink-0">
+                                  <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                                    {s.score}/{s.maxScore}
+                                  </span>
+                                  <span className="text-emerald-600 dark:text-emerald-400">
+                                    {s.accuracy}%
+                                  </span>
+                                  <span className="text-[11px] text-zinc-500">
+                                    +{s.correct} / -{s.incorrect}
+                                  </span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()
+                )}
+              </div>
             </div>
           </div>
         )}
