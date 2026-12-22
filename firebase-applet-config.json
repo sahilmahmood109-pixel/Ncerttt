@@ -1,12 +1,12 @@
 {
-  "projectId": "valued-goods-qsmzh",
-  "appId": "1:513420449423:web:8175486c33e96c0911c2fa",
-  "apiKey": "AIzaSyDuMnFhtX--sdRBnZilTnid7HF_6hb3Qds",
-  "authDomain": "valued-goods-qsmzh.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-knowyourncert-f06f7136-6ffe-4c36-9306-928d94ff273e",
-  "storageBucket": "valued-goods-qsmzh.firebasestorage.app",
-  "messagingSenderId": "513420449423",
+  "projectId": "know-your-ncert-prod",
+  "appId": "1:724297630228:web:bf53c1957ac57f2c82dd01",
+  "apiKey": "AIzaSyD-nJ75eMWZsxRFIOjHSVL101Of8TEPYVE",
+  "authDomain": "know-your-ncert-prod.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "know-your-ncert-prod.firebasestorage.app",
+  "messagingSenderId": "724297630228",
   "measurementId": "",
-  "oAuthClientId": "513420449423-1feamkuulcnj3ff0vtrpgjobqb4o0b6o.apps.googleusercontent.com",
+  "oAuthClientId": "724297630228-5trum9i8j5c0c1akcdiffvt3j7ej8p42.apps.googleusercontent.com",
   "recaptchaSiteKey": ""
 }

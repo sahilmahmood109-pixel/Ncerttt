@@ -84,7 +84,6 @@ export function useAuth({
         const isUserCancelled =
           code === 'USER_CANCELLED' ||
           code === '12501' ||
-          code === '16' ||
           lower.includes('user_cancelled') ||
           lower.includes('user cancelled') ||
           lower.includes('canceled by user') ||
@@ -92,6 +91,14 @@ export function useAuth({
           lower.includes('activity is cancelled');
         if (isUserCancelled) {
           return { message: '', offerNewTab: false, cancelled: true };
+        }
+        if (lower.includes('account reauth failed') || code === '16') {
+          return {
+            message:
+              'Android Google Sign-In rejected this APK ([16] Account reauth failed). Add an Android OAuth client in Google Cloud Console (project know-your-ncert-prod) with package com.sahil.knowyourncert and the exact SHA-1 from the latest GitHub Actions APK log, and ensure OAuth consent screen is External (or your Gmail is added as a Test User). Or sign in with Email & Password above.',
+            offerNewTab: false,
+            cancelled: false,
+          };
         }
         if (lower.includes('no credential') || lower.includes('cannot find a matching credential') || lower.includes('16:')) {
           return {
@@ -104,12 +111,13 @@ export function useAuth({
           lower.includes('developer_error') ||
           lower.includes('developer console') ||
           lower.includes('28444') ||
+          lower.includes('28404') ||
           lower.includes('10:') ||
           lower.includes('sha') ||
           lower.includes('missing google id token')
         ) {
           return {
-            message: `Android Google Sign-In configuration error (${detail || '10/28444'}). Verify the latest GitHub Actions APK SHA-1 & package com.sahil.knowyourncert match Firebase/Google Cloud Console, or sign in with Email & Password above.`,
+            message: `Android Google Sign-In configuration error (${detail || '10/28444'}). Verify the latest GitHub Actions APK SHA-1 & package com.sahil.knowyourncert match Firebase/Google Cloud Console (project know-your-ncert-prod), or sign in with Email & Password above.`,
             offerNewTab: false,
             cancelled: false,
           };
@@ -255,12 +263,42 @@ export function useAuth({
   useEffect(() => {
     if (Capacitor.isNativePlatform()) return;
     let active = true;
-    void getRedirectResult(auth)
-      .then(async (result) => {
-        if (!active || !result?.user) return;
-        await finalizeGoogleSignIn(result.user);
-      })
-      .catch((err) => {
+    const redirectPendingKey = 'kyn_google_redirect_pending';
+    const hadPendingRedirect = (() => {
+      try {
+        return sessionStorage.getItem(redirectPendingKey) === '1';
+      } catch {
+        return false;
+      }
+    })();
+
+    void (async () => {
+      try {
+        if (typeof auth.authStateReady === 'function') {
+          await auth.authStateReady().catch(() => undefined);
+        }
+        const result = await getRedirectResult(auth);
+        try {
+          sessionStorage.removeItem(redirectPendingKey);
+        } catch {
+          // ignore
+        }
+        if (!active) return;
+        if (result?.user) {
+          await finalizeGoogleSignIn(result.user);
+        } else if (hadPendingRedirect && !auth.currentUser) {
+          setShowAuthModal(true);
+          setAuthFormError(
+            'Google redirect sign-in could not complete because your browser blocked third-party auth storage. Allow site data/popups for this site or sign in with Email & Password above.'
+          );
+          setAuthOfferNewTab(isEmbeddedFrame());
+        }
+      } catch (err) {
+        try {
+          sessionStorage.removeItem(redirectPendingKey);
+        } catch {
+          // ignore
+        }
         if (!active) return;
         console.error('[Google Redirect Sign-In]', err);
         const formatted = formatGoogleAuthError(err);
@@ -269,7 +307,8 @@ export function useAuth({
           setAuthFormError(formatted.message);
           setAuthOfferNewTab(formatted.offerNewTab);
         }
-      });
+      }
+    })();
     return () => {
       active = false;
     };
@@ -293,35 +332,14 @@ export function useAuth({
           });
           nativeSocialInitRef.current = true;
         }
-        let res;
-        try {
-          res = await SocialLogin.login({
-            provider: 'google',
-            options: {
-              style: 'bottom',
-              filterByAuthorizedAccounts: false,
-              autoSelectEnabled: false,
-            },
-          });
-        } catch (bottomErr) {
-          const bottomMsg = String(
-            bottomErr instanceof Error ? bottomErr.message : bottomErr
-          ).toLowerCase();
-          const bottomCode = String((bottomErr as { code?: string })?.code ?? '');
-          const userCancelledBottom =
-            bottomCode === 'USER_CANCELLED' ||
-            bottomCode === '12501' ||
-            bottomMsg.includes('cancel');
-          if (userCancelledBottom) {
-            throw bottomErr;
-          }
-          res = await SocialLogin.login({
-            provider: 'google',
-            options: {
-              style: 'standard',
-            },
-          });
-        }
+        // Use standard Google account picker directly: more reliable across Android OEMs/Family Link,
+        // and GoogleProvider.java already clears Credential Manager state and retries once on error [16].
+        const res = await SocialLogin.login({
+          provider: 'google',
+          options: {
+            style: 'standard',
+          },
+        });
         const idToken =
           typeof res.result?.idToken === 'string' && res.result.idToken.trim()
             ? res.result.idToken.trim()
@@ -350,6 +368,11 @@ export function useAuth({
               popupCode === 'auth/operation-not-supported-in-this-environment' ||
               (popupCode === 'auth/popup-closed-by-user' && elapsed < 1200));
           if (shouldFallbackToRedirect) {
+            try {
+              sessionStorage.setItem('kyn_google_redirect_pending', '1');
+            } catch {
+              // ignore
+            }
             await signInWithRedirect(auth, googleProvider);
             return;
           }

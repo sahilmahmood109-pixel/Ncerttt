@@ -34,8 +34,8 @@ function isTrustedApiOrigin(
     }
     if (
       u.protocol === 'https:' &&
-      (u.hostname === 'valued-goods-qsmzh.web.app' ||
-        u.hostname === 'valued-goods-qsmzh.firebaseapp.com')
+      (u.hostname === 'know-your-ncert-prod.web.app' ||
+        u.hostname === 'know-your-ncert-prod.firebaseapp.com')
     ) {
       return true;
     }
