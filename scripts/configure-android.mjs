@@ -94,6 +94,7 @@ if (fs.existsSync(gradlePropsPath)) {
     props += '\norg.gradle.jvmargs=-Xmx2048m\n';
   }
   const providerFlags = [
+    ['android.injected.testOnly', 'false'],
     ['socialLogin.google.include', 'true'],
     ['socialLogin.facebook.include', 'false'],
     ['socialLogin.apple.include', 'false'],
@@ -130,16 +131,45 @@ if (fs.existsSync(androidPublicDir)) {
   }
 }
 
-// 7. Bump versionCode & versionName from CI run number so Android recognizes new APK updates
+// 7. Bump versionCode & versionName and configure signed non-debuggable release APK (v1+v2+v3)
 const rawRunNumber = Number.parseInt(process.env.GITHUB_RUN_NUMBER || '', 10);
 const versionCode = Number.isFinite(rawRunNumber) && rawRunNumber > 0 ? rawRunNumber : null;
 const appGradlePath = path.join(root, 'android', 'app', 'build.gradle');
-if (versionCode !== null && fs.existsSync(appGradlePath)) {
+if (fs.existsSync(appGradlePath)) {
   let gradle = fs.readFileSync(appGradlePath, 'utf8');
-  gradle = gradle.replace(/versionCode\s+\d+/, `versionCode ${versionCode}`);
-  gradle = gradle.replace(/versionName\s+"[^"]+"/, `versionName "1.0.${versionCode}"`);
+  if (versionCode !== null) {
+    gradle = gradle.replace(/versionCode\s+\d+/, `versionCode ${versionCode}`);
+    gradle = gradle.replace(/versionName\s+"[^"]+"/, `versionName "1.0.${versionCode}"`);
+    console.log(`Set Android versionCode=${versionCode}, versionName=1.0.${versionCode}`);
+  }
+  if (!gradle.includes('signingConfigs {') && /buildTypes\s*\{[\s\S]*?release\s*\{[\s\S]*?\}\s*\}/.test(gradle)) {
+    const signingBlock = `    signingConfigs {
+        kynRelease {
+            def ksPath = System.getenv('KYN_KEYSTORE_PATH') ?: "\${System.getProperty('user.home')}/.android/debug.keystore"
+            storeFile file(ksPath)
+            storePassword System.getenv('KYN_KEYSTORE_PASS') ?: 'android'
+            keyAlias System.getenv('KYN_KEY_ALIAS') ?: 'androiddebugkey'
+            keyPassword System.getenv('KYN_KEY_PASS') ?: 'android'
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+            enableV4Signing = false
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.kynRelease
+            debuggable false
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }`;
+    gradle = gradle.replace(/buildTypes\s*\{[\s\S]*?release\s*\{[\s\S]*?\}\s*\}/, signingBlock.trim());
+    console.log('Configured signed release build (v1+v2+v3) using cached keystore.');
+  }
   fs.writeFileSync(appGradlePath, gradle);
-  console.log(`Set Android versionCode=${versionCode}, versionName=1.0.${versionCode}`);
 }
 
 // 8. Wire Capgo SocialLogin activity result forwarding, audio playback & step-by-step hardware Back navigation

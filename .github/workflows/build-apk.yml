@@ -106,16 +106,19 @@ jobs:
           echo "SHA-1: $SHA1"
           echo "SHA-256: $SHA256"
 
-      - name: Compile Android APK
+      - name: Compile Android APK (signed release)
         working-directory: android
+        env:
+          KYN_KEYSTORE_PATH: ${{ runner.temp }}/kyn-signing.keystore
         run: |
+          cp ~/.android/debug.keystore "$KYN_KEYSTORE_PATH"
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleRelease --no-daemon --stacktrace
 
       - name: Prepare APK artifact
         run: |
           mkdir -p release-apk
-          APK_SRC="android/app/build/outputs/apk/debug/app-debug.apk"
+          APK_SRC="android/app/build/outputs/apk/release/app-release.apk"
           if [ ! -f "$APK_SRC" ]; then
             echo "::error::Compiled APK not found at $APK_SRC"
             exit 1
@@ -123,13 +126,16 @@ jobs:
           cp "$APK_SRC" "release-apk/Know-Your-NCERT-v${{ github.run_number }}.apk"
           ls -lh "release-apk/Know-Your-NCERT-v${{ github.run_number }}.apk"
 
-      - name: Verify APK integrity and signature
+      - name: Verify APK alignment, integrity, and signature
         run: |
           APK_FILE="release-apk/Know-Your-NCERT-v${{ github.run_number }}.apk"
           unzip -t "$APK_FILE" > /dev/null
           BUILD_TOOLS_DIR=$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -n 1)
+          if [ -n "$BUILD_TOOLS_DIR" ] && [ -x "$BUILD_TOOLS_DIR/zipalign" ]; then
+            "$BUILD_TOOLS_DIR/zipalign" -c 4 "$APK_FILE"
+          fi
           if [ -n "$BUILD_TOOLS_DIR" ] && [ -x "$BUILD_TOOLS_DIR/apksigner" ]; then
-            "$BUILD_TOOLS_DIR/apksigner" verify --verbose "$APK_FILE"
+            "$BUILD_TOOLS_DIR/apksigner" verify --verbose --min-sdk-version 24 "$APK_FILE"
           fi
           if [ -n "$BUILD_TOOLS_DIR" ] && [ -x "$BUILD_TOOLS_DIR/aapt2" ]; then
             BADGING=$("$BUILD_TOOLS_DIR/aapt2" dump badging "$APK_FILE" | head -n 5)
@@ -142,6 +148,7 @@ jobs:
           APK_SIZE=$(du -h "$APK_FILE" | awk '{print $1}')
           APK_SHA256=$(sha256sum "$APK_FILE" | awk '{print $1}')
           echo "### APK Integrity Check" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Build Type:** \`release (signed, non-debuggable, v1+v2+v3)\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Size:** \`$APK_SIZE\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **SHA-256:** \`$APK_SHA256\`" >> "$GITHUB_STEP_SUMMARY"
           echo "APK size: $APK_SIZE | SHA-256: $APK_SHA256"
