@@ -329,7 +329,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: Statement I: Biot-Savart's law gives us the expression for the magnetic field strength of an Statement II: Biot-Savart's law is analogous to Coulomb's inverse square law of charge q, with the former being related to the field produced by a scalar source, Idl while the latter being produced by a vector source, q. In light of above statements choose the most appropriate answer from the options given below.",
+      "Given below are two statements:\n\n**Statement I:** Biot-Savart's law gives us the expression for the magnetic field strength of an\n**Statement II:** Biot-Savart's law is analogous to Coulomb's inverse square law of charge q, with the former being related to the field produced by a scalar source, Idl while the latter being produced by a vector source, q. In light of above statements\n\nchoose the most appropriate answer from the options given below.",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -449,7 +449,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements Statement I: In an a.c circuit, the current through a capacitor leads the voltage across it. Statement II: In a.c circuit containing pure capacitance only, the phase difference between the current and voltage is. In the light of the above statements, choose the most appropriate answer from the options given below",
+      "Given below are two statements\n\n**Statement I:** In an a.c circuit, the current through a capacitor leads the voltage across it.\n**Statement II:** In a.c circuit containing pure capacitance only, the phase difference between the current and voltage is.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below",
       [
         "Statement I is incorrect but Statement II is correct",
         "Both Statement I and Statement II are correct",
@@ -4755,7 +4755,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "If is the velocity of light in free space, the correct statements about photon among the following are: B. The velocity of a photon is. C. The momentum of a photon,. D. In a photon-electron collision, both total energy and total momentum are conserved. E. Photon possesses positive charge. Choose the correct answer from the options given below:",
+      "If is the velocity of light in free space, the correct statements about photon among the following are: B. The velocity of a photon is. C. The momentum of a photon,. D. In a photon-electron collision, both total energy and total momentum are conserved. E. Photon possesses positive charge.\n\nChoose the correct answer from the options given below:",
       [
         "A and B only",
         "A, B, C and D only",
@@ -4791,7 +4791,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. dipole moment vector of magnitude,, is. (Take units) Reason R:, where is the distance of any axial point, situated at from the centre of the dipole. In the light of the above statements, choose the correct answer from the options given below:",
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. dipole moment vector of magnitude,, is. (Take units) Reason R:, where is the distance of any axial point, situated at from the centre of the dipole. In the light of the above statements,\n\nchoose the correct answer from the options given below:",
       [
         "Both A and R are true and R is the correct explanation of A.",
         "Both A and R are true and R is NOT the correct explanation of A.",
@@ -4803,7 +4803,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: Statement I: Image formation needs regular reflection and/or refraction. Statement II: The variety in colour of objects we see around us is due to the constituent colours of the light incident on them. In the light of the above statements, choose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\n**Statement I:** Image formation needs regular reflection and/or refraction.\n**Statement II:** The variety in colour of objects we see around us is due to the constituent colours of the light incident on them.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
       [
         "Statement I is correct but statement II is incorrect",
         "Statement I is incorrect but Statement II is correct",
@@ -4815,7 +4815,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Select the correct statements among the following: A. Slow neutrons can cause fission in than fast neutrons. B. -rays are Helium nuclei. C. -rays are fast moving electrons or positrons. D. -rays are electromagnetic radiations of wavelengths larger than -rays. Choose the most appropriate answer from the options given below:",
+      "Select the correct statements among the following:\n\nA. Slow neutrons can cause fission in than fast neutrons.\nB. -rays are Helium nuclei.\nC. -rays are fast moving electrons or positrons.\nD. -rays are electromagnetic radiations of wavelengths larger than -rays.\n\nChoose the most appropriate answer from the options given below:",
       [
         "A, B and C only",
         "A, B and D only",
@@ -5297,7 +5297,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A sheet is placed on a horizontal surface in front of a strong magnetic pole. A force is needed to: A. hold the sheet there if it is magnetic. B. hold the sheet there if it is non-magnetic. C. move the sheet away from the pole with uniform velocity if it is conducting. D. move the sheet away from the pole with uniform velocity if it is both, non-conducting and non- polar. Choose the correct statement(s) from the options given below:",
+      "A sheet is placed on a horizontal surface in front of a strong magnetic pole. A force is needed to:\n\nA. hold the sheet there if it is magnetic.\nB. hold the sheet there if it is non-magnetic.\nC. move the sheet away from the pole with uniform velocity if it is conducting.\nD. move the sheet away from the pole with uniform velocity if it is both, non-conducting and non- polar. Choose the correct statement(s) from the options given below:",
       [
         "B and D only",
         "A and C only",
@@ -5959,7 +5959,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List - I with List - II List - I List - II (a) Gravitational constant (G) (i) (b) Gravitational potential energy (ii) (c) Gravitational potential (iii) (d) Gravitational intensity (iv) Choose the correct answer from the options given below",
+      "Match List - I with List - II List - I List - II (a) Gravitational constant (G) (i) (b) Gravitational potential energy (ii) (c) Gravitational potential (iii) (d) Gravitational intensity (iv)\n\nChoose the correct answer from the options given below",
       [
         "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)",
         "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)",
@@ -6537,7 +6537,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "phy-ch9": [
     [
-      "Match List I with List II: List I List I I A. Young's Modulus I. B. Compressibility II. C. Bulk Modulus III. D. Poisson's Ratio IV. Choose the correct answer from the options given below:",
+      "Match List I with List II: List I List I I\n\nA. Young's Modulus I.\nB. Compressibility II.\nC. Bulk Modulus III.\nD. Poisson's Ratio IV.\n\nChoose the correct answer from the options given below:",
       [
         "A-IV, B-I, C-II, D-III",
         "A-III, B-II, C-I, D-IV",
@@ -6549,7 +6549,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List I with List II. List-I List-II A. I. de Broglie wavelength B. Diffraction and Interference II. Particle nature of light C. III. Wave nature of light D. Compton effect IV. Energy of photon",
+      "Match List I with List II. List-I List-II\n\nA. I. de Broglie wavelength\nB. Diffraction and Interference II. Particle nature of light\nC. III. Wave nature of light\nD. Compton effect IV. Energy of photon",
       [
         "A-IV, B-I, C-II, D-III",
         "A-IV, B-III, C-II, D-I",
@@ -6573,7 +6573,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Four statements are given ( is mass number): A. The volume of a nucleus is proportional to. B. The volume of a nucleus is proportional to. C. The difference in mass of an atom and its nucleus is called the mass defect. D. The difference in mass of a nucleus and its constituents is called the mass defect. Choose the correct answer from the options given below:",
+      "Four statements are given ( is mass number):\n\nA. The volume of a nucleus is proportional to.\nB. The volume of a nucleus is proportional to.\nC. The difference in mass of an atom and its nucleus is called the mass defect.\nD. The difference in mass of a nucleus and its constituents is called the mass defect.\n\nChoose the correct answer from the options given below:",
       [
         "A and C are true, but B and D are false",
         "B and C are true, but A and D are false",
@@ -6585,7 +6585,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Two statements are given below: A. When the forward bias voltage across a p-n junction diode increases above a certain threshold B. This current is called reverse saturation current. Choose the correct answer from the options given below:",
+      "Two statements are given below: A. When the forward bias voltage across a p-n junction diode increases above a certain threshold B. This current is called reverse saturation current.\n\nChoose the correct answer from the options given below:",
       [
         "Both Statements A and B are true",
         "Statement A is true, but Statement B is false",
@@ -6597,7 +6597,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following statements are correct? A. Inside a conductor, the electrostatic field is zero. B. Electric field at the surface of a charged conductor does not depend on its surface charge density. C. The interior of a charged conductor can have no excess charge in the static situation. D. At the surface of a charged conductor, the electrostatic field must be normal to the surface at every point. E. The electrostatic potential is zero everywhere inside a charged conductor. Choose the correct answer from the options given below:",
+      "Which of the following statements are correct?\n\nA. Inside a conductor, the electrostatic field is zero.\nB. Electric field at the surface of a charged conductor does not depend on its surface charge density.\nC. The interior of a charged conductor can have no excess charge in the static situation.\nD. At the surface of a charged conductor, the electrostatic field must be normal to the surface at every point.\nE. The electrostatic potential is zero everywhere inside a charged conductor.\n\nChoose the correct answer from the options given below:",
       [
         "A, B and D only",
         "A, C and E only",
@@ -6633,7 +6633,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List I with List II: List-I List-II (Electromagnetic (Production) wave) A. Microwave I. Electrons in atoms emit light when they move from a higher energy level to a lower energy level B. Visible light II. Radioactive decay of nucleus C. Gamma rays III. Vibration of atoms and molecules D. Infra-red rays IV. Klystron valve or magnetron valve Choose the correct answer from the options given below:",
+      "Match List I with List II: List-I List-II (Electromagnetic (Production) wave)\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Microwave || I. Electrons in atoms emit light when they move from a higher energy level to a lower energy level\nB. Visible light || II. Radioactive decay of nucleus\nC. Gamma rays || III. Vibration of atoms and molecules\nD. Infra-red rays || IV. Klystron valve or magnetron valve\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "A-III, B-I, C-II, D-IV",
         "A-III, B-IV, C-I, D-II",
@@ -6693,7 +6693,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List I with List II: List I List II A. to I. 410.2 B. to II. 434.1 C. to III. 656.3 D. to IV. 486.1 Choose the correct answer from the options given below:",
+      "Match List I with List II:\n\n[[TABLE]]\n[[TH]] List I || List II\nA. to || I. 410.2\nB. to || II. 434.1\nC. to || III. 656.3\nD. to || IV. 486.1\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "A-II, B-I, C-IV, D-III",
         "A-III, B-IV, C-II, D-I",
@@ -6705,7 +6705,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List I with List II List I List II (Material) (Susceptibility ($$\\chi)) A. Diamagnetic I. B. Ferromagnetic II. C. Paramagnetic III. D. Non-magnetic IV. (a small positive number) Choose the correct answer from the options given below.",
+      "Match List I with List II List I List II (Material) (Susceptibility ($$\\chi))\n\nA. Diamagnetic I.\nB. Ferromagnetic II.\nC. Paramagnetic III.\nD. Non-magnetic IV. (a small positive number)\n\nChoose the correct answer from the options given below.",
       [
         "A-II, B-III, C-IV, D-I",
         "A-II, B-I, C-III, D-IV",
@@ -6741,7 +6741,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: Statement I: Photovoltaic devices can convert optical radiation into electricity. Statement II: Zener diode is designed to operate under reverse bias in breakdown region. In the light of the above statements, choose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\n**Statement I:** Photovoltaic devices can convert optical radiation into electricity.\n**Statement II:** Zener diode is designed to operate under reverse bias in breakdown region.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are incorrect.",
         "Statement I is correct but Statement II is incorrect.",
@@ -6765,7 +6765,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "For Young's double slit experiment, two statements are given below: Statement I: If screen is moved away from the plane of slits, angular separation of the fringes Statement II: If the monochromatic source is replaced by another monochromatic source of larger wavelength, the angular separation of fringes decreases. In the light of the above statements, choose the correct answer from the options given below:",
+      "For Young's double slit experiment, two statements are given below:\n\n**Statement I:** If screen is moved away from the plane of slits, angular separation of the fringes\n**Statement II:** If the monochromatic source is replaced by another monochromatic source of larger wavelength, the angular separation of fringes decreases.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are false",
         "Statement I is true but Statement II is false",
@@ -6885,7 +6885,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements Statement I: The law of radioactive decay states that the number of nuclei undergoing the decay Statement II: The half-life of a radionuclide is the sum of the life time of all nuclei, divided by the initial concentration of the nuclei at time t = 0. In the light of the above statements, choose the most appropriate answer from the options given below:",
+      "Given below are two statements\n\n**Statement I:** The law of radioactive decay states that the number of nuclei undergoing the decay\n**Statement II:** The half-life of a radionuclide is the sum of the life time of all nuclei, divided by the initial concentration of the nuclei at time t = 0.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
       [
         "Statement I is incorrect but statement II is correct",
         "Both statement I and statement II are correct",
@@ -8411,7 +8411,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: Statement I: Atoms are electrically neutral as they contain equal number of positive and negative Statement II: Atoms of each element are stable and emit their characteristic spectrum. In the light of the above statements, choose the most appropriate answer from the options given below.",
+      "Given below are two statements:\n\n**Statement I:** Atoms are electrically neutral as they contain equal number of positive and negative\n**Statement II:** Atoms of each element are stable and emit their characteristic spectrum.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below.",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -8435,7 +8435,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: One is labelled as Assertion and the other is labelled as Reason. summer. Reason R: The layer of foam insulation prohibits heat transfer, as it contains air pockets. In the light of the above statements, choose the correct answer from the options given below.",
+      "Given below are two statements: One is labelled as Assertion and the other is labelled as Reason. summer. Reason R: The layer of foam insulation prohibits heat transfer, as it contains air pockets. In the light of the above statements,\n\nchoose the correct answer from the options given below.",
       [
         "A is true but R is false.",
         "A is false but R is true.",
@@ -8735,7 +8735,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Thermodynamic processes are indicated in the following diagram. Match the following Column-1 Column-2 P. Process I A. Adiabatic Q. Process II B. Isobaric R. Process III C. Isochoric S. Process IV D. Isothermal",
+      "Thermodynamic processes are indicated in the following diagram. Match the following Column-1 Column-2 P. Process I\n\nA. Adiabatic Q. Process II\nB. Isobaric R. Process III\nC. Isochoric S. Process IV\nD. Isothermal",
       [
         "P C, Q A, R D, S B",
         "P C, Q D, R B, S A",
@@ -10177,7 +10177,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "If the plates of a parallel plate capacitor connected to a battery are moved close to each other, then A. the charge stored in it, increases. B. the energy stored in it, decreases. C. its capacitance increases. D. the ratio of charge to its potential remains the same. E. the product of charge and voltage increases. Choose the most appropriate answer from the options given below:",
+      "If the plates of a parallel plate capacitor connected to a battery are moved close to each other, then\n\nA. the charge stored in it, increases.\nB. the energy stored in it, decreases.\nC. its capacitance increases.\nD. the ratio of charge to its potential remains the same.\nE. the product of charge and voltage increases.\n\nChoose the most appropriate answer from the options given below:",
       [
         "A, B and E only",
         "A, C and E only",
@@ -10201,7 +10201,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The two-dimensional motion of a particle, described by is a/an: A. parabolic path B. elliptical path C. periodic motion D. simple harmonic motion Choose the correct answer from the options given below:",
+      "The two-dimensional motion of a particle, described by is a/an:\n\nA. parabolic path\nB. elliptical path\nC. periodic motion\nD. simple harmonic motion\n\nChoose the correct answer from the options given below:",
       [
         "B, C and D only",
         "A, B and C only",
@@ -10261,7 +10261,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List-I List-II (x-y graphs) (Situations) (a) (i) Total mechanical energy is conserved (b) (ii) Bob of a pendulum is oscillating under negligible air friction (c) (iii) Restoring force of a spring List-I List-II (x-y graphs) (Situations) (d) (iv) Bob of a pendulum is oscillating along with air friction Choose the correct answer from the options given below",
+      "Match List-I with List-II List-I List-II (x-y graphs) (Situations) (a) (i) Total mechanical energy is conserved (b) (ii) Bob of a pendulum is oscillating under negligible air friction (c) (iii) Restoring force of a spring List-I List-II (x-y graphs) (Situations) (d) (iv) Bob of a pendulum is oscillating along with air friction\n\nChoose the correct answer from the options given below",
       [
         "(a) - (iii), (b) - (ii), (c) - (i), (d) - (iv)",
         "(a) - (iv), (b) - (ii), (c) - (iii), (d) - (i)",
@@ -10815,7 +10815,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "phy-ch12": [
     [
-      "In interference and diffraction, the light energy is redistributed. If it reduces in one region, producing a dark fringe, it increases in another region, producing a bright fringe. conservation of energy. B. Diffraction and interference are characteristics exhibited only by light waves. Choose the correct answer from the options given below:",
+      "In interference and diffraction, the light energy is redistributed. If it reduces in one region, producing a dark fringe, it increases in another region, producing a bright fringe. conservation of energy. B. Diffraction and interference are characteristics exhibited only by light waves.\n\nChoose the correct answer from the options given below:",
       [
         "is true and is also true",
         "is false, but is true",
@@ -10875,7 +10875,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Interference pattern can be observed due to superposition of the following waves: A. B. C. D. Choose the correct answer from the options given below.",
+      "Interference pattern can be observed due to superposition of the following waves: A. B. C. D.\n\nChoose the correct answer from the options given below.",
       [
         "B and C",
         "B and D",
@@ -12169,7 +12169,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "phy-ch19": [
     [
-      "Match List - I with List - II List - I List - II (Electromagnetic waves) (Wavelength) (a) AM radio waves (i) m (b) Microwaves (ii) m (c) Infrared radiations (iii) m (d) X-rays (iv) m Choose the correct answer from the options given below",
+      "Match List - I with List - II List - I List - II (Electromagnetic waves) (Wavelength) (a) AM radio waves (i) m (b) Microwaves (ii) m (c) Infrared radiations (iii) m (d) X-rays (iv) m\n\nChoose the correct answer from the options given below",
       [
         "(a) - (iv), (b) - (iii), (c) - (ii), (d) - (i)",
         "(a) - (iii), (b) - (ii), (c) - (i), (d) - (iv)",
