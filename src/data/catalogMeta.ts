@@ -11,8 +11,8 @@ export interface ChapterCatalogEntry {
 }
 
 export const CATALOG_TOTAL_CHAPTERS = 82;
-export const CATALOG_TOTAL_QUESTIONS = 13638;
-export const CATALOG_TOTAL_PYQ_COUNT = 3006;
+export const CATALOG_TOTAL_QUESTIONS = 20021;
+export const CATALOG_TOTAL_PYQ_COUNT = 9389;
 
 export const CATALOG_COUNTS = {
   "bioLabVisuals": 250,
@@ -27,19 +27,19 @@ export const CATALOG_COUNTS = {
 export const CATALOG_SUBJECT_TOTALS: Record<SubjectId, { chapters: number; total: number }> = {
   "zoology": {
     "chapters": 16,
-    "total": 1317
+    "total": 3222
   },
   "botany": {
     "chapters": 17,
-    "total": 1313
+    "total": 3704
   },
   "chemistry": {
     "chapters": 22,
-    "total": 6201
+    "total": 7249
   },
   "physics": {
     "chapters": 27,
-    "total": 4807
+    "total": 5846
   }
 };
 
@@ -51,7 +51,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Animal Kingdom",
     "classLevel": "Class XI",
     "subject": "zoology",
-    "questionCount": 113
+    "questionCount": 260
   },
   {
     "id": "ch2a",
@@ -60,7 +60,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Animal Tissues",
     "classLevel": "Class XI",
     "subject": "zoology",
-    "questionCount": 68
+    "questionCount": 140
   },
   {
     "id": "ch2b",
@@ -69,7 +69,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Animal Morphology",
     "classLevel": "Class XI",
     "subject": "zoology",
-    "questionCount": 63
+    "questionCount": 155
   },
   {
     "id": "ch3",
@@ -78,7 +78,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Biomolecules",
     "classLevel": "Class XI",
     "subject": "zoology",
-    "questionCount": 95
+    "questionCount": 269
   },
   {
     "id": "ch5",
@@ -87,7 +87,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Breathing & Gases",
     "classLevel": "Class XI",
     "subject": "zoology",
-    "questionCount": 72
+    "questionCount": 149
   },
   {
     "id": "ch6",
@@ -96,7 +96,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Body Fluids & Circulation",
     "classLevel": "Class XI",
     "subject": "zoology",
-    "questionCount": 84
+    "questionCount": 213
   },
   {
     "id": "ch7",
@@ -105,7 +105,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Excretory Products",
     "classLevel": "Class XI",
     "subject": "zoology",
-    "questionCount": 59
+    "questionCount": 128
   },
   {
     "id": "ch8",
@@ -114,7 +114,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Locomotion & Movement",
     "classLevel": "Class XI",
     "subject": "zoology",
-    "questionCount": 80
+    "questionCount": 157
   },
   {
     "id": "ch9",
@@ -123,7 +123,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Neural Control",
     "classLevel": "Class XI",
     "subject": "zoology",
-    "questionCount": 104
+    "questionCount": 219
   },
   {
     "id": "ch10",
@@ -132,7 +132,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Chemical Coordination",
     "classLevel": "Class XI",
     "subject": "zoology",
-    "questionCount": 88
+    "questionCount": 263
   },
   {
     "id": "ch12",
@@ -141,7 +141,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Human Reproduction",
     "classLevel": "Class XII",
     "subject": "zoology",
-    "questionCount": 110
+    "questionCount": 236
   },
   {
     "id": "ch13",
@@ -150,7 +150,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Reproductive Health",
     "classLevel": "Class XII",
     "subject": "zoology",
-    "questionCount": 60
+    "questionCount": 164
   },
   {
     "id": "ch14",
@@ -159,7 +159,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Evolution",
     "classLevel": "Class XII",
     "subject": "zoology",
-    "questionCount": 82
+    "questionCount": 220
   },
   {
     "id": "ch15",
@@ -168,7 +168,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Human Health & Disease",
     "classLevel": "Class XII",
     "subject": "zoology",
-    "questionCount": 93
+    "questionCount": 247
   },
   {
     "id": "ch17",
@@ -177,7 +177,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Biotech: Principles",
     "classLevel": "Class XII",
     "subject": "zoology",
-    "questionCount": 86
+    "questionCount": 274
   },
   {
     "id": "ch18",
@@ -186,7 +186,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Biotech Applications",
     "classLevel": "Class XII",
     "subject": "zoology",
-    "questionCount": 60
+    "questionCount": 128
   },
   {
     "id": "bot-ch1",
@@ -195,7 +195,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Living World",
     "classLevel": "Class XI",
     "subject": "botany",
-    "questionCount": 72
+    "questionCount": 176
   },
   {
     "id": "bot-ch2",
@@ -204,7 +204,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Biological Classification",
     "classLevel": "Class XI",
     "subject": "botany",
-    "questionCount": 83
+    "questionCount": 223
   },
   {
     "id": "bot-ch3",
@@ -213,7 +213,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Plant Kingdom",
     "classLevel": "Class XI",
     "subject": "botany",
-    "questionCount": 65
+    "questionCount": 226
   },
   {
     "id": "bot-ch4",
@@ -222,7 +222,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Morphology of Plants",
     "classLevel": "Class XI",
     "subject": "botany",
-    "questionCount": 55
+    "questionCount": 196
   },
   {
     "id": "bot-ch5",
@@ -231,7 +231,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Anatomy of Plants",
     "classLevel": "Class XI",
     "subject": "botany",
-    "questionCount": 82
+    "questionCount": 242
   },
   {
     "id": "bot-ch6",
@@ -240,7 +240,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Cell: Unit of Life",
     "classLevel": "Class XI",
     "subject": "botany",
-    "questionCount": 90
+    "questionCount": 261
   },
   {
     "id": "bot-ch7",
@@ -249,7 +249,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Cell Cycle & Division",
     "classLevel": "Class XI",
     "subject": "botany",
-    "questionCount": 95
+    "questionCount": 210
   },
   {
     "id": "bot-ch10",
@@ -258,7 +258,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Photosynthesis",
     "classLevel": "Class XI",
     "subject": "botany",
-    "questionCount": 95
+    "questionCount": 214
   },
   {
     "id": "bot-ch11",
@@ -267,7 +267,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Respiration in Plants",
     "classLevel": "Class XI",
     "subject": "botany",
-    "questionCount": 50
+    "questionCount": 131
   },
   {
     "id": "bot-ch12",
@@ -276,7 +276,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Plant Growth",
     "classLevel": "Class XI",
     "subject": "botany",
-    "questionCount": 80
+    "questionCount": 189
   },
   {
     "id": "bot-ch14",
@@ -285,7 +285,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Sexual Reproduction",
     "classLevel": "Class XII",
     "subject": "botany",
-    "questionCount": 108
+    "questionCount": 275
   },
   {
     "id": "bot-ch15",
@@ -294,7 +294,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Inheritance & Variation",
     "classLevel": "Class XII",
     "subject": "botany",
-    "questionCount": 100
+    "questionCount": 328
   },
   {
     "id": "bot-ch16",
@@ -303,7 +303,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Molecular Basis",
     "classLevel": "Class XII",
     "subject": "botany",
-    "questionCount": 114
+    "questionCount": 408
   },
   {
     "id": "bot-ch18",
@@ -312,7 +312,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Microbes in Welfare",
     "classLevel": "Class XII",
     "subject": "botany",
-    "questionCount": 57
+    "questionCount": 164
   },
   {
     "id": "bot-ch19",
@@ -321,7 +321,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Organisms & Populations",
     "classLevel": "Class XII",
     "subject": "botany",
-    "questionCount": 60
+    "questionCount": 172
   },
   {
     "id": "bot-ch20",
@@ -330,7 +330,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Ecosystem",
     "classLevel": "Class XII",
     "subject": "botany",
-    "questionCount": 55
+    "questionCount": 158
   },
   {
     "id": "bot-ch21",
@@ -339,7 +339,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Biodiversity",
     "classLevel": "Class XII",
     "subject": "botany",
-    "questionCount": 52
+    "questionCount": 131
   },
   {
     "id": "chem-ch1",
@@ -348,7 +348,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Basic Concepts",
     "classLevel": "Class XI",
     "subject": "chemistry",
-    "questionCount": 245
+    "questionCount": 319
   },
   {
     "id": "chem-ch2",
@@ -357,7 +357,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Structure of Atom",
     "classLevel": "Class XI",
     "subject": "chemistry",
-    "questionCount": 318
+    "questionCount": 365
   },
   {
     "id": "chem-ch3",
@@ -366,7 +366,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Periodicity",
     "classLevel": "Class XI",
     "subject": "chemistry",
-    "questionCount": 293
+    "questionCount": 347
   },
   {
     "id": "chem-ch4",
@@ -375,7 +375,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Chemical Bonding",
     "classLevel": "Class XI",
     "subject": "chemistry",
-    "questionCount": 490
+    "questionCount": 542
   },
   {
     "id": "chem-ch6",
@@ -384,7 +384,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Thermodynamics",
     "classLevel": "Class XI",
     "subject": "chemistry",
-    "questionCount": 351
+    "questionCount": 410
   },
   {
     "id": "chem-ch7",
@@ -393,7 +393,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Equilibrium",
     "classLevel": "Class XI",
     "subject": "chemistry",
-    "questionCount": 494
+    "questionCount": 563
   },
   {
     "id": "chem-ch8",
@@ -402,7 +402,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Redox Reactions",
     "classLevel": "Class XI",
     "subject": "chemistry",
-    "questionCount": 191
+    "questionCount": 225
   },
   {
     "id": "chem-ch11",
@@ -411,7 +411,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "p-Block (XI)",
     "classLevel": "Class XI",
     "subject": "chemistry",
-    "questionCount": 220
+    "questionCount": 290
   },
   {
     "id": "chem-ch12",
@@ -420,7 +420,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Basic Organic Chem",
     "classLevel": "Class XI",
     "subject": "chemistry",
-    "questionCount": 404
+    "questionCount": 454
   },
   {
     "id": "chem-ch13",
@@ -429,7 +429,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Hydrocarbons",
     "classLevel": "Class XI",
     "subject": "chemistry",
-    "questionCount": 271
+    "questionCount": 289
   },
   {
     "id": "chem-ch16",
@@ -438,7 +438,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Solutions",
     "classLevel": "Class XII",
     "subject": "chemistry",
-    "questionCount": 271
+    "questionCount": 340
   },
   {
     "id": "chem-ch17",
@@ -447,7 +447,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Electrochemistry",
     "classLevel": "Class XII",
     "subject": "chemistry",
-    "questionCount": 255
+    "questionCount": 326
   },
   {
     "id": "chem-ch18",
@@ -456,7 +456,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Chemical Kinetics",
     "classLevel": "Class XII",
     "subject": "chemistry",
-    "questionCount": 275
+    "questionCount": 334
   },
   {
     "id": "chem-ch21",
@@ -465,7 +465,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "p-Block (XII)",
     "classLevel": "Class XII",
     "subject": "chemistry",
-    "questionCount": 333
+    "questionCount": 367
   },
   {
     "id": "chem-ch22",
@@ -474,7 +474,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "d- and f-Block",
     "classLevel": "Class XII",
     "subject": "chemistry",
-    "questionCount": 251
+    "questionCount": 292
   },
   {
     "id": "chem-ch23",
@@ -483,7 +483,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Coordination Comp.",
     "classLevel": "Class XII",
     "subject": "chemistry",
-    "questionCount": 325
+    "questionCount": 387
   },
   {
     "id": "chem-ch24",
@@ -492,7 +492,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Haloalkanes",
     "classLevel": "Class XII",
     "subject": "chemistry",
-    "questionCount": 198
+    "questionCount": 233
   },
   {
     "id": "chem-ch25",
@@ -501,7 +501,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Alcohols & Phenols",
     "classLevel": "Class XII",
     "subject": "chemistry",
-    "questionCount": 206
+    "questionCount": 232
   },
   {
     "id": "chem-ch26",
@@ -510,7 +510,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Aldehydes & Ketones",
     "classLevel": "Class XII",
     "subject": "chemistry",
-    "questionCount": 327
+    "questionCount": 359
   },
   {
     "id": "chem-ch27",
@@ -519,7 +519,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Amines",
     "classLevel": "Class XII",
     "subject": "chemistry",
-    "questionCount": 221
+    "questionCount": 240
   },
   {
     "id": "chem-ch28",
@@ -528,7 +528,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Biomolecules",
     "classLevel": "Class XII",
     "subject": "chemistry",
-    "questionCount": 217
+    "questionCount": 256
   },
   {
     "id": "chem-ch29",
@@ -537,7 +537,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Practical Chemistry",
     "classLevel": "Class XII",
     "subject": "chemistry",
-    "questionCount": 45
+    "questionCount": 79
   },
   {
     "id": "phy-ch0",
@@ -546,7 +546,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Basic Maths & Vectors",
     "classLevel": "Class XI",
     "subject": "physics",
-    "questionCount": 127
+    "questionCount": 128
   },
   {
     "id": "phy-ch1",
@@ -555,7 +555,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Units & Measurement",
     "classLevel": "Class XI",
     "subject": "physics",
-    "questionCount": 217
+    "questionCount": 382
   },
   {
     "id": "phy-ch2",
@@ -564,7 +564,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Motion in Straight Line",
     "classLevel": "Class XI",
     "subject": "physics",
-    "questionCount": 266
+    "questionCount": 330
   },
   {
     "id": "phy-ch3",
@@ -573,7 +573,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Motion in a Plane",
     "classLevel": "Class XI",
     "subject": "physics",
-    "questionCount": 221
+    "questionCount": 269
   },
   {
     "id": "phy-ch4",
@@ -582,7 +582,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Laws of Motion",
     "classLevel": "Class XI",
     "subject": "physics",
-    "questionCount": 280
+    "questionCount": 313
   },
   {
     "id": "phy-ch5",
@@ -591,7 +591,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Work, Energy & Power",
     "classLevel": "Class XI",
     "subject": "physics",
-    "questionCount": 182
+    "questionCount": 263
   },
   {
     "id": "phy-ch5b",
@@ -609,7 +609,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "COM & Collision",
     "classLevel": "Class XI",
     "subject": "physics",
-    "questionCount": 146
+    "questionCount": 189
   },
   {
     "id": "phy-ch7",
@@ -618,7 +618,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Rotational Motion",
     "classLevel": "Class XI",
     "subject": "physics",
-    "questionCount": 256
+    "questionCount": 310
   },
   {
     "id": "phy-ch8",
@@ -627,7 +627,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Gravitation",
     "classLevel": "Class XI",
     "subject": "physics",
-    "questionCount": 220
+    "questionCount": 274
   },
   {
     "id": "phy-ch9",
@@ -636,7 +636,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Properties of Matter",
     "classLevel": "Class XI",
     "subject": "physics",
-    "questionCount": 229
+    "questionCount": 375
   },
   {
     "id": "phy-ch10",
@@ -645,7 +645,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Heat & Thermodynamics",
     "classLevel": "Class XI",
     "subject": "physics",
-    "questionCount": 522
+    "questionCount": 675
   },
   {
     "id": "phy-ch11",
@@ -654,7 +654,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Oscillations",
     "classLevel": "Class XI",
     "subject": "physics",
-    "questionCount": 235
+    "questionCount": 292
   },
   {
     "id": "phy-ch12",
@@ -663,7 +663,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Waves",
     "classLevel": "Class XI",
     "subject": "physics",
-    "questionCount": 229
+    "questionCount": 330
   },
   {
     "id": "phy-ch13",
@@ -681,7 +681,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Current Electricity",
     "classLevel": "Class XII",
     "subject": "physics",
-    "questionCount": 178
+    "questionCount": 182
   },
   {
     "id": "phy-ch15",
@@ -690,7 +690,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Capacitor",
     "classLevel": "Class XII",
     "subject": "physics",
-    "questionCount": 125
+    "questionCount": 127
   },
   {
     "id": "phy-ch16",
@@ -699,7 +699,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Magnetism",
     "classLevel": "Class XII",
     "subject": "physics",
-    "questionCount": 192
+    "questionCount": 196
   },
   {
     "id": "phy-ch17",
@@ -708,7 +708,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "EMI",
     "classLevel": "Class XII",
     "subject": "physics",
-    "questionCount": 128
+    "questionCount": 129
   },
   {
     "id": "phy-ch18",
@@ -726,7 +726,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "EM Waves",
     "classLevel": "Class XII",
     "subject": "physics",
-    "questionCount": 48
+    "questionCount": 51
   },
   {
     "id": "phy-ch20",
@@ -735,7 +735,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Ray Optics",
     "classLevel": "Class XII",
     "subject": "physics",
-    "questionCount": 131
+    "questionCount": 134
   },
   {
     "id": "phy-ch21",
@@ -753,7 +753,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Dual Nature & Matter Waves",
     "classLevel": "Class XII",
     "subject": "physics",
-    "questionCount": 103
+    "questionCount": 107
   },
   {
     "id": "phy-ch23",
@@ -762,7 +762,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Nuclear Physics",
     "classLevel": "Class XII",
     "subject": "physics",
-    "questionCount": 80
+    "questionCount": 85
   },
   {
     "id": "phy-ch24",
@@ -771,7 +771,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Atomic Structure",
     "classLevel": "Class XII",
     "subject": "physics",
-    "questionCount": 30
+    "questionCount": 35
   },
   {
     "id": "phy-ch25",
@@ -780,7 +780,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "shortTitle": "Semiconductors",
     "classLevel": "Class XII",
     "subject": "physics",
-    "questionCount": 130
+    "questionCount": 138
   }
 ];
 

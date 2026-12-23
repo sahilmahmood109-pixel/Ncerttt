@@ -1,4 +1,8 @@
-import { ChapterMeta, CustomQuestionRecord, Question, QuestionOverride, SectionType } from '../types/ncert';
+import { ChapterMeta, CustomQuestionRecord, Question, QuestionOverride, SectionType, SubjectId } from '../types/ncert';
+import { buildChapterPyqs, RawPyqTuple } from './pyq/pyqHelper';
+import { NEET_ARCHIVE_BIO_PYQS } from './pyq/neetArchiveBioPyqs';
+import { NEET_ARCHIVE_CHEM_PYQS } from './pyq/neetArchiveChemPyqs';
+import { NEET_ARCHIVE_PHY_PYQS } from './pyq/neetArchivePhyPyqs';
 import { ch01 } from './chapters/ch01';
 import { ch02a } from './chapters/ch02a';
 import { ch02b } from './chapters/ch02b';
@@ -85,6 +89,29 @@ import { phy23 } from './physics/phy23';
 import { phy24 } from './physics/phy24';
 import { phy25 } from './physics/phy25';
 
+function withArchivePyqs(
+  ch: ChapterMeta,
+  subject: SubjectId,
+  archiveMap: Record<string, RawPyqTuple[]>
+): ChapterMeta {
+  const extraTuples = archiveMap[ch.id];
+  if (!extraTuples || extraTuples.length === 0) {
+    return { ...ch, subject, maxMarks: ch.questions.length * 4 };
+  }
+  const existingPyqCount = ch.questions.reduce(
+    (count, q) => (q.section === 'pyq' ? count + 1 : count),
+    0
+  );
+  const extraPyqs = buildChapterPyqs(ch.id, extraTuples, existingPyqCount + 1);
+  const merged = [...ch.questions, ...extraPyqs];
+  return {
+    ...ch,
+    subject,
+    questions: merged,
+    maxMarks: merged.length * 4,
+  };
+}
+
 /**
  * Active NCERT Zoology chapters (16 chapters; Chapters 4, 11, and 16 intentionally skipped).
  */
@@ -105,7 +132,7 @@ export const ZOOLOGY_CHAPTERS: ChapterMeta[] = [
   ch15,
   ch17,
   ch18,
-].map((ch) => ({ ...ch, subject: 'zoology' as const, maxMarks: ch.questions.length * 4 }));
+].map((ch) => withArchivePyqs(ch, 'zoology', NEET_ARCHIVE_BIO_PYQS));
 
 /**
  * Active NCERT Botany chapters (17 chapters: 10 Class XI + 7 Class XII).
@@ -128,7 +155,7 @@ export const BOTANY_CHAPTERS: ChapterMeta[] = [
   bot19,
   bot20,
   bot21,
-].map((ch) => ({ ...ch, subject: 'botany' as const, maxMarks: ch.questions.length * 4 }));
+].map((ch) => withArchivePyqs(ch, 'botany', NEET_ARCHIVE_BIO_PYQS));
 
 /**
  * Active NCERT Chemistry chapters (22 chapters: 10 Class XI + 11 Class XII + Practical Chemistry · NCERT + PYQs + 3,087 Sahil Suggested Module Qs).
@@ -159,10 +186,10 @@ export const CHEMISTRY_CHAPTERS: ChapterMeta[] = [
   chem27,
   chem28,
   chem29,
-].map((ch) => ({ ...ch, subject: 'chemistry' as const, maxMarks: ch.questions.length * 4 }));
+].map((ch) => withArchivePyqs(ch, 'chemistry', NEET_ARCHIVE_CHEM_PYQS));
 
 /**
- * Active NCERT Physics chapters (27 chapters: 14 Class XI + 13 Class XII · 1,036 NEET PYQs + 3,771 Sahil Suggested Module Qs).
+ * Active NCERT Physics chapters (27 chapters: 14 Class XI + 13 Class XII · NEET PYQs + Sahil Suggested Module Qs).
  */
 export const PHYSICS_CHAPTERS: ChapterMeta[] = [
   phy00,
@@ -192,7 +219,7 @@ export const PHYSICS_CHAPTERS: ChapterMeta[] = [
   phy23,
   phy24,
   phy25,
-].map((ch) => ({ ...ch, subject: 'physics' as const, maxMarks: ch.questions.length * 4 }));
+].map((ch) => withArchivePyqs(ch, 'physics', NEET_ARCHIVE_PHY_PYQS));
 
 /**
  * Combined multi-subject chapterwise NCERT dataset (82 active chapters).

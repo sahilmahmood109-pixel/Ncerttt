@@ -10,13 +10,14 @@ export type RawPyqTuple = [
 
 export function buildChapterPyqs(
   chapterId: string,
-  items: RawPyqTuple[]
+  items: RawPyqTuple[],
+  startNumber = 1
 ): Question[] {
   return items.map(([prompt, options, answerNumber, examYearAndTopic, explanation], idx) => ({
-    id: `${chapterId}-pyq-${idx + 1}`,
+    id: `${chapterId}-pyq-${startNumber + idx}`,
     chapterId,
     section: 'pyq',
-    number: idx + 1,
+    number: startNumber + idx,
     prompt,
     options,
     correctIndex: answerNumber - 1,
