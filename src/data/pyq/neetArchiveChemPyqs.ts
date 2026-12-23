@@ -905,18 +905,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List I with List II:\n\nChoose the correct answer from the options given below:",
-      [
-        "A-II, B-III, C-I, D-IV",
-        "A-II, B-III, C-IV, D-I",
-        "A-II, B-IV, C-III, D-I",
-        "A-I, B-III, C-IV, D-II"
-      ],
-      2,
-      "NEET 2026 · Structure of Atom",
-      ""
-    ],
-    [
       "Consider the following schematic plots of orbital wavefunction against distance from the nucleus. The figure representing two radial nodes in the orbital is",
       [
         "D",
@@ -941,18 +929,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List I with List II. List I List II\n\nA. I. Shape of orbital\nB. II. Size of orbital\nC. III. Orientation of orbital\nD. n IV. Orientation of spin of electron\n\nChoose the correct answer from the options given below:",
-      [
-        "A-I, B-III, C-II, D-IV",
-        "A-III, B-IV, C-I, D-II",
-        "A-III, B-IV, C-II, D-I",
-        "A-II, B-I, C-IV, D-III"
-      ],
-      2,
-      "NEET 2024 · Structure of Atom",
-      ""
-    ],
-    [
       "The quantum numbers of four electrons are given below: I. II. III. IV. The correct decreasing order of energy of these electrons is",
       [
         "IV II III I",
@@ -965,7 +941,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The Balmer spectral line for H atom with lowest energy is located at. ( Rydberg constant)\n**Statement II:** When the temperature of blackbody increases, the maxima of the curve (intensity and wavelength) shifts to shorter wavelength.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The Balmer spectral line for H atom with lowest energy is located at. ( Rydberg constant)\nStatement II: When the temperature of blackbody increases, the maxima of the curve (intensity and wavelength) shifts to shorter wavelength.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is true but Statement II is false",
         "Statement I is false but Statement II is true",
@@ -977,7 +953,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The value of wave function, depends upon the coordinates of the electron in the\n**Statement II:** The probability of finding an electron at a point within an atom is proportional to the orbital wave function.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The value of wave function, depends upon the coordinates of the electron in the\nStatement II: The probability of finding an electron at a point within an atom is proportional to the orbital wave function.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is true but Statement II is false.",
         "Statement I is false but Statement II is true.",
@@ -1001,7 +977,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List-I List-II (quantum number) (orbital) (a) n = 2, l = 1 (i) 2s (b) n = 3, l = 2 (ii) 3s (c) n = 3, l = 0 (iii) 2p (d) n = 2, l = 0 (iv) 3d\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) n = 2, l = 1 || (i) 2s\n(b) n = 3, l = 2 || (ii) 3s\n(c) n = 3, l = 0 || (iii) 2p\n(d) n = 2, l = 0 || (iv) 3d\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) - (iii), (b) - (iv), (c) - (ii), (d) - (i)",
         "(a) - (iii), (b) - (iv), (c) - (i), (d) - (ii)",
@@ -1253,7 +1229,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Consider the following sets of quantum numbers: n l m s (i) 3 0 0 +1/2 (ii) 2 2 1 +1/2 (iii) 4 3 -2 -1/2 (iv) 1 0 -1 -1/2 (v) 3 2 3 +1/2 Which of the following sets of quantum number is not possible?",
+      "Consider the following sets of quantum numbers: n l m s\n\n(i) 3 0 0 +1/2\n(ii) 2 2 1 +1/2\n(iii) 4 3 -2 -1/2\n(iv) 1 0 -1 -1/2\n(v) 3 2 3 +1/2 Which of the following sets of quantum number is not possible?",
       [
         "(i), (ii), (iii) and (iv)",
         "(ii), (iv) and (v)",
@@ -1471,30 +1447,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List I with List II: List - I List - II",
-      [
-        "Nitrogen atom (I) Paramagnetic",
-        "Fluorine molecule (II) Most reactive element in group 18",
-        "Oxygen molecule (III) Element with highest ionisation enthalpy in group 15",
-        "Xenon atom (IV) Strongest oxidising agent Identify the correct answer from the options given below:"
-      ],
-      4,
-      "NEET 2024 (Re-Examination) · Periodicity",
-      ""
-    ],
-    [
-      "Match List I with List II: List - I List - II (Block/group in periodic table) (Element)",
-      [
-        "Lanthanoid (I) Ce",
-        "d-block element (II) As",
-        "p-block element (III) Cs",
-        "s-block element (IV) Mn Choose the correct answer from the options given below:"
-      ],
-      3,
-      "NEET 2024 (Re-Examination) · Periodicity",
-      ""
-    ],
-    [
       "Amongst the following, the total number of species NOT having eight electrons around central atom in its outer most shell, is",
       [
         "2",
@@ -1507,7 +1459,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List - I with List - II. List - I List - II (a) Antacids (i) Salvarsan (b) Antihistamines (ii) Morphine (c) Analgesics (iii) Cimetidine (d) Antimicrobials (iv) Seldane\n\nChoose the correct answer from the options given below:",
+      "Match List - I with List - II. List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Antacids || (i) Salvarsan\n(b) Antihistamines || (ii) Morphine\n(c) Analgesics || (iii) Cimetidine\n(d) Antimicrobials || (iv) Seldane\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) - (iii), (b) - (ii), (c) - (iv), (d) - (i)",
         "(a) - (iii), (b) - (iv), (c) - (ii), (d) - (i)",
@@ -1519,7 +1471,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Fluorine is a stronger oxidising agent than chlorine because: (a) F-F bond has a low enthalpy of dissociation. (b) Fluoride ion (F ) has high hydration enthalpy. (c) Electron gain enthalpy of fluorine is less negative than chlorine. (d) Fluorine has a very small size.\n\nChoose the most appropriate answer from the options given:",
+      "Fluorine is a stronger oxidising agent than chlorine because:\n\n(a) F-F bond has a low enthalpy of dissociation.\n(b) Fluoride ion (F ) has high hydration enthalpy.\n(c) Electron gain enthalpy of fluorine is less negative than chlorine.\n(d) Fluorine has a very small size.\n\nChoose the most appropriate answer from the options given:",
       [
         "(b) and (c) only",
         "(a) and (b) only",
@@ -1555,7 +1507,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: Aspirin and Paracetamol belong to the class of narcotic analgesics. Statement II: Morphine and Heroin are non-narcotic analgesics. In the light of the above statements,\n\nchoose the correct answer from the options given below.",
+      "Given below are two statements: Aspirin and Paracetamol belong to the class of narcotic analgesics. Statement II: Morphine and Heroin are non-narcotic analgesics. In the light of the above statements, choose the correct answer from the options given below.",
       [
         "Statement I is incorrect but Statement II is true.",
         "Both Statement I and Statement II are true",
@@ -1579,18 +1531,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following: Oxide Nature",
-      [
-        "CO (i) Basic",
-        "BaO (ii) Neutral",
-        "Al2O3 (iii) Acidic",
-        "Cl2O7 (iv) Amphoteric Which of the following is correct option?"
-      ],
-      1,
-      "NEET 2020 Phase 1 · Periodicity",
-      ""
-    ],
-    [
       "An element has a body centered cubic (bcc) structure with a cell edge of 288 pm. The atomic radius is:",
       [
         "pm",
@@ -1603,7 +1543,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the element in column I with that in column II. Column I Column II (a) Copper (i) Non-metal (b) Fluorine (ii) Transition metal (c) Silicon (iii) Lanthanoid (d) Cerium (iv) Metalloid Identify the correct match:",
+      "Match the element in column I with that in column II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Copper || (i) Non-metal\n(b) Fluorine || (ii) Transition metal\n(c) Silicon || (iii) Lanthanoid\n(d) Cerium || (iv) Metalloid Identify the correct match:\n[[/TABLE]]",
       [
         "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
         "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)",
@@ -1624,18 +1564,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2020 Phase 2 · Periodicity",
-      ""
-    ],
-    [
-      "Match the oxide given in column A with its property given in column B Column-A Column-B (i) (a) Neutral (ii) (b) Basic (iii) (c) Acidic (iv) (d) Amphoteric Which of the following options has all correct pairs?",
-      [
-        "(i)-(b), (ii)-(d), (iii)-(a), (iv)-(c)",
-        "(i)-(b), (ii)-(a), (iii)-(d), (iv)-(c)",
-        "(i)-(c), (ii)-(b), (iii)-(a), (iv)-(d)",
-        "(i)-(a), (ii)-(d), (iii)-(b), (iv)-(c)"
-      ],
-      1,
-      "NEET 2019 (Odisha) · Periodicity",
       ""
     ],
     [
@@ -1879,7 +1807,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "For (i) I, (ii) Cl, (iii) Br, the increasing order of nucleophilicity would be",
+      "For\n\n(i) I,\n(ii) Cl,\n(iii) Br, the increasing order of nucleophilicity would be",
       [
         "Cl < Br <I",
         "I < Cl < Br",
@@ -2109,18 +2037,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "chem-ch4": [
     [
-      "Match List I with List II: List-I List-II\n\nA. I. bonds, bonds\nB. II. bonds, one lone pair\nC. III. bonds\nD. IV. bonds, bond\n\nChoose the correct answer from the options given below:",
-      [
-        "A-III, B-IV, C-II, D-I",
-        "A-IV, B-I, C-III, D-II",
-        "A-I, B-II, C-IV, D-III",
-        "A-II, B-III, C-I, D-IV"
-      ],
-      2,
-      "NEET 2026 · Chemical Bonding",
-      ""
-    ],
-    [
       "Identify the correct statement about from the following options:",
       [
         "It has T-shaped geometry with two lone pairs on Cl atom.",
@@ -2130,30 +2046,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2026 · Chemical Bonding",
-      ""
-    ],
-    [
-      "Match the species in List-I with their geometry in List-II. List-I List-II\n\nA. I. Tetrahedral\nB. II. Square Planar\nC. III. Trigonal bipyramidal\nD. IV. Square pyramidal\n\nChoose the correct answer from the options given below:",
-      [
-        "A-III, B-II, C-I, D-IV",
-        "A-IV, B-III, C-I, D-II",
-        "A-III, B-IV, C-I, D-II",
-        "A-III, B-I, C-II, D-IV"
-      ],
-      3,
-      "RE-NEET 2026 · Chemical Bonding",
-      ""
-    ],
-    [
-      "Match List-I with List-II List - I List - II A I; linear B II; pyramidal C III; distorted octahedral D IV; square pyramidal\n\nChoose the correct answer from the options given below:",
-      [
-        "A-IV, B-II, C-III, D-I",
-        "A-IV, B-II, C-I, D-III",
-        "A-II, B-I, C-IV, D-III",
-        "A-II, B-I, C-III, D-IV"
-      ],
-      3,
-      "NEET 2025 · Chemical Bonding",
       ""
     ],
     [
@@ -2217,31 +2109,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List - I List - II Molecule Bond enthalpy (kJ mol )",
-      [
-        "HCl (I) 435.8",
-        "N (II) 498",
-        "H (III) 946.0",
-        "O (IV) 431.0 Choose the correct answer from the options given below:"
-      ],
-      4,
-      "NEET 2024 (Re-Examination) · Chemical Bonding",
-      ""
-    ],
-    [
-      "Intermolecular forces are forces of attraction and repulsion between interacting particles that will include: B. dipole - induced dipole forces C. hydrogen bonding D. covalent bonding E. dispersion forces\n\nChoose the most appropriate answer from the options given below:",
-      [
-        "A, B, C, D are correct",
-        "A, B, C, E are correct",
-        "A, C, D, E are correct",
-        "B, C, D, E are correct"
-      ],
-      2,
-      "NEET 2023 · Chemical Bonding",
-      ""
-    ],
-    [
-      "Given below are two statements:\n\n**Statement I:** Hydrated chlorides and bromides of and on heating undergo hydrolysis.\n**Statement II:** Hydrated chlorides and bromides of and on heating undergo dehydration.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Hydrated chlorides and bromides of and on heating undergo hydrolysis.\nStatement II: Hydrated chlorides and bromides of and on heating undergo dehydration.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement-I is correct but Statement-II is false.",
         "Statement-I is incorrect but Statement-II is true.",
@@ -2253,7 +2121,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List-I List-II (Molecules) (Shape) (a) NH (i) Square pyramidal (b) ClF (ii) Trigonal bipyramidal (c) PCl (iii) Trigonal pyramidal (d) BrF (iv) T-shape\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) NH || (i) Square pyramidal\n(b) ClF || (ii) Trigonal bipyramidal\n(c) PCl || (iii) Trigonal pyramidal\n(d) BrF || (iv) T-shape\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) - (iii), (b) - (iv), (c) - (i), (d) - (ii)",
         "(a) - (ii), (b) - (iii), (c) - (iv), (d) - (i)",
@@ -2286,30 +2154,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2021 · Chemical Bonding",
-      ""
-    ],
-    [
-      "Match List - I with List - II: List - I List - II (a) (i) Square pyramidal (b) (ii) Trigonal planar (c) (iii) Octahedral (d) (iv) Trigonal bipyramidal\n\nChoose the correct answer from the options given below.",
-      [
-        "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)",
-        "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)",
-        "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
-        "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)"
-      ],
-      2,
-      "NEET 2021 · Chemical Bonding",
-      ""
-    ],
-    [
-      "Match the compounds of Xe in column I with the molecular structure in column II. Column I Column II (a) (i) Square planar (b) (ii) Linear (c) (iii) Square pyramidal (d) (iv) Pyramidal",
-      [
-        "(a)-(ii) (b)-(i) (c)-(iv) (d)-(iii)",
-        "(a)-(ii) (b)-(i) (c)-(iii) (d)-(iv)",
-        "(a)-(ii) (b)-(iv) (c)-(iii) (d)-(i)",
-        "(a)-(ii) (b)-(iii) (c)-(i) (d)-(iv)"
-      ],
-      1,
-      "NEET 2020 Phase 2 · Chemical Bonding",
       ""
     ],
     [
@@ -2393,18 +2237,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
         "The H O H bond angle in H2O is larger than the H C H bond angle in CH4."
       ],
       4,
-      "NEET 2016 Phase 1 · Chemical Bonding",
-      ""
-    ],
-    [
-      "Match the compounds given in column I with the hybridisation and shape given in column II and mark the correct option Column Column",
-      [
-        "XeF6 (i) distorted octahedral",
-        "XeO3 (ii) square planar",
-        "XeOF4 (iii) pyramidal",
-        "XeF4 (iv) square pyramidal"
-      ],
-      3,
       "NEET 2016 Phase 1 · Chemical Bonding",
       ""
     ],
@@ -3059,7 +2891,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List I (Equations) with List II (Type of processes) and select the correct option. List I List II Equations Type of processes\n\nA. Kp > Q (i) Non- spontaneous\nB. Go < RT ln Q (ii) Equilibrium\nC. Kp = Q (iii) Spontaneous and endothermic\nD. T> (iv) Spontaneous",
+      "Match List I (Equations) with List II (Type of processes) and select the correct option. List I List II Equations Type of processes\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Kp > Q || (i) Non- spontaneous\nB. Go < RT ln Q || (ii) Equilibrium\nC. Kp = Q || (iii) Spontaneous and endothermic\nD. T> || (iv) Spontaneous\n[[/TABLE]]",
       [
         "A - (i), B - (ii), C - (iii), D - (iv)",
         "A - (iii), B - (iv), C - (ii), D - (i)",
@@ -3454,18 +3286,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2026 · Equilibrium",
-      ""
-    ],
-    [
-      "Phosphoric acid ionizes in three steps with their ionization constant values and, respectively, while is the overall ionization constant. Which of the following statements are true? B. is a stronger acid than and C. D.\n\nChoose the correct answer from the options given below:",
-      [
-        "B, C and D only",
-        "A, B and C only",
-        "A and B only",
-        "A and C only"
-      ],
-      2,
-      "NEET 2025 · Equilibrium",
       ""
     ],
     [
@@ -4395,18 +4215,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following reactions are disproportionation reaction? 2- + - (b) 3MnO4 + 4H 2MnO4 + MnO2 + 2H2O (c) 2KMnO4 K2MnO4 + MnO2 + O2 (d) 2MnO4 + 3Mn2+ + 2H2O - 5MnO2 + 4 Select the correct option from the following:",
-      [
-        "(a), (c) and (d)",
-        "(a) and (b) only",
-        "(a) and (d) only",
-        "(a), (b) and (c)"
-      ],
-      2,
-      "NEET 2019 · Redox Reactions",
-      ""
-    ],
-    [
       "For the redox reaction, MnO4– + C2O4 2– + H+ Mn2+ + CO2 + H2O",
       [
         "MnO4- C2O42- H+ 16 5 2",
@@ -4709,7 +4517,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The nutrient deficient water bodies lead to eutrophication.\n**Statement II:** Eutrophication leads to decrease in the level of oxygen in the water bodies.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The nutrient deficient water bodies lead to eutrophication.\nStatement II: Eutrophication leads to decrease in the level of oxygen in the water bodies.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are false",
         "Statement I is correct but Statement II is false.",
@@ -4718,18 +4526,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "NEET 2023 · p-Block (XI)",
-      ""
-    ],
-    [
-      "Match the List - I with List - II List - I List - II (Hydride) (Type of Hydride)",
-      [
-        "(I) Electron precise",
-        "(II) Saline",
-        "(III) Metallic",
-        "(IV) Electron rich Choose the correct answer from the options given below:"
-      ],
-      4,
-      "NEET 2023 Manipur · p-Block (XI)",
       ""
     ],
     [
@@ -4745,7 +4541,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** High density polythene is formed in the presence of catalyst triethylaluminium and\n**Statement II:** High density polymers are chemically inert.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: High density polythene is formed in the presence of catalyst triethylaluminium and\nStatement II: High density polymers are chemically inert.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is correct but Statement II is false.",
         "Statement I is incorrect but Statement II is true.",
@@ -4757,7 +4553,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List - I List - II (Hydrides) (Nature) (a) MgH (i) Electron precise (b) GeH (ii) Electron deficient (c) B H (iii) Electron rich (d) HF (iv) Ionic\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II. List - I List - II (Hydrides) (Nature)\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) MgH || (i) Electron precise\n(b) GeH || (ii) Electron deficient\n(c) B H || (iii) Electron rich\n(d) HF || (iv) Ionic\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) - (iv), (b) - (i), (c) - (ii), (d) - (iii)",
         "(a) - (iii), (b) - (i), (c) - (ii), (d) - (iv)",
@@ -4781,7 +4577,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List-I List-II (Compounds) (Molecular formula) (a) Borax (i) NaBO (b) Kernite (ii) Na B O. 4H O (c) Orthoboric acid (iii) H BO (d) Borax bead (iv) Na B O. 10H O\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Borax || (i) NaBO\n(b) Kernite || (ii) Na B O. 4H O\n(c) Orthoboric acid || (iii) H BO\n(d) Borax bead || (iv) Na B O. 10H O\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) - (i), (b) - (iii), (c) - (iv), (d) - (ii)",
         "(a) - (iv), (b) - (ii), (c) - (iii), (d) - (i)",
@@ -4805,7 +4601,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List-I List-II (a) Biochemical oxygen demand (i) oxidising mixture (b) Photochemical smog (ii) polar stratospheric cloud (c) Classical smog (iii) organic matter in water (d) Ozone layer depletion (iv) reducing mixture\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Biochemical oxygen demand || (i) oxidising mixture\n(b) Photochemical smog || (ii) polar stratospheric cloud\n(c) Classical smog || (iii) organic matter in water\n(d) Ozone layer depletion || (iv) reducing mixture\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) - (iv), (b) - (iii), (c) - (ii), (d) - (i)",
         "(a) - (i), (b) - (iv), (c) - (ii), (d) - (iii)",
@@ -4841,30 +4637,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List-I List-II (a) (i) Acid rain (b) (ii) Smog (c) (iii) Ozone depletion (d) (iv) Tropospheric pollution\n\nChoose the correct answer from the options given below.",
-      [
-        "(a)-(iii), (b)-(ii), (c)-(iv), (d)-(i)",
-        "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
-        "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
-        "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)"
-      ],
-      4,
-      "NEET 2021 · p-Block (XI)",
-      ""
-    ],
-    [
-      "Match the following and identify the correct option.",
-      [
-        "CO(g) + H2(g) (i) Mg(HCO3)2 + Ca(HCO3)2",
-        "Temporary hardness of water (ii) An electron deficient hydride",
-        "B2H6 (iii) Synthesis gas",
-        "H2O2 (iv) Non-planar structure"
-      ],
-      4,
-      "NEET 2020 Phase 1 · p-Block (XI)",
-      ""
-    ],
-    [
       "Which of the following is a natural polymer?",
       [
         "poly (Butadiene-styrene)",
@@ -4889,7 +4661,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the elements in Column I with methods of purification in Column II. Column I Column II (a) Boron (i) Van Arkel method (b) Tin (ii) Mond's process (c) Zirconium (iii) Liquation (d) Nickel (iv) Zone refining",
+      "Match the elements in Column I with methods of purification in Column II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Boron || (i) Van Arkel method\n(b) Tin || (ii) Mond's process\n(c) Zirconium || (iii) Liquation\n(d) Nickel || (iv) Zone refining\n[[/TABLE]]",
       [
         "(a)-(iii) (b)-(iv) (c)-(i) (d)-(ii)",
         "(a)-(iv) (b)-(iii) (c)-(i) (d)-(ii)",
@@ -5114,18 +4886,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2012 Prelims · p-Block (XI)",
-      ""
-    ],
-    [
-      "Match List-I with List-II for the compositions of substances and select the correct answer using the codes given below. List-I List-II (Substances) (Composition)",
-      [
-        "Plaster of Paris (i) CaSO4 2H2O",
-        "Epsomite (ii) CaSO4 1/2 H2O",
-        "Kieserite (iii) MgSO4 7H2O",
-        "Gypsum (iv) MgSO4 H2O (v) CaSO4"
-      ],
-      2,
-      "AIPMT 2011 Mains · p-Block (XI)",
       ""
     ],
     [
@@ -5611,30 +5371,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List - I List - II (Mixture) (Method of separation) A I Distillation under reduced pressure B Crude oil in petroleum industry II Steam distillation C Glycerol from spent-lye III Fractional distillation D Aniline - water IV Simple distillation\n\nChoose the correct answer from the options given below:",
-      [
-        "A-III, B-IV, C-I, D-II",
-        "A-III, B-IV, C-II, D-I",
-        "A-IV, B-III, C-I, D-II",
-        "A-IV, B-III, C-II, D-I"
-      ],
-      3,
-      "NEET 2025 · Basic Organic Chem",
-      ""
-    ],
-    [
-      "Match List-I with List-II List - I List - II (Ion) (Group Number in Cation Analysis) A I Group-I B II Group-III C III Group-IV D IV Group-VI\n\nChoose the correct answer from the options given below:",
-      [
-        "A-III, B-II, C-IV, D-I",
-        "A-III, B-II, C-I, D-IV",
-        "A-III, B-IV, C-II, D-I",
-        "A-III, B-IV, C-I, D-II"
-      ],
-      4,
-      "NEET 2025 · Basic Organic Chem",
-      ""
-    ],
-    [
       "A compound with a molecular formula of has two tertiary carbons. Its IUPAC name is:",
       [
         "n-hexane",
@@ -5671,18 +5407,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List - I List - II (Test/reagent) (Radical identified)",
-      [
-        "Lake Test (I) NO",
-        "Nessler's Reagent (II) Fe",
-        "Potassium sulphocyanide (III) Al",
-        "Brown Ring Test (IV) NH Choose the correct answer from the options given below:"
-      ],
-      4,
-      "NEET 2024 (Re-Examination) · Basic Organic Chem",
-      ""
-    ],
-    [
       "Consider the following compounds/species: The number of compounds/species which obey Huckel's rule is ___________.",
       [
         "6",
@@ -5707,7 +5431,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** In an organic compound, when inductive and electromeric effects operate in opposite\n**Statement II:** Hyperconjugation is observed in o-xylene.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: In an organic compound, when inductive and electromeric effects operate in opposite\nStatement II: Hyperconjugation is observed in o-xylene.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement-I is true but Statement-II is false.",
         "Statement-I is false but Statement-II is true.",
@@ -5725,18 +5449,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
         "Congo red sol",
         "Silver sol",
         "Sb S sol"
-      ],
-      1,
-      "NEET 2023 Manipur · Basic Organic Chem",
-      ""
-    ],
-    [
-      "Match List - I with List - II List - I List - II (Mixtures/Sample) (Technique used for purification)",
-      [
-        "Glycerol from spent lye (I) Steam distillation",
-        "Chloroform + Aniline (II) Fractional distillation",
-        "Fractions of crude oil (III) Distillation under reduced pressure",
-        "Aniline + Water (IV) Distillation Choose the correct answer from the options given below:"
       ],
       1,
       "NEET 2023 Manipur · Basic Organic Chem",
@@ -6129,7 +5841,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "chem-ch13": [
     [
-      "Given below are two statements:\n\n**Statement I:** trans-But-2-ene upon treatment with in gives the following product.\n**Statement II:** cis-But-2-ene upon treatment with alkaline gives the following product.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below.",
+      "Given below are two statements:\n\nStatement I: trans-But-2-ene upon treatment with in gives the following product.\nStatement II: cis-But-2-ene upon treatment with alkaline gives the following product.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below.",
       [
         "Statement I is incorrect but Statement II is correct",
         "Both Statement I and Statement II are correct",
@@ -6141,7 +5853,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Propene on treatment with diborane gives an addition product with the formula\n**Statement II:** Oxidation of with hydrogen peroxide in presence of gives propan-2-ol.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Propene on treatment with diborane gives an addition product with the formula\nStatement II: Oxidation of with hydrogen peroxide in presence of gives propan-2-ol.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is correct but Statement II is incorrect",
         "Statement I is incorrect but Statement II is correct",
@@ -6359,7 +6071,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "**Assertion A:** For an ideal solution formed by mixing liquids and mix and mix\n**Reason R:** No interactions occur between P and Q\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below.",
+      "Assertion A: For an ideal solution formed by mixing liquids and mix and mix\nReason R: No interactions occur between P and Q\n\nIn the light of the above statements, choose the most appropriate answer from the options given below.",
       [
         "is not correct but is correct",
         "Both and are correct and is the correct explanation of",
@@ -6371,7 +6083,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List - I List - II (Example) (Type of Solution) A Humidity I Solid in solid B Alloys II Liquid in gas C Amalgams III Solid in gas D Smoke IV Liquid in solid\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II List - I List - II (Example) (Type of Solution)\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Humidity || I. Solid in solid\nB. Alloys || II. Liquid in gas\nC. Amalgams || III. Solid in gas\nD. Smoke || IV. Liquid in solid\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "A-III, B-I, C-IV, D-II",
         "A-III, B-II, C-I, D-IV",
@@ -6455,7 +6167,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List-I List-II (Defects) (Shown by) (a) Frenkel defect (i) Non-ionic solids and density of the solid decreases (b) Schottky defect (ii) Non-ionic solids and density of the solid increases (c) Vacancy defect (iii) Ionic solids and density of the solid decreases (d) Interstitial defect (iv) Ionic solids and density of the solid remains constant\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Frenkel defect || (i) Non-ionic solids and density of the solid decreases\n(b) Schottky defect || (ii) Non-ionic solids and density of the solid increases\n(c) Vacancy defect || (iii) Ionic solids and density of the solid decreases\n(d) Interstitial defect || (iv) Ionic solids and density of the solid remains constant\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) - (iv), (b) - (iii), (c) - (i), (d) - (ii)",
         "(a) - (i), (b) - (ii), (c) - (iii), (d) - (iv)",
@@ -7297,7 +7009,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below ae two statements\n\n**Statement I:** In the coagulation of a negative sol, the flocculating power of the three given ions is in the order Al3+ > Ba2+ > Na+\n**Statement II:** In the coagulation of a positive sol, the flocculating power of the three given salts is in the order NaCl > Na2SO4 > Na3PO4\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below",
+      "Given below ae two statements\n\nStatement I: In the coagulation of a negative sol, the flocculating power of the three given ions is in the order Al3+ > Ba2+ > Na+\nStatement II: In the coagulation of a positive sol, the flocculating power of the three given salts is in the order NaCl > Na2SO4 > Na3PO4\n\nIn the light of the above statements, choose the most appropriate answer from the options given below",
       [
         "Both Statement I and Statement II are correct.",
         "Both Statement I and Statement II are incorrect.",
@@ -7309,7 +7021,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List - I with List - II List - I List - II (a) Li (i) absorbent for carbon dioxide (b) Na (ii) electrochemical cells (c) KOH (iii) coolant in fast breeder reactors (d) Cs (iv) photoelectric cell\n\nChoose the correct answer from the options given below:",
+      "Match List - I with List - II List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Li || (i) absorbent for carbon dioxide\n(b) Na || (ii) electrochemical cells\n(c) KOH || (iii) coolant in fast breeder reactors\n(d) Cs || (iv) photoelectric cell\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) - (iv), (b) - (i), (c) - (iii), (d) - (ii)",
         "(a) - (iii), (b) - (iv), (c) - (ii), (d) - (i)",
@@ -7414,18 +7126,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "NEET 2019 · Electrochemistry",
-      ""
-    ],
-    [
-      "Consider the change in oxidation state of bromine corresponding to different emf values as shown in the given diagram: Then the species undergoing disproportionation is:",
-      [
-        "BrO –",
-        "BrO –",
-        "Br2",
-        "HBrO 4 3"
-      ],
-      4,
-      "NEET 2018 · Electrochemistry",
       ""
     ],
     [
@@ -8031,18 +7731,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "chem-ch18": [
     [
-      "Match List I with List II: List-I List-II (Order of reaction) (Unit of rate constant)\n\nA. Zero order I.\nB. First order II.\nC. Second order III.\nD. Third order IV.\n\nChoose the correct answer from the options given below:",
-      [
-        "A-IV, B-II, C-I, D-III",
-        "A-IV, B-III, C-I, D-II",
-        "A-IV, B-III, C-II, D-I",
-        "A-I, B-II, C-III, D-IV"
-      ],
-      2,
-      "NEET 2026 · Chemical Kinetics",
-      ""
-    ],
-    [
       "For a certain reaction Product, the plot of concentration vs time has a negative slope as shown. The order of reaction is:",
       [
         "0",
@@ -8163,7 +7851,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Reason R: The minimum extra amount of energy absorbed by reactant molecules so that their energy becomes equal to threshold value, is called activation energy. In the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Reason R: The minimum extra amount of energy absorbed by reactant molecules so that their energy becomes equal to threshold value, is called activation energy. In the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both A and R are true but R is NOT the correct explanation of A.",
         "A is true but R is false.",
@@ -8172,18 +7860,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "NEET 2023 · Chemical Kinetics",
-      ""
-    ],
-    [
-      "The given graph is a representation of kinetics of a reaction The y and x axes for zero and first order reactions, respectively are",
-      [
-        "zero order (y = concentration and x = time), first order (y = t1/2 and x = concentration)",
-        "zero order (y = concentration and x = time), first order (y = rate constant and x = concentration)",
-        "zero order (y = rate and x = concentration), first order (y = t1/2 and x = concentration)",
-        "zero order (y = rate and x = concentration), first order (y = rate and x = t1/2)"
-      ],
-      3,
-      "NEET 2022 Phase 1 · Chemical Kinetics",
       ""
     ],
     [
@@ -8741,7 +8417,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "chem-ch21": [
     [
-      "Given below are two statements:\n\n**Statement-I:** Heating NaCl with concentrated and results in oxidation of Mn.\n**Statement-II:** Heating NaI with concentrated and results in reduction of Mn. In light of the above statements,\n\nchoose the most appropriate answer from the options given below.",
+      "Given below are two statements:\n\nStatement-I: Heating NaCl with concentrated and results in oxidation of Mn.\nStatement-II: Heating NaI with concentrated and results in reduction of Mn. In light of the above statements,\n\nchoose the most appropriate answer from the options given below.",
       [
         "Statement-I is incorrect but Statement-II is correct",
         "Both Statement-I and Statement-II are correct",
@@ -8753,7 +8429,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: Statement II: As bond order increases, the bond length increases. In the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements: Statement II: As bond order increases, the bond length increases. In the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is true but Statement II is false",
         "Statement I is false but Statement II is true",
@@ -8765,7 +8441,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The boiling point of hydrides of Group 16 elements follow the order\n**Statement II:** On the basis of molecular mass, is expected to have lower boiling point than the other members of the group but due to the presence of extensive -bonding in, it has higher boiling point.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The boiling point of hydrides of Group 16 elements follow the order\nStatement II: On the basis of molecular mass, is expected to have lower boiling point than the other members of the group but due to the presence of extensive -bonding in, it has higher boiling point.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are true",
         "Both Statement I and Statement II are false",
@@ -8777,19 +8453,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List I with List II: List - I List - II Solid salt treated with dil. H SO Anion detected",
-      [
-        "effervescence of colourless gas (I) NO",
-        "gas with smell of rotten egg (II) CO",
-        "gas with pungent smell (III) S",
-        "brown fumes (IV) SO Choose the correct answer from the options given below:"
-      ],
-      1,
-      "NEET 2024 (Re-Examination) · p-Block (XII)",
-      ""
-    ],
-    [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Reason R: Helium has high solubility in O. In the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Reason R: Helium has high solubility in O. In the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both A and R are true but R is NOT the correct explanation of A.",
         "A is true but R is false.",
@@ -8797,18 +8461,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
         "Both A and R are true and R is the correct explanation of A."
       ],
       2,
-      "NEET 2023 · p-Block (XII)",
-      ""
-    ],
-    [
-      "Match List I with List II: List I List II (Oxoacids of Sulphur) (Bonds)",
-      [
-        "Peroxodisulphuric acid (I) Two S-OH, Four S=O, One S-O-S",
-        "Sulphuric acid (II) Two S-OH, One S=O",
-        "Pyrosulphuric acid (III) Two S-OH, Four S=O, One S-O-O-S",
-        "Sulphurous acid (IV) Two S-OH, Two S=O Choose the correct answer from the options given below:"
-      ],
-      1,
       "NEET 2023 · p-Block (XII)",
       ""
     ],
@@ -8849,7 +8501,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements\n\n**Statement I:** The boiling points of the following hydrides of group 16 elements increases in the H2O < H2S < H2Se < H2Te\n**Statement II:** The boiling points of these hydrides increase with increase in molar mass.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements\n\nStatement I: The boiling points of the following hydrides of group 16 elements increases in the H2O < H2S < H2Se < H2Te\nStatement II: The boiling points of these hydrides increase with increase in molar mass.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -8861,7 +8513,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The pollution due to oxides of sulphur gets enhanced due to the presence of: (a) particulate matter (b) ozone (c) hydrocarbons (d) hydrogen peroxide\n\nChoose the most appropriate answer from the options given below:",
+      "The pollution due to oxides of sulphur gets enhanced due to the presence of:\n\n(a) particulate matter\n(b) ozone\n(c) hydrocarbons\n(d) hydrogen peroxide\n\nChoose the most appropriate answer from the options given below:",
       [
         "(a), (d) only",
         "(a), (b), (d) only",
@@ -8897,7 +8549,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Statement I: Acid strength increases in the order given as HF << HCl << HBr << HI. HF, HCl, HBr and HI decreases and so the acid strength increases. In the light of the above statements,\n\nchoose the correct answer from the options given below.",
+      "Statement I: Acid strength increases in the order given as HF << HCl << HBr << HI. HF, HCl, HBr and HI decreases and so the acid strength increases. In the light of the above statements, choose the correct answer from the options given below.",
       [
         "Statement I is incorrect but Statement II is true.",
         "Both Statement I and Statement II are true.",
@@ -8909,7 +8561,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following: (a) Pure nitrogen (i) Chlorine (b) Haber process (ii) Sulphuric acid (c) Contact process (iii) Ammonia (d) Deacon’s process (iv) Sodium azide or Barium azide Which of the following is the correct option?",
+      "Match the following:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Pure nitrogen || (i) Chlorine\n(b) Haber process || (ii) Sulphuric acid\n(c) Contact process || (iii) Ammonia\n(d) Deacon’s process || (iv) Sodium azide or Barium azide\n[[/TABLE]]\n\nWhich of the following is the correct option?",
       [
         "(a) (b) (c) (d) (iii) (iv) (ii) (i)",
         "(a) (b) (c) (d) (iv) (iii) (ii) (i)",
@@ -8917,18 +8569,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
         "(a) (b) (c) (d) (ii) (iv) (i) (iii)"
       ],
       2,
-      "NEET 2019 · p-Block (XII)",
-      ""
-    ],
-    [
-      "Match the Xenon compounds in Column-I with its structure in Column-II and assign the correct code:",
-      [
-        "(a) (b) (c) (d) (ii) (iii) (i) (iv)",
-        "(a) (b) (c) (d) (iii) (iv) (i) (ii)",
-        "(a) (b) (c) (d) (i) (ii) (iii) (iv)",
-        "(a) (b) (c) (d) (ii) (iii) (iv) (i)"
-      ],
-      4,
       "NEET 2019 · p-Block (XII)",
       ""
     ],
@@ -8953,18 +8593,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
         "II < III < I"
       ],
       3,
-      "NEET 2017 · p-Block (XII)",
-      ""
-    ],
-    [
-      "Match the interhalogen compounds of column-I with the geometry in column-II and assign the correct code. Column Column",
-      [
-        "XX' (i) T-shape",
-        "XX'3 (ii) Pentagonal bipyramidal",
-        "XX'5 (iii) Linear",
-        "XX'7 (iv) Square pyramidal (v) Tetrahedral"
-      ],
-      1,
       "NEET 2017 · p-Block (XII)",
       ""
     ],
@@ -9151,18 +8779,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "chem-ch22": [
     [
-      "Match List I with List II: List I List II (Transition metal/compound/ complex) (Catalytic Role)\n\nA. I. Preparation of ammonia from mixture\nB. Fe II. Polymerisation of alkynes\nC. III. Preparation of and\nD. Ni complex IV. Oxidation of ethyne to ethanal\n\nChoose the correct answer from the options given below.",
-      [
-        "A-III, B-IV, C-I, D-II",
-        "A-IV, B-I, C-III, D-II",
-        "A-II, B-I, C-IV, D-III",
-        "A-III, B-I, C-IV, D-II"
-      ],
-      4,
-      "NEET 2026 · d- and f-Block",
-      ""
-    ],
-    [
       "The calculated 'spin-only' magnetic moment is:",
       [
         "5.92 BM",
@@ -9199,18 +8815,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List - I with List - II. List - I List - II A Haber process I Fe catalyst B Wacker oxidation II C Wilkinson catalyst III D Ziegler catalyst IV with\n\nChoose the correct answer from the options given below:",
-      [
-        "A-I, B-II, C-III, D-IV",
-        "A-I, B-IV, C-III, D-II",
-        "A-I, B-II, C-IV, D-III",
-        "A-II, B-III, C-I, D-IV"
-      ],
-      1,
-      "NEET 2025 · d- and f-Block",
-      ""
-    ],
-    [
       "'Spin only' magnetic moment is same for which of the following ions? A. B. C. D. E.\n\nChoose the most appropriate answer from the options given below.",
       [
         "B and D only",
@@ -9219,18 +8823,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
         "A and D only"
       ],
       1,
-      "NEET 2024 · d- and f-Block",
-      ""
-    ],
-    [
-      "Match List I with List II. List I List II (Reaction) (Reagents/Condition)\n\nA. I.\nB. II. CrO\nC. III. KMnO /KOH,\nD. IV. (i) O (ii) Zn-H O\n\nChoose the correct answer from the options given below:",
-      [
-        "A-IV, B-I, C-III, D-II",
-        "A-III, B-I, C-II, D-IV",
-        "A-IV, B-I, C-II, D-III",
-        "A-I, B-IV, C-II, D-III"
-      ],
-      3,
       "NEET 2024 · d- and f-Block",
       ""
     ],
@@ -9247,7 +8839,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R: Reason R: is an intensive property and is an extensive property. In the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R: Reason R: is an intensive property and is an extensive property. In the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both A and R are true but R is NOT the correct explanation of A.",
         "A is true but R is false.",
@@ -9271,7 +8863,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion and the other is labelled as Reason: paramagnetic. Reason R: The deep blue solution is due to the formation of amide. In the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements: one is labelled as Assertion and the other is labelled as Reason: paramagnetic. Reason R: The deep blue solution is due to the formation of amide. In the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both and are true but is NOT the correct explanation of.",
         "is true but is false",
@@ -9319,7 +8911,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Cr2+ is oxidising and Mn3+ is reducing in nature.\n**Statement II:** Sc3+ compounds are repelled by the applied magnetic field.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Cr2+ is oxidising and Mn3+ is reducing in nature.\nStatement II: Sc3+ compounds are repelled by the applied magnetic field.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is incorrect but Statement II is correct",
         "Both Statement I and Statement II are correct",
@@ -9343,7 +8935,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following aspects with the respective metal. Aspects Metal (a) The metal which reveals a maximum number of oxidation states (i) Scandium (b) The metal although placed in 3d block is considered not as a transition element (ii) Copper (c) The metal which does not exhibit variable oxidation states (iii) Manganese (d) The metal which in +1 oxidation state in aqueous solution undergoes (iv) Zinc disproportionation Select the correct option:",
+      "Match the following aspects with the respective metal. Aspects Metal\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) The metal which reveals a maximum number of oxidation states || (i) Scandium\n(b) The metal although placed in 3d block is considered not as a transition element || (ii) Copper\n(c) The metal which does not exhibit variable oxidation states || (iii) Manganese\n(d) The metal which in +1 oxidation state in aqueous solution undergoes || (iv) Zinc disproportionation\n[[/TABLE]]\n\nSelect the correct option:",
       [
         "(a)-(ii) (b)-(iv) (c)-(i) (d)-(iii)",
         "(a)-(i) (b)-(iv) (c)-(ii) (d)-(iii)",
@@ -9355,19 +8947,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the catalyst with the process Catalyst Process (i) (a) The oxidation of ethyne to ethanal (ii) (b) Polymerisation of alkynes (iii) (c) Oxidation of in the manufacture of (iv) Nickel complexes (d) Polymerisation of ethylene Which of the following is the correct option?",
-      [
-        "(i)-(c), (ii)-(a), (iii)-(d), (iv)-(b)",
-        "(i)-(c), (ii)-(d), (iii)-(a), (iv)-(b)",
-        "(i)-(a), (ii)-(b), (iii)-(c), (iv)-(d)",
-        "(i)-(a), (ii)-(c), (iii)-(b), (iv)-(d)"
-      ],
-      2,
-      "NEET 2019 (Odisha) · d- and f-Block",
-      ""
-    ],
-    [
-      "Match the metal ions given in Column I with the spin magnetic moments of the ions given in Column II and assign the correct code: Column - I Column - II\n\nA. Co3+ (i) B.M.\nB. Cr3+ (ii) B.M.\nC. Fe3+ (iii) B.M.\nD. Ni2+ (iv) B.M. (v) B.M.",
+      "Match the metal ions given in Column I with the spin magnetic moments of the ions given in Column II and assign the correct code: Column - I Column - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Co3+ || (i) B.M.\nB. Cr3+ || (ii) B.M.\nC. Fe3+ || (iii) B.M.\nD. Ni2+ || (iv) B.M. (v) B.M.\n[[/TABLE]]",
       [
         "A B C D (iv) (v) (ii) (i)",
         "A B C D (i) (ii) (iii) (iv)",
@@ -9523,18 +9103,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List I (substances) with List II (processes) employed in the manufacture of the substances and select the correct option. Column Column (Substances) (Processes)",
-      [
-        "Sulphuric acid (i) Haber's process",
-        "Steel (ii) Bessemer's process",
-        "Sodium hydroxide (iii) Leblanc process",
-        "Ammonia (iv) Contact process"
-      ],
-      4,
-      "AIPMT 2010 Mains · d- and f-Block",
-      ""
-    ],
-    [
       "Which of the following ions has electronic configuration [Ar]3d6? (At. nos. Mn = 25, Fe = 26, Co = 27, Ni = 28)",
       [
         "Ni3+",
@@ -9645,31 +9213,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "chem-ch23": [
     [
-      "Match List I with List II: List-I List-II (Complex) (Type of isomerism)\n\nA. I. Optical\nB. II. Solvate\nC. III. Geometrical\nD. IV. Linkage\n\nChoose the correct answer from the options given below:",
-      [
-        "A-III, B-I, C-II, D-IV",
-        "A-I, B-III, C-II, D-IV",
-        "A-II, B-IV, C-III, D-I",
-        "A-III, B-I, C-IV, D-II"
-      ],
-      4,
-      "NEET 2026 · Coordination Comp.",
-      ""
-    ],
-    [
-      "Match List I with List II: List I List II (Complex/ion) (Shape/geometry)\n\nA. I. Octahedral\nB. II. Trigonal bipyramidal\nC. III. Square planar\nD. IV. Tetrahedral\n\nChoose the correct answer from the options given below:",
-      [
-        "A-III, B-IV, C-I, D-II",
-        "A-III, B-I, C-IV, D-II",
-        "A-IV, B-I, C-III, D-II",
-        "A-I, B-III, C-IV, D-II"
-      ],
-      2,
-      "NEET 2026 · Coordination Comp.",
-      ""
-    ],
-    [
-      "Given below are two statements:\n\n**Statement-I:** is chiral.\n**Statement-II:** trans is chiral. (Given: ) In light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement-I: is chiral.\nStatement-II: trans is chiral. (Given: ) In light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
       [
         "Statement-I is incorrect but Statement-II is correct",
         "Both Statement-I and Statement-II are correct",
@@ -9693,19 +9237,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List I with List II. List I List II (Complex) (Type of isomerism)\n\nA. I. Solvate isomerism\nB. II. Linkage isomerism\nC. III. Ionization isomerism\nD. IV. Coordination isomerism\n\nChoose the correct answer from the options given below:",
-      [
-        "A-II, B-III, C-IV, D-I",
-        "A-I, B-III, C-IV, D-II",
-        "A-I, B-IV, C-III, D-II",
-        "A-II, B-IV, C-III, D-I"
-      ],
-      1,
-      "NEET 2024 · Coordination Comp.",
-      ""
-    ],
-    [
-      "Given below are two statements:\n\n**Statement I:** Both and complexes are octahedral but differ in their magnetic\n**Statement II:** is diamagnetic whereas is paramagnetic.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Both and complexes are octahedral but differ in their magnetic\nStatement II: is diamagnetic whereas is paramagnetic.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are true",
         "Both Statement I and Statement II are false",
@@ -9717,7 +9249,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** is a homoleptic complex whereas is a heteroleptic\n**Statement II:** Complex has only one kind of ligands but has more than one kind of ligands.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below.",
+      "Given below are two statements:\n\nStatement I: is a homoleptic complex whereas is a heteroleptic\nStatement II: Complex has only one kind of ligands but has more than one kind of ligands.\n\nIn the light of the above statements, choose the correct answer from the options given below.",
       [
         "Both Statement I and Statement II are true",
         "Both Statement I and Statement II are false",
@@ -9765,7 +9297,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List - I with List - II. List - I List - II (Ores) (Composition) (a) Haematite (i) Fe O (b) Magnetite (ii) ZnCO (c) Calamine (iii) Fe O (d) Kaolinite (iv) [Al (OH) Si O ]\n\nChoose the correct answer from the options given below:",
+      "Match List - I with List - II. List - I List - II (Ores) (Composition)\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Haematite || (i) Fe O\n(b) Magnetite || (ii) ZnCO\n(c) Calamine || (iii) Fe O\n(d) Kaolinite || (iv) [Al (OH) Si O ]\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
         "(a)-(iii), (b)-(i), (c)-(ii), (d)-(iv)",
@@ -9777,7 +9309,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List-I List-II (Complexes) (Types) (a) and (i) ionisation isomerism (b) and (ii) coordination isomerism (c) and (iii) linkage isomerism (d) and (iv) solvate isomerism\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) and || (i) ionisation isomerism\n(b) and || (ii) coordination isomerism\n(c) and || (iii) linkage isomerism\n(d) and || (iv) solvate isomerism\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)",
         "(a)-(iii), (b)-(i), (c)-(ii), (d)-(iv)",
@@ -9789,7 +9321,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List-I List-II (a) Sodium laurylsulphate (i) Toilet soap (b) Cetyltrimethyl ammonium chloride (ii) Non-ionic detergent (c) Sodium stearate (iii) Anionic detergent (d) Polyethyleneglycyl stearate (iv) Cationic detergent\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Sodium laurylsulphate || (i) Toilet soap\n(b) Cetyltrimethyl ammonium chloride || (ii) Non-ionic detergent\n(c) Sodium stearate || (iii) Anionic detergent\n(d) Polyethyleneglycyl stearate || (iv) Cationic detergent\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a)-(iii), (b)-(i), (c)-(ii), (d)-(iv)",
         "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)",
@@ -9798,18 +9330,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2022 Phase 2 · Coordination Comp.",
-      ""
-    ],
-    [
-      "Match List-I with List-II: List-I List-II (a) (i) 5.92 BM (b) (ii) 0 BM (c) (iii) 4.90 BM (d) (iv) 1.73 BM\n\nChoose the correct answer from the options given below.",
-      [
-        "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)",
-        "(a)-(iv), (b)-(ii), (c)-(i), (d)-(iii)",
-        "(a)-(ii), (b)-(iv), (c)-(iii), (d)-(i)",
-        "(a)-(i), (b)-(iii), (c)-(iv), (d)-(ii)"
-      ],
-      1,
-      "NEET 2021 · Coordination Comp.",
       ""
     ],
     [
@@ -10849,7 +10369,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The acidic strength of monosubstituted nitrophenol is higher than phenol because of\n**Statement II:** o-nitrophenol, m-nitrophenol and p-nitrophenol will have same acidic strength as they have one nitro group attached to the phenolic ring.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The acidic strength of monosubstituted nitrophenol is higher than phenol because of\nStatement II: o-nitrophenol, m-nitrophenol and p-nitrophenol will have same acidic strength as they have one nitro group attached to the phenolic ring.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are correct.",
         "Both Statement I and Statement II are incorrect.",
@@ -10861,7 +10381,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the reagents (List-I) with the product (List-II) obtained from phenol. List-I List-II (a) (i) NaOH (ii) CO (iii) H (i) Benzoquinone (b) (i) Aqueous NaOH + CHCl (ii) H (ii) Benzene (c) Zn dust, (iii) Salicyl aldehyde (d) Na Cr O, H SO (iv) Salicylic acid\n\nChoose the correct answer from the options given below:",
+      "Match the reagents (List-I) with the product (List-II) obtained from phenol.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) (i) NaOH (ii) CO (iii) H || (i) Benzoquinone\n(b) (i) Aqueous NaOH + CHCl || (ii) H (ii) Benzene\n(c) Zn dust, || (iii) Salicyl aldehyde\n(d) Na Cr O, H SO || (iv) Salicylic acid\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) - (iv), (b) - (ii), (c) - (i), (d) - (iii)",
         "(a) - (iii), (b) - (iv), (c) - (i), (d) - (ii)",
@@ -10873,7 +10393,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List-I List-II (Reaction) (Product formed) (a) Gabriel synthesis (i) Benzaldehyde (b) Kolbe synthesis (ii) Ethers (c) Williamson synthesis (iii) Primary amines (d) Etard reaction (iv) Salicylic acid\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Gabriel synthesis || (i) Benzaldehyde\n(b) Kolbe synthesis || (ii) Ethers\n(c) Williamson synthesis || (iii) Primary amines\n(d) Etard reaction || (iv) Salicylic acid\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) - (iii), (b) - (iv), (c) - (ii), (d) - (i)",
         "(a) - (iii), (b) - (i), (c) - (ii), (d) - (iv)",
@@ -11017,7 +10537,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the compounds given in List I with their characteristic reactions given in List II. Select the correct option. List I List II (Compounds) (Reactions)\n\nA. CH3(CH2)3NH2 (i) Alkaline hydrolysis\nB. CH3C CH (ii) With KOH (alcohol) and CHCl3 produces bad smell\nC. CH3CH2COOCH3 (iii) Gives white ppt. with ammoniacal AgNO3\nD. CH3CH(OH)CH3 (iv) With Lucas reagent cloudiness appears after 5 minutes",
+      "Match the compounds given in List I with their characteristic reactions given in List II. Select the correct option.\n\n[[TABLE]]\n[[TH]] List I || List II\nA. CH3(CH2)3NH2 || (i) Alkaline hydrolysis\nB. CH3C CH || (ii) With KOH (alcohol) and CHCl3 produces bad smell\nC. CH3CH2COOCH3 || (iii) Gives white ppt. with ammoniacal AgNO3\nD. CH3CH(OH)CH3 || (iv) With Lucas reagent cloudiness appears after 5 minutes\n[[/TABLE]]",
       [
         "A-(ii), B-(i), C-(iv), D-(iii)",
         "A-(iii), B-(ii), C-(i), D-(iv)",
@@ -11163,7 +10683,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The boiling points of aldehydes and ketones are higher than hydrocarbons of due to dipole - dipole interactions.\n**Statement II:** The boiling points of aldehydes and ketones are lower than the alcohols of similar molecular masses due to the absence of H-bonding.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the given below",
+      "Given below are two statements:\n\nStatement I: The boiling points of aldehydes and ketones are higher than hydrocarbons of due to dipole - dipole interactions.\nStatement II: The boiling points of aldehydes and ketones are lower than the alcohols of similar molecular masses due to the absence of H-bonding.\n\nIn the light of the above statements, choose the most appropriate answer from the given below",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -11187,7 +10707,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List - I List - II (Products formed) (Reaction of carbonyl compound with) (a) Cyanohydrin (i) NH OH (b) Acetal (ii) RNH (c) Schiff's base (iii) Alcohol (d) Oxime (iv) HCN\n\nChoose the correct answer from the options given below",
+      "Match List-I with List-II. List - I List - II (Products formed) (Reaction of carbonyl compound with)\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Cyanohydrin || (i) NH OH\n(b) Acetal || (ii) RNH\n(c) Schiff's base || (iii) Alcohol\n(d) Oxime || (iv) HCN\n[[/TABLE]]\n\nChoose the correct answer from the options given below",
       [
         "(a) - (iii), (b) - (iv), (c) - (ii), (d) - (i)",
         "(a) - (ii), (b) - (iii), (c) - (iv), (d) - (i)",
@@ -11304,18 +10824,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2012 Prelims · Aldehydes & Ketones",
-      ""
-    ],
-    [
-      "Match the compounds given in List-I with List-II and select the suitable option using the code given below. List-I List-II",
-      [
-        "Benzaldehyde (i) Phenolphthalein",
-        "Phthalic anhydride (ii) Benzoin condensation",
-        "Phenyl benzoate (iii) Oil of wintergreen",
-        "Methyl salicylate (iv) Fries rearrangement"
-      ],
-      4,
-      "AIPMT 2011 Mains · Aldehydes & Ketones",
       ""
     ],
     [
@@ -11525,7 +11033,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement-I:** Oxidation of p-nitrotoluene with acidic gives an acid that is stronger than\n**Statement-II:** Reduction of p-nitrotoluene with followed by neutralization gives an amine that is more basic than aniline. In light of the above statements,\n\nchoose the most appropriate answer from the options given below.",
+      "Given below are two statements:\n\nStatement-I: Oxidation of p-nitrotoluene with acidic gives an acid that is stronger than\nStatement-II: Reduction of p-nitrotoluene with followed by neutralization gives an amine that is more basic than aniline. In light of the above statements,\n\nchoose the most appropriate answer from the options given below.",
       [
         "Statement-I is incorrect but Statement-II is correct",
         "Both Statement-I and Statement-II are correct",
@@ -11549,7 +11057,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement-I:** Benzenediazonium salt is prepared by the reaction of aniline with nitrous acid at\n**Statement-II:** Insertion of iodine into the benzene ring is difficult and hence iodobenzene is prepared through the reaction of benzenediazonium salt with KI.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement-I: Benzenediazonium salt is prepared by the reaction of aniline with nitrous acid at\nStatement-II: Insertion of iodine into the benzene ring is difficult and hence iodobenzene is prepared through the reaction of benzenediazonium salt with KI.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is correct but Statement II is incorrect",
         "Statement I is incorrect but Statement II is correct",
@@ -11585,7 +11093,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements\n\n**Statement I:** Primary aliphatic amines react with HNO2 to give unstable diazonium salts.\n**Statement II:** Primary aromatic amines react with HNO2 to form diazonium salts which are stable even above 300 K.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below.",
+      "Given below are two statements\n\nStatement I: Primary aliphatic amines react with HNO2 to give unstable diazonium salts.\nStatement II: Primary aromatic amines react with HNO2 to form diazonium salts which are stable even above 300 K.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below.",
       [
         "Both Statement I and Statement II are correct.",
         "Both Statement I and Statement II are incorrect.",
@@ -11743,18 +11251,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "chem-ch28": [
     [
-      "Match the vitamins in List I with their sources in List II List I List II B. vitamin B II. sunflower oil C. vitamin E III. green leafy vegetables D vitamin K IV. carrots\n\nChoose the correct answer from the options given below.",
-      [
-        "A-III, B-I, C-IV, D-II",
-        "A-II, B-III, C-IV, D-I",
-        "A-IV, B-I, C-II, D-III",
-        "A-IV, B-II, C-I, D-III"
-      ],
-      3,
-      "RE-NEET 2026 · Biomolecules",
-      ""
-    ],
-    [
       "Sugar ' '\n\nA. is found in honey\nB. is a keto sugar\nC. exists in and -anomeric forms.\nD. Is laevorotatory. ' X ' is:",
       [
         "Maltose",
@@ -11767,7 +11263,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List - I List - II A Vitamin I Cheilosis B Vitamin II Convulsions C Vitamin III Rickets D Vitamin IV Pernicious anaemia\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II. List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Vitamin || I. Cheilosis\nB. Vitamin || II. Convulsions\nC. Vitamin || III. Rickets\nD. Vitamin || IV. Pernicious anaemia\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "A-II, B-III, C-I, D-IV",
         "A-IV, B-III, C-II, D-I",
@@ -11779,7 +11275,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** A unit formed by the attachment of a base to 1' position of sugar is known as\n**Statement II:** When nucleoside is linked to phosphorous acid at 5' position of sugar moiety, we get nucleotide.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: A unit formed by the attachment of a base to 1' position of sugar is known as\nStatement II: When nucleoside is linked to phosphorous acid at 5' position of sugar moiety, we get nucleotide.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are false",
         "Statement I is true but Statement II is false",
@@ -12273,7 +11769,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** In Lucas test, primary, secondary and tertiary alcohols are distinguished on the basis\n**Statement II:** Primary alcohols are most reactive and immediately produce turbidity at room temperature on reaction with Lucas Reagent.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: In Lucas test, primary, secondary and tertiary alcohols are distinguished on the basis\nStatement II: Primary alcohols are most reactive and immediately produce turbidity at room temperature on reaction with Lucas Reagent.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",

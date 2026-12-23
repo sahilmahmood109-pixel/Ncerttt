@@ -3,18 +3,6 @@ import type { RawPyqTuple } from './pyqHelper';
 export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
   "ch1": [
     [
-      "A group of researchers procured some fish like animals and upon investigation the following characters were observed: B. Ectoparasitic; as they were found attached on fish skin with their circular sucking mouth. C. Paired fins and scales were absent, but 7 pairs of gill slits were present. Which of the following species of animals did they consider to fit best with these characters?",
-      [
-        "Scoliodon.",
-        "Petromyzon.",
-        "Exocoetus.",
-        "Branchiostoma sp."
-      ],
-      2,
-      "NEET 2026 · Animal Kingdom",
-      ""
-    ],
-    [
       "Select the set of fishes which belong to the class Osteichthyes:",
       [
         "Devil fish, Cuttlefish and Hagfish",
@@ -39,7 +27,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The class name Reptilia refers to creeping or crawling mode of locomotion.\n**Statement II:** All organisms belonging to Reptilia have three chambered heart.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The class name Reptilia refers to creeping or crawling mode of locomotion.\nStatement II: All organisms belonging to Reptilia have three chambered heart.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is incorrect but Statement II is correct",
         "Both Statement I and Statement II are correct",
@@ -63,7 +51,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** When any plane passing through the central axis of the body divides the organism into\n**Statement II:** In phylum Echinodermata, both adults and larvae are radially symmetrical.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: When any plane passing through the central axis of the body divides the organism into\nStatement II: In phylum Echinodermata, both adults and larvae are radially symmetrical.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is incorrect but Statement II is correct",
         "Both Statement I and Statement II are correct",
@@ -255,7 +243,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List - I List - II (a) Chlamydomonas (i) Conidia (b) Penicillium (ii) Zoospores (c) Hydra (iii) Gemmules (d) Sponge (iv) Buds\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Chlamydomonas || (i) Conidia\n(b) Penicillium || (ii) Zoospores\n(c) Hydra || (iii) Gemmules\n(d) Sponge || (iv) Buds\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) - (iv), (b) - (iii), (c) - (ii), (d) - (i)",
         "(a) - (i), (b) - (iv), (c) - (iii), (d) - (ii)",
@@ -267,7 +255,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Select the incorrect statements with respect to Cyclostomes: (a) They lack scales and paired fins. (b) They have circular mouth with jaws. (c) They bear 6-15 pairs of gills. (d) They migrate to deep sea for spawning.\n\nChoose the most appropriate answer from the options given below:",
+      "Select the incorrect statements with respect to Cyclostomes:\n\n(a) They lack scales and paired fins.\n(b) They have circular mouth with jaws.\n(c) They bear 6-15 pairs of gills.\n(d) They migrate to deep sea for spawning.\n\nChoose the most appropriate answer from the options given below:",
       [
         "(a) and (d) only",
         "(a) and (b) only",
@@ -279,7 +267,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following: List-I List-II (a) Physalia (i) Pearl oyster (b) Limulus (ii) Portuguese Man of War (c) Ancylostoma (iii) Living fossil (d) Pinctada (iv) Hookworm\n\nChoose the correct answer from the options given below.",
+      "Match the following:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Physalia || (i) Pearl oyster\n(b) Limulus || (ii) Portuguese Man of War\n(c) Ancylostoma || (iii) Living fossil\n(d) Pinctada || (iv) Hookworm\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
       [
         "(a) (b) (c) (d) (i) (iv) (iii) (ii)",
         "(a) (b) (c) (d) (ii) (iii) (i) (iv)",
@@ -303,7 +291,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List-I List-II (a) Metamerism (i) Coelenterata (b) Canal system (ii) Ctenophora (c) Comb plates (iii) Annelida (d) Cnidoblasts (iv) Porifera\n\nChoose the correct answer from the options given below.",
+      "Match List-I with List-II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Metamerism || (i) Coelenterata\n(b) Canal system || (ii) Ctenophora\n(c) Comb plates || (iii) Annelida\n(d) Cnidoblasts || (iv) Porifera\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
       [
         "(a) (b) (c) (d) (iv) (i) (ii) (iii)",
         "(a) (b) (c) (d) (iv) (iii) (i) (ii)",
@@ -339,7 +327,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following group of organisms with their respective distinctive characteristics and select the correct option: Organisms Characteristics (a) Platyhelminthes (i) Cylindrical body with no segmentation (b) Echinoderms (ii) Warm blooded animals with direct development (c) Hemichordates (iii) Bilateral symmetry with incomplete digestive system (d) Aves (iv) Radial symmetry with indirect development",
+      "Match the following group of organisms with their respective distinctive characteristics and select the correct option: Organisms Characteristics\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Platyhelminthes || (i) Cylindrical body with no segmentation\n(b) Echinoderms || (ii) Warm blooded animals with direct development\n(c) Hemichordates || (iii) Bilateral symmetry with incomplete digestive system\n(d) Aves || (iv) Radial symmetry with indirect development\n[[/TABLE]]",
       [
         "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
         "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)",
@@ -375,19 +363,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Consider following features: (b) Bilateral symmetry (c) True coelomates with segmentation of body Select the correct option of animal groups which possess all the above characteristics",
-      [
-        "Arthropoda, Mollusca and Chordata",
-        "Annelida, Mollusca and Chordata",
-        "Annelida, Arthropoda and Chordata",
-        "Annelida, Arthropoda and Mollusca"
-      ],
-      3,
-      "NEET 2019 · Animal Kingdom",
-      ""
-    ],
-    [
-      "Match the following organisms with their respective characteristics: (a) Pila (i) Flame cells (b) Bombyx (ii) Comb plates (c) Pleurobrachia (iii) Radula (d) Taenia (iv) Malpighian tubules Select the correct option from the following:",
+      "Match the following organisms with their respective characteristics:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Pila || (i) Flame cells\n(b) Bombyx || (ii) Comb plates\n(c) Pleurobrachia || (iii) Radula\n(d) Taenia || (iv) Malpighian tubules\n[[/TABLE]]\n\nSelect the correct option from the following:",
       [
         "(a) (b) (c) (d) (ii) (iv) (iii) (i)",
         "(a) (b) (c) (d) (iii) (ii) (iv) (i)",
@@ -399,7 +375,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following genera with their respective phylum: (a) Ophiura (i) Mollusca (b) Physalia (ii) Platyhelminthes (c) Pinctada (iii) Echinodermata (d) Planaria (iv) Coelenterata Select the correct option:",
+      "Match the following genera with their respective phylum:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Ophiura || (i) Mollusca\n(b) Physalia || (ii) Platyhelminthes\n(c) Pinctada || (iii) Echinodermata\n(d) Planaria || (iv) Coelenterata\n[[/TABLE]]\n\nSelect the correct option:",
       [
         "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)",
         "(a)-(iv), (b)-(i), (c)-(iii), (d)-(ii)",
@@ -648,18 +624,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2014 · Animal Kingdom",
-      ""
-    ],
-    [
-      "Match the name of the animal (column I), with one characteristic (column II), and the phylum/class (column III) to which it belongs.",
-      [
-        "Column Column Column Limulus Body covered by chitinous Pisces exoskeleton",
-        "Column Column Column Adamsia Radially symmetrical Porifera",
-        "Column Column Column Petromyzon Ectoparasite Cyclostomata",
-        "Column Column Column Ichthyophis Terrestrial Reptilia"
-      ],
-      3,
-      "NEET 2013 · Animal Kingdom",
       ""
     ],
     [
@@ -1035,7 +999,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following pairs are correctly matched? Animals Morphological features (i) Crocodile - 4-chambered heart (ii) Sea urchin - Parapodia (iii) Obelia - Metagenesis (iv) Lemur - Thecodont",
+      "Which of the following pairs are correctly matched? Animals Morphological features\n\n(i) Crocodile - 4-chambered heart\n(ii) Sea urchin - Parapodia\n(iii) Obelia - Metagenesis\n(iv) Lemur - Thecodont",
       [
         "(ii), (iii) and (iv)",
         "only (i) and (iv)",
@@ -1793,18 +1757,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Observe the given figure. Identify the different stages labelled with alphabets by selecting the correct option.",
-      [
-        "A-Carboxylation, B-Regeneration, C-Reduction",
-        "A-Reduction, B-Decarboxylation, C-Regeneration",
-        "A-Carboxylation, B-Reduction, C-Regeneration",
-        "A-Reduction, B-Carboxylation, C-Regeneration"
-      ],
-      3,
-      "NEET 2024 (Re-Examination) · Animal Tissues",
-      ""
-    ],
-    [
       "Which of the following statements is correct about the type of junction and their role in our body?",
       [
         "Adhering junctions facilitate the cells to communicate with each other.",
@@ -1829,7 +1781,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Ligaments are dense irregular tissue.\n**Statement II:** Cartilage is dense regular tissue.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Ligaments are dense irregular tissue.\nStatement II: Cartilage is dense regular tissue.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are false",
         "Statement I is true but Statement II is false",
@@ -1853,7 +1805,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List - I with List - II List - I List - II (a) Bronchioles (i) Dense Regular Connective Tissue (b) Goblet Cell (ii) Loose Connective Tissue (c) Tendons (iii) Glandular Tissue (d) Adipose Tissue (iv) Ciliated Epithelium\n\nChoose the correct answer from the options given below:",
+      "Match List - I with List - II List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Bronchioles || (i) Dense Regular Connective Tissue\n(b) Goblet Cell || (ii) Loose Connective Tissue\n(c) Tendons || (iii) Glandular Tissue\n(d) Adipose Tissue || (iv) Ciliated Epithelium\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)",
         "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
@@ -1901,7 +1853,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Choose the correct statements: (a) Bones support and protect softer tissues and organs (b) Weight bearing function is served by limb bones (c) Ligament is the site of production of blood cells. (d) Adipose tissue is specialised to store fats. (e) Tendons attach one bone to another.\n\nChoose the most appropriate answer from the options given below:",
+      "Choose the correct statements:\n\n(a) Bones support and protect softer tissues and organs\n(b) Weight bearing function is served by limb bones\n(c) Ligament is the site of production of blood cells.\n(d) Adipose tissue is specialised to store fats.\n(e) Tendons attach one bone to another.\n\nChoose the most appropriate answer from the options given below:",
       [
         "(a), (b) and (e) only",
         "(a), (b) and (d) only",
@@ -1985,7 +1937,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following cell structure with its characteristic feature: (a) Tight junctions (i) Cement neighbouring cells together to form sheet (b) Adhering junctions (ii) Transmit information through chemical to another cells (c) Gap junctions (iii) Establish a barrier to prevent leakage of fluid across epithelial cells (d) Synaptic junctions (iv) Cytoplasmic channels to facilitate communication between adjacent cells Select correct option from the following:",
+      "Match the following cell structure with its characteristic feature:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Tight junctions || (i) Cement neighbouring cells together to form sheet\n(b) Adhering junctions || (ii) Transmit information through chemical to another cells\n(c) Gap junctions || (iii) Establish a barrier to prevent leakage of fluid across epithelial cells\n(d) Synaptic junctions || (iv) Cytoplasmic channels to facilitate communication between adjacent cells Select correct option from the following:\n[[/TABLE]]",
       [
         "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)",
         "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)",
@@ -2791,7 +2743,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** In cockroach, the forewings are transparent and prothoracic in origin.\n**Statement II:** In cockroach, the hind wings are opaque, leathery and mesothoracic in origin.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: In cockroach, the forewings are transparent and prothoracic in origin.\nStatement II: In cockroach, the hind wings are opaque, leathery and mesothoracic in origin.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is correct but Statement II is false",
         "Statement I is incorrect but Statement II is true",
@@ -2827,7 +2779,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II regarding the organs of Cockroach: List - I List - II (a) Crop (i) Grinding the food particles (b) Proventriculus (ii) Secretion of digestive juice (c) Hepatic caecae (iii) Removal of nitrogenous waste (d) Malpighian tubules (iv) Storage of food\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II regarding the organs of Cockroach: List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Crop || (i) Grinding the food particles\n(b) Proventriculus || (ii) Secretion of digestive juice\n(c) Hepatic caecae || (iii) Removal of nitrogenous waste\n(d) Malpighian tubules || (iv) Storage of food\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) - (i), (b) - (iv), (c) - (iii), (d) - (ii)",
         "(a) - (iv), (b) - (i), (c) - (ii), (d) - (iii)",
@@ -2911,7 +2863,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following columns with reference to cockroach and select the correct option: Column - I Column - II (a) Grinding of the food particles (i) Hepatic caecal (b) Secrete gastric juice (ii) 10th segment (c) 10 pairs (iii) Proventriculus (d) Anal cerci (iv) Spiracles (v) Alary muscles",
+      "Match the following columns with reference to cockroach and select the correct option: Column - I Column - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Grinding of the food particles || (i) Hepatic caecal\n(b) Secrete gastric juice || (ii) 10th segment\n(c) 10 pairs || (iii) Proventriculus\n(d) Anal cerci || (iv) Spiracles (v) Alary muscles\n[[/TABLE]]",
       [
         "(a)-(ii), (b)-(iii), (c)-(i), (d)-(iv)",
         "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)",
@@ -2979,18 +2931,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "Testes Bidder's canal Kidney Vasa efferentia Urinogenital duct Cloaca"
       ],
       3,
-      "NEET 2017 · Animal Morphology",
-      ""
-    ],
-    [
-      "Frog’s heart when taken out of the body continues to beat for sometime. Select the best option from the following statements. (b) Frog does not have any coronary circulation (c) Heart is “myogenic” in nature (d) Heart is autoexcitable",
-      [
-        "Only (d)",
-        "(a) and (b)",
-        "Only (c)",
-        "(c) and (d)"
-      ],
-      4,
       "NEET 2017 · Animal Morphology",
       ""
     ],
@@ -3160,18 +3100,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2012 Prelims · Animal Morphology",
-      ""
-    ],
-    [
-      "Consider the following four statements (A D) related to the common frog Rana tigrina, and select the correct option starting which ones are true (T) and which ones are false (F). Statements: B. It has four-chambered heart. C. On dry land it turns uricotelic from ureotelic. D. Its life-history is carried out in pond water.",
-      [
-        "A-T, B-F, C-F, D-T",
-        "A-T, B-T, C-F, D-F",
-        "A-F, B-F, C-T, D-T",
-        "A-F, B-T, C-T, D-F"
-      ],
-      1,
-      "AIPMT 2011 Mains · Animal Morphology",
       ""
     ],
     [
@@ -3801,18 +3729,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List-I List-II B. Antibody II. Energy storage C. Concanavalin A III. Glucose transport D. Glut-4 IV. Lectin\n\nChoose the correct answer from the options given below:",
-      [
-        "A-I, B-II, C-III, D-IV",
-        "A-I, B-II, C-IV, D-III",
-        "A-II, B-I, C-IV, D-III",
-        "A-II, B-I, C-III, D-IV"
-      ],
-      3,
-      "RE-NEET 2026 · Biomolecules",
-      ""
-    ],
-    [
       "The protein portion of an enzyme is called:",
       [
         "Apoenzyme",
@@ -3825,7 +3741,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List - I List - II A Adenosine I Nitrogen base B Adenylic acid II Nucleotide C Adenine III Nucleoside D Alanine IV Amino acid Choose the option with all correct matches.",
+      "Match List-I with List-II List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Adenosine || I. Nitrogen base\nB. Adenylic acid || II. Nucleotide\nC. Adenine || III. Nucleoside\nD. Alanine || IV. Amino acid\n[[/TABLE]]\n\nChoose the option with all correct matches.",
       [
         "A-III, B-II, C-I, D-IV",
         "A-II, B-III, C-I, D-IV",
@@ -3921,7 +3837,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Regarding catalytic cycle of an enzyme action, select the correct sequential steps:\n\nA. Substrate enzyme complex formation.\nB. Free enzyme ready to bind with another substrate.\nC. Release of products.\nD. Chemical bonds of the substrate broken.\nE. Substrate binding to active site.\n\nChoose the correct answer from the options given below:",
+      "Regarding catalytic cycle of an enzyme action,\n\nselect the correct sequential steps:\n\nA. Substrate enzyme complex formation.\nB. Free enzyme ready to bind with another substrate.\nC. Release of products.\nD. Chemical bonds of the substrate broken.\nE. Substrate binding to active site.\n\nChoose the correct answer from the options given below:",
       [
         "E, A, D, C, B",
         "A, E, B, D, C",
@@ -4005,7 +3921,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** A protein is imagined as a line, the left end represented by first amino acid (C-terminal)\n**Statement II:** Adult human haemoglobin, consists of 4 subunits (two subunits of type and two subunits of type.)\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: A protein is imagined as a line, the left end represented by first amino acid (C-terminal)\nStatement II: Adult human haemoglobin, consists of 4 subunits (two subunits of type and two subunits of type.)\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are false.",
         "Statement I is true but Statement II is false.",
@@ -4017,7 +3933,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Low temperature preserves the enzyme in a temporarily inactive state whereas high\n**Statement II:** When the inhibitor closely resembles the substrate in its molecular structure and inhibits the activity of the enzyme, it is known as competitive inhibitor.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Low temperature preserves the enzyme in a temporarily inactive state whereas high\nStatement II: When the inhibitor closely resembles the substrate in its molecular structure and inhibits the activity of the enzyme, it is known as competitive inhibitor.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are false.",
         "Statement I is true but Statement II is false.",
@@ -4029,7 +3945,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** RuBisCO is the most abundant enzyme in the world.\n**Statement II:** Photorespiration does not occur in C plants.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: RuBisCO is the most abundant enzyme in the world.\nStatement II: Photorespiration does not occur in C plants.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is correct but Statement II is incorrect",
         "Statement I is incorrect but Statement II is correct",
@@ -4077,7 +3993,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Read the following statements on lipids and find out correct set of statements: (a) Lecithin found in the plasma membrane is a glycolipid (b) Saturated fatty acids possess one or more c = c bonds (c) Gingely oil has lower melting point, hence remains as oil in winter (d) Lipids are generally insoluble in water but soluble in some organic solvents (e) When fatty acid is esterified with glycerol, monoglycerides are formed\n\nChoose the correct answer from the options given below:",
+      "Read the following statements on lipids and find out correct set of statements:\n\n(a) Lecithin found in the plasma membrane is a glycolipid\n(b) Saturated fatty acids possess one or more c = c bonds\n(c) Gingely oil has lower melting point, hence remains as oil in winter\n(d) Lipids are generally insoluble in water but soluble in some organic solvents\n(e) When fatty acid is esterified with glycerol, monoglycerides are formed\n\nChoose the correct answer from the options given below:",
       [
         "(a), (b) and (c) only",
         "(a), (d) and (e) only",
@@ -4089,7 +4005,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List - I List - II (a) Glycogen (i) Hormone (b) Globulin (ii) Biocatalyst (c) Steroids (iii) Antibody (d) Thrombin (iv) Storage product\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II: List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Glycogen || (i) Hormone\n(b) Globulin || (ii) Biocatalyst\n(c) Steroids || (iii) Antibody\n(d) Thrombin || (iv) Storage product\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a)-(iii), (b)-(ii), (c)-(iv), (d)-(i)",
         "(a)-(iv), (b)-(ii), (c)-(i), (d)-(iii)",
@@ -4101,7 +4017,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List-I List-II (a) Adenine (i) Pigment (b) Anthocyanin (ii) Polysaccharide (c) Chitin (iii) Alkaloid (d) Codeine (iv) Purine\n\nChoose the correct answer from the options given below",
+      "Match List-I with List-II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Adenine || (i) Pigment\n(b) Anthocyanin || (ii) Polysaccharide\n(c) Chitin || (iii) Alkaloid\n(d) Codeine || (iv) Purine\n[[/TABLE]]\n\nChoose the correct answer from the options given below",
       [
         "(a) - (i), (b) - (iv), (c) - (iii), (d) - (ii)",
         "(a) - (iv), (b) - (i), (c) - (ii), (d) - (iii)",
@@ -4137,7 +4053,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Amino acids have a property of ionizable nature of NH2 and COOH groups, hence have different structures at different pH.\n**Statement-II:** Amino acids can exist as Zwitterionic form at acidic and basic pH.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Amino acids have a property of ionizable nature of NH2 and COOH groups, hence have different structures at different pH.\nStatement-II: Amino acids can exist as Zwitterionic form at acidic and basic pH.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is incorrect but Statement II is correct",
         "Both Statement I and Statement II are correct",
@@ -4185,7 +4101,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List-I List-II (a) Protein (i) C = C double bonds (b) Unsaturated fatty acid (ii) Phosphodiester bonds (c) Nucleic acid (iii) Glycosidic bonds (d) Polysaccharide (iv) Peptide bonds\n\nChoose the correct answer from the options given below.",
+      "Match List-I with List-II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Protein || (i) C = C double bonds\n(b) Unsaturated fatty acid || (ii) Phosphodiester bonds\n(c) Nucleic acid || (iii) Glycosidic bonds\n(d) Polysaccharide || (iv) Peptide bonds\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
       [
         "(a) (b) (c) (d) (iv) (iii) (i) (ii)",
         "(a) (b) (c) (d) (iv) (i) (ii) (iii)",
@@ -4317,7 +4233,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following: (a) Aquaporin (i) Amide (b) Asparagine (ii) Polysaccharide (c) Abscisic acid (iii) Polypeptide (d) Chitin (iv) Carotenoids Select the correct option:",
+      "Match the following:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Aquaporin || (i) Amide\n(b) Asparagine || (ii) Polysaccharide\n(c) Abscisic acid || (iii) Polypeptide\n(d) Chitin || (iv) Carotenoids\n[[/TABLE]]\n\nSelect the correct option:",
       [
         "(a)-(iii), (b)-(i), (c)-(ii), (d)-(iv)",
         "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)",
@@ -4527,18 +4443,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "ribozyme",
         "ligase",
         "deoxyribonuclease."
-      ],
-      2,
-      "NEET 2016 Phase 2 · Biomolecules",
-      ""
-    ],
-    [
-      "Which of the following describes the given graph correctly?",
-      [
-        "Endothermic reaction with energy A in presence of enzyme and B in absence of enzyme.",
-        "Exothermic reaction with energy A in presence of enzyme and B in absence of enzyme.",
-        "Endothermic reaction with energy A in absence of enzyme and B in presence of enzyme.",
-        "Exothermic reaction with energy A in absence of enzyme and B in presence of enzyme."
       ],
       2,
       "NEET 2016 Phase 2 · Biomolecules",
@@ -5831,18 +5735,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "ch5": [
     [
-      "Match List-I with List-II. List-I List-II (Respiratory Volume) (Capacity in mL )\n\nA. ERV (Expiratory Reserve Volume) I.\nB. RV (Residual Volume) II.\nC. IRV (Inspiratory Reserve Volume) III.\nD. TV (Tidal Volume) IV.\n\nChoose the correct answer from the options given below:",
-      [
-        "A-III, B-IV, C-I, D-II",
-        "A-III, B-I, C-IV, D-II",
-        "A-I, B-III, C-II, D-IV",
-        "A-I, B-II, C-III, D-IV"
-      ],
-      1,
-      "NEET 2026 · Breathing & Gases",
-      ""
-    ],
-    [
       "Match List I with List II:\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Molluscs || I. Pulmonary respiration only\nB. Reptiles || II. Branchial respiration\nC. Adult amphibians || III. Cellular respiration\nD. Amoeba || IV. Pulmonary and cutaneous respiration\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "A-II, B-I, C-IV, D-III",
@@ -5867,7 +5759,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List - I List - II A Emphysema I Rapid spasms in muscle due to low in body fluid B Angina Pectoris II Damaged alveolar walls and decreased respiratory surface C Glomerulonephritis III Acute chest pain when not enough oxygen is reaching to heart muscle D Tetany IV Inflammation of glomeruli of kidney\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Emphysema || I. Rapid spasms in muscle due to low in body fluid\nB. Angina Pectoris || II. Damaged alveolar walls and decreased respiratory surface\nC. Glomerulonephritis || III. Acute chest pain when not enough oxygen is reaching to heart muscle\nD. Tetany || IV. Inflammation of glomeruli of kidney\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "A-II, B-IV, C-III, D-I",
         "A-II, B-III, C-IV, D-I",
@@ -5951,7 +5843,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following statements are correct with respect to vital capacity? (a) It includes ERV, TV and IRV (b) Total volume of air a person can inspire after a normal expiration. (c) The maximum volume of air a person can breathe in after forced expiration. (d) It includes ERV, RV and IRV. (e) The maximum volume of air a person can breathe out after a forced inspiration.\n\nChoose the most appropriate answer from the options given below:",
+      "Which of the following statements are correct with respect to vital capacity?\n\n(a) It includes ERV, TV and IRV\n(b) Total volume of air a person can inspire after a normal expiration.\n(c) The maximum volume of air a person can breathe in after forced expiration.\n(d) It includes ERV, RV and IRV.\n(e) The maximum volume of air a person can breathe out after a forced inspiration.\n\nChoose the most appropriate answer from the options given below:",
       [
         "(a) and (e)",
         "(b), (d) and (e)",
@@ -6035,7 +5927,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following columns and select the correct option: Column - I Column - II (a) Pneumotaxic Centre (i) Alveoli (b) Dissociation curve (ii) Pons region of brain (c) Carbonic Anhydrase (iii) Haemoglobin (d) Primary site of exchange of gases (iv) R.B.C.",
+      "Match the following columns and select the correct option: Column - I Column - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Pneumotaxic Centre || (i) Alveoli\n(b) Dissociation curve || (ii) Pons region of brain\n(c) Carbonic Anhydrase || (iii) Haemoglobin\n(d) Primary site of exchange of gases || (iv) R.B.C.\n[[/TABLE]]",
       [
         "(a)-(iv), (b)-(i), (c)-(iii), (d)-(ii)",
         "(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)",
@@ -6083,7 +5975,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the items given in column I with those in column II and select the correct option given below. Column I Column II\n\nA. Tidal volume (i) 2500 – 3000 mL\nB. Inspiratory reserve volume (ii) 1100 – 1200 mL\nC. Expiratory reserve volume (iii) 500 – 550 mL\nD. Residual volume (iv) 1000 – 1100 mL",
+      "Match the items given in column I with those in column II and select the correct option given below.\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Tidal volume || (i) 2500 – 3000 mL\nB. Inspiratory reserve volume || (ii) 1100 – 1200 mL\nC. Expiratory reserve volume || (iii) 500 – 550 mL\nD. Residual volume || (iv) 1000 – 1100 mL\n[[/TABLE]]",
       [
         "A (iii), B (i), C (iv), D (ii)",
         "A (iv), B (iii), C (ii), D (i)",
@@ -6335,7 +6227,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Listed below are four respiratory capacities (i iv) and four jumbled respiratory volumes of a normal human adult. Respiratory Respiratory capacities volumes (i) Residual volume 2500 mL (ii) Vital capacity 3500 mL (iii) Inspiratory reserve 1200 mL volume (iv) Inspiratory capacity 4500 mL Which one of the following is the correct matching of two capacities and volumes?",
+      "Listed below are four respiratory capacities (i iv) and four jumbled respiratory volumes of a normal human adult. Respiratory Respiratory capacities volumes\n\n(i) Residual volume 2500 mL\n(ii) Vital capacity 3500 mL\n(iii) Inspiratory reserve 1200 mL volume\n(iv) Inspiratory capacity 4500 mL Which one of the following is the correct matching of two capacities and volumes?",
       [
         "(ii) 2500 mL, (iii) 4500 mL",
         "(iii) 1200 mL, (iv) 2500 mL",
@@ -6817,19 +6709,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "As per ABO blood grouping system, the blood group of father is, mother is and child is. Their respective genotype can be B. IBIB/IAIA/ii C. iIB/iIA/IAIB D. IAi/IBi/IAi E. iIB/iIA/IAIB\n\nChoose the most appropriate answer from the options given below:",
-      [
-        "A only",
-        "B only",
-        "C & B only",
-        "D & E only"
-      ],
-      1,
-      "NEET 2024 · Body Fluids & Circulation",
-      ""
-    ],
-    [
-      "Match List I with List II: List - I List - II\n\nA. P wave (i) Heart muscles are electrically silent.\nB. QRS complex (ii) Depolarisation of ventricles.\nC. T wave (iii) Depolarisation of atria.\nD. T-P gap (iv) Repolarisation of ventricles.\n\nChoose the correct answer from the options given below:",
+      "Match List I with List II: List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. P wave || (i) Heart muscles are electrically silent.\nB. QRS complex || (ii) Depolarisation of ventricles.\nC. T wave || (iii) Depolarisation of atria.\nD. T-P gap || (iv) Repolarisation of ventricles.\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "A-I, B-III, C-IV, D-II",
         "A-III, B-II, C-IV, D-I",
@@ -6838,18 +6718,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2024 · Body Fluids & Circulation",
-      ""
-    ],
-    [
-      "A person with blood group ARh– can receive the blood transfusion from which of the following types? B. ABRh C. ORh D. ARh E. ARh\n\nChoose the correct answer from the options given below:",
-      [
-        "D and E only",
-        "D only",
-        "A and B only",
-        "C and D only"
-      ],
-      4,
-      "NEET 2024 (Re-Examination) · Body Fluids & Circulation",
       ""
     ],
     [
@@ -6877,7 +6745,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Endarch and exarch are the terms often used for describing the position of secondary\n**Statement II:** Exarch condition is the most common feature of the root system.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Endarch and exarch are the terms often used for describing the position of secondary\nStatement II: Exarch condition is the most common feature of the root system.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are false",
         "Statement I is correct but Statement II is false",
@@ -6913,19 +6781,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List - I List - II (ECG) (Electrical activity of heart)",
-      [
-        "P-wave (I) Depolarisation of ventricles",
-        "QRS complex (II) End of systole",
-        "T wave (III) Depolarisation of atria",
-        "End of T wave (IV) Repolarisation of ventricles Choose the correct answer from the options given below:"
-      ],
-      4,
-      "NEET 2023 Manipur · Body Fluids & Circulation",
-      ""
-    ],
-    [
-      "Given below are two statements:\n\n**Statement I:** The coagulum is formed of network of threads called thrombins.\n**Statement II:** Spleen is the graveyard of erythrocytes.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The coagulum is formed of network of threads called thrombins.\nStatement II: Spleen is the graveyard of erythrocytes.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -6949,7 +6805,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Fatty acids and glycerols cannot be absorbed into the blood.\n**Statement II:** Specialized lymphatic capillaries called lacteals carry chylomicrons into lymphatic vessels and ultimately into the blood.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Fatty acids and glycerols cannot be absorbed into the blood.\nStatement II: Specialized lymphatic capillaries called lacteals carry chylomicrons into lymphatic vessels and ultimately into the blood.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -6961,19 +6817,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Arrange the following formed elements in the decreasing order of their abundance in blood in humans: (b) Neutrophils (c) Erythrocytes (d) Eosinophils (e) Monocytes\n\nChoose the most appropriate answer from the options given below:",
-      [
-        "(a), (c), (b), (d), (e)",
-        "(c), (a), (b), (e), (d)",
-        "(c), (b), (a), (e), (d)",
-        "(d), (e), (b), (a), (c)"
-      ],
-      2,
-      "NEET 2022 Phase 2 · Body Fluids & Circulation",
-      ""
-    ],
-    [
-      "Match List - I with List - II: List - I List - II (a) Cellular barrier (i) Interferons (b) Cytokine barrier (ii) Mucus (c) Physical barrier (iii) Neutrophils (d) Physiological barrier (iv) HCl in gastric juice\n\nChoose the correct answer from the options given below:",
+      "Match List - I with List - II: List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Cellular barrier || (i) Interferons\n(b) Cytokine barrier || (ii) Mucus\n(c) Physical barrier || (iii) Neutrophils\n(d) Physiological barrier || (iv) HCl in gastric juice\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) - (iii), (b) - (i), (c) - (ii), (d) - (iv)",
         "(a) - (ii), (b) - (iii), (c) - (iv), (d) - (i)",
@@ -7081,7 +6925,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the items given in column I with those in column II and select the correct option given below. Column I Column II\n\nA. Tricuspid valve (i) Between left atrium and left ventricle\nB. Bicuspid valve (ii) Between right ventricle and pulmonary artery\nC. Semilunar valve (iii) Between right atrium and right ventricle",
+      "Match the items given in column I with those in column II and select the correct option given below.\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Tricuspid valve || (i) Between left atrium and left ventricle\nB. Bicuspid valve || (ii) Between right ventricle and pulmonary artery\nC. Semilunar valve || (iii) Between right atrium and right ventricle\n[[/TABLE]]",
       [
         "A (i), B (ii), C (iii)",
         "A (iii), B (i), C (ii)",
@@ -7093,7 +6937,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the items given in column I with those in column II and select the correct option given below. Column I Column II\n\nA. Fibrinogen (i) Osmotic balance\nB. Globulin (ii) Blood clotting\nC. Albumin (iii) Defence mechanism",
+      "Match the items given in column I with those in column II and select the correct option given below.\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Fibrinogen || (i) Osmotic balance\nB. Globulin || (ii) Blood clotting\nC. Albumin || (iii) Defence mechanism\n[[/TABLE]]",
       [
         "A (i), B (iii), C (ii)",
         "A (iii), B (ii), C (i)",
@@ -7291,18 +7135,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "end of systole",
         "contraction of both the atria",
         "initiation of the ventricular contraction."
-      ],
-      3,
-      "NEET 2013 · Body Fluids & Circulation",
-      ""
-    ],
-    [
-      "The given figure shows schematic plan of blood circulation in humans with labels A to D. Identify the label and give its functions?",
-      [
-        "A - Pulmonary vein - takes impure blood from body parts, pO2 = 60 mm Hg",
-        "B - Pulmonary artery - takes blood from heart to lungs, pO2 = 90 mm Hg",
-        "C - Vena cava - takes blood from body parts to right auricle, pCO2 = 45 mm Hg",
-        "D - Dorsal aorta - takes blood from heart to body parts, pO2 = 95 mm Hg"
       ],
       3,
       "NEET 2013 · Body Fluids & Circulation",
@@ -7549,7 +7381,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Consider the following statements about biomedical technologies, (i) During open heart surgery blood is circulated in the heart-lung machine (ii) Blockage in coronary arteries is removed by angiography (iii) Computerised Axial Tomography (CAT) shows detailed internal structure as seen in a section of body. (iv) X-ray provides clear and detailed images of organs like prostate glands and lungs Which two of the above statements are correct?",
+      "Consider the following statements about biomedical technologies,\n\n(i) During open heart surgery blood is circulated in the heart-lung machine\n(ii) Blockage in coronary arteries is removed by angiography\n(iii) Computerised Axial Tomography (CAT) shows detailed internal structure as seen in a section of body.\n(iv) X-ray provides clear and detailed images of organs like prostate glands and lungs Which two of the above statements are correct?",
       [
         "(i) and (iii)",
         "(i) and (ii)",
@@ -8331,7 +8163,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following statements about the reabsorption process in Henle's loop are correct? (a) The descending limb of Henle's loop is permeable to water but almost impermeable to (b) Urine gets concentrated in Henle's loop. (c) Reabsorption of and water takes place in Henle's loop. (d) Active or passive transport of electrolytes occurs in the ascending limb of Henle's loop.\n\nChoose the correct answer from the options given below:",
+      "Which of the following statements about the reabsorption process in Henle's loop are correct?\n\n(a) The descending limb of Henle's loop is permeable to water but almost impermeable to\n(b) Urine gets concentrated in Henle's loop.\n(c) Reabsorption of and water takes place in Henle's loop.\n(d) Active or passive transport of electrolytes occurs in the ascending limb of Henle's loop.\n\nChoose the correct answer from the options given below:",
       [
         "(a), (b) and (d) only",
         "(a) and (b) only",
@@ -8343,7 +8175,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** In the nephron, the descending limb of loop of Henle is impermeable to water and\n**Statement II:** The proximal convoluted tubule is lined by simple columnar brush border epithelium and increases the surface area for reabsorption.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: In the nephron, the descending limb of loop of Henle is impermeable to water and\nStatement II: The proximal convoluted tubule is lined by simple columnar brush border epithelium and increases the surface area for reabsorption.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are true",
         "Both Statement I and Statement II are false",
@@ -8379,7 +8211,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Concentrated urine is formed due to counter current mechanism in nephron.\n**Statement II:** Counter current mechanism helps to maintain osmotic gradient in the medullary interstitium.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below.",
+      "Given below are two statements:\n\nStatement I: Concentrated urine is formed due to counter current mechanism in nephron.\nStatement II: Counter current mechanism helps to maintain osmotic gradient in the medullary interstitium.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below.",
       [
         "Statement I is correct but Statement II is incorrect.",
         "Statement I is incorrect but Statement II is correct.",
@@ -8391,7 +8223,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. in cortex and medulla. Reason R: Juxta medullary nephrons have short loop of Henle whereas, cortical nephrons have longer loop of Henle. In the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. in cortex and medulla. Reason R: Juxta medullary nephrons have short loop of Henle whereas, cortical nephrons have longer loop of Henle. In the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both A and R are true but R is NOT the correct explanation of A.",
         "A is true but R is false.",
@@ -8439,7 +8271,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Select the correct statements. (a) Angiotensin II activates the cortex of adrenal gland to release aldosterone. (b) Aldosterone leads to increase in blood pressure. (c) ANF acts as a check on renin-angiotensin mechanism. (d) ADH causes vasodilation. (e) Vasopressin is released from adenohypophysis.\n\nChoose the most appropriate answer from the options given below:",
+      "Select the correct statements.\n\n(a) Angiotensin II activates the cortex of adrenal gland to release aldosterone.\n(b) Aldosterone leads to increase in blood pressure.\n(c) ANF acts as a check on renin-angiotensin mechanism.\n(d) ADH causes vasodilation.\n(e) Vasopressin is released from adenohypophysis.\n\nChoose the most appropriate answer from the options given below:",
       [
         "(a), (b) and (c) only",
         "(a), (b) and (e) only",
@@ -8451,7 +8283,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List-I List-II (a) Cohesion (i) More attraction in liquid phase (b) Adhesion (ii) Mutual attraction among water molecules (c) Surface tension (iii) Water loss in liquid phase (d) Guttation (iv) Attraction towards polar surfaces\n\nChoose the correct answer from the options given below.",
+      "Match List-I with List-II:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Cohesion || (i) More attraction in liquid phase\n(b) Adhesion || (ii) Mutual attraction among water molecules\n(c) Surface tension || (iii) Water loss in liquid phase\n(d) Guttation || (iv) Attraction towards polar surfaces\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
       [
         "(a) (b) (c) (d) (ii) (i) (iv) (iii)",
         "(a) (b) (c) (d) (ii) (iv) (i) (iii)",
@@ -8487,7 +8319,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The increase in osmolarity from outer to inner medullary interstitium is maintained due to: (i) Close proximity between Henle's loop and vasa recta (ii) Counter current mechanism (iii) Selective secretion of and hydrogen ions in PCT (iv) Higher blood pressure in glomerular capillaries",
+      "The increase in osmolarity from outer to inner medullary interstitium is maintained due to:\n\n(i) Close proximity between Henle's loop and vasa recta\n(ii) Counter current mechanism\n(iii) Selective secretion of and hydrogen ions in PCT\n(iv) Higher blood pressure in glomerular capillaries",
       [
         "(i) and (ii)",
         "Only (ii)",
@@ -8511,19 +8343,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Use of an artificial kidney during hemodialysis may result in: (b) Non –elimination of excess potassium ions (c) Reduced absorption of calcium ions from gastro-intestinal tract (d) Reduced RBC production Which of the following options is the most appropriate?",
-      [
-        "(c) and (d) are correct",
-        "(a) and (d) are correct",
-        "(a) and (b) are correct",
-        "(b) and (c) are correct"
-      ],
-      1,
-      "NEET 2019 · Excretory Products",
-      ""
-    ],
-    [
-      "Match the following parts of a nephron with their function: (a) Descending limb of Henle's loop (i) Reabsorption of salts only (b) Proximal convoluted tubule (ii) Reabsorption of water only (c) Ascending limb of Henle's loop (iii) Conditional reabsorption of sodium ions and water (d) Distal convoluted tubule (iv) Reabsorption of ions, water and organic nutrients Select the correct option from the following:",
+      "Match the following parts of a nephron with their function:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Descending limb of Henle's loop || (i) Reabsorption of salts only\n(b) Proximal convoluted tubule || (ii) Reabsorption of water only\n(c) Ascending limb of Henle's loop || (iii) Conditional reabsorption of sodium ions and water\n(d) Distal convoluted tubule || (iv) Reabsorption of ions, water and organic nutrients\n[[/TABLE]]\n\nSelect the correct option from the following:",
       [
         "(a)-(iv), (b)-(i), (c)-(iii), (d)-(ii)",
         "(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)",
@@ -8535,7 +8355,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the items in Column-I with those in Column-II Column-I Column-II (a) Podocytes (i) Crystallised oxalates (b) Protonephridia (ii) Annelids (c) Nephridia (iii) Amphioxus (d) Renal calculi (iv) Filtration slits Select the correct option from the following:",
+      "Match the items in Column-I with those in Column-II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Podocytes || (i) Crystallised oxalates\n(b) Protonephridia || (ii) Annelids\n(c) Nephridia || (iii) Amphioxus\n(d) Renal calculi || (iv) Filtration slits\n[[/TABLE]]\n\nSelect the correct option from the following:",
       [
         "(a)-(iv), (b)-(ii), (c)-(iii), (d)-(i)",
         "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)",
@@ -8547,7 +8367,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the items given in Column-I with those in Column-II and choose the correct option. Column-I Column-II (a) Rennin (i) Vitamin (b) Enterokinase (ii) Facilitated transport (c) Oxyntic cells (iii) Milk proteins (d) Fructose (iv) Trypsinogen",
+      "Match the items given in Column-I with those in Column-II and choose the correct option.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Rennin || (i) Vitamin\n(b) Enterokinase || (ii) Facilitated transport\n(c) Oxyntic cells || (iii) Milk proteins\n(d) Fructose || (iv) Trypsinogen\n[[/TABLE]]",
       [
         "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)",
         "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)",
@@ -8559,7 +8379,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the items given in column I with those in column II and select the correct option given below. Column I Column II\n\nA. Glycosuria (i) Accumulation of uric acid in joints\nB. Gout (ii) Mass of crystallised salts within the kidney\nC. Renal calculi (iii) Inflammation in glomeruli\nD. Glomerular nephritis (iv) Presence of glucose in urine",
+      "Match the items given in column I with those in column II and select the correct option given below.\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Glycosuria || (i) Accumulation of uric acid in joints\nB. Gout || (ii) Mass of crystallised salts within the kidney\nC. Renal calculi || (iii) Inflammation in glomeruli\nD. Glomerular nephritis || (iv) Presence of glucose in urine\n[[/TABLE]]",
       [
         "A (iv), B (i), C (ii), D (iii)",
         "A (ii), B (iii), C (i), D (iv)",
@@ -8571,7 +8391,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the items given in column I with those in column II and select the correct option given below. Column I Column II\n\nA. Ultrafiltration (i) Henle’s loop\nB. Concentration of urine (ii) Ureter\nC. Transport of urine (iii) Urinary bladder\nD. Storage of urine (iv) Malpighian corpuscle (v) Proximal convoluted tubule",
+      "Match the items given in column I with those in column II and select the correct option given below.\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Ultrafiltration || (i) Henle’s loop\nB. Concentration of urine || (ii) Ureter\nC. Transport of urine || (iii) Urinary bladder\nD. Storage of urine || (iv) Malpighian corpuscle (v) Proximal convoluted tubule\n[[/TABLE]]",
       [
         "A (iv), B (i), C (ii), D (iii)",
         "A (iv), B (v), C (ii), D (iii)",
@@ -9245,7 +9065,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Autoimmune disorder is a condition where body defense mechanism recognizes its\n**Statement II:** Rheumatoid arthritis is a condition where body does not attack self cells.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Autoimmune disorder is a condition where body defense mechanism recognizes its\nStatement II: Rheumatoid arthritis is a condition where body does not attack self cells.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -9305,7 +9125,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List-I List-II (a) Scapula (i) Cartilaginous joints (b) Cranium (ii) Flat bone (c) Sternum (iii) Fibrous joints (d) Vertebral column (iv) Triangular flat bone\n\nChoose the correct answer from the options given below",
+      "Match List-I with List-II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Scapula || (i) Cartilaginous joints\n(b) Cranium || (ii) Flat bone\n(c) Sternum || (iii) Fibrous joints\n(d) Vertebral column || (iv) Triangular flat bone\n[[/TABLE]]\n\nChoose the correct answer from the options given below",
       [
         "(a) (b) (c) (d) (iv) (iii) (ii) (i)",
         "(a) (b) (c) (d) (i) (iii) (ii) (iv)",
@@ -9329,7 +9149,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following columns and select the correct option: Column - I Column - II (a) Gout (i) Decreased levels of estrogen (b) Osteoporosis (ii) Low ions in the blood (c) Tetany (iii) Accumulation of uric acid crystals (d) Muscular dystrophy (iv) Auto immune disorder (v) Genetic disorder",
+      "Match the following columns and select the correct option: Column - I Column - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Gout || (i) Decreased levels of estrogen\n(b) Osteoporosis || (ii) Low ions in the blood\n(c) Tetany || (iii) Accumulation of uric acid crystals\n(d) Muscular dystrophy || (iv) Auto immune disorder (v) Genetic disorder\n[[/TABLE]]",
       [
         "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
         "(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)",
@@ -9365,7 +9185,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following joints with the bones involved: (a) Gliding joint (i) Between carpal and metacarpal of thumb (b) Hinge joint (ii) Between Atlas and Axis (c) Pivot joint (iii) Between the Carpals (d) Saddle joint (iv) Between Humerus and Ulna Select the correct option from the following:",
+      "Match the following joints with the bones involved:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Gliding joint || (i) Between carpal and metacarpal of thumb\n(b) Hinge joint || (ii) Between Atlas and Axis\n(c) Pivot joint || (iii) Between the Carpals\n(d) Saddle joint || (iv) Between Humerus and Ulna\n[[/TABLE]]\n\nSelect the correct option from the following:",
       [
         "(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)",
         "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)",
@@ -10075,18 +9895,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List-I List-II B. Rod II. Cocci C. Comma III. Spirilla D. Spirillum IV. Bacilli\n\nChoose the correct answer from the options given below:",
-      [
-        "A-II, B-IV, C-I, D-III",
-        "A-I, B-III, C-II, D-IV",
-        "A-III, B-II, C-I, D-IV",
-        "A-II, B-I, C-IV, D-III"
-      ],
-      1,
-      "RE-NEET 2026 · Neural Control",
-      ""
-    ],
-    [
       "Which of the following is not a part of human central neural system?",
       [
         "Pericardium",
@@ -10135,7 +9943,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The cerebral hemispheres are connected by nerve tract known as corpus callosum.\n**Statement II:** The brain stem consists of the medulla oblongata, pons and cerebrum.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The cerebral hemispheres are connected by nerve tract known as corpus callosum.\nStatement II: The brain stem consists of the medulla oblongata, pons and cerebrum.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are correct.",
         "Both Statement I and Statement II are incorrect.",
@@ -10159,18 +9967,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List I with List II with respect to human eye. List I List II",
-      [
-        "Fovea (I) Visible coloured portion of eye that regulates diameter of pupil.",
-        "Iris (II) External layer of eye formed of dense connective tissue.",
-        "Blind spot (III) Point of greatest visual acuity or resolution.",
-        "Sclera (IV) Point where optic nerve leaves the eyeball and photoreceptor cells are absent. Choose the correct answer from the options given below:"
-      ],
-      4,
-      "NEET 2023 · Neural Control",
-      ""
-    ],
-    [
       "Brainstem of human brain consists of:",
       [
         "Mid-brain, Pons and Medulla Oblongata",
@@ -10183,7 +9979,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:**- The nose contains mucus – coated receptors which are specialised for receiving the\n**Statement II:**- Wall of the eye ball has three layers. The external layer is called choroid (dense connective tissue), middle layer is sclera (thin pigmented layer) and internal layer is retina (ganglion cells, bipolar cells and photoreceptor cells).\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I:- The nose contains mucus – coated receptors which are specialised for receiving the\nStatement II:- Wall of the eye ball has three layers. The external layer is called choroid (dense connective tissue), middle layer is sclera (thin pigmented layer) and internal layer is retina (ganglion cells, bipolar cells and photoreceptor cells).\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is true but statement II is false",
         "Statement I is false but Statement II is true",
@@ -10192,18 +9988,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2023 Manipur · Neural Control",
-      ""
-    ],
-    [
-      "Which part of the fruit, labelled in the given figure makes it a false fruit?",
-      [
-        "A Mesocarp",
-        "B Endocarp",
-        "C Thalamus",
-        "D Seed"
-      ],
-      3,
-      "NEET 2022 Phase 1 · Neural Control",
       ""
     ],
     [
@@ -10243,7 +10027,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List - II: List - I List - II (a) Multipolar neuron (i) Somatic neural system (b) Bipolar neuron (ii) Cerebral cortex (c) Myelinated nerve fibre (iii) Retina of Eye (d) Unmyelinated nerve fibre (iv) Spinal nerves\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List - II: List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Multipolar neuron || (i) Somatic neural system\n(b) Bipolar neuron || (ii) Cerebral cortex\n(c) Myelinated nerve fibre || (iii) Retina of Eye\n(d) Unmyelinated nerve fibre || (iv) Spinal nerves\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) - (ii), (b) - (iii), (c) - (iv), (d) - (i)",
         "(a) - (iii), (b) - (i), (c) - (iv), (d) - (ii)",
@@ -10327,7 +10111,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following columns and select the correct option: Column - I Column - II (a) Rods and Cones (i) Absence of photoreceptor cells (b) Blind Spot (ii) Cones are densely packed (c) Fovea (iii) Photoreceptor cells (d) Iris (iv) Visible coloured portion of the eye",
+      "Match the following columns and select the correct option: Column - I Column - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Rods and Cones || (i) Absence of photoreceptor cells\n(b) Blind Spot || (ii) Cones are densely packed\n(c) Fovea || (iii) Photoreceptor cells\n(d) Iris || (iv) Visible coloured portion of the eye\n[[/TABLE]]",
       [
         "(a)-(ii), (b)-(iv), (c)-(iii), (d)-(i)",
         "(a)-(iii), (b)-(i), (c)-(ii), (d)-(iv)",
@@ -11457,7 +11241,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following statements related to pituitary gland are correct? (a) It is divided anatomically into adenohypophysis and neurohypophysis (b) It secretes follicle stimulating hormone (c) It secretes melanocyte stimulating hormone (d) It does not secrete prolactin\n\nChoose the correct answer from the options given below:",
+      "Which of the following statements related to pituitary gland are correct?\n\n(a) It is divided anatomically into adenohypophysis and neurohypophysis\n(b) It secretes follicle stimulating hormone\n(c) It secretes melanocyte stimulating hormone\n(d) It does not secrete prolactin\n\nChoose the correct answer from the options given below:",
       [
         "(b) and (c) only",
         "(a) and (b) only",
@@ -11469,19 +11253,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List-I List-II",
-      [
-        "Excess growth hormone (I) Reabsorption of water and electrolytes in kidney",
-        "Luteinizing hormone (II) Contraction of uterus during child birth",
-        "Vasopressin (III) Acromegaly",
-        "Oxytocin (IV) Ovulation Choose the correct answer from the options given below:"
-      ],
-      3,
-      "RE-NEET 2026 · Chemical Coordination",
-      ""
-    ],
-    [
-      "Which of the following are secondary lymphoid organs? (a) Bone marrow (b) Tonsils (c) Spleen (d) Thymus\n\nChoose the correct answer from the options given below:",
+      "Which of the following are secondary lymphoid organs?\n\n(a) Bone marrow\n(b) Tonsils\n(c) Spleen\n(d) Thymus\n\nChoose the correct answer from the options given below:",
       [
         "(a) and (d) only",
         "(a) and (b) only",
@@ -11493,7 +11265,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Down's syndrome is caused by the absence of one of the X-chromosomes.\n**Statement II:** Turner's syndrome is caused by the presence of an additional copy of the chromosomes.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Down's syndrome is caused by the absence of one of the X-chromosomes.\nStatement II: Turner's syndrome is caused by the presence of an additional copy of the chromosomes.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is incorrect but Statement II is correct",
         "Both Statement I and Statement II are correct",
@@ -11517,7 +11289,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List - I List - II A Heart I Erythropoietin B Kidney II Aldosterone C Gastro-intestinal tract III Atrial natriuretic factor D Adrenal Cortex IV Secretin\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II. List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Heart || I. Erythropoietin\nB. Kidney || II. Aldosterone\nC. Gastro-intestinal tract || III. Atrial natriuretic factor\nD. Adrenal Cortex || IV. Secretin\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "A-I, B-III, C-IV, D-II",
         "A-III, B-I, C-IV, D-II",
@@ -11526,18 +11298,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2025 · Chemical Coordination",
-      ""
-    ],
-    [
-      "In the given figure, which component has thin outer walls and highly thickened inner walls?",
-      [
-        "C",
-        "D",
-        "A",
-        "B"
-      ],
-      1,
-      "NEET 2024 · Chemical Coordination",
       ""
     ],
     [
@@ -11553,7 +11313,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R: Reason R: Growing ovarian follicles secrete estrogen in female while interstitial cells secrete androgen in male human being. In the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R: Reason R: Growing ovarian follicles secrete estrogen in female while interstitial cells secrete androgen in male human being. In the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both A and R are true and R is the correct explanation of A",
         "Both A and R are true but R is NOT the correct explanation of A",
@@ -11565,7 +11325,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Bone marrow is the main lymphoid organ where all blood cells including lymphocytes\n**Statement II:** Both bone marrow and thymus provide micro environments for the development and maturation of T-lymphocytes. In the light of above statements,\n\nchoose the most appropriate answer from the options given below",
+      "Given below are two statements:\n\nStatement I: Bone marrow is the main lymphoid organ where all blood cells including lymphocytes\nStatement II: Both bone marrow and thymus provide micro environments for the development and maturation of T-lymphocytes. In the light of above statements,\n\nchoose the most appropriate answer from the options given below",
       [
         "Both Statement I and Statement II are correct.",
         "Both Statement I and Statement II are incorrect.",
@@ -11601,7 +11361,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R. Haemoglobin as carbamino-haemoglobin. Reason R: This binding is related to high pCO and low pO in tissues. In the light of the above statements,\n\nchoose the correct answer from the options given below.",
+      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R. Haemoglobin as carbamino-haemoglobin. Reason R: This binding is related to high pCO and low pO in tissues. In the light of the above statements, choose the correct answer from the options given below.",
       [
         "A is true but R is false.",
         "A is false but R is true.",
@@ -11613,7 +11373,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R: Reason R: First ATP is used in converting glucose into glucose-6-phosphate and second ATP is used in conversion of fructose-6-phosphate into fructose-1, 6-diphosphate. In the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R: Reason R: First ATP is used in converting glucose into glucose-6-phosphate and second ATP is used in conversion of fructose-6-phosphate into fructose-1, 6-diphosphate. In the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both A and R are true but R is NOT the correct explanation of A.",
         "A is true but R is false.",
@@ -11649,7 +11409,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:**- Goblet cells are unicellular glands.\n**Statement II:**- Earwax is the secretion of exocrine gland.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I:- Goblet cells are unicellular glands.\nStatement II:- Earwax is the secretion of exocrine gland.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is true but Statement II is false",
         "Statement I is false but Statement II is true",
@@ -11661,7 +11421,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Parathyroid hormone acts on bones and stimulates the process of bone resorption.\n**Statement II:** Parathyroid hormone along with Thyrocalcitonin plays a significant role in carbohydrate metabolism.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Parathyroid hormone acts on bones and stimulates the process of bone resorption.\nStatement II: Parathyroid hormone along with Thyrocalcitonin plays a significant role in carbohydrate metabolism.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is correct but Statement II is false",
         "Statement I is incorrect but Statement II is true",
@@ -11705,18 +11465,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "Pavo"
       ],
       4,
-      "NEET 2022 Phase 1 · Chemical Coordination",
-      ""
-    ],
-    [
-      "Which of the following are not the effects of Parathyroid hormone? (a) Stimulates the process of bone resorption (c) Reabsorption of Ca2+ by renal tubules (d) Decreases the absorption of Ca2+ from digested food (e) Increases metabolism of carbohydrates\n\nChoose the most appropriate answer from the options given below:",
-      [
-        "(a) and (c) only",
-        "(b), (d) and (e) only",
-        "(a) and (e) only",
-        "(b) and (c) only"
-      ],
-      2,
       "NEET 2022 Phase 1 · Chemical Coordination",
       ""
     ],
@@ -11817,7 +11565,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following columns and select the correct option: Column - I Column - II (a) Pituitary hormone (i) Steroid (b) Epinephrine (ii) Neuropeptides (c) Endorphins (iii) Peptides, proteins (d) Cortisol (iv) Biogenic amines",
+      "Match the following columns and select the correct option: Column - I Column - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Pituitary hormone || (i) Steroid\n(b) Epinephrine || (ii) Neuropeptides\n(c) Endorphins || (iii) Peptides, proteins\n(d) Cortisol || (iv) Biogenic amines\n[[/TABLE]]",
       [
         "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)",
         "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)",
@@ -11829,7 +11577,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following hormones with the respective disease: (a) Insulin (i) Addison’s disease (b) Thyroxin (ii) Diabetes insipidus (c) Corticoids (iii) Acromegaly (d) Growth Hormones (iv) Goitre (v) Diabetes mellitus Select the correct option.",
+      "Match the following hormones with the respective disease:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Insulin || (i) Addison’s disease\n(b) Thyroxin || (ii) Diabetes insipidus\n(c) Corticoids || (iii) Acromegaly\n(d) Growth Hormones || (iv) Goitre (v) Diabetes mellitus\n[[/TABLE]]\n\nSelect the correct option.",
       [
         "(a) (b) (c) (d) (v) (iv) (i) (iii)",
         "(a) (b) (c) (d) (ii) (iv) (i) (iii)",
@@ -11865,7 +11613,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following structures with their respective location in organs: (a) Crypts of Lieberkuhn (i) Pancreas (b) Glisson’s capsule (ii) Duodenum (c) Islets of Langerhans (iii) Small intestine (d) Brunner’s Glands (iv) Liver Select the correct option",
+      "Match the following structures with their respective location in organs:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Crypts of Lieberkuhn || (i) Pancreas\n(b) Glisson’s capsule || (ii) Duodenum\n(c) Islets of Langerhans || (iii) Small intestine\n(d) Brunner’s Glands || (iv) Liver\n[[/TABLE]]\n\nSelect the correct option",
       [
         "(a) (b) (c) (d) (iii) (iv) (i) (ii)",
         "(a) (b) (c) (d) (iii) (ii) (i) (iv)",
@@ -12357,18 +12105,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the source gland with its respective hormone and function and select the correct option.",
-      [
-        "Source gland Hormone Function Anterior pituitary Oxytocin Contraction of uterus muscles during child birth",
-        "Source gland Hormone Function Posterior pituitary Vasopressin Stimulates reabsorption of water in the distal tubules in the nephron",
-        "Source gland Hormone Function Corpus luteum Estrogen Supports pregnancy",
-        "Source gland Hormone Function Thyroid Thyroxine Regulates blood calcium level"
-      ],
-      2,
-      "AIPMT 2011 Prelims · Chemical Coordination",
-      ""
-    ],
-    [
       "Given below is an incomplete table on hormones, their source glands and one major effect of each on human body. Identify the option representing correct grouping of hormone its gland and effect. Gland Secretion Effect on body A Estrogen Maintenance of secondary sexual characters Alpha cells of Islets B Raises blood sugar of Langerhans level Anterior pituitary C Over secretion leads to gigantism",
       [
         "A B C Ovary Glucagon Growth hormone",
@@ -12642,18 +12378,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2007 · Chemical Coordination",
-      ""
-    ],
-    [
-      "Which of the following environmental conditions are essential for optimum growth of Mucor on a piece of bread? B. Temperature of about 5o C C. Relative humidity of about 5% D. Relative humidity of about 95% E. A shady place F. A brightly illuminated place\n\nChoose the answer from the following options.",
-      [
-        "B, C and F only",
-        "A, C and E only",
-        "A, D and E only",
-        "B, D and E only"
-      ],
-      3,
-      "AIPMT 2006 · Chemical Coordination",
       ""
     ],
     [
@@ -13583,7 +13307,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Ovulation is caused by LH surge leading to rupture of Graafian follicles.\n**Statement II:** Graafian follicle remaining after ovulation transform into corpus luteum and secretes large amount of estrogen.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Ovulation is caused by LH surge leading to rupture of Graafian follicles.\nStatement II: Graafian follicle remaining after ovulation transform into corpus luteum and secretes large amount of estrogen.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is incorrect but Statement II is correct",
         "Both Statement I and Statement II are correct",
@@ -13607,7 +13331,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List - I List - II A Progesterone I Pars intermedia B Relaxin II Ovary C Melanocyte stimulating hormone III Adrenal Medulla D Catecholamines IV Corpus luteum\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Progesterone || I. Pars intermedia\nB. Relaxin || II. Ovary\nC. Melanocyte stimulating hormone || III. Adrenal Medulla\nD. Catecholamines || IV. Corpus luteum\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "A-II, B-IV, C-I, D-III",
         "A-III, B-II, C-IV, D-I",
@@ -13643,7 +13367,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List - I List - II A Head I Enzymes B Middle piece II Sperm motility C Acrosome III Energy D Tail IV Genetic material\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II. List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Head || I. Enzymes\nB. Middle piece || II. Sperm motility\nC. Acrosome || III. Energy\nD. Tail || IV. Genetic material\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "A-III, B-IV, C-II, D-I",
         "A-III, B-II, C-I, D-IV",
@@ -13679,7 +13403,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R: bringing a healthy baby. Reason R: Colostrum contains several antibodies absolutely essential to develop resistance for the new born baby. In the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R: bringing a healthy baby. Reason R: Colostrum contains several antibodies absolutely essential to develop resistance for the new born baby. In the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both A and R are correct and R is the correct explanation of A",
         "Both A and R are correct but R is NOT the correct explanation of A",
@@ -13691,7 +13415,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The presence or absence of hymen is not a reliable indicator of virginity.\n**Statement II:** The hymen is torn during the first coitus only.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The presence or absence of hymen is not a reliable indicator of virginity.\nStatement II: The hymen is torn during the first coitus only.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are true",
         "Both Statement I and Statement II are false",
@@ -13715,7 +13439,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R. Reason R: Rapid secretion of LH in the middle of menstrual cycle induces rupture of Graafian follicle and thereby the release of ovum. In the light of the above statements,\n\nchoose the most appropriate answer from the options given below.",
+      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R. Reason R: Rapid secretion of LH in the middle of menstrual cycle induces rupture of Graafian follicle and thereby the release of ovum. In the light of the above statements, choose the most appropriate answer from the options given below.",
       [
         "A is correct but R is not correct.",
         "A is not correct but R is correct.",
@@ -13723,18 +13447,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "Both A and R are correct but R is NOT the correct explanation of A."
       ],
       3,
-      "NEET 2024 (Re-Examination) · Human Reproduction",
-      ""
-    ],
-    [
-      "Match List-I with List-II relating to human female external genitalia. List - I List - II",
-      [
-        "Mons pubis (I) A fleshy fold of tissue surrounding the vaginal opening",
-        "Clitoris (II) Fatty cushion of cells covered by skin and hair",
-        "Hymen (III) Tiny finger-like structure above labia minora",
-        "Labina majora (IV) A thin membrane-like structure covering vaginal opening Choose the correct answer from the option given below:"
-      ],
-      1,
       "NEET 2024 (Re-Examination) · Human Reproduction",
       ""
     ],
@@ -13751,7 +13463,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Reason R: In the absence of fertilization, the corpus luteum degenerates that causes disintegration of endometrium. In the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Reason R: In the absence of fertilization, the corpus luteum degenerates that causes disintegration of endometrium. In the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both A and R are true but R is NOT the correct explanation of A.",
         "A is true but R is false.",
@@ -13763,7 +13475,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: Statement I: Vas deferens receives a duct from seminal vesicle and opens into urethra as the Statement Il: The cavity of the cervix is called cervical canal which along with vagina forms birth canal. In the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements: Statement I: Vas deferens receives a duct from seminal vesicle and opens into urethra as the Statement Il: The cavity of the cervix is called cervical canal which along with vagina forms birth canal. In the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are false.",
         "Statement I is correct but Statement II is false.",
@@ -13775,7 +13487,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements regarding oogenesis:\n\n**Statement I:**- The primary follicles get surrounded by more layers of granulosa cells, a theca and\n**Statement II:**- Graafian follicle ruptures to release the secondary oocyte from the ovary by the process called ovulation.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements regarding oogenesis:\n\nStatement I:- The primary follicles get surrounded by more layers of granulosa cells, a theca and\nStatement II:- Graafian follicle ruptures to release the secondary oocyte from the ovary by the process called ovulation.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is correct but Statement II is false.",
         "Statement I is incorrect but Statement II is true",
@@ -13799,7 +13511,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following statements are true for spermatogenesis but do not hold true for Oogenesis? (a) It results in the formation of haploid gametes (b) Differentiation of gamete occurs after the completion of meiosis (c) Meiosis occurs continuously in a mitotically dividing stem cell population (d) It is controlled by the Luteinising Hormone (LH) and Follicle Stimulating Hormone (FSH) secreted by the anterior pituitary (e) It is initiated at puberty\n\nChoose the most appropriate answer from the options given below:",
+      "Which of the following statements are true for spermatogenesis but do not hold true for Oogenesis?\n\n(a) It results in the formation of haploid gametes\n(b) Differentiation of gamete occurs after the completion of meiosis\n(c) Meiosis occurs continuously in a mitotically dividing stem cell population\n(d) It is controlled by the Luteinising Hormone (LH) and Follicle Stimulating Hormone (FSH) secreted by the anterior pituitary\n(e) It is initiated at puberty\n\nChoose the most appropriate answer from the options given below:",
       [
         "(c) and (d) only",
         "(b) and (c) only",
@@ -13811,7 +13523,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The release of sperms into the seminiferous tubules is called spermiation.\n**Statement II:** Spermiogenesis is the process of formation of sperms from spermatogonia.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The release of sperms into the seminiferous tubules is called spermiation.\nStatement II: Spermiogenesis is the process of formation of sperms from spermatogonia.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -13835,7 +13547,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II with respect to methods of Contraception and their respective actions. List - I List - II (a) Diaphragms (i) Inhibit ovulation and implantation (b) Contraceptive Pills (ii) Increase phagocytosis of sperm within Uterus (c) Intra Uterine Devices (iii) Absence of Menstrual cycle and ovulation following parturition (d) Lactational Amenorrhea (iv) They cover the cervix blocking the entry of sperms\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II with respect to methods of Contraception and their respective actions. List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Diaphragms || (i) Inhibit ovulation and implantation\n(b) Contraceptive Pills || (ii) Increase phagocytosis of sperm within Uterus\n(c) Intra Uterine Devices || (iii) Absence of Menstrual cycle and ovulation following parturition\n(d) Lactational Amenorrhea || (iv) They cover the cervix blocking the entry of sperms\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a)-(iv), (b)-(i), (c)-(iii), (d)-(ii)",
         "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)",
@@ -13859,7 +13571,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Arrange the components of mammary gland. (from proximal to distal). (a) Mammary duct (b) Lactiferous duct (c) Alveoli (d) Mammary ampulla (e) Mammary tubules\n\nChoose the most appropriate answer from the options given below:",
+      "Arrange the components of mammary gland. (from proximal to distal).\n\n(a) Mammary duct\n(b) Lactiferous duct\n(c) Alveoli\n(d) Mammary ampulla\n(e) Mammary tubules\n\nChoose the most appropriate answer from the options given below:",
       [
         "(e) (c) (d) (b) (a)",
         "(c) (a) (d) (e) (b)",
@@ -13931,18 +13643,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following columns and select the correct option. Column-I Column-II",
-      [
-        "Placenta (i) Androgens",
-        "Zona pellucida (ii) Human Chorionic Gonadotropin (hCG)",
-        "Bulbo-urethral glands (iii) Layer of the ovum",
-        "Leydig cells (iv) Lubrication of the Penis"
-      ],
-      1,
-      "NEET 2020 Phase 1 · Human Reproduction",
-      ""
-    ],
-    [
       "Select the correct option of haploid cells from the following groups:",
       [
         "Primary spermatocyte, Secondary spermatocyte, Second polar body",
@@ -13955,7 +13655,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following columns and select the correct option: Column - I Column - II (a) Ovary (i) Human chorionic Gonadotropin (b) Placenta (ii) Estrogen & Progesterone (c) Corpus luteum (iii) Androgens (d) Leydig cells (iv) Progesterone only",
+      "Match the following columns and select the correct option: Column - I Column - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Ovary || (i) Human chorionic Gonadotropin\n(b) Placenta || (ii) Estrogen & Progesterone\n(c) Corpus luteum || (iii) Androgens\n(d) Leydig cells || (iv) Progesterone only\n[[/TABLE]]",
       [
         "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)",
         "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)",
@@ -14075,7 +13775,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the items given in column I with those in column II and select the correct option given below. Column - I Column - II\n\nA. Proliferative phase (i) Breakdown of endometrial lining\nB. Secretory Phase (ii) Follicular Phase\nC. Menstruation (iii) Luteal Phase",
+      "Match the items given in column I with those in column II and select the correct option given below. Column - I Column - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Proliferative phase || (i) Breakdown of endometrial lining\nB. Secretory Phase || (ii) Follicular Phase\nC. Menstruation || (iii) Luteal Phase\n[[/TABLE]]",
       [
         "A B C (i) (ii) (iii)",
         "A B C (i) (iii) (ii)",
@@ -14143,18 +13843,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "Efferent ductules Rete testis Vas deferens Epididymis"
       ],
       1,
-      "NEET 2016 Phase 2 · Human Reproduction",
-      ""
-    ],
-    [
-      "Match column I with column II and select the correct option using the codes given below. Column I Column II",
-      [
-        "Mons pubis (i) Embryo formation",
-        "Antrum (ii) Sperm",
-        "Trophectoderm (iii) Female external genitalia",
-        "Nebenkern (iv) Graafian follicle"
-      ],
-      2,
       "NEET 2016 Phase 2 · Human Reproduction",
       ""
     ],
@@ -15133,18 +14821,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Identify the part of the seed from the given figure which is destined to form root when the seed germinates.",
-      [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
-      3,
-      "NEET 2024 · Reproductive Health",
-      ""
-    ],
-    [
       "Which of the following is not a natural/traditional contraceptive method?",
       [
         "Coitus interruptus",
@@ -15169,18 +14845,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II relating to examples of various kind of IUDs and barrier: List - I List - II",
-      [
-        "Copper releasing IUD (I) Vaults",
-        "Non-medicated IUD (II) Multiload 375",
-        "Contraceptive barrier (III) LNG-20",
-        "Hormone releasing IUD (IV) Lippes loop Choose the correct answer from the options given below:"
-      ],
-      4,
-      "NEET 2024 (Re-Examination) · Reproductive Health",
-      ""
-    ],
-    [
       "Following is the list of STDs. Select the diseases which are not completely curable.\n\nA. Genital warts\nB. Genital herpes\nC. Syphilis\nD. Hepatitis-B\nE. Trichomoniasis\n\nChoose the correct answer from the options given below:",
       [
         "A and D only",
@@ -15193,7 +14857,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion A and other is labelled as Reason R.\n\n**Assertion A:** Amniocentesis for sex determination is one of the strategies of Reproductive and\n**Reason R:** Ban on amniocentesis checks increasing menace of female foeticide.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below.",
+      "Given below are two statements: one is labelled as Assertion A and other is labelled as Reason R.\n\nAssertion A: Amniocentesis for sex determination is one of the strategies of Reproductive and\nReason R: Ban on amniocentesis checks increasing menace of female foeticide.\n\nIn the light of the above statements, choose the correct answer from the options given below.",
       [
         "Both A and R are true and R is NOT the correct explanation of A.",
         "A is true but R is false.",
@@ -15205,7 +14869,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:**- Intra Cytoplasmic Sperm Injection (ICSI) is another specialised procedure of in-vivo\n**Statement II:**- Infertility cases due to inability of the male partner to inseminate female can be corrected by artificial insemination (AI).\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I:- Intra Cytoplasmic Sperm Injection (ICSI) is another specialised procedure of in-vivo\nStatement II:- Infertility cases due to inability of the male partner to inseminate female can be corrected by artificial insemination (AI).\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is correct but statement II is false",
         "Statement I is incorrect but Statement II is true",
@@ -15289,18 +14953,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "IUDs are small objects made up of plastic or copper that are inserted in the uterine cavity. Which of the following statements are correct about IUDs? (b) The released copper ions suppress the sperm motility. (c) IUDs do not make the cervix hostile to the sperm. (d) IUDs suppress the fertilization capacity of sperm. (e) The IUDs require surgical intervention for their insertion in the uterine cavity.\n\nChoose the most appropriate answer from the options given below:",
-      [
-        "(d) only",
-        "(a), (d) and (e) only",
-        "(b) and (c) only",
-        "(b) and (d) only"
-      ],
-      4,
-      "NEET 2022 Phase 2 · Reproductive Health",
-      ""
-    ],
-    [
       "Role of enamel is to",
       [
         "Give basic shape to the teeth",
@@ -15337,7 +14989,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List-I List-II (a) Vaults (i) Entry of sperm through Cervix is blocked (b) IUDs (ii) Removal of Vas deferens (c) Vasectomy (iii) Phagocytosis of sperms within the Uterus (d) Tubectomy (iv) Removal of fallopian tube\n\nChoose the correct answer from the options given below.",
+      "Match List-I with List-II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Vaults || (i) Entry of sperm through Cervix is blocked\n(b) IUDs || (ii) Removal of Vas deferens\n(c) Vasectomy || (iii) Phagocytosis of sperms within the Uterus\n(d) Tubectomy || (iv) Removal of fallopian tube\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
       [
         "(a) (b) (c) (d) (iii) (i) (iv) (ii)",
         "(a) (b) (c) (d) (iv) (ii) (i) (iii)",
@@ -15889,7 +15541,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are four methods (1-4) and their modes of action (a-d) in achieving contraception. Select their correct matching from the four options that follow: Method Mode of Action (1) The pill (a) Prevents sperms reaching cervix (2) Condom (b) Prevents implantation (3) Vasectomy (c) Prevents ovulation (4) Copper-T (d) Semen contains no sperms",
+      "Given below are four methods (1-4) and their modes of action (a-d) in achieving contraception. Select their correct matching from the four options that follow: Method Mode of Action (1) The pill\n\n(a) Prevents sperms reaching cervix (2) Condom\n(b) Prevents implantation (3) Vasectomy\n(c) Prevents ovulation (4) Copper-T\n(d) Semen contains no sperms",
       [
         "1 = (b), 2 = (c), 3 = (a), 4 = (d)",
         "1 = (c), 2 = (d), 3 = (a), 4 = (b)",
@@ -16323,7 +15975,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Modern Homo sapiens arose in Australia and moved across continents.\n**Statement II:** Homo sapiens arose around 75000 to 10000 years ago.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Modern Homo sapiens arose in Australia and moved across continents.\nStatement II: Homo sapiens arose around 75000 to 10000 years ago.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is incorrect but Statement II is correct",
         "Both Statement I and Statement II are correct",
@@ -16347,7 +15999,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Natural selection can lead to. (a) stabilisation (b) genetic drift (c) directional change (d) disruption\n\nChoose the correct answer from the options given below:",
+      "Natural selection can lead to.\n\n(a) stabilisation\n(b) genetic drift\n(c) directional change\n(d) disruption\n\nChoose the correct answer from the options given below:",
       [
         "(a) and (c) only",
         "(a) only",
@@ -16419,18 +16071,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II with respect to convergent evolution: List - I List - II",
-      [
-        "Lemur (I) Flying phalanger",
-        "Bobcat (II) Numbat",
-        "Anteater (III) Spotted cuscus",
-        "Flying squirrels (IV) Tasmanian tiger cat Choose the correct answer from the options given below:"
-      ],
-      1,
-      "NEET 2024 (Re-Examination) · Evolution",
-      ""
-    ],
-    [
       "What is the correct order (old to recent) of periods in Paleozoic era?",
       [
         "Silurian, Devonian, Permian, Carboniferous",
@@ -16491,19 +16131,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match Column-I with Column-II Select the correct answer from the options given below.",
-      [
-        "(a) (b) (c) (d) (iv) (ii) (i) (iii)",
-        "(a) (b) (c) (d) (iii) (iv) (ii) (i)",
-        "(a) (b) (c) (d) (i) (ii) (iii) (iv)",
-        "(a) (b) (c) (d) (ii) (iii) (iv) (i)"
-      ],
-      2,
-      "NEET 2021 · Evolution",
-      ""
-    ],
-    [
-      "Match List-I with List-II. List-I List-II (a) Adaptive radiation (i) Selection of resistant varieties due to excessive use of herbicides and pesticides (b) Convergent evolution (ii) Bones of forelimbs in Man and Whale (c) Divergent evolution (iii) Wings of Butterfly and Bird (d) Evolution by anthropogenic (iv) Darwin Finches action\n\nChoose the correct answer from the options given below.",
+      "Match List-I with List-II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Adaptive radiation || (i) Selection of resistant varieties due to excessive use of herbicides and pesticides\n(b) Convergent evolution || (ii) Bones of forelimbs in Man and Whale\n(c) Divergent evolution || (iii) Wings of Butterfly and Bird\n(d) Evolution by anthropogenic || (iv) Darwin Finches action\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
       [
         "(a) (b) (c) (d) (i) (iv) (iii) (ii)",
         "(a) (b) (c) (d) (iv) (iii) (ii) (i)",
@@ -16539,7 +16167,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following refer to correct example(s) of organisms which have evolved due to changes in environment brought about by anthropogenic action? (a) Darwin’s Finches of Galapagos islands. (b) Herbicide resistant weeds. (c) Drug resistant eukaryotes. (d) Man-created breeds of domesticated animals like dogs.",
+      "Which of the following refer to correct example(s) of organisms which have evolved due to changes in environment brought about by anthropogenic action?\n\n(a) Darwin’s Finches of Galapagos islands.\n(b) Herbicide resistant weeds.\n(c) Drug resistant eukaryotes.\n(d) Man-created breeds of domesticated animals like dogs.",
       [
         "(b), (c) and (d)",
         "only (a)",
@@ -16599,18 +16227,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the Column-I with Column-II: Select the correct option.",
-      [
-        "(a) (b) (c) (d) (iv) (i) (ii) (iii)",
-        "(a) (b) (c) (d) (iv) (i) (ii) (v)",
-        "(a) (b) (c) (d) (ii) (i) (v) (iii)",
-        "(a) (b) (c) (d) (ii) (iii) (v) (iv)"
-      ],
-      1,
-      "NEET 2019 · Evolution",
-      ""
-    ],
-    [
       "Variations caused by mutation, as proposed by Hugo de Vries, are:",
       [
         "small and directional",
@@ -16623,7 +16239,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the hominids with their correct brain size: (a) Homo habilis (i) 900 cc (b) Homo neanderthalensis (ii) 1350 cc (c) Homo erectus (iii) 650-800 cc (d) Homo sapiens (iv) 1400 cc Select the correct option.",
+      "Match the hominids with their correct brain size:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Homo habilis || (i) 900 cc\n(b) Homo neanderthalensis || (ii) 1350 cc\n(c) Homo erectus || (iii) 650-800 cc\n(d) Homo sapiens || (iv) 1400 cc\n[[/TABLE]]\n\nSelect the correct option.",
       [
         "(a) (b) (c) (d) (iii) (iv) (i) (ii)",
         "(a) (b) (c) (d) (iv) (iii) (i) (ii)",
@@ -18017,18 +17633,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "After maturation, in primary lymphoid organs, the lymphocytes migrate for interaction with antigens to secondary lymphoid organ(s) / tissue(s) like B. bone marrow C. spleen D. Iymph nodes E. Peyer's patches\n\nChoose the correct answer from the options given below",
-      [
-        "E, A, B only",
-        "C, D, E only",
-        "B, C, D only",
-        "A, B, C only"
-      ],
-      2,
-      "NEET 2025 · Human Health & Disease",
-      ""
-    ],
-    [
       "Identify the statement that is NOT correct.",
       [
         "Antigen binding site is located at C-terminal region of antibody molecules.",
@@ -18149,7 +17753,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List-I List-II (a) Filariasis (i) Haemophilus influenzae (b) Amoebiasis (ii) Trichophyton (c) Pneumonia (iii) Wuchereria bancrofti (d) Ringworm (iv) Entamoeba histolytica\n\nChoose the correct answer from the options given below",
+      "Match List-I with List-II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Filariasis || (i) Haemophilus influenzae\n(b) Amoebiasis || (ii) Trichophyton\n(c) Pneumonia || (iii) Wuchereria bancrofti\n(d) Ringworm || (iv) Entamoeba histolytica\n[[/TABLE]]\n\nChoose the correct answer from the options given below",
       [
         "(a) (b) (c) (d) (ii) (iii) (i) (iv)",
         "(a) (b) (c) (d) (iv) (i) (iii) (ii)",
@@ -18215,18 +17819,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "Passive immunity",
         "Active immunity",
         "Acquired immunity"
-      ],
-      2,
-      "NEET 2020 Phase 2 · Human Health & Disease",
-      ""
-    ],
-    [
-      "Match the following columns and select the correct option: Column - I Column - II (i) Typhoid (a) Haemophilus influenzae (ii) Malaria (b) Wuchereria bancrofti (iii) Pneumonia (c) Plasmodium vivax (iv) Filariasis (d) Salmonella typhi",
-      [
-        "(i)-(a), (ii)-(b), (iii)-(d), (iv)-(c)",
-        "(i)-(d), (ii)-(c), (iii)-(a), (iv)-(b)",
-        "(i)-(c), (ii)-(d), (iii)-(b), (iv)-(a)",
-        "(i)-(a), (ii)-(c), (iii)-(b), (iv)-(d)"
       ],
       2,
       "NEET 2020 Phase 2 · Human Health & Disease",
@@ -18341,7 +17933,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following sexually transmitted diseases (Column – I) with their causative agent (Column – II) and select the correct option Column – I Column – II (a) Gonorrhea (i) HIV (b) Syphilis (ii) Neisseria (c) Genital Warts (iii) Treponema (d) AIDS (iv) Human papilloma – virus",
+      "Match the following sexually transmitted diseases (Column – I) with their causative agent (Column – II) and select the correct option Column – I Column – II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Gonorrhea || (i) HIV\n(b) Syphilis || (ii) Neisseria\n(c) Genital Warts || (iii) Treponema\n(d) AIDS || (iv) Human papilloma – virus\n[[/TABLE]]",
       [
         "(a) - (iii). (b) - (iv), (c) - (ii), (d) - (ii)",
         "(a) - (iv). (b) - (ii), (c) - (iii), (d) - (i)",
@@ -18902,18 +18494,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2009 · Human Health & Disease",
-      ""
-    ],
-    [
-      "Match the disease in Column I with the appropriate items (pathogen/ prevention/ treatment) in Column II. Column I Column II",
-      [
-        "Amoebiasis (i) Treponema pallidum",
-        "Diphtheria (ii) Use only sterilized food",
-        "Cholera (iii) DPT Vaccine",
-        "Syphilis (iv) Use oral rehydration"
-      ],
-      4,
-      "AIPMT 2008 · Human Health & Disease",
       ""
     ],
     [
@@ -19855,18 +19435,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following statements are correct with respect to DNA separation, isolation and visualization? B. The DNA fragments separate according to their size in an agarose gel, upon electrophoresis. C. The separated DNA fragments can be seen without staining when exposed to UV light. D. The separated DNA fragments, when stained with ethidium bromide, can be seen in visible light.\n\nChoose the correct answer from the options given below:",
-      [
-        "B and D only",
-        "A and B only",
-        "B and C only",
-        "A and D only"
-      ],
-      2,
-      "NEET 2026 · Biotech: Principles",
-      ""
-    ],
-    [
       "Insertion of a foreign DNA at BamHI site in an E.coli cloning vector pBR322 results in the loss of antibiotic resistance towards:",
       [
         "Ampicillin and tetracycline",
@@ -19879,7 +19447,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. cellulase is for plant cells. Reason R: Isolation of genetic material needs disruption of cells. In the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. cellulase is for plant cells. Reason R: Isolation of genetic material needs disruption of cells. In the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "is not correct but is correct",
         "Both and are correct and is the correct explanation of",
@@ -19891,7 +19459,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason. were introduced. Reason R: Goats were more efficient at browsing than Abingdon tortoise. In the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason. were introduced. Reason R: Goats were more efficient at browsing than Abingdon tortoise. In the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "is not correct but is correct",
         "Both and are correct and is the correct explanation of",
@@ -19915,7 +19483,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason. Reason R: Forelimbs of humans and bats have similar anatomical structure. In the light of the above statements,\n\nchoose the most appropriate answer from the options given below.",
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason. Reason R: Forelimbs of humans and bats have similar anatomical structure. In the light of the above statements, choose the most appropriate answer from the options given below.",
       [
         "is false but is true",
         "Both and are correct and is the correct explanation of",
@@ -19927,7 +19495,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Plasmids are autonomously replicating DNA.\n**Statement II:** Plasmids are extrachromosomal DNA.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Plasmids are autonomously replicating DNA.\nStatement II: Plasmids are extrachromosomal DNA.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is incorrect but Statement II is correct",
         "Both Statement I and Statement II are correct",
@@ -19963,19 +19531,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Identify the part of a bio-reactor which is used as a foam breaker from the given figure.",
-      [
-        "D",
-        "C",
-        "A",
-        "B"
-      ],
-      2,
-      "NEET 2025 · Biotech: Principles",
-      ""
-    ],
-    [
-      "The blue and white selectable markers have been developed which differentiate recombinant colonies from nonrecombinant colonies on the basis of their ability to produce colour in the Given below are two statements about this method:\n\n**Statement I:** The blue coloured colonies have DNA insert in the plasmid and they are identified as recombinant colonies.\n**Statement II:** The colonies without blue colour have DNA insert in the plasmid and are identified as recombinant colonies.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "The blue and white selectable markers have been developed which differentiate recombinant colonies from nonrecombinant colonies on the basis of their ability to produce colour in the Given below are two statements about this method:\n\nStatement I: The blue coloured colonies have DNA insert in the plasmid and they are identified as recombinant colonies.\nStatement II: The colonies without blue colour have DNA insert in the plasmid and are identified as recombinant colonies.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is correct but Statement II is incorrect",
         "Statement I is incorrect but Statement II is correct",
@@ -19999,7 +19555,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement 1:** The DNA fragments extracted from gel electrophoresis can be used in construction of\n**Statement II:** Smaller size DNA fragments are observed near anode while larger fragments are found near the wells in an agarose gel.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement 1: The DNA fragments extracted from gel electrophoresis can be used in construction of\nStatement II: Smaller size DNA fragments are observed near anode while larger fragments are found near the wells in an agarose gel.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is correct but statement II is incorrect",
         "Statement I is incorrect but statement II is correct",
@@ -20143,7 +19699,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Electrostatic precipitator is most widely used in thermal power plant.\n**Statement II:** Electrostatic precipitator in thermal power plant removes ionising radiations.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Electrostatic precipitator is most widely used in thermal power plant.\nStatement II: Electrostatic precipitator in thermal power plant removes ionising radiations.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are incorrect.",
         "Statement I is correct but Statement II is incorrect.",
@@ -20227,7 +19783,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Restriction endonucleases recognise specific sequence to cut DNA known as\n**Statement II:** Restriction endonucleases cut the DNA strand a little away from the centre of the palindromic site.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Restriction endonucleases recognise specific sequence to cut DNA known as\nStatement II: Restriction endonucleases cut the DNA strand a little away from the centre of the palindromic site.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -20251,7 +19807,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** In a scrubber the exhaust from the thermal plant is passed through the electric wires\n**Statement II:** Particulate matter (PM 2.5) cannot be removed by scrubber but can be removed by an electrostatic precipitator.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: In a scrubber the exhaust from the thermal plant is passed through the electric wires\nStatement II: Particulate matter (PM 2.5) cannot be removed by scrubber but can be removed by an electrostatic precipitator.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -20287,7 +19843,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List - I List - II (a) Gene gun (i) Replacement of a faulty gene by a normal healthy gene (b) Gene therapy (ii) Used for transfer of gene (c) Gene cloning (iii) Total DNA in the cells of an organism (d) Genome (iv) To obtain identical copies of a particular DNA molecule\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II: List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Gene gun || (i) Replacement of a faulty gene by a normal healthy gene\n(b) Gene therapy || (ii) Used for transfer of gene\n(c) Gene cloning || (iii) Total DNA in the cells of an organism\n(d) Genome || (iv) To obtain identical copies of a particular DNA molecule\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) - (ii), (b) - (iii), (c) - (iv), (d) - (i)",
         "(a) - (ii), (b) - (i), (c) - (iv), (d) - (iii)",
@@ -20323,7 +19879,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Refer to the following statements for agarose-gel electrophoresis: (a) Agarose is a natural polymer obtained from sea-weed. (b) The separation of DNA molecules in agarose-gel electrophoresis depends on the size of DNA. (c) The DNA migrates from negatively-charged electrode to the positively-charged electrode (d) The DNA migrates from positively-charged electrode to the negatively-charged electrode.\n\nChoose the most appropriate answer from the options given below:",
+      "Refer to the following statements for agarose-gel electrophoresis:\n\n(a) Agarose is a natural polymer obtained from sea-weed.\n(b) The separation of DNA molecules in agarose-gel electrophoresis depends on the size of DNA.\n(c) The DNA migrates from negatively-charged electrode to the positively-charged electrode\n(d) The DNA migrates from positively-charged electrode to the negatively-charged electrode.\n\nChoose the most appropriate answer from the options given below:",
       [
         "(b), (c) and (d) only",
         "(a) and (b) only",
@@ -20335,7 +19891,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Why CNG is considered better fuel than diesel? (a) It can not be adulterated. (b) It takes less time to fill the fuel tank (c) It burns more efficiently. (d) It is cheaper. (e) It is less inflammable.\n\nChoose the most appropriate answer from the options given below:",
+      "Why CNG is considered better fuel than diesel?\n\n(a) It can not be adulterated.\n(b) It takes less time to fill the fuel tank\n(c) It burns more efficiently.\n(d) It is cheaper.\n(e) It is less inflammable.\n\nChoose the most appropriate answer from the options given below:",
       [
         "(c), (d), (e) only",
         "(a), (b), (c), (e) only",
@@ -20503,7 +20059,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following techniques or instruments with their usage: (a) Bioreactor (i) Separation of DNA fragments (b) Electrophoresis (ii) Production of large quantities of products (c) PCR (iii) Detection of pathogen, based on antigen - antibody reaction (d) ELISA (iv) Amplification of nucleic acids Select the correct option from following:",
+      "Match the following techniques or instruments with their usage:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Bioreactor || (i) Separation of DNA fragments\n(b) Electrophoresis || (ii) Production of large quantities of products\n(c) PCR || (iii) Detection of pathogen, based on antigen - antibody reaction\n(d) ELISA || (iv) Amplification of nucleic acids\n[[/TABLE]]\n\nSelect the correct option from following:",
       [
         "(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)",
         "(a)-(iii), (b)-(ii), (c)-(iv), (d)-(i)",
@@ -20575,7 +20131,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following columns and select the correct option: Column - I Column - II (a) Aptenodytes (i) Flying fox (b) Pteropus (ii) Angel fish (c) Pterophyllum (iii) Lamprey (d) Petromyzon (iv) Penguin",
+      "Match the following columns and select the correct option: Column - I Column - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Aptenodytes || (i) Flying fox\n(b) Pteropus || (ii) Angel fish\n(c) Pterophyllum || (iii) Lamprey\n(d) Petromyzon || (iv) Penguin\n[[/TABLE]]",
       [
         "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)",
         "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)",
@@ -20635,18 +20191,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are four statements pertaining to separation of DNA fragments using Gel electrophoresis. Identify the incorrect statements. (b) DNA fragments travel along the surface of the gel whose concentration does not affect movement of DNA. (c) Smaller the size of DNA fragment, larger is the distance it travels through it. (d) Pure DNA can be visualized directly by exposing to UV radiation. Choose correct answer from the options given below:",
-      [
-        "(a), (b) and (d)",
-        "(a), (c) and (d)",
-        "(a), (b) and (c)",
-        "(b), (c) and (d)"
-      ],
-      1,
-      "NEET 2019 (Odisha) · Biotech: Principles",
-      ""
-    ],
-    [
       "An enzyme catalysing the removal of nucleotides from ends of DNA is:",
       [
         "Protease",
@@ -20655,18 +20199,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "Exonuclease"
       ],
       4,
-      "NEET 2019 (Odisha) · Biotech: Principles",
-      ""
-    ],
-    [
-      "Match the following enzymes with their functions: a. Restriction endonuclease (i) Joins the DNA fragments b. Restriction exonuclease (ii) Extends primers on genomic DNA template c. DNA ligase (iii) Cuts DNA at specific position d. Taq polymerase (iv) Removes nucleotides from the ends of DNA Select the correct option from the following:",
-      [
-        "a(ii), b(iv), c(i), d(iii)",
-        "a(iii), b(i), c(iv), d(ii)",
-        "a(iii), b(iv), c(i), d(ii)",
-        "a(iv), b(iii), c(i), d(ii)"
-      ],
-      3,
       "NEET 2019 (Odisha) · Biotech: Principles",
       ""
     ],
@@ -20727,18 +20259,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "pBR322"
       ],
       1,
-      "NEET 2018 · Biotech: Principles",
-      ""
-    ],
-    [
-      "Match the items given in column I with those in column II and select the correct option given below. Column I Column II",
-      [
-        "Eutrophication (i) UV-B radiation",
-        "Sanitary landfill (ii) Deforestation",
-        "Snow blindness (iii) Nutrient enrichment",
-        "Jhum cultivation (iv) Waste disposal"
-      ],
-      3,
       "NEET 2018 · Biotech: Principles",
       ""
     ],
@@ -22113,7 +21633,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Transfer RNAs and ribosomal RNA do not interact with mRNA.\n**Statement II:** RNA interference (RNAi) takes place in all eukaryotic organisms as a method of cellular defence.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Transfer RNAs and ribosomal RNA do not interact with mRNA.\nStatement II: RNA interference (RNAi) takes place in all eukaryotic organisms as a method of cellular defence.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is correct but statement II is incorrect",
         "Statement I is incorrect but statement II is correct",
@@ -22149,7 +21669,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Bt toxins are insect group specific and coded by a gene cry IAc.\n**Statement II:** Bt toxin exists as inactive protoxin in B. thuringiensis. However, after ingestion by the insect the inactive protoxin gets converted into active form due to acidic of the insect gut.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Bt toxins are insect group specific and coded by a gene cry IAc.\nStatement II: Bt toxin exists as inactive protoxin in B. thuringiensis. However, after ingestion by the insect the inactive protoxin gets converted into active form due to acidic of the insect gut.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are true",
         "Both Statement I and Statement II are false",
@@ -22173,7 +21693,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The Indian Government has set up GEAC, which will make decisions regarding the\n**Statement II:** Biopiracy is the term used to refer to the use of bio-resources by native people.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The Indian Government has set up GEAC, which will make decisions regarding the\nStatement II: Biopiracy is the term used to refer to the use of bio-resources by native people.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is true but Statement II is false",
         "Statement I is false but Statement II is true",
@@ -22197,7 +21717,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** RNA interference takes place in all Eukaryotic organisms as method of cellular\n**Statement II:** RNAi involves the silencing of a specific mRNA due to a complementary single- stranded RNA molecule that binds and prevents translation of mRNA\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below.",
+      "Given below are two statements:\n\nStatement I: RNA interference takes place in all Eukaryotic organisms as method of cellular\nStatement II: RNAi involves the silencing of a specific mRNA due to a complementary single- stranded RNA molecule that binds and prevents translation of mRNA\n\nIn the light of the above statements, choose the correct answer from the options given below.",
       [
         "Statement I is true but Statement II is false.",
         "Statement I is false but Statement II is true.",
@@ -22233,7 +21753,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Statements related to human Insulin are given below. Which statements is/are correct about genetically engineered Insulin? (a) Pro-hormone insulin contain extra stretch of C-peptide (b) A-peptide and B-peptide chains of insulin were produced separately in E.coli, extracted and combined by creating disulphide bond between them. (c) Insulin used for treating Diabetes was extracted from Cattles and Pigs. (d) Pro-hormone Insulin needs to be processed for converting into a mature and functional hormone. (e) Some patients develop allergic reactions to the foreign insulin.\n\nChoose the most appropriate answer from the options given below:",
+      "Statements related to human Insulin are given below. Which statements is/are correct about genetically engineered Insulin?\n\n(a) Pro-hormone insulin contain extra stretch of C-peptide\n(b) A-peptide and B-peptide chains of insulin were produced separately in E.coli, extracted and combined by creating disulphide bond between them.\n(c) Insulin used for treating Diabetes was extracted from Cattles and Pigs.\n(d) Pro-hormone Insulin needs to be processed for converting into a mature and functional hormone.\n(e) Some patients develop allergic reactions to the foreign insulin.\n\nChoose the most appropriate answer from the options given below:",
       [
         "(a), (b) and (d) only",
         "(b) only",
@@ -22919,7 +22439,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Arrange the following taxonomic categories in ascending order. (a) Genus (b) Class (c) Order (d) Phylum (e) Family (f) Kingdom (g) Species\n\nChoose the correct answer from the options given below:",
+      "Arrange the following taxonomic categories in ascending order.\n\n(a) Genus\n(b) Class\n(c) Order\n(d) Phylum\n(e) Family (f) Kingdom (g) Species\n\nChoose the correct answer from the options given below:",
       [
         "(f), (c), (b), (g), (d), (e), (a)",
         "(g), (a), (e), (c), (b), (d), (f)",
@@ -22943,7 +22463,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Arrange the following in descending order of number of species in the Amazonian rain forest. (a) Plants (b) Birds (c) Fishes (d) Invertebrates (e) Mammals\n\nChoose the correct answer from the options given below:",
+      "Arrange the following in descending order of number of species in the Amazonian rain forest.\n\n(a) Plants\n(b) Birds\n(c) Fishes\n(d) Invertebrates\n(e) Mammals\n\nChoose the correct answer from the options given below:",
       [
         "(b) (a) (d) (c) (e)",
         "(c) (b) (d) (e) (a)",
@@ -23051,7 +22571,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following are true about the taxonomical aid 'key'? (a) Keys are based on the similarities and dissimilarities. (b) Key is analytical in nature. (c) Keys are based on the contrasting characters in pair called couplet. (d) Same key can be used for all taxonomic categories. (e) Each statement in the key is called Lead.\n\nChoose the most appropriate answer from the options given below:",
+      "Which of the following are true about the taxonomical aid 'key'?\n\n(a) Keys are based on the similarities and dissimilarities.\n(b) Key is analytical in nature.\n(c) Keys are based on the contrasting characters in pair called couplet.\n(d) Same key can be used for all taxonomic categories.\n(e) Each statement in the key is called Lead.\n\nChoose the most appropriate answer from the options given below:",
       [
         "(a), (c), (d) and (e) only",
         "(a), (b) and (c) only",
@@ -23147,18 +22667,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the items given in column I with those in column II and select the correct option given below. Column I Column II\n\nA. (i) It is a place having a collection of preserved plants and animals. Herbarium\nB. Key (ii) A list that enumerates methodically all the species found in an area with brief description aiding identification.\nC. Museum (iii) Is a place where dried and pressed plant specimens mounted on sheets are kept.\nD. (iv) A booklet containing a list of characters and their alternates which are helpful in Catalogue identification of various taxa.",
-      [
-        "A (ii), B (iv), C (iii), D (i)",
-        "A (iii), B (ii), C (i), D (iv)",
-        "A (iii), B (iv), C (i), D (ii)",
-        "A (i), B (iv), C (iii), D (ii)"
-      ],
-      3,
-      "NEET 2018 · Living World",
-      ""
-    ],
-    [
       "Which of the following flowers only once in its lifetime?",
       [
         "Papaya",
@@ -23204,30 +22712,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "NEET 2016 Phase 1 · Living World",
-      ""
-    ],
-    [
-      "Match column I with column II for housefly classification and select the correct option using the codes given below. Column Column",
-      [
-        "Family (i) Diptera",
-        "Order (ii) Arthropoda",
-        "Class (iii) Muscidae",
-        "Phylum (iv) Insecta"
-      ],
-      1,
-      "NEET 2016 Phase 2 · Living World",
-      ""
-    ],
-    [
-      "Study the four statements (A-D) given below and select the two correct ones out of them. A. Definition of biological species was given by Ernst Mayr. C. Binomial nomenclature system was given by R.H. Whittaker. D. In unicellular organisms, reproduction is synonymous with growth. The two correct statements are",
-      [
-        "B and C",
-        "C and D",
-        "A and D",
-        "A and B"
-      ],
-      3,
-      "NEET 2016 Phase 2 · Living World",
       ""
     ],
     [
@@ -23420,18 +22904,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2011 Prelims · Living World",
-      ""
-    ],
-    [
-      "Study the four statements (a–d) given below and select the two correct ones out of them – (a) A lion eating a deer and a sparrow feeding on grain are ecologically similar in being consumers (c) Predators ultimately lead to the extinction of prey species (d) Production of chemicals such as nicotine, strychnine by the plants are metabolic disorders The two correct statements are-",
-      [
-        "b and c",
-        "a and d",
-        "c and d",
-        "a and b"
-      ],
-      4,
-      "AIPMT 2010 Prelims · Living World",
       ""
     ],
     [
@@ -24229,19 +23701,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List - I List - II Organisms Mode of Nutrition",
-      [
-        "Euglenoid (I) Parasitic",
-        "Dinoflagellate (II) Saprophytic",
-        "Slime mould (III) Photosynthetic",
-        "Plasmodium (IV) Switching between photosynthetic and heterotrophic mode Choose the correct answer from the options given below:"
-      ],
-      3,
-      "NEET 2024 (Re-Examination) · Biological Classification",
-      ""
-    ],
-    [
-      "Given below are two statements:\n\n**Statement I:** Mycoplasma can pass through less than 1 micron filter size.\n**Statement II:** Mycoplasma are bacteria with cell wall.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Mycoplasma can pass through less than 1 micron filter size.\nStatement II: Mycoplasma are bacteria with cell wall.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -24313,7 +23773,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match Column-I with Column –II. Column - I Column - II (a) Saprophyte (i) Symbiotic association of fungi with plant roots (b) Parasite (ii) Decomposition of dead organic materials (c) Lichens (iii) Living on living plants or animals (d) Mycorrhiza (iv) Symbiotic association of algae and fungi\n\nChoose the correct answer from the options given below:",
+      "Match Column-I with Column –II. Column - I Column - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Saprophyte || (i) Symbiotic association of fungi with plant roots\n(b) Parasite || (ii) Decomposition of dead organic materials\n(c) Lichens || (iii) Living on living plants or animals\n(d) Mycorrhiza || (iv) Symbiotic association of algae and fungi\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) (b) (c) (d) (i) (ii) (iii) (iv)",
         "(a) (b) (c) (d) (iii) (ii) (i) (iv)",
@@ -24337,7 +23797,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the organisms in column I with habitats in column II. Column-I Column-II (a) Halophiles (i) Hot springs (b) Thermoacidophiles (ii) Aquatic environment (c) Methanogens (iii) Guts of ruminants (d) Cyanobacteria (iv) Salty areas Select the correct answer from the options given below:",
+      "Match the organisms in column I with habitats in column II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Halophiles || (i) Hot springs\n(b) Thermoacidophiles || (ii) Aquatic environment\n(c) Methanogens || (iii) Guts of ruminants\n(d) Cyanobacteria || (iv) Salty areas\n[[/TABLE]]\n\nSelect the correct answer from the options given below:",
       [
         "(a)-(ii), (b)-(iv), (c)-(iii), (d)-(i)",
         "(a)-(iv), (b)-(i), (c)-(iii), (d)-(ii)",
@@ -25839,7 +25299,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** In gymnosperms, the male and female gametophytes remain within the sporangia.\n**Statement II:** In gymnosperms, seeds are not covered.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: In gymnosperms, the male and female gametophytes remain within the sporangia.\nStatement II: In gymnosperms, seeds are not covered.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is incorrect but Statement II is correct",
         "Both Statement I and Statement II are correct",
@@ -25875,7 +25335,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List - I List - II A Pteridophyte I Salvia B Bryophyte II Ginkgo C Angiosperm III Polytrichum D Gymnosperm IV Salvinia Choose the option with all correct matches.",
+      "Match List-I with List-II. List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Pteridophyte || I. Salvia\nB. Bryophyte || II. Ginkgo\nC. Angiosperm || III. Polytrichum\nD. Gymnosperm || IV. Salvinia\n[[/TABLE]]\n\nChoose the option with all correct matches.",
       [
         "A-III, B-IV, C-I, D-II",
         "A-IV, B-III, C-II, D-I",
@@ -25959,7 +25419,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: One labelled as Assertion A and the other labelled as\n**Reason R:**\n\n**Assertion A:** The first stage of gametophyte in the life cycle of moss is protonema stage.\n**Reason R:** Protonema develops directly from spores produced in capsule.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from options given below:",
+      "Given below are two statements: One labelled as Assertion A and the other labelled as\nReason R:\n\nAssertion A: The first stage of gametophyte in the life cycle of moss is protonema stage.\nReason R: Protonema develops directly from spores produced in capsule.\n\nIn the light of the above statements, choose the most appropriate answer from options given below:",
       [
         "Both A and R are correct but R is NOT the correct explanation of A",
         "A is correct but R is not correct",
@@ -26019,7 +25479,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the plant with the kind of life cycle it exhibits: List - I List - II (a) Spirogyra (i) Dominant diploid sporophyte vascular plant, with highly reduced male or female gametophyte (b) Fern (ii) Dominant haploid free-living gametophyte (c) Funaria (iii) Dominant diploid sporophyte alternating with reduced gametophyte called prothallus (d) Cycas (iv) Dominant haploid leafy gametophyte alternating with partially dependent multicellular sporophyte\n\nChoose the correct answer from the options given below:",
+      "Match the plant with the kind of life cycle it exhibits: List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Spirogyra || (i) Dominant diploid sporophyte vascular plant, with highly reduced male or female gametophyte\n(b) Fern || (ii) Dominant haploid free-living gametophyte\n(c) Funaria || (iii) Dominant diploid sporophyte alternating with reduced gametophyte called prothallus\n(d) Cycas || (iv) Dominant haploid leafy gametophyte alternating with partially dependent multicellular sporophyte\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)",
         "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
@@ -26031,7 +25491,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List-I List-II (a) Chlamydomonas (i) Moss (b) Cycas (ii) Pteridophyte (c) Selaginella (iii) Alga (d) Sphagnum (iv) Gymnosperm\n\nChoose the correct answer from the options given below",
+      "Match List-I with List-II:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Chlamydomonas || (i) Moss\n(b) Cycas || (ii) Pteridophyte\n(c) Selaginella || (iii) Alga\n(d) Sphagnum || (iv) Gymnosperm\n[[/TABLE]]\n\nChoose the correct answer from the options given below",
       [
         "(a) - (ii), (b) - (iii), (c) - (i), (d) - (iv)",
         "(a) - (iii), (b) - (i), (c) - (ii), (d) - (iv)",
@@ -26043,7 +25503,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Read the following statements and identify the characters related to the alga shown in the diagram: (a) It is a member of Chlorophyceae (b) Food is stored in the form of starch (c) It is monoecious plant showing oogonium and antheridium (d) Food is stored in the form of laminarin or mannitol (e) It shows dominance of pigments Chlorophyll a, c and Fucoxanthin\n\nChoose the correct answer from the options given below:",
+      "Read the following statements and identify the characters related to the alga shown in the diagram:\n\n(a) It is a member of Chlorophyceae\n(b) Food is stored in the form of starch\n(c) It is monoecious plant showing oogonium and antheridium\n(d) Food is stored in the form of laminarin or mannitol\n(e) It shows dominance of pigments Chlorophyll a, c and Fucoxanthin\n\nChoose the correct answer from the options given below:",
       [
         "(c), (d) and (e) only",
         "(a), and (b) only",
@@ -26307,18 +25767,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Read the following five statements (A to E) and select the option with all correct statements. A. Mosses and lichens are the first organisms to colonise a bare rock. C. Coralloid roots in Cycas have VAM. D. Main plant body in bryophytes is gametophytic, whereas in pteridophytes it is sporophytic. E. In gymnosperms, male and female gametophytes are present within sporangia located on sporophyte.",
-      [
-        "A, D and E",
-        "B, C and E",
-        "A, C and D",
-        "B, C and D"
-      ],
-      1,
-      "AIPMT 2015 Cancelled Paper · Plant Kingdom",
-      ""
-    ],
-    [
       "Male gametes are flagellated in",
       [
         "Ectocarpus",
@@ -26567,18 +26015,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "embryo develops in female gametophyte which is retained on parent sporophyte."
       ],
       4,
-      "AIPMT 2011 Mains · Plant Kingdom",
-      ""
-    ],
-    [
-      "Consider the following four statements whether they are correct or wrong. A. The sporophyte in liverworts is more eleborate than that in mosses. C. The life-cycle in all seed-bearing plants is diplontic. D. In Pinus male and female cones are borne on different trees. The two wrong statements together are",
-      [
-        "A and C",
-        "A and D",
-        "B and C",
-        "A and B."
-      ],
-      2,
       "AIPMT 2011 Mains · Plant Kingdom",
       ""
     ],
@@ -27821,7 +27257,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following are characteristic features of Solanaceae family? (a) Flowers are bisexual and actinomorphic (b) Calyx have five sepals and are united (c) Androecium have five stamens and are epipetalous (d) Ovary is inferior\n\nChoose the correct answer from the options given below:",
+      "Which of the following are characteristic features of Solanaceae family?\n\n(a) Flowers are bisexual and actinomorphic\n(b) Calyx have five sepals and are united\n(c) Androecium have five stamens and are epipetalous\n(d) Ovary is inferior\n\nChoose the correct answer from the options given below:",
       [
         "(b), (c) and (d) only",
         "(a), (b) and (c) only",
@@ -27845,7 +27281,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** In a floral formula stands for zygomorphic nature of the flower, and stands for\n**Statement II:** In a floral formula stands for actinomorphic nature of the flower and stands for superior ovary.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: In a floral formula stands for zygomorphic nature of the flower, and stands for\nStatement II: In a floral formula stands for actinomorphic nature of the flower and stands for superior ovary.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is correct but Statement II is incorrect",
         "Statement I is incorrect but Statement II is correct",
@@ -27869,7 +27305,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List I with List II: List - I List - II A Scutellum I Persistent nuclellus B Non-albuminous seed II Cotyledon of Monocot seed C Epiblast III Groundnut D Perisperm IV Rudimentary cotyledon Choose the option with all correct matches.",
+      "Match List I with List II: List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Scutellum || I. Persistent nuclellus\nB. Non-albuminous seed || II. Cotyledon of Monocot seed\nC. Epiblast || III. Groundnut\nD. Perisperm || IV. Rudimentary cotyledon\n[[/TABLE]]\n\nChoose the option with all correct matches.",
       [
         "A-IV, B- III, C-I, D-II",
         "A-II, B- IV, C-III, D-I",
@@ -27965,19 +27401,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following: Type of flower Example",
-      [
-        "Zygomorphic (I) Mustard",
-        "Hypogynous (II) Plum",
-        "Perigynous (III) Cassia",
-        "Epigynous (IV) Cucumber Select the correct option:"
-      ],
-      4,
-      "NEET 2023 Manipur · Morphology of Plants",
-      ""
-    ],
-    [
-      "Identify the correct set of statements: (a) The leaflets are modified into pointed hard thorns in Citrus and Bougainvillea (b) Axillary buds form slender and spirally coiled tendrils in cucumber and pumpkin (c) Stem is flattened and fleshy in Opuntia and modified to perform the function of leaves (d) Rhizophora shows vertically upward growing roots that help to get oxygen for respiration (e) Subaerially growing stems in grasses and strawberry help in vegetative propagation\n\nChoose the correct answer from the options given below:",
+      "Identify the correct set of statements:\n\n(a) The leaflets are modified into pointed hard thorns in Citrus and Bougainvillea\n(b) Axillary buds form slender and spirally coiled tendrils in cucumber and pumpkin\n(c) Stem is flattened and fleshy in Opuntia and modified to perform the function of leaves\n(d) Rhizophora shows vertically upward growing roots that help to get oxygen for respiration\n(e) Subaerially growing stems in grasses and strawberry help in vegetative propagation\n\nChoose the correct answer from the options given below:",
       [
         "(b) and (c) only",
         "(a) and (d) only",
@@ -28001,7 +27425,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The flowers are Zygomorphic in: (a) Mustard (b) Gulmohar (c) Cassia (d) Datura (e) Chilly\n\nChoose the correct answer from the options given below:",
+      "The flowers are Zygomorphic in:\n\n(a) Mustard\n(b) Gulmohar\n(c) Cassia\n(d) Datura\n(e) Chilly\n\nChoose the correct answer from the options given below:",
       [
         "(a), (b) and (c) only",
         "(b), (c) only",
@@ -28013,7 +27437,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List - I with List - II: List - I List - II (a) Imbricate (i) Calotropis (b) Valvate (ii) Cassia (c) Vexillary (iii) Cotton (d) Twisted (iv) Bean\n\nChoose the correct answer from the options given below",
+      "Match List - I with List - II: List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Imbricate || (i) Calotropis\n(b) Valvate || (ii) Cassia\n(c) Vexillary || (iii) Cotton\n(d) Twisted || (iv) Bean\n[[/TABLE]]\n\nChoose the correct answer from the options given below",
       [
         "(a) - (i), (b) - (iii), (c) - (iv), (d) - (ii)",
         "(a) - (ii), (b) - (i), (c) - (iii), (d) - (iv)",
@@ -28097,7 +27521,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Identify the correct features of Mango and Coconut fruits. (i) In both fruit is a drupe (ii) Endocarp is edible in both (iii) Mesocarp in Coconut is fibrous, and in Mango it is fleshy (iv) In both, fruit develops from monocarpellary ovary Select the correct option from below:",
+      "Identify the correct features of Mango and Coconut fruits.\n\n(i) In both fruit is a drupe\n(ii) Endocarp is edible in both\n(iii) Mesocarp in Coconut is fibrous, and in Mango it is fleshy\n(iv) In both, fruit develops from monocarpellary ovary\n\nSelect the correct option from below:",
       [
         "(i) and (ii) only",
         "(i), (iii) and (iv) only",
@@ -28133,7 +27557,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the placental types (column-I) with their examples (column-II). Column-I Column-II (a) Basal (i) Mustard (b) Axile (ii) China rose (c) Parietal (iii) Dianthus (d) Free central (iv) Sunflower\n\nChoose the correct answer from the following options:",
+      "Match the placental types (column-I) with their examples (column-II).\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Basal || (i) Mustard\n(b) Axile || (ii) China rose\n(c) Parietal || (iii) Dianthus\n(d) Free central || (iv) Sunflower\n[[/TABLE]]\n\nChoose the correct answer from the following options:",
       [
         "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)",
         "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
@@ -28769,7 +28193,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Consider the following four statements (i), (ii), (iii) and (iv) and select the right option for two correct statements. Statements: (i) In vexillary aestivation, the large posterior petal is called-standard, two lateral ones are wings and two small anterior petals are termed keel. (ii) The floral formula for Liliaceae is (iii) In pea flower the stamens are monadelphous. (iv) The floral formula for Solanaceae is The correct statements are",
+      "Consider the following four statements (i), (ii),\n(iii) and\n(iv) and select the right option for two correct statements. Statements:\n\n(i) In vexillary aestivation, the large posterior petal is called-standard, two lateral ones are wings and two small anterior petals are termed keel.\n(ii) The floral formula for Liliaceae is\n(iii) In pea flower the stamens are monadelphous.\n(iv) The floral formula for Solanaceae is The correct statements are",
       [
         "(i) and (iii)",
         "(i) and (ii)",
@@ -29491,7 +28915,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Parenchyma is living but collenchyma is dead tissue.\n**Statement II:** Gymnosperms lack xylem vessels but presence of xylem vessels is the characteristic of angiosperms.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Parenchyma is living but collenchyma is dead tissue.\nStatement II: Gymnosperms lack xylem vessels but presence of xylem vessels is the characteristic of angiosperms.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are true",
         "Both Statement I and Statement II are false",
@@ -29563,7 +28987,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** In a dicotyledonous leaf, the adaxial epidermis generally bears more stomata than the\n**Statement II:** In a dicotyledonous leaf, the adaxially placed palisade parenchyma is made up of elongated cells, which are arranged vertically and parallel to each other.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: In a dicotyledonous leaf, the adaxial epidermis generally bears more stomata than the\nStatement II: In a dicotyledonous leaf, the adaxially placed palisade parenchyma is made up of elongated cells, which are arranged vertically and parallel to each other.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is true but Statement II is false",
         "Statement I is false but Statement II is true",
@@ -29575,7 +28999,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R: floral meristem. Reason R: Internode of the shoot gets condensed to produce different floral appendages laterally at successive node instead of leaves. In the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R: floral meristem. Reason R: Internode of the shoot gets condensed to produce different floral appendages laterally at successive node instead of leaves. In the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both A and R are true but R is NOT the correct explanation of A",
         "A is true but R is false",
@@ -29587,7 +29011,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R: Reason R: Cambium is less active in winters. In the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R: Reason R: Cambium is less active in winters. In the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both A and R are true but R is NOT the correct explanation of A",
         "A is true but R is false",
@@ -29599,7 +29023,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The forces generated transpiration can lift a xylem-sized column of water over 130\n**Statement II:** Transpiration cools leaf surfaces sometimes 10 to 15 degrees evaporative cooling.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The forces generated transpiration can lift a xylem-sized column of water over 130\nStatement II: Transpiration cools leaf surfaces sometimes 10 to 15 degrees evaporative cooling.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are incorrect",
         "Statement I is correct but Statement II is incorrect",
@@ -29659,7 +29083,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The process of translocation through phloem is unidirectional but through xylem, it is\n**Statement II:** The most readily mobilized elements are phosphorus, sulphur, nitrogen and potassium.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The process of translocation through phloem is unidirectional but through xylem, it is\nStatement II: The most readily mobilized elements are phosphorus, sulphur, nitrogen and potassium.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is correct but Statement II is incorrect.",
         "Statement I is incorrect but Statement II is correct.",
@@ -29671,7 +29095,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Read the following statements about the vascular bundles: (a) In roots, xylem and phloem in a vascular bundle are arranged in an alternate manner along the (b) Conjoint closed vascular bundles do not possess cambium (c) In open vascular bundles, cambium is present in between xylem and phloem (d) The vascular bundles of dicotyledonous stem possess endarch protoxylem (e) In monocotyledonous root, usually there are more than six xylem bundles present\n\nChoose the correct answer from the options given below:",
+      "Read the following statements about the vascular bundles:\n\n(a) In roots, xylem and phloem in a vascular bundle are arranged in an alternate manner along the\n(b) Conjoint closed vascular bundles do not possess cambium\n(c) In open vascular bundles, cambium is present in between xylem and phloem\n(d) The vascular bundles of dicotyledonous stem possess endarch protoxylem\n(e) In monocotyledonous root, usually there are more than six xylem bundles present\n\nChoose the correct answer from the options given below:",
       [
         "(a), (b) and (d) only",
         "(a), (b), (c), (d) and (e) only",
@@ -29683,7 +29107,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In old trees the greater part of secondary xylem is dark brown and resistant to insect attack due to: (a) secretion of secondary metabolities and their deposition in the lumen of vessels. (b) deposition of organic compounds like tannins and resins in the central layers of stem. (c) deposition of suberin and aromatic substances in the outer layer of stem. (d) deposition of tannins, gum, resin and aromatic substances in the peripheral layers of stem. (e) presence of parenchyma cells, functionally active xylem elements and essential oils.\n\nChoose the correct answer from the options given below:",
+      "In old trees the greater part of secondary xylem is dark brown and resistant to insect attack due to:\n\n(a) secretion of secondary metabolities and their deposition in the lumen of vessels.\n(b) deposition of organic compounds like tannins and resins in the central layers of stem.\n(c) deposition of suberin and aromatic substances in the outer layer of stem.\n(d) deposition of tannins, gum, resin and aromatic substances in the peripheral layers of stem.\n(e) presence of parenchyma cells, functionally active xylem elements and essential oils.\n\nChoose the correct answer from the options given below:",
       [
         "(a) and (b) only",
         "(c) and (d) only",
@@ -29691,18 +29115,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "(b) and (d) only"
       ],
       1,
-      "NEET 2022 Phase 1 · Anatomy of Plants",
-      ""
-    ],
-    [
-      "The anatomy of springwood shows some peculiar features. Identify the correct set of statements about springwood. (b) In spring season cambium produces xylem elements with narrow vessels (c) It is lighter in colour (d) The springwood along with autumn wood shows alternate concentric rings forming annual rings (e) It has lower density\n\nChoose the correct answer from the options given below:",
-      [
-        "(a), (b), (d) and (e) only",
-        "(a), (c), (d) and (e) only",
-        "(a), (b) and (d) only",
-        "(c), (d) and (e) only"
-      ],
-      2,
       "NEET 2022 Phase 1 · Anatomy of Plants",
       ""
     ],
@@ -29779,7 +29191,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List-I List-II (a) Cells with active cell division capacity (i) Vascular tissues (b) Tissue having all cells similar in structure and function (ii) Meristematic tissue (c) Tissue having different types of cells (iii) Sclereids (d) Dead cells with highly thickened walls and narrow lumen (iv) Simple tissue Select the correct answer from the options given below.",
+      "Match List-I with List-II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Cells with active cell division capacity || (i) Vascular tissues\n(b) Tissue having all cells similar in structure and function || (ii) Meristematic tissue\n(c) Tissue having different types of cells || (iii) Sclereids\n(d) Dead cells with highly thickened walls and narrow lumen || (iv) Simple tissue\n[[/TABLE]]\n\nSelect the correct answer from the options given below.",
       [
         "(a) (b) (c) (d) (iii) (ii) (iv) (i)",
         "(a) (b) (c) (d) (ii) (iv) (i) (iii)",
@@ -29803,7 +29215,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List-I List-II (a) Lenticels (i) Phellogen (b) Cork cambium (ii) Suberin deposition (c) Secondary cortex (iii) Exchange of gases (d) Cork (iv) Phelloderm\n\nChoose the correct answer from the options given below.",
+      "Match List-I with List-II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Lenticels || (i) Phellogen\n(b) Cork cambium || (ii) Suberin deposition\n(c) Secondary cortex || (iii) Exchange of gases\n(d) Cork || (iv) Phelloderm\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
       [
         "(a) (b) (c) (d) (iv) (ii) (i) (iii)",
         "(a) (b) (c) (d) (iv) (i) (iii) (ii)",
@@ -29815,7 +29227,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List-I List-II (a) Protoplast fusion (i) Totipotency (b) Plant tissue culture (ii) Pomato (c) Meristem culture (iii) Somaclones (d) Micropropagation (iv) Virus free plants\n\nChoose the correct answer from the options given below.",
+      "Match List-I with List-II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Protoplast fusion || (i) Totipotency\n(b) Plant tissue culture || (ii) Pomato\n(c) Meristem culture || (iii) Somaclones\n(d) Micropropagation || (iv) Virus free plants\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
       [
         "(a) (b) (c) (d) (iv) (iii) (ii) (i)",
         "(a) (b) (c) (d) (iii) (iv) (ii) (i)",
@@ -31473,7 +30885,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following are characteristics of prokaryotic cells? (a) Ribosomes are made of 50 S and 30 S subunits (b) They can have plasmids (c) They contain mesosome (d) They have peroxisomes\n\nChoose the correct answer from the options given below:",
+      "Which of the following are characteristics of prokaryotic cells?\n\n(a) Ribosomes are made of 50 S and 30 S subunits\n(b) They can have plasmids\n(c) They contain mesosome\n(d) They have peroxisomes\n\nChoose the correct answer from the options given below:",
       [
         "(a), (b) and (c) only",
         "(b) and (c) only",
@@ -31509,7 +30921,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "From the statements given below choose the correct option:\n\nA. The eukaryotic ribosomes are 80S and prokaryotic ribosomes are 70S.\nB. Each ribosome has two sub-units.\nC. The two sub-units of 80 S ribosome are 60 S and 40 S while that of 70 S are 50 S and 30 S.\nD. The two sub-units of 80 S ribosome are 60 S and 20 S and that of 70 S are 50 S and 20 S.\nE. The two sub-units of 80 S are 60 S and 30 S and that of 70 S are 50 S and 30 S.",
+      "From the statements given below\n\nchoose the correct option:\n\nA. The eukaryotic ribosomes are 80S and prokaryotic ribosomes are 70S.\nB. Each ribosome has two sub-units.\nC. The two sub-units of 80 S ribosome are 60 S and 40 S while that of 70 S are 50 S and 30 S.\nD. The two sub-units of 80 S ribosome are 60 S and 20 S and that of 70 S are 50 S and 20 S.\nE. The two sub-units of 80 S are 60 S and 30 S and that of 70 S are 50 S and 30 S.",
       [
         "A, B, E are true",
         "B, D, E are true",
@@ -31533,7 +30945,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List- II. List - I List - II A Centromere I Mitochondrion B Cilium II Cell division C Cristae III Cell movement D Cell membrane IV Phospholipid Bilayer\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List- II. List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Centromere || I. Mitochondrion\nB. Cilium || II. Cell division\nC. Cristae || III. Cell movement\nD. Cell membrane || IV. Phospholipid Bilayer\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "A-IV, B-II, C-III, D-I",
         "A-II, B-III, C-I, D-IV",
@@ -31569,7 +30981,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Mitochondria and chloroplasts are both double membrane bound organelles.\n**Statement II:** Inner membrane of mitochondria is relatively less permeable, as compared to chloroplast.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Mitochondria and chloroplasts are both double membrane bound organelles.\nStatement II: Inner membrane of mitochondria is relatively less permeable, as compared to chloroplast.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are correct.",
         "Both Statement I and Statement II are incorrect.",
@@ -31593,7 +31005,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Concentrically arranged cisternae of Golgi complex are arranged near the nucleus with\n**Statement II:** A number of proteins are modified in the cisternae of Golgi complex before they are released from cis face.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below.",
+      "Given below are two statements:\n\nStatement I: Concentrically arranged cisternae of Golgi complex are arranged near the nucleus with\nStatement II: A number of proteins are modified in the cisternae of Golgi complex before they are released from cis face.\n\nIn the light of the above statements, choose the correct answer from the options given below.",
       [
         "Statement I is true but Statement II is false.",
         "Statement I is false but Statement II is true.",
@@ -31653,7 +31065,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:**- In bacteria, the mesosomes are formed by the extensions of plasma membrane.\n**Statement II:**- The mesosomes, in bacteria, help in DNA replication and cell wall formation.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I:- In bacteria, the mesosomes are formed by the extensions of plasma membrane.\nStatement II:- The mesosomes, in bacteria, help in DNA replication and cell wall formation.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is correct but Statement II is incorrect.",
         "Statement I is incorrect but Statement II is correct.",
@@ -31677,7 +31089,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List I with List II. List - I List - II (a) Metacentric (i) Centromere situated close to the end forming one extremely short chromosome and one very long arms (b) Acrocentric (ii) Centromere at the terminal end chromosome (c) Submetacentric (iii) Centromere in the middle forming two equal arms of chromosomes (d) Telocentric (iv) Centromere slightly away from the middle forming one shorter arm chromosome and one longer arm\n\nChoose the correct answer from the options given below:",
+      "Match List I with List II. List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Metacentric || (i) Centromere situated close to the end forming one extremely short chromosome and one very long arms\n(b) Acrocentric || (ii) Centromere at the terminal end chromosome\n(c) Submetacentric || (iii) Centromere in the middle forming two equal arms of chromosomes\n(d) Telocentric || (iv) Centromere slightly away from the middle forming one shorter arm chromosome and one longer arm\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)",
         "(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)",
@@ -31701,7 +31113,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List - I List - II (a) Porins (i) Pink coloured nodules (b) leg haemoglobin (ii) Lumen of thylakoid (c) H accumulation (iii) Amphibolic pathway (d) Respiration (iv) Huge pores in outer membrane of mitochondria\n\nChoose the correct answer from the options given below.",
+      "Match List-I with List-II List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Porins || (i) Pink coloured nodules\n(b) leg haemoglobin || (ii) Lumen of thylakoid\n(c) H accumulation || (iii) Amphibolic pathway\n(d) Respiration || (iv) Huge pores in outer membrane of mitochondria\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
       [
         "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)",
         "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)",
@@ -31725,7 +31137,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List-I List-II (a) Cristae (i) Primary constriction in chromosome (b) Thylakoids (ii) Disc-shaped sacs in Golgi apparatus (c) Centromere (iii) Infoldings in mitochondria (d) Cisternae (iv) Flattened membranous sacs in stroma of plastids\n\nChoose the correct answer from the options given below.",
+      "Match List-I with List-II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Cristae || (i) Primary constriction in chromosome\n(b) Thylakoids || (ii) Disc-shaped sacs in Golgi apparatus\n(c) Centromere || (iii) Infoldings in mitochondria\n(d) Cisternae || (iv) Flattened membranous sacs in stroma of plastids\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
       [
         "(a) (b) (c) (d) (ii) (iii) (iv) (i)",
         "(a) (b) (c) (d) (iv) (iii) (ii) (i)",
@@ -31809,7 +31221,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following columns and select the correct option: Column - I Column - II (a) Smooth Endoplasmic Reticulum (i) Protein synthesis (b) Rough endoplasmic reticulum (ii) Lipid synthesis (c) Golgi complex (iii) Glycosylation (d) Centriole (iv) Spindle formation",
+      "Match the following columns and select the correct option: Column - I Column - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Smooth Endoplasmic Reticulum || (i) Protein synthesis\n(b) Rough endoplasmic reticulum || (ii) Lipid synthesis\n(c) Golgi complex || (iii) Glycosylation\n(d) Centriole || (iv) Spindle formation\n[[/TABLE]]",
       [
         "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
         "(a)-(ii), (b)-(i), (c)-(iii), (d)-(iv)",
@@ -31881,7 +31293,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the column I with column II. Column I Column II (a) Golgi apparatus (i) Synthesis of protein (b) Lysosomes (ii) Trap waste and excretory products (c) Vacuoles (iii) Formation of glycoproteins and glycolipids (d) Ribosomes (iv) Digesting biomolecules Choose the right match from options given below:",
+      "Match the column I with column II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Golgi apparatus || (i) Synthesis of protein\n(b) Lysosomes || (ii) Trap waste and excretory products\n(c) Vacuoles || (iii) Formation of glycoproteins and glycolipids\n(d) Ribosomes || (iv) Digesting biomolecules Choose the right match from options given below:\n[[/TABLE]]",
       [
         "(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)",
         "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)",
@@ -32049,7 +31461,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the columns and identify the correct option. Column I Column II (a) Thylakoids (i) Disc-shaped sacs in Golgi apparatus (b) Cristae (ii) Condensed structure of DNA (c) Cisternae (iii) Flat membranous sacs in stroma (d) Chromatin (iv) Infoldings in mitochondria",
+      "Match the columns and identify the correct option.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Thylakoids || (i) Disc-shaped sacs in Golgi apparatus\n(b) Cristae || (ii) Condensed structure of DNA\n(c) Cisternae || (iii) Flat membranous sacs in stroma\n(d) Chromatin || (iv) Infoldings in mitochondria\n[[/TABLE]]",
       [
         "(a) (iv), (b) (ii), (c) (i), (d) (iii)",
         "(a) (iv), (b) (iii), (c) (i), (d) (ii)",
@@ -32229,7 +31641,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following and select the correct answer: (a) Centriole (i) Infoldings in mitochondria (b) Chlorophyll (ii) Thylakoids (c) Cristae (iii) Nucleic acid (d) Ribozymes (iv) Basal body cilia or flagella",
+      "Match the following and select the correct answer:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Centriole || (i) Infoldings in mitochondria\n(b) Chlorophyll || (ii) Thylakoids\n(c) Cristae || (iii) Nucleic acid\n(d) Ribozymes || (iv) Basal body cilia or flagella\n[[/TABLE]]",
       [
         "(a) (iv), (b) (iii), (c) (i), (d) (ii)",
         "(a) (i), (b) (iii), (c) (ii), (d) (iv)",
@@ -33455,19 +32867,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Spermatogonia undergo a series of cell divisions to produce sperms. Select the correct statements from the following: B. Primary spermatocytes divide mitotically to produce secondary spermatocytes. C. Secondary spermatocytes, through their second meiotic division, produce haploid spermatids. D. Spermatids produce spermatozoa through mitosis. E. Spermatids transform into spermatozoa by spermiogenesis.\n\nChoose the correct answer from the options given below:",
-      [
-        "A and E only",
-        "C and E only",
-        "A, C and E only",
-        "B, C and D only"
-      ],
-      2,
-      "NEET 2026 · Cell Cycle & Division",
-      ""
-    ],
-    [
-      "Match List-I with List-II. List-I List-II\n\nA. Fusion of protoplasms between gametes I. Meiosis\nB. Fusion of two nuclei II. Plasmogamy\nC. Generation of haploid spores III. Karyogamy\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II.\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Fusion of protoplasms between gametes || I. Meiosis\nB. Fusion of two nuclei || II. Plasmogamy\nC. Generation of haploid spores || III. Karyogamy\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "A-I, B-III, C-II",
         "A-II, B-III, C-I",
@@ -33479,7 +32879,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Chromosomes are fully condensed at the end of prophase I.\n**Statement II:** Meiosis I resembles mitosis.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Chromosomes are fully condensed at the end of prophase I.\nStatement II: Meiosis I resembles mitosis.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is incorrect, but Statement II is true",
         "Both Statement I and Statement II are true",
@@ -33527,7 +32927,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Chromosomes become gradually visible under light microscope during leptotene\n**Statement II:** The beginning of diplotene stage is recognized by dissolution of synaptonemal complex.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Chromosomes become gradually visible under light microscope during leptotene\nStatement II: The beginning of diplotene stage is recognized by dissolution of synaptonemal complex.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are true",
         "Both Statement I and Statement II are false",
@@ -33563,7 +32963,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Failure of segregation of chromatids during cell cycle resulting in the gain or loss of\n**Statement II:** Failure of cytokinesis after anaphase stage of cell division results in the gain or loss of a chromosome is called polyploidy.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Failure of segregation of chromatids during cell cycle resulting in the gain or loss of\nStatement II: Failure of cytokinesis after anaphase stage of cell division results in the gain or loss of a chromosome is called polyploidy.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is true but Statement II is false",
         "Statement I is false but Statement II is true",
@@ -33583,18 +32983,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "Pachytene"
       ],
       4,
-      "NEET 2024 (Re-Examination) · Cell Cycle & Division",
-      ""
-    ],
-    [
-      "Match List-I with List-II. List - I List - II Event Stage of Prophase-I (Meiosis-I)",
-      [
-        "Chiasmata formation (I) Pachytene",
-        "Crossing over (II) Diakinesis",
-        "Synaptonemal complex formation (III) Diplotene",
-        "Terminalisation of chiasmata (IV) Zygotene Choose the correct answer from the options given below:"
-      ],
-      1,
       "NEET 2024 (Re-Examination) · Cell Cycle & Division",
       ""
     ],
@@ -33647,7 +33035,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** During G0 phase of cell cycle, the cell is metabolically inactive.\n**Statement II:** The centrosome undergoes duplication during S phase of interphase.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: During G0 phase of cell cycle, the cell is metabolically inactive.\nStatement II: The centrosome undergoes duplication during S phase of interphase.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are incorrect.",
         "Statement I is correct but Statement II is incorrect.",
@@ -33791,7 +33179,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Identify the correct sequence of events during Prophase I of meiosis: (a) Synapsis of homologous chromosomes (b) Chromosomes become gradually visible under microscope (c) Crossing over between non-sister chromatids of homologous chromosomes (d) Terminalisation of chiasmata (e) Dissolution of synaptonemal complex\n\nChoose the correct answer from the options given below:",
+      "Identify the correct sequence of events during Prophase I of meiosis:\n\n(a) Synapsis of homologous chromosomes\n(b) Chromosomes become gradually visible under microscope\n(c) Crossing over between non-sister chromatids of homologous chromosomes\n(d) Terminalisation of chiasmata\n(e) Dissolution of synaptonemal complex\n\nChoose the correct answer from the options given below:",
       [
         "(a), (c), (d), (e), (b)",
         "(a), (b), (c), (d), (e)",
@@ -33827,7 +33215,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II. List-I List-II (a) S phase (i) Proteins are synthesized (b) phase (ii) Inactive phase (c) Quiescent stage (iii) Interval between mitosis and initiation of DNA replication (d) phase (iv) DNA replication\n\nChoose the correct answer from the options given below.",
+      "Match List-I with List-II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) S phase || (i) Proteins are synthesized\n(b) phase || (ii) Inactive phase\n(c) Quiescent stage || (iii) Interval between mitosis and initiation of DNA replication\n(d) phase || (iv) DNA replication\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
       [
         "(a) (b) (c) (d) (ii) (iv) (iii) (i)",
         "(a) (b) (c) (d) (iii) (ii) (i) (iv)",
@@ -33947,7 +33335,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following events that occur in their respective phases of cell cycle and select the correct option: (a) phase (i) Cell grows and organelle duplication (b) S phase (ii) DNA replication and chromosome duplication (c) phase (iii) Cytoplasmic growth (d) Metaphase in M - phase (iv) Alignment of chromosomes",
+      "Match the following events that occur in their respective phases of cell cycle and select the correct option:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) phase || (i) Cell grows and organelle duplication\n(b) S phase || (ii) DNA replication and chromosome duplication\n(c) phase || (iii) Cytoplasmic growth\n(d) Metaphase in M - phase || (iv) Alignment of chromosomes\n[[/TABLE]]",
       [
         "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
         "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
@@ -34183,18 +33571,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "conidia."
       ],
       3,
-      "NEET 2013 · Cell Cycle & Division",
-      ""
-    ],
-    [
-      "A stage in cell division is shown in the figure. Select the answer which gives correct identification of the stage with its characteristics.",
-      [
-        "Telophase Endoplasmic reticulum and nucleolus not reformed yet.",
-        "Telophase Nuclear envelope reforms,Golgi complex reforms.",
-        "Late anaphase Chromosomes move away from equatorial plate, Golgi complex not present.",
-        "Cytokinesis Cell plate formed, mitochondria distributed between two daughter cells."
-      ],
-      2,
       "NEET 2013 · Cell Cycle & Division",
       ""
     ],
@@ -34885,7 +34261,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following statements regarding photorespiration are correct? (a) Do not occur in plants (b) is consumed and is generated (c) Phosphoglycolate is formed (d) No synthesis of ATP and NADPH\n\nChoose the correct answer from the options given below:",
+      "Which of the following statements regarding photorespiration are correct?\n\n(a) Do not occur in plants\n(b) is consumed and is generated\n(c) Phosphoglycolate is formed\n(d) No synthesis of ATP and NADPH\n\nChoose the correct answer from the options given below:",
       [
         "(a) and (b) only",
         "(a) and (d) only",
@@ -34909,7 +34285,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Fig fruit is a non-vegetarian fruit as it has enclosed fig wasps in it.\n**Statement II:** Fig wasp and fig tree exhibit mutual relationship as fig wasp completes its life cycle in fig fruit and fig fruit gets pollinated by fig wasp.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Fig fruit is a non-vegetarian fruit as it has enclosed fig wasps in it.\nStatement II: Fig wasp and fig tree exhibit mutual relationship as fig wasp completes its life cycle in fig fruit and fig fruit gets pollinated by fig wasp.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is correct but statement II is incorrect",
         "Statement I is incorrect but statement II is correct",
@@ -34921,7 +34297,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List - I List - II A Chlorophyll a I Yellow-green B Chlorophyll b II Yellow C Xanthophylls III Blue-green D Carotenoids IV Yellow to Yellow-orange Choose the option with all correct matches.",
+      "Match List-I with List-II List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Chlorophyll a || I. Yellow-green\nB. Chlorophyll b || II. Yellow\nC. Xanthophylls || III. Blue-green\nD. Carotenoids || IV. Yellow to Yellow-orange\n[[/TABLE]]\n\nChoose the option with all correct matches.",
       [
         "A-I, B-II, C-IV, D-III",
         "A-I, B-IV, C-III, D-II",
@@ -34945,7 +34321,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following are required for the dark reaction of photosynthesis?\n\nA. Light\nB. Chlorophyll\nC. D. ATP\nE. NADPH\n\nChoose the correct answer from the options given below:",
+      "Which of the following are required for the dark reaction of photosynthesis?\n\nA. Light\nB. Chlorophyll\nC. \nD. ATP\nE. NADPH\n\nChoose the correct answer from the options given below:",
       [
         "A, B and C only",
         "B, C and D only",
@@ -34957,7 +34333,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** In plants, some binds to, hence fixation is decreased.\n**Statement II:** In plants, mesophyll cells show very little photorespiration while bundle sheath cells do not show photorespiration.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: In plants, some binds to, hence fixation is decreased.\nStatement II: In plants, mesophyll cells show very little photorespiration while bundle sheath cells do not show photorespiration.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are true",
         "Both Statement I and Statement II are false",
@@ -35077,7 +34453,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The primary CO2 acceptor in C4 plants is phosphoenolpyruvate and is found in the mesophyll cells.\n**Statement II:** Mesophyll cells of C4 plants lack RuBisCo enzyme.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The primary CO2 acceptor in C4 plants is phosphoenolpyruvate and is found in the mesophyll cells.\nStatement II: Mesophyll cells of C4 plants lack RuBisCo enzyme.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -35113,7 +34489,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List - I List - II (a) Manganese (i) Activates the enzyme catalase (b) Magnesium (ii) Required for pollen germination (c) Boron (iii) Activates enzymes of respiration (d) Iron (iv) Functions in splitting of water during photosynthesis\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Manganese || (i) Activates the enzyme catalase\n(b) Magnesium || (ii) Required for pollen germination\n(c) Boron || (iii) Activates enzymes of respiration\n(d) Iron || (iv) Functions in splitting of water during photosynthesis\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)",
         "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)",
@@ -35149,7 +34525,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Identify the correct statements regarding chemiosmotic hypothesis: (a) Splitting of the water molecule takes place on the inner side of the membrane. (b) Protons accumulate within the lumen of the thylakoids. (c) Primary acceptor of electron transfers the electrons to an electron carrier. (d) NADP reductase enzyme is located on the stroma side of the membrane. (e) Protons increase in number in stroma.\n\nChoose the correct answer from the options given below:",
+      "Identify the correct statements regarding chemiosmotic hypothesis:\n\n(a) Splitting of the water molecule takes place on the inner side of the membrane.\n(b) Protons accumulate within the lumen of the thylakoids.\n(c) Primary acceptor of electron transfers the electrons to an electron carrier.\n(d) NADP reductase enzyme is located on the stroma side of the membrane.\n(e) Protons increase in number in stroma.\n\nChoose the correct answer from the options given below:",
       [
         "(b), (c) and (e)",
         "(a), (b) and (e)",
@@ -35485,7 +34861,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Read the following four statements, (i), (ii), (iii) and (iv) and select the right option having both correct statements. (i) Z scheme of light reaction takes place in presence of PSI only. (ii) Only PSI is functional in cyclic photophosphorylation. (iii) Cyclic photophosphorylation results into synthesis of ATP and NADPH2. (iv) Stroma lamellae lack PSII as well as NADP.",
+      "Read the following four statements, (i), (ii),\n(iii) and\n(iv) and select the right option having both correct statements.\n\n(i) Z scheme of light reaction takes place in presence of PSI only.\n(ii) Only PSI is functional in cyclic photophosphorylation.\n(iii) Cyclic photophosphorylation results into synthesis of ATP and NADPH2.\n(iv) Stroma lamellae lack PSII as well as NADP.",
       [
         "(ii) and (iv)",
         "(i) and (ii)",
@@ -36435,7 +35811,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List-I List-II (a) Aspergillus niger (i) Acetic Acid (b) Acetobacter aceti (ii) Lactic Acid (c) Clostridium butylicum (iii) Citric Acid (d) Lactobacillus (iv) Butyric Acid\n\nChoose the correct answer from the options given below",
+      "Match List-I with List-II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Aspergillus niger || (i) Acetic Acid\n(b) Acetobacter aceti || (ii) Lactic Acid\n(c) Clostridium butylicum || (iii) Citric Acid\n(d) Lactobacillus || (iv) Butyric Acid\n[[/TABLE]]\n\nChoose the correct answer from the options given below",
       [
         "(a) (b) (c) (d) (iv) (ii) (i) (iii)",
         "(a) (b) (c) (d) (iii) (i) (iv) (ii)",
@@ -37229,18 +36605,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List-I List-II (Growth Regulator) (Function/Effect)\n\nA. 2,4-D I. Brewing industry\nB. II. Stimulation of stomatal closure\nC. Kinetin III. Herbicide\nD. ABA IV. Nutrient mobilisation\n\nChoose the correct answer from the options given below:",
-      [
-        "A-III, B-I, C-IV, D-II",
-        "A-IV, B-III, C-II, D-I",
-        "A-I, B-IV, C-III, D-II",
-        "A-I, B-II, C-IV, D-III"
-      ],
-      1,
-      "NEET 2026 · Plant Growth",
-      ""
-    ],
-    [
       "Heterophyllous development in response to environment is an example of which of the following phenomena?",
       [
         "Redifferentiation",
@@ -37511,18 +36875,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "Gibberellic acid",
         "Nitrate",
         "Ascorbic acid"
-      ],
-      4,
-      "NEET 2020 Phase 2 · Plant Growth",
-      ""
-    ],
-    [
-      "Match the following concerning the activity/function and the phytohormone involved. (a) Fruit ripener (i) Abscisic acid (b) Herbicide (ii) (c) Bolting agent (iii) 2, 4-D (d) Stress hormone (iv) Ethephon Select the correct option from following:",
-      [
-        "(a)-(iv), (b)-(ii), (c)-(i), (d)-(iii)",
-        "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
-        "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)",
-        "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)"
       ],
       4,
       "NEET 2020 Phase 2 · Plant Growth",
@@ -38611,18 +37963,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Identify the correct description about the given figure:",
-      [
-        "Wind pollinated plant inflorescence showing flowers with well exposed stamens.",
-        "Water pollinated flowers showing stamens with mucilaginous covering.",
-        "Cleistogamous flowers showing autogamy.",
-        "Compact inflorescence showing complete autogamy"
-      ],
-      1,
-      "NEET 2024 · Sexual Reproduction",
-      ""
-    ],
-    [
       "Match List I with List II List - I List - II (Types of Stamens) (Example)\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Monoadelphous || I. Citrus\nB. Diadelphous || II. Pea\nC. Polyadelphous || III. Lily\nD. Epiphyllous || IV. China-rose\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "A-IV, B-II, C-I, D-III",
@@ -38671,18 +38011,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The part marked as ‘x’ in the given figure is",
-      [
-        "Endosperm",
-        "Thalamus",
-        "Endocarp",
-        "Mesocarp"
-      ],
-      2,
-      "NEET 2024 (Re-Examination) · Sexual Reproduction",
-      ""
-    ],
-    [
       "What is the function of tassels in the corn cob?",
       [
         "To trap pollen grains",
@@ -38719,7 +38047,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: One labelled as Assertion A and the other labelled as\n**Reason R:**\n\n**Assertion A:** In gymnosperms the pollen grains are released from the microsporangium and carried\n**Reason R:** Air currents carry the pollen grains to the mouth of the archegonia where the male gametes are discharged and pollen tube is not formed.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements: One labelled as Assertion A and the other labelled as\nReason R:\n\nAssertion A: In gymnosperms the pollen grains are released from the microsporangium and carried\nReason R: Air currents carry the pollen grains to the mouth of the archegonia where the male gametes are discharged and pollen tube is not formed.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both A and R are true but R is NOT the correct explanation of A",
         "A is true but R is false",
@@ -38755,7 +38083,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Cleistogamous flowers are invariably autogamous\n**Statement II:** Cleistogamy is disadvantageous as there is no chance for cross pollination\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Cleistogamous flowers are invariably autogamous\nStatement II: Cleistogamy is disadvantageous as there is no chance for cross pollination\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -38791,7 +38119,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "To ensure that only the desired pollens fall on the stigma in artificial hybridization process (a) the female flower buds of plant producing unisexual flowers need not be bagged. (b) there is no need to emasculate unisexual flowers of selected female parent (c) emasculated flowers are to be bagged immediately after cross pollination (d) emasculated flowers are to be bagged after removal of anthers (e) bisexual flowers, showing protogyny are never selected for cross\n\nChoose the correct answer from the options given belows",
+      "To ensure that only the desired pollens fall on the stigma in artificial hybridization process\n\n(a) the female flower buds of plant producing unisexual flowers need not be bagged.\n(b) there is no need to emasculate unisexual flowers of selected female parent\n(c) emasculated flowers are to be bagged immediately after cross pollination\n(d) emasculated flowers are to be bagged after removal of anthers\n(e) bisexual flowers, showing protogyny are never selected for cross\n\nChoose the correct answer from the options given belows",
       [
         "(a), (d) and (e) only",
         "(a), (b) and (c) only",
@@ -40557,7 +39885,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. dwarf. Reason R: Stem height is a contrasting trait, with tall being dominant and dwarf being recessive. In the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. dwarf. Reason R: Stem height is a contrasting trait, with tall being dominant and dwarf being recessive. In the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "is not correct but is correct",
         "Both and are correct and is the correct explanation of",
@@ -40629,24 +39957,12 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** When many alleles of a single gene govern a character, it is called polygenic\n**Statement II:** In Polygenic inheritance, the effect of each allele is additive.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below.",
+      "Given below are two statements:\n\nStatement I: When many alleles of a single gene govern a character, it is called polygenic\nStatement II: In Polygenic inheritance, the effect of each allele is additive.\n\nIn the light of the above statements, choose the correct answer from the options given below.",
       [
         "Statement I is true but Statement II is false",
         "Statement I is false but Statement II is true",
         "Both Statement I and Statement II are true",
         "Both Statement I and Statement II are false"
-      ],
-      2,
-      "NEET 2024 (Re-Examination) · Inheritance & Variation",
-      ""
-    ],
-    [
-      "Match List-I with List-II: List - I List - II Type of Inheritance Example",
-      [
-        "Incomplete dominance (I) Blood groups in human",
-        "Co-dominance (II) Flower colour in Antirrhinum",
-        "Pleiotropy (III) Skin colour in human",
-        "Polygenic inheritance (IV) Phenylketonuria Choose the correct answer from the options given below:"
       ],
       2,
       "NEET 2024 (Re-Examination) · Inheritance & Variation",
@@ -40659,18 +39975,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "TtRR",
         "TTRR",
         "TTRr"
-      ],
-      4,
-      "NEET 2024 (Re-Examination) · Inheritance & Variation",
-      ""
-    ],
-    [
-      "Aneuploidy is a chromosomal disorder where chromosome number is not the exact copy of its haploid set of chromosomes, due to: B. Addition C. Deletion D. Translocation E. Inversion\n\nChoose the most appropriate answer from the options given below:",
-      [
-        "C and D only",
-        "D and E only",
-        "A and B only",
-        "B and C only"
       ],
       4,
       "NEET 2024 (Re-Examination) · Inheritance & Variation",
@@ -40785,7 +40089,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Mendel studied seven pairs of contrasting traits in pea plants and proposed the Laws\n**Statement II:** Seven characters examined by Mendel in his experiment on pea plants were seed shape and colour, flower colour, pod shape and colour, flower position and stem height.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Mendel studied seven pairs of contrasting traits in pea plants and proposed the Laws\nStatement II: Seven characters examined by Mendel in his experiment on pea plants were seed shape and colour, flower colour, pod shape and colour, flower position and stem height.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -40821,7 +40125,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Sickle cell anaemia and haemophilia are autosomal dominant traits.\n**Statement II:** Sickle cell anaemia and haemophilia are disorders of the blood.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Sickle cell anaemia and haemophilia are autosomal dominant traits.\nStatement II: Sickle cell anaemia and haemophilia are disorders of the blood.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is incorrect but Statement II is correct",
         "Both Statement I and Statement II are correct",
@@ -40865,18 +40169,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "47 chromosomes with XYY sex chromosomes"
       ],
       1,
-      "NEET 2022 Phase 2 · Inheritance & Variation",
-      ""
-    ],
-    [
-      "A normal girl, whose mother is haemophilic marries a male with no ancestral history of haemophilia. What will be the possible phenotypes of the offspring? (b) Haemophilic son and carrier daughter. (c) Normal daughter and normal son. (d) Normal son and haemophilic daughter.\n\nChoose the most appropriate answer from the options given below:",
-      [
-        "(b) and (d) only",
-        "(a) and (b) only",
-        "(b) and (c) only",
-        "(a) and (d) only"
-      ],
-      3,
       "NEET 2022 Phase 2 · Inheritance & Variation",
       ""
     ],
@@ -41049,7 +40341,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the items of Column-I with Column-II: Column-I Column-II (a) XX-XO method of Sex Determination (i) Turner's Syndrome (b) XX-XY method of Sex Determination (ii) Female Heterogametic (c) Karyotype-45 (iii) Grasshopper (d) ZW-ZZ method of Sex Determination (iv) Female homogametic Select the correct option from the following:",
+      "Match the items of Column-I with Column-II:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) XX-XO method of Sex Determination || (i) Turner's Syndrome\n(b) XX-XY method of Sex Determination || (ii) Female Heterogametic\n(c) Karyotype-45 || (iii) Grasshopper\n(d) ZW-ZZ method of Sex Determination || (iv) Female homogametic\n[[/TABLE]]\n\nSelect the correct option from the following:",
       [
         "(a)-(iv), (b)-(ii), (c)-(i), (d)-(iii)",
         "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)",
@@ -41181,18 +40473,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Pick out the correct statements: (a) Haemophilia is a sex-linked recessive disease. (c) Phenylketonuria is an autosomal recessive gene disorder. (d) Sickle cell anaemia is an X – linked recessive gene disorder.",
-      [
-        "(a), (b) and (c) are correct",
-        "(a), (c) and (d) are correct.",
-        "(a) and (d) are correct",
-        "(b) and (d) are correct."
-      ],
-      1,
-      "NEET 2016 Phase 1 · Inheritance & Variation",
-      ""
-    ],
-    [
       "A tall true breeding garden pea plant is crossed with a dwarf true breeding garden pea plant. When the F1 plants were selfed the resulting genotypes were in the ratio of -",
       [
         "3: 1:: Tall: Dwarf",
@@ -41205,7 +40485,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the terms in Column-I with their description in Column-II and choose the correct option: Column-I Column-II (a) Dominance (i) Many genes govern a single character (b) Codominance (ii) In a heterozygous organism only one allele expresses itself (c) Pleiotropy (iii) In a heterozygous organism both alleles express themselves fully (d) Polygenic inheritance (iv) A single gene influences many characters",
+      "Match the terms in Column-I with their description in Column-II and choose the correct option:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Dominance || (i) Many genes govern a single character\n(b) Codominance || (ii) In a heterozygous organism only one allele expresses itself\n(c) Pleiotropy || (iii) In a heterozygous organism both alleles express themselves fully\n(d) Polygenic inheritance || (iv) A single gene influences many characters\n[[/TABLE]]",
       [
         "(a) - (ii), (b) - (iii), (c) - (iv), (d) - (i)",
         "(a) - (iv), (b) - (i), (c) - (ii), (d) - (iii)",
@@ -43355,7 +42635,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List - I List - II A Alfred Hershey and Martha Chase I Streptococcus pneumoniae B Euchromatin II Densely packed and dark-stained C Frederick Griffith III Loosely packed and light-stained D Heterochromatin IV DNA as genetic material confirmation\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Alfred Hershey and Martha Chase || I. Streptococcus pneumoniae\nB. Euchromatin || II. Densely packed and dark-stained\nC. Frederick Griffith || III. Loosely packed and light-stained\nD. Heterochromatin || IV. DNA as genetic material confirmation\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "A-IV, B-III, C-I, D-II",
         "A-III, B-II, C-IV, D-I",
@@ -43379,7 +42659,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** In the RNA world, RNA is considered the first genetic material evolved to carry out biochemical reactions in living systems. Being reactive, RNA is unstable.\n**Statement II:** DNA evolved from RNA and is a more stable genetic material. Its double helical strands being complementary, resist changes by evolving repairing mechanism.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: In the RNA world, RNA is considered the first genetic material evolved to carry out biochemical reactions in living systems. Being reactive, RNA is unstable.\nStatement II: DNA evolved from RNA and is a more stable genetic material. Its double helical strands being complementary, resist changes by evolving repairing mechanism.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is correct but statement II is incorrect",
         "Statement I is incorrect but statement II is correct",
@@ -43451,18 +42731,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "What is the fate of a piece of DNA carrying only gene of interest which is transferred into an alien organism? organism. B. It may get integrated into the genome of the recipient. C. It may multiply and be inherited along with the host DNA. D. The alien piece of DNA is not an integral part of chromosome. E. It shows ability to replicate.\n\nChoose the correct answer from the options given below:",
-      [
-        "A and B only",
-        "D and E only",
-        "B and C only",
-        "A and E only"
-      ],
-      3,
-      "NEET 2024 · Molecular Basis",
-      ""
-    ],
-    [
       "A transcription unit in DNA is defined primarily by the three regions in DNA and these are with respect to upstream and down stream end;",
       [
         "Repressor, Operator gene, Structural gene",
@@ -43523,7 +42791,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements regarding RNA polymerase in prokaryotes.\n\n**Statement I:** In prokaryotes, RNA polymerase is capable of catalysing the process of elongation\n**Statement II:** RNA polymerase associate transiently with ‘Rho’ factor to initiate transcription.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements regarding RNA polymerase in prokaryotes.\n\nStatement I: In prokaryotes, RNA polymerase is capable of catalysing the process of elongation\nStatement II: RNA polymerase associate transiently with ‘Rho’ factor to initiate transcription.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is true but Statement II is false",
         "Statement I is false but Statement II is true",
@@ -43535,7 +42803,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** In eukaryotes there are three RNA polymerases in the nucleus in addition to the RNA\n**Statement II:** All the three RNA polymerases in eukaryotic nucleus have different roles.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: In eukaryotes there are three RNA polymerases in the nucleus in addition to the RNA\nStatement II: All the three RNA polymerases in eukaryotic nucleus have different roles.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is correct but Statement II is incorrect",
         "Statement I is incorrect but Statement II is correct",
@@ -43547,7 +42815,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** In the lac operon, the z gene codes for beta-galactosidase which is primarily\n**Statement II:** In addition to lactose, glucose or galactose can also induce lac operon.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: In the lac operon, the z gene codes for beta-galactosidase which is primarily\nStatement II: In addition to lactose, glucose or galactose can also induce lac operon.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is true but Statement II is false",
         "Statement I is false but Statement II is true",
@@ -43595,7 +42863,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** RNA mutates at a faster rate.\n**Statement II:** Viruses having RNA genome and shorter life span mutate and evolve faster.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: RNA mutates at a faster rate.\nStatement II: Viruses having RNA genome and shorter life span mutate and evolve faster.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are false.",
         "Statement I is true but Statement II is false.",
@@ -43607,7 +42875,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** In prokaryotes, the positively charged DNA is held with some negatively charged\n**Statement II:** In eukaryotes, the negatively charged DNA is wrapped around the positively charged histone octamer to form nucleosome.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: In prokaryotes, the positively charged DNA is held with some negatively charged\nStatement II: In eukaryotes, the negatively charged DNA is wrapped around the positively charged histone octamer to form nucleosome.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are false.",
         "Statement I is correct but Statement II is false.",
@@ -43643,7 +42911,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The process of copying genetic information from one strand of the DNA into RNA is\n**Statement II:** A transcription unit in DNA is defined primarily by the three regions in the DNA i.e., a promotor, the structural gene and a terminator.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The process of copying genetic information from one strand of the DNA into RNA is\nStatement II: A transcription unit in DNA is defined primarily by the three regions in the DNA i.e., a promotor, the structural gene and a terminator.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is true but Statement II is false",
         "Statement I is false but Statement II is true",
@@ -43667,7 +42935,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** RNA being unstable, mutate at a faster rate.\n**Statement II:** RNA can directly code for synthesis of proteins hence can easily express the characters.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: RNA being unstable, mutate at a faster rate.\nStatement II: RNA can directly code for synthesis of proteins hence can easily express the characters.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is correct but Statement II is false",
         "Statement I is incorrect but Statement II is true",
@@ -43751,7 +43019,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Read the following statements and choose the set of correct statements: (a) Euchromatin is loosely packed chromatin (b) Heterochromatin is transcriptionally active (c) Histone octamer is wrapped by negatively charged DNA in nucleosome (d) Histones are rich in lysine and arginine (e) A typical nucleosome contains 400 bp of DNA helix\n\nChoose the correct answer from the options given below:",
+      "Read the following statements and choose the set of correct statements:\n\n(a) Euchromatin is loosely packed chromatin\n(b) Heterochromatin is transcriptionally active\n(c) Histone octamer is wrapped by negatively charged DNA in nucleosome\n(d) Histones are rich in lysine and arginine\n(e) A typical nucleosome contains 400 bp of DNA helix\n\nChoose the correct answer from the options given below:",
       [
         "(b), (d), (e) only",
         "(a), (c), (d) only",
@@ -43814,7 +43082,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       "In lac operon, z gene codes for",
       [
         "Transacetylase",
-        "-galactosidase",
+        "β-galactosidase",
         "Permease",
         "Repressor"
       ],
@@ -43823,7 +43091,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements\n\n**Statement I:** DNA polymerases catalyse polymerisation only in one direction, that is 5' → 3'.\n**Statement II:** During replication of DNA, on one strand the replication is continuous while on other strand it is discontinuous.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements\n\nStatement I: DNA polymerases catalyse polymerisation only in one direction, that is 5' → 3'.\nStatement II: During replication of DNA, on one strand the replication is continuous while on other strand it is discontinuous.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Statement I is incorrect but Statement II is correct",
         "Both Statement I and Statement II are correct",
@@ -43835,7 +43103,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List - I with List - II. List - I List - II (a) In Iac operon i gene codes for (i) transacetylase (b) In Iac operon z gene codes for (ii) permease (c) In Iac operon y gene codes for (iii) -galactosidase (d) In Iac operon a gene codes for (iv) Repressor\n\nChoose the correct answer from the options given below",
+      "Match List - I with List - II. List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) In Iac operon i gene codes for || (i) transacetylase\n(b) In Iac operon z gene codes for || (ii) permease\n(c) In Iac operon y gene codes for || (iii) β-galactosidase\n(d) In Iac operon a gene codes for || (iv) Repressor\n[[/TABLE]]\n\nChoose the correct answer from the options given below",
       [
         "(a) - (iii), (b) - (i), (c) - (iv), (d) - (ii)",
         "(a) - (iii), (b) - (ii), (c) - (i), (d) - (iv)",
@@ -43847,7 +43115,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II: List - I List - II (a) Bacteriophage 174 (i) 48502 base pairs (b) Bacteriophage lambda (ii) 5386 nucleotides (c) Escherichia coli (iii) 3.3 10 base pairs (d) Haploid content of human DNA (iv) 4.6 10 base pairs\n\nChoose the correct answer from the options given below:",
+      "Match List-I with List-II: List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Bacteriophage 174 || (i) 48502 base pairs\n(b) Bacteriophage lambda || (ii) 5386 nucleotides\n(c) Escherichia coli || (iii) 3.3 10 base pairs\n(d) Haploid content of human DNA || (iv) 4.6 10 base pairs\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)",
         "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
@@ -43979,7 +43247,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Statement I: The codon 'AUG' codes for methionine and phenylalanine. In the light of the above statements,\n\nchoose the correct answer from the options given below.",
+      "Statement I: The codon 'AUG' codes for methionine and phenylalanine. In the light of the above statements, choose the correct answer from the options given below.",
       [
         "Statement I is incorrect but Statement II is true",
         "Both Statement I and Statement II are true",
@@ -44099,7 +43367,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following genes of the Lac operon with their respective products: (a) i gene (i) -galactosidase (b) z gene (ii) Permease (c) a gene (iii) Repressor (d) y gene (iv) Transacetylase Select the correct option.",
+      "Match the following genes of the Lac operon with their respective products:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) i gene || (i) β-galactosidase\n(b) z gene || (ii) Permease\n(c) a gene || (iii) Repressor\n(d) y gene || (iv) Transacetylase\n[[/TABLE]]\n\nSelect the correct option.",
       [
         "(a) (b) (c) (d) (iii) (i) (iv) (ii)",
         "(a) (b) (c) (d) (iii) (iv) (i) (ii)",
@@ -44195,7 +43463,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following RNA polymerases with their transcribed products: (a) RNA polymerase I (i) tRNA (b) RNA polymerase II (ii) rRNA (c) RNA polymerase III (iii) hnRNA Select the correct option from the following:",
+      "Match the following RNA polymerases with their transcribed products:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) RNA polymerase I || (i) tRNA\n(b) RNA polymerase II || (ii) rRNA\n(c) RNA polymerase III || (iii) hnRNA\n[[/TABLE]]\n\nSelect the correct option from the following:",
       [
         "(a)-(iii), (b)-(ii), (c)-(i)",
         "(a)-(i), (b)-(iii), (c)-(ii)",
@@ -44548,7 +43816,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "negative and inducible because repressor protein prevents transcription.",
         "positive and inducible because it can be induced by lactose",
         "negative and repressible because repressor protein prevents transcription",
-        "feedback inhibition because excess of -galactosidase can switch off transcription"
+        "feedback inhibition because excess of β-galactosidase can switch off transcription"
       ],
       1,
       "AIPMT 2015 Cancelled Paper · Molecular Basis",
@@ -44644,7 +43912,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "Transacetylase",
         "Lactose permease and transacetylase",
         "Lactose permease",
-        "-galactosidase"
+        "β-galactosidase"
       ],
       4,
       "NEET 2013 · Molecular Basis",
@@ -45019,18 +44287,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "Universal"
       ],
       3,
-      "AIPMT 2010 Prelims · Molecular Basis",
-      ""
-    ],
-    [
-      "Select the two correct statements out of the four (a-d) statements given below about lac operon. (a) Glucose or galactose may bind with the repressor and inactivate it (c) The z-gene codes for permease (d) This was elucidated by Francois Jacob and Jacque Monod The correct statements are:",
-      [
-        "(b) and (d)",
-        "(a) and (b)",
-        "(b) and (c)",
-        "(a) and (c)"
-      ],
-      1,
       "AIPMT 2010 Prelims · Molecular Basis",
       ""
     ],
@@ -46395,7 +45651,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       [
         "‘I’ gene",
         "promoter gene",
-        "-galactosidase",
+        "β-galactosidase",
         "lactose"
       ],
       4,
@@ -46825,18 +46081,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Arrange the following elements in descending order of their contribution to percentage weight of the human body. (b) Carbon (c) Hydrogen (d) Nitrogen\n\nChoose the correct answer from the options given below:",
-      [
-        "(b), (a), (c), (d)",
-        "(a), (b), (c), (d)",
-        "(c), (a), (b), (d)",
-        "(b), (c), (d), (a)"
-      ],
-      2,
-      "RE-NEET 2026 · Microbes in Welfare",
-      ""
-    ],
-    [
       "Which of the following is used as a clot buster?",
       [
         "Statins",
@@ -46885,19 +46129,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II relating to microbes and their products: List - I List - II (Microbes) (Products)",
-      [
-        "Streptococcus (I) Citric acid",
-        "Trichoderma polysporum (II) Clot buster",
-        "Monascus purpureus (III) Cyclosporin A",
-        "Aspergillus niger (IV) Statins Choose the correct answer from the options given below:"
-      ],
-      1,
-      "NEET 2024 (Re-Examination) · Microbes in Welfare",
-      ""
-    ],
-    [
-      "Given below are two statements:\n\n**Statement I:** Antibiotics are chemicals produced by microbes that kill other microbes.\n**Statement II:** Antibodies are chemicals formed in body that eliminate microbes.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below.",
+      "Given below are two statements:\n\nStatement I: Antibiotics are chemicals produced by microbes that kill other microbes.\nStatement II: Antibodies are chemicals formed in body that eliminate microbes.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below.",
       [
         "Statement I is correct but Statement II is incorrect",
         "Statement I is incorrect but Statement II is correct",
@@ -46917,18 +46149,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "Number of aquatic animals in the lake will increase"
       ],
       1,
-      "NEET 2023 Manipur · Microbes in Welfare",
-      ""
-    ],
-    [
-      "Match Column I with Column II. Column - I Column - II",
-      [
-        "Nitrococcus (I) Denitrification",
-        "Rhizobium (II) Conversion of ammonia to nitrite",
-        "Thiobacillus (III) Conversion of nitrite to nitrate",
-        "Nitrobacter (IV) Conversion of atmospheric nitrogen to ammonia"
-      ],
-      3,
       "NEET 2023 Manipur · Microbes in Welfare",
       ""
     ],
@@ -46993,7 +46213,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match Column - I with Column - II. Column-I Column-II (a) Nitrococcus (i) Denitrification (b) Rhizobium (ii) Conversion of ammonia to nitrite (c) Thiobacillus (iii) Conversion of nitrite to nitrate (d) Nitrobacter (iv) Conversion of atmospheric nitrogen to ammonia\n\nChoose the correct answer from options given below.",
+      "Match Column - I with Column - II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Nitrococcus || (i) Denitrification\n(b) Rhizobium || (ii) Conversion of ammonia to nitrite\n(c) Thiobacillus || (iii) Conversion of nitrite to nitrate\n(d) Nitrobacter || (iv) Conversion of atmospheric nitrogen to ammonia\n[[/TABLE]]\n\nChoose the correct answer from options given below.",
       [
         "(a) (b) (c) (d) (iv) (iii) (ii) (i)",
         "(a) (b) (c) (d) (ii) (iv) (i) (iii)",
@@ -47029,7 +46249,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following columns and select the correct option: Column - I Column - II (a) Dragonflies (i) Biocontrol agents of several plant pathogens (b) Bacillus thuringiensis (ii) Get rid of Aphids and mosquitoes (c) Glomus (iii) Narrow spectrum insecticidal applications (d) Baculoviruses (iv) Biocontrol agents of lepidopteran plant pests (v) Absorb phosphorus from soil",
+      "Match the following columns and select the correct option: Column - I Column - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Dragonflies || (i) Biocontrol agents of several plant pathogens\n(b) Bacillus thuringiensis || (ii) Get rid of Aphids and mosquitoes\n(c) Glomus || (iii) Narrow spectrum insecticidal applications\n(d) Baculoviruses || (iv) Biocontrol agents of lepidopteran plant pests (v) Absorb phosphorus from soil\n[[/TABLE]]",
       [
         "(a)-(ii), (b)-(iv), (c)-(v), (d)-(iii)",
         "(a)-(iii), (b)-(v), (c)-(iv), (d)-(i)",
@@ -47053,7 +46273,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following organisms with the products they produce: (a) Lactobacillus (i) Cheese (b) Saccharomyces cerevisiae (ii) Curd (c) Aspergillus niger (iii) Citric Acid (d) Acetobacter aceti (iv) Bread (v) Acetic Acid Select the correct option.",
+      "Match the following organisms with the products they produce:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Lactobacillus || (i) Cheese\n(b) Saccharomyces cerevisiae || (ii) Curd\n(c) Aspergillus niger || (iii) Citric Acid\n(d) Acetobacter aceti || (iv) Bread (v) Acetic Acid\n[[/TABLE]]\n\nSelect the correct option.",
       [
         "(a) (b) (c) (d) (iii) (iv) (v) (i)",
         "(a) (b) (c) (d) (ii) (i) (iii) (v)",
@@ -47185,7 +46405,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match Column-I with Column-II and select the correct option using the codes given below: Column-I Column-II (a) Citric acid (i) Trichoderma (b) Cyclosporin A (ii) Clostridium (c) Statins (iii) Aspergillus (d) Butyric acid (iv) Monascus",
+      "Match Column-I with Column-II and select the correct option using the codes given below:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Citric acid || (i) Trichoderma\n(b) Cyclosporin A || (ii) Clostridium\n(c) Statins || (iii) Aspergillus\n(d) Butyric acid || (iv) Monascus\n[[/TABLE]]",
       [
         "(a)-(iii), (b)-(i), (c)-(ii), (d)-(iv)",
         "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)",
@@ -47209,7 +46429,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following list of microbes and their importance - Column I Column II (a) Sacharomyces cerevisiae (i) Production of immunosuppressive agent (b) Monascus purpureus (ii) Ripening of Swiss cheese (c) Trichoderma polysporum (iii) Commercial production of ethanol (d) Propionibacterium sharmanii (iv) Production of blood cholesterol lowering agents",
+      "Match the following list of microbes and their importance -\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Sacharomyces cerevisiae || (i) Production of immunosuppressive agent\n(b) Monascus purpureus || (ii) Ripening of Swiss cheese\n(c) Trichoderma polysporum || (iii) Commercial production of ethanol\n(d) Propionibacterium sharmanii || (iv) Production of blood cholesterol lowering agents\n[[/TABLE]]",
       [
         "(a) - (iii), (b) - (i), (c) - (iv), (d) - (ii)",
         "(a) - (iii), (b) - (iv), (c) - (i), (d) - (ii)",
@@ -47301,18 +46521,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "When treated in STPs does not really require the aeration step as the sewage contains adequate oxygen"
       ],
       3,
-      "AIPMT 2012 Mains · Microbes in Welfare",
-      ""
-    ],
-    [
-      "Consider the following four statements (a-d) and select the option which includes all the correct ones only: (b) Body weight-wise the microorganisms Methylophilus methylotrophus may be able to produce several times more proteins than the cow per day (c) Common button mushrooms are a very rich source of vitamin C (d) A rice variety has been developed which is very rich in calcium",
-      [
-        "Statements (b), (c) and (d)",
-        "Statements (c), (d)",
-        "Statements (a), (c) and (d)",
-        "Statements (a), (b)"
-      ],
-      4,
       "AIPMT 2012 Mains · Microbes in Welfare",
       ""
     ],
@@ -48135,7 +47343,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. exponential growth model. Reason R: Resources are finite. In the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. exponential growth model. Reason R: Resources are finite. In the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "is not correct but is correct",
         "Both and are correct and is the correct explanation of",
@@ -48195,7 +47403,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Gause's competitive exclusion principle states that two closely related species\n**Statement II:** According to Gause's principle, during competition, the inferior will be eliminated. This may be true if resources are limiting.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Gause's competitive exclusion principle states that two closely related species\nStatement II: According to Gause's principle, during competition, the inferior will be eliminated. This may be true if resources are limiting.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are true.",
         "Both Statement I and Statement II are false.",
@@ -48231,7 +47439,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Gause’s ‘Competitive Exclusion Principle’ states that two closely related species eliminated eventually.\n**Statement II:** In general, carnivores are more adversely affected by competition than herbivores.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Gause’s ‘Competitive Exclusion Principle’ states that two closely related species eliminated eventually.\nStatement II: In general, carnivores are more adversely affected by competition than herbivores.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are false.",
         "Statement I is correct but Statement II is false.",
@@ -48239,18 +47447,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
         "Both Statement I and Statement II are true."
       ],
       2,
-      "NEET 2023 · Organisms & Populations",
-      ""
-    ],
-    [
-      "Match List I with List II. List I List II (Interacting species) (Name of interaction)",
-      [
-        "A Leopard and a Lion in a forest/grassland (I) Competition",
-        "A Cuckoo laying egg in a Crow's nest (II) Brood parasitism",
-        "Fungi and root of a higher plant in Mycorrhizae (III) Mutualism",
-        "A cattle egret and a Cattle in a field (IV) Commensalism Choose the correct answer from the options given below."
-      ],
-      4,
       "NEET 2023 · Organisms & Populations",
       ""
     ],
@@ -48339,7 +47535,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List-I List-II (a) Allen's Rule (i) Kangaroo rat (b) Physiological adaptation (ii) Desert lizard (c) Behavioural adaptation (iii) Marine fish at depth (d) Biochemical adaptation (iv) Polar seal\n\nChoose the correct answer from the options given below.",
+      "Match List-I with List-II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Allen's Rule || (i) Kangaroo rat\n(b) Physiological adaptation || (ii) Desert lizard\n(c) Behavioural adaptation || (iii) Marine fish at depth\n(d) Biochemical adaptation || (iv) Polar seal\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
       [
         "(a) (b) (c) (d) (iv) (iii) (ii) (i)",
         "(a) (b) (c) (d) (iv) (ii) (iii) (i)",
@@ -48387,7 +47583,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the items in Column I with those in Column II: Column I Column II (a) Herbivores-Plants (i) Commensalism (b) Mycorrhiza-Plants (ii) Mutualism (c) Sheep-Cattle (iii) Predation (d) Orchid-Tree (iv) Competition Select the correct option from following:",
+      "Match the items in Column I with those in Column II:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Herbivores-Plants || (i) Commensalism\n(b) Mycorrhiza-Plants || (ii) Mutualism\n(c) Sheep-Cattle || (iii) Predation\n(d) Orchid-Tree || (iv) Competition\n[[/TABLE]]\n\nSelect the correct option from following:",
       [
         "(a)-(i), (b)-(iii), (c)-(iv), (d)-(ii)",
         "(a)-(iv), (b)-(ii), (c)-(i), (d)-(iii)",
@@ -48807,7 +48003,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Consider the following four conditions (a – d) and select the correct pair of them as adaptation to environment in desert lizards. (a) burrowing in soil to escape high temperature (b) losing heat rapidly from the body during high temperature (c) bask in sun when temperature is low (d) insulating body due to thick fatty dermis",
+      "Consider the following four conditions (a – d) and\n\nselect the correct pair of them as adaptation to environment in desert lizards.\n\n(a) burrowing in soil to escape high temperature\n(b) losing heat rapidly from the body during high temperature\n(c) bask in sun when temperature is low\n(d) insulating body due to thick fatty dermis",
       [
         "(c), (d)",
         "(b), (d)",
@@ -49481,7 +48677,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following statements are Correct? (a) Energy flow from producers to consumers is unidirectional (b) Energy pyramid can never be inverted (c) Transfer of energy follows the law\n\nChoose the correct answer from the options given below:",
+      "Which of the following statements are Correct?\n\n(a) Energy flow from producers to consumers is unidirectional\n(b) Energy pyramid can never be inverted\n(c) Transfer of energy follows the law\n\nChoose the correct answer from the options given below:",
       [
         "(b) and (c) only",
         "(a), (b) and (c)",
@@ -49493,7 +48689,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** The primary source of energy in an ecosystem is solar energy.\n**Statement II:** The rate of production of organic matter during photosynthesis in an ecosystem is called net primary productivity (NPP).\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: The primary source of energy in an ecosystem is solar energy.\nStatement II: The rate of production of organic matter during photosynthesis in an ecosystem is called net primary productivity (NPP).\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is correct but statement II is incorrect",
         "Statement I is incorrect but statement II is correct",
@@ -49505,7 +48701,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: consumers. Statement II: Ecosystems are exempted from 2nd law of thermodynamics. In the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements: consumers. Statement II: Ecosystems are exempted from 2nd law of thermodynamics. In the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is correct but statement II is incorrect",
         "Statement I is incorrect but statement II is correct",
@@ -49637,7 +48833,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Decomposition is a process in which the detritus is degraded into simpler substances\n**Statement II:** Decomposition is faster if the detritus is rich in lignin and chitin.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Decomposition is a process in which the detritus is degraded into simpler substances\nStatement II: Decomposition is faster if the detritus is rich in lignin and chitin.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -49721,7 +48917,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List - I with List - II: List - I List - II (a) Carbon dissolved in oceans (i) 55 billion tons (b) Annual fixation of carbon through photosynthesis (ii) 71% (c) PAR captured by plants (iii) 4 10 kg (d) Productivity of oceans (iv) 2 to 10%\n\nChoose the correct answer from the options given below:",
+      "Match List - I with List - II: List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Carbon dissolved in oceans || (i) 55 billion tons\n(b) Annual fixation of carbon through photosynthesis || (ii) 71%\n(c) PAR captured by plants || (iii) 4 10 kg\n(d) Productivity of oceans || (iv) 2 to 10%\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a)-(iii), (b)-(ii), (c)-(i), (d)-(iv)",
         "(a)-(ii), (b)-(iv), (c)-(iii), (d)-(i)",
@@ -49973,7 +49169,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the following and select the correct option: (a) Earthworm (i) Pioneer species (b) Succession (ii) Detritivore (c) Ecosystem service (iii) Natality (d) Population growth (iv) Pollination",
+      "Match the following and select the correct option:\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Earthworm || (i) Pioneer species\n(b) Succession || (ii) Detritivore\n(c) Ecosystem service || (iii) Natality\n(d) Population growth || (iv) Pollination\n[[/TABLE]]",
       [
         "(a) (i), (b) (ii), (c) (iii), (d) (iv)",
         "(a) (iii), (b) (ii), (c) (iv), (d) (i)",
@@ -50743,7 +49939,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List-I with List-II List - I List - II A The Evil Quartet I Cryopreservation B Ex situ conservation II Alien species invasion C Lantana camara III Causes of biodiversity losses D Dodo IV Extinction Choose the option with all correct matches.",
+      "Match List-I with List-II List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. The Evil Quartet || I. Cryopreservation\nB. Ex situ conservation || II. Alien species invasion\nC. Lantana camara || III. Causes of biodiversity losses\nD. Dodo || IV. Extinction\n[[/TABLE]]\n\nChoose the option with all correct matches.",
       [
         "A-III, B-IV, C-II, D-I",
         "A-III, B-II, C-IV, D-I",
@@ -50767,7 +49963,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "These are regarded as major causes of biodiversity loss:\n\nA. Over exploitation\nB. Co-extinction\nC. Mutation\nD. Habitat loss and fragmentation\nE. Migration Choose the correct option:",
+      "These are regarded as major causes of biodiversity loss:\n\nA. Over exploitation\nB. Co-extinction\nC. Mutation\nD. Habitat loss and fragmentation\nE. Migration\n\nChoose the correct option:",
       [
         "A, C and D only",
         "A, B, C and D only",
@@ -50959,7 +50155,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the List-I with List-II: List - I List - II (a) Sacred groves (i) Alien species (b) Zoological park (ii) Release of large quantity of oxygen (c) Nile perch (iii) Ex-situ conservation (d) Amazon forest (iv) Khasi Hills in Meghalaya\n\nChoose the correct answer from the options given below:",
+      "Match the List-I with List-II: List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Sacred groves || (i) Alien species\n(b) Zoological park || (ii) Release of large quantity of oxygen\n(c) Nile perch || (iii) Ex-situ conservation\n(d) Amazon forest || (iv) Khasi Hills in Meghalaya\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
       [
         "(a) – (iv), (b) – (iii), (c) – (ii), (d) – (i)",
         "(a) – (iv), (b) – (iii), (c) – (i), (d) – (ii)",
@@ -50992,18 +50188,6 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2020 Phase 1 · Biodiversity",
-      ""
-    ],
-    [
-      "In the following in each set a conservation approach and an example of method of conservation are given (b) Ex situ conservation - Sacred groves (c) In situ conservation - Seed bank (d) Ex situ conservation - Cryopreservation Select the option with correct match of approach and method:",
-      [
-        "(a) and (b)",
-        "(a) and (c)",
-        "(a) and (d)",
-        "(b) and (d)"
-      ],
-      3,
-      "NEET 2020 Phase 2 · Biodiversity",
       ""
     ],
     [

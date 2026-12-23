@@ -53,36 +53,12 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The current passing through the battery in the given circuit, is:",
-      [
-        "2.5 A",
-        "1.5 A",
-        "2.0 A",
-        "0.5 A"
-      ],
-      4,
-      "NEET 2025 · Units & Measurement",
-      ""
-    ],
-    [
       "To an ac power supply of 220 V at 50 Hz, a resistor of, a capacitor of reactance and an inductor of reactance are connected in series. The corresponding current in the circuit and the",
       [
         "15.6 A and",
         "15.6 A and",
         "7.8 A and",
         "7.8 A and"
-      ],
-      4,
-      "NEET 2025 · Units & Measurement",
-      ""
-    ],
-    [
-      "A constant voltage of 50 V is maintained between the points and of the circuit shown in the figure. The current through the branch of the circuit is:",
-      [
-        "2.5 A",
-        "3.0 A",
-        "1.5 A",
-        "2.0 A"
       ],
       4,
       "NEET 2025 · Units & Measurement",
@@ -98,18 +74,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "NEET 2025 · Units & Measurement",
-      ""
-    ],
-    [
-      "Consider the following statements A and B and identify the correct answer: A. For a solar-cell, the I-V characteristics lies in the IV quadrant of the given graph. B. In a reverse biased junction diode, the current measured in, is due to majority charge carriers.",
-      [
-        "is correct but is incorrect",
-        "is incorrect but is correct",
-        "Both A and B are correct",
-        "Both and are incorrect"
-      ],
-      1,
-      "NEET 2024 · Units & Measurement",
       ""
     ],
     [
@@ -145,18 +109,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
         "only"
       ],
       2,
-      "NEET 2024 (Re-Examination) · Units & Measurement",
-      ""
-    ],
-    [
-      "The given circuit shows a uniform straight wire of length fixed at both ends. In order to get zero reading in the galvanometer, the free end of is to be placed from at:",
-      [
-        "32 cm",
-        "8 cm",
-        "16 cm",
-        "24 cm"
-      ],
-      4,
       "NEET 2024 (Re-Examination) · Units & Measurement",
       ""
     ],
@@ -329,7 +281,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Biot-Savart's law gives us the expression for the magnetic field strength of an\n**Statement II:** Biot-Savart's law is analogous to Coulomb's inverse square law of charge q, with the former being related to the field produced by a scalar source, Idl while the latter being produced by a vector source, q. In light of above statements\n\nchoose the most appropriate answer from the options given below.",
+      "Given below are two statements:\n\nStatement I: Biot-Savart's law gives us the expression for the magnetic field strength of an\nStatement II: Biot-Savart's law is analogous to Coulomb's inverse square law of charge q, with the former being related to the field produced by a scalar source, Idl while the latter being produced by a vector source, q. In light of above statements\n\nchoose the most appropriate answer from the options given below.",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -413,18 +365,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A wheatstone bridge is used to determine the value of unknown resistance X by adjusting the variable resistance Y as shown in the figure. For the most precise measurement of X, the resistance",
-      [
-        "Should be approximately equal to 2X",
-        "Should be approximately equal and are small",
-        "Should be very large and unequal",
-        "Do not play any significant role"
-      ],
-      2,
-      "NEET 2022 Phase 1 · Units & Measurement",
-      ""
-    ],
-    [
       "The reciprocal of resistance is:",
       [
         "conductance",
@@ -449,7 +389,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements\n\n**Statement I:** In an a.c circuit, the current through a capacitor leads the voltage across it.\n**Statement II:** In a.c circuit containing pure capacitance only, the phase difference between the current and voltage is.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below",
+      "Given below are two statements\n\nStatement I: In an a.c circuit, the current through a capacitor leads the voltage across it.\nStatement II: In a.c circuit containing pure capacitance only, the phase difference between the current and voltage is.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below",
       [
         "Statement I is incorrect but Statement II is correct",
         "Both Statement I and Statement II are correct",
@@ -469,18 +409,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
         "elliptical"
       ],
       3,
-      "NEET 2022 Phase 2 · Units & Measurement",
-      ""
-    ],
-    [
-      "Identify the equivalent logic gate represented by the given circuit",
-      [
-        "NAND",
-        "OR",
-        "NOR",
-        "AND"
-      ],
-      2,
       "NEET 2022 Phase 2 · Units & Measurement",
       ""
     ],
@@ -587,18 +515,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
         "60",
         "30",
         "45"
-      ],
-      2,
-      "NEET 2021 · Units & Measurement",
-      ""
-    ],
-    [
-      "Column - I gives certain physical terms associated with flow of current through a metallic conductor. Column-II gives some mathematical relations involving electrical quantities. Match Column - I Column - II",
-      [
-        "Drift Velocity (P)",
-        "Electrical Resistivity (Q)",
-        "Relaxation Period (R)",
-        "Current Density (S)"
       ],
       2,
       "NEET 2021 · Units & Measurement",
@@ -857,18 +773,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The given circuit has two ideal diodes connected as shown in the figure. The current flowing through the resistance R1 will be",
-      [
-        "2.5 A",
-        "10.0 A",
-        "1.43 A",
-        "3.13 A"
-      ],
-      1,
-      "NEET 2016 Phase 2 · Units & Measurement",
-      ""
-    ],
-    [
       "For CE transistor amplifier, the audio signal voltage across the collector resistance of 2 k is 4 V. If the current amplification factor of the transistor is 100 and the base resistance is 1 k, then the",
       [
         "10 mV",
@@ -949,18 +853,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
         "(4)"
       ],
       3,
-      "AIPMT 2014 · Units & Measurement",
-      ""
-    ],
-    [
-      "The given graph represents V-I characteristic for a semiconductor device. Which of the following statement is correct?",
-      [
-        "It is V-I characteristic for solar cell where, point A represents open circuit voltage and point B short circuit current.",
-        "It is for a solar cell and popints A and B represent open circuit voltage and current, respectively.",
-        "It is for a photodiode and points A and B represent open circuit voltage and current, respectively.",
-        "It is for a LED and points A and B represent open circuit voltage and short circuit current, respectively."
-      ],
-      1,
       "AIPMT 2014 · Units & Measurement",
       ""
     ],
@@ -1109,18 +1001,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "To get an output Y= 1 in given circuit which of the following input will be correct?",
-      [
-        "A 1, B 0, C 0",
-        "A 1, B 0, C 1",
-        "A 1, B 1, C 0",
-        "A 0, B 1, C 0 15 questions These questions are on topics no longer in the current syllabus. They are kept for practice, after everything else."
-      ],
-      2,
-      "AIPMT 2012 Mains · Units & Measurement",
-      ""
-    ],
-    [
       "If voltage across a bulb rated 220 volt-100 watt drops by 2.5% of its rated value, the percentage of the rated value by which the power would decrease is",
       [
         "20%",
@@ -1259,18 +1139,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
         "ML 1T 2",
         "ML2T 1",
         "MLT 1"
-      ],
-      2,
-      "AIPMT 2010 Prelims · Units & Measurement",
-      ""
-    ],
-    [
-      "In the given circuit the reading of voltmeter V1 and V2 are 300 volts each. The reading of the voltmeter V3 and ammeter A are respectively",
-      [
-        "150V, 2.2A",
-        "220V, 2.2A",
-        "220V, 2.0A",
-        "100V, 2.0A"
       ],
       2,
       "AIPMT 2010 Prelims · Units & Measurement",
@@ -1577,18 +1445,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "As a result of change in the magnetic flux linked to the closed loop as shown in the figure, an e.m.f. volt is induced in the loop. The work done (joule) in taking a charge Q coulomb once along the",
-      [
-        "QV",
-        "2QV",
-        "QV/2",
-        "zero"
-      ],
-      1,
-      "AIPMT 2005 · Units & Measurement",
-      ""
-    ],
-    [
       "The unit of permittivity of free space,, is",
       [
         "coulomb/newton-metre",
@@ -1658,18 +1514,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2003 · Units & Measurement",
-      ""
-    ],
-    [
-      "For the given circuit of p-n junction diode which is correct",
-      [
-        "in forward bias the voltage across R is V",
-        "in reverse bias the voltage across R is V",
-        "in forward bias the voltage across R is 2V",
-        "in reverse bias the voltage across R is 2V."
-      ],
-      1,
-      "AIPMT 2002 · Units & Measurement",
       ""
     ],
     [
@@ -2011,18 +1855,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "When a ruler falls vertically, 5 different persons catch it with different reaction times. ( ) B. Person has reaction time of 0.22 s. C. Person C has reaction time of 0.18 s. D. Person D has reaction time of 0.19 s. E. Person E has reaction time of 0.21 s. What is the correct order of the distance travelled by the ruler for each person?",
-      [
-        "B E A C D",
-        "C D A B E",
-        "B E A D C",
-        "C D A E B"
-      ],
-      3,
-      "NEET 2026 · Motion in Straight Line",
-      ""
-    ],
-    [
       "In a metre bridge experiment (see figure), the positions of the cell,, and galvanometer,, are interchanged. We shall observe in the galvanometer:",
       [
         "Only the left-sided deflection",
@@ -2079,18 +1911,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
         "1: 1: 1: 1"
       ],
       3,
-      "NEET 2022 Phase 1 · Motion in Straight Line",
-      ""
-    ],
-    [
-      "The displacement-time graphs of two moving particles make angles of 30 and 45 with the x-axis as shown in the figure. The ratio of their respective velocity is",
-      [
-        ":1",
-        "1: 1",
-        "1: 2",
-        "1:"
-      ],
-      4,
       "NEET 2022 Phase 1 · Motion in Straight Line",
       ""
     ],
@@ -2961,18 +2781,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the given figure, a = 15 m s 2 represents the total acceleration of particle moving in the clockwise direction in a circle of radius R = 2.5 m at a given instant of time. The speed of the particle is",
-      [
-        "4.5 m s 1",
-        "5.0 m s 1",
-        "5.7 m s 1",
-        "6.2 m s 1"
-      ],
-      3,
-      "NEET 2016 Phase 2 · Motion in a Plane",
-      ""
-    ],
-    [
       "The position vector of a particle as a function of time is given by = 4sin(2 t) + 4cos(2 t). Where R is in meters, t is in seconds and and denote unit vectors along x-and y-directions,",
       [
         "Magnitude of the velocity of particle is 8 meter/second.",
@@ -3261,18 +3069,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Two equal electric currents are flowing perpendicular to each other as shown in the figure. and are perpendicular to each other and symmetrically placed with respect to the currents. Where",
-      [
-        "On",
-        "On",
-        "On both and",
-        "On both and"
-      ],
-      2,
-      "AIPMT 1996 · Motion in a Plane",
-      ""
-    ],
-    [
       "The position vector of a particle is. The velocity of the particle is",
       [
         "directed towards the origin",
@@ -3479,18 +3275,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A straight conductor carrying current splits into two parts as shown in the figure. The radius of the circular loop is. The total magnetic field at the centre P of the loop is,",
-      [
-        ", inward",
-        "Zero",
-        ", outward",
-        ", inward"
-      ],
-      2,
-      "NEET 2019 (Odisha) · Laws of Motion",
-      ""
-    ],
-    [
       "A metallic rod of mass per unit length 0.5 kg m–1 is lying horizontally on a smooth inclined plane which makes an angle of 30° with the horizontal. The rod is not allowed to slide down by flowing a The current flowing in the rod to keep it stationary is",
       [
         "7.14 A",
@@ -3617,18 +3401,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
         "mg sin",
         "mg",
         "mg/cos"
-      ],
-      4,
-      "AIPMT 2004 · Laws of Motion",
-      ""
-    ],
-    [
-      "The coefficient of static friction, s, between block A of mass 2 kg and the table as shown in the figure is 0.2. What would be the maximum mass value of block B so that the two blocks do not",
-      [
-        "2.0 kg",
-        "4.0 kg",
-        "0.2 kg",
-        "0.4 kg"
       ],
       4,
       "AIPMT 2004 · Laws of Motion",
@@ -3985,18 +3757,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the circuit shown in the figure, the input voltage Vi is 20 V, VBE = 0 and VCE = 0. The values of IB, IC and are given by",
-      [
-        "IB = 40 A, IC = 10 mA, = 250",
-        "IB = 25 A, IC = 5 mA, = 200",
-        "IB = 20 A, IC = 5 mA, = 250",
-        "IB = 40 A, IC = 5 mA, = 125"
-      ],
-      4,
-      "NEET 2018 · Work, Energy & Power",
-      ""
-    ],
-    [
       "Consider a drop of rain water having mass 1 g falling from a height of 1 km. It hits the ground with a speed of 50 m s 1. Take 'g' constant with a value 10 m s 2. The work done by the (i) gravitational",
       [
         "(i) 1.25 j (ii) 8.25 J",
@@ -4222,18 +3982,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2013 (Karnataka) · Work, Energy & Power",
-      ""
-    ],
-    [
-      "The power dissipated in the circuit shown in the figure is 30 watts. The value of R is",
-      [
-        "20",
-        "15",
-        "10",
-        "30"
-      ],
-      3,
-      "AIPMT 2012 Mains · Work, Energy & Power",
       ""
     ],
     [
@@ -4669,18 +4417,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The given figure gives electric lines of force due to two charges and. What are the signs of the two charges?",
-      [
-        "is positive but is negative",
-        "is negative but is positive",
-        "both are negative",
-        "both are positive"
-      ],
-      3,
-      "AIPMT 1994 · Work, Energy & Power",
-      ""
-    ],
-    [
       "A position dependent force, acts on a small body of mass and displaces it from to. The work done in joule is",
       [
         "135",
@@ -4719,18 +4455,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "phy-ch6": [
     [
-      "Bob of mass at rest is hanging vertically from the ceiling via a massless string of length 10 m, as shown in the figure. Point mass of mass travelling horizontally with speed hits bob and neglecting the size of the bob, the value of is:",
-      [
-        "2.5",
-        "8",
-        "7",
-        "5"
-      ],
-      4,
-      "RE-NEET 2026 · COM & Collision",
-      ""
-    ],
-    [
       "An electron (mass and charge ) moving with speed speed of light) is injected into a magnetic field of magnitude perpendicular to its direction of electron does not deflect from its path. Then (speed of light )",
       [
         "is parallel to and its magnitude is",
@@ -4740,30 +4464,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2025 · COM & Collision",
-      ""
-    ],
-    [
-      "The terminal voltage of the battery, whose emf is and internal resistance, when connected through an external resistance of as shown in the figure is:",
-      [
-        "4 V",
-        "6 V",
-        "8 V",
-        "10 V"
-      ],
-      3,
-      "NEET 2024 · COM & Collision",
-      ""
-    ],
-    [
-      "If is the velocity of light in free space, the correct statements about photon among the following are: B. The velocity of a photon is. C. The momentum of a photon,. D. In a photon-electron collision, both total energy and total momentum are conserved. E. Photon possesses positive charge.\n\nChoose the correct answer from the options given below:",
-      [
-        "A and B only",
-        "A, B, C and D only",
-        "A, C and D only",
-        "A, B, D and E only"
-      ],
-      2,
-      "NEET 2024 · COM & Collision",
       ""
     ],
     [
@@ -4791,7 +4491,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. dipole moment vector of magnitude,, is. (Take units) Reason R:, where is the distance of any axial point, situated at from the centre of the dipole. In the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. dipole moment vector of magnitude,, is. (Take units) Reason R:, where is the distance of any axial point, situated at from the centre of the dipole. In the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both A and R are true and R is the correct explanation of A.",
         "Both A and R are true and R is NOT the correct explanation of A.",
@@ -4803,7 +4503,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Image formation needs regular reflection and/or refraction.\n**Statement II:** The variety in colour of objects we see around us is due to the constituent colours of the light incident on them.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Image formation needs regular reflection and/or refraction.\nStatement II: The variety in colour of objects we see around us is due to the constituent colours of the light incident on them.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is correct but statement II is incorrect",
         "Statement I is incorrect but Statement II is correct",
@@ -4956,18 +4656,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2015 Cancelled Paper · COM & Collision",
-      ""
-    ],
-    [
-      "A 12 cm wire is given a shape of a right angled triangle ABC having sides 3 cm, 4 cm and 5 cm as shown in the figure. The resistance between two ends (AB, BC, CA) of the respective sides are",
-      [
-        "9: 16: 25",
-        "27: 32: 35",
-        "21: 24: 25",
-        "3: 4: 5"
-      ],
-      2,
-      "NEET 2013 (Karnataka) · COM & Collision",
       ""
     ],
     [
@@ -5285,18 +4973,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A wheel of a bullock cart is rolling on a level road as shown in the figure below. If its linear speed is in the direction shown, which one of the following options is correct ( and are any highest and",
-      [
-        "Point moves slower than point",
-        "Point moves faster than point",
-        "Both the points and move with equal speed",
-        "Point has zero speed"
-      ],
-      2,
-      "NEET 2024 · Rotational Motion",
-      ""
-    ],
-    [
       "A sheet is placed on a horizontal surface in front of a strong magnetic pole. A force is needed to:\n\nA. hold the sheet there if it is magnetic.\nB. hold the sheet there if it is non-magnetic.\nC. move the sheet away from the pole with uniform velocity if it is conducting.\nD. move the sheet away from the pole with uniform velocity if it is both, non-conducting and non- polar. Choose the correct statement(s) from the options given below:",
       [
         "B and D only",
@@ -5521,18 +5197,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
         "7: 5"
       ],
       1,
-      "AIPMT 2014 · Rotational Motion",
-      ""
-    ],
-    [
-      "A thin semicircular conducting ring (PQR) of radius r is falling with its plane vertical in a horizontal magnetic field B, as shown in the figure. The potential difference developed across the ring when its speed is, is",
-      [
-        "zero",
-        "and P is at higher potential",
-        "and R is at higher potential",
-        "2rBV and R is at higher potential"
-      ],
-      4,
       "AIPMT 2014 · Rotational Motion",
       ""
     ],
@@ -5777,18 +5441,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Three particles, each of mass m gram, are situated at the vertices of an equilateral triangle ABC of side cm (as shown in the figure). The moment of inertia of the system about a line AX",
-      [
-        "m2",
-        "2m 2",
-        "m2",
-        "m2"
-      ],
-      3,
-      "AIPMT 2004 · Rotational Motion",
-      ""
-    ],
-    [
       "A wheel having moment of inertia 2 kg m2 about its vertical axis, rotates at the rate of 60 rpm about this axis. The torque which can stop the wheel's rotation in one minute would be",
       [
         "Nm",
@@ -5959,18 +5611,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List - I with List - II List - I List - II (a) Gravitational constant (G) (i) (b) Gravitational potential energy (ii) (c) Gravitational potential (iii) (d) Gravitational intensity (iv)\n\nChoose the correct answer from the options given below",
-      [
-        "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)",
-        "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)",
-        "(a)-(ii), (b)-(iv), (c)-(iii), (d)-(i)",
-        "(a)-(iv), (b)-(ii), (c)-(i), (d)-(iii)"
-      ],
-      2,
-      "NEET 2022 Phase 1 · Gravitation",
-      ""
-    ],
-    [
       "A big circular coil of 1000 turns and average radius 10 m is rotating about its horizontal diameter at 2 rad s 1. If the vertical component of earth's magnetic field at that place is 2 10 5 T and",
       [
         "0.25 A",
@@ -5995,7 +5635,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "An astronomical refracting telescope is being used by an observer to observe planets in normal adjustment. The focal lengths of the objective and eye piece used in the construction of the (a) The distance between the objective and eye piece is 20.02 m (b) The magnification of the telescope is ( ) 1000 (c) The image of the planet is erect and diminished (d) The aperture of eye piece is smaller than that of objective The correct statements are:",
+      "An astronomical refracting telescope is being used by an observer to observe planets in normal adjustment. The focal lengths of the objective and eye piece used in the construction of the\n\n(a) The distance between the objective and eye piece is 20.02 m\n(b) The magnification of the telescope is ( ) 1000\n(c) The image of the planet is erect and diminished\n(d) The aperture of eye piece is smaller than that of objective The correct statements are:",
       [
         "(a), (b) and (d)",
         "(a), (b) and (c)",
@@ -6295,18 +5935,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the circuit shown in the figure, if the potential at point A is taken to be zero, the potential at point B is",
-      [
-        "+1 V",
-        "1V",
-        "+2 V",
-        "2V"
-      ],
-      1,
-      "AIPMT 2011 Mains · Gravitation",
-      ""
-    ],
-    [
       "A planet moving along an elliptical orbit is closest to the sun at a distance r1 and farthest away at a distance of r2. If 1 and 2 are the linear velocities at these points respectively, then the ratio is",
       [
         "(r /r )2",
@@ -6376,18 +6004,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2007 · Gravitation",
-      ""
-    ],
-    [
-      "Two charges q1 and q2 are placed 30 cm apart, as shown in the figure. A third charge q3 is moved along the arc of a circle of radius 40 cm from C to D. The change in the potential energy of the system is where k is",
-      [
-        "8q1",
-        "6q1",
-        "8q2",
-        "6q2"
-      ],
-      3,
-      "AIPMT 2005 · Gravitation",
       ""
     ],
     [
@@ -6537,30 +6153,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "phy-ch9": [
     [
-      "Match List I with List II: List I List I I\n\nA. Young's Modulus I.\nB. Compressibility II.\nC. Bulk Modulus III.\nD. Poisson's Ratio IV.\n\nChoose the correct answer from the options given below:",
-      [
-        "A-IV, B-I, C-II, D-III",
-        "A-III, B-II, C-I, D-IV",
-        "A-I, B-IV, C-III, D-II",
-        "A-II, B-III, C-IV, D-I"
-      ],
-      4,
-      "NEET 2026 · Properties of Matter",
-      ""
-    ],
-    [
-      "Match List I with List II. List-I List-II\n\nA. I. de Broglie wavelength\nB. Diffraction and Interference II. Particle nature of light\nC. III. Wave nature of light\nD. Compton effect IV. Energy of photon",
-      [
-        "A-IV, B-I, C-II, D-III",
-        "A-IV, B-III, C-II, D-I",
-        "A-I, B-IV, C-III, D-II",
-        "A-IV, B-III, C-I, D-II"
-      ],
-      4,
-      "NEET 2026 · Properties of Matter",
-      ""
-    ],
-    [
       "A uniform metallic wire having resistance is bent to form a square loop (ABCD) (see figure). A resistance of is connected between points and and a battery of 2 V is connected across",
       [
         "2 A",
@@ -6645,18 +6237,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Consider three media and with refractive indices, and 1.5 respectively. The medium having a thickness of 5 cm is placed between extended media and as shown in the figure. An the apparent depth of is. For similar observation from medium, the apparent depth is. The value of, in cm, is:",
-      [
-        "3",
-        "0",
-        "1",
-        "2"
-      ],
-      3,
-      "RE-NEET 2026 · Properties of Matter",
-      ""
-    ],
-    [
       "is a part of an electrical circuit (see figure). The potential difference \" \", at the instant when current and is increasing at a rate of second is:",
       [
         "9 volt",
@@ -6705,18 +6285,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match List I with List II List I List II (Material) (Susceptibility ($$\\chi))\n\nA. Diamagnetic I.\nB. Ferromagnetic II.\nC. Paramagnetic III.\nD. Non-magnetic IV. (a small positive number)\n\nChoose the correct answer from the options given below.",
-      [
-        "A-II, B-III, C-IV, D-I",
-        "A-II, B-I, C-III, D-IV",
-        "A-III, B-II, C-I, D-IV",
-        "A-IV, B-III, C-II, D-I"
-      ],
-      1,
-      "NEET 2024 · Properties of Matter",
-      ""
-    ],
-    [
       "A thin flat circular disc of radius is placed gently over the surface of water. If surface tension of water is, then the excess force required to take it away from the surface is",
       [
         "19.8 mN",
@@ -6741,7 +6309,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Photovoltaic devices can convert optical radiation into electricity.\n**Statement II:** Zener diode is designed to operate under reverse bias in breakdown region.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements:\n\nStatement I: Photovoltaic devices can convert optical radiation into electricity.\nStatement II: Zener diode is designed to operate under reverse bias in breakdown region.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Both Statement I and Statement II are incorrect.",
         "Statement I is correct but Statement II is incorrect.",
@@ -6765,7 +6333,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "For Young's double slit experiment, two statements are given below:\n\n**Statement I:** If screen is moved away from the plane of slits, angular separation of the fringes\n**Statement II:** If the monochromatic source is replaced by another monochromatic source of larger wavelength, the angular separation of fringes decreases.\n\nIn the light of the above statements,\n\nchoose the correct answer from the options given below:",
+      "For Young's double slit experiment, two statements are given below:\n\nStatement I: If screen is moved away from the plane of slits, angular separation of the fringes\nStatement II: If the monochromatic source is replaced by another monochromatic source of larger wavelength, the angular separation of fringes decreases.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
       [
         "Both Statement I and Statement II are false",
         "Statement I is true but Statement II is false",
@@ -6885,7 +6453,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements\n\n**Statement I:** The law of radioactive decay states that the number of nuclei undergoing the decay\n**Statement II:** The half-life of a radionuclide is the sum of the life time of all nuclei, divided by the initial concentration of the nuclei at time t = 0.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      "Given below are two statements\n\nStatement I: The law of radioactive decay states that the number of nuclei undergoing the decay\nStatement II: The half-life of a radionuclide is the sum of the life time of all nuclei, divided by the initial concentration of the nuclei at time t = 0.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
       [
         "Statement I is incorrect but statement II is correct",
         "Both statement I and statement II are correct",
@@ -7221,18 +6789,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A parallel-plate capacitor of area A, plate separation d and capacitance C is filled with four dielectric materials having dielectric constants k1, k2, k3 and k4 as shown in the figure. If a single dielectric is given by",
-      [
-        "k = k1 + k2 + k3 + 3k4",
-        "k = (k1 + k2 + k3) + 2k4",
-        "=",
-        "="
-      ],
-      3,
-      "NEET 2016 Phase 2 · Properties of Matter",
-      ""
-    ],
-    [
       "An air bubble in a glass slab with refractive index 1.5 (near normal incidence) is 5 cm deep when viewed from one surface and 3 cm deep when viewed from the opposite face. The thickness (in cm)",
       [
         "8",
@@ -7541,18 +7097,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
         "3 1019"
       ],
       1,
-      "AIPMT 2012 Prelims · Properties of Matter",
-      ""
-    ],
-    [
-      "Transfer characteristics [output voltage (V0) vs input voltage (Vi)] for a base biased transistor in CE configuration is as shown in the figure. For using transistor as a switch, it is used",
-      [
-        "in region III",
-        "both in region (I) and (III)",
-        "in region II",
-        "in region I"
-      ],
-      2,
       "AIPMT 2012 Prelims · Properties of Matter",
       ""
     ],
@@ -8375,18 +7919,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "One mole of an ideal monatomic gas undergoes a cyclic process as shown in the figure. The total heat supplied to the gas is:",
-      [
-        "800 J",
-        "400 J",
-        "500 J",
-        "600 J"
-      ],
-      4,
-      "RE-NEET 2026 · Heat & Thermodynamics",
-      ""
-    ],
-    [
       "A container has two chambers of volumes litres and litres separated by a partition made of a thermal insulator. The chambers contain and moles of ideal gas at attains an equilibrium pressure of",
       [
         "1.4 atm",
@@ -8411,7 +7943,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements:\n\n**Statement I:** Atoms are electrically neutral as they contain equal number of positive and negative\n**Statement II:** Atoms of each element are stable and emit their characteristic spectrum.\n\nIn the light of the above statements,\n\nchoose the most appropriate answer from the options given below.",
+      "Given below are two statements:\n\nStatement I: Atoms are electrically neutral as they contain equal number of positive and negative\nStatement II: Atoms of each element are stable and emit their characteristic spectrum.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below.",
       [
         "Both Statement I and Statement II are correct",
         "Both Statement I and Statement II are incorrect",
@@ -8435,7 +7967,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: One is labelled as Assertion and the other is labelled as Reason. summer. Reason R: The layer of foam insulation prohibits heat transfer, as it contains air pockets. In the light of the above statements,\n\nchoose the correct answer from the options given below.",
+      "Given below are two statements: One is labelled as Assertion and the other is labelled as Reason. summer. Reason R: The layer of foam insulation prohibits heat transfer, as it contains air pockets. In the light of the above statements, choose the correct answer from the options given below.",
       [
         "A is true but R is false.",
         "A is false but R is true.",
@@ -8567,30 +8099,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The equivalent capacitance of the combination shown in the figure is:",
-      [
-        "3C/2",
-        "3C",
-        "2C",
-        "C/2"
-      ],
-      3,
-      "NEET 2021 · Heat & Thermodynamics",
-      ""
-    ],
-    [
-      "Match Column - I and Column - II and choose the correct match from the given choices. Column - I Column - II",
-      [
-        "Root mean square speed of gas molecules (P)",
-        "Pressure exerted by ideal gas (Q)",
-        "Average kinetic energy of a molecule (R)",
-        "Total internal energy of 1 mole of a diatomic gas (S)"
-      ],
-      4,
-      "NEET 2021 · Heat & Thermodynamics",
-      ""
-    ],
-    [
       "For which one of the following, Bohr model is not valid?",
       [
         "Singly ionised helium atom (He+)",
@@ -8624,42 +8132,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2020 Phase 2 · Heat & Thermodynamics",
-      ""
-    ],
-    [
-      "The - diagram for an ideal gas in a piston cylinder assembly undergoing a thermodynamic process is shown in the figure. The process is",
-      [
-        "isothermal",
-        "adiabatic",
-        "isochoric",
-        "isobaric"
-      ],
-      4,
-      "NEET 2020 Phase 2 · Heat & Thermodynamics",
-      ""
-    ],
-    [
-      "A light bulb and an inductor coil are connected to an ac source through a key as shown in the figure below. The key is closed and after sometime an iron rod is inserted into the interior of the inductor.",
-      [
-        "increases",
-        "decreases",
-        "remains unchanged",
-        "will fluctuate"
-      ],
-      2,
-      "NEET 2020 Phase 2 · Heat & Thermodynamics",
-      ""
-    ],
-    [
-      "Six similar bulbs are connected as shown in the figure with a DC source of emf E, and zero internal resistance. The ratio of power consumption by the bulbs when (i) all are glowing and (ii) in the situation when two from section A and one from section B are glowing, will be:",
-      [
-        "4: 9",
-        "9: 4",
-        "1: 2",
-        "2: 1"
-      ],
-      2,
-      "NEET 2019 · Heat & Thermodynamics",
       ""
     ],
     [
@@ -8735,18 +8207,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Thermodynamic processes are indicated in the following diagram. Match the following Column-1 Column-2 P. Process I\n\nA. Adiabatic Q. Process II\nB. Isobaric R. Process III\nC. Isochoric S. Process IV\nD. Isothermal",
-      [
-        "P C, Q A, R D, S B",
-        "P C, Q D, R B, S A",
-        "P D, Q B, R A, S C",
-        "P A, Q C, R D, S B"
-      ],
-      1,
-      "NEET 2017 · Heat & Thermodynamics",
-      ""
-    ],
-    [
       "A gas mixture consists of 2 moles of O2 and 4 moles of Ar at temperature T. Neglecting all vibrational modes, the total internal energy of the system is",
       [
         "15 RT",
@@ -8792,18 +8252,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2017 · Heat & Thermodynamics",
-      ""
-    ],
-    [
-      "Match the corresponding entries of column 1 with column 2. [Where m is the magnification produced by the mirror] Column 1 Column 2",
-      [
-        "m=-2 (p) Convex mirror",
-        "m=- (q) Concave mirror",
-        "m = +2 (r) Real image",
-        "m=+ (s) Virtual image"
-      ],
-      3,
-      "NEET 2016 Phase 1 · Heat & Thermodynamics",
       ""
     ],
     [
@@ -8924,18 +8372,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2015 · Heat & Thermodynamics",
-      ""
-    ],
-    [
-      "One mole of an ideal diatomic gas undergoes a transition from A to B along a path AB as shown in the figure. The change in internal energy of the gas during the transition is",
-      [
-        "20 J",
-        "12 kJ",
-        "20 kJ",
-        "20 kJ"
-      ],
-      4,
-      "AIPMT 2015 Cancelled Paper · Heat & Thermodynamics",
       ""
     ],
     [
@@ -9067,18 +8503,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
         "K1A1 = K2A2"
       ],
       1,
-      "NEET 2013 (Karnataka) · Heat & Thermodynamics",
-      ""
-    ],
-    [
-      "A system is taken from state a to state c by two paths adc and abc as shown in the figure. The internal energy at a is. Along the path adc the amount of heat absorbed dQ1 50 J and amount of work along the path abc is",
-      [
-        "10 J",
-        "12 J",
-        "36 J",
-        "6 J"
-      ],
-      4,
       "NEET 2013 (Karnataka) · Heat & Thermodynamics",
       ""
     ],
@@ -9509,18 +8933,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
         "r = 2r0, = 0",
         "r = r0, = 2 0",
         "r = 2r0, = 2 0"
-      ],
-      2,
-      "AIPMT 2005 · Heat & Thermodynamics",
-      ""
-    ],
-    [
-      "A network of four capacitors of capacity equal to C1 = C, C2 = 2C, C3 = 3C and C4 = 4C are connected to a battery as shown in the figure. The ratio of the charges on C2 and C4 is",
-      [
-        "4/7",
-        "3/22",
-        "7/4",
-        "22/3"
       ],
       2,
       "AIPMT 2005 · Heat & Thermodynamics",
@@ -10153,18 +9565,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The lens combination as shown in the figure, consists of two lenses, and, of the focal lengths +10 cm and -10 cm, respectively. The position of the image formed is:",
-      [
-        "60 cm to the right of the concave lens",
-        "20 cm to the left of the concave lens",
-        "60 cm to the left of the concave lens",
-        "30 cm to the right of the concave lens"
-      ],
-      3,
-      "RE-NEET 2026 · Oscillations",
-      ""
-    ],
-    [
       "If represents the motion of a particle executing simple harmonic motion, the amplitude and time period of motion, respectively, are",
       [
         "5 cm, 2 s",
@@ -10237,18 +9637,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "For very high frequencies, the effective impedance of the circuit (shown in the figure) will be:-",
-      [
-        "4",
-        "6",
-        "1",
-        "3"
-      ],
-      4,
-      "NEET 2023 Manipur · Oscillations",
-      ""
-    ],
-    [
       "When two monochromatic lights of frequency, v and are incident on a photoelectric metal, their stopping potential becomes and Vs respectively. The threshold frequency for this metal is",
       [
         "2v",
@@ -10258,18 +9646,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2022 Phase 1 · Oscillations",
-      ""
-    ],
-    [
-      "Match List-I with List-II List-I List-II (x-y graphs) (Situations) (a) (i) Total mechanical energy is conserved (b) (ii) Bob of a pendulum is oscillating under negligible air friction (c) (iii) Restoring force of a spring List-I List-II (x-y graphs) (Situations) (d) (iv) Bob of a pendulum is oscillating along with air friction\n\nChoose the correct answer from the options given below",
-      [
-        "(a) - (iii), (b) - (ii), (c) - (i), (d) - (iv)",
-        "(a) - (iv), (b) - (ii), (c) - (iii), (d) - (i)",
-        "(a) - (iv), (b) - (iii), (c) - (ii), (d) - (i)",
-        "(a) - (i), (b) - (iv), (c) - (iii), (d) - (ii)"
-      ],
-      3,
-      "NEET 2022 Phase 2 · Oscillations",
       ""
     ],
     [
@@ -10321,18 +9697,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The potential difference (VA VB) between the points A and B in the given figure is",
-      [
-        "3V",
-        "+3 V",
-        "+6 V",
-        "+9 V"
-      ],
-      4,
-      "NEET 2016 Phase 2 · Oscillations",
-      ""
-    ],
-    [
       "A 100 resistance and a capacitor of 100 reactance are connected in series across a 220 V source. When the capacitor is 50% charged, the peak value of the displacement current is",
       [
         "2.2 A",
@@ -10345,18 +9709,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the given figure, a diode D is connected to an external resistance R = 100 and an e.m.f. of 3.5 V. If the barrier potential developed across the diode is 0.5 V, the current in the circuit will be",
-      [
-        "20 mA",
-        "35 mA",
-        "30 mA",
-        "40 mA 29 questions These questions are on topics no longer in the current syllabus. They are kept for practice, after everything else."
-      ],
-      3,
-      "AIPMT 2015 · Oscillations",
-      ""
-    ],
-    [
       "When two displacements represented by y1 = a sin and y2 = b cos aresuperimposed the motion is",
       [
         "simple harmonic with amplitude",
@@ -10365,18 +9717,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
         "simple harmonic with amplitude"
       ],
       1,
-      "AIPMT 2015 Cancelled Paper · Oscillations",
-      ""
-    ],
-    [
-      "A, B and C are voltmeters of resistance R, 1.5 R and 3R respectively as shown in the figure. When some potential difference is applied between X and Y, the voltmeter readings are VA, VB and VC",
-      [
-        "VA = VB VC",
-        "VA VB VC",
-        "VA = VB = VC",
-        "VA VB = VC"
-      ],
-      3,
       "AIPMT 2015 Cancelled Paper · Oscillations",
       ""
     ],
@@ -10714,18 +10054,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 1996 · Oscillations",
-      ""
-    ],
-    [
-      "When the key is pressed at time, then which of the following statement about the current in the resistor of the given circuit is true?",
-      [
-        "oscillates between and",
-        "at, and with time it goes to",
-        "at all",
-        "at all"
-      ],
-      2,
-      "AIPMT 1995 · Oscillations",
       ""
     ],
     [
@@ -12169,7 +11497,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "phy-ch19": [
     [
-      "Match List - I with List - II List - I List - II (Electromagnetic waves) (Wavelength) (a) AM radio waves (i) m (b) Microwaves (ii) m (c) Infrared radiations (iii) m (d) X-rays (iv) m\n\nChoose the correct answer from the options given below",
+      "Match List - I with List - II List - I List - II (Electromagnetic waves) (Wavelength)\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) AM radio waves || (i) m\n(b) Microwaves || (ii) m\n(c) Infrared radiations || (iii) m\n(d) X-rays || (iv) m\n[[/TABLE]]\n\nChoose the correct answer from the options given below",
       [
         "(a) - (iv), (b) - (iii), (c) - (ii), (d) - (i)",
         "(a) - (iii), (b) - (ii), (c) - (i), (d) - (iv)",
