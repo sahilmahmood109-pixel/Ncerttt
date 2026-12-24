@@ -3,7 +3,7 @@ import { buildChapterPyqs, RawPyqTuple } from './pyqHelper';
 
 const RAW_PYQS: RawPyqTuple[] = [
   [
-    "$\\text{ Consider the following schematic plots of orbital wavefunction }(\\psi _{r})\\text{ against distance }(r)\\text{ from the nucleus. }$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp0g3b8/6ca147fd-9709-49ea-a13b-8bc354e4ee3d/5f30a840-6e1c-11f1-900e-4106e508ad92/file-jaoe38c1mqp0g3b9.png]]\n\nThe figure representing two radial nodes in the orbital is",
+    "$\\text{ Consider the following schematic plots of orbital wavefunction }(\\psi _{r})\\text{ against distance }(r)\\text{ from the nucleus. }$\n\nThe figure representing two radial nodes in the orbital is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q109_1.webp]]",
     [
       "D",
       "A",
@@ -12,7 +12,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "RE-NEET 2026 · Electronic Configuration And Nodes",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp0fnzl/515fabcf-5728-4d08-9bdf-83ad2f444b86/535a6a10-6e1c-11f1-900e-4106e508ad92/file-jaoe38c1mqp0fnzm.png]]\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp0fonw/80c597bb-774a-40bb-af5b-7c1d7cc7a2d1/53dfedc0-6e1c-11f1-900e-4106e508ad92/file-jaoe38c1mqp0fonx.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_090bf62a3b05.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b3144aa5e800.webp]]"
   ],
   [
     "Match List I with List II :\n\n[[TABLE]]\n[[TH]] || List I (Quantum Numbers) || || List II (Orbital)\n|| 'n' || 'l' || ||\nA. || 2 || 1 || I. || 3d\nB. || 4 || 0 || II. || 2p\nC. || 5 || 3 || III. || 4s\nD. || 3 || 2 || IV. || 5f\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
@@ -84,7 +84,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2024 (Re-Examination) · Hydrogen Spectrum",
-    "For Balmer series\n$\\mathrm{n}_{1}=2$\n$\\mathrm{n}_{2}=3$\n\n$\\bar{v}=\\frac{1}{\\lambda}=R_{H}[\\frac{1}{n_{1}^{2}}-\\frac{1}{n_{2}^{2}}]$\n$\\bar{v}=R_{H}[\\frac{1}{4}-\\frac{1}{9}]$\n$\\bar{v}=\\frac{5R_{H}}{36}\\ \\mathrm{cm}^{-1}$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly0rl39z/6c525ff4-b209-462e-bde9-d4de04fe12a6/d9da1580-3670-11ef-aab9-cf2b6cf676d8/file-jaoe38c1ly0rl3a0.png]]"
+    "For Balmer series\n$\\mathrm{n}_{1}=2$\n$\\mathrm{n}_{2}=3$\n\n$\\bar{v}=\\frac{1}{\\lambda}=R_{H}[\\frac{1}{n_{1}^{2}}-\\frac{1}{n_{2}^{2}}]$\n$\\bar{v}=R_{H}[\\frac{1}{4}-\\frac{1}{9}]$\n$\\bar{v}=\\frac{5R_{H}}{36}\\ \\mathrm{cm}^{-1}$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_179bde75ec98.webp]]"
   ],
   [
     "The energy of an electron in the ground state $(\\mathrm{n}=1)$ for $\\mathrm{He}^{+}$ ion is $-\\mathrm{x}\\ \\mathrm{J}$, then that for an electron in $(\\mathrm{n}=2)$ state for $\\mathrm{Be}^{3+}$ ion in $\\mathrm{J}$ is",
@@ -192,7 +192,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2022 Phase 1 · Quantum Numbers And Orbitals",
-    "$\\cdot$ In an atom, all the five 3d orbitals are equal in energy in free state i.e., degenerate.\n$\\cdot$ The shape of d[[SUB:x2 $-$ y2]] is different than shape of d[[SUB:z2]]\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1l67l2e88/3ca6ae8a-6767-4881-8f81-95f877c30a72/c9195080-0fda-11ed-9c4d-73052477100a/file-1l67l2e89.png]]\n\n$\\cdot$ The size of orbital depends on principal quantum number 'n' therefore all the five 3d orbitals are different in size when compared to the respective 4d orbitals.\n$\\cdot$ Shape of orbitals depends on azimuthal quantum number 'l' therefore shapes of 4d orbitals are similar to the respective 3d orbitals."
+    "$\\cdot$ In an atom, all the five 3d orbitals are equal in energy in free state i.e., degenerate.\n$\\cdot$ The shape of d[[SUB:x2 $-$ y2]] is different than shape of d[[SUB:z2]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_e5a64e1c4bb3.webp]]\n\n$\\cdot$ The size of orbital depends on principal quantum number 'n' therefore all the five 3d orbitals are different in size when compared to the respective 4d orbitals.\n$\\cdot$ Shape of orbitals depends on azimuthal quantum number 'l' therefore shapes of 4d orbitals are similar to the respective 3d orbitals."
   ],
   [
     "If radius of second Bohr orbit of the He[[SUP:+]] ion is 105.8 pm, what is the radius of third Bohr orbit of Li[[SUP:2+]] ion?",
@@ -228,7 +228,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2021 · Electronic Configuration And Nodes",
-    "$\\cdot$ Isoelectronic species have same number of electrons.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwp6kaj2/2241acf7-19e7-4b76-8b7e-638302eedea5/03c4e6e0-538e-11ec-b08d-fdda68d60bf0/file-1kwp6kaj3.png]]"
+    "$\\cdot$ Isoelectronic species have same number of electrons.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_39192b96a5f5.webp]]"
   ],
   [
     "The number of angular nodes and radial nodes in $3s$ orbital are",
@@ -291,16 +291,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Balmer series lies in visible region.\n\nPaschen series lies in infra red region.\n\nBrackett series lies in infra red region.\n\nLyman series lies in ultraviolet region."
   ],
   [
-    "Which one is a wrong statement?",
+    "Which one is a wrong statement?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q078_1.webp]]",
     [
       "Total orbital angular momentum of electron\nin s-orbital is equal to zero.",
       "An orbital is designated by three quantum\nnumbers while an electron in an atom is\ndesignated by four quantum numbers",
-      "The electronic configuration of N atom is\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9ze69iw/0624ab89-ef7e-4af5-b3db-e495e66f8eaa/a37a4380-91d2-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9ze69ix-320w.png]]",
+      "The electronic configuration of N atom is\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_6242ac333929.webp]]",
       "The value of m for dz[[SUP:2]] is zero."
     ],
     3,
     "NEET 2018 · Quantum Numbers And Orbitals",
-    "In degenerate orbitals all unpaired electrons show same spin. So the correct configuration of N atom is\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9zecsht/550e62ce-9798-452e-bf66-7e45d76e43cf/58fc7b10-91d3-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9zecshu-320w.png]]"
+    "In degenerate orbitals all unpaired electrons show same spin. So the correct configuration of N atom is\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_54a4e20c0c4c.webp]]"
   ],
   [
     "Which one is the wrong statement ?",

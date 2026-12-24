@@ -15,11 +15,11 @@ const RAW_PYQS: RawPyqTuple[] = [
     "On the basis of polarity the correct order is\n$\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{OC}_{2}\\ \\mathrm{H}_{5}\\ <\\mathrm{CH}_{3}\\ \\mathrm{COCH}_{3}\\ <\\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}\\ <\\mathrm{CH}_{3}\\ \\mathrm{COOH}$\nSo correct order is\n$A<C<B<D$"
   ],
   [
-    "The pair of molecules that are metamers among the following is :",
+    "The pair of molecules that are metamers among the following is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q097_1.webp]]",
     [
       "$\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}$ and $\\mathrm{CH}_{3}-\\mathrm{CH}\\ (\\mathrm{OH}\\ )-\\mathrm{CH}_{3}$",
       "$\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{3}$ and $(\\mathrm{CH}_{3}\\ )_{2}\\mathrm{CHCH}_{2}\\ \\mathrm{CH}_{3}$",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosftxd9/dc8ff606-2c8d-4323-a255-4e63bc087c7e/740dedd0-4866-11f1-9a9b-01b18b992690/file-jaoe38c1mosftxda.png]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_695b6281841a.webp]]",
       "$\\mathrm{CH}_{3}\\mathrm{OCH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{3}\\ \\text{ and }\\ \\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{OCH}_{2}\\ \\mathrm{CH}_{3}$"
     ],
     4,
@@ -27,7 +27,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Metamerism arises due to different alkyl chains on either side of the functional group in the molecule pair of molecules $\\mathrm{CH}_{3}\\mathrm{OCH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{3}$ and $\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{OCH}_{2}\\ \\mathrm{CH}_{3}$ are metamers of each other."
   ],
   [
-    "$\\text{ Match List I with List II: }$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg1ekw/db700158-ceb8-430b-b015-a87e8e0536de/4403b100-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg1ekx.png]]\nChoose the correct answer from the options given below :",
+    "$\\text{ Match List I with List II: }$\n\nChoose the correct answer from the options given below :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q110_1.webp]]",
     [
       "A-II, B-III, C-I, D-IV",
       "A-II, B-III, C-IV, D-I",
@@ -36,7 +36,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2026 · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg15ng/23301d86-08c9-46c4-81ae-9f0de0296b7a/3d1df1c0-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg15nh.png]]\n\n$\\text{ }B.\\mathrm{CH}_{3}\\mathrm{COOH}\\ \\overset{\\text{ (i) }\\mathrm{CH}_{3}\\ \\mathrm{OH}\\ ,\\mathrm{H}^{+}}{\\underset{\\text{ (ii) }\\mathrm{H}_{2}\\ \\text{, catalyst }}{\\rightarrow \\leftarrow }}\\ \\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}$\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg1681/2ce3c63f-a9cc-4e45-bee9-a7d6fc22882a/3d8f0310-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg1682.png]]\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg16hj/6944e419-7e6b-4178-af91-d081e264de62/3dc33270-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg16hk.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a05ff6f475e8.webp]]\n\n$\\text{ }B.\\mathrm{CH}_{3}\\mathrm{COOH}\\ \\overset{\\text{ (i) }\\mathrm{CH}_{3}\\ \\mathrm{OH}\\ ,\\mathrm{H}^{+}}{\\underset{\\text{ (ii) }\\mathrm{H}_{2}\\ \\text{, catalyst }}{\\rightarrow \\leftarrow }}\\ \\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}$\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_93485e6423e5.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_0d41c85f71bb.webp]]"
   ],
   [
     "The functional group that can be identified through phthalein dye test is :",
@@ -51,7 +51,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Phthalein Dye test: Phenol on heating with phthalic anhydride in presence of concentrated sulphuric acid forms a colourless condensation compound called phenolphthalein. On further reaction with NaOH it gives pink colour.\nSo phenolic group is correct answer."
   ],
   [
-    "Identify D in the following sequence of reactions:\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly0saejv/d3c97a02-bda4-4f36-b6dc-447d265e0b52/99ca0fb0-3673-11ef-bd34-d351820baf6f/file-jaoe38c1ly0saejw.png]]",
+    "Identify D in the following sequence of reactions:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q136_1.webp]]",
     [
       "n-propyl alcohol",
       "isopropyl alcohol",
@@ -60,15 +60,15 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2024 (Re-Examination) · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly0sb99f/0778c250-a7c8-430e-ad77-fb9fbb127fba/b1830f30-3673-11ef-bd34-d351820baf6f/file-jaoe38c1ly0sb99g.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_289376c266fb.webp]]"
   ],
   [
-    "Which one of the following alcohols reacts instantaneously with Lucas reagent?",
+    "Which one of the following alcohols reacts instantaneously with Lucas reagent?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q107_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q107_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q107_3.webp]]",
     [
       "$\\mathrm{CH}_{3}-\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ \\mathrm{OH}$",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvw1yzsv/fbb0226d-2f4f-45b8-809e-5c9eb9f26169/1dc7dde0-0c41-11ef-b4c0-ef0d845e519a/file-1lvw1yzsw.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvw1zddc/efdd748a-6d6b-4e27-a807-dd19349538de/28434700-0c41-11ef-b4c0-ef0d845e519a/file-1lvw1zddd.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvw1znyk/c82dfe50-8040-47f3-bc57-8b42e747d439/307164c0-0c41-11ef-b4c0-ef0d845e519a/file-1lvw1znyl.png]]"
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_f7a4bef1384f.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_474a65f71d87.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a49efeb84c4c.webp]]"
     ],
     4,
     "NEET 2024 · Properties Preparation And Uses Of Alcohols",
@@ -87,52 +87,52 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Let's analyze the given reactions and determine the products $\\mathrm{A}$ and $\\mathrm{B}$.\nReaction with PCl[[SUB:3]]:\nWhen an alcohol ($\\mathrm{ROH}$) reacts with phosphorus trichloride ($\\mathrm{PCl}_{3}$), the hydroxyl group ($\\mathrm{OH}$) of the alcohol is replaced by a chloro group ($\\mathrm{Cl}$), resulting in the formation of an alkyl chloride ($\\mathrm{RCl}$). Additionally, the reaction produces phosphorous acid as a byproduct. This can be represented as:\n\n$3\\mathrm{ROH}\\ +\\mathrm{PCl}_{3}\\ \\rightarrow \\ 3\\mathrm{RCl}\\ +\\mathrm{H}_{3}\\ \\mathrm{PO}_{3}$\n\nHere, $\\mathrm{A}$ is $\\mathrm{H}_{3}\\mathrm{PO}_{3}$ (phosphorous acid).\nReaction with PCl[[SUB:5]]:\nWhen an alcohol reacts with phosphorus pentachloride ($\\mathrm{PCl}_{5}$), it also replaces the hydroxyl group with a chloro group. The reaction differs slightly in the byproducts; phosphorus oxychloride ($\\mathrm{POCl}_{3}$) and hydrogen chloride ($\\mathrm{HCl}$) are produced:\n\n$\\mathrm{ROH}+\\mathrm{PCl}_{5}\\ \\rightarrow \\ \\mathrm{RCl}\\ +\\mathrm{HCl}\\ +\\mathrm{POCl}_{3}$\n\nHere, $\\mathrm{B}$ is $\\mathrm{POCl}_{3}$ (phosphorus oxychloride).\nThus, in the reactions provided:\n\n• $\\mathrm{A}=\\mathrm{H}_{3}\\ \\mathrm{PO}_{3}$\n\n• $\\mathrm{B}=\\mathrm{POCl}_{3}$\n\nMatching these findings against the provided options, we see that Option D correctly identifies $\\mathrm{A}$ as $\\mathrm{H}_{3}\\mathrm{PO}_{3}$ and $\\mathrm{B}$ as $\\mathrm{POCl}_{3}$:\nOption D: $\\mathrm{H}_{3}\\mathrm{PO}_{3}$ and $\\mathrm{POCl}_{3}$\nThis is the correct answer."
   ],
   [
-    "Major products A and B formed in the following reaction sequence, are\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lvxapu83/ed4839f6-6a88-47a0-92f0-1c75378283c0/1a01e1b0-0cf0-11ef-8fd9-4fe7827a9d5a/file-1lvxapu8c.png]]",
+    "Major products A and B formed in the following reaction sequence, are\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q143_1.webp]]",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvxaqcog/006f6b29-69b4-4591-a818-41e322944158/28421b00-0cf0-11ef-8fd9-4fe7827a9d5a/file-1lvxaqcoh.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvxaqs3q/f29ffb93-2a60-45e6-b88e-b7344704e497/342c5660-0cf0-11ef-8fd9-4fe7827a9d5a/file-1lvxaqs3r.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvxarauy/29ea17e9-69b1-4be3-89e1-1e091f6e71ea/42a971a0-0cf0-11ef-8fd9-4fe7827a9d5a/file-1lvxarauz.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvxaua11/a425cdd3-9cc5-4c97-9c77-9b73c2d007d8/95728750-0cf0-11ef-8fd9-4fe7827a9d5a/file-1lvxaua12.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q143_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q143_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q143_4.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q143_5.webp]]"
     ],
     1,
     "NEET 2024 · Properties Preparation And Uses Of Phenols",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1lvxav1yg/f764928d-8f10-4d50-b22e-448d1eb47849/ab057280-0cf0-11ef-8fd9-4fe7827a9d5a/file-1lvxav1yh.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_1a5b69af583e.webp]]"
   ],
   [
-    "Consider the following reaction and identify the product (P).\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lho6x7qo/44baefb6-9795-4815-9209-20be8783ea16/2d710700-f2c3-11ed-809d-67228f56bb79/file-1lho6x7qp.png]]",
+    "Consider the following reaction and identify the product (P).",
     [
-      "$\\mathrm{CH}_{3}\\mathrm{CH}\\ =\\mathrm{CH}\\ -\\mathrm{CH}_{3}$",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lho6xzlv/0fd9a5cc-84c7-4889-a7fd-5a1eeeb0527c/42f7bd30-f2c3-11ed-809d-67228f56bb79/file-1lho6xzlw.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lho6yo5b/0b938985-170b-460a-8304-bdc82a18ca1c/55eccc00-f2c3-11ed-809d-67228f56bb79/file-1lho6yo5c.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lho6z89l/24c2aee7-646d-4cc9-9d97-94424ec097ad/65773890-f2c3-11ed-809d-67228f56bb79/file-1lho6z89m.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q094_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q094_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q094_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q094_4.webp]]"
     ],
     4,
     "NEET 2023 · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1lho7034x/8d6181f9-9345-4c4c-b809-7d460cefd1bc/7d4ff510-f2c3-11ed-809d-67228f56bb79/file-1lho7034y.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_82fcc54ef385.webp]]"
   ],
   [
-    "Consider the following reaction\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lhu5x2h3/5626a7a0-052a-48d3-9fef-6c69c73f601f/f4240d70-f60b-11ed-9fa4-ad2c1361782f/file-1lhu5x2h4.png]]\n\nIdentify products A and B :-",
+    "Consider the following reaction\n\nIdentify products A and B :-\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q109_1.webp]]",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lhu5xgds/ad7e9d31-b64a-4fa8-a349-2ab33d3b4aaf/fee27300-f60b-11ed-9fa4-ad2c1361782f/file-1lhu5xgdt.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lhu5xqt2/8a6fe1c9-7570-42e6-9055-eb46c67914e3/06f01070-f60c-11ed-9fa4-ad2c1361782f/file-1lhu5xqt3.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lhu5y1w4/91e3cd68-a8ed-4de5-8044-e5dda63f97ff/0f7ffd40-f60c-11ed-9fa4-ad2c1361782f/file-1lhu5y1w5.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lhu5ycb9/30c03cf9-dfe5-4804-b21e-b32c1f3126bf/178cb050-f60c-11ed-9fa4-ad2c1361782f/file-1lhu5ycba.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q109_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q109_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q109_4.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q109_5.webp]]"
     ],
     2,
     "NEET 2023 · Properties Preparation And Uses Of Ethers",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1lhu5yowg/d2ae0161-2873-482f-9ed3-96f77de940b9/21462900-f60c-11ed-9fa4-ad2c1361782f/file-1lhu5yowh.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c5ee1adc9e8a.webp]]"
   ],
   [
     "Which amongst the following will be most readily dehydrated under acidic conditions?",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lhu63nwh/93f7d3f5-a650-4289-95c7-5a9a7e9b1292/ab8c4310-f60c-11ed-9fa4-ad2c1361782f/file-1lhu63nwi.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lhu63y2v/bfe7fa39-f557-4e6e-b53f-00ee71e293de/b368e570-f60c-11ed-9fa4-ad2c1361782f/file-1lhu63y2w.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lhu64bov/f243c8f9-0b4f-461b-81e3-89f52a6a73b8/bdec8bf0-f60c-11ed-9fa4-ad2c1361782f/file-1lhu64bow.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lhu64mjt/21056862-2ac7-4598-a7d7-808ef591d56a/c65038a0-f60c-11ed-9fa4-ad2c1361782f/file-1lhu64mju.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q110_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q110_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q110_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q110_4.webp]]"
     ],
     1,
     "NEET 2023 · Properties Preparation And Uses Of Alcohols",
-    "Due to presence of conjugation in product.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lhu63dxv/559eafc9-8a69-42af-8bde-0319bb52604b/a3da5a30-f60c-11ed-9fa4-ad2c1361782f/file-1lhu63dxw.png]]"
+    "Due to presence of conjugation in product.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_91c754383ea1.webp]]"
   ],
   [
     "Match the reagents (List-I) with the product (List-II) obtained from phenol.\n\n[[TABLE]]\n[[TH]] || List-I || || List-II\n(a) || (i) NaOH (ii) CO${}_{2}$ (iii) H${}^{+}$ || (i) || Benzoquinone\n(b) || (i) Aqueous NaOH + CHCl${}_{3}$ (ii) H${}^{+}$ || (ii) || Benzene\n(c) || Zn dust, $\\Delta$ || (iii) || Salicyl aldehyde\n(d) || Na${}_{2}$Cr${}_{2}$O${}_{7}$, H${}_{2}$SO${}_{4}$ || (iv) || Salicylic acid\n[[/TABLE]]\n\nChoose the correct answer from the options given below :",
@@ -144,19 +144,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2022 Phase 2 · Properties Preparation And Uses Of Phenols",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1ldl4cy52/ea79beb6-194f-488b-b702-5ee6eddc4a19/f01ed760-a1e1-11ed-86df-09b64f1bed76/file-1ldl4cy53.png]]\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1ldl4dgh0/368e26ef-e0d9-4a51-96d1-2d38075ce1c7/fe482d50-a1e1-11ed-86df-09b64f1bed76/file-1ldl4dgh1.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_e8371142b910.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d24e6940f190.webp]]"
   ],
   [
-    "Which one of the following reaction sequence is incorrect method to prepare phenol?",
+    "Which one of the following reaction sequence is incorrect method to prepare phenol?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q118_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q118_2.webp]]",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1ldl535fx/2248d76a-58c3-4c68-b13a-33dd8695a656/c8cc96e0-a1e4-11ed-86df-09b64f1bed76/file-1ldl535fy.png]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ed162e2ef551.webp]]",
       "Aniline, NaNO[[SUB:2]] + HCl, H[[SUB:2]]O, heating",
       "Cumene, O[[SUB:2]], H[[SUB:3]]O[[SUP:+]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1ldl52b9r/39630194-ff21-4567-bee2-1175c1dd87c7/b17df1f0-a1e4-11ed-86df-09b64f1bed76/file-1ldl52b9s.png]]"
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_0e1b590235dc.webp]]"
     ],
     4,
     "NEET 2022 Phase 2 · Properties Preparation And Uses Of Phenols",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1ldl54b8w/e5e41963-4b6e-4137-b1f6-09228b2277b5/e9177f00-a1e4-11ed-86df-09b64f1bed76/file-1ldl54b8x.png]]\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1ldl55122/7c2a46bb-73f8-4d54-a6c7-6b84b8e27851/fd078fa0-a1e4-11ed-86df-09b64f1bed76/file-1ldl55123.png]]\n\nAt STP condition substitution at sp[[SUP:2]] carbon atom is not feasible."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4eadb33b7c6f.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_0f63b1913175.webp]]\n\nAt STP condition substitution at sp[[SUP:2]] carbon atom is not feasible."
   ],
   [
     "Given below are two statements:\nStatement I: The acidic strength of monosubstituted nitrophenol is higher than phenol because of electron withdrawing nitro group.\nStatement II : o-nitrophenol, m-nitrophenol and p-nitrophenol will have same acidic strength as they have one nitro group attached to the phenolic ring.\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
@@ -168,7 +168,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2022 Phase 1 · Properties Preparation And Uses Of Phenols",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1l67lb0om/d1073fc5-bba9-4412-a443-de5ca638f5c1/b8eb0d60-0fdb-11ed-9c4d-73052477100a/file-1l67lb0on.png]]\n\n$\\bullet$ Nitro group has electron withdrawing tendency. It can withdraw electrons both by $-$I effect and $-$R effect. Thus the acidic strength of monosubstituted nitrophenol is higher than phenol.\n$\\bullet$ Nitro group present at o- and p-positions will have strong $-$R effect while nitro group present at m-position will influence only $-$I effect hence acidity or o/p isomer will be more meta isomer."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_9cfbae4bbdfb.webp]]\n\n$\\bullet$ Nitro group has electron withdrawing tendency. It can withdraw electrons both by $-$I effect and $-$R effect. Thus the acidic strength of monosubstituted nitrophenol is higher than phenol.\n$\\bullet$ Nitro group present at o- and p-positions will have strong $-$R effect while nitro group present at m-position will influence only $-$I effect hence acidity or o/p isomer will be more meta isomer."
   ],
   [
     "Given below are two statements:\nStatement I : In Lucas test, primary, secondary and tertiary alcohols are distinguished on the basis of their reactivity with conc. HCl + ZnCl[[SUB:2]], known as Lucas Reagent.\nStatement II : Primary alcohols are most reactive and immediately produce turbidity at room temperature on reaction with Lucas Reagent.\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
@@ -185,10 +185,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following substituted phenols is the strongest acid ?",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvil8238/d02e6b50-7227-4198-8707-9fc7ed00f391/37d56540-cd91-11f1-8742-bb11dc653829/file-6y3zli1mvil8239.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvil89hr/8f973260-d65a-45fc-abbd-deba89fcb699/3d8d79f0-cd91-11f1-8742-bb11dc653829/file-6y3zli1mvil89hs.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvil8hxe/50980727-793f-4bb4-9b28-36060833677a/44116a20-cd91-11f1-9134-b3e96126f840/file-6y3zli1mvil8hxf.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvil8oen/e4795571-c7cd-4eed-b5dc-83dc42c5ad27/4912b1f0-cd91-11f1-9134-b3e96126f840/file-6y3zli1mvil8oeo.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q091_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q091_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q091_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q091_4.webp]]"
     ],
     2,
     "NEET 2020 Phase 2 · Properties Preparation And Uses Of Phenols",
@@ -209,14 +209,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Anisole on cleavage with HI gives :",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1kixcbunz/3220c737-b3e1-4da6-9f65-becd0b2c171e/cdb518f0-42df-11eb-a18d-7b008893a728/file-1kixcbuo0-320w.jpeg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1kixcdm0s/c6ccec24-80a6-4296-a0f5-b546cfec041e/fea5efc0-42df-11eb-a18d-7b008893a728/file-1kixcdm0t-320w.jpeg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1kixcfd82/9aa816fa-d01b-496e-9041-45e842ca50a3/2f786920-42e0-11eb-a18d-7b008893a728/file-1kixcfd83-320w.jpeg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1kixch4cx/f6d8741c-8e17-4e59-82d2-abb2461112ef/603d9c10-42e0-11eb-a18d-7b008893a728/file-1kixch4cy-500w.jpeg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q113_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q113_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q113_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q113_4.webp]]"
     ],
     4,
     "NEET 2020 Phase 1 · Properties Preparation And Uses Of Ethers",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1kixckej4/8f447aa3-980d-4e36-8615-8c9e7ef4dafe/bb86c010-42e0-11eb-a18d-7b008893a728/file-1kixckej5-1040w.jpeg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_aacbed3fb1a6.webp]]"
   ],
   [
     "When vapours of a secondary alcohol is passed over heated copper at 573 K, the product formed is",
@@ -243,16 +243,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The ether carries a tertiary alkyl group, so cleavage by HI follows $\\mathrm{S}_{\\mathrm{N}}1$: after protonation the stable tert-butyl carbocation leaves and takes up $\\bar{\\mathrm{I}}$.\n$\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ -\\mathrm{O}-\\mathrm{C}(\\mathrm{CH}_{3}\\ )_{3}+\\mathrm{HI}\\ \\rightarrow \\ \\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}\\ +(\\mathrm{CH}_{3}\\ )_{3}\\mathrm{C}-\\mathrm{I}$\nWith excess HI the alcohol is converted further: $\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}\\ +\\mathrm{HI}\\ \\rightarrow \\ \\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{I}+\\mathrm{H}_{2}\\ \\mathrm{O}$.\nSo C is $\\mathrm{H}_{3}\\mathrm{C}-\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{I}$ and D is $\\mathrm{I}-\\mathrm{C}(\\mathrm{CH}_{3}\\ )_{3}$."
   ],
   [
-    "The structure of intermediate A in the following reaction, is :\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9oz5osq/d2836780-9bfa-4535-bead-152fc96d434b/140902a0-8c18-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9oz5osr-500w.jpg]]",
+    "The structure of intermediate A in the following reaction, is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q106_1.webp]]",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9ozt8u8/025c5d0b-71b2-46d6-8bfa-2212491ff2a3/a3209000-8c1a-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9ozt8u9-339w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9oztupf/de7b3de1-31e4-4394-962c-f08d29df54f7/b404c030-8c1a-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9oztupg-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9ozuj4p/db7452c9-77ed-49de-9c4c-5ff60d866f41/c6e2c490-8c1a-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9ozuj4q-412w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9ozv48t/77794deb-1653-4790-bb2e-2d0854716d21/d73255e0-8c1a-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9ozv48u-320w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q106_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q106_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q106_4.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q106_5.webp]]"
     ],
     2,
     "NEET 2019 · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9ozxqeh/4593ffa2-4fc9-477b-9061-abaa9f00a926/1fee54a0-8c1b-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9ozxqei-470w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_2963bb0560fe.webp]]"
   ],
   [
     "The compound A on treatment with Na gives\nB, and with PCl[[SUB:5]]\ngives C. B and C react together\nto give diethyl ether. A, B and C are in the order",
@@ -264,10 +264,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2018 · Properties Preparation And Uses Of Ethers",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka17773q/d98f5f19-28ab-499d-9771-4a5d2498351e/eecfa560-92d0-11ea-aedc-f1c8d8e0194b/file-1qpqahkka17773r-320w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c2b395e20676.webp]]"
   ],
   [
-    "In the reaction,\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka17jdj5/9fb8c45d-f0d2-4e8b-a2c1-52f347e40e9a/417c8b10-92d2-11ea-aedc-f1c8d8e0194b/file-1qpqahkka17jdj6-500w.png]]\n\nthe electrophile involved is",
+    "In the reaction,\n\nthe electrophile involved is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q105_1.webp]]",
     [
       "dichloromethyl cation ($C^{+}$HCl[[SUB:2]])",
       "formyl cation ($C^{+}$HO)",
@@ -276,31 +276,31 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2018 · Properties Preparation And Uses Of Phenols",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka17vg7v/9bd04cdb-cb40-41d0-a240-3a7e662783e7/91458ab0-92d3-11ea-aedc-f1c8d8e0194b/file-1qpqahkka17vg7w-320w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_584fe7d94a64.webp]]"
   ],
   [
     "Compound A, C[[SUB:8]]H[[SUB:10]]O, is found to react with\nNaOI (produced by reacting Y with NaOH) and\nyields a yellow precipitate with characteristic\nsmell. A and Y are respectively",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka17zfz5/2f64263b-db15-44eb-8f49-c25a30ce3e19/00523110-92d4-11ea-aedc-f1c8d8e0194b/file-1qpqahkka17zfz6-320w.png]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka180827/2c8a18b0-3f13-4c44-82e6-5cc4b3addb3d/160415f0-92d4-11ea-aedc-f1c8d8e0194b/file-1qpqahkka180828-320w.png]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka1821kt/5a2ec8d0-9fd8-4647-9b54-a1e60819f3ba/48a052d0-92d4-11ea-aedc-f1c8d8e0194b/file-1qpqahkka1821ku-320w.png]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka183hch/7a0713a5-4113-4f9e-bc82-014d2b48c64d/709dc010-92d4-11ea-aedc-f1c8d8e0194b/file-1qpqahkka183hci-320w.png]]"
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_e6a75d114ffa.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a94939ca527d.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d7a6f81423b8.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8e6a1d0b60f5.webp]]"
     ],
     3,
     "NEET 2018 · Properties Preparation And Uses Of Phenols",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka187gtl/5bf55d3e-9df4-46f5-804a-8df438e17cc3/df728d90-92d4-11ea-aedc-f1c8d8e0194b/file-1qpqahkka187gtm-500w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5445291cecb7.webp]]"
   ],
   [
-    "Identify the major products P, Q and R in the\nfollowing sequence of reactions :\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvy9vrwn/6a86937f-f17f-48d9-8fc6-80f1b8827066/683a5170-d631-11f1-ac00-bf8977ce7098/file-6y3zli1mvy9vrwo.png]]",
+    "Identify the major products P, Q and R in the\nfollowing sequence of reactions :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q107_1.webp]]",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka18jpj5/5620d974-d95b-45be-a06d-45e24a369004/33e2a710-92d6-11ea-aedc-f1c8d8e0194b/file-1qpqahkka18jpj6-320w.png]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka18o25h/75de9cf4-4e3d-49c8-beb8-3cfb1729bed9/acdef150-92d6-11ea-aedc-f1c8d8e0194b/file-1qpqahkka18o25i-468w.png]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka18qfct/6eb1041e-3277-47fc-b1d5-d333fd56e120/eeb04ed0-92d6-11ea-aedc-f1c8d8e0194b/file-1qpqahkka18qfcu-320w.png]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka18svie/06e4bd26-0e46-485d-b579-433fffdd0b0d/32c95260-92d7-11ea-aedc-f1c8d8e0194b/file-1qpqahkka18svif-320w.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q107_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q107_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q107_4.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q107_5.webp]]"
     ],
     4,
     "NEET 2018 · Properties Preparation And Uses Of Phenols",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka18vynl/35895513-530e-4918-9e23-9f5cc24c13f3/88a48a10-92d7-11ea-aedc-f1c8d8e0194b/file-1qpqahkka18vynm-445w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_81d58e609310.webp]]"
   ],
   [
     "The heating of phenyl methyl ether with HI produces",
@@ -312,22 +312,22 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2017 · Properties Preparation And Uses Of Ethers",
-    "In case of phenyl methyl ether, methyl\nphenyl oxonium ion\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4fdfqsa/b79d70a4-a2cc-41f4-bc47-182aa18f0e16/0014dba0-23d3-11ea-9e2f-733b46d80788/file-7khtfk4fdfqsb-274w.jpg]]\n\nis formed\nby protonation of ether. The O—CH[[SUB:3]]\nbond is weaker\nthan O—C[[SUB:6]]H[[SUB:5]]\nbond as O—C[[SUB:6]]H[[SUB:5]]\nhas partial double\nbond character. Therefore, the attack by I–\nion breaks\nO—CH[[SUB:3]]\nbond to form CH[[SUB:3]]I.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4fe4t0s/2133984b-5438-494e-8cd8-e6dbd6afaf4e/b90992c0-23d5-11ea-9e2f-733b46d80788/file-7khtfk4fe4t0t-320w.jpg]]"
+    "In case of phenyl methyl ether, methyl\nphenyl oxonium ion\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_1136c04e2cf7.webp]]\n\nis formed\nby protonation of ether. The O—CH[[SUB:3]]\nbond is weaker\nthan O—C[[SUB:6]]H[[SUB:5]]\nbond as O—C[[SUB:6]]H[[SUB:5]]\nhas partial double\nbond character. Therefore, the attack by I–\nion breaks\nO—CH[[SUB:3]]\nbond to form CH[[SUB:3]]I.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_074d6996bac1.webp]]"
   ],
   [
     "Which one is the most acidic compound?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4ffbzlb/bd47340a-41cb-4b8b-88d1-42cc28c4b56f/69e7e7f0-23da-11ea-9e2f-733b46d80788/file-7khtfk4ffbzlc-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4ffka2r/d3800695-733a-4890-b003-e7b90f171ef8/507a6530-23db-11ea-9e2f-733b46d80788/file-7khtfk4ffka2s-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4ffrisd/06ae2f53-ea58-45c1-9fa0-79d66ec68426/19df18d0-23dc-11ea-9e2f-733b46d80788/file-7khtfk4ffrise-487w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4ffuzep/c5f7fe25-0afd-41cc-ba00-b4efc8f0bc32/7a236a20-23dc-11ea-9e2f-733b46d80788/file-7khtfk4ffuzeq-320w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q097_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q097_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q097_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q097_4.webp]]"
     ],
     3,
     "NEET 2017 · Properties Preparation And Uses Of Phenols",
     "Electron withdrawing group at o and\np-position w.r.t. OH group of phenol, increase the\nacidic strength.\n\nPicric acid (2, 4, 6-trinitrophenol) is extremely more\nacidic among the given compounds due to the\npresence of three strong electron withdrawing\ngroups ( NO[[SUB:2]] group) at ortho and para-positions."
   ],
   [
-    "The reaction\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8jyw91m/51c1d25c-7e23-4920-a7de-8f97047fd87b/eaf542a0-758a-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8jyw91n-860w.jpg]]\n\ncan be classified as",
+    "The reaction\n\ncan be classified as\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-1_q095_1.webp]]",
     [
       "dehydration reaction",
       "Williamson alcohol synthesis reaction",
@@ -348,10 +348,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2015 · Properties Preparation And Uses Of Phenols",
-    "This is Reimer–Tiemann reaction.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4fg2pwr/0a536379-c5e1-4935-9c28-74de086c6866/514607b0-23dd-11ea-9e2f-733b46d80788/file-7khtfk4fg2pws-320w.jpg]]"
+    "This is Reimer–Tiemann reaction.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_1de6500d4a08.webp]]"
   ],
   [
-    "Which of the following reaction(s) can be used for the preparation of alkyl halides?\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8jwj9xx/4e5cab0b-e4c4-483b-9883-f9326d115388/afdfc450-7581-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8jwj9xy-500w.jpg]]",
+    "Which of the following reaction(s) can be used for the preparation of alkyl halides?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q091_1.webp]]",
     [
       "(I) and (II) only",
       "(IV) only",
@@ -363,7 +363,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Lucas reagent [HCl + ZnCl[[SUB:2]]] can be used for\n\n1[[SUP:o]] / 2[[SUP:o]] / 3[[SUP:o]]-alcohol but if ZnCl[[SUB:2]] is absent then\nonly 3[[SUP:o]] alcohol can be used because it is most\nreactive due to 3[[SUP:o]] carbocation."
   ],
   [
-    "The reaction,\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8jyqr76/a0904e96-675e-425e-8139-843e0d337761/52208120-758a-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8jyqr77-860w.jpg]]\n\nis called",
+    "The reaction,\n\nis called\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q099_1.webp]]",
     [
       "Etard reaction",
       "Gattermann-Koch reaction",
@@ -384,7 +384,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2014 · Properties Preparation And Uses Of Ethers",
-    "Phenols react with alkyl halides in alkaline\nmedium to form ethers. Therefore,\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4fgczvu/8adc4dff-5f5f-4659-8347-ebad984eb57a/6f11f0a0-23de-11ea-9e2f-733b46d80788/file-7khtfk4fgczvv-500w.jpg]]"
+    "Phenols react with alkyl halides in alkaline\nmedium to form ethers. Therefore,\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_94ce914bb916.webp]]"
   ],
   [
     "Which of the following will not be soluble in sodium hydrogen carbonate?",
@@ -396,7 +396,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2014 · Properties Preparation And Uses Of Phenols",
-    "Acid reacts with sodium hydrogen carbonate\nas follows :\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4fgkv48/8672efb6-cf5e-496a-9786-bcf0a97f8a95/49dc6080-23df-11ea-9e2f-733b46d80788/file-7khtfk4fgkv49-500w.jpg]]\n\nAmong all the given options ortho-nitrophenol is\nweaker acid than HCO[[SUB:3]] hence, it does not react\nwith NaHCO[[SUB:3]]."
+    "Acid reacts with sodium hydrogen carbonate\nas follows :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_c79c13022265.webp]]\n\nAmong all the given options ortho-nitrophenol is\nweaker acid than HCO[[SUB:3]] hence, it does not react\nwith NaHCO[[SUB:3]]."
   ],
   [
     "Number of isomeric alcohols of molecular formula C[[SUB:6]]H[[SUB:14]]O which give positive iodoform test is",
@@ -408,15 +408,15 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2013 (Karnataka) · Properties Preparation And Uses Of Alcohols",
-    "The iodoform test is positive for alcohols\n\nwith formula R — CHOH — CH[[SUB:3]]\n.\n\nAmong C[[SUB:6]]H[[SUB:14]]O\nisomers, the ones with positive iodoform test are:\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4fgsihw/225f4766-137d-4d8f-b4e0-ca9daaf63baf/1e95c640-23e0-11ea-9e2f-733b46d80788/file-7khtfk4fgsihx-500w.jpg]]"
+    "The iodoform test is positive for alcohols\n\nwith formula R — CHOH — CH[[SUB:3]]\n.\n\nAmong C[[SUB:6]]H[[SUB:14]]O\nisomers, the ones with positive iodoform test are:\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_a413b1b39580.webp]]"
   ],
   [
     "Phenol is distilled with Zn dust followed by Friedel-Crafts alkylation with propyl chloride in the presence of $\\mathrm{AlCl}_{3}$ to give a compound (B). (B) is oxidised in the presence of air to form the compound (C). The structural formula of (C) is",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvin2m3d/af90868c-40c4-48ba-ae47-22c7c3da15f3/72b05d80-cd98-11f1-ad85-93d8688d4aa8/file-6y3zli1mvin2m3e.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvin2q96/337af931-f887-4793-a530-dc1891540078/75e76ca0-cd98-11f1-ad85-93d8688d4aa8/file-6y3zli1mvin2q97.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvin2tsv/4ab4860f-c2c4-41c3-ad3a-4c9aa19d5c26/78a4def0-cd98-11f1-ad85-93d8688d4aa8/file-6y3zli1mvin2tsw.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvin2xwi/8590daa6-c657-40ba-bd9b-f0a7c67be5a6/7bcfe020-cd98-11f1-ad85-93d8688d4aa8/file-6y3zli1mvin2xwj.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q121_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q121_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q121_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q121_4.webp]]"
     ],
     2,
     "NEET 2013 (Karnataka) · Properties Preparation And Uses Of Phenols",
@@ -425,14 +425,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Among the following ethers, which one will produce methyl alcohol on treatment with hot concentrated HI?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8jvzvwc/732aaccb-2e32-4f29-8bcc-7f4ea994920b/94a6d7c0-757f-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8jvzvwd-495w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8jw1vkp/2a299ce3-1379-4a01-8829-03463edaebba/cc053090-757f-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8jw1vkq-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8jw48gs/b4cb61b3-4ab7-445d-a453-6159af466b73/0d98c1c0-7580-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8jw48gt-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8jw5utb/484cc1b5-5895-4b3b-87d1-783e786b452c/3aab4cf0-7580-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8jw5utc-320w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q095_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q095_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q095_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q095_4.webp]]"
     ],
     1,
     "NEET 2013 · Properties Preparation And Uses Of Ethers",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8jwfrjf/b3f6a5c4-7963-46a4-b413-7ace3a0e24fb/4e3b1fb0-7581-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8jwfrjg-320w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_6da1143e781e.webp]]"
   ],
   [
     "Which of the following compounds can be used as antifreeze in automobile radiators?",
@@ -447,7 +447,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Glycol is used as an antifreeze in automobiles."
   ],
   [
-    "In the following sequence of reactions\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8jvmf0h/1177fac0-b904-40e9-ab49-554bc543ea6d/1e16ef10-757e-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8jvmf0i-680w.jpg]]\n\nthe end product (C) is",
+    "In the following sequence of reactions\n\nthe end product (C) is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q108_1.webp]]",
     [
       "acetone",
       "methane",
@@ -456,19 +456,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2012 Prelims · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8jvweo7/7fcdd3b2-1a39-4cfb-8091-6cc521d28582/33eae570-757f-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8jvweo8-500w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_81b35f520c01.webp]]"
   ],
   [
-    "In the following reactions,\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvy9k4rf/24cddfc6-54c4-475f-8d42-7dd8f268b5e1/2472beb0-d630-11f1-a59d-f97ee908d368/file-6y3zli1mvy9k4rg.png]]\n\nthe major products (A) and (C) are respectively",
+    "In the following reactions,\n\nthe major products (A) and (C) are respectively\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q102_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q102_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q102_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q102_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q102_5.webp]]",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j9vo3x/3e271498-4de7-473a-ac86-cec583a2da9e/168e87d0-7529-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j9vo3y-860w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j9y6ry/cfc7b9e8-f17e-4010-a53d-246a36593c2c/5c9885f0-7529-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j9y6rz-860w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8ja0s5v/60f7e989-bf25-444b-be5f-a64adfffce15/a4bc1540-7529-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8ja0s5w-860w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8ja35n8/ffdf5fdc-2bd4-4df7-9627-a3415c55c182/e6c46140-7529-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8ja35n9-860w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8f0b8aa49403.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4741ba981519.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_91dc5a2dee35.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c601779bc7fe.webp]]"
     ],
     2,
     "AIPMT 2011 Prelims · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8jaaqqe/4e1a799d-e84b-4349-9a42-c061808e5488/b9b89760-752a-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8jaaqqf-475w.png]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8jabo81/c2d8ee86-dda4-4b15-9193-4de8a1829208/d3975d10-752a-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8jabo82-462w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_fb22a9435f2d.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b7f8d714f762.webp]]"
   ],
   [
     "Among the following four compounds\n\n(i) Phenol\n\n(ii) Methyl phenol\n\n(iii) Meta-nitrophenol\n\n(iv) Para-nitrophenol\n\nThe acidity order is",
@@ -492,10 +492,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2010 Mains · Properties Preparation And Uses Of Alcohols",
-    "Glycerol when treated with excess HI\nproduces 2–iodopropane.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4i5vlja/12a583e5-9e24-4d04-af3a-03db800b683c/c9e32660-255b-11ea-9e2f-733b46d80788/file-7khtfk4i5vljb-320w.jpg]]"
+    "Glycerol when treated with excess HI\nproduces 2–iodopropane.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_9ad66b7f0cc9.webp]]"
   ],
   [
-    "Following compounds are given\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4i62qas/bfaeb91d-ea9e-4496-9381-566b449a5e4f/903b3640-255c-11ea-9e2f-733b46d80788/file-7khtfk4i62qat-680w.jpg]]\n\nWhich of the above compound(s), on being warmed with iodine solution and NaOH, will give iodoform?",
+    "Following compounds are given\n\nWhich of the above compound(s), on being warmed with iodine solution and NaOH, will give iodoform?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-mains_q071_1.webp]]",
     [
       "(i), (iii) and (iv)",
       "Only (ii)",
@@ -516,7 +516,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2010 Mains · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4i6dq5b/56902971-9617-4bbf-a5c9-f673df2cc7ed/c203b2f0-255d-11ea-9e2f-733b46d80788/file-7khtfk4i6dq5c-500w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8ce5fe3776e5.webp]]"
   ],
   [
     "Given are cyclohexanol (I), acetic acid (II), 2, 4, 6-trinitrophenol (III) and phenol (IV). In these the order of decreasing acidic character will be",
@@ -533,17 +533,17 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following compounds has the most acidic nature?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j99gql/a9f3ec86-b65f-4706-8898-022af62ecac5/ad0fead0-7526-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j99gqm-426w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j9brbq/ffbff9f3-d9ca-4571-899b-2c6372d025d2/ecdc0270-7526-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j9brbr-344w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j9e1lw/83600a92-017c-41c3-9019-09f2fe581d4d/2c6bad50-7527-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j9e1lx-338w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j9fhzu/bd3d8a59-84a0-4f54-9965-f2a878aea190/54e353a0-7527-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j9fhzv-464w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q114_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q114_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q114_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q114_4.webp]]"
     ],
     2,
     "AIPMT 2010 Prelims · Properties Preparation And Uses Of Phenols",
     "Phenol is most acidic among the given options. In phenol, the electron withdrawing phenyl ring polarises the O-H bond thereby facilitating the release of H[[SUP:+]].\n\nIn option (A) the -I effect of phenyl ring is diminished by -CH[[SUB:2]] group.\n\nMoreover, the phenolate ion is stabilised by resonance."
   ],
   [
-    "Consider the following reaction :\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j8t4dk/2502d40c-4582-49ad-bc1c-4fc23807139e/e6913590-7524-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j8t4dl-860w.jpg]]\n\nthe product Z is",
+    "Consider the following reaction :\n\nthe product Z is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q104_1.webp]]",
     [
       "benzaldehyde",
       "benzoic acid",
@@ -552,22 +552,22 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2009 · Properties Preparation And Uses Of Phenols",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvy9p1m7/8e8ed13f-5d9d-42dc-bc25-3981aacfd0fa/ad107ff0-d630-11f1-a59d-f97ee908d368/file-6y3zli1mvy9p1m8.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_3ad815d41c24.webp]]"
   ],
   [
     "HOCH[[SUB:2]]CH[[SUB:2]]OH on heating with periodic acid gives",
     [
       "2HCOOH",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j8xn6z/0483c72a-abb8-439b-8fbe-e082a859cf2b/6456c7b0-7525-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j8xn70-214w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j8z982/2fa5fcb3-2f5e-4ea4-8a48-167208a4462b/912a7520-7525-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j8z983-327w.jpg]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d42bfd2a8c20.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_aae888bf0ff7.webp]]",
       "2CO[[SUB:2]]"
     ],
     3,
     "AIPMT 2009 · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j92b4o/9aa5be0d-9631-4060-99a3-90f8bf0008b7/e610c580-7525-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j92b4p-446w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d96bcafccee9.webp]]"
   ],
   [
-    "Consider the following reaction :\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j8o37q/c0ec514a-75a9-4d71-9a6c-243628f44c77/5a9f8e60-7524-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j8o37r-1040w.jpg]]\n\nthe product Z is",
+    "Consider the following reaction :\n\nthe product Z is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q104_1.webp]]",
     [
       "CH[[SUB:3]]CH[[SUB:2]] $-$ O $-$ CH[[SUB:2]] $-$ CH[[SUB:3]]",
       "CH[[SUB:3]] $-$ CH[[SUB:2]] $-$ O $-$ SO[[SUB:3]]H",
@@ -576,19 +576,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2009 · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j955k9/6747a14f-cf32-4ffb-8e2b-a4b4ff4ff949/35314590-7526-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j955ka-500w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c57785af988c.webp]]"
   ],
   [
-    "In the reaction :\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j5945g/95839474-a60b-43f3-b60f-8bc8dd9c4e3d/fed28040-7516-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j5945h-680w.jpg]]\n\nWhich of the following compounds will be formed?",
+    "In the reaction :\n\nWhich of the following compounds will be formed?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q103_1.webp]]",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j5bd85/3407c009-2a77-4ec0-a300-4eca8c3ea24e/3d735e50-7517-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j5bd86-500w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j5g1ux/2b403942-ba51-4201-abc5-2eee5cf969ce/bfb72590-7517-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j5g1uy-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j5ipui/c6fae0e8-ef96-400c-bf6c-50dc1e37c4a3/09dd3ba0-7518-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j5ipuj-500w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j8f54q/e0767633-3400-46a6-8c26-996b33c38032/61d251a0-7523-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j8f54r-500w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q103_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q103_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q103_4.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q103_5.webp]]"
     ],
     3,
     "AIPMT 2007 · Properties Preparation And Uses Of Ethers",
-    "In the cleavage of mixed ethers with two different alkyl groups, the alcohol and alkyl iodide that form depend on the nature of alkyl group. When primary or secondary alkyl groups are present, it is the lower alkyl group that forms alkyl iodide therefore\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j8jyp4/ef65dd87-2fdf-4b62-abcf-49b6ecbd73eb/e7e5be80-7523-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j8jyp5-320w.png]]"
+    "In the cleavage of mixed ethers with two different alkyl groups, the alcohol and alkyl iodide that form depend on the nature of alkyl group. When primary or secondary alkyl groups are present, it is the lower alkyl group that forms alkyl iodide therefore\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d389589b3441.webp]]"
   ],
   [
     "The general molecular formula, which represents the homologous series of alkanols is",
@@ -612,27 +612,27 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2006 · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4i6ksnu/b8b86096-e4be-4654-b4c0-d81b1a9ee05b/869ef7a0-255e-11ea-9e2f-733b46d80788/file-7khtfk4i6ksnv-680w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_369be08d937a.webp]]"
   ],
   [
-    "The major organic product in the reaction is\n\nCH[[SUB:3]] $-$ O $-$ CH(CH[[SUB:3]])[[SUB:2]] + HI $\\rightarrow$ products",
+    "The major organic product in the reaction is\n\nCH[[SUB:3]] $-$ O $-$ CH(CH[[SUB:3]])[[SUB:2]] + HI $\\rightarrow$ products\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2006_q104_1.webp]]",
     [
       "CH[[SUB:3]]I + (CH[[SUB:3]])[[SUB:2]]CHOH",
       "CH[[SUB:3]]OH + (CH[[SUB:3]])[[SUB:2]]CHI",
       "ICH[[SUB:2]]OCH(CH[[SUB:3]])[[SUB:2]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j4t7ov/e1fa652e-118d-41c0-83e5-1a2d5355154b/449c5300-7515-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j4t7ow-332w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_0de3ff2172e7.webp]]"
     ],
     1,
     "AIPMT 2006 · Properties Preparation And Uses Of Ethers",
     "In case of unsymmetric ethers when treated with HI then I[[SUP:–]] attaches to smaller and less complex alkyl group as it follows S[[SUB:N]]2 mechanism\n\nCH[[SUB:3]] $-$ O $-$ CH(CH[[SUB:3]])[[SUB:2]] + HI $\\rightarrow$ CH[[SUB:3]]I + (CH[[SUB:3]])[[SUB:2]]CHOH"
   ],
   [
-    "Which one of the following compounds is most acidic?",
+    "Which one of the following compounds is most acidic?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q103_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q103_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q103_3.webp]]",
     [
       "Cl $-$ CH[[SUB:2]] $-$ CH[[SUB:2]] $-$ OH",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j47s59/cefbf4b8-9de6-4ab0-afef-f2eeda0cf784/f09c2ed0-7512-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j47s5a-399w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j49vbu/451e8dce-0086-4ad8-8aef-54f96f40a690/2ab00ab0-7513-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j49vbv-478w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8j4c0ot/5e9fe2a0-825e-458d-8d69-d04201fb3fde/667232d0-7513-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8j4c0ou-463w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_33f0f69b33ff.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ba07d7738a45.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a9ca7d80c6f3.webp]]"
     ],
     3,
     "AIPMT 2005 · Properties Preparation And Uses Of Alcohols",
@@ -660,7 +660,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2002 · Properties Preparation And Uses Of Alcohols",
-    "n-propyl alcohol on oxidation with K[[SUB:2]]Cr[[SUB:2]]O[[SUB:7]] gives\nan aldehyde which on further oxidation gives an\nacid.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4i8a8uc/2fae614a-b60c-4ddc-8929-c5de8a90e4cd/337a5040-2565-11ea-9e2f-733b46d80788/file-7khtfk4i8a8ud-860w.jpg]]\n\nIsopropyl alcohol on oxidation gives a ketone\nwith the same number of carbon atoms as original\nalcohol.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4i8bfma/3e18cbcf-3760-4c61-877b-43d02c26124e/54857b20-2565-11ea-9e2f-733b46d80788/file-7khtfk4i8bfmb-680w.jpg]]"
+    "n-propyl alcohol on oxidation with K[[SUB:2]]Cr[[SUB:2]]O[[SUB:7]] gives\nan aldehyde which on further oxidation gives an\nacid.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_cb5f3561f16c.webp]]\n\nIsopropyl alcohol on oxidation gives a ketone\nwith the same number of carbon atoms as original\nalcohol.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_e14bb944639d.webp]]"
   ],
   [
     "When phenol is treated with CHCl[[SUB:3]] and NaOH, the product formed is",
@@ -672,7 +672,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2002 · Properties Preparation And Uses Of Phenols",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7khtfk4i8eazw/47cf3622-cfcd-485e-aee2-0c8c02a1a620/a460e6c0-2565-11ea-9e2f-733b46d80788/file-7khtfk4i8eazx-500w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_9d05ca6e0718.webp]]"
   ],
   [
     "Which of the following is correct?",
@@ -723,7 +723,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Methyl acetate, acetonitrile and acetamide have an electron-deficient carbon (C=O or C≡N) that $\\bar{\\mathrm{OH}}$ attacks: they are hydrolysed by alkali (ester → acetate + methanol, nitrile and amide → acetate + $\\mathrm{NH}_{3}$).\nDimethyl ether has no such multiple-bonded carbon, and $\\mathrm{CH}_{3}\\bar{\\mathrm{O}}$ is a very poor leaving group, so $\\bar{\\mathrm{OH}}$ does not attack it.\nEthers are therefore stable towards bases and nucleophiles."
   ],
   [
-    "Reaction of\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvip5ozj/56a13655-39f1-4f63-8c2c-49d5157b0a25/9a9c44f0-cda0-11f1-823e-534132b4381e/file-6y3zli1mvip5ozk.png]]\n\nwith $R\\mathrm{MgX}$ leads to formation of",
+    "Reaction of\n\nwith $R\\mathrm{MgX}$ leads to formation of\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1998_q101_1.webp]]",
     [
       "$R\\mathrm{CHOH}\\ R$",
       "$R\\mathrm{CHOHCH}_{3}$",

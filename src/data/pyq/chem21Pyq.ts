@@ -99,7 +99,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\mathrm{LaH}_{2.87}$ $\\rightarrow$ non-stoichiometric\n$\\rightarrow$ Metallic/Interstitial hydride."
   ],
   [
-    "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A : Helium is used to dilute oxygen in diving apparatus.\nReason R : Helium has high solubility in O${}_{2}$.\nIn the light of the above statements, choose the correct answer from the options given below:",
+    "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A : Helium is used to dilute oxygen in diving apparatus.\nReason R : Helium has high solubility in O${}_{2}$.\nIn the light of the above statements, choose the correct answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
     [
       "Both A and R are true but R is NOT the correct explanation of A.",
       "A is true but R is false.",
@@ -132,7 +132,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2023 · Group 16 Elements Oxygen Family",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1lhu66d81/f5dd81d9-e667-4e36-9cb0-392eb55dfaf9/f6ba0520-f60c-11ed-9fa4-ad2c1361782f/file-1lhu66d82.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_dce41e6010ae.webp]]"
   ],
   [
     "Which of the following reactions is a part of the large scale industrial preparation of nitric acid?",
@@ -159,7 +159,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Fluorine is a stronger oxidising agent than chlorine due to\n(i) Low dissociation enthalpy of F-F bond\n(ii) High hydration enthalpy of F[[SUP:$-$]] ion"
   ],
   [
-    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R)\nAssertion (A) : ICl is more reactive than I[[SUB:2]]\nReason (R) : I-Cl bond is weaker than I-I bond.\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
+    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R)\nAssertion (A) : ICl is more reactive than I[[SUB:2]]\nReason (R) : I-Cl bond is weaker than I-I bond.\nIn the light of the above statements, choose the most appropriate answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
     [
       "Both (A) and (R) are correct and (R) is the correct explanation of (A).",
       "Both (A) and (R) are correct but (R) is not the correct explanation of (A).",
@@ -252,7 +252,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2020 Phase 1 · Group 16 Elements Oxygen Family",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1kixbrbdu/c94bcd1d-0c8d-4db3-b5f2-e9d5a9fffca1/92a14420-42dd-11eb-a18d-7b008893a728/file-1kixbrbdv-320w.jpeg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_83f274291f1f.webp]]"
   ],
   [
     "A compound ‘X’ upon reaction with $\\mathrm{H}_{2}\\mathrm{O}$ produces a colorless gas ‘Y’ with rotten fish smell. Gas ‘Y’ is absorbed in a solution of $\\mathrm{CuSO}_{4}$ to give $\\mathrm{Cu}_{3}\\mathrm{P}_{2}$ as one of the products. Predict the compound ‘X’.",
@@ -324,10 +324,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2019 · Group 15 Elements Nitrogen Family",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9ov1wgt/bb853147-2693-4e9c-a86d-3c1822e3076a/0634c4d0-8c08-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9ov1wgu-249w.jpg]]\n\nThree equatorial bonds and two axial bonds.\n\nDue to unsymmetry PCl[[SUB:5]] is reactive."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5e42a57264e1.webp]]\n\nThree equatorial bonds and two axial bonds.\n\nDue to unsymmetry PCl[[SUB:5]] is reactive."
   ],
   [
-    "Match the Xenon compounds in Column-I with its structure in Column-II and assign the correct code :\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9ow65uz/da5a1a72-dc2e-44a6-a470-22fc78134ed1/65d426c0-8c0c-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9ow65v0-500w.jpg]]",
+    "Match the Xenon compounds in Column-I with its structure in Column-II and assign the correct code :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q104_1.webp]]",
     [
       "[[TABLE]]\n[[TH]](a) || (b) || (c) || (d)\n(ii) || (iii) || (i) || (iv)\n[[/TABLE]]",
       "[[TABLE]]\n[[TH]](a) || (b) || (c) || (d)\n(iii) || (iv) || (i) || (ii)\n[[/TABLE]]",
@@ -336,7 +336,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2019 · Group 18 Elements Inert Or Noble Gases",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9ownk4e/c7af2eb9-e27c-4124-a4b4-9b8e003fc432/4999abe0-8c0e-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9ownk4f-456w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_09db0387697b.webp]]"
   ],
   [
     "Which of the following statements is not true\nfor halogens?",
@@ -372,7 +372,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2017 · Group 16 Elements Oxygen Family",
-    "S[[SUB:4]]O[[SUB:6]][[SUP:2–]] and S[[SUB:2]]O[[SUB:3]][[SUP:2–]] have S—S bond.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9176qyl/ff019ef0-a3f2-4df1-9f76-a0de12d24148/aaf65ad0-7f04-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9176qym-320w.png]]"
+    "S[[SUB:4]]O[[SUB:6]][[SUP:2–]] and S[[SUB:2]]O[[SUB:3]][[SUP:2–]] have S—S bond.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_81cc0cd02bc3.webp]]"
   ],
   [
     "Match the compounds given in column I with the hybridisation and shape given in column II and mark the correct option\n\n[[TABLE]]\n[[TH]]Column $\\mathrm{I}$ || || Column $\\mathrm{I}$$\\mathrm{I}$\n(A) || XeF[[SUB:6]] || || (i) || distorted octahedral\n(B) || XeO[[SUB:3]] || || (ii) || square planar\n(C) || XeOF[[SUB:4]] || || (iii) || pyramidal\n(D) || XeF[[SUB:4]] || || (iv) || square pyramidal\n[[/TABLE]]",
@@ -384,7 +384,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2016 Phase 1 · Group 18 Elements Inert Or Noble Gases",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk917mast/f6e51d21-f91e-42c3-b513-567b07fe0b39/5b6ccdd0-7f06-11ea-aedc-f1c8d8e0194b/file-1qpqahkk917masu-320w.png]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk917ms1f/51ce077c-a87f-43b0-a240-c55dd5babdfa/68bdec30-7f06-11ea-aedc-f1c8d8e0194b/file-1qpqahkk917ms1g-320w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_288f599dbeda.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_137b7c5f8ebf.webp]]"
   ],
   [
     "Which is the correct statement for the given acids?",
@@ -396,7 +396,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2016 Phase 1 · Group 15 Elements Nitrogen Family",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk917s561/ab2d993c-7642-4c84-b028-bf324fadcfce/fdedc190-7f06-11ea-aedc-f1c8d8e0194b/file-1qpqahkk917s562-500w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_6604a43a6b04.webp]]"
   ],
   [
     "Which one of the following orders is correct for the bond dissociation enthalpy of halogen molecules?",
@@ -444,7 +444,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2015 · Group 15 Elements Nitrogen Family",
-    "All oxyacids of phosphorus which have P—H bonds act as strong reducing agents. H[[SUB:3]]PO[[SUB:2]] has two P—H bonds hence, it acts as a strong reducing agent.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk91ijf78/a190723d-57d8-4cb8-b731-b2e6290fe7c8/0fd14740-7f31-11ea-aedc-f1c8d8e0194b/file-1qpqahkk91ijf79-235w.png]]"
+    "All oxyacids of phosphorus which have P—H bonds act as strong reducing agents. H[[SUB:3]]PO[[SUB:2]] has two P—H bonds hence, it acts as a strong reducing agent.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_66f505726249.webp]]"
   ],
   [
     "The variation of the boiling points of the hydrogen halides is in the order HF > HI > HBr > HCl.\n\nWhat explains the higher boiling point of hydrogen fluoride?",
@@ -516,7 +516,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2013 (Karnataka) · Group 18 Elements Inert Or Noble Gases",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk91tskhx/581e82c4-daaf-4c9b-bd04-5dd8d9ae68fb/129cbf50-7f5d-11ea-aedc-f1c8d8e0194b/file-1qpqahkk91tskhy-240w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a5510e6fb67d.webp]]"
   ],
   [
     "Which of the following structure is similar to graphite?",
@@ -552,7 +552,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2013 · Group 16 Elements Oxygen Family",
-    "H[[SUB:2]]O does not contain any $\\pi$-bond.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk91r3i84/100aade1-5940-4c9f-86ec-4b84567f08c7/875ebc40-7f52-11ea-aedc-f1c8d8e0194b/file-1qpqahkk91r3i85-239w.png]]"
+    "H[[SUB:2]]O does not contain any $\\pi$-bond.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_2aa9296343d6.webp]]"
   ],
   [
     "Which of the following does not give oxygen on heating?",
@@ -600,7 +600,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2012 Prelims · Group 15 Elements Nitrogen Family",
-    "Hypophosphorus acid is a monoprotic acid.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk91u5aft/e63acfbf-9c72-4e3d-a236-0c553cc521a6/745c7090-7f5e-11ea-aedc-f1c8d8e0194b/file-1qpqahkk91u5afu-254w.png]]"
+    "Hypophosphorus acid is a monoprotic acid.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_07e5a6312167.webp]]"
   ],
   [
     "Sulphur trioxide can be obtained by which of the following reaction?",
@@ -624,7 +624,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2010 Mains · Group 15 Elements Nitrogen Family",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9318o32/5a0109f4-24ff-437b-94db-57d20ce82ab2/fae210e0-8006-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9318o33-444w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8f7521b32944.webp]]"
   ],
   [
     "Oxidation states of P in H[[SUB:4]]P[[SUB:2]]O[[SUB:5]], H[[SUB:4]]P[[SUB:2]]O[[SUB:6]], H[[SUB:4]]P[[SUB:2]]O[[SUB:7]] are respectively",
@@ -672,7 +672,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2008 · Group 16 Elements Oxygen Family",
-    "O[[SUB:3]] molecule can be represented as\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk933n3cd/07793592-e3a8-4b1d-bd83-df802f16ed18/5e4195d0-8010-11ea-aedc-f1c8d8e0194b/file-1qpqahkk933n3ce-500w.png]]"
+    "O[[SUB:3]] molecule can be represented as\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_0d6195087b75.webp]]"
   ],
   [
     "Which one of the following orders correctly represents the increasing acid strengths of the given acids?",
@@ -684,7 +684,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2007 · Group 17 Elements Halogen Family",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9398mk2/a7de51db-e027-499c-bacd-ca71ae0aec15/42bc7120-8026-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9398mk3-500w.png]]\n\nAs the oxidation number of the central atom increases, strength of acid also increases."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8eb2b158730f.webp]]\n\nAs the oxidation number of the central atom increases, strength of acid also increases."
   ],
   [
     "Which of the following is the most basic oxide?",
@@ -720,7 +720,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2005 · Group 16 Elements Oxygen Family",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk94bfcy0/f14b16df-a62f-45ed-93bc-22b49a69b10b/98e1dc80-80bb-11ea-aedc-f1c8d8e0194b/file-1qpqahkk94bfcy1-320w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_b1cec2fd81b3.webp]]"
   ],
   [
     "What is the correct relationship between the pH of isomolar solutions of sodium oxide, Na[[SUB:2]]O (pH[[SUB:1]]), sodium sulphide, Na[[SUB:2]]S (pH[[SUB:2]]), sodium selenide, Na[[SUB:2]]Se (pH[[SUB:3]]) and sodium telluride Na[[SUB:2]]Te (pH[[SUB:4]])?",
@@ -732,7 +732,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2005 · Group 16 Elements Oxygen Family",
-    "Basic character decreases down the group Thus Na[[SUB:2]]O is most basic.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk94dzwam/a7a296fe-2da6-46e2-96b6-f02a24cc80fb/a64565e0-80c5-11ea-aedc-f1c8d8e0194b/file-1qpqahkk94dzwan-496w.png]]\n\nWe know that more the basic compound more is the pH.\n\nHence, pH[[SUB:1]] > pH[[SUB:2]] > pH[[SUB:3]] > pH[[SUB:4]]"
+    "Basic character decreases down the group Thus Na[[SUB:2]]O is most basic.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_cb12d8a777d8.webp]]\n\nWe know that more the basic compound more is the pH.\n\nHence, pH[[SUB:1]] > pH[[SUB:2]] > pH[[SUB:3]] > pH[[SUB:4]]"
   ],
   [
     "Which one of the following orders correctly represents the increasing acid strengths of the given acids?",
@@ -744,7 +744,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2005 · Group 17 Elements Halogen Family",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9398mk2/a7de51db-e027-499c-bacd-ca71ae0aec15/42bc7120-8026-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9398mk3-500w.png]]\n\nAs the oxidation number of the central atom increases, strength of acid also increases."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8eb2b158730f.webp]]\n\nAs the oxidation number of the central atom increases, strength of acid also increases."
   ],
   [
     "Among K, Ca, Fe and Zn, the element which can form more than one binary compound with chlorine is",
@@ -831,11 +831,11 @@ const RAW_PYQS: RawPyqTuple[] = [
     "All four hydrides are pyramidal, so the dipole moment depends on the polarity of the E–H bonds.\nN is far more electronegative than H, so the N–H bonds are strongly polar; P, As and Sb have electronegativities close to that of H.\nHence $\\mathrm{NH}_{3}$ ($\\mu \\approx 1.47\\ \\mathrm{D}$) has the highest dipole moment; $\\mathrm{PH}_{3}$, $\\mathrm{AsH}_{3}$ and $\\mathrm{SbH}_{3}$ have very small values."
   ],
   [
-    "The structural formula of hypophosphorous acid is",
+    "The structural formula of hypophosphorous acid is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1997_q108_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1997_q108_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1997_q108_3.webp]]",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvj8w21s/098e5b20-8bad-4f08-84fc-f6ed64c83f3a/c5314600-cded-11f1-9978-33bb8718e1dc/file-6y3zli1mvj8w21t.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvj8w6wt/8dd93d44-280b-4235-8d3c-848425d7d669/c8f2bad0-cded-11f1-9978-33bb8718e1dc/file-6y3zli1mvj8w6wu.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvj8wajm/50448685-623f-47e3-a682-0e3e44970d99/cbc14420-cded-11f1-9978-33bb8718e1dc/file-6y3zli1mvj8wajn.png]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a98fdad179d9.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_b51cdddf23ec.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8b3763b3a0d3.webp]]",
       "None of these"
     ],
     3,

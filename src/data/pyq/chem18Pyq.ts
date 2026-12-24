@@ -3,7 +3,7 @@ import { buildChapterPyqs, RawPyqTuple } from './pyqHelper';
 
 const RAW_PYQS: RawPyqTuple[] = [
   [
-    "For an elementary chemical reaction, the Arrhenius plot is given below.\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp0fsu9/2cd758d1-125b-4ef1-a47e-6c24662e5e32/5719e310-6e1c-11f1-900e-4106e508ad92/file-jaoe38c1mqp0fsua.png]]\n\nIf the energy of activation is $6.64\\ \\mathrm{kJ}\\ \\mathrm{mol}^{-1}$ and $\\mathrm{R}=8.3\\ \\mathrm{J}\\ \\mathrm{K}^{-1}\\ \\mathrm{mol}^{-1}$, the temperature at which the rate constant becomes $\\mathrm{e}^{2}\\ \\min ^{-1}$, is",
+    "For an elementary chemical reaction, the Arrhenius plot is given below.\n\nIf the energy of activation is $6.64\\ \\mathrm{kJ}\\ \\mathrm{mol}^{-1}$ and $\\mathrm{R}=8.3\\ \\mathrm{J}\\ \\mathrm{K}^{-1}\\ \\mathrm{mol}^{-1}$, the temperature at which the rate constant becomes $\\mathrm{e}^{2}\\ \\min ^{-1}$, is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q094_1.webp]]",
     [
       "250 K",
       "125 K",
@@ -39,7 +39,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Unit for rate constant of $n^{\\text{th }}$ order reaction $=(\\frac{mol}{L})^{1-n}s^{-1}$\nFor zero order reaction $\\Rightarrow \\mathrm{n}=0$; unit $\\Rightarrow \\mathrm{mol}\\mathrm{L}^{-1}\\ \\mathrm{s}^{-1}$\nFor first order reaction $\\Rightarrow \\mathrm{n}=1$; unit $\\Rightarrow \\mathrm{s}^{-1}$\nFor second order reaction $\\Rightarrow \\mathrm{n}=2$; unit $\\Rightarrow \\mathrm{mol}^{-1}\\ \\mathrm{L}\\ \\mathrm{s}^{-1}$\nFor third order reaction $\\Rightarrow n=2$; unit $\\Rightarrow \\mathrm{mol}^{-2}L^{2}\\ \\mathrm{s}^{-1}$"
   ],
   [
-    "For a certain reaction $R\\rightarrow$ Product, the plot of concentration $[R]$ vs time has a negative slope as shown. The order of reaction is :\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg1k4c/018a3b6a-9578-4cb8-9a0a-289bd5639eae/484b45c0-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg1k4d.png]]",
+    "For a certain reaction $R\\rightarrow$ Product, the plot of concentration $[R]$ vs time has a negative slope as shown. The order of reaction is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q120_1.webp]]",
     [
       "0",
       "1",
@@ -48,7 +48,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2026 · Different Methods To Determine Order Of Reaction",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg19uz/b9d0ca26-5714-48eb-bc76-10d089d3fa08/405e4fb0-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg19v0.png]]\nFor zero order\n$[R]=[R_{0}]-kt$\nSo -ve slope shows zero order reaction"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_7d4f2a345f42.webp]]\nFor zero order\n$[R]=[R_{0}]-kt$\nSo -ve slope shows zero order reaction"
   ],
   [
     "Given below is an expression for the rate constant of a first-order reaction occurring at a certain temperature, $\\mathrm{T}(\\mathrm{K})$.\n$\\mathrm{lnk}=14.34-\\frac{1.25\\times 10^{4}}{T}$\nThe energy of activation in $\\mathrm{kcal}\\mathrm{mol}^{-1}$ for the reaction is :\n(Given: $\\mathrm{k}^{-1}\\ \\mathrm{s}\\ \\mathrm{s}^{-1},\\mathrm{R}=1.987\\mathrm{cal}\\mathrm{mol}^{-1}\\ \\mathrm{K}^{-1}$ )",
@@ -101,14 +101,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following plot represents the variation of $\\ln \\mathrm{k}$ versus $\\frac{1}{\\ \\mathrm{T}}$ in accordance with Arrhenius equation?",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly0qvxfa/81b2b8b8-002b-4843-b014-251c48991ddd/1e1a0960-366e-11ef-aab9-cf2b6cf676d8/file-jaoe38c1ly0qvxfb.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly0qw8uc/d60752ae-979a-44f7-89d3-b71ae701a42b/26ec0840-366e-11ef-aab9-cf2b6cf676d8/file-jaoe38c1ly0qw8ud.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly0qwkcu/11b4fd37-3090-49fd-bb9d-bdce4f9ad7ca/2fd0f2e0-366e-11ef-aab9-cf2b6cf676d8/file-jaoe38c1ly0qwkcv.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly0qwumx/d7861c63-4731-4f35-9e55-b1778175d33a/37c1e090-366e-11ef-aab9-cf2b6cf676d8/file-jaoe38c1ly0qwumy.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q131_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q131_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q131_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q131_4.webp]]"
     ],
     3,
     "NEET 2024 (Re-Examination) · Arrhenius Equation",
-    "Using Arrhenius equation,\n\n$k=Ae^{-E_{a}/RT}$\n$\\ln k=\\ln A-\\frac{E_{a}}{RT}$\n$y=c+mx,\\ \\text{ slope }(m)=-\\frac{E_{a}}{R}$\n$\\text{ Intercept }=\\ln A$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly0qwkcu/11b4fd37-3090-49fd-bb9d-bdce4f9ad7ca/2fd0f2e0-366e-11ef-aab9-cf2b6cf676d8/file-jaoe38c1ly0qwkcv.png]]"
+    "Using Arrhenius equation,\n\n$k=Ae^{-E_{a}/RT}$\n$\\ln k=\\ln A-\\frac{E_{a}}{RT}$\n$y=c+mx,\\ \\text{ slope }(m)=-\\frac{E_{a}}{R}$\n$\\text{ Intercept }=\\ln A$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_6eb3b5023f01.webp]]"
   ],
   [
     "Rate constants of a reaction at $500\\ \\mathrm{K}$ and $700\\ \\mathrm{K}$ are $0.04\\ \\mathrm{s}^{-1}$ and $0.14\\ \\mathrm{s}^{-1}$, respectively; then, activation energy of the reaction is :\n(Given: $\\log 3.5=0.5441,\\mathrm{R}=8.31\\ \\mathrm{J}\\ \\mathrm{K}^{-1}\\ \\mathrm{mol}^{-1}$)",
@@ -137,14 +137,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which plot of $\\ln \\mathrm{k}$ vs $\\frac{1}{\\ \\mathrm{T}}$ is consistent with Arrhenius equation?",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvw7eu4q/f49b3a76-1f2a-4a6b-a7d6-b3c154e48584/64064cf0-0c56-11ef-9374-09edb7d6c5b9/file-1lvw7eu67.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvw7fejk/657afb68-0c72-44a7-8a7f-55529aef625b/73c2c600-0c56-11ef-9374-09edb7d6c5b9/file-1lvw7fejl.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvw7giee/8a32849b-f7d6-4d56-887b-85737dcf15df/928c8c60-0c56-11ef-9374-09edb7d6c5b9/file-1lvw7gief.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvw7gw1j/55832da9-b428-473c-842b-119e0b758544/9d167470-0c56-11ef-9374-09edb7d6c5b9/file-1lvw7gw1k.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q117_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q117_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q117_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q117_4.webp]]"
     ],
     4,
     "NEET 2024 · Arrhenius Equation",
-    "The Arrhenius equation is given as\n\n$\\mathrm{k}=\\mathrm{Ae}-\\frac{\\mathrm{E}_{\\mathrm{a}}}{RT}$\n$\\therefore \\ \\ln \\mathrm{k}=\\ln \\mathrm{A}-\\frac{\\mathrm{E}_{\\mathrm{a}}}{\\mathrm{RT}}$\n\n$\\ln \\mathrm{k}\\ \\text{v/s}\\ \\frac{1}{\\ \\mathrm{T}}\\text{ gives a straight line graph with slope }=-\\frac{E_{a}}{R}\\text{ and intercept }=\\ln A$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lvw7k3pm/b7623abd-d745-4f6f-8990-9ebd74646555/f67072a0-0c56-11ef-9374-09edb7d6c5b9/file-1lvw7k3pn.png]]"
+    "The Arrhenius equation is given as\n\n$\\mathrm{k}=\\mathrm{Ae}-\\frac{\\mathrm{E}_{\\mathrm{a}}}{RT}$\n$\\therefore \\ \\ln \\mathrm{k}=\\ln \\mathrm{A}-\\frac{\\mathrm{E}_{\\mathrm{a}}}{\\mathrm{RT}}$\n\n$\\ln \\mathrm{k}\\ \\text{v/s}\\ \\frac{1}{\\ \\mathrm{T}}\\text{ gives a straight line graph with slope }=-\\frac{E_{a}}{R}\\text{ and intercept }=\\ln A$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_94986ee4f77e.webp]]"
   ],
   [
     "The rate of a reaction quadruples when temperature changes from $27^{\\circ }\\mathrm{C}$ to $57^{\\circ }\\mathrm{C}$. Calculate the energy of activation.\nGiven $\\mathrm{R}=8.314\\ \\mathrm{J}\\ \\mathrm{K}^{-1}\\ \\mathrm{mol}^{-1},\\log 4=0.6021$",
@@ -195,7 +195,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Rate $=k[A]^{2}[\\ \\mathrm{B}]$\nIf $[A]$ is tripled and $[B]$ is kept constant.\n$r^{1}=k[3A]^{2}[B]$\n$r^{1}=9k[A]^{2}[B]$\n$r^{1}=9r$\nIncreased by a factor of nine"
   ],
   [
-    "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A : A reaction can have zero activation energy.\nReason R : The minimum extra amount of energy absorbed by reactant molecules so that their energy becomes equal to threshold value, is called activation energy.\nIn the light of the above statements, choose the correct answer from the options given below:",
+    "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A : A reaction can have zero activation energy.\nReason R : The minimum extra amount of energy absorbed by reactant molecules so that their energy becomes equal to threshold value, is called activation energy.\nIn the light of the above statements, choose the correct answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
     [
       "Both A and R are true but R is NOT the correct explanation of A.",
       "A is true but R is false.",
@@ -231,7 +231,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "4A + 3B $\\rightarrow$ 6C + 9D\nRate of reaction = $\\frac{-d[A]}{dt}\\times \\frac{1}{4}=\\frac{-d[B]}{dt}\\times \\frac{1}{3}=\\frac{+d[C]}{dt}\\times \\frac{1}{6}=\\frac{+d[D]}{dt}\\times \\frac{1}{9}$\nRate of reaction $=\\frac{+d[C]}{dt}\\times \\frac{1}{6}=\\frac{6\\times 10^{-2}}{6}=10^{-2}$ mol L[[SUP:$-$1]] s[[SUP:$-$1]]\nRate of reaction $=\\frac{-1}{3}\\frac{d[B]}{dt}$\n$\\frac{-d[B]}{dt}=3\\times$ rate of reaction $=3\\times 10^{-2}$ mol L[[SUP:$-$1]] s[[SUP:$-$1]]\nAfter interval of 10 sec. $=3\\times 10^{-2}\\times 10$\n$=30\\times 10^{-2}$ mol L[[SUP:$-$1]]"
   ],
   [
-    "The given graph is a representation of kinetics of a reaction\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1l67kvkjp/c1e2ba75-5ebc-456c-8972-7ed5144e4b08/0b510660-0fda-11ed-9c4d-73052477100a/file-1l67kvkjq.png]]\n\nThe y and x axes for zero and first order reactions, respectively are",
+    "The given graph is a representation of kinetics of a reaction\n\nThe y and x axes for zero and first order reactions, respectively are\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q097_1.webp]]",
     [
       "zero order (y = concentration and x = time), first order (y = t[[SUB:1/2]] and x = concentration)",
       "zero order (y = concentration and x = time), first order (y = rate constant and x = concentration)",
@@ -257,14 +257,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "For a reaction, A $\\rightarrow$ B, enthalpy of reaction is $-$4.2 kJ mol[[SUP:$-$1]] and enthalpy of activation is 9.6 kJ mol[[SUP:$-$1]]. The correct potential energy profile for the reaction is shown in option.",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1kwmju2u7/e64307dd-85b4-414c-b38f-f725169e1a58/90a686f0-521b-11ec-adac-dd73ebd6e941/file-1kwmju2u8.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1kwmjvtv1/2cd1f9ff-79dc-4717-aecb-1b6c83df4d32/c15599d0-521b-11ec-adac-dd73ebd6e941/file-1kwmjvtv5.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1kwmjwuk8/186d9309-b3ae-43ae-bd72-667e10dbabd2/ddaf2380-521b-11ec-b7d8-7df5f94f6429/file-1kwmjwuk9.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1kwmjxuuw/9554992c-f0cc-4b87-8601-ad4a09eee17a/f9b8df80-521b-11ec-b7d8-7df5f94f6429/file-1kwmjxuux.png]]"
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_3cdd363f9ca0.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_283661ac27c8.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ee3566421d2b.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8ec80b4b56c6.webp]]"
     ],
     2,
     "NEET 2021 · Rate Of Reaction",
-    "The enthalpy of reaction is negative,\n– 4.2 kJ mol[[SUP:−1]]\n. The reaction is an\nexothermic reaction i.e. the energy of\nproduct B, is less than the energy of\nreactant A. So, the potential energy\nprofile for the reaction is\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwmk1v1o/123b2e85-0b80-4ff0-a687-bc0eddea4b51/691aaac0-521c-11ec-b7d8-7df5f94f6429/file-1kwmk1v1r.png]]"
+    "The enthalpy of reaction is negative,\n– 4.2 kJ mol[[SUP:−1]]\n. The reaction is an\nexothermic reaction i.e. the energy of\nproduct B, is less than the energy of\nreactant A. So, the potential energy\nprofile for the reaction is\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_14128b63c9a5.webp]]"
   ],
   [
     "The slope of Arrhenius plot $(\\ln \\ k\\ v/s\\frac{1}{T})$ of first order reaction is $-$5 $\\times$ 10[[SUP:3]]K. The value of E[[SUB:a]] of the reaction is. Choose the correct option for your answer.\n\n[Given R = 8.314 JK[[SUP:$-$1]]mol[[SUP:$-$1]]]",
@@ -624,7 +624,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2010 Prelims · Arrhenius Equation",
-    "Here,\n\nE[[SUB:a]] = activation energy of forward reaction\n\nE’[[SUB:a]] = activation energy of backward reaction\n\n$\\Delta$H = enthalpy of the reaction\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek32zu2jh/4aa9ca1a-090b-4ea0-ae23-de18c81a5b4e/2f82a0d0-0938-11ea-a7bc-b7b08ce8d541/file-7kejek32zu2ji-320w.jpg]]\n\nFrom the given diagram it is clear that\n\nE[[SUB:a]] = E’[[SUB:a]] + $\\Delta$H\n\n$\\therefore$ E[[SUB:a]] > $\\Delta$H"
+    "Here,\n\nE[[SUB:a]] = activation energy of forward reaction\n\nE’[[SUB:a]] = activation energy of backward reaction\n\n$\\Delta$H = enthalpy of the reaction\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d96b6602795b.webp]]\n\nFrom the given diagram it is clear that\n\nE[[SUB:a]] = E’[[SUB:a]] + $\\Delta$H\n\n$\\therefore$ E[[SUB:a]] > $\\Delta$H"
   ],
   [
     "For the reaction N[[SUB:2]]O[[SUB:5(g)]] $\\rightarrow$  2NO[[SUB:2(g)]] + 1/2O[[SUB:2(g)]]\nthe value of rate of disappearance of N[[SUB:2]]O[[SUB:5]] is given as 6.25 $\\times$ 10[[SUP:$-$3]] mol L[[SUP:$-$1]] s[[SUP:$-$1]]. The rate of formation of NO[[SUB:2]] and O[[SUB:2]] is given respectively as",

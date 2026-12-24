@@ -101,10 +101,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The restoring force of a spring with a block attached to the free end of the spring is represented by",
     [
-      "[[IMG:/assets/pyq-diagrams/physics/diag_9df28b1510c5.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_7ef542e2e99a.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_0420ffa76d95.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_3f285c1a8ec5.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q134_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q134_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q134_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q134_4.webp]]"
     ],
     1,
     "NEET 2022 Phase 2 · Power",
@@ -159,7 +159,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "E = mgh\n\nP[[SUB:input]] = $\\frac{mgh}{t}$\n\n$=\\frac{15\\times 10\\times 60}{1}=9000=9$ kW\n\n10% loss = 0.9 $\\times$ 10[[SUP:3]]\n\nP[[SUB:output]] = 9 $\\times$ 10[[SUP:3]] $-$ 0.9 $\\times$ 10[[SUP:3]] = 8.1 kW"
   ],
   [
-    "An object of mass 500 g, initially at rest, is acted upon by a variable force whose X-component varies with X in the manner shown. The velocities of the object at the points X = 8 m and X = 12 m, would have the respective values of (nearly)\n\n[[IMG:/assets/pyq-diagrams/physics/diag_9f3c75503e15.webp]]",
+    "An object of mass 500 g, initially at rest, is acted upon by a variable force whose X-component varies with X in the manner shown. The velocities of the object at the points X = 8 m and X = 12 m, would have the respective values of (nearly)\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q150_1.webp]]",
     [
       "18 m/s and 20.6 m/s",
       "18 m/s and 24.4 m/s",
@@ -387,7 +387,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Power, P = $\\overrightarrow{F}.\\overrightarrow{v}=Fv\\cos\\theta$\n\nJust before hitting the earth $\\theta$ = 0°. Hence, the power\nexerted by the gravitational force is greatest at the\ninstant just before the body hits the earth."
   ],
   [
-    "Force F on a particle moving in a straight line varies with distance d as shown in figure.\n\n[[IMG:/assets/pyq-diagrams/physics/diag_abe57a5002cc.webp]]\n\nThe work done on the particle during its displacement of 12 m is",
+    "Force F on a particle moving in a straight line varies with distance d as shown in figure.\n\nThe work done on the particle during its displacement of 12 m is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q132_1.webp]]",
     [
       "18 J",
       "21 J",
@@ -519,7 +519,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Acceleration = d[[SUP:2]]s/dt[[SUP:2]]\n\n= 2/3 m/s[[SUP:2]]\n\nNow force acting on body = mass × acceleration\n\nF = 3 × (2/3) = 2 Newton\n\nHence displacement in 2 secs\n\n= (1/3) × 2 × 2 = 4/3 m\n\nFinally, work done = 2 × 4/3 = 8/3 J"
   ],
   [
-    "A force F acting\n\n[[IMG:/assets/pyq-diagrams/physics/diag_0fcd77772413.webp]]\n\non an object varies with distance x as shown here. The force is in N and x in m. The work done by the force in moving the object from x = 0 to x = 6 m is",
+    "A force F acting\n\non an object varies with distance x as shown here. The force is in N and x in m. The work done by the force in moving the object from x = 0 to x = 6 m is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q139_1.webp]]",
     [
       "18.0 J",
       "13.5 J",
@@ -555,7 +555,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "From the question, as height is same for both\nballs, so their velocities on reaching the ground will\nbe same.\n\nHence in such case kinetic energy ∝ mass\n\nSo, $\\frac{K.{E}_1}{K.{E}_2}=\\frac{{m}_1}{{m}_2}=\\frac{1}{2}$"
   ],
   [
-    "A mass of 0.5 kg moving with a speed of 1.5 m/s on horizontal smooth surface, collides with a nearly weightless spring of force constant k = 50 N/m. The maximum compression of the spring would be\n\n[[IMG:/assets/pyq-diagrams/physics/diag_0f625feed335.webp]]",
+    "A mass of 0.5 kg moving with a speed of 1.5 m/s on horizontal smooth surface, collides with a nearly weightless spring of force constant k = 50 N/m. The maximum compression of the spring would be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q137_1.webp]]",
     [
       "0.15 m",
       "0.12 m",

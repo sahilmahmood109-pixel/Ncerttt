@@ -29,10 +29,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "For a simple pendulum, having time period $T$, the variation of kinetic energy (K.E.) with time $(t)$ is represented by:",
     [
-      "[[IMG:/assets/pyq-diagrams/physics/diag_e070c2a74f59.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_06ed676eb8ee.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_59330a25c405.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_066277821235.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q140_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q140_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q140_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q140_4.webp]]"
     ],
     3,
     "NEET 2026 · Energy in Shm",
@@ -147,7 +147,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$$\\begin{aligned}&{\\mathrm{T}}_{\\text{air}}=2\\pi\\sqrt{\\frac{\\ell}{\\mathrm{g}}}=\\sqrt{3}\\ \\sec \\\\ &\\text{In Liquid}\\rightarrow{g}_{\\text{net}}=g(1-\\frac{\\rho}{\\sigma}) \\\\ &\\rho=\\text{density of liquid} \\\\ &\\sigma=\\text{density of material of bob} \\\\ &\\text{so}{\\mathrm{T}}_{\\text{Liq}}=2\\pi\\sqrt{(\\frac{\\ell}{{g}_{\\text{net}}})}=2\\pi\\sqrt{\\frac{\\ell}{g(1-\\frac{\\rho}{\\sigma})}} \\\\ &{\\mathrm{T}}_{\\text{Liq}}=\\frac{{\\mathrm{T}}_{\\text{air}}}{\\sqrt{1-\\frac{\\rho}{\\sigma}}}=\\frac{\\sqrt{3}}{\\sqrt{1-\\frac{1}{4}}}=\\frac{\\sqrt{3}}{\\frac{\\sqrt{3}}{2}}=2\\ \\sec\\end{aligned}$$"
   ],
   [
-    "The $x$ - $t$ graph of a particle performing simple harmonic motion is shown in the figure. The acceleration of the particle at $t=2\\ \\mathrm{s}$ is :\n\n[[IMG:/assets/pyq-diagrams/physics/diag_5c9eefe77865.webp]]",
+    "The $x$ - $t$ graph of a particle performing simple harmonic motion is shown in the figure. The acceleration of the particle at $t=2\\ \\mathrm{s}$ is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q155_1.webp]]",
     [
       "$-\\frac{{\\pi}^2}{8}{\\ \\mathrm{ms}}^{-2}$",
       "$\\frac{{\\pi}^2}{16}{\\ \\mathrm{ms}}^{-2}$",
@@ -255,7 +255,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "In one period the particle goes from the mean position to one extreme ($A$), back to the mean position ($A$), on to the other extreme ($A$) and back to the mean position ($A$).\n\nDistance $=A+A+A+A=4A$ (the displacement in one period is zero, but the distance is not)."
   ],
   [
-    "The radius of circle, the period of revolution, initial position and sense of revolution are indicated is the figure.\n\n[[IMG:/assets/pyq-diagrams/physics/diag_cf4ceaa69e88.webp]]\n\ny- projection of the radius vector of rotating particle P is :",
+    "The radius of circle, the period of revolution, initial position and sense of revolution are indicated is the figure.\n\ny- projection of the radius vector of rotating particle P is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q121_1.webp]]",
     [
       "y(t) = 4sin$(\\frac{\\pi t}{2})$, where y in m",
       "y(t) = 3cos$(\\frac{3\\pi t}{2})$, where y in m",
@@ -411,12 +411,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Equation of SHM is given by $x=A\\sin(\\omega t+\\delta)$\n$(\\omega t+\\delta)$ is called phase.\n\nWhen x = $\\frac{A}{2}$, then\n\n$\\sin(\\omega t+\\delta)=\\frac{1}{2}$\n\n$\\Rightarrow\\omega t+\\delta=\\frac{\\pi}{6}$\n\n$\\Rightarrow{\\phi}_1=\\frac{\\pi}{6}$\n\nFor second particle,\n\n[[IMG:/assets/pyq-diagrams/physics/diag_e6c0ea77bb93.webp]]\n\n${\\phi}_2=\\pi-\\frac{\\pi}{6}=\\frac{5\\pi}{6}$\n\n$\\therefore$ $\\phi={\\phi}_2-{\\phi}_1$\n\n$=\\frac{4\\pi}{6}=\\frac{2\\pi}{3}$"
   ],
   [
-    "A particle of mass m is released from rest and follows a parabolic path as shown. Assuming that the displacement of the mass from the origin is small, which graph correctly depicts the position of the particle as a function of time ?\n\n[[IMG:/assets/pyq-diagrams/physics/diag_4dbf0f0d21aa.webp]]",
+    "A particle of mass m is released from rest and follows a parabolic path as shown. Assuming that the displacement of the mass from the origin is small, which graph correctly depicts the position of the particle as a function of time ?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q131_1.webp]]",
     [
-      "[[IMG:/assets/pyq-diagrams/physics/diag_428712c3203c.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_fc2925da5984.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_b6b42d05bc89.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_37228c05cdd0.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q131_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q131_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q131_4.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q131_5.webp]]"
     ],
     2,
     "AIPMT 2011 Prelims · Simple Harmonic Motion Shm",
@@ -519,7 +519,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Displacement from the mean position\n\n$y=a\\sin(\\frac{2\\pi}{T})t$\n\nAccording to problem y = a/2\n\n$a/2=a\\sin(\\frac{2\\pi}{T})t$\n\n$\\Rightarrow\\frac{\\pi}{6}=(\\frac{2\\pi}{T})t\\Rightarrow t=T/12$\n\nThis is the minimum time taken by the particle to travel half of the amplitude from the equilibrium position."
   ],
   [
-    "A mass of 2.0 kg is put on a flat pan attached to a vertical spring fixed on the ground as shown in the figure. The mass of the spring and the pan is negligible.\n\nWhen pressed slightly and released the mass executes a simple harmonic motion. The spring constant is 200 N/m. What should be the minimum amplitude of the motion so that the mass gets detached from the pan (take g = 10 m/s[[SUP:2]]).\n\n[[IMG:/assets/pyq-diagrams/physics/diag_579c7c26dafb.webp]]",
+    "A mass of 2.0 kg is put on a flat pan attached to a vertical spring fixed on the ground as shown in the figure. The mass of the spring and the pan is negligible.\n\nWhen pressed slightly and released the mass executes a simple harmonic motion. The spring constant is 200 N/m. What should be the minimum amplitude of the motion so that the mass gets detached from the pan (take g = 10 m/s[[SUP:2]]).\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q142_1.webp]]",
     [
       "10.0 cm",
       "any value less than 12.0 cm",
@@ -783,7 +783,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$x=a\\sin\\omega t$ and $y=a\\sin(\\omega t+\\pi/2)=a\\cos\\omega t$\n\nSquaring and adding: ${x}^2+{y}^2={a}^2({\\sin}^2\\omega t+{\\cos}^2\\omega t)={a}^2$\n\nThis is a circle of radius $a$, so the resultant motion is circular."
   ],
   [
-    "A particle starts with S.H.M. from the mean position as shown in the figure. Its amplitude is $A$ and its time period is $T$. At one time, its speed is half that of the maximum speed. What is this displacement?\n\n[[IMG:/assets/pyq-diagrams/physics/diag_c577a4a0533a.webp]]",
+    "A particle starts with S.H.M. from the mean position as shown in the figure. Its amplitude is $A$ and its time period is $T$. At one time, its speed is half that of the maximum speed. What is this displacement?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q134_1.webp]]",
     [
       "$\\frac{2A}{\\sqrt{3}}$",
       "$\\frac{3A}{\\sqrt{2}}$",
@@ -807,7 +807,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Potential energy due to the oscillation is maximum at the extreme position $x=A$:\n\n$U=\\frac{1}{2}k{A}^2=\\frac{1}{2}\\times 2\\times{10}^6\\times(0.01{)}^2=100\\ \\mathrm{J}$\n\nThe given total of $160\\ \\mathrm{J}$ exceeds $\\frac{1}{2}k{A}^2$; the extra $60\\ \\mathrm{J}$ is present even at the mean position and takes no part in the oscillation."
   ],
   [
-    "A simple pendulum with a bob of mass $m$ oscillates from $A$ to $C$ and back to $A$ such that $PB$ is $H$. If the acceleration due to gravity is $g$, then the velocity of the bob as it passes through $B$ is\n\n[[IMG:/assets/pyq-diagrams/physics/diag_e073238a4ee8.webp]]",
+    "A simple pendulum with a bob of mass $m$ oscillates from $A$ to $C$ and back to $A$ such that $PB$ is $H$. If the acceleration due to gravity is $g$, then the velocity of the bob as it passes through $B$ is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q128_1.webp]]",
     [
       "$mgH$",
       "$\\sqrt{2gH}$",

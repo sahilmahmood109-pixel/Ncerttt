@@ -36,7 +36,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2026 · Mole Concept",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg1596/ee8ea8d1-7ad3-407c-8508-0a47f635864b/3ccf83a0-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg1597.png]]\n\n$\\text{ Mole of urea }=\\frac{5.4}{60}=0.09$\n$\\text{ Number of hydrogen atoms }=0.09\\times 4\\times 6.022\\times 10^{23}$\n$\\ =2.1679\\times 10^{23}$\n$\\ \\simeq 2.168\\times 10^{23}$"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5dc2159a49af.webp]]\n\n$\\text{ Mole of urea }=\\frac{5.4}{60}=0.09$\n$\\text{ Number of hydrogen atoms }=0.09\\times 4\\times 6.022\\times 10^{23}$\n$\\ =2.1679\\times 10^{23}$\n$\\ \\simeq 2.168\\times 10^{23}$"
   ],
   [
     "When $1\\mathrm{dm}^{3}$ of CO[[SUB:2]] gas is passed over hot coke the volume of gaseous mixture after complete reaction at STP becomes $1.4\\mathrm{dm}^{3}$. The composition of the gaseous mixture at STP is :",
@@ -144,7 +144,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2024 · Quantitative Measures In Chemical Equations",
-    "[[TABLE]]\n[[TH]]Element || Mass percentage % || No. of moles || No. of moles/Smallest number || Simplest whole number\nA || 32% || $\\frac{32}{64}=\\frac{1}{2}$ || $\\frac{1}{2}\\times 2$ || = 1\nB || 20% || $\\frac{20}{40}=\\frac{1}{2}$ || $\\frac{1}{2}\\times 2$ || = 1\nC || 48% || $\\frac{48}{32}=\\frac{3}{2}$ || $\\frac{3}{2}\\times 2$ || = 3\n[[/TABLE]]\n\nSo, empirical formula of\n[[IMG:https://app-content.cdn.examgoal.net/image/1lvxdm5vz/13b0f776-95ca-45c6-8a99-73ffec243d46/6f29cdf0-0cfb-11ef-8086-578ef1b7ca01/file-1lvxdm5w0.png]]\n\n$\\therefore \\text{ The correct empirical formula of compound }\\mathrm{X}\\text{ is }\\mathrm{ABC}_{3}$"
+    "[[TABLE]]\n[[TH]]Element || Mass percentage % || No. of moles || No. of moles/Smallest number || Simplest whole number\nA || 32% || $\\frac{32}{64}=\\frac{1}{2}$ || $\\frac{1}{2}\\times 2$ || = 1\nB || 20% || $\\frac{20}{40}=\\frac{1}{2}$ || $\\frac{1}{2}\\times 2$ || = 1\nC || 48% || $\\frac{48}{32}=\\frac{3}{2}$ || $\\frac{3}{2}\\times 2$ || = 3\n[[/TABLE]]\n\nSo, empirical formula of\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_a241b0f14b8f.webp]]\n\n$\\therefore \\text{ The correct empirical formula of compound }\\mathrm{X}\\text{ is }\\mathrm{ABC}_{3}$"
   ],
   [
     "The density of 1 M solution of a compound 'X' is 1.25 g mL${}^{-1}$. The correct option for the molality of solution is (Molar mass of compound X = 85 g):",
@@ -216,7 +216,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2021 · Mole Concept",
-    "Based on above calculation, possible empirical formula is CH[[SUB:3]].\n[[IMG:https://app-content.cdn.examgoal.net/fly/1000/image/1kwkoyvgv/afab94f4-8b54-4555-9f36-6e55d47616f2/125985f0-5116-11ec-8b37-65948d6947dd/file-1kwkoyvgw.jpeg]]"
+    "Based on above calculation, possible empirical formula is CH[[SUB:3]].\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_c0c39fa4db75.webp]]"
   ],
   [
     "One mole of carbon atom weighs $12\\ \\mathrm{g}$, the number of atoms in it is equal to, (Mass of carbon-12 is $1.9926\\times 10^{-23}\\ \\mathrm{g}$)",

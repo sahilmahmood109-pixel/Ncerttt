@@ -39,7 +39,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$$\\begin{aligned}&\\overrightarrow{\\mathrm{V}}=\\frac{\\mathrm{d}\\overrightarrow{\\mathrm{r}}}{\\mathrm{dt}}=4\\hat{\\mathrm{i}}+4\\mathrm{t}\\hat{\\mathrm{j}}+0\\hat{\\mathrm{k}} \\\\ &\\text{at}\\mathrm{t}=1\\sec \\\\ &\\overrightarrow{\\mathrm{V}}=4\\hat{\\mathrm{i}}+4(1)\\hat{\\mathrm{j}} \\\\ &|\\overrightarrow{\\mathrm{V}}|=\\sqrt{{4}^2+{4}^2}=4\\sqrt{2} \\\\ &\\tan\\alpha=\\frac{4}{4}=1 \\\\ &\\alpha={45}^{\\circ}\\end{aligned}$$"
   ],
   [
-    "A ball is projected from point A with velocity $20\\ \\mathrm{m}{\\ \\mathrm{s}}^{-1}$ at an angle ${60}^{\\circ}$ to the horizontal direction. At the highest point $\\mathrm{B}$ of the path (as shown in figure), the velocity $\\mathrm{v}\\mathrm{m}{\\mathrm{s}}^{-1}$ of the ball will be:\n\n[[IMG:/assets/pyq-diagrams/physics/diag_54fb0836edaf.webp]]",
+    "A ball is projected from point A with velocity $20\\ \\mathrm{m}{\\ \\mathrm{s}}^{-1}$ at an angle ${60}^{\\circ}$ to the horizontal direction. At the highest point $\\mathrm{B}$ of the path (as shown in figure), the velocity $\\mathrm{v}\\mathrm{m}{\\mathrm{s}}^{-1}$ of the ball will be:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q141_1.webp]]",
     [
       "20",
       "$10\\sqrt{3}$",
@@ -171,7 +171,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Assume initial velocity = u\n\n[[IMG:/assets/pyq-diagrams/physics/diag_0825cb21f65d.webp]]\n\n[[IMG:/assets/pyq-diagrams/physics/diag_be4ed3b6d45a.webp]]\n\nIn first case, Moved distance, (x[[SUB:1]]) = $\\frac{{u}^2}{2g\\sin{60}^{o}}$\n\nIn second case, Moved distance, (x[[SUB:2]]) = $\\frac{{u}^2}{2g\\sin{30}^{o}}$\n\n$\\therefore$ $\\frac{{x}_1}{{x}_2}=\\frac{\\sin{30}^{o}}{\\sin{60}^{o}}$ = $\\frac{1\\times 2}{2\\times\\sqrt{3}}$ = $\\frac{1}{\\sqrt{3}}$"
   ],
   [
-    "A particle moving with velocity\n$\\overrightarrow{V}$ is acted by three forces shown by the vector triangle PQR. The velocity of the particle will :\n\n[[IMG:/assets/pyq-diagrams/physics/diag_1c4133a2526a.webp]]",
+    "A particle moving with velocity\n$\\overrightarrow{V}$ is acted by three forces shown by the vector triangle PQR. The velocity of the particle will :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q154_1.webp]]",
     [
       "remain constant",
       "increase",
@@ -315,7 +315,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Vector triple product of three vectors $\\overrightarrow{A}$, $\\overrightarrow{B}$ and $\\overrightarrow{C}$ is\n\n$\\overrightarrow{A}\\times(\\overrightarrow{B}\\times\\overrightarrow{C})=(\\overrightarrow{A}.\\overrightarrow{C})\\overrightarrow{B}-(\\overrightarrow{A}.\\overrightarrow{B})\\overrightarrow{C}$\n\nGiven: $\\overrightarrow{A}.\\overrightarrow{B}=0,\\overrightarrow{A}.\\overrightarrow{C}=0$\n\n$\\therefore$$\\overrightarrow{A}\\times(\\overrightarrow{B}\\times\\overrightarrow{C})=0$\n\nThus the vector $\\overrightarrow{A}$\nis parallel to vector $\\overrightarrow{B}\\times\\overrightarrow{C}$\n."
   ],
   [
-    "The velocity of a projectile at the initial point A is $(2\\hat{i}+3\\hat{j})$ m/s. Its velocity (in m/s) at point B is\n\n[[IMG:/assets/pyq-diagrams/physics/diag_8157d23cad39.webp]]",
+    "The velocity of a projectile at the initial point A is $(2\\hat{i}+3\\hat{j})$ m/s. Its velocity (in m/s) at point B is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q118_1.webp]]",
     [
       "$2\\hat{i}-3\\hat{j}$",
       "$2\\hat{i}+3\\hat{j}$",
@@ -435,7 +435,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\overrightarrow{u}=3\\hat{i}+4\\hat{j}$,  $\\overrightarrow{a}=0.4\\hat{i}+0.3\\hat{j}$\n\n$\\Rightarrow{u}_{x}=3units,{u}_{y}=4units$\n\n${a}_{x}=0.4units,{a}_{y}=0.3units$\n\n$\\therefore$ v[[SUB:x]]= u[[SUB:x]] + a[[SUB:x]] $\\times$ 10 = 3 + 4 = 7 units\n\nand v[[SUB:y]] = 4 + 0.3 $\\times$ 10 = 4 + 3 = 7 units\n\n$\\therefore v=\\sqrt{{v}_{x}^2+{v}_{y}^2}=7\\sqrt{2}$ units"
   ],
   [
-    "Six vectors, $\\overrightarrow{a}$ through $\\overrightarrow{f}$ have the magnitudes and directions indicated in the figure. Which of the following statements is true ?\n\n[[IMG:/assets/pyq-diagrams/physics/diag_a8916328f9b0.webp]]",
+    "Six vectors, $\\overrightarrow{a}$ through $\\overrightarrow{f}$ have the magnitudes and directions indicated in the figure. Which of the following statements is true ?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-prelims_q141_1.webp]]",
     [
       "$\\overrightarrow{b}+\\overrightarrow{c}=\\overrightarrow{f}$",
       "$\\overrightarrow{d}+\\overrightarrow{c}=\\overrightarrow{f}$",
@@ -663,7 +663,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Given: speed of boat in still water ${v}_{b}=5\\ \\mathrm{km}/\\mathrm{h}$, width $d=1.0\\ \\mathrm{km}$, time $t=15\\ \\min=\\frac{1}{4}\\ \\mathrm{h}$.\n\nAlong the shortest path (straight across) the resultant velocity is perpendicular to the bank: $v=\\frac{d}{t}=\\frac{1.0}{1/4}=4\\ \\mathrm{km}/\\mathrm{h}$.\n\nThe boat's velocity relative to water is the hypotenuse: ${v}_{b}^2={v}^2+{v}_{r}^2$.\n\n${v}_{r}=\\sqrt{{5}^2-{4}^2}=\\sqrt{9}=3\\ \\mathrm{km}/\\mathrm{h}$"
   ],
   [
-    "Two particles $A$ and $B$ are connected by a rigid rod $AB$. The rod slides along perpendicular rails as shown here. The velocity of $A$ to the right is $10\\ \\mathrm{m}/\\mathrm{s}$. What is the velocity of $B$ when angle $\\alpha={60}^{\\circ}$?\n\n[[IMG:/assets/pyq-diagrams/physics/diag_f4bce12a6fa1.webp]]",
+    "Two particles $A$ and $B$ are connected by a rigid rod $AB$. The rod slides along perpendicular rails as shown here. The velocity of $A$ to the right is $10\\ \\mathrm{m}/\\mathrm{s}$. What is the velocity of $B$ when angle $\\alpha={60}^{\\circ}$?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1998_q121_1.webp]]",
     [
       "$9.8\\ \\mathrm{m}/\\mathrm{s}$",
       "$10\\ \\mathrm{m}/\\mathrm{s}$",

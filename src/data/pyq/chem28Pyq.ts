@@ -24,10 +24,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "RE-NEET 2026 · Proteins And Enzymes",
-    "In case both nitrogen and sulphur are present in an organic compound, it gives blood red colour with sodium nitroprusside.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp0fq9o/481d1373-c04f-4572-9d87-9bf461b31bcd/551d4fc0-6e1c-11f1-900e-4106e508ad92/file-jaoe38c1mqp0fq9p.png]]"
+    "In case both nitrogen and sulphur are present in an organic compound, it gives blood red colour with sodium nitroprusside.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_387049407823.webp]]"
   ],
   [
-    "$\\text{ Match the vitamins in List I with their sources in List II }$\n\n$\\ \\text{ List I }\\ \\ \\text{ List II }$\n$\\text{ A. }\\ \\text{ vitamin A }\\ \\text{ I. }\\ \\text{ meat }\\text{ B. }\\ \\text{ vitamin B }_{12}\\ \\text{ II. }\\ \\text{ sunflower oil }$\n$\\text{ C. }\\ \\text{ vitamin E }\\ \\text{ III. }\\ \\text{ green leafy vegetables }$\n$\\text{ D }\\ \\text{ vitamin K }\\ \\text{ IV. }\\ \\text{ carrots }$\n\nChoose the correct answer from the options given below.",
+    "$\\text{ Match the vitamins in List I with their sources in List II }$\n\n$\\ \\text{ List I }\\ \\ \\text{ List II }$\n$\\text{ A. }\\ \\text{ vitamin A }\\ \\text{ I. }\\ \\text{ meat }\\text{ B. }\\ \\text{ vitamin B }_{12}\\ \\text{ II. }\\ \\text{ sunflower oil }$\n$\\text{ C. }\\ \\text{ vitamin E }\\ \\text{ III. }\\ \\text{ green leafy vegetables }$\n$\\text{ D }\\ \\text{ vitamin K }\\ \\text{ IV. }\\ \\text{ carrots }$\n\nChoose the correct answer from the options given below.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q110_1.webp]]",
     [
       "A-III, B-I, C-IV, D-II",
       "A-II, B-III, C-IV, D-I",
@@ -60,7 +60,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2025 · Carbohydrates",
-    "D-Fructose is found in honey and is a keto sugar.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1maqvgy3m/9d2bee25-69eb-4729-92d9-b25bb9ef263d/04906820-325f-11f0-99a5-1f284161922b/file-6y3zli1maqvgy3n.png]]\n\n$\\text{ D-(-) - Fructose }$"
+    "D-Fructose is found in honey and is a keto sugar.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d355ba294901.webp]]\n\n$\\text{ D-(-) - Fructose }$"
   ],
   [
     "Match List-I with List-II.\n\n[[TABLE]]\n[[TH]] || List - I (Name of Vitamin) || || List - II (Deficiency disease)\nA || Vitamin $B_{12}$ || I || Cheilosis\nB || Vitamin $D$ || II || Convulsions\nC || Vitamin $B_{2}$ || III || Rickets\nD || Vitamin $B_{6}$ || IV || Pernicious anaemia\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
@@ -108,7 +108,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2023 · Vitamins And Nucleic Acids",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1lhu5a4xy/66dda35e-6860-40e1-840e-bacf344a1c36/766ff260-f609-11ed-9fa4-ad2c1361782f/file-1lhu5a4xz.png]]\n\nBase link with 1' position of sugar in nucleoside so statement I is correct.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lhu60cx2/461f90c4-62c3-4639-b0fd-1d63de48baf1/4fa2c060-f60c-11ed-9fa4-ad2c1361782f/file-1lhu60cx3.png]]\n\n$\\rightarrow$ When nucleoside is linked to phosphoric acid at 5' position of sugar moiety we get a nucleotide\nStatement II is incorrect because not link with phosphorous acid."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5ee8cd288963.webp]]\n\nBase link with 1' position of sugar in nucleoside so statement I is correct.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_142aaacc93e1.webp]]\n\n$\\rightarrow$ When nucleoside is linked to phosphoric acid at 5' position of sugar moiety we get a nucleotide\nStatement II is incorrect because not link with phosphorous acid."
   ],
   [
     "The incorrect statement about denaturation of proteins is :",
@@ -228,7 +228,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2018 · Proteins And Enzymes",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka1b8jbh/25ad9fab-45f0-431a-91ad-401f131116c4/b892a7d0-92e0-11ea-aedc-f1c8d8e0194b/file-1qpqahkka1b8jbi-320w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_6ba31a723631.webp]]"
   ],
   [
     "Which of the following statements is not correct?",
@@ -255,7 +255,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The central dogma of molecular genetics is\n\nDNA $\\overset{Transcription}{\\longrightarrow }$ RNA $\\overset{Translation}{\\longrightarrow }$ Proteins"
   ],
   [
-    "The correct corresponding order of names of four aldoses with configuration given below\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59escbj/c1bf09a0-ab2b-4b52-aa65-1f98033fbe13/cb09aef0-3457-11ea-92dd-4b9c3519996f/file-7k9k2k59escbk-680w.jpg]]\n\nrespectively, is",
+    "The correct corresponding order of names of four aldoses with configuration given below\n\nrespectively, is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q101_1.webp]]",
     [
       "L-erythrose, L-threose, L-erythrose, D-threose",
       "D-threose, D-erythrose, L-threose, L-erythrose",
@@ -264,7 +264,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2016 Phase 2 · Carbohydrates",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59ex5vr/a3a6aa3a-64ad-4c19-bfd5-3d0e10ac4972/511c3170-3458-11ea-92dd-4b9c3519996f/file-7k9k2k59ex5vs-386w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_e374ac84290f.webp]]"
   ],
   [
     "The correct statement regarding RNA and DNA, respectively is",
@@ -317,14 +317,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "D(+)-glucose reacts with hydroxyl amine and yields an oxime. The structure of the oxime would be",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59f1f47/f5c1cb81-5687-49a5-9427-191d7aa1e9ae/c77aed70-3458-11ea-92dd-4b9c3519996f/file-7k9k2k59f1f48-452w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59f6ar4/b5fde22d-4b10-4221-aca1-4d0bd089a6f5/4f27bf00-3459-11ea-92dd-4b9c3519996f/file-7k9k2k59f6ar5-473w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59fb8mk/4510455b-2e86-455d-94d4-3251b83c52b8/d88eeac0-3459-11ea-92dd-4b9c3519996f/file-7k9k2k59fb8ml-459w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59fgbug/f98e86ed-8469-4262-aea9-d4ab4c7244ad/66173780-345a-11ea-92dd-4b9c3519996f/file-7k9k2k59fgbuh-454w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q111_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q111_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q111_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q111_4.webp]]"
     ],
     4,
     "AIPMT 2014 · Proteins And Enzymes",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59fjmso/98da8c1d-0a05-4efe-9c3e-9dae18895e6e/c1fa2a80-345a-11ea-92dd-4b9c3519996f/file-7k9k2k59fjmsp-431w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a2c1f34534ff.webp]]"
   ],
   [
     "In DNA, the linkages between different nitrogenous bases are",
@@ -444,7 +444,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2009 · Proteins And Enzymes",
-    "Thyroxine contains iodine\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k584d8fq/d1302f3a-cb2d-4252-bb57-45b63056109f/42f5b960-33a2-11ea-92dd-4b9c3519996f/file-7k9k2k584d8fr-500w.jpg]]"
+    "Thyroxine contains iodine\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_a6f870d38d36.webp]]"
   ],
   [
     "In DNA, the complimentary bases are",
@@ -519,7 +519,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Glucagon is a single chain peptide of 29\namino acids, synthesised by the $\\alpha$-cells in the islets\nof Langerhans of the pancreas."
   ],
   [
-    "During the process of digestion, the proteins present in food materials are hydrolysed to amino acids. The two enzymes involved in the process-\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59gdfgi/99f24068-bdb0-48f5-a15b-4482f8bb72bf/fe954620-345d-11ea-92dd-4b9c3519996f/file-7k9k2k59gdfgj-500w.jpg]]\n\nare respectively",
+    "During the process of digestion, the proteins present in food materials are hydrolysed to amino acids. The two enzymes involved in the process-\n\nare respectively\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2006_q112_1.webp]]",
     [
       "invertase and zymase",
       "amylase and maltase",
@@ -528,7 +528,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2006 · Proteins And Enzymes",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59gfqrx/4e0e094b-f382-45d0-9ecc-d6460bb077ec/3ef18fd0-345e-11ea-92dd-4b9c3519996f/file-7k9k2k59gfqry-320w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_605d3a2eec27.webp]]"
   ],
   [
     "Which functional group participates in disulphide bond formation in proteins?",
@@ -617,14 +617,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following structures represents the peptide chain?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59ja1xi/507dd63b-9344-4c39-a6f8-4b8073da635c/5c17de60-3469-11ea-92dd-4b9c3519996f/file-7k9k2k59ja1xj-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59jgpvu/8f3774b1-d237-4356-a550-6ed4b206fdf2/1573a6a0-346a-11ea-92dd-4b9c3519996f/file-7k9k2k59jgpvv-500w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59jk3w7/ad678317-38f7-4b52-b320-2c370d989d54/73b39c70-346a-11ea-92dd-4b9c3519996f/file-7k9k2k59jk3w8-500w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59jm3rj/09f66247-fa72-43e4-8c82-626b50f04c01/ab3841f0-346a-11ea-92dd-4b9c3519996f/file-7k9k2k59jm3rk-680w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q114_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q114_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q114_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q114_4.webp]]"
     ],
     3,
     "AIPMT 2004 · Proteins And Enzymes",
-    "In peptide linkage i.e., (– CONH) group,\nthe carboxyl group of one amino acid molecule forms\nan amide by combination with the amino group of\nthe next amino acid molecule with the liberation of\nwater molecule.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59jrisu/4ce8d2ea-eb51-4721-8800-f9ba20339a75/41e170e0-346b-11ea-92dd-4b9c3519996f/file-7k9k2k59jrisv-414w.jpg]]"
+    "In peptide linkage i.e., (– CONH) group,\nthe carboxyl group of one amino acid molecule forms\nan amide by combination with the amino group of\nthe next amino acid molecule with the liberation of\nwater molecule.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_3cc25fa0056e.webp]]"
   ],
   [
     "Vitamin B[[SUB:12]] contains",
@@ -660,7 +660,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2003 · Vitamins And Nucleic Acids",
-    "Phospholipids are derivatives of glycerol\nin which two of the hydroxyl groups are\nesterified with fatty acids while the third is\nesterified with some derivative of phosphoric\nacid with some alcohol such as choline,\nethanolamine, serine or inositol.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59l2nnr/72d0652b-efe6-43f4-9e89-44904e999284/60a9e570-3470-11ea-92dd-4b9c3519996f/file-7k9k2k59l2nns-427w.jpg]]"
+    "Phospholipids are derivatives of glycerol\nin which two of the hydroxyl groups are\nesterified with fatty acids while the third is\nesterified with some derivative of phosphoric\nacid with some alcohol such as choline,\nethanolamine, serine or inositol.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_79e3524f86a3.webp]]"
   ],
   [
     "Chargaff's rule states that in an organism",
@@ -735,16 +735,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Starch is also know as amylum which\noccurs in all green plants. A molecule of starch\n(C[[SUB:6]]H[[SUB:10]]O[[SUB:5]])[[SUB:n]] is built of a large number of\n$\\alpha$-glucose ring joined through oxygen-atom."
   ],
   [
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59lzljd/3e808493-c8d6-48b8-8af6-89f87b9baf31/f4b9eb90-3473-11ea-92dd-4b9c3519996f/file-7k9k2k59lzlje-320w.jpg]]\n\nWhich statement is incorrect about peptide bond?",
+    "Which statement is incorrect about peptide bond?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q115_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q115_2.webp]]",
     [
       "C $-$ N bond length in proteins is longer than usual bond length of C $-$ N bond.",
-      "Spectroscopic analysis shows planar structure of\ngroup.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59m2zlg/ec677b96-66e4-4e6b-96ba-f467f128a17e/53035740-3474-11ea-92dd-4b9c3519996f/file-7k9k2k59m2zlh-296w.jpg]]",
+      "Spectroscopic analysis shows planar structure of\ngroup.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_6c7f59d06491.webp]]",
       "C $-$ N bond length in proteins is smaller than usual bond length of C $-$ N bond.",
       "None of the above."
     ],
     1,
     "AIPMT 2001 · Proteins And Enzymes",
-    "Due to resonance C — N bond in protein\nacquires double bond character and is smaller\nthan usual C — N bond.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59m5wxe/a2427958-6362-4bbf-b61d-75b217674a58/a4611d20-3474-11ea-92dd-4b9c3519996f/file-7k9k2k59m5wxf-500w.jpg]]\n\nThe question asks for the incorrect statement. Statement (A) says this bond is longer than usual, so (A) is incorrect. Statements (B) and (C) are correct: the same resonance also keeps the group planar."
+    "Due to resonance C — N bond in protein\nacquires double bond character and is smaller\nthan usual C — N bond.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_5c720a4ab57b.webp]]\n\nThe question asks for the incorrect statement. Statement (A) says this bond is longer than usual, so (A) is incorrect. Statements (B) and (C) are correct: the same resonance also keeps the group planar."
   ],
   [
     "$\\alpha$ -$D$-glucose and $\\beta$-$D$-glucose are",
@@ -756,7 +756,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2000 · Carbohydrates",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59m8zoh/b48a4e21-d443-4ffb-a01c-226a73aabca2/f9eed110-3474-11ea-92dd-4b9c3519996f/file-7k9k2k59m8zoi-500w.jpg]]\n\nHere 1[[SUP:st]] carbon atom becomes asymmetric giving\ntwo isomers which differ in the configuration of the\nasymmetric carbon. These two isomers are called as\nanomers."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_44e481eb4465.webp]]\n\nHere 1[[SUP:st]] carbon atom becomes asymmetric giving\ntwo isomers which differ in the configuration of the\nasymmetric carbon. These two isomers are called as\nanomers."
   ],
   [
     "Which one is responsible for production of energy in bio-reaction?",

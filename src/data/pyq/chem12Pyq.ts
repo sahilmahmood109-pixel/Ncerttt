@@ -3,7 +3,7 @@ import { buildChapterPyqs, RawPyqTuple } from './pyqHelper';
 
 const RAW_PYQS: RawPyqTuple[] = [
   [
-    "$\\text{ The following carbocation is stabilized by the interaction of the empty }p\\text{ orbital with }$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp0g3zf/a48184ef-7782-43eb-a348-676edc23b0f4/5fb58fb0-6e1c-11f1-900e-4106e508ad92/file-jaoe38c1mqp0g3zg.png]]",
+    "$\\text{ The following carbocation is stabilized by the interaction of the empty }p\\text{ orbital with }$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_474a7e1b7b01.webp]]",
     [
       "empty $\\sigma ^{*}$ and empty $\\pi ^{*}$ orbitals",
       "filled $\\sigma$ and filled $\\pi$ orbitals",
@@ -12,10 +12,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "RE-NEET 2026 · Stability Of Intermediate",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp0fp5m/f51927b0-c268-40ac-b38c-0e2b17ab2937/544147a0-6e1c-11f1-900e-4106e508ad92/file-jaoe38c1mqp0fp5n.png]]\nDue to resonance it is stabilised by filled $\\pi$ orbital.\nDue to hyperconjugation, it is stabilised by filled $\\sigma$ orbitals."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8a44fddeb332.webp]]\nDue to resonance it is stabilised by filled $\\pi$ orbital.\nDue to hyperconjugation, it is stabilised by filled $\\sigma$ orbitals."
   ],
   [
-    "$\\text{ The correct IUPAC name of the following compound is : }$\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg18mi/533dfb5f-8f07-4c6a-b102-a41f5208a818/3f6a04a0-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg18mj.png]]",
+    "$\\text{ The correct IUPAC name of the following compound is : }$\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ef30b2c80aee.webp]]",
     [
       "3-ethyl-5-methylheptane",
       "2,4-diethylhexane",
@@ -24,7 +24,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2026 · Iupac Nomenclature",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg11db/195f4322-3b66-4979-a5dc-d200afddd19b/39cf3bf0-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg11dc.png]]\nIUPAC name : 3-ethyl-5-methylheptane\n\n• Numbering of parent chain should follow lowest locant rule.\n\n• Prefixes should be written in alphabetical order."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_94b06c92a79d.webp]]\nIUPAC name : 3-ethyl-5-methylheptane\n\n• Numbering of parent chain should follow lowest locant rule.\n\n• Prefixes should be written in alphabetical order."
   ],
   [
     "During Lassaigne's test, the elements present in an organic compound are converted from :",
@@ -51,7 +51,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Nitrogen, sulphur, halogens and phosphorus present in an organic compound are detected by \"Lassaigne's test\".\n\n$\\mathrm{Na}+\\mathrm{C}+\\mathrm{N}\\overset{\\Delta }{\\rightarrow \\leftarrow }\\ \\mathrm{NaCN}2\\mathrm{Na}\\ +\\mathrm{S}\\overset{\\Delta }{\\rightarrow \\leftarrow }\\ \\mathrm{Na}_{2}\\ \\text{ }\\mathrm{S}$\n$\\mathrm{Na}+\\mathrm{X}\\overset{\\Delta }{\\rightarrow \\leftarrow }\\ \\mathrm{NaX}_{(\\mathrm{X}=\\mathrm{Cl},\\mathrm{Br},\\mathrm{l})}$"
   ],
   [
-    "How many products (including stereoisomers) are expected from monochlorination of the following compound?\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1maqs2mh9/b3add9c6-c4ff-4c68-8735-8418a58f6374/badf1fd0-3251-11f0-9497-ffe8ce0d3464/file-jaoe38c1maqs2mha.png]]",
+    "How many products (including stereoisomers) are expected from monochlorination of the following compound?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q105_1.webp]]",
     [
       "5",
       "6",
@@ -60,7 +60,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2025 · Isomerism",
-    "Possible monochlorination products:\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1maqs3c38/11375c88-22ca-4293-a802-c6782b298f29/cea7ab40-3251-11f0-9497-ffe8ce0d3464/file-jaoe38c1maqs3c39.png]]\n\nTotal 6 isomers."
+    "Possible monochlorination products:\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_bdff55e4e238.webp]]\n\nTotal 6 isomers."
   ],
   [
     "Total number of possible isomers (both structural as well as stereoisomers) of cyclic ethers of molecular formula $\\mathrm{C}_{4}\\mathrm{H}_{8}\\ \\mathrm{O}$ is :",
@@ -72,10 +72,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2025 · Isomerism",
-    "For cyclic ethers O should be in ring * carbon here is chiral\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1maqvlqgm/020ead98-e062-43f9-85ed-1697d7147000/89b57d60-325f-11f0-99a5-1f284161922b/file-6y3zli1maqvlqgn.png]]\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1maqvm6wo/4330caca-8aac-41dd-94f2-bba34169fbe1/9669bf80-325f-11f0-99a5-1f284161922b/file-6y3zli1maqvm6wp.png]]\n\nTotal number of isomers $=2+1+1+1+2+1+2=10$"
+    "For cyclic ethers O should be in ring * carbon here is chiral\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_03a3fe1c6645.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_6e19f49e992b.webp]]\n\nTotal number of isomers $=2+1+1+1+2+1+2=10$"
   ],
   [
-    "Among the given compounds I-III, the correct order of bond dissociation energy of C-H bond marked with * is :\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1maqwz74n/aee4055d-f622-42ac-9894-9bf83781f22d/e93b6e70-3264-11f0-99a5-1f284161922b/file-6y3zli1maqwz74o.png]]",
+    "Among the given compounds I-III, the correct order of bond dissociation energy of C-H bond marked with * is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q120_1.webp]]",
     [
       "III $>$ II $>$ I",
       "II $>$ III $>$ I",
@@ -84,7 +84,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2025 · Stability Of Intermediate",
-    "I.\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1maqx12qa/8efcef55-5d3a-4999-8a7e-ed7bf1a25959/1d73cf20-3265-11f0-99a5-1f284161922b/file-6y3zli1maqx12qb.png]]\ncarbon of this bond is sp${}^{2}$ hybridised\nII.\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1maqx1r00/902f3f46-10d7-4e5c-bf2e-d91d14a36659/30334f00-3265-11f0-99a5-1f284161922b/file-6y3zli1maqx1r01.png]]\ncarbon of this bond is sp hybridised\nIII.\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1maqx2a6k/6a552268-875b-4269-b938-834702357e56/3f04a4c0-3265-11f0-99a5-1f284161922b/file-6y3zli1maqx2a6l.png]]\ncarbon of this bond is sp${}^{3}$ hybridised\nHigher the percentage s character, stronger is C-H bond. Correct order of bond dissociation energy of C-H bond:\n$II>I>III$"
+    "I.\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_a5b3656ed1ca.webp]]\ncarbon of this bond is sp${}^{2}$ hybridised\nII.\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b1545a1c948b.webp]]\ncarbon of this bond is sp hybridised\nIII.\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d26c45aa3e99.webp]]\ncarbon of this bond is sp${}^{3}$ hybridised\nHigher the percentage s character, stronger is C-H bond. Correct order of bond dissociation energy of C-H bond:\n$II>I>III$"
   ],
   [
     "Match List-I with List-II\n\n[[TABLE]]\n[[TH]] || List - I (Mixture) || || List - II (Method of separation)\nA || $\\mathrm{CHCl}_{3}+\\mathrm{C}_{6}\\ \\mathrm{H}_{5}\\ \\mathrm{NH}_{2}$ || I || Distillation under reduced pressure\nB || Crude oil in petroleum industry || II || Steam distillation\nC || Glycerol from spent-lye || III || Fractional distillation\nD || Aniline - water || IV || Simple distillation\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
@@ -108,7 +108,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2025 · Isomerism",
-    "Cis-trans isomers shown by:\nCondition: Restricted rotation around double bond\nOr\nDifferent group around double bond\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mar0cdri/b6db3c86-8cf3-4b5f-9c58-8d079738403f/1343db00-3272-11f0-9170-5f0db76e6cec/file-jaoe38c1mar0cdrk.png]]"
+    "Cis-trans isomers shown by:\nCondition: Restricted rotation around double bond\nOr\nDifferent group around double bond\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b7698fee7210.webp]]"
   ],
   [
     "Match List-I with List-II\n\n[[TABLE]]\n[[TH]] || List - I (Ion) || || List - II (Group Number in Cation Analysis)\nA || $\\mathrm{Co}^{2+}$ || I || Group-I\nB || $\\mathrm{Mg}^{2+}$ || II || Group-III\nC || $\\mathrm{Pb}^{2+}$ || III || Group-IV\nD || $\\mathrm{Al}^{3+}$ || IV || Group-VI\n[[/TABLE]]\n\nChoose the correct answer from the options given below :",
@@ -123,7 +123,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[TABLE]]\n[[TH]] || List - I (Ion) || || List - II (Group Number in Cation Analysis)\nA || $\\mathrm{Co}^{2+}$ || I || Group-IV\nB || $\\mathrm{Mg}^{2+}$ || II || Group-VI\nC || $\\mathrm{Pb}^{2+}$ || III || Group-I\nD || $\\mathrm{Al}^{3+}$ || IV || Group-III\n[[/TABLE]]"
   ],
   [
-    "The correct IUPAC name of the compound\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly02xdyu/03fae68a-baf5-4848-8f27-c7cc065529fb/6b972960-3610-11ef-89cd-638d7b23690e/file-jaoe38c1ly02xdyv.png]]\n\nis :",
+    "The correct IUPAC name of the compound\n\nis :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q115_1.webp]]",
     [
       "4-ethyl-1-fluoro-2-nitrobenzene",
       "4-ethyl-1-fluoro-6-nitrobenzene",
@@ -132,7 +132,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2024 (Re-Examination) · Iupac Nomenclature",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly0307i7/6ee881f0-7bfa-431d-97f7-543846fae667/ba06a8f0-3610-11ef-89cd-638d7b23690e/file-jaoe38c1ly0307i8.png]]\n\n$\\text{ 4-ethyl-1-fluoro-2-nitrobenzene }$"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_b5ebc3e7f635.webp]]\n\n$\\text{ 4-ethyl-1-fluoro-2-nitrobenzene }$"
   ],
   [
     "A steam volatile organic compound which is immiscible with water has a boiling point of $250^{\\circ }\\mathrm{C}$. During steam distillation, a mixture of this organic compound and water will boil :",
@@ -168,19 +168,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2024 (Re-Examination) · Stability Of Intermediate",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly0vcpe0/41a8de4f-608b-43d0-92f2-49e6fc740042/952aa080-367f-11ef-9361-ddcbb8a49b50/file-jaoe38c1ly0vcpe1.png]]\n\nMethyl group attached to a positively charged carbon atom stabilizes the carbocation due to hyperconjugation and +I effect."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_f5e3ce6743d0.webp]]\n\nMethyl group attached to a positively charged carbon atom stabilizes the carbocation due to hyperconjugation and +I effect."
   ],
   [
     "The most stable carbocation among the following is :",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvw4xdnv/d3db1ac2-12bc-42fc-ad8c-d974246f2bc6/ac4203b0-0c4c-11ef-80c6-772aa978e693/file-1lvw4xdnw.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvw4xqj9/953db0e9-ed99-4202-93d8-a25a36678487/b6337c50-0c4c-11ef-80c6-772aa978e693/file-1lvw4xqja.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvw4y4kx/3e9df747-807d-4f59-be7c-6fae4dd7ed16/c10d5920-0c4c-11ef-80c6-772aa978e693/file-1lvw4y4ky.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvw4yg08/1b6297aa-a235-47fd-88ac-ad7ee00f3256/c9e09080-0c4c-11ef-80c6-772aa978e693/file-1lvw4yg09.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q110_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q110_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q110_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q110_4.webp]]"
     ],
     4,
     "NEET 2024 · Stability Of Intermediate",
-    "The stability of carbocation can be described by the hyperconjugation. Greater the extent of hyperconjugation, more is the stability of carbocation.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lvw4zo4u/831229db-c89f-43e8-95b0-9e14702e80fe/ebf737f0-0c4c-11ef-80c6-772aa978e693/file-1lvw4zo4v.png]]\n\nStability order of carbocations $=(4)>(2)>(1)>(3)$"
+    "The stability of carbocation can be described by the hyperconjugation. Greater the extent of hyperconjugation, more is the stability of carbocation.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_4d2de47d6aad.webp]]\n\nStability order of carbocations $=(4)>(2)>(1)>(3)$"
   ],
   [
     "A compound with a molecular formula of $\\mathrm{C}_{6}\\mathrm{H}_{14}$ has two tertiary carbons. Its IUPAC name is :",
@@ -192,7 +192,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2024 · Iupac Nomenclature",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1lvwm7weh/d53e28ea-d80d-4fb9-bfa5-64e2be0701c5/4c0562a0-0c90-11ef-b793-21d3b99c5566/file-1lvwm7wej.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_70affd139bde.webp]]"
   ],
   [
     "On heating, some solid substances change from solid to vapour state without passing through liquid state. The technique used for the purification of such solid substances based on the above principle is known as",
@@ -233,10 +233,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which amongst the following compounds/species is least basic?",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1litn0utq/0d0b7ff4-617e-4e1c-9592-be168e27f567/4764d2e0-098e-11ee-a44e-8b2ccbee719a/file-6y3zli1litn0utr.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1litn0r8n/9937be1d-b907-470e-8112-ed74e945d11d/449fbf70-098e-11ee-a44e-8b2ccbee719a/file-6y3zli1litn0r8o.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1litn0nlq/6848d721-4db1-4b5c-9943-7cfbba45d91d/41d099e0-098e-11ee-a44e-8b2ccbee719a/file-6y3zli1litn0nlr.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1litn0jz4/54873064-e0bb-4f6f-81d9-70bb3c7a5b4a/3f032200-098e-11ee-a44e-8b2ccbee719a/file-6y3zli1litn0jz5.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q105_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q105_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q105_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q105_4.webp]]"
     ],
     2,
     "NEET 2023 Manipur · Acid And Base Strength",
@@ -252,7 +252,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2023 Manipur · Isomerism",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1litmxprd/29942e47-8cda-44b5-957c-e3c4de63ddd9/f00dd0a0-098d-11ee-a44e-8b2ccbee719a/file-6y3zli1litmxpre.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_2ba72ff5ac15.webp]]"
   ],
   [
     "Given below are two statements:\nStatement I : In an organic compound, when inductive and electromeric effects operate in opposite directions, the inductive effect predominates.\nStatement II : Hyperconjugation is observed in o-xylene.\nIn the light of the above statements, choose the correct answer from the options given below :",
@@ -276,7 +276,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2023 · Iupac Nomenclature",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1lho6vn9k/c1c705b8-60be-47d5-aaf4-d15e1c0bce0d/01d0d080-f2c3-11ed-809d-67228f56bb79/file-1lho6vn9l.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d9837abed197.webp]]"
   ],
   [
     "In Lassaigne's extract of an organic compound, both nitrogen and sulphur are present, which gives blood red colour with $\\mathrm{Fe}^{3+}$ due to the formation of-",
@@ -291,7 +291,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Sol. In case nitrogen and sulphur both are present in an organic compound, sodium thiocyanate is formed, it give blood red colour and no prussian blue since there are no free cyanide Ions\n$\\mathrm{Na}+\\mathrm{C}+\\mathrm{N}+\\mathrm{S}\\rightarrow \\ \\mathrm{NaSCN}$\n$\\mathrm{Fe}^{+3}+\\mathrm{SCN}^{\\ominus }\\ \\longrightarrow \\ [\\mathrm{Fe}(\\mathrm{SCN}\\ )]^{2+}$ Blood red"
   ],
   [
-    "Consider the following compounds/species:\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mpfjrepq/f028fdfe-8b33-41a7-ab06-749f119cb5f2/d97ad5e0-551b-11f1-b615-554cc3124049/file-6y3zli1mpfjrepr.png]]\n\nThe number of compounds/species which obey Huckel's rule is ___________.",
+    "Consider the following compounds/species:\n\nThe number of compounds/species which obey Huckel's rule is ___________.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q116_1.webp]]",
     [
       "6",
       "2",
@@ -303,7 +303,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Huckle's rule = (4n + 2)$\\pi$ electrons\nComp (i), (ii), (v), (vii) obey Huckle's rule"
   ],
   [
-    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : Chlorine is an electron withdrawing group but it is ortho, para directing in electrophilic aromatic substitution.\nReason (R) : Inductive effect of chlorine destabilises the intermediate carbocation formed during the electrophilic substitution, however due to the more pronounced resonance effect, the halogen stabilises the carbocation at ortho and para positions.\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
+    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : Chlorine is an electron withdrawing group but it is ortho, para directing in electrophilic aromatic substitution.\nReason (R) : Inductive effect of chlorine destabilises the intermediate carbocation formed during the electrophilic substitution, however due to the more pronounced resonance effect, the halogen stabilises the carbocation at ortho and para positions.\nIn the light of the above statements, choose the most appropriate answer from the options given below :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
     [
       "(A) is not correct but (R) is correct",
       "Both (A) and (R) are correct and (R) is the correct explanation of (A)",
@@ -324,31 +324,31 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2022 Phase 2 · Iupac Nomenclature",
-    "$-$COOCH[[SUB:3]] has higher priority than $-$ C = C $-$ and $-$ CHO in IUPAC nomenclature.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1ldl4bacg/7841003a-cb50-4143-8c95-5039bf039071/c1ee3200-a1e1-11ed-86df-09b64f1bed76/file-1ldl4bach.png]]\n\nC[[SUB:1]] = sp[[SUP:2]]\nC[[SUB:2]] = sp[[SUP:3]]"
+    "$-$COOCH[[SUB:3]] has higher priority than $-$ C = C $-$ and $-$ CHO in IUPAC nomenclature.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ec0fa8fc1c97.webp]]\n\nC[[SUB:1]] = sp[[SUP:2]]\nC[[SUB:2]] = sp[[SUP:3]]"
   ],
   [
     "Which of the following is the most stable carbocation?",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1ldl4iw7n/b94a97a3-8c49-4f9a-8eea-6e8fccb77e34/957c8540-a1e2-11ed-86df-09b64f1bed76/file-1ldl4iw7o.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1ldl4j8w5/289171a3-281d-459f-ba18-63db2f5a2b88/9f47ff50-a1e2-11ed-86df-09b64f1bed76/file-1ldl4j8w6.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1ldl4jjxi/dd2f58cc-ec3a-4ed8-b254-288d6b55ffb1/a7ceeb70-a1e2-11ed-86df-09b64f1bed76/file-1ldl4jjxj.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1ldl4k04e/a8bed3a9-50f6-472f-9c00-ce59468ddb88/b450abe0-a1e2-11ed-86df-09b64f1bed76/file-1ldl4k04f.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q114_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q114_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q114_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q114_4.webp]]"
     ],
     1,
     "NEET 2022 Phase 2 · Stability Of Intermediate",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1ldl4ks5v/878294e2-dafc-464f-8bc3-3f29b52ae48a/c9f9de30-a1e2-11ed-86df-09b64f1bed76/file-1ldl4ks5w.png]]\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1ldl4u7at/0e0e4526-91aa-472a-aec1-7097902259eb/cff39a50-a1e3-11ed-86df-09b64f1bed76/file-1ldl4u7au.png]]\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1ldl4v5eq/db26892c-85a4-4b3d-ad7e-83df8752adfa/ea4cc020-a1e3-11ed-86df-09b64f1bed76/file-1ldl4v5er.png]]\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1ldl4za9h/cc2bb57c-3a5e-45c2-acda-9561c5688b56/5d493e50-a1e4-11ed-86df-09b64f1bed76/file-1ldl4za9i.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_92ce012012a1.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_951d1a6c7e64.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_1d4ae21a242d.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_c140b8513fa9.webp]]"
   ],
   [
     "Which compound amongst the following is not an aromatic compound?",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1l67klu0j/3f1129aa-6c6e-47fa-af1a-4fca2a05eb02/fc89b830-0fd8-11ed-9c4d-73052477100a/file-1l67klu0k.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1l67kl9op/9329eadd-03c7-4c6f-b490-0d3cf4f191b5/ecd5a390-0fd8-11ed-9c4d-73052477100a/file-1l67kl9oq.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1l67kkiwt/515db7cf-c8fd-41c3-b795-cee79b21490d/d826d6d0-0fd8-11ed-9c4d-73052477100a/file-1l67kkiwu.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1l67kk2dt/b3143f3f-90e6-486f-b93e-3c7507d08a53/cb626810-0fd8-11ed-9c4d-73052477100a/file-1l67kk2du.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q087_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q087_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q087_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q087_4.webp]]"
     ],
     4,
     "NEET 2022 Phase 1 · Aromaticity",
-    "Planar, cyclic, conjugated species containing (4n + 2)$\\pi$ electrons will be aromatic in nature (n is an integer)\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1l67koemm/99807960-5ef8-4470-bf21-b22e4c5b4b29/441462e0-0fd9-11ed-9c4d-73052477100a/file-1l67koemn.png]]\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1l67knk60/a2efbdf2-1777-4035-8647-09e97b93452f/2c8c8580-0fd9-11ed-9c4d-73052477100a/file-1l67knk61.png]]"
+    "Planar, cyclic, conjugated species containing (4n + 2)$\\pi$ electrons will be aromatic in nature (n is an integer)\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_2ebc9359647e.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_1bc4a3b78d93.webp]]"
   ],
   [
     "The incorrect statement regarding chirality is",
@@ -365,17 +365,17 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The Kjeldahl's method for the estimation of nitrogen can be used to estimate the amount of nitrogen in which one of the following compounds?",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1l67l7bx2/962d84ac-0ded-4916-8fb9-7beae8ab2f55/525c2b60-0fdb-11ed-9c4d-73052477100a/file-1l67l7bx3.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1l67l7wzu/d8fe4fad-a651-4e94-b45b-fa916d3aab5a/62a442a0-0fdb-11ed-9c4d-73052477100a/file-1l67l7wzv.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1l67l8h72/4b1524b3-0210-41fe-a21a-a5866d56c57b/723f29f0-0fdb-11ed-9c4d-73052477100a/file-1l67l8h73.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1l67l8wnb/7b0623f4-b972-4e4f-b6ba-c128d38e1d7c/7e2e9570-0fdb-11ed-9c4d-73052477100a/file-1l67l8wnc.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q101_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q101_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q101_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q101_4.webp]]"
     ],
     3,
     "NEET 2022 Phase 1 · Purification Of Organic Compounds",
     "Kjeldahl method is not applicable to compounds containing nitrogen in nitro group, azo groups and nitrogen present in the ring (e.g., pyridine) as nitrogen of these compounds does not change to ammonium sulphate under these conditions."
   ],
   [
-    "The correct IUPAC name of the following compound is\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1l67luecj/5370d98c-4a9e-4f1f-b9c2-b69ef32b48d5/d3d8e730-0fdd-11ed-9c4d-73052477100a/file-1l67lueck.png]]",
+    "The correct IUPAC name of the following compound is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q100_1.webp]]",
     [
       "1-bromo-5-chloro-4-methylhexan-3-ol",
       "6-bromo-2-chloro-4-methylhexan-4-ol",
@@ -384,7 +384,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2022 Phase 1 · Iupac Nomenclature",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1l67lvzom/14a681dd-6d5e-469d-a8b3-4bd61c2b27b5/00236770-0fde-11ed-9c4d-73052477100a/file-1l67lvzon.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_1f86a00354f9.webp]]"
   ],
   [
     "The compound which shows metamerism is :",
@@ -396,19 +396,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2021 · Isomerism",
-    "Metamerism compound which have\nsame molecular formula but different\nnumber of carbon atoms on either sides of functional group are known as\nmetamers and this phenomenon is\nknown as metamerism.\n\nCompounds with formula C[[SUB:4]]H[[SUB:10]]O has ether functional group in\nwhich following arrangements\nare possible. So, it shows\nmetamerism. For example\n\nCH[[SUB:3]] - CH[[SUB:2]] - O - CH[[SUB:2]] - CH[[SUB:3]],\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwmotnj3/3578763b-c658-414e-9148-858844aaf02a/12787ef0-522f-11ec-a605-117f1dc7c894/file-1kwmotnj4.png]]\n\nand CH[[SUB:3]] - O - CH[[SUB:2]] - CH[[SUB:2]] - CH[[SUB:3]] are metamers as structure of alkyl chains are different around the functional group."
+    "Metamerism compound which have\nsame molecular formula but different\nnumber of carbon atoms on either sides of functional group are known as\nmetamers and this phenomenon is\nknown as metamerism.\n\nCompounds with formula C[[SUB:4]]H[[SUB:10]]O has ether functional group in\nwhich following arrangements\nare possible. So, it shows\nmetamerism. For example\n\nCH[[SUB:3]] - CH[[SUB:2]] - O - CH[[SUB:2]] - CH[[SUB:3]],\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_20d99369ba1e.webp]]\n\nand CH[[SUB:3]] - O - CH[[SUB:2]] - CH[[SUB:2]] - CH[[SUB:3]] are metamers as structure of alkyl chains are different around the functional group."
   ],
   [
     "The correct structure of 2, 6-dimethyl-dec-4-ene is",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1kwr2cmi2/6586285a-7d85-46ea-920b-845519329278/1b5394a0-5497-11ec-8b23-1f92a292dda0/file-1kwr2cmi3.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1kwr2d9zg/b4681ed5-085d-46ff-94f5-3455941c6ea7/2d7770c0-5497-11ec-8b23-1f92a292dda0/file-1kwr2d9zh.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1kwr2dwki/49fb98d5-a19d-4fdd-9a89-bd22fdaf5b06/3ee9b020-5497-11ec-8b23-1f92a292dda0/file-1kwr2dwkj.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1kwr2efj7/9aa29a6a-8514-4305-aa60-734026612b01/4d8fd730-5497-11ec-8b23-1f92a292dda0/file-1kwr2efj8.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q102_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q102_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q102_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q102_4.webp]]"
     ],
     1,
     "NEET 2021 · Iupac Nomenclature",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1kwr2ge1o/f5c4340c-c6a2-4d71-beb2-a7a3bfe64318/840815c0-5497-11ec-8b23-1f92a292dda0/file-1kwr2ge1p.png]]\n\nThe structure can be identified with the help of branches at 2 and 6 positions and a double bond at 4 position."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a80873c2efee.webp]]\n\nThe structure can be identified with the help of branches at 2 and 6 positions and a double bond at 4 position."
   ],
   [
     "Dihedral angle of least stable conformer of ethane is :",
@@ -420,7 +420,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2021 · Isomerism",
-    "Ethane has two conformers (i) Eclipsed (ii) Staggered\n\nEclipsed conformer is least stable while staggered conformer is most stable. In eclipsed conformer the dihedral angle is 0${}^{\\circ }$.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwo2jpva/7d57e0cc-7f79-49c2-ac77-60d4b9ae2b72/86a4b560-52f1-11ec-a574-0f19f709ddbf/file-1kwo2jpvb.png]]"
+    "Ethane has two conformers (i) Eclipsed (ii) Staggered\n\nEclipsed conformer is least stable while staggered conformer is most stable. In eclipsed conformer the dihedral angle is 0${}^{\\circ }$.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_fe5e01e47d9f.webp]]"
   ],
   [
     "A liquid compound (x) can be purified by steam distillation only if it is",
@@ -456,15 +456,15 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2020 Phase 1 · Stability Of Intermediate",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1kixaexdr/b994f2a5-e926-4566-bf5d-2d0a4fd41123/50f9a800-42d8-11eb-a18d-7b008893a728/file-1kixaexds-860w.jpeg]]\n\nMore the number of $\\alpha$$-$\nH atoms, more will be the hyper conjugation effect hence more will be the stability of carbocation."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5f43a75564dc.webp]]\n\nMore the number of $\\alpha$$-$\nH atoms, more will be the hyper conjugation effect hence more will be the stability of carbocation."
   ],
   [
     "The most stable carbocation, among the following, is",
     [
-      "$\\mathrm{CH}_{3}-\\mathrm{CH}_{2}\\ -\\mathrm{C}^{\\oplus }\\mathrm{H}_{2}$",
-      "$(\\mathrm{CH}_{3}\\ )_{3}\\mathrm{C}-\\mathrm{C}^{\\oplus }\\mathrm{H}-\\mathrm{CH}_{3}$",
-      "$\\mathrm{CH}_{3}-\\mathrm{CH}_{2}\\ -\\mathrm{C}^{\\oplus }\\mathrm{H}-\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{3}$",
-      "$\\mathrm{CH}_{3}-\\mathrm{C}^{\\oplus }\\mathrm{H}-\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{3}$"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q110_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q110_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q110_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q110_4.webp]]"
     ],
     4,
     "NEET 2019 (Odisha) · Stability Of Intermediate",
@@ -473,10 +473,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The compound that is most difficult to protonate is :",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9ncv8c1/49c99e16-4f25-4d86-b322-1bacc1b7072d/1fbc3610-8b34-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9ncv8c2-375w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9ncvth7/3a2f1b5f-8cdf-4587-9d65-9a6f24a3c160/30116cb0-8b34-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9ncvth8-431w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9ncwbzk/e4b6ae92-f7a1-4883-af63-40deec792fac/3e5e0210-8b34-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9ncwbzl-477w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9ncwugx/608ba01f-fffd-40d5-ab29-c39ad9a9a139/4ca4f220-8b34-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9ncwugy-384w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q092_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q092_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q092_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q092_4.webp]]"
     ],
     4,
     "NEET 2019 · Acid And Base Strength",
@@ -485,10 +485,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following carbocations is\nexpected to be most stable?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka01uvp2/8e5aa56e-25d1-402e-b457-68617e2dcdef/41fe8960-922f-11ea-aedc-f1c8d8e0194b/file-1qpqahkka01uvp3-172w.png]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka01wvwk/103265bd-cb01-4e14-b132-36363637eb16/79c60440-922f-11ea-aedc-f1c8d8e0194b/file-1qpqahkka01wvwl-146w.png]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka01xf5z/b509ec25-0aaf-4575-a417-307536da0a2c/88a71170-922f-11ea-aedc-f1c8d8e0194b/file-1qpqahkka01xf60-220w.png]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka01xyxz/5d1cd718-b3bc-4b2a-b9b2-310830f7bcc9/97ee3370-922f-11ea-aedc-f1c8d8e0194b/file-1qpqahkka01xyy0-205w.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q092_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q092_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q092_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q092_4.webp]]"
     ],
     3,
     "NEET 2018 · Stability Of Intermediate",
@@ -504,7 +504,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2018 · Iupac Nomenclature",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka02fx65/c38b8fa6-f669-4e1f-a9a8-057f25987c90/8b203ce0-9231-11ea-aedc-f1c8d8e0194b/file-1qpqahkka02fx66-320w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_76109aa48780.webp]]"
   ],
   [
     "The most suitable method of separation of 1 : 1 mixture of ortho and para-nitrophenols is",
@@ -531,7 +531,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Electrophile can be either neutral or positively charged species and can form a bond by accepting a pair of\nelectrons from a nucleophile."
   ],
   [
-    "The IUPAC name of the compound\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ddbwbe/b4d94d93-f919-4751-873a-8abcce33794f/cc708ba0-0eec-11ea-a7bc-b7b08ce8d541/file-7kejek3ddbwbf-500w.jpg]]",
+    "The IUPAC name of the compound\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q091_1.webp]]",
     [
       "5-formylhex-2-en-3-one",
       "5-methyl-4-oxohex-2-en-5-al",
@@ -540,7 +540,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2017 · Iupac Nomenclature",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ddkdgi/666cbc3b-60a5-415c-b646-33d122ebc0c8/b8279020-0eed-11ea-a7bc-b7b08ce8d541/file-7kejek3ddkdgj-500w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5fab57928917.webp]]"
   ],
   [
     "With respect to the conformers of ethane, which of the following statements is true?",
@@ -555,7 +555,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Conformers are the isomers which are formed\nby rotation about single bonds without any cleavage\nof any bond. These conformers have same bond\nangle between them and have same bond length\nwhile their dihedral angle changes."
   ],
   [
-    "Which among the given molecules can exhibit tautomerism?\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ddqhbr/35c525b3-c816-45bf-97c5-fb81afe7db12/61ff5470-0eee-11ea-a7bc-b7b08ce8d541/file-7kejek3ddqhbs-680w.jpg]]",
+    "Which among the given molecules can exhibit tautomerism?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q087_1.webp]]",
     [
       "III only",
       "Both I and III",
@@ -564,15 +564,15 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2016 Phase 2 · Isomerism",
-    "$\\alpha$-hydrogen at bridge carbon never participates\nin tautomerism. Thus, only (III) exhibits tautomerism.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ddusrk/cd2e042b-82eb-44c4-aee3-9f30e2d32070/da120200-0eee-11ea-a7bc-b7b08ce8d541/file-7kejek3ddusrl-320w.jpg]]"
+    "$\\alpha$-hydrogen at bridge carbon never participates\nin tautomerism. Thus, only (III) exhibits tautomerism.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ab0cf6337e17.webp]]"
   ],
   [
     "Which of the following biphenyls is optically active ?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ddyisy/44476c88-631d-4af9-b400-5cfe768166ec/419cd030-0eef-11ea-a7bc-b7b08ce8d541/file-7kejek3ddyisz-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3dfuitz/ef3ef156-569b-443d-a3d3-2a204f89043c/a4a7de70-0ef6-11ea-a7bc-b7b08ce8d541/file-7kejek3dfuiu0-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3dexmbd/0d5c79cc-90d5-4713-aa7f-4b60d1176fb3/11a50290-0ef3-11ea-a7bc-b7b08ce8d541/file-7kejek3dexmbe-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3dfeq6n/da187a69-3965-46b7-990c-8e5ea0a9ef6c/ed6379f0-0ef4-11ea-a7bc-b7b08ce8d541/file-7kejek3dfeq6o-320w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-1_q089_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-1_q089_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-1_q089_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-1_q089_4.webp]]"
     ],
     4,
     "NEET 2016 Phase 1 · Isomerism",
@@ -588,7 +588,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2016 Phase 1 · Isomerism",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk85asbs7/e21f6a67-9cc2-4333-8dc0-76ddaf3f98a8/a9a53b70-6d79-11ea-aedc-f1c8d8e0194b/file-1qpqahkk85asbs8-320w.png]]\n\nIn staggered conformation any two hydrogen atoms on adjacent carbon atoms are as far apart as possible there by minimising repulsion between the electron clouds $\\sigma$- of bonds of two non-bonded H-atoms (torsional strain)"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_aa1b12101ed9.webp]]\n\nIn staggered conformation any two hydrogen atoms on adjacent carbon atoms are as far apart as possible there by minimising repulsion between the electron clouds $\\sigma$- of bonds of two non-bonded H-atoms (torsional strain)"
   ],
   [
     "Which of the following statements is not correct for a nucleophile?",
@@ -612,10 +612,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2015 · Isomerism",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5ax0kw7/a674d4f5-3318-4843-84ba-918c394e4f83/dd1bbd70-352b-11ea-92dd-4b9c3519996f/file-7k9k2k5ax0kw8-360w.jpg]]\n\nThey are enantiomers (non-superimposable\nmirror images)"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_7b0c2aea0214.webp]]\n\nThey are enantiomers (non-superimposable\nmirror images)"
   ],
   [
-    "The total number of $\\pi$-bond electrons in the following structure is\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3etpafs/1aa56c2d-9222-4401-9b16-82a87caa24af/9b954980-0fb9-11ea-a7bc-b7b08ce8d541/file-7kejek3etpaft-320w.jpg]]",
+    "The total number of $\\pi$-bond electrons in the following structure is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q088_1.webp]]",
     [
       "12",
       "16",
@@ -627,7 +627,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "No. of double bonds = 4\n\nNo. of $\\pi$ bond electrons\n\n= 2 × no. of double bond\n\n= 2 × 4 = 8"
   ],
   [
-    "Given :\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3eu0jvt/d3e68f9a-0b57-410a-864b-df8b6464a813/d4c7a990-0fba-11ea-a7bc-b7b08ce8d541/file-7kejek3eu0jvu-680w.jpg]]\n\nWhich of the given compounds can exhibit tautomerism?",
+    "Given :\n\nWhich of the given compounds can exhibit tautomerism?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q090_1.webp]]",
     [
       "II and III",
       "I, II and III",
@@ -636,19 +636,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2015 Cancelled Paper · Isomerism",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3eu6x2j/cb98db51-7330-4129-ab11-4b56cfe81cb4/85d262c0-0fbb-11ea-a7bc-b7b08ce8d541/file-7kejek3eu6x2k-492w.jpg]]\n\nIn first two cases $\\alpha$-H participates in tautomerism.\n\nAnd in third case, $\\gamma$-H participate in tautomerism."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_75459cf22d92.webp]]\n\nIn first two cases $\\alpha$-H participates in tautomerism.\n\nAnd in third case, $\\gamma$-H participate in tautomerism."
   ],
   [
     "Which of the following is the most correct electron displacement for a nucleophilic reaction to take place?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3eug5al/bef651f6-9af8-454d-bd89-804d2404128c/8674c7d0-0fbc-11ea-a7bc-b7b08ce8d541/file-7kejek3eug5am-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3eui8zi/6692e004-d61b-410e-ac4b-a25d08422397/c0ed31e0-0fbc-11ea-a7bc-b7b08ce8d541/file-7kejek3eui8zj-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3eulbee/21867782-c97d-4788-8320-c744e907fe6d/1637e960-0fbd-11ea-a7bc-b7b08ce8d541/file-7kejek3eulbef-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3eunk8a/12fde405-e070-4215-933d-c55d89a11285/54a868a0-0fbd-11ea-a7bc-b7b08ce8d541/file-7kejek3eunk8b-320w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q091_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q091_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q091_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q091_4.webp]]"
     ],
     1,
     "AIPMT 2015 Cancelled Paper · Attacking Reagents",
-    "$\\pi$ bond is transferred after leaving Cl[[SUP:–]] then nucleophile will attack a stable carbocation.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3evecxt/a93caecb-f2c0-47bc-b3fb-933e22535be4/3ddf6710-0fc0-11ea-a7bc-b7b08ce8d541/file-7kejek3evecxu-860w.jpg]]"
+    "$\\pi$ bond is transferred after leaving Cl[[SUP:–]] then nucleophile will attack a stable carbocation.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_239dfff98c3e.webp]]"
   ],
   [
     "In Duma's method for estimation of nitrogen, 0.25 g of an organic compound gave 40 mL of nitrogen collected at 300 K temperature and 725 mm pressure. If the aqueous tension at 300 K is 25 mm, the percentage of nitrogen in the compound is",
@@ -663,7 +663,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Pressure of dry nitrogen after subtracting the aqueous tension: $P_{1}=725\\ -25\\ =700\\ \\text{ }\\text{mm}$, with $V_{1}=40\\text{ }\\text{mL}$ and $T_{1}=300\\ \\text{ }\\text{K}$.\nVolume of nitrogen at STP ($P_{2}=760\\ \\text{ }\\text{mm}$, $T_{2}=273\\ \\text{ }\\text{K}$):\n$V_{2}=\\frac{P_{1}V_{1}T_{2}}{T_{1}P_{2}}\\ =\\frac{700\\times 40\\ \\times 273}{300\\times 760}\\ \\approx 33.5\\ \\text{ }\\text{mL}$\nAt STP, 22400 mL of $\\mathrm{N}_{2}$ has a mass of 28 g, so for 0.25 g of the compound:\n$\\%\\mathrm{N}=\\frac{28\\times V_{2}\\ \\times 100}{22400\\times 0.25}\\ =\\frac{28\\times 33.5\\ \\times 100}{22400\\times 0.25}\\ =16.75$\nHence, the correct option is (A)."
   ],
   [
-    "Consider the following compounds :\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3g28x0b/45719129-ed45-42bb-99c7-3d370210a75f/cf130eb0-1067-11ea-a7bc-b7b08ce8d541/file-7kejek3g28x0c-860w.jpg]]\n\nHyperconjugation occurs in",
+    "Consider the following compounds :\n\nHyperconjugation occurs in\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q093_1.webp]]",
     [
       "III only",
       "I and III",
@@ -675,7 +675,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Only structure (III) has $\\alpha$-H in conjugation with\nfree radical.\n\nSo, hyperconjugation is possible in III only."
   ],
   [
-    "The enolic form of ethyl acetoacetate as shown below has\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvy9pfgs/089ee2e5-e8c9-4b34-a64c-df7c17baf8f2/b7c34cc0-d630-11f1-a59d-f97ee908d368/file-6y3zli1mvy9pfgt.png]]",
+    "The enolic form of ethyl acetoacetate as shown below has\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q094_1.webp]]",
     [
       "9 sigma bonds and 2 pi-bonds",
       "9 sigma bonds and 1 pi-bond",
@@ -689,14 +689,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "In which of the following compounds, the C$-$Cl bond ionisation shall give most stable carbonium ion?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3g3d4ec/abf08412-6bd3-4112-a869-9638d8c137f4/2d260440-106c-11ea-a7bc-b7b08ce8d541/file-7kejek3g3d4ed-366w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3g46qgx/53bb011e-ea37-4058-a0c8-d529ee8ba268/64a9df10-106f-11ea-a7bc-b7b08ce8d541/file-7kejek3g46qgy-363w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3g4gylw/cdf9b2dc-beb0-4972-90fa-fbe26d798a3d/810a9f40-1070-11ea-a7bc-b7b08ce8d541/file-7kejek3g4gylx-410w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3g4mkn0/657fd3be-ddeb-4522-8d34-98ca877c4b88/1d1b03c0-1071-11ea-a7bc-b7b08ce8d541/file-7kejek3g4mkn1-320w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q095_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q095_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q095_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q095_4.webp]]"
     ],
     4,
     "AIPMT 2015 Cancelled Paper · Stability Of Intermediate",
-    "Tertiary butyl chloride will give the most\nstable tertiary carbonium ion among the other\ngiven compounds due to hyperconjugation.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3g4whl7/9fc60011-2b9a-465f-8755-5aecb28437f9/30d73db0-1072-11ea-a7bc-b7b08ce8d541/file-7kejek3g4whl8-320w.jpg]]"
+    "Tertiary butyl chloride will give the most\nstable tertiary carbonium ion among the other\ngiven compounds due to hyperconjugation.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_0a1ae026c893.webp]]"
   ],
   [
     "In the Kjeldahl's method for estimation of nitrogen present in a soil sample, ammonia evolved from 0.75 g of sample neutralized 10 mL of 1 M H[[SUB:2]]SO[[SUB:4]]. The percentage of nitrogen in the soil is",
@@ -711,7 +711,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "10 ml, 1 M H[[SUB:2]]SO[[SUB:4]] = 20 ml, 1 M NH[[SUB:3]]\n\n$\\because$ wt of N in one mole NH[[SUB:3]] = 14\n\n$\\therefore$ 20 × 10[[SUP:–3]] mol NH[[SUB:3]] $\\rightarrow$\n20 × 10[[SUP:–3]] × 14 nitrogen\n\n$\\therefore$ 0.75 g of sample contains = $\\frac{14\\times 20\\times 10^{-3}}{0.75}\\times 100$\n\n= 37.33%"
   ],
   [
-    "Arrange the following in increasing order of stability\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3g5wa4j/3d5b013d-c11a-404e-a89d-e542023c03e6/14347930-1076-11ea-a7bc-b7b08ce8d541/file-7kejek3g5wa4k-320w.jpg]]",
+    "Arrange the following in increasing order of stability\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q096_1.webp]]",
     [
       "5 < 4 < 3 < 1< 2",
       "4 < 5 < 3 < 1 < 2",
@@ -723,7 +723,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Greater the number of e[[SUP:–]] donating alkyl\ngroups (+I effect), greater will be the stability of\ncarbocations."
   ],
   [
-    "What is the hybridisation state of benzyl carbonium ion?\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3g6xcvi/a67b7329-a3d9-47fd-b9e5-2377338e62f0/1b4458e0-107a-11ea-a7bc-b7b08ce8d541/file-7kejek3g6xcvj-335w.jpg]]",
+    "What is the hybridisation state of benzyl carbonium ion?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q097_1.webp]]",
     [
       "sp[[SUP:2]]",
       "spd[[SUP:2]]",
@@ -749,17 +749,17 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following chemical system is non aromatic ?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk88l5z0g/918a44ef-d8bc-42c0-b04e-d1fc5771bcdb/9a591800-6f48-11ea-aedc-f1c8d8e0194b/file-1qpqahkk88l5z0h-171w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk88la9is/6e4a6e34-61e9-4421-ab0d-2f89dd5798b9/11b3e740-6f49-11ea-aedc-f1c8d8e0194b/file-1qpqahkk88la9it-374w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk88le942/ebedcece-c80e-4697-9ae4-82b8cdb70d8f/809f9820-6f49-11ea-aedc-f1c8d8e0194b/file-1qpqahkk88le943-171w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk88lgidc/b68ec80b-d1bd-4a8b-99af-a1f4662a71cd/bf64a000-6f49-11ea-aedc-f1c8d8e0194b/file-1qpqahkk88lgidd-185w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q100_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q100_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q100_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q100_4.webp]]"
     ],
     4,
     "NEET 2013 (Karnataka) · Aromaticity",
     "The molecules which do not satisfy Huckel rule or (4n + 2)$\\pi$-electron rule are said to be non-aromatic.\n\nThe compound (d) has four $\\pi$ electrons. It does not follow (4n + 2)$\\pi$ rule. So it is non-aromatic compound."
   ],
   [
-    "Given :\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5au9nfm/15abf19c-7fa6-4555-9717-88099568b63f/1df6fc20-3521-11ea-92dd-4b9c3519996f/file-7k9k2k5au9nfn-320w.jpg]]\n\nI and II are",
+    "Given :\n\nI and II are\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q102_1.webp]]",
     [
       "identical",
       "a pair of conformers",
@@ -771,7 +771,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Conformers are form of stereoisomers in\nwhich isomers can be interconverted by rotation\nabout single bonds. I and II are staggered and\neclipsed conformers respectively."
   ],
   [
-    "The radical,\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3g8gyrz/753ce08b-8276-4dce-84a4-ff1c988dbd3a/25b049f0-1080-11ea-a7bc-b7b08ce8d541/file-7kejek3g8gys0-335w.jpg]]\n\nis aromatic because it has",
+    "The radical,\n\nis aromatic because it has\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q090_1.webp]]",
     [
       "7 p-orbitals and 7 unpaired electrons",
       "6 p-orbitals and 7 unpaired electrons",
@@ -780,31 +780,31 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2013 · Aromaticity",
-    "In benzyl free radical it has 6 p orbitals, each containing one\nunpaired electron, in a six membered cyclic\nstructure is in accordance with Huckel rule of\naromaticity.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3g8mw5q/4dd9599c-d8a8-480b-81fe-39b579eeb188/ca8566e0-1080-11ea-a7bc-b7b08ce8d541/file-7kejek3g8mw5r-394w.jpg]]"
+    "In benzyl free radical it has 6 p orbitals, each containing one\nunpaired electron, in a six membered cyclic\nstructure is in accordance with Huckel rule of\naromaticity.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ade521d2f803.webp]]"
   ],
   [
     "The structure of isobutyl group in an organic compound is",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3gdyqg9/9f33f590-9914-46c1-af96-49fe7a55f90d/a177b590-1095-11ea-a7bc-b7b08ce8d541/file-7kejek3gdyqga-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ge1kwe/68d35a9f-51c4-4fcb-b841-3c83a8e66754/f09b42e0-1095-11ea-a7bc-b7b08ce8d541/file-7kejek3ge1kwf-285w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ge3xsd/0ed9165f-f554-4ac1-93c1-b4ef55bb6bc5/322e37d0-1096-11ea-a7bc-b7b08ce8d541/file-7kejek3ge3xse-391w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ge5gwf/43d65161-2556-47fc-856d-7dde57a8a882/5cc0f5f0-1096-11ea-a7bc-b7b08ce8d541/file-7kejek3ge5gwg-458w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q091_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q091_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q091_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q091_4.webp]]"
     ],
     3,
     "NEET 2013 · Iupac Nomenclature",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ge8n5e/107e2a56-d2f2-4cab-9f52-ba9cfa4cc247/b5023120-1096-11ea-a7bc-b7b08ce8d541/file-7kejek3ge8n5f-391w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_2add5a033ab9.webp]]"
   ],
   [
     "Structure of the compound whose IUPAC name is 3-Ethyl-2-hydroxy-4-methylhex-3-en-5-ynoic acid is",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3gedqh6/92791ab8-59eb-4005-a72f-b3ef7923c2c1/429fdaa0-1097-11ea-a7bc-b7b08ce8d541/file-7kejek3gedqh7-500w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3gefkoc/13df47a1-4993-4ab8-865f-fed7d5dae639/75c2fac0-1097-11ea-a7bc-b7b08ce8d541/file-7kejek3gefkod-500w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3geh353/b923e34f-ab22-4c2b-8a60-017cbfc4803c/9fd5b370-1097-11ea-a7bc-b7b08ce8d541/file-7kejek3geh354-500w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3gemvsf/739cb5a7-d5f8-45d8-8d60-8e1f9888735e/4102aff0-1098-11ea-a7bc-b7b08ce8d541/file-7kejek3gemvsg-500w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q092_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q092_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q092_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q092_4.webp]]"
     ],
     4,
     "NEET 2013 · Iupac Nomenclature",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3gez4f0/e48e95c7-1aab-483c-bd67-465ebbf4a4f8/956275c0-1099-11ea-a7bc-b7b08ce8d541/file-7kejek3gez4f1-500w.jpg]]\n\nIUPAC name of the structure is\n\n3-Ethyl-2-hydroxy-4-methylhex-3-en-5-ynoic acid"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_83ad28fe6b1b.webp]]\n\nIUPAC name of the structure is\n\n3-Ethyl-2-hydroxy-4-methylhex-3-en-5-ynoic acid"
   ],
   [
     "Some meta-directing substituents in aromatic substitution are given. Which one is most deactivating ?",
@@ -821,14 +821,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which nomenclature is not according to IUPAC system?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3gfro20/159280e3-0f97-4f46-8792-8079d6dc8eb9/af361080-109c-11ea-a7bc-b7b08ce8d541/file-7kejek3gfro21-458w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3gftwpg/fca3ab69-beeb-4c11-8fc1-af2a08e7f290/ed832940-109c-11ea-a7bc-b7b08ce8d541/file-7kejek3gftwph-320w.jpg]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvy9ovty/7fc2e9e6-9401-4a2f-a6eb-ae2a1d177f63/a8988c60-d630-11f1-a59d-f97ee908d368/file-6y3zli1mvy9ovtz.png]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3gfyfgo/76108d0c-1994-458f-8e5f-5a5fd60bb16f/6b3cd480-109d-11ea-a7bc-b7b08ce8d541/file-7kejek3gfyfgp-320w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q105_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q105_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q105_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q105_4.webp]]"
     ],
     1,
     "AIPMT 2012 Prelims · Iupac Nomenclature",
-    "In IUPAC nomenclature, preference is given\nto multiple bond than halogen substituent.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ggl73u/4def83db-2c84-45b0-b915-3ab59435f74f/e46489a0-109f-11ea-a7bc-b7b08ce8d541/file-7kejek3ggl73v-443w.jpg]]"
+    "In IUPAC nomenclature, preference is given\nto multiple bond than halogen substituent.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_195a55383c2f.webp]]"
   ],
   [
     "Which of the following acids does not exhibit optical isomerism?",
@@ -843,7 +843,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "HOOC – CH = CH – COOH (Maleic acid) does not show optical isomerism."
   ],
   [
-    "The IUPAC name of the following compound is\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ghw0tq/102694e4-e3ea-409e-bd3f-b203be5198d7/fa9214e0-10a4-11ea-a7bc-b7b08ce8d541/file-7kejek3ghw0tr-473w.jpg]]",
+    "The IUPAC name of the following compound is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q061_1.webp]]",
     [
       "trans-2-chloro-3-iodo-2-pentene",
       "cis-3-iodo-4-chloro-3-pentane",
@@ -852,7 +852,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2011 Mains · Iupac Nomenclature",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ghzu7o/2bff19d1-62fb-4ef1-b96e-88d2370e43fc/64b2f740-10a5-11ea-a7bc-b7b08ce8d541/file-7kejek3ghzu7p-474w.jpg]]\n\n$\\therefore$ IUPAC name is trans-2-chloro-3-iodo-2-pentene."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_1ba2d427b832.webp]]\n\n$\\therefore$ IUPAC name is trans-2-chloro-3-iodo-2-pentene."
   ],
   [
     "Considering the state of hybridization of carbon atoms, find out the molecule among the following which is linear ?",
@@ -864,22 +864,22 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2011 Prelims · Iupac Nomenclature",
-    "The carbon atoms which have sp\nhybridization form a linear molecule. Among the\ngiven compounds,\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3gi67bt/ac10339a-2e34-40b5-87be-33ae3624e206/15af5890-10a6-11ea-a7bc-b7b08ce8d541/file-7kejek3gi67bu-320w.jpg]]\n\nhas sp\nhybridized carbon atoms which has bond angle 180[[SUP:o]] are attached to sp[[SUP:3]]\nhybridised carbon atoms. So, it is linear."
+    "The carbon atoms which have sp\nhybridization form a linear molecule. Among the\ngiven compounds,\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_1c7aabfb65e5.webp]]\n\nhas sp\nhybridized carbon atoms which has bond angle 180[[SUP:o]] are attached to sp[[SUP:3]]\nhybridised carbon atoms. So, it is linear."
   ],
   [
     "Which one of the following is most reactive towards electrophilic reagent?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3gibytz/3a6a4e98-8940-49de-b5b2-7630c46b9fac/b5fa3270-10a6-11ea-a7bc-b7b08ce8d541/file-7kejek3gibyu0-373w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3giekdi/dedadf5b-3f3b-43bc-9198-8d0dbe4831a2/fe3c9460-10a6-11ea-a7bc-b7b08ce8d541/file-7kejek3giekdj-362w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3gihsll/72f13a18-1fc4-4b86-8242-8356d1c1ebea/58046f90-10a7-11ea-a7bc-b7b08ce8d541/file-7kejek3gihslm-461w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3gijj1n/38e1a233-1340-4469-b0f0-5c67b642071d/88415fb0-10a7-11ea-a7bc-b7b08ce8d541/file-7kejek3gijj1o-408w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q098_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q098_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q098_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q098_4.webp]]"
     ],
     2,
     "AIPMT 2011 Prelims · Electron Displacement Effect",
     "+R effect of -OH group is greater than of -OCH[[SUB:3]] group. That is why it is highly reactive towards electrophilic\nsubstitutions."
   ],
   [
-    "The correct IUPAC name for the compound is\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3giuxo4/0dc46c8e-5735-42da-b710-bfc7a72b4d19/c573eb40-10a8-11ea-a7bc-b7b08ce8d541/file-7kejek3giuxo5-458w.jpg]]",
+    "The correct IUPAC name for the compound is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q099_1.webp]]",
     [
       "4-ethyl-3-propylhex-1-ene",
       "3-ethyl-4-ethenylheptane",
@@ -888,7 +888,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2011 Prelims · Iupac Nomenclature",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3giyt4h/de479a27-2f02-4352-a8fb-9c7b04812a80/312d9610-10a9-11ea-a7bc-b7b08ce8d541/file-7kejek3giyt4i-320w.jpg]]\n\n4-ethyl-3-propylhex-1-ene"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_3212f691d3e3.webp]]\n\n4-ethyl-3-propylhex-1-ene"
   ],
   [
     "The Lassaigne's extract is boiled with conc. HNO[[SUB:3]] while testing for halogens. By doing so it",
@@ -915,7 +915,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "H[[SUB:3]]$O^{+}$ has a lone pair of\nelectrons on oxygen atom, thus it is not an\nelectrophile. Also the octet is complete"
   ],
   [
-    "The IUPAC name of the compound\n\nCH[[SUB:3]]CH$=$CHC$\\equiv$CH is",
+    "The IUPAC name of the compound\n\nCH[[SUB:3]]CH$=$CHC$\\equiv$CH is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q091_1.webp]]",
     [
       "pent-4-yn-2-ene",
       "pent-3-en-1-yne",
@@ -924,27 +924,27 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2010 Mains · Iupac Nomenclature",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ho8dn0/8ca44b96-9618-464c-99b8-be16db475095/919a44c0-114a-11ea-a7bc-b7b08ce8d541/file-7kejek3ho8dn1-420w.jpg]]\n\nIf a molecule contains both carbon-carbon\ndouble and triple bonds, those two are treated at par in\nseeking the lowest number combination. However,\nif the sum of numbers turns out to be the same\nstarting from either of the carbon chain, then lowest\nnumber is given to the C = C double bond."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d970300cc691.webp]]\n\nIf a molecule contains both carbon-carbon\ndouble and triple bonds, those two are treated at par in\nseeking the lowest number combination. However,\nif the sum of numbers turns out to be the same\nstarting from either of the carbon chain, then lowest\nnumber is given to the C = C double bond."
   ],
   [
     "Which of the following conformers for ethylene glycol is most stable?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8h7ipw2/eb1b5e12-9fb2-4988-8a66-5c8f1b1cdb0b/4adb6720-7406-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8h7ipw3-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8h7l38k/002e331e-825b-427f-89fe-f5b7070ab627/8cc94d50-7406-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8h7l38l-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8h7ogk4/a0f1cc91-8b3c-4f65-b493-c685b8279452/ea80d940-7406-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8h7ogk5-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8h7q4lc/1b4d9e62-b6ff-48f0-a47a-6d4437360b9e/18e0f310-7407-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8h7q4ld-320w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-mains_q067_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-mains_q067_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-mains_q067_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-mains_q067_4.webp]]"
     ],
     4,
     "AIPMT 2010 Mains · Isomerism",
-    "The conformation (d) is most stable because of intramolecular H-bonding.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8h80msy/14e9555d-833c-411a-a0cc-4578e2d208dc/3d099520-7408-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8h80msz-311w.png]]"
+    "The conformation (d) is most stable because of intramolecular H-bonding.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ba9f1cc8a7be.webp]]"
   ],
   [
     "Which one of the following is most reactive towards electrophilic reagent?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3gibytz/3a6a4e98-8940-49de-b5b2-7630c46b9fac/b5fa3270-10a6-11ea-a7bc-b7b08ce8d541/file-7kejek3gibyu0-373w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3giekdi/dedadf5b-3f3b-43bc-9198-8d0dbe4831a2/fe3c9460-10a6-11ea-a7bc-b7b08ce8d541/file-7kejek3giekdj-362w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3gihsll/72f13a18-1fc4-4b86-8242-8356d1c1ebea/58046f90-10a7-11ea-a7bc-b7b08ce8d541/file-7kejek3gihslm-461w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3gijj1n/38e1a233-1340-4469-b0f0-5c67b642071d/88415fb0-10a7-11ea-a7bc-b7b08ce8d541/file-7kejek3gijj1o-408w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q098_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q098_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q098_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q098_4.webp]]"
     ],
     2,
     "AIPMT 2010 Prelims · Electron Displacement Effect",
@@ -953,17 +953,17 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "In the following the most stable conformation of n-butane is",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8dz7oye/490b39ec-5396-443f-b6e7-4f9cbee1a268/7540ab60-723f-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8dz7oyf-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8dzag6w/5ede4581-5f3a-4e20-b365-21c89e33911b/c1e8ff80-723f-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8dzag6x-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8dzchdo/15172ca2-9e26-45d9-8ba2-ba9213472699/fa7243c0-723f-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8dzchdp-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8dzgk19/765cacda-f2a5-42f7-953a-e1298bac82cd/6bbc08e0-7240-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8dzgk1a-320w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q107_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q107_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q107_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q107_4.webp]]"
     ],
     2,
     "AIPMT 2010 Prelims · Isomerism",
     "The anti-conformation is the most stable conformation of n-butane. In this, the bulky methyl groups are as far apart as possible thereby keeping steric repulsion at a minimum."
   ],
   [
-    "The IUPAC name of the compound having the formula\n\nCH$\\equiv$C$-$CH$=$CH[[SUB:2]] is",
+    "The IUPAC name of the compound having the formula\n\nCH$\\equiv$C$-$CH$=$CH[[SUB:2]] is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q091_1.webp]]",
     [
       "1-butyne-3-ene",
       "but-1-yne-3-ene",
@@ -972,10 +972,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2009 · Iupac Nomenclature",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hof7ck/4cd00b67-01fa-4fb9-b601-78230fc03e4e/4f685b40-114b-11ea-a7bc-b7b08ce8d541/file-7kejek3hof7cl-320w.jpg]]\n\nSince the sum of numbers starting from either side\nof the carbon chain turns out to be the same, so\nlowest number is given to the C = C end."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4351cde5d5dc.webp]]\n\nSince the sum of numbers starting from either side\nof the carbon chain turns out to be the same, so\nlowest number is given to the C = C end."
   ],
   [
-    "Base strength of\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hor186/fde24749-9779-4865-85a3-b604a94524d5/98639070-114c-11ea-a7bc-b7b08ce8d541/file-7kejek3hor187-500w.jpg]]\n\nis in the order of",
+    "Base strength of\n\nis in the order of\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q103_1.webp]]",
     [
       "(i) > (iii) > (ii)",
       "(i) > (ii) > (iii)",
@@ -989,17 +989,17 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which one of the following is most reactive towards electrophilic attack?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hpznzt/142a1791-6426-4a5b-bbcd-3042d7b4ae3d/71940290-1151-11ea-a7bc-b7b08ce8d541/file-7kejek3hpznzu-345w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hq5x7v/d7382460-ba23-42dd-8a66-fc573f70cc50/1f8ee3b0-1152-11ea-a7bc-b7b08ce8d541/file-7kejek3hq5x7w-285w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hqeyxc/7e66f3ff-6c75-40d6-9f75-c5b4f0350231/1b28d500-1153-11ea-a7bc-b7b08ce8d541/file-7kejek3hqeyxd-346w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hqhxiv/f0866e13-b2e2-4c1f-bf7a-aaaf832a9bce/6d810070-1153-11ea-a7bc-b7b08ce8d541/file-7kejek3hqhxiw-413w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q104_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q104_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q104_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q104_4.webp]]"
     ],
     1,
     "AIPMT 2008 · Attacking Reagents",
     "Groups like, –Cl and –NO[[SUB:2]]\nshows –I effect.\n–I groups attached to the benzene ring decrease\nthe electron density in the benzene ring and hence less reactive towards\nelectrophilic attack.\n\nOn the other hand, –OH not only shows –I effect\nbut also +M effect which predominates the –I\ncharacter and electron density is increased in the\nbenzene ring which facilitates electrophilic attack."
   ],
   [
-    "The stability of carbanions in the following.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hqqnlz/b795130f-207d-47bd-852b-0b94036613fd/6020d170-1154-11ea-a7bc-b7b08ce8d541/file-7kejek3hqqnm0-500w.jpg]]\n\nis in the order of",
+    "The stability of carbanions in the following.\n\nis in the order of\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q105_1.webp]]",
     [
       "(iv) > (ii) > (iii) > (i)",
       "(i) > (iii) > (ii) > (iv)",
@@ -1020,7 +1020,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2008 · Isomerism",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5cifv6o/5b31b618-21d8-4ad6-ba61-f8407b8bfce6/6e8e7a00-360c-11ea-92dd-4b9c3519996f/file-7k9k2k5cifv6p-377w.jpg]]\n\nBoth geometrical isomerism (cis-trans form) and\noptical isomerism is possible in the given compound.\n\nNo. of optical isomer = 2[[SUP:n]]\n= 2[[SUP:1]]\n= 2\n\n(where n = no. of asymmetric carbon)\n\nHence total no. of stereoisomers = 2 + 2 = 4"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_7c3efa15f2b6.webp]]\n\nBoth geometrical isomerism (cis-trans form) and\noptical isomerism is possible in the given compound.\n\nNo. of optical isomer = 2[[SUP:n]]\n= 2[[SUP:1]]\n= 2\n\n(where n = no. of asymmetric carbon)\n\nHence total no. of stereoisomers = 2 + 2 = 4"
   ],
   [
     "For (i) I[[SUP:$-$]], (ii) Cl[[SUP:$-$]], (iii) Br[[SUP:$-$]], the increasing order of nucleophilicity would be",
@@ -1059,7 +1059,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "A sample of a chiral compound shows no net rotation of plane polarised light when it is a racemic mixture. It contains equal amounts of the two enantiomers, and their equal and opposite rotations cancel (external compensation).\n\nThe other options do not follow. A meso compound is also optically inactive, but it is achiral, and zero rotation alone does not establish anything with certainty, because a racemic mixture gives the same result. Zero rotation also does not mean that no compound is present in the solvent."
   ],
   [
-    "The IUPAC name of\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hsx7h2/64c24610-4f27-4282-82b4-2addbf7e6b05/e895db60-115c-11ea-a7bc-b7b08ce8d541/file-7kejek3hsx7h3-320w.jpg]]\n\nis",
+    "The IUPAC name of\n\nis\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2006_q100_1.webp]]",
     [
       "1-chloro-1-oxo-2, 3-dimethylpentane",
       "2-ethyl-3-methylbutanoyl chloride",
@@ -1068,22 +1068,22 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2006 · Iupac Nomenclature",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ht6hwe/c1b0efef-36c0-489d-b338-c976a0e50879/eaebe3e0-115d-11ea-a7bc-b7b08ce8d541/file-7kejek3ht6hwf-320w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ba5221a38715.webp]]"
   ],
   [
     "Names of some compounds are given. Which one is not in IUPAC system?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hvaxgw/0eb578b6-d8d2-4304-a6d5-57b59fa40529/38717f00-1166-11ea-a7bc-b7b08ce8d541/file-7kejek3hvaxgx-500w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hvf9kd/72a1f14f-b77b-4013-b265-79686a64d3b0/b1062dd0-1166-11ea-a7bc-b7b08ce8d541/file-7kejek3hvf9ke-421w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hviesj/206941e6-b0c3-4754-bb2e-029d770e3e1b/087d3b30-1167-11ea-a7bc-b7b08ce8d541/file-7kejek3hviesk-320w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hvlfaq/b7106a20-678c-433c-8dbf-f5455b47cc0a/5c4ec030-1167-11ea-a7bc-b7b08ce8d541/file-7kejek3hvlfar-475w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q095_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q095_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q095_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q095_4.webp]]"
     ],
     1,
     "AIPMT 2005 · Iupac Nomenclature",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hw4xc2/626fb918-c0bf-4c5f-8d13-929d6ad50c60/7a9d2a20-1169-11ea-a7bc-b7b08ce8d541/file-7kejek3hw4xc3-500w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_6df252d5e67c.webp]]"
   ],
   [
-    "The chirality of the compound\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hwn7c6/f6b4cef2-4166-4e13-b461-dc48609fdaef/76e7ff70-116b-11ea-a7bc-b7b08ce8d541/file-7kejek3hwn7c7-358w.jpg]]",
+    "The chirality of the compound\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q097_1.webp]]",
     [
       "R",
       "S",
@@ -1092,15 +1092,15 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2005 · Isomerism",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hws8qz/9af3a1ce-cdcf-455f-9ae4-1246af857f51/030aa1b0-116c-11ea-a7bc-b7b08ce8d541/file-7kejek3hws8r0-320w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_b9128d316f3d.webp]]"
   ],
   [
-    "Which amongst the following is the most stable carbocation?",
+    "Which amongst the following is the most stable carbocation?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q098_2.webp]]",
     [
       "$C^{+}$H[[SUB:3]]",
       "CH[[SUB:3]]$C^{+}$H[[SUB:2]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hwytby/9f120f34-0ab1-4662-9583-8a3f591b8bdf/b9cbc1e0-116c-11ea-a7bc-b7b08ce8d541/file-7kejek3hwytbz-233w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hx236r/103e4863-23de-4532-bb51-e392ce94e841/14d62f30-116d-11ea-a7bc-b7b08ce8d541/file-7kejek3hx236s-267w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c21b22e13901.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_080c9951fe3a.webp]]"
     ],
     4,
     "AIPMT 2005 · Stability Of Intermediate",
@@ -1131,7 +1131,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Sublimation would be the best method because\nit is applicable for those organic compounds which\npass directly from solid to vapour state on heating\nand vice versa on cooling. In these compounds\nnaphthalene is volatile and benzoic acid is nonvolatile due to the formation of dimer via intermolecular hydrogen\nbonding."
   ],
   [
-    "The molecular formula of diphenyl methane,\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hy3tki/294d4d95-f068-4d6d-a021-ebccb0ac66d6/2e278520-1171-11ea-a7bc-b7b08ce8d541/file-7kejek3hy3tkj-500w.jpg]]\n\nHow many structural isomers are possible when one of the hydrogens is replaced by a chlorine atom ?",
+    "The molecular formula of diphenyl methane,\n\nHow many structural isomers are possible when one of the hydrogens is replaced by a chlorine atom ?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q101_1.webp]]",
     [
       "6",
       "4",
@@ -1140,10 +1140,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2004 · Isomerism",
-    "Only four structural isomers are possible\nfor diphenyl methane.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hy6t2d/6476b87b-25b0-4f8a-bcf4-f726231d1e8f/81314d50-1171-11ea-a7bc-b7b08ce8d541/file-7kejek3hy6t2e-421w.jpg]]"
+    "Only four structural isomers are possible\nfor diphenyl methane.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_8936b09c0302.webp]]"
   ],
   [
-    "Name of the compound given below is\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3j6u2u1/8d318872-0e8b-4119-9fa8-f56280ac5dea/1a080c90-1220-11ea-a7bc-b7b08ce8d541/file-7kejek3j6u2u2-320w.jpg]]",
+    "Name of the compound given below is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q104_1.webp]]",
     [
       "4-ethyl-3-methyloctane",
       "3-methyl-4-ethyloctane",
@@ -1152,7 +1152,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2003 · Iupac Nomenclature",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3j78sqg/10748beb-fdf6-48bd-a557-7967a7113cec/b35def80-1221-11ea-a7bc-b7b08ce8d541/file-7kejek3j78sqh-320w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4e904c7af360.webp]]"
   ],
   [
     "Which one of the following orders of acid strength is correct ?",
@@ -1169,10 +1169,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following pairs of compounds are enantiomers?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5ck8geu/4cf8d2e7-d118-46f2-a8ab-3388835a8533/72bd2b60-3613-11ea-92dd-4b9c3519996f/file-7k9k2k5ck8gev-680w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5ckaf72/3e770a70-9b12-42e2-83fd-a30021a7d8ee/a96af8e0-3613-11ea-92dd-4b9c3519996f/file-7k9k2k5ckaf73-680w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5ckchp1/6d77ea2f-4b5d-4272-8f88-bc1889e1e15e/e2f77c50-3613-11ea-92dd-4b9c3519996f/file-7k9k2k5ckchp2-680w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5ckdv6q/d3e5da8f-4c14-4b7d-8900-290c399bc784/0932a020-3614-11ea-92dd-4b9c3519996f/file-7k9k2k5ckdv6r-680w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q109_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q109_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q109_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q109_4.webp]]"
     ],
     1,
     "AIPMT 2003 · Isomerism",
@@ -1188,7 +1188,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2002 · Iupac Nomenclature",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3j99kbs/4fc1714e-fa6a-428a-a15b-8e66644b9aef/9af09a80-1229-11ea-a7bc-b7b08ce8d541/file-7kejek3j99kbt-320w.jpg]]\n\nIUPAC Name is 1-hexene-5-yne."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ddcf16333dcc.webp]]\n\nIUPAC Name is 1-hexene-5-yne."
   ],
   [
     "Geometrical isomers differ in",
@@ -1205,14 +1205,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The incorrect IUPAC name is",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3jc97rf/1c423740-0e91-479c-922e-4f00d4bc70fe/4c9ee5b0-1235-11ea-a7bc-b7b08ce8d541/file-7kejek3jc97rg-500w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3jcbmfu/5d784431-fa76-41b3-a8b5-ee352bc84504/8f93dba0-1235-11ea-a7bc-b7b08ce8d541/file-7kejek3jcbmfv-500w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3jcdz0z/96560ed4-719b-4567-844e-938234b9428b/d0eb4e30-1235-11ea-a7bc-b7b08ce8d541/file-7kejek3jcdz10-500w.jpg]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvy9wwp8/d3f8fc03-7ec6-4ff0-a77a-b9564f17053d/87bd7cc0-d631-11f1-ac00-bf8977ce7098/file-6y3zli1mvy9wwp9.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q101_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q101_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q101_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q101_4.webp]]"
     ],
     1,
     "AIPMT 2001 · Iupac Nomenclature",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3jcp999/e1ca0957-064e-4ce4-bda8-5fb2c3d154c6/0ab8dcd0-1237-11ea-a7bc-b7b08ce8d541/file-7kejek3jcp99a-680w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_cdf21d1de0ca.webp]]"
   ],
   [
     "In steam distillation of toluene, the pressure of toluene in vapour is",
@@ -1227,7 +1227,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "In steam distillation of toluene, the pressure of\ntoluene in vapour is less than pressure of barometer,\nbecause it is carried out when a solid or liquid is\ninsoluble in water and is volatile with steam but the\nimpurities are non-volatile."
   ],
   [
-    "The correct acidic order of the following is\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8io1kcy/8e2a2dca-d6e8-46d8-9f2d-71f88d043b1c/b1ac9320-74d3-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8io1kcz-680w.jpg]]",
+    "The correct acidic order of the following is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q104_1.webp]]",
     [
       "I > II > III",
       "III > I > II",
@@ -1248,7 +1248,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2001 · Isomerism",
-    "Organic compounds exhibit the property of enantiomerism (optical isomerism) only when their molecules are chiral. Most chiral compounds have a chiral centre, which is an atom bonded to four different atoms or groups.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8u32vcl/4af1fc70-e7fc-4a51-ac00-8df1c36fb816/1e0db650-7b1b-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8u32vcm-411w.png]]\n\n2,3-Dimethylpentane has one chiral C-atom and does not have any element of symmetry."
+    "Organic compounds exhibit the property of enantiomerism (optical isomerism) only when their molecules are chiral. Most chiral compounds have a chiral centre, which is an atom bonded to four different atoms or groups.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_53d440de558d.webp]]\n\n2,3-Dimethylpentane has one chiral C-atom and does not have any element of symmetry."
   ],
   [
     "Dihedral angle in staggered form of ethane is",
@@ -1260,7 +1260,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2000 · Isomerism",
-    "The staggered form of ethane has the following structure and the dihedral angle is 60[[SUP:o]], which means ‘H’ atoms are at an angle of 60[[SUP:o]] to each other.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8iwd1fa/a040b868-4bf2-468a-b18a-1a7ac331316a/39ca4160-74f4-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8iwd1fb-254w.png]]"
+    "The staggered form of ethane has the following structure and the dihedral angle is 60[[SUP:o]], which means ‘H’ atoms are at an angle of 60[[SUP:o]] to each other.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_88db938e0655.webp]]"
   ],
   [
     "The (R)- and (S)-enantiomers of an optically active compound differ in",
@@ -1287,7 +1287,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "o-Nitrophenol has intramolecular hydrogen bonding, so its molecules are not associated; it is volatile (steam volatile) and has a lower boiling point.\np-Nitrophenol has intermolecular hydrogen bonding, so its molecules are associated and it is much less volatile.\nBecause of this large difference in volatility the two isomers are separated by distillation (in practice steam distillation, in which the ortho isomer distils over with steam)."
   ],
   [
-    "IUPAC name of the compound\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvip5m4t/a9bddc64-919d-481f-b11b-2fa64892efbc/9867ffd0-cda0-11f1-823e-534132b4381e/file-6y3zli1mvip5m4u.png]]",
+    "IUPAC name of the compound\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q115_1.webp]]",
     [
       "trans-3-iodo-4-chloro-3-pentene",
       "cis-2-chloro-3-iodo-2-pentene",
@@ -1359,7 +1359,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Alcohols (4): butan-1-ol, butan-2-ol, 2-methylpropan-1-ol and 2-methylpropan-2-ol.\nEthers (3): $\\mathrm{CH}_{3}\\mathrm{OCH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{3}$ (1-methoxypropane), $\\mathrm{CH}_{3}\\mathrm{OCH}\\ (\\mathrm{CH}_{3}\\ )_{2}$ (2-methoxypropane) and $\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{OC}_{2}\\ \\mathrm{H}_{5}$ (ethoxyethane).\nTotal structural isomers $=4+3=7$."
   ],
   [
-    "The IUPAC name of $(\\mathrm{CH}_{3}\\ )_{2}\\mathrm{CH}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ \\mathrm{Br}$ is",
+    "The IUPAC name of $(\\mathrm{CH}_{3}\\ )_{2}\\mathrm{CH}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ \\mathrm{Br}$ is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2006_q100_1.webp]]",
     [
       "1-bromo-3-methylbutane",
       "2-methyl-3-bromopropane",
@@ -1419,7 +1419,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "2-Methyl-2-butene: a four-carbon chain (butene) with the C=C between C2 and C3 and a methyl group on C2.\nStructure: $\\mathrm{CH}_{3}-\\mathrm{C}(\\mathrm{CH}_{3}\\ )=\\mathrm{CH}\\ -\\mathrm{CH}_{3}$, which is option 2.\nOption 1 is 2-methylbutane, option 3 is 2-methylbut-1-ene and option 4 is 3-methylbut-1-ene."
   ],
   [
-    "The IUPAC name of\n\n$\\mathrm{CH}_{3}-\\mathrm{C}_{|}\\mathrm{H}$\n$\\mathrm{OH}\\ -\\mathrm{CH}\\ =\\mathrm{C}_{|}$\n$\\mathrm{CH}_{3}\\ -\\mathrm{CHO}$",
+    "The IUPAC name of\n\n$\\mathrm{CH}_{3}-\\mathrm{C}_{|}\\mathrm{H}$\n$\\mathrm{OH}\\ -\\mathrm{CH}\\ =\\mathrm{C}_{|}$\n$\\mathrm{CH}_{3}\\ -\\mathrm{CHO}$\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q107_1.webp]]",
     [
       "4-hydroxy-1-methylpentanal",
       "4-hydroxy-2-methylpent-2-en-1al",
@@ -1457,10 +1457,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following is the most stable carbocation (carbonium ion)?",
     [
-      "$\\mathrm{CH}_{3}\\mathrm{C}^{+}\\mathrm{H}_{2}$",
-      "$(\\mathrm{CH}_{3}\\ )_{2}\\mathrm{C}^{+}\\mathrm{H}$",
-      "$(\\mathrm{CH}_{3}\\ )_{3}\\mathrm{C}^{+}$",
-      "$\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{C}^{+}\\mathrm{H}_{2}$"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q114_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q114_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q114_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q114_4.webp]]"
     ],
     3,
     "AIPMT 1991 · Stability Of Intermediate",

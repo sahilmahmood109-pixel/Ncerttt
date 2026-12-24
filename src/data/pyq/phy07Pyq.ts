@@ -3,7 +3,7 @@ import { buildChapterPyqs, RawPyqTuple } from './pyqHelper';
 
 const RAW_PYQS: RawPyqTuple[] = [
   [
-    "A thin horizontal disc is rotating about a vertical axis passing through its fixed centre $O$. Its angular momentum is ${L}_{A}$ and ${L}_{B}$ computed about points $A$ and $B$, respectively, with $OB=2\\times OA$. The value of $\\frac{{L}_{A}}{{L}_{B}}$ is:\n\n[[IMG:/assets/pyq-diagrams/physics/diag_265b14a73c1e.webp]]",
+    "A thin horizontal disc is rotating about a vertical axis passing through its fixed centre $O$. Its angular momentum is ${L}_{A}$ and ${L}_{B}$ computed about points $A$ and $B$, respectively, with $OB=2\\times OA$. The value of $\\frac{{L}_{A}}{{L}_{B}}$ is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q138_1.webp]]",
     [
       "2",
       "$\\frac{1}{4}$",
@@ -39,7 +39,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$$\\begin{aligned}&\\ \\alpha=\\frac{{\\omega}_2-{\\omega}_1}{\\Delta t}=(\\frac{1200-600}{10})\\frac{2\\pi}{60}=2\\pi\\mathrm{rad}/{\\mathrm{s}}^2 \\\\ &\\begin{aligned}\\Rightarrow & \\text{Use equation of motion,}{\\omega}_2^2={\\omega}_1^2+2\\alpha\\theta \\\\ \\Rightarrow & {\\omega}_2=1200\\times\\frac{2\\pi}{60}=40\\pi \\\\ &{\\omega}_1=600\\times\\frac{2\\pi}{60}=20\\pi \\\\ &(40\\pi{)}^2=(20\\pi{)}^2+2\\times 2\\pi\\theta \\\\ \\Rightarrow & 1200{\\pi}^2=4\\pi\\theta \\\\ \\Rightarrow & \\theta=300\\pi\\text{radian} \\\\ \\Rightarrow & \\text{Number of revolution}=\\frac{\\theta}{2\\pi}=150\\end{aligned}\\end{aligned}$$"
   ],
   [
-    "A thin wire of length ' $L$ ' and linear mass density ' $m$ ' is bent into a circular ring (in $x-y$ plane) with centre ' $C$ ' as shown in figure. The moment of inertia of the ring about an axis $yy'$ will be:\n\n[[IMG:/assets/pyq-diagrams/physics/diag_ff21885c16b5.webp]]",
+    "A thin wire of length ' $L$ ' and linear mass density ' $m$ ' is bent into a circular ring (in $x-y$ plane) with centre ' $C$ ' as shown in figure. The moment of inertia of the ring about an axis $yy'$ will be:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q170_1.webp]]",
     [
       "$\\frac{3m{L}^3}{8\\pi}$",
       "$\\frac{3m{L}^3}{8{\\pi}^2}$",
@@ -75,7 +75,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "When considering the Sun as a solid sphere, the formula for the moment of inertia is given by:\n\n$I=\\frac{2}{5}m{R}^2$\n\nHere, $m$ is the mass and $R$ is the radius of the Sun.\n\nTo find the new period of revolution if the Sun expands to twice its current radius, we apply the conservation of angular momentum. The principle states that angular momentum before and after the expansion must be equal:\n\n$l'\\omega'=l\\omega$\n\nSubstituting the expression for angular momentum $(I\\times\\omega)$ for both initial and expanded states, we get:\n\n$\\frac{2}{5}m(2R{)}^2\\times\\frac{2\\pi}{T'}=\\frac{2}{5}m{R}^2\\times\\frac{2\\pi}{T}$\n\nThis simplifies to:\n\n$\\Rightarrow 4m{R}^2\\times\\frac{2\\pi}{T'}=m{R}^2\\times\\frac{2\\pi}{T}$\n\nCancelling out common terms, we find:\n\n$\\Rightarrow 4\\times\\frac{1}{T'}=\\frac{1}{T}$\n\nThus:\n\n$\\Rightarrow T'=4T=4\\times 27=108\\text{days}$\n\nTherefore, the new period of revolution would be 108 days if the Sun were to expand to twice its present radius, assuming it remains a sphere of uniform density and there are no external influences."
   ],
   [
-    "A sphere of radius $R$ is cut from a larger solid sphere of radius $2R$ as shown in the figure. The ratio of the moment of inertia of the smaller sphere to that of the rest part of the sphere about the $Y$-axis is:\n\n[[IMG:/assets/pyq-diagrams/physics/diag_d8cc2bde9163.webp]]",
+    "A sphere of radius $R$ is cut from a larger solid sphere of radius $2R$ as shown in the figure. The ratio of the moment of inertia of the smaller sphere to that of the rest part of the sphere about the $Y$-axis is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q171_1.webp]]",
     [
       "$\\frac{7}{57}$",
       "$\\frac{7}{64}$",
@@ -87,7 +87,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For larger solid sphere about diameter $Y$-axis,\n\n${I}_{\\text{whole}}=\\frac{2}{5}M(2R{)}^2=\\frac{8}{5}M{R}^2$\n\n[[IMG:/assets/pyq-diagrams/physics/diag_f54b78e00f3a.webp]]\n\nDensity of sphere is uniform\n\n$$\\begin{aligned}&\\Rightarrow\\frac{M}{{V}_{\\text{whole}}}=\\frac{{M}_{\\text{smaller}}}{{V}_{\\text{smaller}}}\\Rightarrow\\frac{M}{\\frac{4}{3}\\pi(2R{)}^3}=\\frac{M'}{\\frac{4}{3}\\pi{R}^3} \\\\ &\\Rightarrow M'=\\frac{M}{8}\\end{aligned}$$\n\nUsing parallel axis theorem for smaller sphere,\n\n$$\\begin{aligned}&I'={I}_{\\mathrm{cm}}+M'{R}^2=\\frac{2}{5}\\frac{M{R}^2}{8}+\\frac{M{R}^2}{8}=\\frac{7}{40}M{R}^2 \\\\ &\\therefore\\text{Ratio}=\\frac{{I}_{\\text{smaller}}}{{I}_{\\text{remaining}}}=\\frac{I'}{{I}_{\\text{whole}}-I'}=\\frac{\\frac{7}{40}M{R}^2}{(\\frac{8}{5}-\\frac{7}{40})M{R}^2}=\\frac{7}{64-7}=\\frac{7}{57}\\end{aligned}$$"
   ],
   [
-    "The radius of gyration of a solid sphere of mass $5\\ \\mathrm{kg}$ about $XY$ is $5\\ \\mathrm{m}$ as shown in figure. The radius of the sphere is $\\frac{5x}{\\sqrt{7}}\\ \\mathrm{m}$, then the value of $x$ is:\n\n[[IMG:/assets/pyq-diagrams/physics/diag_61560678c188.webp]]",
+    "The radius of gyration of a solid sphere of mass $5\\ \\mathrm{kg}$ about $XY$ is $5\\ \\mathrm{m}$ as shown in figure. The radius of the sphere is $\\frac{5x}{\\sqrt{7}}\\ \\mathrm{m}$, then the value of $x$ is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q166_1.webp]]",
     [
       "5",
       "$\\sqrt{2}$",
@@ -111,7 +111,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$$\\begin{aligned}&\\text{Moment of inertia of rod}=I=\\frac{m{\\ell}^2}{12} \\\\ &\\Rightarrow 2400=400\\frac{{\\ell}^2}{12} \\\\ &\\Rightarrow 72={\\ell}^2 \\\\ &\\Rightarrow\\ell=\\sqrt{72}=8.48\\ \\mathrm{cm}\\simeq 8.5\\ \\mathrm{cm}\\end{aligned}$$"
   ],
   [
-    "A wheel of a bullock cart is rolling on a level road as shown in the figure below. If its linear speed is $v$ in the direction shown, which one of the following options is correct ($P$ and $Q$ are any highest and lowest points on the wheel, respectively)?\n\n[[IMG:/assets/pyq-diagrams/physics/diag_45dac29bf3b2.webp]]",
+    "A wheel of a bullock cart is rolling on a level road as shown in the figure below. If its linear speed is $v$ in the direction shown, which one of the following options is correct ($P$ and $Q$ are any highest and lowest points on the wheel, respectively)?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q185_1.webp]]",
     [
       "Point $P$ moves slower than point $Q$",
       "Point $P$ moves faster than point $Q$",
@@ -495,7 +495,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "According to law of conservation of\nangular momentum\n\nmvr = mv'r'\n\n${v}_0{R}_0=v(\\frac{{R}_0}{2});v=2{v}_0$   …(i)\n\n$\\therefore$ $\\frac{{K}_0}{K}=\\frac{\\frac{1}{2}m{v}_0^2}{\\frac{1}{2}m{v}^2}={(\\frac{{v}_0}{v})}^2$\n\n$\\Rightarrow$ $\\frac{K}{{K}_0}={(\\frac{v}{{v}_0})}^2={(2)}^2$    (Using (i))\n\nK = 4K[[SUB:0]] = 2$m{v}_0^2$"
   ],
   [
-    "Three identical spherical shells, each of mass m and radius r are placed as shown in figure. Consider an axis XX' which is touching to two shells and passing through diameter of third shell. Moment of inertia of the system consisting of these three spherical shells about XX' axis is\n\n[[IMG:/assets/pyq-diagrams/physics/diag_75be878f1a4f.webp]]",
+    "Three identical spherical shells, each of mass m and radius r are placed as shown in figure. Consider an axis XX' which is touching to two shells and passing through diameter of third shell. Moment of inertia of the system consisting of these three spherical shells about XX' axis is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q125_1.webp]]",
     [
       "$\\frac{16}{5}m{r}^2$",
       "4mr[[SUP:2]]",
@@ -555,7 +555,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Given:m[[SUB:1]] = 2 kg m[[SUB:2]] = 4 kg\n\nr[[SUB:1]] = 0.2 m r[[SUB:2]] = 0.1 m\n\nw[[SUB:1]] = 50 rad s[[SUP:–1]] w[[SUB:2]] = 200 rad s[[SUP:–1]]\n\nAs, angular momentum, I[[SUB:1]]W[[SUB:1]] = I[[SUB:2]]W[[SUB:2]] = Constant\n\n${W}_{f}=\\frac{{I}_1{W}_1+{I}_2{W}_2}{{I}_1+{I}_2}=\\frac{\\frac{1}{2}{m}_1{r}_1^2{w}_1+\\frac{1}{2}{m}_2{r}_2^2{w}_2}{\\frac{1}{2}{m}_1{r}_1^2+\\frac{1}{2}{m}_2{r}_2^2}$\n\nBy putting the value of m[[SUB:1]], m[[SUB:2]], r[[SUB:1]], r[[SUB:2]] and solving\nwe get = 100 rad s[[SUP:–1]]"
   ],
   [
-    "A rod PQ of mass M and length L is hinged at end P. The rod is kept horizontal by a massless string tied to point Q as shown in figure. When string is cut, the initial angular acceleration of the rod is\n\n[[IMG:/assets/pyq-diagrams/physics/diag_c7834b950c6a.webp]]",
+    "A rod PQ of mass M and length L is hinged at end P. The rod is kept horizontal by a massless string tied to point Q as shown in figure. When string is cut, the initial angular acceleration of the rod is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q123_1.webp]]",
     [
       "$\\frac{2g}{L}$",
       "$\\frac{2g}{2L}$",
@@ -591,7 +591,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Using conservation\n\nL[[SUB:i]] = 0 (Initial moment)\n\nL[[SUB:f]] = mvR – I$\\omega$ (Final moment)\n\nAccording to the conservation of momentum\n\nL[[SUB:i]] = L[[SUB:f]]\n\n$\\Rightarrow$ mvR – I.$\\omega$ = 0\n\nmvR = I.$\\omega$\n\n$\\omega=(\\frac{1}{2})$\n\n$(v+\\omega R)t=2\\pi R$\n\n$t(1+\\frac{1}{2}\\times 2)=2\\pi\\times 2$\n\nt = 2$\\pi$ sec."
   ],
   [
-    "The moment of inertia of a uniform circular disc is maximum about an axis perpendicular to the disc and passing through\n\n[[IMG:/assets/pyq-diagrams/physics/diag_f7049ec47729.webp]]",
+    "The moment of inertia of a uniform circular disc is maximum about an axis perpendicular to the disc and passing through\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q084_1.webp]]",
     [
       "B",
       "C",
@@ -627,7 +627,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_f7b172c52586.webp]]\n\nWhen a mass is rotating in a plane about a\nfixed point its angular\nmomentum is directed along\na line perpendicular to the\nplane of rotation."
   ],
   [
-    "ABC is an equilateral triangle with O as its centre. ${\\overrightarrow{F}}_1,{\\overrightarrow{F}}_2$ and ${\\overrightarrow{F}}_3$ represent three forces acting along the sides AB, BC and AC respectively. If the total torque about O is zero then magnitude of ${\\overrightarrow{F}}_3$ is\n\n[[IMG:/assets/pyq-diagrams/physics/diag_35f9e5081bc4.webp]]",
+    "ABC is an equilateral triangle with O as its centre. ${\\overrightarrow{F}}_1,{\\overrightarrow{F}}_2$ and ${\\overrightarrow{F}}_3$ represent three forces acting along the sides AB, BC and AC respectively. If the total torque about O is zero then magnitude of ${\\overrightarrow{F}}_3$ is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q137_1.webp]]",
     [
       "F[[SUB:1]] + F[[SUB:2]]",
       "F[[SUB:1]] $-$ F[[SUB:2]]",
@@ -639,7 +639,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Let x be the distance of centre O of\nequilateral triangle from each side.\nTotal torque about O = 0\n\n$\\Rightarrow$ F[[SUB:1]]x + F[[SUB:2]]x – F[[SUB:3]]x = 0\n\nor F[[SUB:3]]\n= F[[SUB:1]]\n+ F[[SUB:2]]"
   ],
   [
-    "A small mass attached to a string rotates on a frictionless table top as shown. If the tension in the string is increased by pulling the string causing the radius of the circular motion to decrease by a factor of 2, the kinetic energy of the mass will\n\n[[IMG:/assets/pyq-diagrams/physics/diag_d5d0ffa2fd31.webp]]",
+    "A small mass attached to a string rotates on a frictionless table top as shown. If the tension in the string is increased by pulling the string causing the radius of the circular motion to decrease by a factor of 2, the kinetic energy of the mass will\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q085_1.webp]]",
     [
       "decrease by a factor of 2",
       "remain constant",
@@ -891,7 +891,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$K.E.=\\frac{1}{2}I{\\omega}^2$\n\n$\\therefore\\frac{1}{2}{I}_1{\\omega}_1^2=\\frac{1}{2}.2{I}_1{\\omega}_2^2$\n\n$\\frac{{\\omega}_1^2}{{\\omega}_2^2}=\\frac{2}{1}\\Rightarrow\\frac{{\\omega}_1}{{\\omega}_2}=\\frac{\\sqrt{2}}{1}$"
   ],
   [
-    "Three particles, each of mass m gram, are situated at the vertices of an equilateral triangle ABC of side $l$ cm (as shown in the figure). The moment of inertia of the system about a line AX perpendicular to AB and in the plane of ABC, in gram-cm[[SUP:2]] units will be\n\n[[IMG:/assets/pyq-diagrams/physics/diag_7ea2119914c2.webp]]",
+    "Three particles, each of mass m gram, are situated at the vertices of an equilateral triangle ABC of side $l$ cm (as shown in the figure). The moment of inertia of the system about a line AX perpendicular to AB and in the plane of ABC, in gram-cm[[SUP:2]] units will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q138_1.webp]]",
     [
       "$\\frac{3}{4}$m$l$[[SUP:2]]",
       "2m$l$[[SUP:2]]",
@@ -1071,7 +1071,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Moment of inertia of a disc about a diameter: ${I}_{d}=\\frac{1}{4}M{R}^2$.\n\nThe tangent in the plane is parallel to a diameter at distance $R$. By the parallel axis theorem:\n\n$I={I}_{d}+M{R}^2=\\frac{1}{4}M{R}^2+M{R}^2=\\frac{5}{4}M{R}^2$"
   ],
   [
-    "$O$ is the centre of an equilateral triangle $ABC$. ${F}_1$, ${F}_2$ and ${F}_3$ are three forces acting along the sides $AB$, $BC$ and $AC$ as shown in figure. What should be the magnitude of ${F}_3$ so that the total torque about $O$ is zero?\n\n[[IMG:/assets/pyq-diagrams/physics/diag_d95c6cb9a46e.webp]]",
+    "$O$ is the centre of an equilateral triangle $ABC$. ${F}_1$, ${F}_2$ and ${F}_3$ are three forces acting along the sides $AB$, $BC$ and $AC$ as shown in figure. What should be the magnitude of ${F}_3$ so that the total torque about $O$ is zero?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1998_q129_1.webp]]",
     [
       "$({F}_1+{F}_2)/2$",
       "$({F}_1-{F}_2)$",
@@ -1131,7 +1131,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "A couple is a pair of equal and opposite forces with different lines of action.\n\nThe net force is zero, so the centre of mass gets no linear acceleration.\n\nThe net torque is not zero, so the body rotates: the motion is purely rotational."
   ],
   [
-    "The $ABC$ is a triangular plate of uniform thickness. The sides are in the ratio shown in the figure. ${I}_{AB}$, ${I}_{BC}$ and ${I}_{CA}$ are the moments of inertia of the plate about $AB$, $BC$ and $CA$ respectively. Which one of the following relations is correct?\n\n[[IMG:/assets/pyq-diagrams/physics/diag_bfa7e75257a5.webp]]",
+    "The $ABC$ is a triangular plate of uniform thickness. The sides are in the ratio shown in the figure. ${I}_{AB}$, ${I}_{BC}$ and ${I}_{CA}$ are the moments of inertia of the plate about $AB$, $BC$ and $CA$ respectively. Which one of the following relations is correct?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q121_1.webp]]",
     [
       "${I}_{AB}+{I}_{BC}={I}_{CA}$",
       "${I}_{CA}$ is maximum",
@@ -1167,7 +1167,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For rolling, $v=\\omega R$ and for a solid sphere $I=\\frac{2}{5}M{R}^2$.\n\n${K}_{rot}=\\frac{1}{2}I{\\omega}^2=\\frac{1}{5}M{v}^2$; ${K}_{total}=\\frac{1}{2}M{v}^2+\\frac{1}{5}M{v}^2=\\frac{7}{10}M{v}^2$.\n\n$\\frac{{K}_{rot}}{{K}_{total}}=\\frac{1/5}{7/10}=\\frac{2}{7}$."
   ],
   [
-    "In a rectangle $ABCD$ ($BC=2AB$). The moment of inertia is minimum along axis through\n\n[[IMG:/assets/pyq-diagrams/physics/diag_623305f63560.webp]]",
+    "In a rectangle $ABCD$ ($BC=2AB$). The moment of inertia is minimum along axis through\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1993_q147_1.webp]]",
     [
       "$BC$",
       "$BD$",

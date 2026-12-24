@@ -603,7 +603,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below is the representation of the extent of global diversity of invertebrates. What groups the four portions (A-D) represent respectively?",
+      "Given below is the representation of the extent of global diversity of invertebrates. What groups the four portions (A-D) represent respectively?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2014_q074_1.webp]]",
       [
         "A Insects, B Crustaceans, C Other animal groups, D Molluscs",
         "A Molluscs, B Other animal groups, C Crustaceans, D Insects",
@@ -807,7 +807,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below is the diagram of a bacteriophage. In which one of the options all the four parts A, B, C and D are correct?",
+      "Given below is the diagram of a bacteriophage. In which one of the options all the four parts A, B, C and D are correct?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q048_1.webp]]",
       [
         "A Collar, B Tail fibres, C Head, D Sheath",
         "A Tail fibres, B Head, C Sheath, D Collar",
@@ -1733,7 +1733,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "ch2a": [
     [
-      "Three types of muscles are given as a, b and c. Identify the correct matching pair along with their location in human body: Name of muscle/location",
+      "Three types of muscles are given as a, b and c. Identify the correct matching pair along with their location in human body: Name of muscle/location\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024_q073_1.webp]]",
       [
         "(a) Smooth - Toes (b) Skeletal - Legs (c) Cardiac - Heart",
         "(a) Skeletal - Triceps (b) Smooth - Stomach (c) Cardiac - Heart",
@@ -2021,7 +2021,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Identify the tissue shown in the diagram and match with its characteristics and its location:-",
+      "Identify the tissue shown in the diagram and match with its characteristics and its location:-\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013-karnataka_q071_1.webp]]",
       [
         "Smooth muscles, show branching, found in the walls of the heart.",
         "Striated muscles, tapering at both-ends, attached with the bones of the ribs",
@@ -2033,7 +2033,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below is the diagrammatic sketch of a certain type of connective tissue. Identify the parts labeled A, B, C and D and select the right option about them",
+      "Given below is the diagrammatic sketch of a certain type of connective tissue. Identify the parts labeled A, B, C and D and select the right option about them\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2012-mains_q044_1.webp]]",
       [
         "A Mast cell, B Collagen fibres, C Fibroblast, D Macrophage",
         "A Mast cell, B Macrophage, C Fibroblast, D Collagen fibres",
@@ -2583,6 +2583,18 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       2,
       "AIPMT 1988 · Animal Tissues",
       ""
+    ],
+    [
+      "The four sketches (A, B, C and D) given below, represent four different types of animal tissues. Which one of these is correctly identified in the options given, along with its correct location and\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2012-mains_q046_1.webp]]",
+      [
+        "(A) Tissue: Columnar epithelium, Location: Nephron, Function: Secretion and absorption",
+        "(C) Tissue: Collagen fibres, Location: Cartilage, Function: Attach skeletal muscles to bones",
+        "(B) Tissue: Glandular epithelium, Location: Intestine, Function: Secretion",
+        "(D) Tissue: Smooth muscle tissue, Location: Heart, Function: Heart contraction"
+      ],
+      3,
+      "AIPMT 2012 Mains · Structural Organization in Animals: Animal Tissues",
+      ""
     ]
   ],
   "ch2b": [
@@ -3055,7 +3067,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Identify the likely organisms (a), (b), (c) and (d) in the food web shown below:",
+      "Identify the likely organisms (a), (b), (c) and (d) in the food web shown below:\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2012-mains_q040_1.webp]]",
       [
         "(a) deer, (b) rabbit, (c) frog, (d) rat",
         "(a) squirrel, (b) cat, (c) rat, (d) pigeon",
@@ -3717,7 +3729,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The following reaction depicts the activity of a particular class of enzymes: Identify the enzymes class ' ' from the following options:",
+      "The following reaction depicts the activity of a particular class of enzymes: Identify the enzymes class ' ' from the following options:\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2026_q051_1.webp]]",
       [
         "Transferases",
         "Isomerases",
@@ -4653,7 +4665,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure shows a hypothetical tetrapeptide portion of a protein with parts labelled A - D. Which one of the following options is correct?",
+      "The figure shows a hypothetical tetrapeptide portion of a protein with parts labelled A - D. Which one of the following options is correct?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013-karnataka_q019_1.webp]]",
       [
         "D is an acidic amino acid-glutamic acid.",
         "C is an aromatic amino acid-tryptophan.",
@@ -4701,7 +4713,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which one out of A - D given below correctly represents the structural formula of the basic amino acid?",
+      "Which one out of A - D given below correctly represents the structural formula of the basic amino acid?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2012-prelims_q020_1.webp]]",
       [
         "C",
         "D",
@@ -4725,7 +4737,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The given diagrammatic representation shows one of the categories of small molecular weight organic compounds in the living tissues. Identify the category shown and the one blank component",
+      "The given diagrammatic representation shows one of the categories of small molecular weight organic compounds in the living tissues. Identify the category shown and the one blank component\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2012-prelims_q022_1.webp]]",
       [
         "Category Component Cholesterol Guanine",
         "Category Component Amino acid NH2",
@@ -4737,7 +4749,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The curve given below shows enzymatic activity in relation to three conditions (pH, temperature and substrate concentration). What do the two axes (x and y) represent?",
+      "The curve given below shows enzymatic activity in relation to three conditions (pH, temperature and substrate concentration). What do the two axes (x and y) represent?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-prelims_q018_1.webp]]",
       [
         "x-axis y-axis enzymatic activity pH",
         "x-axis y-axis temperature enzyme activity",
@@ -4749,7 +4761,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which one of the following structural formulae of two organic compounds is correctly identified along with its related function?",
+      "Which one of the following structural formulae of two organic compounds is correctly identified along with its related function?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-prelims_q019_1.webp]]",
       [
         "B: Adenine - A nucleotide that makes up nucleic acids",
         "A: Triglyceride - Major source of energy",
@@ -4785,7 +4797,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure given below shows the conversion of a substrate into product by an enzyme. In which one of the four options (a-d) the components of reaction labelled as A, B, C and D are identified",
+      "The figure given below shows the conversion of a substrate into product by an enzyme. In which one of the four options (a-d) the components of reaction labelled as A, B, C and D are identified\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q010_1.webp]]",
       [
         "A B C D Potential Transition Activation Activation energy energy state energy without enzyme",
         "A B C D Transition Potential Activation energy Activation energy state energy without enzyme with enzyme",
@@ -5731,6 +5743,30 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       4,
       "AIPMT 1988 · Biomolecules",
       ""
+    ],
+    [
+      "Which of the following graphs depicts the effect of substrate concentration on velocity of enzyme catalysed reaction?",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024-re-examination_q046_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024-re-examination_q046_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024-re-examination_q046_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024-re-examination_q046_4.webp]]"
+      ],
+      1,
+      "NEET 2024 (Re-Examination) · Biomolecules",
+      ""
+    ],
+    [
+      "Which of the following describes the given graph correctly?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2016-phase-2_q015_1.webp]]",
+      [
+        "Endothermic reaction with energy A in presence of enzyme and B in absence of enzyme.",
+        "Exothermic reaction with energy A in presence of enzyme and B in absence of enzyme.",
+        "Endothermic reaction with energy A in absence of enzyme and B in presence of enzyme.",
+        "Exothermic reaction with energy A in absence of enzyme and B in presence of enzyme."
+      ],
+      2,
+      "NEET 2016 Phase 2 · Biomolecules",
+      ""
     ]
   ],
   "ch5": [
@@ -6107,7 +6143,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure shows a diagrammatic view of human respiratory system with labels A, B, C and D. Select the option which gives correct identification and main function and / or characteristic.",
+      "The figure shows a diagrammatic view of human respiratory system with labels A, B, C and D. Select the option which gives correct identification and main function and / or characteristic.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013_q072_1.webp]]",
       [
         "A - Trachea - Long tube supported by complete cartilaginous rings for conducting inspired air.",
         "C - Alveoli - Thin walled vascular bag like structures for exchange of gases.",
@@ -6191,7 +6227,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure given below shows a small part of human lung where exchange of gases takes place. Select the option which represents labelled part (A, B, C or D) correctly identified along with its",
+      "The figure given below shows a small part of human lung where exchange of gases takes place. Select the option which represents labelled part (A, B, C or D) correctly identified along with its\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-prelims_q077_1.webp]]",
       [
         "D: capillary wall - exchange of O2 and CO2 takes place here",
         "B: red blood cells - transport of CO2 mainly.",
@@ -7129,7 +7165,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The diagram given here is the standard ECG of a normal person. The P-wave represents the",
+      "The diagram given here is the standard ECG of a normal person. The P-wave represents the\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013_q021_1.webp]]",
       [
         "beginning of the systole",
         "end of systole",
@@ -7153,7 +7189,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure shows blood circulation in humans with labels A to D. Select the option which gives correct identification of label and functions of the part.",
+      "The figure shows blood circulation in humans with labels A to D. Select the option which gives correct identification of label and functions of the part.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013-karnataka_q077_1.webp]]",
       [
         "A - Artery-Thick walled and blood flows evenly",
         "C - Vein-Thin walled and blood flows in jerks/spurts",
@@ -7165,7 +7201,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure shows a human blood cell. Identify it and give its characteristics.",
+      "The figure shows a human blood cell. Identify it and give its characteristics.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013-karnataka_q078_1.webp]]",
       [
         "Blood cell Monocyte, Characteristics Life span of 3 days, produces antibodies",
         "Blood cell B-lymphocyte, Characteristics Forms about 20% of blood cells involved in immune response",
@@ -7189,7 +7225,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below is the ECG of a normal human. Which one of its components is correctly interpreted below?",
+      "Given below is the ECG of a normal human. Which one of its components is correctly interpreted below?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-mains_q016_1.webp]]",
       [
         "Complex QRS - one complete pulse",
         "Peak T - initiation of total cardiac contraction",
@@ -8135,6 +8171,18 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       4,
       "AIPMT 1989 · Body Fluids & Circulation",
       ""
+    ],
+    [
+      "The given figure shows schematic plan of blood circulation in humans with labels A to D. Identify the label and give its functions?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013_q073_1.webp]]",
+      [
+        "A - Pulmonary vein - takes impure blood from body parts, pO2 = 60 mm Hg",
+        "B - Pulmonary artery - takes blood from heart to lungs, pO2 = 90 mm Hg",
+        "C - Vena cava - takes blood from body parts to right auricle, pCO2 = 45 mm Hg",
+        "D - Dorsal aorta - takes blood from heart to body parts, pO2 = 95 mm Hg"
+      ],
+      3,
+      "NEET 2013 · Body Fluids and Circulation",
+      ""
     ]
   ],
   "ch7": [
@@ -8475,7 +8523,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Figure shows human urinary system with structures labelled A to D. Select option which correctly identifies them and gives their characteristic and/or functions.",
+      "Figure shows human urinary system with structures labelled A to D. Select option which correctly identifies them and gives their characteristic and/or functions.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013_q075_1.webp]]",
       [
         "A - Adrenal gland - located at the anterior part of kidney. Secrete catecholamines which stimulate glycogen breakdown.",
         "C - Medulla - inner zone of kidney and contains complete nephrons.",
@@ -8953,6 +9001,18 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       3,
       "AIPMT 1988 · Excretory Products",
       ""
+    ],
+    [
+      "Which of the following diagrams is correct with regard to the proximal and distal tubule of the Nephron.",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2025_q074_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2025_q074_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2025_q074_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2025_q074_4.webp]]"
+      ],
+      4,
+      "NEET 2025 · Excretory Products and their Elimination",
+      ""
     ]
   ],
   "ch8": [
@@ -9161,7 +9221,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Select the correct option:",
+      "Select the correct option:\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2019_q022_1.webp]]",
       [
         "Each rib is a flat thin bone and all the ribs are connected dorsally to the thoracic vertebrae and ventrally to the sternum",
         "There are seven pairs of vertebrosternal, three pairs of vertebrochondral and two pairs of vertebral ribs",
@@ -10327,7 +10387,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A diagram showing axon terminal and synapse is given. Identify correctly at least two of A - D.",
+      "A diagram showing axon terminal and synapse is given. Identify correctly at least two of A - D.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013_q074_1.webp]]",
       [
         "A - Receptor, C - Synaptic vesicles",
         "A - Neurotransmitter, B - Synaptic cleft",
@@ -10351,7 +10411,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Parts A, B, C and D of the human eye are shown in the diagram. Select the option which gives correct identification along with its functions/ characteristics.",
+      "Parts A, B, C and D of the human eye are shown in the diagram. Select the option which gives correct identification along with its functions/ characteristics.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013_q171_1.webp]]",
       [
         "B - Blind spot-Has only a few rods and cones.",
         "A - Retina - Contains photoreceptors, i.e., rods and cones.",
@@ -10375,7 +10435,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure shows an axon terminal and synapse. Select the option giving correct identification of labels A-D.",
+      "The figure shows an axon terminal and synapse. Select the option giving correct identification of labels A-D.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013-karnataka_q079_1.webp]]",
       [
         "C-Receptor, D-Synaptic vesicles",
         "A-Axon terminal, B- Serotonin complex",
@@ -10387,7 +10447,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A sagittal section of human brain is shown here. Identify at least two labels from A-D.",
+      "A sagittal section of human brain is shown here. Identify at least two labels from A-D.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013-karnataka_q080_1.webp]]",
       [
         "A-Cerebral hemispheres, B-Cerebellum",
         "B-Corpus callosum, D-Medulla",
@@ -10507,7 +10567,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below is a diagrammatic cross section of a single loop of human cochlea. Which one of the following options correctly represents the names of three different parts?",
+      "Given below is a diagrammatic cross section of a single loop of human cochlea. Which one of the following options correctly represents the names of three different parts?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2008_q184_1.webp]]",
       [
         "B: Tectorial membrane, C: Perilymph, D: secretory cells",
         "A: Perilymph, B: Tectorial membrane, C: Endolymph",
@@ -11625,7 +11685,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Identify A, B and C in the diagrammatic representation of the mechanism of hormone action. Select the correct option from the following:",
+      "Identify A, B and C in the diagrammatic representation of the mechanism of hormone action. Select the correct option from the following:\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2019-odisha_q048_1.webp]]",
       [
         "A = Protein Hormone; B = Cyclic AMP; C = Hormone-receptor Complex",
         "A = Steroid Hormone; B = Hormone-receptor Complex; C = Protein",
@@ -13427,7 +13487,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Identify the correct option",
+      "Identify the correct option\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024_q093_1.webp]]",
       [
         ",",
         ",",
@@ -14039,7 +14099,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure shows a section of human ovary. Select the option which gives the correct identification of either A or B with function/ characteristic.",
+      "The figure shows a section of human ovary. Select the option which gives the correct identification of either A or B with function/ characteristic.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013-karnataka_q081_1.webp]]",
       [
         "A- Tertiary follicle - Forms Graafian follicle",
         "B- Corpus luteum - Secretes progesterone",
@@ -14063,7 +14123,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Identify the human developmental stage shown below as well as the related right place of its occurrence in a normal pregnant woman, and select the right option for the two, together.",
+      "Identify the human developmental stage shown below as well as the related right place of its occurrence in a normal pregnant woman, and select the right option for the two, together.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2012-mains_q049_1.webp]]",
       [
         "Developmental stage Late morula, Site of occurrence Middle part of Fallopian tube",
         "Developmental stage Blastula, Site of occurrence End part of Fallopian tube",
@@ -14147,7 +14207,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure given below depicts a diagrammatic sectional view of the female reproductive system of humans. Which one set of three parts out of I-VI have been correctly identified?",
+      "The figure given below depicts a diagrammatic sectional view of the female reproductive system of humans. Which one set of three parts out of I-VI have been correctly identified?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-prelims_q042_1.webp]]",
       [
         "(I) Perimetrium, (II) Myometrium, (III) Fallopian tube",
         "(II) Endometrium, (III) Infundibulum, (IV) Fimbriae",
@@ -14267,7 +14327,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below is a diagrammatic sketch for a portion of human male reproductive system. Select the correct set of the names of the parts labelled A, B, C, D.",
+      "Given below is a diagrammatic sketch for a portion of human male reproductive system. Select the correct set of the names of the parts labelled A, B, C, D.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2009_q039_1.webp]]",
       [
         "A - Ureter, B - Seminal vesicle, C - Prostate, D - Bulbourethral gland",
         "A - Vas deferens, B - Seminal vesicle, C - Prostate, D - Bulbourethral gland",
@@ -15241,7 +15301,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which is the particular type of drug that is obtained from the plant whose one flowering branch is shown below?",
+      "Which is the particular type of drug that is obtained from the plant whose one flowering branch is shown below?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2014_q058_1.webp]]",
       [
         "Hallucinogen",
         "Stimulant",
@@ -15337,7 +15397,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "What is the figure given below showing in particular?",
+      "What is the figure given below showing in particular?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2012-prelims_q043_1.webp]]",
       [
         "Uterine cancer",
         "Vasectomy",
@@ -16059,7 +16119,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which evolutionary phenomenon is depicted by the sketch given in figure?",
+      "Which evolutionary phenomenon is depicted by the sketch given in figure?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024-re-examination_q055_1.webp]]",
       [
         "Artificial selection",
         "Genetic drift",
@@ -19395,6 +19455,18 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       2,
       "AIPMT 1989 · Human Health & Disease",
       ""
+    ],
+    [
+      "Identify the molecules (a) and (b) shown below and select the right option giving their source and use.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2012-mains_q026_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2012-mains_q026_2.webp]]",
+      [
+        "Molecule (b) Heroin, Source Cannabis sativa, Use Depressant and slows down body functions",
+        "Molecule (a) Morphine, Source Papaver somniferum , Use Sedative and pain killer",
+        "Molecule (a) Cocaine, Source Erythroxylum coca , Use Accelerates the transport of dopamine",
+        "Molecule (b) Cannabinoid, Source Atropa belladonna, Use Produces hallucinations"
+      ],
+      1,
+      "AIPMT 2012 Mains · Human Health and Disease",
+      ""
     ]
   ],
   "ch17": [
@@ -19519,7 +19591,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the above represented plasmid, an alien piece of DNA is inserted at EcoRI site. Which of the following strategies will be chosen to select the recombinant colonies?",
+      "In the above represented plasmid, an alien piece of DNA is inserted at EcoRI site. Which of the following strategies will be chosen to select the recombinant colonies?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2025_q001_1.webp]]",
       [
         "White color colonies will be selected.",
         "Blue color colonies grown on ampicillin plates can be selected.",
@@ -19603,7 +19675,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The following diagram shows restriction sites in E. coli cloning vector pBR322. Find the role of ‘X’ and ‘Y’ genes:",
+      "The following diagram shows restriction sites in E. coli cloning vector pBR322. Find the role of ‘X’ and ‘Y’ genes:\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024_q081_1.webp]]",
       [
         "The gene ‘X’ is responsible for resistance to antibiotics and ‘Y’ for protein involved in the replication of Plasmid.",
         "The gene ‘X’ is responsible for controlling the copy number of the linked DNA and ‘Y’ for protein involved in the replication of Plasmid.",
@@ -20623,7 +20695,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure below shows three steps (A, B, C) of Polymerase Chain Reaction (PCR). Select the option giving correct identification together with what it represents?",
+      "The figure below shows three steps (A, B, C) of Polymerase Chain Reaction (PCR). Select the option giving correct identification together with what it represents?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2012-mains_q034_1.webp]]",
       [
         "C - Extension in the presence of heat stable DNA polymerase",
         "B - Denaturation at a temperature of about 98ºC separating the two DNA strands",
@@ -20635,7 +20707,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure below is the diagrammatic representation of the E. coli vector pBR 322. Which one of the given options correctly identifies its certain component(s)?",
+      "The figure below is the diagrammatic representation of the E. coli vector pBR 322. Which one of the given options correctly identifies its certain component(s)?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2012-prelims_q066_1.webp]]",
       [
         "ori- original restriction enzyme",
         "ampR, tetR-antibiotic resistance genes",
@@ -21592,6 +21664,18 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 1988 · Biotech: Principles",
+      ""
+    ],
+    [
+      "Identify the part of a bio-reactor which is used as a foam breaker from the given figure.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2025_q022_1.webp]]",
+      [
+        "D",
+        "C",
+        "A",
+        "B"
+      ],
+      2,
+      "NEET 2025 · Biotechnology: Principles and Processes",
       ""
     ]
   ],
@@ -25503,7 +25587,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Read the following statements and identify the characters related to the alga shown in the diagram:\n\n(a) It is a member of Chlorophyceae\n(b) Food is stored in the form of starch\n(c) It is monoecious plant showing oogonium and antheridium\n(d) Food is stored in the form of laminarin or mannitol\n(e) It shows dominance of pigments Chlorophyll a, c and Fucoxanthin\n\nChoose the correct answer from the options given below:",
+      "Read the following statements and identify the characters related to the alga shown in the diagram:\n\n(a) It is a member of Chlorophyceae\n(b) Food is stored in the form of starch\n(c) It is monoecious plant showing oogonium and antheridium\n(d) Food is stored in the form of laminarin or mannitol\n(e) It shows dominance of pigments Chlorophyll a, c and Fucoxanthin\n\nChoose the correct answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2022-phase-2_q035_1.webp]]",
       [
         "(c), (d) and (e) only",
         "(a), and (b) only",
@@ -27193,6 +27277,18 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       3,
       "AIPMT 1988 · Plant Kingdom",
       ""
+    ],
+    [
+      "Examine the figures A, B, C and D. In which one of the four options all the items A, B, C and D are correct?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q049_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q049_opt1.webp]]",
+        "Adiantum,",
+        "Salvinia,",
+        "Riccia"
+      ],
+      4,
+      "AIPMT 2010 Mains · Plant Kingdom",
+      ""
     ]
   ],
   "bot-ch4": [
@@ -27329,7 +27425,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Identify the type of flowers based on the position of calyx, corolla and androecium with respect to the ovary from the given figures (a) and (b)",
+      "Identify the type of flowers based on the position of calyx, corolla and androecium with respect to the ovary from the given figures (a) and (b)\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024_q020_1.webp]]",
       [
         "(a) Epigynous; (b) Hypogynous",
         "(a) Hypogynous; (b) Epigynous",
@@ -27449,7 +27545,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The Floral Diagram represents which one of the following families?",
+      "The Floral Diagram represents which one of the following families?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2022-phase-2_q029_1.webp]]",
       [
         "Liliaceae",
         "Fabaceae",
@@ -27857,7 +27953,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "is the floral formula of",
+      "is the floral formula of\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2015-cancelled-paper_q014_1.webp]]",
       [
         "Petunia",
         "Brassica",
@@ -28097,7 +28193,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure below shows the structure of a mitochondrion with its four parts labelled",
+      "The figure below shows the structure of a mitochondrion with its four parts labelled\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-mains_q046_1.webp]]",
       [
         ",",
         ",",
@@ -28193,7 +28289,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Consider the following four statements (i), (ii),\n(iii) and\n(iv) and select the right option for two correct statements. Statements:\n\n(i) In vexillary aestivation, the large posterior petal is called-standard, two lateral ones are wings and two small anterior petals are termed keel.\n(ii) The floral formula for Liliaceae is\n(iii) In pea flower the stamens are monadelphous.\n(iv) The floral formula for Solanaceae is The correct statements are",
+      "Consider the following four statements (i), (ii),\n(iii) and\n(iv) and select the right option for two correct statements. Statements:\n\n(i) In vexillary aestivation, the large posterior petal is called-standard, two lateral ones are wings and two small anterior petals are termed keel.\n(ii) The floral formula for Liliaceae is\n(iii) In pea flower the stamens are monadelphous.\n(iv) The floral formula for Solanaceae is The correct statements are\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q008_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q008_2.webp]]",
       [
         "(i) and (iii)",
         "(i) and (ii)",
@@ -28289,7 +28385,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The floral formula is that of",
+      "The floral formula is that of\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2009_q017_1.webp]]",
       [
         "soybean",
         "sunhemp",
@@ -28793,7 +28889,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "is floral formula of",
+      "is floral formula of\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-1991_q026_1.webp]]",
       [
         "Liliaccae",
         "Solanaceae",
@@ -28874,6 +28970,126 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 1988 · Morphology of Plants",
+      ""
+    ],
+    [
+      "Which of the following floral formula is the correct floral formula of Solanaceae family?",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2026_q028_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2026_q028_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2026_q028_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2026_q028_4.webp]]"
+      ],
+      2,
+      "NEET 2026 · Morphology of Flowering Plants",
+      ""
+    ],
+    [
+      "Identify the part of the seed from the given figure which is destined to form root when the seed germinates.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024_q016_1.webp]]",
+      [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      3,
+      "NEET 2024 · Morphology of Flowering Plants",
+      ""
+    ],
+    [
+      "Which part of the fruit, labelled in the given figure makes it a false fruit?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2022_q032_1.webp]]",
+      [
+        "A Mesocarp",
+        "B Endocarp",
+        "C Thalamus",
+        "D Seed"
+      ],
+      3,
+      "NEET 2022 Phase 1 · Morphology of Flowering Plants",
+      ""
+    ],
+    [
+      "Which of the following is the correct floral formula of Liliaceae ?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2020-phase-2_q006_qmath.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2020-phase-2_q006_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2020-phase-2_q006_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2020-phase-2_q006_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2020-phase-2_q006_4.webp]]"
+      ],
+      4,
+      "NEET 2020 Phase 2 · Morphology of Flowering Plants",
+      ""
+    ],
+    [
+      "Which one of the following figures represents the placentation in Dianthus?",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-mains_q049_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-mains_q049_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-mains_q049_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-mains_q049_4.webp]]"
+      ],
+      4,
+      "AIPMT 2011 Mains · Morphology of Flowering Plants",
+      ""
+    ],
+    [
+      "The correct floral formula of chilli is",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-prelims_q017_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-prelims_q017_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-prelims_q017_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-prelims_q017_4.webp]]"
+      ],
+      2,
+      "AIPMT 2011 Prelims · Morphology of Flowering Plants",
+      ""
+    ],
+    [
+      "The correct floral formula of soyabean is",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q007_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q007_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q007_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q007_4.webp]]"
+      ],
+      3,
+      "AIPMT 2010 Mains · Morphology of Flowering Plants",
+      ""
+    ],
+    [
+      "Aestivation of petals in the flower of cotton is correctly shown in",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q050_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q050_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q050_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q050_4.webp]]"
+      ],
+      2,
+      "AIPMT 2010 Mains · Morphology of Flowering Plants",
+      ""
+    ],
+    [
+      "Floral formula of tomato/tobacco is",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-1992_q027_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-1992_q027_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-1992_q027_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-1992_q027_4.webp]]"
+      ],
+      4,
+      "AIPMT 1992 · Morphology of Flowering Plants",
+      ""
+    ],
+    [
+      "Floral formula of tomato/tobacco is",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-1989_q020_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-1989_q020_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-1989_q020_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-1989_q020_4.webp]]"
+      ],
+      4,
+      "AIPMT 1989 · Morphology of Flowering Plants",
       ""
     ]
   ],
@@ -29863,7 +30079,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below is the diagram of a stomatal apparatus. In which of the following all the four parts labelled as A, B, C and D are correctly identified?",
+      "Given below is the diagram of a stomatal apparatus. In which of the following all the four parts labelled as A, B, C and D are correctly identified?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q115_1.webp]]",
       [
         "A Epidermal Cell, B Subsidiary cell, C Stomatal aperture, D Guard cell",
         "A Subsidiary cell, B Epidermal Cell, C Guard cell, D Stomatal aperture",
@@ -30785,6 +31001,18 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       1,
       "AIPMT 1988 · Anatomy of Plants",
       ""
+    ],
+    [
+      "In the given figure, which component has thin outer walls and highly thickened inner walls?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024_q004_1.webp]]",
+      [
+        "C",
+        "D",
+        "A",
+        "B"
+      ],
+      1,
+      "NEET 2024 · Anatomy of Flowering Plants",
+      ""
     ]
   ],
   "bot-ch6": [
@@ -30873,7 +31101,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Smooth endoplasmic reticulum.",
+      "Smooth endoplasmic reticulum.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q047_1.webp]]",
       [
         "is a site for the synthesis of carbohydrates",
         "has ribosomes attached to its surface",
@@ -31461,7 +31689,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the columns and identify the correct option.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Thylakoids || (i) Disc-shaped sacs in Golgi apparatus\n(b) Cristae || (ii) Condensed structure of DNA\n(c) Cisternae || (iii) Flat membranous sacs in stroma\n(d) Chromatin || (iv) Infoldings in mitochondria\n[[/TABLE]]",
+      "Match the columns and identify the correct option.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Thylakoids || (i) Disc-shaped sacs in Golgi apparatus\n(b) Cristae || (ii) Condensed structure of DNA\n(c) Cisternae || (iii) Flat membranous sacs in stroma\n(d) Chromatin || (iv) Infoldings in mitochondria\n[[/TABLE]]\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024_q093_1.webp]]",
       [
         "(a) (iv), (b) (ii), (c) (i), (d) (iii)",
         "(a) (iv), (b) (iii), (c) (i), (d) (ii)",
@@ -31665,7 +31893,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which one of the following organelle in the figure correctly matches with its function?",
+      "Which one of the following organelle in the figure correctly matches with its function?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013_q069_1.webp]]",
       [
         "Golgi apparatus, formation of glycolipids",
         "Rough endoplasmic reticulum, formation of glycoproteins",
@@ -31713,7 +31941,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Select the alternative giving correct identification and function of the organelle 'A' in the diagram",
+      "Select the alternative giving correct identification and function of the organelle 'A' in the diagram\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013-karnataka_q075_1.webp]]",
       [
         "Golgi body - provides packaging material",
         "Mitochondria - produce cellular energy in the form of ATP",
@@ -33397,10 +33625,10 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
     [
       "Select the incorrect match.",
       [
-        "Allosomes – Sex chromosomes",
-        "Sub-metacentric chromosomes – L-shaped chromosomes",
-        "Lampbrush chromosomes – Diplotene bivalents",
-        "Polytene chromosomes – Oocytes of amphibians"
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2022-phase-2_q052_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2022-phase-2_q052_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2022-phase-2_q052_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2022-phase-2_q052_4.webp]]"
       ],
       4,
       "NEET 2018 · Cell Cycle & Division",
@@ -33611,7 +33839,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A stage of mitosis is shown in the diagram. Which stage is it and what are its characteristics?",
+      "A stage of mitosis is shown in the diagram. Which stage is it and what are its characteristics?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013-karnataka_q076_1.webp]]",
       [
         "Anaphase - Centromeres split and chromatids separate and start moving away.",
         "Late prophase - Chromosomes move to spindle equator.",
@@ -33647,7 +33875,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below is the representation of a certain event at a particular stage of a type of cell division. Which is this stage?",
+      "Given below is the representation of a certain event at a particular stage of a type of cell division. Which is this stage?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2012-prelims_q088_1.webp]]",
       [
         "Prophase of Mitosis",
         "Both prophase and metaphase of mitosis",
@@ -33683,7 +33911,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Study the cycle shown below and select the option which gives correct words for all the four blanks A, B, C and D.",
+      "Study the cycle shown below and select the option which gives correct words for all the four blanks A, B, C and D.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q111_1.webp]]",
       [
         "A B C D Nitrification Ammonification Animals Plants",
         "A B C D Denitrification Ammonification Plants Animals",
@@ -33707,7 +33935,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which stages of cell division do the following figures A and B represent respectively?",
+      "Which stages of cell division do the following figures A and B represent respectively?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-prelims_q088_1.webp]]",
       [
         "A Prophase, B Anaphase",
         "A Metaphase, B Telophase",
@@ -33731,7 +33959,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below is a schematic break-up of the phases/stages of cell cycle. Which one of the following is the correct indication of the stage/phase in the cell cycle?",
+      "Given below is a schematic break-up of the phases/stages of cell cycle. Which one of the following is the correct indication of the stage/phase in the cell cycle?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2009_q019_1.webp]]",
       [
         "C - karyokinesis",
         "D - synthetic phase",
@@ -34184,6 +34412,18 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 1988 · Cell Cycle & Division",
+      ""
+    ],
+    [
+      "A stage in cell division is shown in the figure. Select the answer which gives correct identification of the stage with its characteristics.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013_q071_1.webp]]",
+      [
+        "Telophase Endoplasmic reticulum and nucleolus not reformed yet.",
+        "Telophase Nuclear envelope reforms,Golgi complex reforms.",
+        "Late anaphase Chromosomes move away from equatorial plate, Golgi complex not present.",
+        "Cytokinesis Cell plate formed, mitochondria distributed between two daughter cells."
+      ],
+      2,
+      "NEET 2013 · Cell Cycle and Cell Division",
       ""
     ]
   ],
@@ -34885,7 +35125,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Study the pathway given below: In which of the following options correct words for all the three blanks A, B and C are indicated?",
+      "Study the pathway given below: In which of the following options correct words for all the three blanks A, B and C are indicated?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q051_1.webp]]",
       [
         "A Fixation, B Transamination, C Regeneration",
         "A Decarboxylation, B Reduction, C Regeneration",
@@ -35615,6 +35855,18 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       3,
       "AIPMT 1988 · Photosynthesis",
       ""
+    ],
+    [
+      "Observe the given figure. Identify the different stages labelled with alphabets by selecting the correct option.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024-re-examination_q050_1.webp]]",
+      [
+        "A-Carboxylation, B-Regeneration, C-Reduction",
+        "A-Reduction, B-Decarboxylation, C-Regeneration",
+        "A-Carboxylation, B-Reduction, C-Regeneration",
+        "A-Reduction, B-Carboxylation, C-Regeneration"
+      ],
+      3,
+      "NEET 2024 (Re-Examination) · Photosynthesis in Higher Plants",
+      ""
     ]
   ],
   "bot-ch11": [
@@ -36003,7 +36255,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The three boxes in this diagram represent the three major biosynthetic pathways in aerobic respiration. Arrows represent net reactants or products. Arrows numbered 4, 8 and 12 can all be",
+      "The three boxes in this diagram represent the three major biosynthetic pathways in aerobic respiration. Arrows represent net reactants or products. Arrows numbered 4, 8 and 12 can all be\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013_q019_1.webp]]",
       [
         "H2O",
         "FAD+ or FADH",
@@ -38851,7 +39103,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Examine the figures (A-D) given below and select the right option out of (a – d), in which all the four structures A, B, C and D are identified correctly.",
+      "Examine the figures (A-D) given below and select the right option out of (a – d), in which all the four structures A, B, C and D are identified correctly.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q052_1.webp]]",
       [
         "A offset, B Antheridiophore, C Antipodals, D Oogonium",
         "A Rhizome, B Sporangiophore, C Polar cell, D Globule",
@@ -39857,6 +40109,30 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       4,
       "AIPMT 1988 · Sexual Reproduction",
       ""
+    ],
+    [
+      "Identify the correct description about the given figure :\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024_q040_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024_q040_1.webp]]",
+      [
+        "Wind pollinated plant inflorescence showing flowers with well exposed stamens.",
+        "Water pollinated flowers showing stamens with mucilaginous covering.",
+        "Cleistogamous flowers showing autogamy.",
+        "Compact inflorescence showing complete autogamy"
+      ],
+      1,
+      "NEET 2024 · Sexual Reproduction in Flowering Plants",
+      ""
+    ],
+    [
+      "The part marked as ‘x’ in the given figure is\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024-re-examination_q037_1.webp]]",
+      [
+        "Endosperm",
+        "Thalamus",
+        "Endocarp",
+        "Mesocarp"
+      ],
+      2,
+      "NEET 2024 (Re-Examination) · Sexual Reproduction in Flowering Plants",
+      ""
     ]
   ],
   "bot-ch15": [
@@ -40629,7 +40905,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the following human pedigree, the filled symbols represent the affected individuals. Identify the type of given pedigree.",
+      "In the following human pedigree, the filled symbols represent the affected individuals. Identify the type of given pedigree.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2015_q045_1.webp]]",
       [
         "X-linked dominant",
         "Autosomal dominant",
@@ -40833,7 +41109,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Represented below is the inheritance pattern of a certain type of traits in humans. Which one of the following conditions could be an example of this pattern?",
+      "Represented below is the inheritance pattern of a certain type of traits in humans. Which one of the following conditions could be an example of this pattern?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2012-mains_q023_1.webp]]",
       [
         "Haemophilia",
         "Sickle cell anaemia",
@@ -40905,7 +41181,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Study the pedigree chart of a certain family given below and select the correct conclusion which can be drawn for the character –",
+      "Study the pedigree chart of a certain family given below and select the correct conclusion which can be drawn for the character –\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q026_1.webp]]",
       [
         "The trait under study could not be colourblindness",
         "The female parent is heterozygous",
@@ -41037,7 +41313,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Study the pedigree chart given below: What does it show?",
+      "Study the pedigree chart given below: What does it show?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2009_q048_1.webp]]",
       [
         "Inheritance of a recessive sex-linked disease like haemophilia",
         "Inheritance of a sex-linked inborn error of metabolism like phenylketonuria",
@@ -42547,6 +42823,42 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       3,
       "AIPMT 1988 · Inheritance & Variation",
       ""
+    ],
+    [
+      "With the help of given pedigree, find out the probability for the birth of a child having no disease and being a carrier (has the disease mutation in one allele of the gene) in generation.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2025_q065_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2025_q065_opt1.webp]]",
+        "Zero",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2025_q065_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2025_q065_opt4.webp]]"
+      ],
+      3,
+      "NEET 2025 · Principles of Inheritance and Variation",
+      ""
+    ],
+    [
+      "Which one of the following symbols represents mating between relatives in human pedigree analysis?",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2023_q055_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2023_q055_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2023_q055_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2023_q055_4.webp]]"
+      ],
+      1,
+      "NEET 2023 · Principles of Inheritance and Variation",
+      ""
+    ],
+    [
+      "Which one of the following symbols and its representation, used in human pedigree analysis is correct –",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-prelims_q048_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-prelims_q048_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-prelims_q048_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-prelims_q048_4.webp]]"
+      ],
+      1,
+      "AIPMT 2010 Prelims · Principles of Inheritance and Variation",
+      ""
     ]
   ],
   "bot-ch16": [
@@ -43175,7 +43487,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Complete the flow chart on central dogma.",
+      "Complete the flow chart on central dogma.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2021_q019_1.webp]]",
       [
         "(a) - Transduction; (b) - Translation; (c) - Replication; (d) - Protein",
         "(a) - Replication; (b) - Transcription; (c) - Transduction; (d) - Protein",
@@ -43895,7 +44207,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The diagram shows an important concept in the genetic implication of DNA. Fill in the blanks A to C.",
+      "The diagram shows an important concept in the genetic implication of DNA. Fill in the blanks A to C.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013_q047_1.webp]]",
       [
         "A-translation B-extension C-Rosalind Franklin",
         "A-translation B-transcription C-Erwin Chargaff",
@@ -43919,7 +44231,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure gives an important concept in the genetic implication of DNA. Fill the blanks A, B and C.",
+      "The figure gives an important concept in the genetic implication of DNA. Fill the blanks A, B and C.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2013-karnataka_q040_1.webp]]",
       [
         "A - Erwin Chargaff B - translation C - replication",
         "A - Maurice Wilkins B - transcription C - translation",
@@ -47291,6 +47603,18 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       1,
       "AIPMT 1989 · Microbes in Welfare",
       ""
+    ],
+    [
+      "Match Column-I with Column-II Select the correct answer from the options given below.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2021_q033_1.webp]]",
+      [
+        "(a) (b) (c) (d) (iv) (ii) (i) (iii)",
+        "(a) (b) (c) (d) (iii) (iv) (ii) (i)",
+        "(a) (b) (c) (d) (i) (ii) (iii) (iv)",
+        "(a) (b) (c) (d) (ii) (iii) (iv) (i)"
+      ],
+      2,
+      "NEET 2021 · Microbes in Human Welfare",
+      ""
     ]
   ],
   "bot-ch19": [
@@ -47427,7 +47751,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "What do 'a' and 'b' represent in the following population growth curve?",
+      "What do 'a' and 'b' represent in the following population growth curve?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024-re-examination_q096_1.webp]]",
       [
         "‘a’ represents exponential growth when resources are not limiting the growth; and ‘b’ represents logistic growth when resources are limiting the growth.",
         "‘a’ represents logistic growth when resources are not limiting the growth; ‘b’ represents exponential growth when resources are limiting the growth.",
@@ -47823,7 +48147,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The following graph depicts changes in two populations (A and B) of herbivores in a grassy field. A possible reason for these changes is that:",
+      "The following graph depicts changes in two populations (A and B) of herbivores in a grassy field. A possible reason for these changes is that:\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2015-cancelled-paper_q053_1.webp]]",
       [
         "Population B competed more successfully for food than population A",
         "Population A consumed the members of population B",
@@ -47931,7 +48255,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below is an imaginary pyramid of numbers. What could be one of the possibilities about certain organisms at some of the different levels?",
+      "Given below is an imaginary pyramid of numbers. What could be one of the possibilities about certain organisms at some of the different levels?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2012-prelims_q073_1.webp]]",
       [
         "Level PC is \"rats\" and level SC is \"cats\"",
         "Level PP is \"phytoplanktons\" in sea and \"Whale\" on top level TC",
@@ -47991,7 +48315,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "What type of human population is represented by the following age pyramid?",
+      "What type of human population is represented by the following age pyramid?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-prelims_q063_1.webp]]",
       [
         "Declining population",
         "Vanishing population",
@@ -48039,7 +48363,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure given below is a diagrammatic representation of response of organisms to abiotic factors. What do a, b and c represent respectively –",
+      "The figure given below is a diagrammatic representation of response of organisms to abiotic factors. What do a, b and c represent respectively –\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-prelims_q076_1.webp]]",
       [
         "(a) partial regulator, (b) regulator, (c) conformer",
         "(a) conformer, (b) regulator, (c) partial regulator",
@@ -48063,7 +48387,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A country with a high rate of population growth took measures to reduce it. The figure below shows age-sex pyramids of populations A and B twenty years apart. Select the correct interpretation about",
+      "A country with a high rate of population growth took measures to reduce it. The figure below shows age-sex pyramids of populations A and B twenty years apart. Select the correct interpretation about\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2009_q065_1.webp]]",
       [
         "\"A\" is more recent shows slight reduction in the growth rate",
         "\"B\" is more recent showing that population is very young",
@@ -48075,7 +48399,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The table below gives the populations (in thousands) of ten species (A-J) in four areas (a-d) consisting of the number of habitats given within brackets against each. Study the table and answer Which area out of a to d shows maximum species diversity?",
+      "The table below gives the populations (in thousands) of ten species (A-J) in four areas (a-d) consisting of the number of habitats given within brackets against each. Study the table and answer Which area out of a to d shows maximum species diversity?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2008_q073_1.webp]]",
       [
         "b",
         "d",
@@ -49193,7 +49517,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below is a simplified model of phosphorus cycling in a terrestrial ecosystem with four blanks (A-D). Identify the blanks.",
+      "Given below is a simplified model of phosphorus cycling in a terrestrial ecosystem with four blanks (A-D). Identify the blanks.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2014_q168_1.webp]]",
       [
         "A Detritus, B Rock minerals, C Producer, D Litter fall",
         "A Litter fall, B Producers, C Rock minerals, D Detritus",
@@ -49361,7 +49685,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following representations shows the pyramid of numbers in a forest ecosystem?",
+      "Which of the following representations shows the pyramid of numbers in a forest ecosystem?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q042_1.webp]]",
       [
         "B",
         "A",
@@ -49862,6 +50186,18 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 1988 · Ecosystem",
+      ""
+    ],
+    [
+      "Consider the pyramid of energy of an ecosystem given below: If T is equivalent to , what is the value at ?\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024-re-examination_q040_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024-re-examination_q040_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024-re-examination_q040_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024-re-examination_q040_opt2.webp]]",
+        "10,000 J",
+        "10,00,000 J"
+      ],
+      4,
+      "NEET 2024 (Re-Examination) · Ecosystem",
       ""
     ]
   ],

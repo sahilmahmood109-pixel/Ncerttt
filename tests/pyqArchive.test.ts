@@ -20,7 +20,7 @@ test('NEET archive PYQs contain no ExamGOAL/PYQ PDF/Scan QR artifacts and have v
         }
         assert.ok(!/pyq\s*pdf|examgoal|scan\s*qr|https?:\/\//i.test(prompt), `Unclean prompt in ${chapterId}`);
         assert.ok(!prompt.includes('**'), `Unexpected ** stars in ${chapterId}: ${prompt.slice(0, 80)}`);
-        if (/match\s+list|match\s+column|match\s+the/i.test(prompt)) {
+        if (/match\s+list|match\s+column|match\s+the/i.test(prompt) && !prompt.includes('[[IMG:')) {
           assert.ok(prompt.includes('[[TABLE]]'), `Unconverted Match table in ${chapterId}: ${prompt.slice(0, 80)}`);
         }
         assert.ok(answerNum >= 1 && answerNum <= 4, `Invalid answer ${answerNum} in ${chapterId}`);

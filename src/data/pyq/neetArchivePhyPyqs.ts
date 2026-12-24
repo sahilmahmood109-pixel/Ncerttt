@@ -77,7 +77,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the following circuit, the equivalent capacitance between terminal A and terminal B is:",
+      "In the following circuit, the equivalent capacitance between terminal A and terminal B is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q171_1.webp]]",
       [
         "2 F",
         "1 F",
@@ -125,7 +125,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The magnitude and direction of the current in the following circuit is:-",
+      "The magnitude and direction of the current in the following circuit is:-\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q121_1.webp]]",
       [
         "0.5 A from to through",
         "from to through",
@@ -173,7 +173,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The equivalent capacitance of the system shown in the following circuit is:",
+      "The equivalent capacitance of the system shown in the following circuit is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q137_1.webp]]",
       [
         "3 F",
         "6 F",
@@ -185,7 +185,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "For the following logic circuit, the truth table is:",
+      "For the following logic circuit, the truth table is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q156_1.webp]]",
       [
         "A B Y 0 0 0 0 1 1 1 0 1 1 1 1",
         "A B Y 0 0 1 0 1 0 1 0 1 1 1 0",
@@ -473,7 +473,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "An inductor of inductance L, a capacitor of capacitance C and a resistor of resistance 'R' are connected in series to an ac source of potential difference 'V' volts as shown in figure. Potential through LCR series circuit is 10 A. The impedance of the circuit is:",
+      "An inductor of inductance L, a capacitor of capacitance C and a resistor of resistance 'R' are connected in series to an ac source of potential difference 'V' volts as shown in figure. Potential through LCR series circuit is 10 A. The impedance of the circuit is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q123_1.webp]]",
       [
         "5",
         "4",
@@ -509,7 +509,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Find the value of the angle of emergence from the prism. Refractive index of the glass is",
+      "Find the value of the angle of emergence from the prism. Refractive index of the glass is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q132_1.webp]]",
       [
         "90",
         "60",
@@ -581,7 +581,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The color code of a resistance is given below: The values of resistance and tolerance, respectively, are",
+      "The color code of a resistance is given below: The values of resistance and tolerance, respectively, are\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-1_q179_1.webp]]",
       [
         "47 k, 10%",
         "4.7 k, 5%",
@@ -617,7 +617,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Two identical capacitors and of equal capacitance are connected as shown in the circuit. Terminals a and b of the key k are connected to charge capacitor using battery of emf V volt. percentage loss of energy?",
+      "Two identical capacitors and of equal capacitance are connected as shown in the circuit. Terminals a and b of the key k are connected to charge capacitor using battery of emf V volt. percentage loss of energy?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q142_1.webp]]",
       [
         "25%",
         "75%",
@@ -713,7 +713,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "To get output 1 for the following circuit, the correct choice for the input is",
+      "To get output 1 for the following circuit, the correct choice for the input is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-1_q155_1.webp]]",
       [
         "A = 1, B = 1, C = 0",
         "A = 1, B = 0, C = 1",
@@ -845,7 +845,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Following figures show the arrangement of bar magnets in different configurations. Each magnet has magnetic dipole moment Which configuration has highest net magnetic dipole moment?",
+      "Following figures show the arrangement of bar magnets in different configurations. Each magnet has magnetic dipole moment Which configuration has highest net magnetic dipole moment?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q149_1.webp]]",
       [
         "(1)",
         "(2)",
@@ -977,7 +977,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In a coil of resistance 10, the induced current developed by changing magnetic flux through it, is shown in figure as a function of time. The magnitude of change in flux through the coil in weber is",
+      "In a coil of resistance 10, the induced current developed by changing magnetic flux through it, is shown in figure as a function of time. The magnitude of change in flux through the coil in weber is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q098_1.webp]]",
       [
         "8",
         "2",
@@ -1073,7 +1073,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A Zener diode, having breakdown voltage equal to 15 V, is used in a voltage regulator circuit shown in figure. The current through the diode is",
+      "A Zener diode, having breakdown voltage equal to 15 V, is used in a voltage regulator circuit shown in figure. The current through the diode is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q105_1.webp]]",
       [
         "5 mA",
         "10 mA",
@@ -1121,7 +1121,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The following figure shows a logic gate circuit with two inputs A and B and the output Y. The voltage waveforms of A, B and Y are as given. The logic gate is",
+      "The following figure shows a logic gate circuit with two inputs A and B and the output Y. The voltage waveforms of A, B and Y are as given. The logic gate is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-mains_q108_1.webp]]",
       [
         "NOR gate",
         "OR gate",
@@ -1181,7 +1181,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A potentiometer circuit is set up as shown. The potential gradient, across the potentiometer wire, is k volt/cm and the ammeter, present in the circuit, reads 1.0 A when two way key is switched off. The to be at length 1 cm and 2 cm respectively. The magnitudes, of the resistors R and X, in ohms, are then, equal, respectively, to",
+      "A potentiometer circuit is set up as shown. The potential gradient, across the potentiometer wire, is k volt/cm and the ammeter, present in the circuit, reads 1.0 A when two way key is switched off. The to be at length 1 cm and 2 cm respectively. The magnitudes, of the resistors R and X, in ohms, are then, equal, respectively, to\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-prelims_q197_1.webp]]",
       [
         "and",
         "and",
@@ -1241,7 +1241,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the circuit shown, the current through the 4 resistor is 1 amp when the points P and M are connected to a d.c. voltage source. The potential difference between the points M and N is",
+      "In the circuit shown, the current through the 4 resistor is 1 amp when the points P and M are connected to a d.c. voltage source. The potential difference between the points M and N is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2008_q148_1.webp]]",
       [
         "0.5 volt",
         "3.2 volt",
@@ -1277,7 +1277,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The circuit is equivalent to",
+      "The circuit is equivalent to\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2008_q169_1.webp]]",
       [
         "NOR gate",
         "OR gate",
@@ -1385,7 +1385,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The following figure shows a logic gate circuit with two inputs A and B and the output C. The voltage waveforms of A, B and C are as shown below. The logic circuit gate is",
+      "The following figure shows a logic gate circuit with two inputs A and B and the output C. The voltage waveforms of A, B and C are as shown below. The logic circuit gate is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2006_q176_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2006_q176_2.webp]]",
       [
         "OR gate",
         "AND gate",
@@ -1553,7 +1553,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The current in the circuit will be",
+      "The current in the circuit will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015_q151_1.webp]]",
       [
         "5/40 A",
         "5/50 A",
@@ -1613,7 +1613,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The following circuit represents",
+      "The following circuit represents\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1999_q169_1.webp]]",
       [
         "OR gate",
         "XOR gate",
@@ -1839,11 +1839,191 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       3,
       "AIPMT 1988 · Units & Measurement",
       ""
+    ],
+    [
+      "In the circuit shown below, the voltage appearing across the diode D will be of the form:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q153_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q153_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q153_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q153_4.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q153_5.webp]]"
+      ],
+      4,
+      "NEET 2026 · Units and Measurement",
+      ""
+    ],
+    [
+      "A logic circuit provides the output as per the following truth table : The expression of the output Y is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q153_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q153_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q153_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q153_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q153_opt3.webp]]",
+        "B"
+      ],
+      3,
+      "NEET 2024 · Units and Measurement",
+      ""
+    ],
+    [
+      "The given circuit shows a uniform straight wire of length fixed at both ends. In order to get zero reading in the galvanometer , the free end of is to be placed from at:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q196_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q196_1.webp]]",
+      [
+        "32 cm",
+        "8 cm",
+        "16 cm",
+        "24 cm"
+      ],
+      4,
+      "NEET 2024 (Re-Examination) · Units and Measurement",
+      ""
+    ],
+    [
+      "The given circuit is equivalent to:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q133_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q133_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q133_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q133_4.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q133_5.webp]]"
+      ],
+      4,
+      "NEET 2023 Manipur · Units and Measurement",
+      ""
+    ],
+    [
+      "A wheatstone bridge is used to determine the value of unknown resistance X by adjusting the variable resistance Y as shown in the figure. For the most precise measurement of X, the resistance\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q166_1.webp]]",
+      [
+        "Should be approximately equal to 2X",
+        "Should be approximately equal and are small",
+        "Should be very large and unequal",
+        "Do not play any significant role"
+      ],
+      2,
+      "NEET 2022 Phase 1 · Units and Measurement",
+      ""
+    ],
+    [
+      "Three resistors having resistances r1, r2 and r3 are connected as shown in the given circuit. The ratio of currents in terms of resistances used in the circuit is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q156_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q156_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q156_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q156_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q156_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q156_opt4.webp]]"
+      ],
+      3,
+      "NEET 2021 · Units and Measurement",
+      ""
+    ],
+    [
+      "For the circuit shown in the figure, the current will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q117_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q117_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q117_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q117_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q117_opt4.webp]]"
+      ],
+      3,
+      "NEET 2020 Phase 2 · Units and Measurement",
+      ""
+    ],
+    [
+      "A n-p-n transistor is connected in common emitter configuration (see figure) in which collector voltage drop across load resistance connected to the collector circuit is . The collector\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q177_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q177_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q177_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q177_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q177_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q177_opt4.webp]]"
+      ],
+      4,
+      "NEET 2020 Phase 2 · Units and Measurement",
+      ""
+    ],
+    [
+      "The reading of an ideal voltmeter in the circuit shown is,\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q110_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q110_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q110_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q110_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q110_opt4.webp]]"
+      ],
+      1,
+      "NEET 2019 (Odisha) · Units and Measurement",
+      ""
+    ],
+    [
+      "In the circuit shown in the figure, the input voltage Vi is 20 V, VBE = 0 and VCE = 0. The values of IB , IC and are given by\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2018_q180_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2018_q180_1.webp]]",
+      [
+        "IB = 40 A, IC = 10 mA, = 250",
+        "IB = 25 A, IC = 5 mA, = 200",
+        "IB = 20 A, IC = 5 mA, = 250",
+        "IB = 40 A, IC = 5 mA, = 125"
+      ],
+      4,
+      "NEET 2018 · Units and Measurement",
+      ""
+    ],
+    [
+      "To get an output Y = 1 in given circuit which of the following input will be correct ?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-prelims_q178_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-prelims_q178_1.webp]]",
+      [
+        "A 1, B 0, C 0",
+        "A 1, B 0, C 1",
+        "A 1, B 1, C 0",
+        "A 0, B 1, C 0"
+      ],
+      2,
+      "AIPMT 2010 Prelims · Units and Measurement",
+      ""
+    ],
+    [
+      "See the electrical circuit shown in this figure. Which of the following equations is a correct equation for it ?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2009_q154_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2009_q154_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2009_q154_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2009_q154_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2009_q154_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2009_q154_opt4.webp]]"
+      ],
+      4,
+      "AIPMT 2009 · Units and Measurement",
+      ""
+    ],
+    [
+      "In the following circuit, the output Y for all possible inputs A and B is expressed by the truth table.\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q167_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q167_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q167_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q167_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q167_opt4.webp]]"
+      ],
+      3,
+      "AIPMT 2007 · Units and Measurement",
+      ""
+    ],
+    [
+      "The net resistance of the circuit between A and B is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q157_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q157_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q157_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q157_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q157_opt4.webp]]"
+      ],
+      2,
+      "AIPMT 2000 · Units and Measurement",
+      ""
+    ],
+    [
+      "The current in the given circuit is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1999_q145_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1999_q145_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1999_q145_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1999_q145_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1999_q145_opt4.webp]]"
+      ],
+      2,
+      "AIPMT 1999 · Units and Measurement",
+      ""
     ]
   ],
   "phy-ch2": [
     [
-      "The following plots show variation of velocity with time of a ball thrown vertically upward, and falling back. Which of the following plots is/are correct?",
+      "The following plots show variation of velocity with time of a ball thrown vertically upward, and falling back. Which of the following plots is/are correct?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q150_1.webp]]",
       [
         "C only",
         "D only",
@@ -1855,7 +2035,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In a metre bridge experiment (see figure), the positions of the cell,, and galvanometer,, are interchanged. We shall observe in the galvanometer:",
+      "In a metre bridge experiment (see figure), the positions of the cell,, and galvanometer,, are interchanged. We shall observe in the galvanometer:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q172_1.webp]]",
       [
         "Only the left-sided deflection",
         "There will be no deflection irrespective of the position of the jockey",
@@ -1915,7 +2095,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "An infinitely long straight conductor carries a current of 5A as shown. An electron is moving with a speed of 105 m/s parallel to the conductor. The perpendicular distance between the electron and electron at that instant.",
+      "An infinitely long straight conductor carries a current of 5A as shown. An electron is moving with a speed of 105 m/s parallel to the conductor. The perpendicular distance between the electron and electron at that instant.\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q136_1.webp]]",
       [
         "8 10 20 N",
         "4 10 20 N",
@@ -2047,7 +2227,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "An electron moves on a straight line path XY as shown. The abcd is a coil adjacent to the path of electron. What will be the direction of current, if any, induced in the coil?",
+      "An electron moves on a straight line path XY as shown. The abcd is a coil adjacent to the path of electron. What will be the direction of current, if any, induced in the coil?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015_q141_1.webp]]",
       [
         "The current will reverse its direction as the electron goes past the coil",
         "No current induced",
@@ -2215,7 +2395,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A particle shows distance - time curve as given in this figure. The maximum instaneous velocity of the particle is around the point",
+      "A particle shows distance - time curve as given in this figure. The maximum instaneous velocity of the particle is around the point\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2008_q131_1.webp]]",
       [
         "D",
         "A",
@@ -2263,7 +2443,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A square surface of side L metres is in the plane of the paper. A uniform electric field (volt/m), also in the plane of the paper is limited only to the lower half of the square surface (see figure). The",
+      "A square surface of side L metres is in the plane of the paper. A uniform electric field (volt/m), also in the plane of the paper is limited only to the lower half of the square surface (see figure). The\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2006_q156_1.webp]]",
       [
         "EL2",
         "EL2/2",
@@ -2299,7 +2479,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A very long straight wire carries a current. At the instant when a charge +Q at point P has velocity, as shown, the force on the charge is",
+      "A very long straight wire carries a current. At the instant when a charge +Q at point P has velocity, as shown, the force on the charge is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q157_1.webp]]",
       [
         "along Oy",
         "opposite to Oy",
@@ -2733,7 +2913,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A particle moving with velocity is acted by three forces shown by the vector triangle PQR. The velocity of the particle will:",
+      "A particle moving with velocity is acted by three forces shown by the vector triangle PQR. The velocity of the particle will:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q154_1.webp]]",
       [
         "remain constant",
         "increase",
@@ -3139,11 +3319,23 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       4,
       "AIPMT 1988 · Motion in a Plane",
       ""
+    ],
+    [
+      "In the given figure, a = 15 m s 2 represents the total acceleration of particle moving in the clockwise direction in a circle of radius R = 2.5 m at a given instant of time. The speed of the particle is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q117_1.webp]]",
+      [
+        "4.5 m s 1",
+        "5.0 m s 1",
+        "5.7 m s 1",
+        "6.2 m s 1"
+      ],
+      3,
+      "NEET 2016 Phase 2 · Motion in a Plane",
+      ""
     ]
   ],
   "phy-ch4": [
     [
-      "Five capacitors of capacitances and are connected as shown, along with a battery of 50 V. The equivalent capacitance and the charges on each capacitor respectively are:",
+      "Five capacitors of capacitances and are connected as shown, along with a battery of 50 V. The equivalent capacitance and the charges on each capacitor respectively are:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q147_1.webp]]",
       [
         "on to and on",
         "on all capacitors",
@@ -3179,7 +3371,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A horizontal force is applied to a block as shown in figure. The mass of blocks and are and 3 respectively. The blocks slide over a frictionless surface. The force exerted by block",
+      "A horizontal force is applied to a block as shown in figure. The mass of blocks and are and 3 respectively. The blocks slide over a frictionless surface. The force exerted by block\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q157_1.webp]]",
       [
         "Zero",
         "4 N",
@@ -3191,7 +3383,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A block of mass 2 kg is placed on inclined rough surface AC (as shown in figure) of coefficient of friction. If g = 10 m s, the net force (in N) on the block will be:",
+      "A block of mass 2 kg is placed on inclined rough surface AC (as shown in figure) of coefficient of friction. If g = 10 m s, the net force (in N) on the block will be:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q159_1.webp]]",
       [
         "10",
         "zero",
@@ -3203,7 +3395,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A capacitor of capacitance C = 900 pF is charged fully by 100 V battery B as shown in figure (a). Then it is disconnected from the battery and connected to another uncharged capacitor of",
+      "A capacitor of capacitance C = 900 pF is charged fully by 100 V battery B as shown in figure (a). Then it is disconnected from the battery and connected to another uncharged capacitor of\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q165_1.webp]]",
       [
         "4.5 10 6 J",
         "3.25 10 6 J",
@@ -3227,7 +3419,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the diagram shown, the normal reaction force between 2 kg and 1 kg is (Consider the surface, to be smooth):",
+      "In the diagram shown, the normal reaction force between 2 kg and 1 kg is (Consider the surface, to be smooth):\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q153_1.webp]]",
       [
         "10 N",
         "25 N",
@@ -3239,7 +3431,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "For the logic circuit shown, the truth table is:",
+      "For the logic circuit shown, the truth table is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-1_q154_1.webp]]",
       [
         "A B Y 0 0 0 0 1 1 1 0 1 1 1 1",
         "A B Y 0 0 1 0 1 1 1 0 1 1 1 0",
@@ -3251,7 +3443,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the circuits shown below, the readings of voltmeters and the ammeters will be:",
+      "In the circuits shown below, the readings of voltmeters and the ammeters will be:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q118_1.webp]]",
       [
         "V1 = V2 and i1 = i2",
         "V1 > V2 and i1 > i2",
@@ -3263,7 +3455,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The circuit diagram shown here corresponds to the logic gate,",
+      "The circuit diagram shown here corresponds to the logic gate,\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q115_1.webp]]",
       [
         "NAND",
         "NOR",
@@ -3299,7 +3491,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A plank with a box on it at one end is gradually raised about the other end. As the angle of inclination with the horizontal reaches 30o, the box starts to slip and slides 4.0 m down the plank in The coefficients of static and kinetic friction between the box and the plank will be, respectively",
+      "A plank with a box on it at one end is gradually raised about the other end. As the angle of inclination with the horizontal reaches 30o, the box starts to slip and slides 4.0 m down the plank in The coefficients of static and kinetic friction between the box and the plank will be, respectively\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015_q115_1.webp]]",
       [
         "0.5 and 0.6",
         "0.4 and 0.3",
@@ -3335,7 +3527,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A square loop, carrying a steady current, is placed in a horizontal plane near a long straight conductor carrying a steady current 1 at a distance d from the conductor as shown in figure. The",
+      "A square loop, carrying a steady current, is placed in a horizontal plane near a long straight conductor carrying a steady current 1 at a distance d from the conductor as shown in figure. The\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q096_1.webp]]",
       [
         "a net attractive force towards the conductor",
         "a net repulsive force away from the conductor",
@@ -3359,7 +3551,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A block B is pushed momentarily along a horizontaly surface with an initial velocity V. If is the coefficient of sliding friction between B and the surface, block B will come to rest after a time",
+      "A block B is pushed momentarily along a horizontaly surface with an initial velocity V. If is the coefficient of sliding friction between B and the surface, block B will come to rest after a time\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q133_1.webp]]",
       [
         "g /V",
         "g/V",
@@ -3383,7 +3575,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Two batteries, one of emf 18 volts and internal resistance 2 and the other of emf 12 volts and internal resistance 1, are connected as shown. The voltmeter V will record a reading of",
+      "Two batteries, one of emf 18 volts and internal resistance 2 and the other of emf 12 volts and internal resistance 1, are connected as shown. The voltmeter V will record a reading of\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q153_1.webp]]",
       [
         "30 volt",
         "18 volt",
@@ -3467,7 +3659,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A body of mass 3 kg hits a wall at an angle of 60o and returns at the same angle. The impact time was 0.2 sec. The force exerted on the wall",
+      "A body of mass 3 kg hits a wall at an angle of 60o and returns at the same angle. The impact time was 0.2 sec. The force exerted on the wall\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q140_1.webp]]",
       [
         "150 N",
         "50 N",
@@ -3513,6 +3705,42 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       1,
       "AIPMT 1988 · Laws of Motion",
       ""
+    ],
+    [
+      "A block of mass m is in contact with the cart C as shown in the figure. that will prevent the block from falling satisfies\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-prelims_q142_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-prelims_q142_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-prelims_q142_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-prelims_q142_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-prelims_q142_opt4.webp]]"
+      ],
+      3,
+      "AIPMT 2010 Prelims · Laws of Motion",
+      ""
+    ],
+    [
+      "In the given circuit the reading of voltmeter V1 and V2 are 300 volts each. The reading of the voltmeter V3 and ammeter A are respectively\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-prelims_q167_1.webp]]",
+      [
+        "150V, 2.2A",
+        "220V, 2.2A",
+        "220V, 2.0A",
+        "100V, 2.0A"
+      ],
+      2,
+      "AIPMT 2010 Prelims · Laws of Motion",
+      ""
+    ],
+    [
+      "The coefficient of static friction, s, between block A of mass 2 kg and the table as shown in the figure is 0.2. What would be the maximum mass value of block B so that the two blocks do not\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q134_1.webp]]",
+      [
+        "2.0 kg",
+        "4.0 kg",
+        "0.2 kg",
+        "0.4 kg"
+      ],
+      4,
+      "AIPMT 2004 · Laws of Motion",
+      ""
     ]
   ],
   "phy-ch5": [
@@ -3529,7 +3757,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "An ideal Zener diode with breakdown voltage of -3 V is reverse biased with a negative input voltage. The magnitude of voltage difference between point and is:",
+      "An ideal Zener diode with breakdown voltage of -3 V is reverse biased with a negative input voltage. The magnitude of voltage difference between point and is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q143_1.webp]]",
       [
         "0 V",
         "3 V",
@@ -3541,7 +3769,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The output ( ) of the given logic implementation is similar to the output of an/a ________ gate.",
+      "The output ( ) of the given logic implementation is similar to the output of an/a ________ gate.\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q160_1.webp]]",
       [
         "OR",
         "NOR",
@@ -3565,7 +3793,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The output ( ) of the given logic gate is similar to the output of an/a",
+      "The output ( ) of the given logic gate is similar to the output of an/a\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q183_1.webp]]",
       [
         "NAND gate",
         "NOR gate",
@@ -3625,7 +3853,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "If the galvanometer does not show any deflection in the circuit shown, the value of is given by:",
+      "If the galvanometer does not show any deflection in the circuit shown, the value of is given by:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q122_1.webp]]",
       [
         "50",
         "100",
@@ -3649,7 +3877,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the given circuits (a), (b) and (c), the potential drop across the two p-n junctions are equal in",
+      "In the given circuits (a), (b) and (c), the potential drop across the two p-n junctions are equal in\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q125_1.webp]]",
       [
         "Circuit (a) only",
         "Circuit (b) only",
@@ -3709,7 +3937,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A gravitational field is present in a region and a mass is shifted from A to B through different paths as shown. If W1, W2 and W3 represent the work done by the gravitational force along the respective",
+      "A gravitational field is present in a region and a mass is shifted from A to B through different paths as shown. If W1, W2 and W3 represent the work done by the gravitational force along the respective\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q155_1.webp]]",
       [
         "W1 < W2 < W3",
         "W1 = W2 = W3",
@@ -3733,7 +3961,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The metre bridge shown is in balance position with. If we now interchange the positions of galvanometer and cell, will the bridge work? If yes, what will be balance condition?",
+      "The metre bridge shown is in balance position with. If we now interchange the positions of galvanometer and cell, will the bridge work? If yes, what will be balance condition?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q111_1.webp]]",
       [
         "yes,",
         "yes,",
@@ -3805,7 +4033,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A capacitor of 2 F is charged as shown in the diagram. When the switch S is turned to position 2, the percentage of its stored energy dissipated is",
+      "A capacitor of 2 F is charged as shown in the diagram. When the switch S is turned to position 2, the percentage of its stored energy dissipated is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-1_q136_1.webp]]",
       [
         "75%",
         "80%",
@@ -3829,7 +4057,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A uniform magnetic field is restricted within a region of radius r. The magnetic field changes with time at a rate. Loop 1 of radius R > r encloses the region r and loop 2 of radius R is outside the",
+      "A uniform magnetic field is restricted within a region of radius r. The magnetic field changes with time at a rate. Loop 1 of radius R > r encloses the region r and loop 2 of radius R is outside the\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q143_1.webp]]",
       [
         "zero in loop 1 and zero in loop 2",
         "in loop 1 and in loop 2",
@@ -3901,7 +4129,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which logic gate is represented by the following combination of logic gates?",
+      "Which logic gate is represented by the following combination of logic gates?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q154_1.webp]]",
       [
         "AND",
         "NOR",
@@ -3913,7 +4141,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The resistances in the two arms of the meter bridge are 5 and R respectively. When the resistance R is shunted with an equal resistance, the new balance point is at 1.6 1. The resistance R",
+      "The resistances in the two arms of the meter bridge are 5 and R respectively. When the resistance R is shunted with an equal resistance, the new balance point is at 1.6 1. The resistance R\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q145_1.webp]]",
       [
         "10",
         "15",
@@ -3961,7 +4189,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A, B and C are three points in a uniform electric field. The electric potential is",
+      "A, B and C are three points in a uniform electric field. The electric potential is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q138_1.webp]]",
       [
         "maximum at C",
         "same at all the three points A, B and C",
@@ -4009,7 +4237,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Force F on a particle moving in a straight line varies with distance d as shown in figure. The work done on the particle during its displacement of 12 m is",
+      "Force F on a particle moving in a straight line varies with distance d as shown in figure. The work done on the particle during its displacement of 12 m is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q132_1.webp]]",
       [
         "18 J",
         "21 J",
@@ -4021,7 +4249,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "If power dissipated in the 9 resistor in the circuit shown is 36 watt, the potential difference across the 2 resistor is",
+      "If power dissipated in the 9 resistor in the circuit shown is 36 watt, the potential difference across the 2 resistor is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q145_1.webp]]",
       [
         "4 volt",
         "8 volt",
@@ -4129,7 +4357,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The total power dissipated in watt in the circuit shown here is",
+      "The total power dissipated in watt in the circuit shown here is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q150_1.webp]]",
       [
         "40",
         "54",
@@ -4165,7 +4393,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Power dissipated across the 8 resistor in the circuit shown here is 2 watt. The power dissipated in watt units across the 3 resistor is",
+      "Power dissipated across the 8 resistor in the circuit shown here is 2 watt. The power dissipated in watt units across the 3 resistor is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2006_q160_1.webp]]",
       [
         "3.0",
         "2.0",
@@ -4201,7 +4429,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A force F acting on an object varies with distance x as shown here. The force is in N and x in m. The work done by the force in moving the object from x = 0 to x = 6 m is",
+      "A force F acting on an object varies with distance x as shown here. The force is in N and x in m. The work done by the force in moving the object from x = 0 to x = 6 m is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q139_1.webp]]",
       [
         "18.0 J",
         "13.5 J",
@@ -4451,6 +4679,42 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       2,
       "AIPMT 1989 · Work, Energy & Power",
       ""
+    ],
+    [
+      "Choose the correct circuit which can achieve the bridge balance.",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q192_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q192_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q192_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q192_4.webp]]"
+      ],
+      1,
+      "NEET 2024 · Work, Energy and Power",
+      ""
+    ],
+    [
+      "A, B and C are voltmeters of resistance R, 1.5 R and 3R respectively as shown in the figure. When some potential difference is applied between X and Y, the voltmeter readings are VA, VB and VC\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q140_1.webp]]",
+      [
+        "VA = VB VC",
+        "VA VB VC",
+        "VA = VB = VC",
+        "VA VB = VC"
+      ],
+      3,
+      "AIPMT 2015 Cancelled Paper · Work, Energy and Power",
+      ""
+    ],
+    [
+      "The power dissipated in the circuit shown in the figure is 30 watts. The value of R is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q094_1.webp]]",
+      [
+        "20",
+        "15",
+        "10",
+        "30"
+      ],
+      3,
+      "AIPMT 2012 Mains · Work, Energy and Power",
+      ""
     ]
   ],
   "phy-ch6": [
@@ -4467,7 +4731,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the above diagram, a strong bar magnet is moving towards solenoid-2 from solenoid-1. The direction of induced current in solenoid-1 and that in solenoid-2, respectively, are through the directions:",
+      "In the above diagram, a strong bar magnet is moving towards solenoid-2 from solenoid-1. The direction of induced current in solenoid-1 and that in solenoid-2, respectively, are through the directions:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q174_1.webp]]",
       [
         "AB and DC",
         "BA and CD",
@@ -4527,7 +4791,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "If Z and Z are the impedances of the given circuits (a) and (b) as shown in figures, then choose the correct option",
+      "If Z and Z are the impedances of the given circuits (a) and (b) as shown in figures, then choose the correct option\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q147_1.webp]]",
       [
         "Z < Z",
         "Z + Z = 20",
@@ -4671,7 +4935,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the circuit shown the cells A and B have negligible resistances. For VA = 12 V, R1 = 500 and R = 100 the galvanometer (G) shows no deflection. The value of VB is",
+      "In the circuit shown the cells A and B have negligible resistances. For VA = 12 V, R1 = 500 and R = 100 the galvanometer (G) shows no deflection. The value of VB is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q150_1.webp]]",
       [
         "4 V",
         "2 V",
@@ -4707,7 +4971,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Two identical bar magnets are fixed with their centers at a distance d apart. A stationary charge Q is placed at P in between the gap of the two magnets at a distance D from the centre O as shown in The force on the charge Q is",
+      "Two identical bar magnets are fixed with their centers at a distance d apart. A stationary charge Q is placed at P in between the gap of the two magnets at a distance D from the centre O as shown in The force on the charge Q is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-mains_q100_1.webp]]",
       [
         "zero",
         "directed along OP",
@@ -4921,6 +5185,66 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       2,
       "AIPMT 1991 · COM & Collision",
       ""
+    ],
+    [
+      "Bob of mass at rest is hanging vertically from the ceiling via a massless string of length 10 m , as shown in the figure. Point mass of mass travelling horizontally with speed hits bob and neglecting the size of the bob, the value of is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q156_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q156_1.webp]]",
+      [
+        "2.5",
+        "8",
+        "7",
+        "5"
+      ],
+      4,
+      "RE-NEET 2026 · Center of Mass and Collision",
+      ""
+    ],
+    [
+      "A frictionless circular wire of unit radius is fixed on the horizontal plane. Two-point particles of unit mass start moving simultaneously from point with identical uniform angular speeds in figures schematically represent the magnitude of the total linear momentum of the system, as a function of ?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q162_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q162_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q162_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q162_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q162_4.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q162_5.webp]]"
+      ],
+      4,
+      "RE-NEET 2026 · Center of Mass and Collision",
+      ""
+    ],
+    [
+      "A rigid ball of mass m strikes a rigid wall at 60o and gets reflected without loss of speed as shown in the figure. The value of impulse imparted by the wall on the ball will be :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q118_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q118_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q118_opt1.webp]]",
+        "2",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q118_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q118_opt4.webp]]"
+      ],
+      1,
+      "NEET 2016 Phase 2 · Center of Mass and Collision",
+      ""
+    ],
+    [
+      "A system consists of three masses m1, m2 and m3 connected by a string passing over a pulley P. The mass m1 hangs freely and m2 and m3 are on a rough horizontal table (the coefficient of friction (Assume m1 = m2 = m3 = m)\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q125_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q125_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q125_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q125_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q125_opt4.webp]]"
+      ],
+      3,
+      "AIPMT 2014 · Center of Mass and Collision",
+      ""
+    ],
+    [
+      "Two pith balls carrying equal charges are suspended from a common point by strings of equal length, the equilibrium separation between them is r. Now the strings are rigidly clamped at half the\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q139_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q139_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q139_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q139_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q139_opt4.webp]]"
+      ],
+      4,
+      "NEET 2013 · Center of Mass and Collision",
+      ""
     ]
   ],
   "phy-ch7": [
@@ -4937,7 +5261,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A unit positive point charge is taken slowly through an infinitesimally thin tube that is inside a charged dielectric sphere of radius, having uniform positive charge density, as shown in the respectively, from the centre of the sphere. In this process, the magnitude of the total work done on the point charge is. The value of is: ( is the permittivity of vacuum)",
+      "A unit positive point charge is taken slowly through an infinitesimally thin tube that is inside a charged dielectric sphere of radius, having uniform positive charge density, as shown in the respectively, from the centre of the sphere. In this process, the magnitude of the total work done on the point charge is. The value of is: ( is the permittivity of vacuum)\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q154_1.webp]]",
       [
         "18",
         "2",
@@ -4949,7 +5273,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In a uniform magnetic field of, a magnetic needle performs 20 complete oscillations in 5 seconds as shown. The moment of inertia of the needle is. If the magnitude of",
+      "In a uniform magnetic field of, a magnetic needle performs 20 complete oscillations in 5 seconds as shown. The moment of inertia of the needle is. If the magnitude of\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q155_1.webp]]",
       [
         "5",
         "128",
@@ -4985,7 +5309,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The magnetic moment and moment of inertia of a magnetic needle as shown are, respectively, and. If it completes 10 oscillations in, the magnitude of the",
+      "The magnetic moment and moment of inertia of a magnetic needle as shown are, respectively, and. If it completes 10 oscillations in, the magnitude of the\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q168_1.webp]]",
       [
         "0.4 T",
         "4 T",
@@ -4997,7 +5321,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A lens is made up of 3 different transparent media as shown in figure. A point object O is placed on its axis beyond. How many real images will be obtained on the other side?",
+      "A lens is made up of 3 different transparent media as shown in figure. A point object O is placed on its axis beyond. How many real images will be obtained on the other side?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q125_1.webp]]",
       [
         "2",
         "1",
@@ -5033,7 +5357,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A point object is placed at a distance of 60 cm from a convex lens of focal length 30 cm. If a plane mirror were put perpendicular to the principal axis of the lens and at a distance of 40 cm from it, the",
+      "A point object is placed at a distance of 60 cm from a convex lens of focal length 30 cm. If a plane mirror were put perpendicular to the principal axis of the lens and at a distance of 40 cm from it, the\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q166_1.webp]]",
       [
         "20 cm from the plane mirror, it would be a virtual image.",
         "20 cm from the lens, it would be a real image.",
@@ -5165,7 +5489,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A mass m moves in a circle on a smooth horizontal plane with velocity v0 at a radius R0. The mass is attached to a string which passes through a smooth hole in the plane as shown. the tension in the The final value of the kinetic energy is",
+      "A mass m moves in a circle on a smooth horizontal plane with velocity v0 at a radius R0. The mass is attached to a string which passes through a smooth hole in the plane as shown. the tension in the The final value of the kinetic energy is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q124_1.webp]]",
       [
         "2mv",
         "mv",
@@ -5237,7 +5561,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The output from a NAND gate is divided into two in parallel and fed to another NAND gate. The resulting gate is a",
+      "The output from a NAND gate is divided into two in parallel and fed to another NAND gate. The resulting gate is a\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013-karnataka_q161_1.webp]]",
       [
         "AND gate",
         "NOR gate",
@@ -5261,7 +5585,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The moment of inertia of a uniform circular disc is maximum about an axis perpendicular to the disc and passing through",
+      "The moment of inertia of a uniform circular disc is maximum about an axis perpendicular to the disc and passing through\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q084_1.webp]]",
       [
         "B",
         "C",
@@ -5393,7 +5717,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A thin conducting ring of radius R is given a charge +Q. The electric field at the centre O of the ring due to the charge on the part AKB of the ring is E. The electric field at the centre due to the charge",
+      "A thin conducting ring of radius R is given a charge +Q. The electric field at the centre O of the ring due to the charge on the part AKB of the ring is E. The electric field at the centre due to the charge\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2008_q146_1.webp]]",
       [
         "E along KO",
         "3E along OK",
@@ -5477,7 +5801,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "For the adjoining diagram, the correct relation between I1, I2, and I3 is, (I-moment of inertia)",
+      "For the adjoining diagram, the correct relation between I1, I2, and I3 is, (I-moment of inertia)\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q144_1.webp]]",
       [
         "I1 > I2",
         "I2 > I1",
@@ -5535,6 +5859,90 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       2,
       "AIPMT 1988 · Rotational Motion",
       ""
+    ],
+    [
+      "A solid sphere of radius and mass is attached at a point to a smaller solid sphere of radius and mass . Assume that the line joining their centres lies along the horizontal. The and that about a vertical axis passing through the centre of is . The difference is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q165_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q165_1.webp]]",
+      [
+        "0",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q165_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q165_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q165_opt4.webp]]"
+      ],
+      3,
+      "RE-NEET 2026 · Rotational Motion",
+      ""
+    ],
+    [
+      "A uniform rod of length 200 cm and mass 500 g is balanced on a wedge placed at 40 cm mark. A mass of 2 kg is suspended from the rod at 20 cm and another unknown mass 'm' is suspended from equilibrium. (g = 10 m/s2)\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q165_1.webp]]",
+      [
+        "kg",
+        "kg",
+        "kg",
+        "kg"
+      ],
+      1,
+      "NEET 2021 · Rotational Motion",
+      ""
+    ],
+    [
+      "Point masses m1 and m2 are placed at the opposite ends of a rigid rod of length L, and negligible mass. The rod is to be set rotating about an axis perpendicular to it. The position of point P on this velocity 0 is minimum, is given by\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015_q120_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015_q120_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015_q120_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015_q120_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015_q120_opt4.webp]]"
+      ],
+      2,
+      "AIPMT 2015 · Rotational Motion",
+      ""
+    ],
+    [
+      "A 12 cm wire is given a shape of a right angled triangle ABC having sides 3 cm, 4 cm and 5 cm as shown in the figure. The resistance between two ends (AB, BC, CA) of the respective sides are\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013-karnataka_q145_1.webp]]",
+      [
+        "9 : 16 : 25",
+        "27 : 32 : 35",
+        "21 : 24 : 25",
+        "3 : 4 : 5"
+      ],
+      2,
+      "NEET 2013 (Karnataka) · Rotational Motion",
+      ""
+    ],
+    [
+      "Three charges, each +q, are placed at the corners of an isosceles triangle ABC of sides BC and AC, 2 . D and E are the mid points of BC and CA. The work done in taking a charge Q from D to E is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q091_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q091_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q091_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q091_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q091_opt3.webp]]",
+        "zero"
+      ],
+      4,
+      "AIPMT 2011 Mains · Rotational Motion",
+      ""
+    ],
+    [
+      "A particle of mass m moves in the XY plane with a velocity v along the straight line AB. If the angular momentum of the particle with respect to origin O is LA when it is at A and LB when it is at\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q135_1.webp]]",
+      [
+        "LA = LB",
+        "the relationship between LA and LB depends upon the slope of the line AB",
+        "LA < LB",
+        "LA > LB."
+      ],
+      1,
+      "AIPMT 2007 · Rotational Motion",
+      ""
+    ],
+    [
+      "A uniform rod AB of length and mass m is free to rotate about point A. The rod is released from rest in the horizontal position. Given that the moment of inertia of the rod about A is ml2/3, the\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q136_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q136_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q136_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q136_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q136_opt4.webp]]"
+      ],
+      3,
+      "AIPMT 2007 · Rotational Motion",
+      ""
     ]
   ],
   "phy-ch8": [
@@ -5551,7 +5959,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following options represent the variation of photoelectric current with property of light shown on the x-axis?",
+      "Which of the following options represent the variation of photoelectric current with property of light shown on the x-axis?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q157_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q157_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q157_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q157_4.webp]]",
       [
         "A and D",
         "B and D",
@@ -5563,7 +5971,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The I-V characteristics shown above are exhibited by a",
+      "The I-V characteristics shown above are exhibited by a\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q167_1.webp]]",
       [
         "Light emitting diode",
         "Zener diode",
@@ -5575,7 +5983,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "An object of mass falls from point to as shown in figure. The change in its weight, corrected to the nearest integer is ( is the radius of the earth)",
+      "An object of mass falls from point to as shown in figure. The change in its weight, corrected to the nearest integer is ( is the radius of the earth)\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q189_1.webp]]",
       [
         "49 N",
         "89 N",
@@ -5647,7 +6055,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A dipole is placed in an electric field as shown. In which direction will it move?",
+      "A dipole is placed in an electric field as shown. In which direction will it move?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q140_1.webp]]",
       [
         "towards the right as its potential energy will increase.",
         "towards the left as its potential energy will increase.",
@@ -5767,7 +6175,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The variation of EMF with time for four types of generators are shown in the figures. Which amongst them can be called AC?",
+      "The variation of EMF with time for four types of generators are shown in the figures. Which amongst them can be called AC?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q131_1.webp]]",
       [
         "Only (a)",
         "(a) and (d)",
@@ -5779,7 +6187,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The kinetic energies of a planet in an elliptical orbit about the Sun, at positions A, B and C are KA, KB and KC, respectively. AC is the major axis and SB is perpendicular to AC at the position of the Sun S",
+      "The kinetic energies of a planet in an elliptical orbit about the Sun, at positions A, B and C are KA, KB and KC, respectively. AC is the major axis and SB is perpendicular to AC at the position of the Sun S\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2018_q121_1.webp]]",
       [
         "KA < KB < KC",
         "KA > KB > KC",
@@ -5959,7 +6367,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure shows elliptical orbit of a planet m about the sun S. The shaded area SCD is twice the shaded area SAB. If t1 is the time for the planet to move from C to D and t2 is the time to move from",
+      "The figure shows elliptical orbit of a planet m about the sun S. The shaded area SCD is twice the shaded area SAB. If t1 is the time for the planet to move from C to D and t2 is the time to move from\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2009_q142_1.webp]]",
       [
         "t1 = 4t2",
         "t1 = 2t2",
@@ -6149,11 +6557,23 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       3,
       "AIPMT 1990 · Gravitation",
       ""
+    ],
+    [
+      "In the circuit shown in the figure, if the potential at point A is taken to be zero, the potential at point B is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q093_1.webp]]",
+      [
+        "+1 V",
+        "1V",
+        "+2 V",
+        "2V"
+      ],
+      1,
+      "AIPMT 2011 Mains · Gravitation",
+      ""
     ]
   ],
   "phy-ch9": [
     [
-      "A uniform metallic wire having resistance is bent to form a square loop (ABCD) (see figure). A resistance of is connected between points and and a battery of 2 V is connected across",
+      "A uniform metallic wire having resistance is bent to form a square loop (ABCD) (see figure). A resistance of is connected between points and and a battery of 2 V is connected across\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q162_1.webp]]",
       [
         "2 A",
         "8 A",
@@ -6237,7 +6657,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "is a part of an electrical circuit (see figure). The potential difference \" \", at the instant when current and is increasing at a rate of second is:",
+      "is a part of an electrical circuit (see figure). The potential difference \" \", at the instant when current and is increasing at a rate of second is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q144_1.webp]]",
       [
         "9 volt",
         "10 volt",
@@ -6345,7 +6765,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A very long conducting wire is bent in a semi-circular shape from to as shown in figure. The magnetic field at point for steady current configuration is given by:",
+      "A very long conducting wire is bent in a semi-circular shape from to as shown in figure. The magnetic field at point for steady current configuration is given by:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q164_1.webp]]",
       [
         "pointed away from the page",
         "pointed away from page",
@@ -6585,7 +7005,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The correct Boolean operation represented by the circuit diagram drawn is:",
+      "The correct Boolean operation represented by the circuit diagram drawn is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q111_1.webp]]",
       [
         "OR",
         "NAND",
@@ -7005,7 +7425,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Two rods are joined end to end, as shown. Both have a cross-sectional area of 0.01 cm2. Each is 1 meter long. One rod is of copper with a resistivity of 1.7 10 6 ohm-centimeter, the other is of iron How much voltage is required to produce a current of 1 ampere in the rods?",
+      "Two rods are joined end to end, as shown. Both have a cross-sectional area of 0.01 cm2. Each is 1 meter long. One rod is of copper with a resistivity of 1.7 10 6 ohm-centimeter, the other is of iron How much voltage is required to produce a current of 1 ampere in the rods?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013-karnataka_q144_1.webp]]",
       [
         "0.00145 V",
         "0.0145 V",
@@ -7281,7 +7701,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A current of 3 amp. flows through the 2 resistor shown in the circuit. The power dissipated in the 5 resistor is",
+      "A current of 3 amp. flows through the 2 resistor shown in the circuit. The power dissipated in the 5 resistor is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2008_q151_1.webp]]",
       [
         "1 watt",
         "5 watt",
@@ -7353,7 +7773,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A small coin is resting on the bottom of a beaker filled with liquid. A ray of light from the coin travels upto the surface of the liquid and moves along its surface. How fast is the light travelling in",
+      "A small coin is resting on the bottom of a beaker filled with liquid. A ray of light from the coin travels upto the surface of the liquid and moves along its surface. How fast is the light travelling in\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q159_1.webp]]",
       [
         "2.4 108 m/s",
         "3.0 108 m/s",
@@ -7365,7 +7785,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the energy band diagram of a material shown below, the open circles and filled circles denote holes and electrons respectively. The material is",
+      "In the energy band diagram of a material shown below, the open circles and filled circles denote holes and electrons respectively. The material is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q168_1.webp]]",
       [
         "an insulator",
         "a metal",
@@ -7377,7 +7797,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the circuit shown, if a conducting wire is connected between points A and B, the current in this wire will",
+      "In the circuit shown, if a conducting wire is connected between points A and B, the current in this wire will\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2006_q157_1.webp]]",
       [
         "flow from B to A",
         "flow from A to B",
@@ -7521,12 +7941,12 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In a p-n junction",
+      "In a p-n junction\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q155_1.webp]]",
       [
-        "high potential at n side and low potential at p side",
-        "high potential at P side and low potential at n side",
-        "p and n both are at same potential",
-        "undetermined."
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q155_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q155_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q155_4.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q155_5.webp]]"
       ],
       1,
       "AIPMT 2002 · Properties of Matter",
@@ -7831,6 +8251,66 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       4,
       "AIPMT 1989 · Properties of Matter",
       ""
+    ],
+    [
+      "Water flows in a streamline motion through a horizontal pipe of circular cross-section as shown in the figure. The pressure difference of water between and is . The area of cross-section , is: [Take density of water ]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q137_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q137_1.webp]]",
+      [
+        "400",
+        "100",
+        "200",
+        "300"
+      ],
+      1,
+      "RE-NEET 2026 · Properties of Matter",
+      ""
+    ],
+    [
+      "Consider a water tank shown in the figure. It has one wall at and can be taken to be very wide in the direction. When filled with a liquid of surface tension and density , the liquid surface equation for is: (take is the acceleration due to gravity)\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q180_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q180_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q180_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q180_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q180_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q180_opt4.webp]]"
+      ],
+      4,
+      "NEET 2025 · Properties of Matter",
+      ""
+    ],
+    [
+      "Which of the following graph represents the variation of resistivity ( ) with temperature (T) for copper?",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-1_q143_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-1_q143_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-1_q143_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-1_q143_4.webp]]"
+      ],
+      2,
+      "NEET 2020 Phase 1 · Properties of Matter",
+      ""
+    ],
+    [
+      "In a u-tube as shown in the fig. water and oil are in the left side and right side of the tube respectively. The heights from the bottom for water and oil columns are 15 cm and 20 cm [take ]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q112_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q112_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q112_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q112_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q112_opt4.webp]]"
+      ],
+      3,
+      "NEET 2019 (Odisha) · Properties of Matter",
+      ""
+    ],
+    [
+      "A U tube with both ends open to the atmosphere, is partially filled with water. Oil, which is immiscible with water, is poured into one side until it stands at a distance of 10 mm above the water The density of the oil is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q132_1.webp]]",
+      [
+        "425 kg m 3",
+        "800 kg m 3",
+        "928 kg m 3",
+        "650 kg m 3"
+      ],
+      3,
+      "NEET 2017 · Properties of Matter",
+      ""
     ]
   ],
   "phy-ch10": [
@@ -7871,7 +8351,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Consider two circuits,",
+      "Consider two circuits,\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q141_1.webp]]",
       [
         "and",
         ", each having two resistors. One of them has a positive temperature coefficient of resistance,, while the other one has a negative temperature. At initial temperature, the resistance of the two resistors is. As the temperature is increased, the correct option that describes the variation of current in these circuits is:",
@@ -7955,7 +8435,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A thermodynamic system is taken through the cycle. The work done by the gas along the path is:",
+      "A thermodynamic system is taken through the cycle. The work done by the gas along the path is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q164_1.webp]]",
       [
         "Zero",
         "30 J",
@@ -7991,7 +8471,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The steady state current in the circuit shown below is:",
+      "The steady state current in the circuit shown below is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q200_1.webp]]",
       [
         "0.67 A",
         "1.5 A",
@@ -8027,7 +8507,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "For the given cycle, the work done during isobaric process is:",
+      "For the given cycle, the work done during isobaric process is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q130_1.webp]]",
       [
         "200 J",
         "Zero",
@@ -8039,7 +8519,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The equivalent capacitance of the arrangement shown in figure is:",
+      "The equivalent capacitance of the arrangement shown in figure is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q131_1.webp]]",
       [
         "30 F",
         "15 F",
@@ -8051,7 +8531,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which set of colours will come out in air for a situation shown in figure?",
+      "Which set of colours will come out in air for a situation shown in figure?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q146_1.webp]]",
       [
         "Yellow, Orange and Red",
         "All",
@@ -8219,7 +8699,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The diagrams below show regions of equipotentials. A positive charge is moved from A to B in each diagram.",
+      "The diagrams below show regions of equipotentials. A positive charge is moved from A to B in each diagram.\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q140_1.webp]]",
       [
         "In all the four cases the work done is the same.",
         "Minimum work is required to move q in figure(I).",
@@ -8231,7 +8711,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Figure shows a circuit that contains three identical resistors with resistance R = 9.0 each, two identical inductors with inductance = 2.0 mH each, and an ideal battery with emf. The",
+      "Figure shows a circuit that contains three identical resistors with resistance R = 9.0 each, two identical inductors with inductance = 2.0 mH each, and an ideal battery with emf. The\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q145_1.webp]]",
       [
         "0.2 A",
         "4 A",
@@ -8243,7 +8723,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The given electrical network is equivalent to",
+      "The given electrical network is equivalent to\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q155_1.webp]]",
       [
         "OR gate",
         "NOR gate",
@@ -8267,7 +8747,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Consider the junction diode as ideal. The value of current flowing through AB is",
+      "Consider the junction diode as ideal. The value of current flowing through AB is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-1_q156_1.webp]]",
       [
         "10 1 A",
         "10 3 A",
@@ -8339,7 +8819,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A beam of light consisting of red, green and blue colours is incident on a right angled prism. The refractive index of the material of the prism for the above red, green and blue wavelengths are 1.39, The prism will",
+      "A beam of light consisting of red, green and blue colours is incident on a right angled prism. The refractive index of the material of the prism for the above red, green and blue wavelengths are 1.39, The prism will\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015_q143_1.webp]]",
       [
         "not separate the three colours at all",
         "separate the red colour part from the green and blue colours",
@@ -8375,7 +8855,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Figure below shows two paths that may be taken by a gas to go from a state A to a state C. In process AB, 400 J of heat is added to the system and in process BC, 100 J of heat is added to the system. The heat absorbed by the system in the process AC will be",
+      "Figure below shows two paths that may be taken by a gas to go from a state A to a state C. In process AB, 400 J of heat is added to the system and in process BC, 100 J of heat is added to the system. The heat absorbed by the system in the process AC will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q134_1.webp]]",
       [
         "460 J",
         "300 J",
@@ -8447,7 +8927,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the given (V T) diagram, what is the relation between pressure P1 and P2?",
+      "In the given (V T) diagram, what is the relation between pressure P1 and P2?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q131_1.webp]]",
       [
         "P2 < P1",
         "Cannot be predicted",
@@ -8459,7 +8939,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A gas is taken through the cycle A B C A, as shown. What is the net work done by the gas?",
+      "A gas is taken through the cycle A B C A, as shown. What is the net work done by the gas?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q132_1.webp]]",
       [
         "Zero",
         "2000 J",
@@ -8519,7 +8999,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "An ideal gas goes from state A to state B via three different processes as indicated in the P-V diagram. If Q1, Q2, Q3 indicate the heat absorbed by the gas along the three processes and U1, U2, U3 indicate the change in internal energy along the three processes respectively, then",
+      "An ideal gas goes from state A to state B via three different processes as indicated in the P-V diagram. If Q1, Q2, Q3 indicate the heat absorbed by the gas along the three processes and U1, U2, U3 indicate the change in internal energy along the three processes respectively, then\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q089_1.webp]]",
       [
         "Q1 > Q2 > Q3 and U1 = U2 = U3",
         "Q3 > Q2 > Q1 and U1 = U2 = U3",
@@ -8543,7 +9023,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A thermodynamic system is taken through the cycle ABCD as shown in figure. Heat rejected by the gas during the cycle is",
+      "A thermodynamic system is taken through the cycle ABCD as shown in figure. Heat rejected by the gas during the cycle is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q144_1.webp]]",
       [
         "2PV",
         "4PV",
@@ -8567,7 +9047,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Two ideal diodes are connected to a battery as shown in the circuit. The current supplied by the battery is",
+      "Two ideal diodes are connected to a battery as shown in the circuit. The current supplied by the battery is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q168_1.webp]]",
       [
         "0.75 A",
         "zero",
@@ -9359,7 +9839,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure indicates the energy level diagram of an atom and the origin of six spectral lines in emission (e.g. line no. 5 arises from the transition from level to ). Which of the following",
+      "The figure indicates the energy level diagram of an atom and the origin of six spectral lines in emission (e.g. line no. 5 arises from the transition from level to ). Which of the following\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q152_1.webp]]",
       [
         "4, 5, 6",
         "1, 2, 3, 4, 5, 6",
@@ -9383,7 +9863,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure represents the observed intensity of X-rays emitted by an X-ray tube, as a function of wavelength. The sharp peaks and denote",
+      "The figure represents the observed intensity of X-rays emitted by an X-ray tube, as a function of wavelength. The sharp peaks and denote\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q185_1.webp]]",
       [
         "white radiations",
         "characteristic radiations",
@@ -9537,6 +10017,66 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       4,
       "AIPMT 1988 · Heat & Thermodynamics",
       ""
+    ],
+    [
+      "Three identical heat conducting rods are connected in series as shown in the figure. The rods on the sides have thermal conductivity while that in the middle has thermal conductivity . The left end insulated from outside. In steady state, temperature at the left junction is and that at the right junction is . The ratio is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q142_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q142_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q142_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q142_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q142_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q142_opt4.webp]]"
+      ],
+      1,
+      "NEET 2025 · Heat and Thermodynamics",
+      ""
+    ],
+    [
+      "The following graph represents the - curves of an ideal gas (where is the temperature and the volume) at three pressures and compared with those of Charles's law represented as Then the correct relation is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q190_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q190_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q190_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q190_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q190_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q190_opt4.webp]]"
+      ],
+      4,
+      "NEET 2024 · Heat and Thermodynamics",
+      ""
+    ],
+    [
+      "Two rods A and B of different materials are welded together as shown in figure. Their thermal conductivities are K1 and K2. The thermal conductivity of the composite will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q129_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q129_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q129_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q129_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q129_opt4.webp]]"
+      ],
+      4,
+      "NEET 2017 · Heat and Thermodynamics",
+      ""
+    ],
+    [
+      "A system is taken from state a to state c by two paths adc and abc as shown in the figure. The internal energy at a is . Along the path adc the amount of heat absorbed dQ1 50 J and amount of work along the path abc is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013-karnataka_q137_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013-karnataka_q137_1.webp]]",
+      [
+        "10 J",
+        "12 J",
+        "36 J",
+        "6 J"
+      ],
+      4,
+      "NEET 2013 (Karnataka) · Heat and Thermodynamics",
+      ""
+    ],
+    [
+      "A thermodynamic process is shown in the figure. The pressure and volumes corresponding to some points in the figure are ; ; ; . to the system. The change in internal energy of the system in process would be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1991_q130_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1991_q130_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1991_q130_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1991_q130_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1991_q130_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1991_q130_opt4.webp]]"
+      ],
+      1,
+      "AIPMT 1991 · Heat and Thermodynamics",
+      ""
     ]
   ],
   "phy-ch11": [
@@ -9673,7 +10213,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The radius of circle, the period of revolution, initial position and sense of revolution are indicated is the figure. y- projection of the radius vector of rotating particle P is:",
+      "The radius of circle, the period of revolution, initial position and sense of revolution are indicated is the figure. y- projection of the radius vector of rotating particle P is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q121_1.webp]]",
       [
         "y(t) = 4sin, where y in m",
         "y(t) = 3cos, where y in m",
@@ -9721,7 +10261,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The output (X) of the logic circuit shown in figure will be",
+      "The output (X) of the logic circuit shown in figure will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q158_1.webp]]",
       [
         "X = A. B",
         "X =",
@@ -9769,7 +10309,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Symbolic representation of four logic gates are shown as Pick out which ones are for AND, NAND and NOT gates, respectively",
+      "Symbolic representation of four logic gates are shown as Pick out which ones are for AND, NAND and NOT gates, respectively\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q164_1.webp]]",
       [
         "(ii), (iii) and (iv)",
         "(iii), (ii) and (i)",
@@ -9829,7 +10369,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The symbolic representation of four logic gates are given below The logic symbols for OR, NOT and NAND gates are respectively",
+      "The symbolic representation of four logic gates are given below The logic symbols for OR, NOT and NAND gates are respectively\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2009_q173_1.webp]]",
       [
         "(iv), (i), (iii)",
         "(iv), (ii), (i)",
@@ -9925,7 +10465,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Following diagram performs the logic function of",
+      "Following diagram performs the logic function of\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2003_q178_1.webp]]",
       [
         "OR gate",
         "AND gate",
@@ -9985,7 +10525,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In a circuit inductance and capacitance are connected as shown in figure. and are ammeters. When key is pressed to complete the circuit, then just after closing key, the",
+      "In a circuit inductance and capacitance are connected as shown in figure. and are ammeters. When key is pressed to complete the circuit, then just after closing key, the\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1999_q161_1.webp]]",
       [
         "zero in both and",
         "maximum in both and",
@@ -10045,7 +10585,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "This symbol represents",
+      "This symbol represents\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q159_1.webp]]",
       [
         "AND gate",
         "NOR gate",
@@ -10129,7 +10669,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Two batteries of emf and with internal resistance and are connected in a circuit with resistance of as shown in figure. The current and potential difference between the points and",
+      "Two batteries of emf and with internal resistance and are connected in a circuit with resistance of as shown in figure. The current and potential difference between the points and\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1988_q103_1.webp]]",
       [
         "and",
         "and",
@@ -10138,6 +10678,150 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 1988 · Oscillations",
+      ""
+    ],
+    [
+      "In an oscillating spring mass system, a spring is connected to a box filled with sand. As the box oscillates, sand leaks slowly out of the box vertically so that the average frequency and average depicts these changes correctly?",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q143_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q143_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q143_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q143_4.webp]]"
+      ],
+      4,
+      "NEET 2025 · Oscillations",
+      ""
+    ],
+    [
+      "The net impedance of circuit (as shown in figure) will be :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q166_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q166_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q166_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q166_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q166_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q166_opt4.webp]]"
+      ],
+      1,
+      "NEET 2023 · Oscillations",
+      ""
+    ],
+    [
+      "The truth table for the given logic circuit is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q159_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q159_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q159_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q159_4.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q159_5.webp]]"
+      ],
+      3,
+      "NEET 2022 Phase 1 · Oscillations",
+      ""
+    ],
+    [
+      "Match List-I with List-II List-I List-II (x-y graphs) (Situations) (a) (i) Total mechanical energy is conserved (b) (ii) Bob of a pendulum is oscillating under negligible air friction (c) (iii) Restoring force of a spring List-I List-II (x-y graphs) (Situations) (d) (iv) Bob of a pendulum is oscillating along with air friction Choose the correct answer from the options given below\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q129_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q129_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q129_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q129_4.webp]]",
+      [
+        "(a) - (iii), (b) - (ii), (c) - (i), (d) - (iv)",
+        "(a) - (iv), (b) - (ii), (c) - (iii), (d) - (i)",
+        "(a) - (iv), (b) - (iii), (c) - (ii), (d) - (i)",
+        "(a) - (i), (b) - (iv), (c) - (iii), (d) - (ii)"
+      ],
+      3,
+      "NEET 2022 Phase 2 · Oscillations",
+      ""
+    ],
+    [
+      "For the given circuit, the input digital signals are applied at the terminals A, B and C. What would be the output at the terminal y?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q168_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q168_2.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q168_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q168_4.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q168_5.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q168_6.webp]]"
+      ],
+      1,
+      "NEET 2021 · Oscillations",
+      ""
+    ],
+    [
+      "Which one of the following represents forward bias diode ?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q156_qmath.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q156_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q156_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q156_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q156_4.webp]]"
+      ],
+      1,
+      "NEET 2017 · Oscillations",
+      ""
+    ],
+    [
+      "The oscillation of a body on a smooth horizontal surface is represented by the equation, X = A cos = frequency of oscillation Which one of the following graphs shows correctly the variation of a with t? Here a = acceleration at time t T = time period",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q139_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q139_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q139_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q139_4.webp]]"
+      ],
+      3,
+      "AIPMT 2014 · Oscillations",
+      ""
+    ],
+    [
+      "To get an output Y= 1 in given circuit which of the following input will be correct ?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q105_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q105_1.webp]]",
+      [
+        "A 1, B 0, C 0",
+        "A 1, B 0, C 1",
+        "A 1, B 1, C 0",
+        "A 0, B 1, C 0"
+      ],
+      1,
+      "AIPMT 2012 Mains · Oscillations",
+      ""
+    ],
+    [
+      "A particle of mass m oscillates with simple harmonic motion between points x1 and x2, the equilibrium position being O. Its potential energy is plotted. It will be as given below in the graph",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2003_q150_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2003_q150_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2003_q150_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2003_q150_4.webp]]"
+      ],
+      1,
+      "AIPMT 2003 · Oscillations",
+      ""
+    ],
+    [
+      "A mass is suspended separately by two different springs in (successive order then time periods is t1 and t2 respectively, If it is connected by both spring as shown in figure then time period is t0 , the\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2002_q156_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2002_q156_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2002_q156_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2002_q156_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2002_q156_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2002_q156_opt4.webp]]"
+      ],
+      2,
+      "AIPMT 2002 · Oscillations",
+      ""
+    ],
+    [
+      "When the key is pressed at time , then which of the following statement about the current in the resistor of the given circuit is true?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q144_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q144_1.webp]]",
+      [
+        "oscillates between and",
+        "at , and with time it goes to",
+        "at all",
+        "at all"
+      ],
+      2,
+      "AIPMT 1995 · Oscillations",
+      ""
+    ],
+    [
+      "In the case of forward biasing of p-n junction, which one of the following figures correctly depicts the direction of flow of carriers?",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q154_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q154_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q154_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q154_4.webp]]"
+      ],
+      1,
+      "AIPMT 1995 · Oscillations",
       ""
     ]
   ],
@@ -10239,7 +10923,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The above figure shows the circuit symbol of a transistor. Select the correct statements given below:",
+      "The above figure shows the circuit symbol of a transistor. Select the correct statements given below:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q199_1.webp]]",
       [
         "The transistor has two segments of p-type semiconductor separated by a segment of n-type semiconductor.",
         "The emitter is of moderate size and heavily doped.",
@@ -10491,7 +11175,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "What is the output Y in the following circuit, when all the three inputs A, B, C are first 0 and then 1?",
+      "What is the output Y in the following circuit, when all the three inputs A, B, C are first 0 and then 1?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q155_1.webp]]",
       [
         "0, 1",
         "0, 0",
@@ -10695,7 +11379,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure shows a logic circuit with two inputs A and B and the output C. The voltage wave forms across A, B and C are as given. The logic circuit gate is",
+      "The figure shows a logic circuit with two inputs A and B and the output C. The voltage wave forms across A, B and C are as given. The logic circuit gate is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q170_1.webp]]",
       [
         "OR gate",
         "NOR gate",
@@ -10803,7 +11487,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The figure shows a plot of photo current versus anode potential for a photo sensitive surface for three different radiations. Which one of the following is a correct statement?",
+      "The figure shows a plot of photo current versus anode potential for a photo sensitive surface for three different radiations. Which one of the following is a correct statement?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2009_q168_1.webp]]",
       [
         "Curves (a) and (b) represent incident radiations of same frequency but of different intensities.",
         "Curves (b) and (c) represent incident radiations of different frquencies and different intensities.",
@@ -11211,7 +11895,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following statement is correct?",
+      "Which of the following statement is correct?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q161_1.webp]]",
       [
         "The photocurrent increases with intensity of light",
         "The stopping potential increases with increase of incident light",
@@ -11353,6 +12037,18 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       4,
       "AIPMT 1988 · Waves",
       ""
+    ],
+    [
+      "A source of sound S emitting waves of frequency 100 Hz and an observer O are located at some distance from each other. The source is moving with a speed of 19.4 m s 1 at an angle of 60o with observed by the observer (velocity of sound in air 330 m s ), is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015_q178_1.webp]]",
+      [
+        "106 Hz",
+        "97 Hz",
+        "100 Hz",
+        "103 Hz"
+      ],
+      4,
+      "AIPMT 2015 · Waves",
+      ""
     ]
   ],
   "phy-ch14": [
@@ -11403,11 +12099,203 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       3,
       "AIPMT 1994 · Current Electricity",
       ""
+    ],
+    [
+      "The figure given below shows a long straight solid wire of circular cross-section of radius ' ' carrying steady current . The current is uniformly distributed across its cross-section. The plot conductor in the region is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q174_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q174_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q174_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q174_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q174_4.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q174_5.webp]]"
+      ],
+      1,
+      "NEET 2026 · Current Electricity",
+      ""
+    ],
+    [
+      "The terminal voltage of the battery, whose emf is and internal resistance , when connected through an external resistance of as shown in the figure is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q154_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q154_1.webp]]",
+      [
+        "4 V",
+        "6 V",
+        "8 V",
+        "10 V"
+      ],
+      3,
+      "NEET 2024 · Current Electricity",
+      ""
+    ],
+    [
+      "The equivalent resistance of the infinite network given below is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q147_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q147_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q147_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q147_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q147_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q147_opt4.webp]]"
+      ],
+      4,
+      "NEET 2022 Phase 2 · Current Electricity",
+      ""
+    ],
+    [
+      "The sliding contact C is at one fourth of the length of the potentiometer wire (AB) from A as shown in the circuit diagram. If the resistance of the wire AB is R0, then the potential drop (V) across the\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q200_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q200_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q200_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q200_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q200_opt4.webp]]"
+      ],
+      2,
+      "NEET 2022 Phase 2 · Current Electricity",
+      ""
+    ],
+    [
+      "The equivalent resistance between and for the mesh shown in the figure is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q118_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q118_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q118_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q118_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q118_opt4.webp]]"
+      ],
+      3,
+      "NEET 2020 Phase 2 · Current Electricity",
+      ""
+    ],
+    [
+      "For the circuit given below, the Kirchoff's loop rule for the loop is given by the equation\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q124_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q124_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q124_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q124_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q124_opt4.webp]]"
+      ],
+      3,
+      "NEET 2020 Phase 2 · Current Electricity",
+      ""
+    ],
+    [
+      "Six similar bulbs are connected as shown in the figure with a DC source of emf E, and zero internal resistance. The ratio of power consumption by the bulbs when (i) all are glowing and (ii) in the situation when two from section A and one from section B are glowing, will be :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q115_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q115_1.webp]]",
+      [
+        "4 : 9",
+        "9 : 4",
+        "1 : 2",
+        "2 : 1"
+      ],
+      2,
+      "NEET 2019 · Current Electricity",
+      ""
+    ],
+    [
+      "A battery consists of a variable number n of identical cells (having internal resistance r each) which are connected in series. The terminals of the battery are short-circuited and the current I is",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2018_q136_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2018_q136_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2018_q136_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2018_q136_4.webp]]"
+      ],
+      1,
+      "NEET 2018 · Current Electricity",
+      ""
+    ],
+    [
+      "A cell having an emf and internal resistance r is connected across a variable external resistance R. As the resistance R is increased, the plot of potential difference V across R is given by",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q093_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q093_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q093_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q093_4.webp]]"
+      ],
+      3,
+      "AIPMT 2012 Mains · Current Electricity",
+      ""
+    ],
+    [
+      "A wire of resistance 12 ohms per meter is bent to form a complete circle of radius 10 cm. The resistance between its two diametrically opposite points, A and B as shown in the figure is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2009_q155_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2009_q155_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2009_q155_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2009_q155_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2009_q155_opt4.webp]]"
+      ],
+      4,
+      "AIPMT 2009 · Current Electricity",
+      ""
+    ],
+    [
+      "Five equal resistances each of resistances R are connected as shown in the figure. A battery of V volts is connected between A and B. The current flowing in AFCEB will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q155_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q155_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q155_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q155_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q155_opt4.webp]]"
+      ],
+      3,
+      "AIPMT 2004 · Current Electricity",
+      ""
+    ],
+    [
+      "The diode used in the circuit shown in the figure has a constant voltage drop at at all currents and a maximum power rating of 100 milli watts. What should be the value of the resistor ,\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1997_q159_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1997_q159_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1997_q159_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1997_q159_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1997_q159_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1997_q159_opt4.webp]]"
+      ],
+      3,
+      "AIPMT 1997 · Current Electricity",
+      ""
+    ],
+    [
+      "What will be the equivalent resistance between the two points and ?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q140_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q140_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q140_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q140_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q140_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q140_opt4.webp]]"
+      ],
+      1,
+      "AIPMT 1996 · Current Electricity",
+      ""
+    ],
+    [
+      "In the network shown in the figure, each of the resistance is equal to . The resistance between the points and is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q137_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q137_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q137_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q137_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q137_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q137_opt4.webp]]"
+      ],
+      4,
+      "AIPMT 1995 · Current Electricity",
+      ""
+    ],
+    [
+      "Six resistors of each are connected along the sides of a hexagon and three resistors of each are connected along , and as shown in the figure. The equivalent resistance between\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1994_q157_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1994_q157_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1994_q157_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1994_q157_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1994_q157_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1994_q157_opt4.webp]]"
+      ],
+      1,
+      "AIPMT 1994 · Current Electricity",
+      ""
+    ],
+    [
+      "In the network shown in figure each resistance is . The effective resistance between and is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1990_q121_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1990_q121_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1990_q121_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1990_q121_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1990_q121_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1990_q121_opt4.webp]]"
+      ],
+      4,
+      "AIPMT 1990 · Current Electricity",
+      ""
     ]
   ],
   "phy-ch15": [
     [
-      "A capacitor is connected to a source as shown in figure. The peak current in the circuit is nearly:",
+      "A capacitor is connected to a source as shown in figure. The peak current in the circuit is nearly:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q196_1.webp]]",
       [
         "0.58 A",
         "0.93 A",
@@ -11428,6 +12316,150 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2023 · Capacitor",
+      ""
+    ],
+    [
+      "The current / in the circuit shown below is: (All diodes are ideal and identical)\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q138_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q138_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q138_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q138_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q138_opt4.webp]]"
+      ],
+      4,
+      "NEET 2026 · Capacitor",
+      ""
+    ],
+    [
+      "Three identical capacitors, and , each of the capacitance , are connected to a battery of voltage , as shown in the figure. If the energy stored in the capacitor and total energy stored in\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q148_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q148_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q148_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q148_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q148_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q148_opt4.webp]]"
+      ],
+      1,
+      "RE-NEET 2026 · Capacitor",
+      ""
+    ],
+    [
+      "Three identical p-n junction diodes , and are connected across a battery as shown in the figure. If the width of the depletion regions of and are and , respectively, then\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q163_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q163_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q163_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q163_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q163_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q163_opt4.webp]]"
+      ],
+      4,
+      "RE-NEET 2026 · Capacitor",
+      ""
+    ],
+    [
+      "Six charges +q, q, +q, q, +q, and q are fixed at the corners of a hexagon of side d as shown in the figure. The work done in bringing a charge q0 to the centre of the hexagon from infinity is ( - permittivity of free space)\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q165_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q165_opt1.webp]]",
+        "Zero",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q165_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q165_opt4.webp]]"
+      ],
+      2,
+      "NEET 2022 Phase 2 · Capacitor",
+      ""
+    ],
+    [
+      "The equivalent capacitance of the combination shown in the figure is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q148_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q148_1.webp]]",
+      [
+        "3C/2",
+        "3C",
+        "2C",
+        "C/2"
+      ],
+      3,
+      "NEET 2021 · Capacitor",
+      ""
+    ],
+    [
+      "A parallel plate capacitor having cross-sectional area and separation has air in between the plates. Now an insulating slab of same area but thickness is inserted between the plates as capacitance will be,\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q148_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q148_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q148_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q148_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q148_opt4.webp]]"
+      ],
+      3,
+      "NEET 2020 Phase 2 · Capacitor",
+      ""
+    ],
+    [
+      "A parallel-plate capacitor of area A, plate separation d and capacitance C is filled with four dielectric materials having dielectric constants k1, k2, k3 and k4 as shown in the figure. If a single dielectric is given by\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q137_1.webp]]",
+      [
+        "k = k1 + k2 + k3 + 3k4",
+        "k = (k1 + k2 + k3) + 2k4",
+        "=",
+        "="
+      ],
+      3,
+      "NEET 2016 Phase 2 · Capacitor",
+      ""
+    ],
+    [
+      "Two thin dielectric slabs of dielectric constants K1 and K2(K1 < K2) are inserted between plates of a parallel plate capacitor, as shown in the figure. The variation of electric field E between the plates\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q142_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q142_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q142_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q142_4.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q142_5.webp]]"
+      ],
+      3,
+      "AIPMT 2014 · Capacitor",
+      ""
+    ],
+    [
+      "The r.m.s. value of potential difference V shown in the figure is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q098_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q098_opt1.webp]]",
+        "V0",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q098_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q098_opt4.webp]]"
+      ],
+      3,
+      "AIPMT 2011 Mains · Capacitor",
+      ""
+    ],
+    [
+      "Two condensers, one of capacity C and other of capacity C/2 are connected to a V-volt battery, as shown in the figure. The work done in charging fully both the condensers is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q148_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q148_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q148_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q148_opt3.webp]]",
+        "2CV2"
+      ],
+      2,
+      "AIPMT 2007 · Capacitor",
+      ""
+    ],
+    [
+      "A network of four capacitors of capacity equal to C1 = C, C2 = 2C, C3 = 3C and C4 = 4C are connected to a battery as shown in the figure. The ratio of the charges on C2 and C4 is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q150_1.webp]]",
+      [
+        "4/7",
+        "3/22",
+        "7/4",
+        "22/3"
+      ],
+      2,
+      "AIPMT 2005 · Capacitor",
+      ""
+    ],
+    [
+      "The effective capacitance between points and of figure shown is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1999_q144_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1999_q144_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1999_q144_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1999_q144_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1999_q144_opt4.webp]]"
+      ],
+      1,
+      "AIPMT 1999 · Capacitor",
       ""
     ]
   ],
@@ -11479,6 +12511,198 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       1,
       "AIPMT 2001 · Magnetism",
       ""
+    ],
+    [
+      "A conducting loop of finite resistance lies on the plane. There is a constant magnetic field in the direction. The area of the loop varies with time , as in appropriate units. The function of time is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q149_qmath.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q149_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q149_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q149_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q149_4.webp]]"
+      ],
+      3,
+      "RE-NEET 2026 · Magnetic Effect of Current and Magnetism",
+      ""
+    ],
+    [
+      "A current flows through a metallic circular loop of radius as shown in the figure. Resistance of the segment is half that of . Magnitude of magnetic field at the centre of the loop is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q155_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q155_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q155_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q155_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q155_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q155_opt4.webp]]"
+      ],
+      2,
+      "RE-NEET 2026 · Magnetic Effect of Current and Magnetism",
+      ""
+    ],
+    [
+      "The variation of susceptibility with absolute temperature ( ) for a paramagnetic material is represented as :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q121_qmath.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q121_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q121_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q121_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q121_4.webp]]"
+      ],
+      1,
+      "NEET 2023 Manipur · Magnetic Effect of Current and Magnetism",
+      ""
+    ],
+    [
+      "A thick current carrying cable of radius 'R' carries current 'I' uniformly distributed across its cross section. The variation of magnetic field B(r) due to the cable with the distance 'r' from the axis of the",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q125_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q125_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q125_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2021_q125_4.webp]]"
+      ],
+      4,
+      "NEET 2021 · Magnetic Effect of Current and Magnetism",
+      ""
+    ],
+    [
+      "A cylindrical conductor of radius R is carrying a constant current. The plot of the magnitude of the magnetic field B with the distance d from the centre of the conductor, is correctly represented by the",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q117_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q117_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q117_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q117_4.webp]]"
+      ],
+      3,
+      "NEET 2019 · Magnetic Effect of Current and Magnetism",
+      ""
+    ],
+    [
+      "A straight conductor carrying current splits into two parts as shown in the figure. The radius of the circular loop is . The total magnetic field at the centre P of the loop is,\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q130_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q130_1.webp]]",
+      [
+        ", inward",
+        "Zero",
+        ", outward",
+        ", inward"
+      ],
+      2,
+      "NEET 2019 (Odisha) · Magnetic Effect of Current and Magnetism",
+      ""
+    ],
+    [
+      "An arrangement of three parallel straight wires placed perpendicular to plane of paper carrying same current along the same direction as shown in figure. Magnitude of force per unit length on\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q142_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q142_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q142_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q142_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q142_opt4.webp]]"
+      ],
+      3,
+      "NEET 2017 · Magnetic Effect of Current and Magnetism",
+      ""
+    ],
+    [
+      "A square loop ABCD carrying a current , is placed near and coplanar with a long straight conductor XY carrying a current , the net force on the loop will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-1_q140_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-1_q140_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-1_q140_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-1_q140_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-1_q140_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-1_q140_opt4.webp]]"
+      ],
+      3,
+      "NEET 2016 Phase 1 · Magnetic Effect of Current and Magnetism",
+      ""
+    ],
+    [
+      "A wire carrying current has the shape shown in adjoining figure. Linear parts of the wire are very long and parallel to X-axis while semicircular protion of radius R is lying in Y-Z plane. Magtnetic field at pont is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q143_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q143_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q143_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q143_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q143_opt4.webp]]"
+      ],
+      1,
+      "AIPMT 2015 Cancelled Paper · Magnetic Effect of Current and Magnetism",
+      ""
+    ],
+    [
+      "A conducting square frame of side 'a' and a long straight wire carrying current are located in the same plane as shown in the figure. The frame moves to the right with a constant velocity 'V'. The\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q144_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q144_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q144_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q144_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q144_opt4.webp]]"
+      ],
+      2,
+      "AIPMT 2015 Cancelled Paper · Magnetic Effect of Current and Magnetism",
+      ""
+    ],
+    [
+      "A bar magnet of length and magnetic dipole moment 'M' is bent in the form of an arc as shown in figure. The new magnetic dipole moment will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q145_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q145_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q145_opt2.webp]]",
+        "M",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q145_opt4.webp]]"
+      ],
+      4,
+      "NEET 2013 · Magnetic Effect of Current and Magnetism",
+      ""
+    ],
+    [
+      "A circular coil ABCD carrying a current 'i' is placed in a uniform magnetic field. If the magnetic force on the segment AB is , the force on the remaining segment BCDA is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013-karnataka_q148_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013-karnataka_q148_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013-karnataka_q148_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013-karnataka_q148_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013-karnataka_q148_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013-karnataka_q148_opt4.webp]]"
+      ],
+      1,
+      "NEET 2013 (Karnataka) · Magnetic Effect of Current and Magnetism",
+      ""
+    ],
+    [
+      "A current carrying closed loop in the form of a right angle isosceles triangle ABC is placed in uniform magnetic field acting along AB. If the magnetic force on the arm BC is the force on the\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q146_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q146_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q146_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q146_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q146_opt4.webp]]"
+      ],
+      2,
+      "AIPMT 2011 Prelims · Magnetic Effect of Current and Magnetism",
+      ""
+    ],
+    [
+      "A closed loop PQRS carrying a current is placed in a uniform magnetic field. If the magnetic forces on segments PS, SR and RQ are F1, F2 and F3 respectively and are in the plane of the paper and\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2008_q153_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2008_q153_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2008_q153_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2008_q153_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2008_q153_opt4.webp]]"
+      ],
+      4,
+      "AIPMT 2008 · Magnetic Effect of Current and Magnetism",
+      ""
+    ],
+    [
+      "The magnetic field at centre, P will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q159_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q159_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q159_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q159_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q159_opt4.webp]]"
+      ],
+      3,
+      "AIPMT 2000 · Magnetic Effect of Current and Magnetism",
+      ""
+    ],
+    [
+      "Two equal electric currents are flowing perpendicular to each other as shown in the figure. and are perpendicular to each other and symmetrically placed with respect to the currents. Where\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q141_1.webp]]",
+      [
+        "On",
+        "On",
+        "On both and",
+        "On both and"
+      ],
+      2,
+      "AIPMT 1996 · Magnetic Effect of Current and Magnetism",
+      ""
     ]
   ],
   "phy-ch17": [
@@ -11492,6 +12716,66 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 1989 · EMI",
+      ""
+    ],
+    [
+      "Two identical inductors are connected in two different configurations and , where a time varying current is flowing, as shown in the figure. The induced emf between points and for [Neglect the effect of mutual inductance.]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q147_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q147_1.webp]]",
+      [
+        "2",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q147_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q147_opt3.webp]]",
+        "1"
+      ],
+      1,
+      "RE-NEET 2026 · Electromagnetic Induction",
+      ""
+    ],
+    [
+      "The current passing through the battery in the given circuit, is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q141_1.webp]]",
+      [
+        "2.5 A",
+        "1.5 A",
+        "2.0 A",
+        "0.5 A"
+      ],
+      4,
+      "NEET 2025 · Electromagnetic Induction",
+      ""
+    ],
+    [
+      "The current in a coil varies with time as shown in the figure. The variation of induced emf with time would be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q151_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q151_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q151_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q151_4.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q151_5.webp]]"
+      ],
+      1,
+      "AIPMT 2011 Prelims · Electromagnetic Induction",
+      ""
+    ],
+    [
+      "As a result of change in the magnetic flux linked to the closed loop as shown in the figure, an e.m.f. volt is induced in the loop. The work done (joule) in taking a charge Q coulomb once along the\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q162_1.webp]]",
+      [
+        "QV",
+        "2QV",
+        "QV/2",
+        "zero"
+      ],
+      1,
+      "AIPMT 2005 · Electromagnetic Induction",
+      ""
+    ],
+    [
+      "The current in an A.C. circuit with inductance coil varies with time according to the graph given below. Which one of the following graphs gives the variation of voltage with time?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1994_q163_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1994_q163_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1994_q163_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1994_q163_4.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1994_q163_5.webp]]"
+      ],
+      1,
+      "AIPMT 1994 · Electromagnetic Induction",
       ""
     ]
   ],
@@ -11531,6 +12815,18 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       2,
       "AIPMT 1994 · EM Waves",
       ""
+    ],
+    [
+      "For very high frequencies, the effective impedance of the circuit (shown in the figure) will be:-\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q163_1.webp]]",
+      [
+        "4",
+        "6",
+        "1",
+        "3"
+      ],
+      4,
+      "NEET 2023 Manipur · Electromagnetic Waves",
+      ""
     ]
   ],
   "phy-ch20": [
@@ -11568,6 +12864,102 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 1994 · Ray Optics",
+      ""
+    ],
+    [
+      "A ray of monochromatic light is passing through an equilateral prism as shown in the figure. The refracted ray is parallel to its base and the angle of incidence is . Then the\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q143_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q143_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q143_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q143_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q143_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q143_opt4.webp]]"
+      ],
+      3,
+      "NEET 2026 · Ray Optics and Optical Instruments",
+      ""
+    ],
+    [
+      "Consider three media and with refractive indices , and 1.5 respectively. The medium having a thickness of 5 cm is placed between extended media and as shown in the figure. An the apparent depth of is . For similar observation from medium , the apparent depth is . The value of , in cm , is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q159_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q159_1.webp]]",
+      [
+        "3",
+        "0",
+        "1",
+        "2"
+      ],
+      3,
+      "RE-NEET 2026 · Ray Optics and Optical Instruments",
+      ""
+    ],
+    [
+      "The lens combination as shown in the figure, consists of two lenses, and , of the focal lengths +10 cm and -10 cm , respectively. The position of the image formed is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q164_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q164_1.webp]]",
+      [
+        "60 cm to the right of the concave lens",
+        "20 cm to the left of the concave lens",
+        "60 cm to the left of the concave lens",
+        "30 cm to the right of the concave lens"
+      ],
+      3,
+      "RE-NEET 2026 · Ray Optics and Optical Instruments",
+      ""
+    ],
+    [
+      "A light ray enters through a right angled prism at point with the angle of incidence as shown in figure. It travels through the prism parallel to its base and emerges along the face . The\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q170_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q170_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q170_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q170_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q170_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q170_opt4.webp]]"
+      ],
+      2,
+      "NEET 2024 · Ray Optics and Optical Instruments",
+      ""
+    ],
+    [
+      "In the figure shown here, what is the equivalent focal length of the combination of lenses (Assume that all layers are thin) ?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q152_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q152_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q152_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q152_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q152_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q152_opt4.webp]]"
+      ],
+      2,
+      "NEET 2023 · Ray Optics and Optical Instruments",
+      ""
+    ],
+    [
+      "A horizontal ray of light is incident on the right angled prism with prism angle . If the refractive index of the material of the prism is 1.5 , then the angle of emergence will be:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q144_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q144_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q144_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q144_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q144_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q144_opt4.webp]]"
+      ],
+      1,
+      "NEET 2023 Manipur · Ray Optics and Optical Instruments",
+      ""
+    ],
+    [
+      "An equiconvex lens is cut into two halves along (i) XOX' and (ii) YOY' as shown in the figure. Let be the focal lengths of the complete lens, of each half in case (i), and of each half in case Choose the correct statement from the following\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2003_q166_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2003_q166_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2003_q166_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2003_q166_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2003_q166_opt4.webp]]"
+      ],
+      1,
+      "AIPMT 2003 · Ray Optics and Optical Instruments",
+      ""
+    ],
+    [
+      "For the given incident ray as shown in figure, the condition of total internal reflection of this ray the required refractive index of prism will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2002_q171_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2002_q171_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2002_q171_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2002_q171_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2002_q171_opt4.webp]]"
+      ],
+      3,
+      "AIPMT 2002 · Ray Optics and Optical Instruments",
       ""
     ]
   ],
@@ -11618,6 +13010,78 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 1990 · Dual Nature & Matter Waves",
+      ""
+    ],
+    [
+      "A beam of light falls on a metal surface such that photo-electrons are generated. If power of the light source starts to decrease linearly with time , then variation of the photocurrent and\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q142_qmath.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q142_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q142_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q142_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q142_4.webp]]"
+      ],
+      2,
+      "RE-NEET 2026 · Photoelectric Effect and Matter Waves",
+      ""
+    ],
+    [
+      "The graph which shows the variation of and its kinetic energy, is (where is de Broglie wavelength of a free particle):",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q160_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q160_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q160_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q160_4.webp]]"
+      ],
+      4,
+      "NEET 2024 · Photoelectric Effect and Matter Waves",
+      ""
+    ],
+    [
+      "The graph which shows the variation of the de Broglie wavelength ( ) of a particle and its associated momentum (p) is",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q198_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q198_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q198_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q198_4.webp]]"
+      ],
+      4,
+      "NEET 2022 Phase 1 · Photoelectric Effect and Matter Waves",
+      ""
+    ],
+    [
+      "Which of the following figures represent the variation of particle momentum and the associated de- Broglie wavelength?",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q151_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q151_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q151_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q151_4.webp]]"
+      ],
+      4,
+      "AIPMT 2015 Cancelled Paper · Photoelectric Effect and Matter Waves",
+      ""
+    ],
+    [
+      "According to Einstein's photoelectric equation, the graph between the kinetic energy of photoelectrons ejected and the frequency of incident radiation is",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q166_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q166_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q166_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q166_4.webp]]"
+      ],
+      4,
+      "AIPMT 2004 · Photoelectric Effect and Matter Waves",
+      ""
+    ],
+    [
+      "According to Einstein's photoelectric equation, the graph between the kinetic energy of photoelectrons ejected and the frequency of incident radiation is",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q151_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q151_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q151_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q151_4.webp]]"
+      ],
+      4,
+      "AIPMT 1996 · Photoelectric Effect and Matter Waves",
       ""
     ]
   ],
@@ -11743,6 +13207,18 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       1,
       "AIPMT 1989 · Atomic Structure",
       ""
+    ],
+    [
+      "Some energy levels of a molecule are shown in the figure with their wavelengths of transitions. Then :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q184_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q184_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q184_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q184_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q184_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q184_opt4.webp]]"
+      ],
+      4,
+      "NEET 2024 (Re-Examination) · Atomic Structure",
+      ""
     ]
   ],
   "phy-ch25": [
@@ -11840,6 +13316,504 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 1997 · Semiconductors",
+      ""
+    ],
+    [
+      "A full wave rectifier circuit with diodes and is shown in the figure. If input supply voltage in volt, then at\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q150_1.webp]]",
+      [
+        "and both are forward biased",
+        "and both are reverse biased",
+        "is forward biased, is reverse biased",
+        "is reverse biased, is forward biased."
+      ],
+      1,
+      "NEET 2025 · Semiconductor Electronics",
+      ""
+    ],
+    [
+      "Consider the following statements A and B and identify the correct answer : A. For a solar-cell, the I-V characteristics lies in the IV quadrant of the given graph. B. In a reverse biased junction diode, the current measured in , is due to majority charge carriers.\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q163_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q163_1.webp]]",
+      [
+        "is correct but is incorrect",
+        "is incorrect but is correct",
+        "Both A and B are correct",
+        "Both and are incorrect"
+      ],
+      1,
+      "NEET 2024 · Semiconductor Electronics",
+      ""
+    ],
+    [
+      "The output Y for the inputs A and B of the given logic circuit is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q198_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q198_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q198_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q198_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q198_opt4.webp]]"
+      ],
+      3,
+      "NEET 2024 (Re-Examination) · Semiconductor Electronics",
+      ""
+    ],
+    [
+      "Identify the equivalent logic gate represented by the given circuit\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q141_1.webp]]",
+      [
+        "NAND",
+        "OR",
+        "NOR",
+        "AND"
+      ],
+      2,
+      "NEET 2022 Phase 2 · Semiconductor Electronics",
+      ""
+    ],
+    [
+      "Out of the following which one is a forward biased diode?",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q120_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q120_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q120_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q120_4.webp]]"
+      ],
+      1,
+      "NEET 2020 Phase 2 · Semiconductor Electronics",
+      ""
+    ],
+    [
+      "In the combination of the following gates the output Y can be written in terms of inputs A and B as\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2018_q151_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2018_q151_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2018_q151_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2018_q151_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2018_q151_opt4.webp]]"
+      ],
+      2,
+      "NEET 2018 · Semiconductor Electronics",
+      ""
+    ],
+    [
+      "Transfer characteristics [output voltage (V0) vs input voltage (Vi)] for a base biased transistor in CE configuration is as shown in the figure. For using transistor as a switch, it is used\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q200_1.webp]]",
+      [
+        "in region III",
+        "both in region (I) and (III)",
+        "in region II",
+        "in region I"
+      ],
+      2,
+      "AIPMT 2012 Prelims · Semiconductor Electronics",
+      ""
+    ],
+    [
+      "In the following figure, the diodes which are forward biased, are\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q106_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q106_opt1.webp]]",
+        "and",
+        "only",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q106_opt4.webp]]"
+      ],
+      3,
+      "AIPMT 2011 Mains · Semiconductor Electronics",
+      ""
+    ],
+    [
+      "Which one of the following represents forward bias diode ?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2006_q177_qmath.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2006_q177_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2006_q177_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2006_q177_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2006_q177_4.webp]]"
+      ],
+      4,
+      "AIPMT 2006 · Semiconductor Electronics",
+      ""
+    ],
+    [
+      "Of the diodes shown in the following diagrams, which one is reverse biased ?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q174_qmath.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q174_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q174_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q174_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q174_4.webp]]"
+      ],
+      3,
+      "AIPMT 2004 · Semiconductor Electronics",
+      ""
+    ],
+    [
+      "For the given circuit of p-n junction diode which is correct\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2002_q180_1.webp]]",
+      [
+        "in forward bias the voltage across R is V",
+        "in reverse bias the voltage across R is V",
+        "in forward bias the voltage across R is 2V",
+        "in reverse bias the voltage across R is 2V."
+      ],
+      1,
+      "AIPMT 2002 · Semiconductor Electronics",
+      ""
+    ],
+    [
+      "From the following diode circuit, which diode is in forward biased condition",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q169_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q169_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q169_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q169_4.webp]]"
+      ],
+      1,
+      "AIPMT 2000 · Semiconductor Electronics",
+      ""
+    ],
+    [
+      "Which one of the following gates will have an output of 1?",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1998_q162_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1998_q162_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1998_q162_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1998_q162_4.webp]]"
+      ],
+      3,
+      "AIPMT 1998 · Semiconductor Electronics",
+      ""
+    ]
+  ],
+  "phy-ch13": [
+    [
+      "A point charge is placed inside a cavity within a solid isolated conducting sphere. Consider points and as shown in the figure, where the magnitudes of the electric fields are , correct option is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q176_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q176_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q176_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q176_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q176_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q176_opt4.webp]]"
+      ],
+      3,
+      "RE-NEET 2026 · Electrostatics",
+      ""
+    ],
+    [
+      "A thin spherical shell is charged by some source. The potential difference between the two points and (in V) shown in the figure is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q165_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q165_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q165_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q165_opt3.webp]]",
+        "Zero"
+      ],
+      4,
+      "NEET 2024 · Electrostatics",
+      ""
+    ],
+    [
+      "An electric dipole is placed as shown in the figure. The electric potential (in 102 V) at point P due to the dipole is ( = permittivity of free space and = K) :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q162_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q162_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q162_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q162_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q162_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q162_opt4.webp]]"
+      ],
+      4,
+      "NEET 2023 · Electrostatics",
+      ""
+    ],
+    [
+      "Two point charges q and +q are placed at a distance of L, as shown in the figure. The magnitude of electric field intensity at a distance R(R >> L) varies as:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q162_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q162_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q162_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q162_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q162_opt4.webp]]"
+      ],
+      2,
+      "NEET 2022 Phase 1 · Electrostatics",
+      ""
+    ],
+    [
+      "The variation of electrostatic potential with radial distance from the centre of a positively charged metallic thin shell of radius is given by the graph",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q150_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q150_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q150_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q150_4.webp]]"
+      ],
+      3,
+      "NEET 2020 Phase 2 · Electrostatics",
+      ""
+    ],
+    [
+      "The potential difference (VA VB) between the points A and B in the given figure is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q138_1.webp]]",
+      [
+        "3V",
+        "+3 V",
+        "+6 V",
+        "+9 V"
+      ],
+      4,
+      "NEET 2016 Phase 2 · Electrostatics",
+      ""
+    ],
+    [
+      "A thin semicircular conducting ring (PQR) of radius r is falling with its plane vertical in a horizontal magnetic field B, as shown in the figure. The potential difference developed across the ring when its speed is , is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q150_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q150_1.webp]]",
+      [
+        "zero",
+        "and P is at higher potential",
+        "and R is at higher potential",
+        "2rBV and R is at higher potential"
+      ],
+      4,
+      "AIPMT 2014 · Electrostatics",
+      ""
+    ],
+    [
+      "Four electric charges +q, +q, q and q are placed at the corners of a square of side 2L (see figure). The electric potential at point A, midway between the two charges + q and +q, is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q143_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q143_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q143_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q143_opt3.webp]]",
+        "zero"
+      ],
+      3,
+      "AIPMT 2011 Prelims · Electrostatics",
+      ""
+    ],
+    [
+      "A square surface of side L meter in the plane of the paper is placed in a uniform electric field (volt/m) acting along the same plane at an angle with the horizontal side of the square as shown The electric flux linked to the surface, in units of volt m is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-prelims_q159_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-prelims_q159_opt1.webp]]",
+        "EL2cos",
+        "EL2sin",
+        "zero EL"
+      ],
+      4,
+      "AIPMT 2010 Prelims · Electrostatics",
+      ""
+    ],
+    [
+      "A hollow cylinder has a charge q coulomb within it. If is the electric flux in units of volt-metre associated with the curved surface B, the flux linked with the plane surface A in units of V-m will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q145_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q145_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q145_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q145_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q145_opt4.webp]]"
+      ],
+      4,
+      "AIPMT 2007 · Electrostatics",
+      ""
+    ],
+    [
+      "Charges +q and q are placed at points A and B respectively which are a distance 2L apart, C is the midpoint between A and B. The work done in moving a charge + Q along the semicircle CRD is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q146_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q146_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q146_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q146_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q146_opt4.webp]]"
+      ],
+      3,
+      "AIPMT 2007 · Electrostatics",
+      ""
+    ],
+    [
+      "As per the diagram a point charge +q is placed at the origin O. Work done in taking another point charge Q from the point A [coordinates (0, )] to another point B [coordinates ( , 0)]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q151_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q151_1.webp]]",
+      [
+        "zero",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q151_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q151_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q151_opt4.webp]]"
+      ],
+      1,
+      "AIPMT 2005 · Electrostatics",
+      ""
+    ],
+    [
+      "Two charges q1 and q2 are placed 30 cm apart, as shown in the figure. A third charge q3 is moved along the arc of a circle of radius 40 cm from C to D. The change in the potential energy of the system is where k is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q152_1.webp]]",
+      [
+        "8q1",
+        "6q1",
+        "8q2",
+        "6q2"
+      ],
+      3,
+      "AIPMT 2005 · Electrostatics",
+      ""
+    ],
+    [
+      "Electric field at centre O of semicircle of radius having linear charge density given as\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q155_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q155_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q155_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q155_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q155_opt4.webp]]"
+      ],
+      3,
+      "AIPMT 2000 · Electrostatics",
+      ""
+    ],
+    [
+      "The given figure gives electric lines of force due to two charges and . What are the signs of the two charges?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1994_q153_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1994_q153_1.webp]]",
+      [
+        "is positive but is negative",
+        "is negative but is positive",
+        "both are negative",
+        "both are positive"
+      ],
+      3,
+      "AIPMT 1994 · Electrostatics",
+      ""
+    ]
+  ],
+  "phy-ch21": [
+    [
+      "In Geiger-Marsden experiment, the number of scattered -particles is plotted as a function of scattering angle . Which of the following options represents the correct plot?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q177_qmath.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q177_1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q177_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q177_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q177_4.webp]]"
+      ],
+      4,
+      "RE-NEET 2026 · Wave Optics",
+      ""
+    ],
+    [
+      "A beam of unpolarized light of intensity I0 is passed through a polaroid A, then through another polaroid B, oriented at and finally through another polaroid C, oriented at 45 relative to B as\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q192_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q192_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q192_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q192_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q192_opt4.webp]]"
+      ],
+      1,
+      "NEET 2024 (Re-Examination) · Wave Optics",
+      ""
+    ],
+    [
+      "A ray of light from a denser medium strikes a rare medium as shown in figure. The reflected and refracted rays make an angle of with each other. The angles of reflection and refraction are\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q148_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q148_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q148_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q148_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q148_opt4.webp]]"
+      ],
+      1,
+      "AIPMT 1996 · Wave Optics",
+      ""
+    ]
+  ],
+  "phy-ch18": [
+    [
+      "A constant voltage of 50 V is maintained between the points and of the circuit shown in the figure. The current through the branch of the circuit is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q176_1.webp]]",
+      [
+        "2.5 A",
+        "3.0 A",
+        "1.5 A",
+        "2.0 A"
+      ],
+      4,
+      "NEET 2025 · Alternating Current",
+      ""
+    ],
+    [
+      "In the circuit shown below, the inductance is connected to an ac source. The current flowing in the circuit is . The voltage drop across is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q160_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q160_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q160_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q160_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q160_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q160_opt4.webp]]"
+      ],
+      4,
+      "NEET 2024 (Re-Examination) · Alternating Current",
+      ""
+    ],
+    [
+      "An ac source is connected in the given circuit. The value of will be :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q132_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q132_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q132_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q132_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q132_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q132_opt4.webp]]"
+      ],
+      4,
+      "NEET 2023 Manipur · Alternating Current",
+      ""
+    ],
+    [
+      "A light bulb and an inductor coil are connected to an ac source through a key as shown in the figure below. The key is closed and after sometime an iron rod is inserted into the interior of the inductor.\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q134_1.webp]]",
+      [
+        "increases",
+        "decreases",
+        "remains unchanged",
+        "will fluctuate"
+      ],
+      2,
+      "NEET 2020 Phase 2 · Alternating Current",
+      ""
+    ],
+    [
+      "The given circuit has two ideal diodes connected as shown in the figure. The current flowing through the resistance R1 will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q154_1.webp]]",
+      [
+        "2.5 A",
+        "10.0 A",
+        "1.43 A",
+        "3.13 A"
+      ],
+      1,
+      "NEET 2016 Phase 2 · Alternating Current",
+      ""
+    ],
+    [
+      "A ring is made of a wire having a resistance R0 = 12 . Find the points A and B, as shown in the figure, at which a current carrying conductor should be connected so that the resistance R of the\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q151_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q151_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q151_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q151_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q151_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q151_opt4.webp]]"
+      ],
+      4,
+      "AIPMT 2012 Prelims · Alternating Current",
+      ""
+    ],
+    [
+      "The current in the inductance is varying with time according to the plot shown in figure. Which one of the following is the correct variation of voltage with time in the coil ?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q157_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q157_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q157_2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q157_3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q157_4.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q157_5.webp]]"
+      ],
+      4,
+      "AIPMT 2012 Prelims · Alternating Current",
+      ""
+    ],
+    [
+      "For the network shown in the figure the value of the current is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q155_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q155_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q155_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q155_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q155_opt4.webp]]"
+      ],
+      4,
+      "AIPMT 2005 · Alternating Current",
+      ""
+    ],
+    [
+      "From the graph between current and voltage is shown below. Identify the portion corresponding to negative resistance\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1997_q138_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1997_q138_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1997_q138_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1997_q138_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1997_q138_opt4.webp]]"
+      ],
+      1,
+      "AIPMT 1997 · Alternating Current",
+      ""
+    ],
+    [
+      "Current through resistor is ampere, then potential drop through resistor is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1993_q161_1.webp]]",
+      [
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1993_q161_opt1.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1993_q161_opt2.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1993_q161_opt3.webp]]",
+        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1993_q161_opt4.webp]]"
+      ],
+      3,
+      "AIPMT 1993 · Alternating Current",
       ""
     ]
   ]

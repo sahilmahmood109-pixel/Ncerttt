@@ -36,7 +36,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2026 · Valence Bond Theory",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg13c3/04b229fd-da85-4a76-af71-d3d67cae3329/3b540730-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg13c4.png]]\n\nNumber of $\\sigma$ bonds $=5$\nNumber of $\\pi$ bond $=1$\n$\\mathrm{C}_{2}\\mathrm{H}_{2}\\Rightarrow \\mathrm{H}-\\mathrm{C}\\equiv \\mathrm{C}-\\mathrm{H}$\nNumber of $\\sigma$-bonds $=3$\nNumber of $\\pi$-bonds $=2$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg13qr/445547dc-9952-4b64-96e2-403bf3500270/3ba4bf40-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg13qs.png]]\n$\\text{ Number of }\\sigma \\text{-bonds }=4$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg14bq/a5266756-e4db-4d46-8752-ad4d2a002626/3c17cc60-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg14br.png]]\n\nNumber of $\\sigma$-bonds $=3$\nNumber of lone pair = one A-IV, B-I, C-III, D-II"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_76aa4d259f0b.webp]]\n\nNumber of $\\sigma$ bonds $=5$\nNumber of $\\pi$ bond $=1$\n$\\mathrm{C}_{2}\\mathrm{H}_{2}\\Rightarrow \\mathrm{H}-\\mathrm{C}\\equiv \\mathrm{C}-\\mathrm{H}$\nNumber of $\\sigma$-bonds $=3$\nNumber of $\\pi$-bonds $=2$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_e3a5cb596e4e.webp]]\n$\\text{ Number of }\\sigma \\text{-bonds }=4$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_683e80d9fe94.webp]]\n\nNumber of $\\sigma$-bonds $=3$\nNumber of lone pair = one A-IV, B-I, C-III, D-II"
   ],
   [
     "Identify the correct statement about $\\mathrm{ClF}_{3}$ from the following options :",
@@ -48,10 +48,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2026 · Hybridization And Vsepr Theory",
-    "$\\mathrm{ClF}_{3}$ has two lone pairs of electrons on Cl atom with bent T -shape structure (geometry)\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg1bnm/c3a033fb-7741-4d48-8c79-56e42f7884a8/41c16220-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg1bnn.png]]"
+    "$\\mathrm{ClF}_{3}$ has two lone pairs of electrons on Cl atom with bent T -shape structure (geometry)\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_0bef04a6d395.webp]]"
   ],
   [
-    "$\\text{ The correct formal charges on oxygen atoms numbered }2,1\\text{ and }3\\text{ respectively are : }$\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg1luq/78ce0057-e979-4c93-95ed-4b7286cff491/49a1fc20-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg1lur.png]]",
+    "$\\text{ The correct formal charges on oxygen atoms numbered }2,1\\text{ and }3\\text{ respectively are : }$\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_8df1fed2699f.webp]]",
     [
       "$-1,0,+1$",
       "$0,+1,-1$",
@@ -60,7 +60,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2026 · Lewis Theory",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1moshdewp/600271a5-0975-4c5c-8e17-d211ff2d6803/7b1b4a90-486c-11f1-9a9b-01b18b992690/file-jaoe38c1moshdewq.png]]\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg1f1q/30f37a2a-ea8c-4a68-abe6-5ba15304d9f7/446028e0-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg1f1r.png]]\n\nFormal charge on $2^{\\text{nd }}$ oxygen atom $=6-\\frac{1}{2}(4)-4=0$\nFormal charge on $1^{\\text{st }}$ oxygen atom $=6-\\frac{1}{2}(6)-2=+1$\nFormal charge on $3^{\\text{rd }}$ oxygen atom $=6-\\frac{1}{2}(2)-6=-1$"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4740c227445c.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_c96e7acc6adf.webp]]\n\nFormal charge on $2^{\\text{nd }}$ oxygen atom $=6-\\frac{1}{2}(4)-4=0$\nFormal charge on $1^{\\text{st }}$ oxygen atom $=6-\\frac{1}{2}(6)-2=+1$\nFormal charge on $3^{\\text{rd }}$ oxygen atom $=6-\\frac{1}{2}(2)-6=-1$"
   ],
   [
     "Given below are two statements :\n\nStatement I: A hypothetical diatomic molecule with bond order zero is quite stable.\n\nStatement II: As bond order increases, the bond length increases.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
@@ -84,7 +84,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2025 · Hybridization And Vsepr Theory",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1maqrtxz5/c4fe67b6-25ee-4be2-bc0c-82b89b1010e9/c9786b10-3250-11f0-9497-ffe8ce0d3464/file-jaoe38c1maqrtxz6.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_72e0cd567d5a.webp]]"
   ],
   [
     "Identify the correct orders against the property mentioned\nA. $\\mathrm{H}_{2}\\mathrm{O}>\\mathrm{NH}_{3}>\\mathrm{CHCl}_{3}$-dipole moment\nB. $\\mathrm{XeF}_{4}>\\mathrm{XeO}_{3}>\\mathrm{XeF}_{2}$ - number of lone pairs on central atom\nC. $\\mathrm{O}-\\mathrm{H}>\\mathrm{C}-\\mathrm{H}>\\mathrm{N}-\\mathrm{O}-$ bond length\nD. $\\mathrm{N}_{2}>\\mathrm{O}_{2}>\\mathrm{H}_{2}-$ bond enthalpy\nChoose the correct answer from the options given below:",
@@ -108,7 +108,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2024 (Re-Examination) · Dipole Moment",
-    "Dipole moment of a molecule depends both on shape and bond dipole.\n\n[[TABLE]]\n[[TH]]Molecule || Shape || $\\mu$(Debye)\n$\\mathrm{CCl}_{4}$ || [[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1lxzrwpv9/be910103-89f0-484c-ae71-d5807d14ec78/548db250-35e5-11ef-8763-517a7b01df3c/file-jaoe38c1lxzrwpva.png]] || 0\n$\\mathrm{HI}$ || $\\mathrm{H}-\\mathrm{I}$ || 0.38\n$\\mathrm{CO}_{2}$ || $\\mathrm{O}=\\mathrm{C}=\\mathrm{O}$ || 0\n$\\mathrm{BF}_{3}$ || [[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1lxzryj3m/660ed813-695b-460d-9c11-058925ae4b2b/86f1a120-35e5-11ef-8763-517a7b01df3c/file-jaoe38c1lxzryj3n.png]] || 0\n[[/TABLE]]"
+    "Dipole moment of a molecule depends both on shape and bond dipole.\n\n[[TABLE]]\n[[TH]]Molecule || Shape || $\\mu$(Debye)\n$\\mathrm{CCl}_{4}$ || [[IMG:/assets/pyq-diagrams/chem-legacy/c_df21a72e24a7.webp]] || 0\n$\\mathrm{HI}$ || $\\mathrm{H}-\\mathrm{I}$ || 0.38\n$\\mathrm{CO}_{2}$ || $\\mathrm{O}=\\mathrm{C}=\\mathrm{O}$ || 0\n$\\mathrm{BF}_{3}$ || [[IMG:/assets/pyq-diagrams/chem-legacy/c_729bbbbf94e8.webp]] || 0\n[[/TABLE]]"
   ],
   [
     "Arrange the following compounds in increasing order of their solubilities in chloroform:\n$\\mathrm{NaCl},\\mathrm{CH}_{3}\\mathrm{OH}$, cyclohexane, $\\mathrm{CH}_{3}\\mathrm{CN}$",
@@ -132,7 +132,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2024 (Re-Examination) · Hybridization And Vsepr Theory",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly02pc0a/7ed4fd1a-f31f-4c0c-8747-a12e6fb81f20/8b9a76a0-360f-11ef-89cd-638d7b23690e/file-jaoe38c1ly02pc0b.png]]\n\nIt is $sp^{3}d$ hybridised with axial to equatorial angle of $90^{\\circ }$ and equatorial bond angles of $120^{\\circ }$. It has five $\\mathrm{P}-\\mathrm{Cl}$ sigma bonds.\nAxial bonds are longer than equatorial bonds."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_17e8ca8c4d90.webp]]\n\nIt is $sp^{3}d$ hybridised with axial to equatorial angle of $90^{\\circ }$ and equatorial bond angles of $120^{\\circ }$. It has five $\\mathrm{P}-\\mathrm{Cl}$ sigma bonds.\nAxial bonds are longer than equatorial bonds."
   ],
   [
     "Match List-I with List-II:\n\n[[TABLE]]\n[[TH]] || List - I Molecule || || List - II Bond enthalpy (kJ mol${}^{-1}$)\n(A) || HCl || (I) || 435.8\n(B) || N${}_{2}$ || (II) || 498\n(C) || H${}_{2}$ || (III) || 946.0\n(D) || O${}_{2}$ || (IV) || 431.0\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
@@ -156,7 +156,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2024 · Covalent And Co Ordinate Bond",
-    "[[TABLE]]\n[[TH]](A) || Ethane [[IMG:https://app-content.cdn.examgoal.net/image/1lvvswpub/11af82fc-35f4-4e5c-89a7-fe55a09d5d5e/ac4e9230-0c1d-11ef-b886-4b5ff2bc7df7/file-1lvvswpuc.png]] || one ($\\mathrm{C}-\\mathrm{C})$ $\\sigma$ bond\n(B) || Ethene [[IMG:https://app-content.cdn.examgoal.net/image/1lvvsxf15/a6a15388-9bce-4680-b3a7-38b212994b2d/bfc3f490-0c1d-11ef-8a9a-93d0d54303df/file-1lvvsxf16.png]] || $\\text{ one }(C-C)\\sigma \\text{ and one }(C-C)\\pi \\text{ bond }$\n(C) || C${}_{2}$ || two $(\\mathrm{C}-\\mathrm{C})\\pi$ bonds\n(D) || Ethyne $\\mathrm{H}-\\mathrm{C}\\equiv \\mathrm{C}-\\mathrm{H}$ || $\\text{ two }(C-C)\\pi \\text{ bonds and one }(C-C)\\sigma \\text{ bond }$\n[[/TABLE]]"
+    "[[TABLE]]\n[[TH]](A) || Ethane [[IMG:/assets/pyq-diagrams/chem-legacy/c_e5e94a0eb5e4.webp]] || one ($\\mathrm{C}-\\mathrm{C})$ $\\sigma$ bond\n(B) || Ethene [[IMG:/assets/pyq-diagrams/chem-legacy/c_b60c479f2a50.webp]] || $\\text{ one }(C-C)\\sigma \\text{ and one }(C-C)\\pi \\text{ bond }$\n(C) || C${}_{2}$ || two $(\\mathrm{C}-\\mathrm{C})\\pi$ bonds\n(D) || Ethyne $\\mathrm{H}-\\mathrm{C}\\equiv \\mathrm{C}-\\mathrm{H}$ || $\\text{ two }(C-C)\\pi \\text{ bonds and one }(C-C)\\sigma \\text{ bond }$\n[[/TABLE]]"
   ],
   [
     "Given below are two statements:\nStatement I: The boiling point of hydrides of Group 16 elements follow the order\n$\\mathrm{H}_{2}\\mathrm{O}>\\mathrm{H}_{2}\\mathrm{Te}>\\mathrm{H}_{2}\\mathrm{Se}>\\mathrm{H}_{2}\\mathrm{S}\\text{. }$\nStatement II: On the basis of molecular mass, $\\mathrm{H}_{2}\\mathrm{O}$ is expected to have lower boiling point than the other members of the group but due to the presence of extensive $\\mathrm{H}$-bonding in $\\mathrm{H}_{2}\\mathrm{O}$, it has higher boiling point.\nIn the light of the above statements, choose the correct answer from the options given below:",
@@ -171,16 +171,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The given question involves understanding the boiling points of Group 16 hydrides and the effect of molecular mass and hydrogen bonding on these boiling points.\nStatement I claims that the boiling points of Group 16 hydrides follow this order:\n\n$\\mathrm{H}_{2}\\mathrm{O}>\\mathrm{H}_{2}\\mathrm{Te}>\\mathrm{H}_{2}\\mathrm{Se}>\\mathrm{H}_{2}\\mathrm{S}.$\nThis statement is indeed true. Water ($\\mathrm{H}_{2}\\mathrm{O}$) has a much higher boiling point compared to the other hydrides in Group 16. This anomaly primarily arises due to the extensive hydrogen bonding present in water, which greatly increases its boiling point. In the absence of such strong hydrogen bonding, heavier molecules like $\\mathrm{H}_{2}\\mathrm{Te}$, $\\mathrm{H}_{2}\\mathrm{Se}$, and $\\mathrm{H}_{2}\\mathrm{S}$ would typically have higher boiling points due to increased van der Waals forces (attributable to larger molecular mass and size). But in this case, $\\mathrm{H}_{2}\\mathrm{O}$ surpasses them because hydrogen bonds are much stronger than van der Waals forces.\nStatement II states that based on molecular mass alone, $\\mathrm{H}_{2}\\mathrm{O}$ should have a lower boiling point than the other Group 16 hydrides but has a higher boiling point due to extensive hydrogen bonding. This statement is also true. Water, having a lower molecular mass, would typically have a lower boiling point if we consider only molecular mass. However, the strong hydrogen bonds between water molecules contribute to a much higher boiling point. Hydrogen bonding significantly impacts physical properties like boiling point because it requires more energy to break these bonds during the phase change from liquid to gas.\nIn summary, based on the analysis of the two statements:\nOption A: Both Statement I and Statement II are true is the correct answer. Each statement is correct, and both relate accurately to the anomalous behavior of water among the hydrides of Group 16 elements."
   ],
   [
-    "Intramolecular hydrogen bonding is present in",
+    "Intramolecular hydrogen bonding is present in\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q104_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q104_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q104_3.webp]]",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvvtql40/416b05db-755e-4102-83ee-b183903c1224/eaed4600-0c20-11ef-8a9a-93d0d54303df/file-1lvvtql41.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvvtqwwy/9ad2aa42-846c-4994-b11c-7a95b244fdf4/f40b9020-0c20-11ef-8a9a-93d0d54303df/file-1lvvtqwwz.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvvtrwo2/1be18860-56d8-4c46-b8d4-63152d8b1572/0faa0730-0c21-11ef-8a9a-93d0d54303df/file-1lvvtrwo3.png]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_862a0123d385.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_7560467db408.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4318c06ba602.webp]]",
       "HF"
     ],
     1,
     "NEET 2024 · Hydrogen Bonding",
-    "In o-nitrophenol intramolecular H-bonding is present.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lvvtshq8/fe1b9c00-36c7-4358-adf6-512bab03f4cf/1fee9c00-0c21-11ef-8a9a-93d0d54303df/file-1lvvtshq9.png]]"
+    "In o-nitrophenol intramolecular H-bonding is present.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_8d6bf169cff1.webp]]"
   ],
   [
     "Match List I with List II.\n\n[[TABLE]]\n[[TH]] || List I (Compound) || || List II (Shape/geometry)\nA. || NH${}_{3}$ || I. || Trigonal Pyramidal\nB. || BrF${}_{5}$ || II. || Square Planar\nC. || XeF${}_{4}$ || III. || Octahedral\nD. || SF${}_{6}$ || IV. || Square Pyramidal\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
@@ -204,7 +204,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2024 · Resonance",
-    "(1) In ozone; there are two resonating structures.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lvxbwup1/7b5c45ba-62e1-4f7b-ac22-462fba39dc65/c628c950-0cf4-11ef-8404-b1bcafd2a6d1/file-1lvxbwup2.png]]"
+    "(1) In ozone; there are two resonating structures.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d729de44ee52.webp]]"
   ],
   [
     "The correct order of dipole moments for molecules $\\mathrm{NH}_{3},\\mathrm{H}_{2}\\ \\mathrm{S},\\mathrm{CH}_{4}$ and $\\mathrm{HF}$, is:",
@@ -264,7 +264,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2023 · Hybridization And Vsepr Theory",
-    "Total number of species = 3\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lho6qo63/819fbff9-6d8c-41dc-b9bb-fd3c54e58e77/777818d0-f2c2-11ed-809d-67228f56bb79/file-1lho6qo65.png]]"
+    "Total number of species = 3\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b5f1d549c9a5.webp]]"
   ],
   [
     "The correct order of energies of molecular orbitals of $\\mathrm{N}_{2}$ molecule, is",
@@ -276,7 +276,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2023 · Molecular Orbital Theory",
-    "Molecular orbital (energy) diagram / sequence of N${}_{2}$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lho6t382/2cb15233-829e-4579-9d32-bda4e21fad50/bab73720-f2c2-11ed-809d-67228f56bb79/file-1lho6t383.png]]"
+    "Molecular orbital (energy) diagram / sequence of N${}_{2}$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_f5c500813985.webp]]"
   ],
   [
     "Intermolecular forces are forces of attraction and repulsion between interacting particles that will include:\nA. dipole - dipole forces.\nB. dipole - induced dipole forces\nC. hydrogen bonding\nD. covalent bonding\nE. dispersion forces\nChoose the most appropriate answer from the options given below :",
@@ -300,7 +300,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2022 Phase 2 · Hybridization And Vsepr Theory",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1ldl3n4hs/8c846080-1154-4fe2-be3c-7bc391a7667b/21fd9800-a1df-11ed-86df-09b64f1bed76/file-1ldl3n4ht.png]]\n\n(a) - (iii), (b) - (iv), (c) - (ii), (d) - (i)"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_6dd79001bd05.webp]]\n\n(a) - (iii), (b) - (iv), (c) - (ii), (d) - (i)"
   ],
   [
     "The correct order of bond angles in the following compounds/species is :",
@@ -324,7 +324,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2022 Phase 1 · Hybridization And Vsepr Theory",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1l67kru40/d03fc530-b1c3-46b3-87f2-22b31e345555/a377a300-0fd9-11ed-9c4d-73052477100a/file-1l67kru41.png]]\n\nXeF[[SUB:2]] having maximum lone pairs, so, it has maximum 'lone pair-lone pair' electron repulsions."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5a528ac10c8b.webp]]\n\nXeF[[SUB:2]] having maximum lone pairs, so, it has maximum 'lone pair-lone pair' electron repulsions."
   ],
   [
     "Which amongst the following is incorrect statement?",
@@ -336,7 +336,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2022 Phase 1 · Molecular Orbital Theory",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1l67lso0u/b337124a-02b5-4206-b42d-2d5bc30efafa/a3b3ebe0-0fdd-11ed-9c4d-73052477100a/file-1l67lso0v.png]]\n\nDue to one unpaired electron in $\\pi$ * 2p molecular orbital, O${}_{2}^{+}$ is a paramagnetic ion."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_48f1bb8b606d.webp]]\n\nDue to one unpaired electron in $\\pi$ * 2p molecular orbital, O${}_{2}^{+}$ is a paramagnetic ion."
   ],
   [
     "BF[[SUB:3]] is planar and electron deficient compound. Hybridization and number of electrons around the central atom, respectively are :",
@@ -348,7 +348,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2021 · Hybridization And Vsepr Theory",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1kwmj53k8/f36d5f1e-505e-43cc-a380-911b17a0e88b/d9fafc80-5218-11ec-89a2-db10779d67b0/file-1kwmj53k9.png]]\n\n$\\cdot$ Number of electrons around boron atom is 6.\n\n$\\cdot$ Hybridization of B is sp[[SUP:2]].\n\n$\\cdot$ Shape is trigonal planar."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d2f6edd53f37.webp]]\n\n$\\cdot$ Number of electrons around boron atom is 6.\n\n$\\cdot$ Hybridization of B is sp[[SUP:2]].\n\n$\\cdot$ Shape is trigonal planar."
   ],
   [
     "Match List - I with List - II :\n\n[[TABLE]]\n[[TH]] || List - I || || List - II\n(a) || $PCl_{5}$ || (i) || Square pyramidal\n(b) || $SF_{6}$ || (ii) || Trigonal planar\n(c) || $BrF_{5}$ || (iii) || Octahedral\n(d) || $BF_{3}$ || (iv) || Trigonal bipyramidal\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
@@ -360,7 +360,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2021 · Hybridization And Vsepr Theory",
-    "(a)\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwmixpk9/5168f7b0-deeb-4ea2-aa66-5c5f5af7a85a/0c809990-5218-11ec-ad63-a15ed6db68a5/file-1kwmixpka.png]]\n\nHybridisation of P → sp[[SUP:3]]d\n\nStructure of PCl[[SUB:5]] → Trigonal bipyramidal\n\n(b)\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwmj0n8p/68f116bb-fc75-4112-8b9a-32590b16fe70/5e230990-5218-11ec-89a2-db10779d67b0/file-1kwmj0n8q.png]]\n\nHybridisation of S → sp[[SUP:3]]d[[SUP:2]]\n\nStructure of SF[[SUB:6]] → Octahedral\n\n(c)\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwmj30q3/3716d00c-6e9d-47b7-8bca-d621037e7c32/a02ba3b0-5218-11ec-89a2-db10779d67b0/file-1kwmj30q4.png]]\n\nHybridisation of Br → sp[[SUP:3]]d[[SUP:2]]\n\nStructure of BrF[[SUB:5]] → Square pyramidal\n\n(d)\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwmj53k8/f36d5f1e-505e-43cc-a380-911b17a0e88b/d9fafc80-5218-11ec-89a2-db10779d67b0/file-1kwmj53k9.png]]\n\nHybridisation of B → sp[[SUP:2]]\n\nStructure of BF[[SUB:3]] → Trigonal planar"
+    "(a)\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ecba1c0b44ed.webp]]\n\nHybridisation of P → sp[[SUP:3]]d\n\nStructure of PCl[[SUB:5]] → Trigonal bipyramidal\n\n(b)\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_8c9960c9ceff.webp]]\n\nHybridisation of S → sp[[SUP:3]]d[[SUP:2]]\n\nStructure of SF[[SUB:6]] → Octahedral\n\n(c)\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_71c9845c2100.webp]]\n\nHybridisation of Br → sp[[SUP:3]]d[[SUP:2]]\n\nStructure of BrF[[SUB:5]] → Square pyramidal\n\n(d)\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d2f6edd53f37.webp]]\n\nHybridisation of B → sp[[SUP:2]]\n\nStructure of BF[[SUB:3]] → Trigonal planar"
   ],
   [
     "The correct sequence of bond enthalpy of 'C-X' bond is :",
@@ -384,10 +384,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2021 · Dipole Moment",
-    "SbCl[[SUB:5]] :\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwkpxotw/671c7f3b-ff64-4468-a80a-3179640fb5cb/da8abb40-5119-11ec-aebf-1d1a9ec2f164/file-1kwkpxotx.jpeg]]\n\nNet vector summation of bond moments will be zero so SbCl[[SUB:5]] is a non-polar molecule.\n\n$\\cdot$ NO[[SUB:2]] :\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvy9j6cs/62601eef-33b7-4172-b98d-51611836553d/09deb2c0-d630-11f1-a59d-f97ee908d368/file-6y3zli1mvy9j6ct.png]]\n\n$\\cdot$ POCl[[SUB:3]] :\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwkpgi05/426087f6-2ac9-49b2-a672-08988122dfe1/fc836550-5117-11ec-8b37-65948d6947dd/file-1kwkpgi06.jpeg]]\n\n$\\cdot$ CH[[SUB:2]]O :\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwkpjkbk/52469031-390b-4d86-b538-702a6c596731/51bae2f0-5118-11ec-aebf-1d1a9ec2f164/file-1kwkpjkbl.jpeg]]"
+    "SbCl[[SUB:5]] :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_90fb766bed9e.webp]]\n\nNet vector summation of bond moments will be zero so SbCl[[SUB:5]] is a non-polar molecule.\n\n$\\cdot$ NO[[SUB:2]] :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_3400d8fc09ff.webp]]\n\n$\\cdot$ POCl[[SUB:3]] :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_3944fd68bace.webp]]\n\n$\\cdot$ CH[[SUB:2]]O :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_111de2cf967d.webp]]"
   ],
   [
-    "The potential energy (y) curve for $\\mathrm{H}_{2}$ formation as a function of internuclear distance (x) of the H atoms is shown below.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvil7rmp/50b37f3d-a976-49e9-920e-5fac4445ee53/2fc11110-cd91-11f1-9134-b3e96126f840/file-6y3zli1mvil7rmq.png]]\n\nThe bond energy of $\\mathrm{H}_{2}$ is",
+    "The potential energy (y) curve for $\\mathrm{H}_{2}$ formation as a function of internuclear distance (x) of the H atoms is shown below.\n\nThe bond energy of $\\mathrm{H}_{2}$ is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q089_1.webp]]",
     [
       "$(c-a)$",
       "$(b-a)$",
@@ -423,7 +423,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\mathrm{NH}_{3}$: 3 bond pairs + 1 lone pair (sp³) – trigonal pyramidal, correct.\n$\\mathrm{PCl}_{5}$: 5 bond pairs, no lone pair on P (sp³d) – trigonal bipyramidal, not trigonal planar, so this pair is wrong.\n$\\mathrm{SF}_{6}$: 6 bond pairs (sp³d²) – octahedral, correct.\n$\\mathrm{BeCl}_{2}$: 2 bond pairs (sp), $\\mathrm{Cl}-\\mathrm{Be}-\\mathrm{Cl}$ – linear, correct."
   ],
   [
-    "How many (i) $\\mathrm{sp}^{2}$ hybridised carbon atoms and (ii) $\\pi$ bonds are present in the following compound?\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvilaqdj/25411730-a549-444b-958c-cfe80504821b/82366170-cd91-11f1-8742-bb11dc653829/file-6y3zli1mvilaqdk.png]]",
+    "How many (i) $\\mathrm{sp}^{2}$ hybridised carbon atoms and (ii) $\\pi$ bonds are present in the following compound?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q113_1.webp]]",
     [
       "8, 5",
       "7, 5",
@@ -444,7 +444,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2020 Phase 1 · Dipole Moment",
-    "Due to their symmetrical structure, BF[[SUB:3]], BeF[[SUB:2]], CO[[SUB:2]] and 1, 4-dichloro benzene molecules have a zero dipole moment.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1kiwriwep/bcfd5667-6908-4c96-81f0-3e71361bbd70/72015010-428e-11eb-a33e-6b3c646419c1/file-1kiwriweq-500w.jpeg]]"
+    "Due to their symmetrical structure, BF[[SUB:3]], BeF[[SUB:2]], CO[[SUB:2]] and 1, 4-dichloro benzene molecules have a zero dipole moment.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_e1bd6d3e906a.webp]]"
   ],
   [
     "Identify a molecule which does not exist.",
@@ -497,14 +497,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The correct structure of tribromooctaoxide is :",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9efijaz/54088a2f-21ad-4a72-aee3-c66319b5a1b7/6c3bd0b0-864b-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9efijb0-312w.png]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9efjb62/3512c55c-8c13-4a8c-b922-a8e87735e5a2/81c1eaa0-864b-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9efjb63-326w.png]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9efjyac/3cb3366c-2cf7-40c0-b414-abdfd53e93df/939dc140-864b-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9efjyad-316w.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvy9oihc/8191b1e0-6a1b-4a3c-81a8-e836741ef848/9e487900-d630-11f1-a59d-f97ee908d368/file-6y3zli1mvy9oihd.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q081_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q081_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q081_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q081_4.webp]]"
     ],
     4,
     "NEET 2019 · Lewis Theory",
-    "Br[[SUB:3]]O[[SUB:8]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkkaak1e2w/325a0166-166b-4c40-ad11-525ad80819b1/31de9080-97f6-11ea-aedc-f1c8d8e0194b/file-1qpqahkkaak1e2x-375w.jpg]]"
+    "Br[[SUB:3]]O[[SUB:8]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_cac7960cd981.webp]]"
   ],
   [
     "Which of the following diatomic molecular species has only $\\pi$ bonds according to Molecular Orbital Theory?",
@@ -540,7 +540,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2018 · Hybridization And Vsepr Theory",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9zmie1k/bb864510-ec00-4dec-9837-793593a88a55/3db60180-91f3-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9zmie1l-253w.png]]\n\nHence, Cl has 2 lone pairs of electrons."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8d13ad9b5de2.webp]]\n\nHence, Cl has 2 lone pairs of electrons."
   ],
   [
     "The species, having bond angles of 120[[SUP:o]] is",
@@ -600,10 +600,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2016 Phase 2 · Hybridization And Vsepr Theory",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka6r6ykb/dd04e548-c7e6-4149-8098-161045637362/0a0b74b0-95df-11ea-aedc-f1c8d8e0194b/file-1qpqahkka6r6ykc-222w.png]]\n\nXe has 4 bond pairs and 2 lone pairs, so it is sp[[SUP:3]]d[[SUP:2]] hybridised. The six electron pairs point to the corners of an octahedron, but the two lone pairs sit opposite each other, so the atoms form a square planar molecule. Hence XeF[[SUB:4]] is square planar, sp[[SUP:3]]d[[SUP:2]]."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_765981835b96.webp]]\n\nXe has 4 bond pairs and 2 lone pairs, so it is sp[[SUP:3]]d[[SUP:2]] hybridised. The six electron pairs point to the corners of an octahedron, but the two lone pairs sit opposite each other, so the atoms form a square planar molecule. Hence XeF[[SUB:4]] is square planar, sp[[SUP:3]]d[[SUP:2]]."
   ],
   [
-    "Among the following, which one is a wrong statement ?",
+    "Among the following, which one is a wrong statement ?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q078_1.webp]]",
     [
       "PH[[SUB:5]] and BiCl[[SUB:5]] do not exist.",
       "p$\\pi$-d$\\pi$ bonds are present in SO[[SUB:2]].",
@@ -612,7 +612,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2016 Phase 2 · Hybridization And Vsepr Theory",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka6r976p/31b1aa52-cbee-4608-a55b-19f5ca5ba8c7/4852c110-95df-11ea-aedc-f1c8d8e0194b/file-1qpqahkka6r976q-320w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_89a366a85c44.webp]]"
   ],
   [
     "Consider the molecules CH[[SUB:4]], NH[[SUB:3]] and H[[SUB:2]]O.\n\nWhich of the given statements is false?",
@@ -624,7 +624,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2016 Phase 1 · Hybridization And Vsepr Theory",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka6ra5p1/952eb9ec-6d02-4e7c-a618-e6c277032870/62fb1850-95df-11ea-aedc-f1c8d8e0194b/file-1qpqahkka6ra5p2-320w.png]]\n\nIn CH[[SUB:4]], there is no lone pair of electrons so it is\nperfectly tetrahedral in shape and has H-C-H bond\nangle of 109°28′ but in NH[[SUB:3]] there is one lone pair\nwhich due to more repulsion with bond pairs of\nelectrons pushes them more closer thus bond angle\ndecreases to 107°. In H[[SUB:2]]O, there are two lone pair\nof electrons which suppress the bond angle more\nto 104.5°."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_edac01746368.webp]]\n\nIn CH[[SUB:4]], there is no lone pair of electrons so it is\nperfectly tetrahedral in shape and has H-C-H bond\nangle of 109°28′ but in NH[[SUB:3]] there is one lone pair\nwhich due to more repulsion with bond pairs of\nelectrons pushes them more closer thus bond angle\ndecreases to 107°. In H[[SUB:2]]O, there are two lone pair\nof electrons which suppress the bond angle more\nto 104.5°."
   ],
   [
     "Predict the correct order among the following :",
@@ -648,7 +648,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2015 · Hybridization And Vsepr Theory",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka6rb879/735f1982-7676-43a6-acf9-e443f1f9bca6/80b9d750-95df-11ea-aedc-f1c8d8e0194b/file-1qpqahkka6rb87a-320w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_55fc9ba09d14.webp]]"
   ],
   [
     "Decreasing order of stability of O[[SUB:2]], O[[SUB:2]][[SUP:$-$]], O[[SUB:2]][[SUP:+]] and O[[SUB:2]][[SUP:2$-$]] is",
@@ -720,7 +720,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2015 Cancelled Paper · Back Bonding",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3etwj2f/494aceea-37b7-45ae-ab83-fac1ef48d9b5/64e9a970-0fba-11ea-a7bc-b7b08ce8d541/file-7kejek3etwj2g-245w.jpg]]\n\nNumber of $\\sigma$ bonds = 4\n\nNumber of $\\pi$ bonds = 4"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a955e32a994c.webp]]\n\nNumber of $\\sigma$ bonds = 4\n\nNumber of $\\pi$ bonds = 4"
   ],
   [
     "Which of the following molecules has the maximum dipole moment ?",
@@ -732,7 +732,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2014 · Dipole Moment",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka6rcprw/3afd1321-b237-45f9-8e71-9694152e1943/aa1c2bc0-95df-11ea-aedc-f1c8d8e0194b/file-1qpqahkka6rcprx-320w.png]]\n\nEven though for CO[[SUB:2]] and CH[[SUB:4]] the C - O and\nC - H bonds are polar but due to their symmetrical\nstructure they have zero dipole moment.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka6rdx65/8375842c-726a-4245-b990-413d62ae396b/cba1ddd0-95df-11ea-aedc-f1c8d8e0194b/file-1qpqahkka6rdx66-320w.png]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka6rfblw/7c5d8723-ec20-4432-a3be-d961a1b02e1c/f2981440-95df-11ea-aedc-f1c8d8e0194b/file-1qpqahkka6rfblx-320w.png]]\n\nIn NH[[SUB:3]], H is less electronegative than N and hence the dipole moment of each N-H bond\nis towards N which is in the similar direction of lone pair but for NF[[SUB:3]]\nthe dipole moment of N-F bond is in opposite\ndirection of lone pair which reduce the value of\nnet dipole moment."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d9ce90d1d249.webp]]\n\nEven though for CO[[SUB:2]] and CH[[SUB:4]] the C - O and\nC - H bonds are polar but due to their symmetrical\nstructure they have zero dipole moment.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_6c9b2d09bf63.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_666b62d8d1d9.webp]]\n\nIn NH[[SUB:3]], H is less electronegative than N and hence the dipole moment of each N-H bond\nis towards N which is in the similar direction of lone pair but for NF[[SUB:3]]\nthe dipole moment of N-F bond is in opposite\ndirection of lone pair which reduce the value of\nnet dipole moment."
   ],
   [
     "Which one of the following species has plane triangular shape ?",
@@ -768,7 +768,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2013 (Karnataka) · Hybridization And Vsepr Theory",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8lvd5mw/9a783341-ea1f-474c-b3ae-113603f8ed26/addcc480-7696-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8lvd5mx-301w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a9a2aa762608.webp]]"
   ],
   [
     "In which of the following pair both the species have sp[[SUP:3]] hybridization ?",
@@ -816,7 +816,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2013 · Hybridization And Vsepr Theory",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek2ogr2do/4207281a-7381-47df-b86d-9e5d9b959f4a/9569a0c0-013a-11ea-a7bc-b7b08ce8d541/file-7kejek2ogr2dp-500w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_81ffd8de99c0.webp]]"
   ],
   [
     "Which of the following is a polar molecule?",
@@ -828,7 +828,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2013 · Dipole Moment",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek2po4wd1/d88031cb-fa7b-42ac-bdd3-4d234bb564d0/3ea54050-01e4-11ea-a7bc-b7b08ce8d541/file-7kejek2po4wd2-860w.jpg]]\n\nThe given molecules SiF[[SUB:4]], XeF[[SUB:4]], and BF[[SUB:3]] are symmetric molecules that is why due to cancellation of bond dipoles they are non-polar even though they contain polar\nbonds.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvy9wi4q/70e6a9c1-79e4-4393-85c9-8082cdb79f83/7c7c52a0-d631-11f1-ac00-bf8977ce7098/file-6y3zli1mvy9wi4r.png]]\n\nBut in SF[[SUB:4]] there are four S—F bonds and one lone\npair due to which its structure is unsymmetrical.\nHence, it is a polar molecule."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_030f8ea4f46c.webp]]\n\nThe given molecules SiF[[SUB:4]], XeF[[SUB:4]], and BF[[SUB:3]] are symmetric molecules that is why due to cancellation of bond dipoles they are non-polar even though they contain polar\nbonds.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_3e618d2987d9.webp]]\n\nBut in SF[[SUB:4]] there are four S—F bonds and one lone\npair due to which its structure is unsymmetrical.\nHence, it is a polar molecule."
   ],
   [
     "Which of the following is paramagnetic?",
@@ -924,7 +924,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2012 Prelims · Hybridization And Vsepr Theory",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8lvsbrg/dba9a96b-7a3c-435b-820b-718e2352361c/53bb6cc0-7698-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8lvsbrh-320w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8ca5c7432fb8.webp]]"
   ],
   [
     "The pair of species with the same bond order is",
@@ -941,14 +941,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following structures is the most preferred and hence of lowest energy for SO[[SUB:3]]?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka6rjoce/f90a2104-d4f4-427e-bdf6-39e2c243ea4c/6bab41e0-95e0-11ea-aedc-f1c8d8e0194b/file-1qpqahkka6rjocf-310w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka6rr5x9/724929b0-6e07-4f79-a84d-32ace66500f2/3be9cde0-95e1-11ea-aedc-f1c8d8e0194b/file-1qpqahkka6rr5xa-321w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka6rwejh/f8687622-a330-4378-b3ce-766e5ed51de4/cd9d74d0-95e1-11ea-aedc-f1c8d8e0194b/file-1qpqahkka6rweji-321w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka6ry2ty/836ca1b9-ad50-41b6-87bc-561574f58958/fc303760-95e1-11ea-aedc-f1c8d8e0194b/file-1qpqahkka6ry2tz-321w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q057_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q057_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q057_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q057_4.webp]]"
     ],
     4,
     "AIPMT 2011 Mains · Hybridization And Vsepr Theory",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka6s1jzj/38e0e5ef-d981-44c5-93f5-9a97cfe2d6e9/5cde1ff0-95e2-11ea-aedc-f1c8d8e0194b/file-1qpqahkka6s1jzk-172w.png]]\n\nhas maximum number of covalent bonds."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8d5b689cbb8d.webp]]\n\nhas maximum number of covalent bonds."
   ],
   [
     "The pairs of species of oxygen and their\nmagnetic behaviours are noted below. Which of\nthe following presents the correct description?",
@@ -1128,7 +1128,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2008 · Dipole Moment",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8mo269y/b2f93781-2400-401c-8299-e90e3cc2dbe2/e533ae60-7706-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8mo269z-320w.png]]\n\nWe know that higher the number of lone pair of electron on central atom, greater is the lp – lp repulsion between Nitrogen and oxygen atoms. Thus smaller is bond angle.\n\nThe correct order of bond angle is\n\nNO${}_{2}^{-}$ < NO[[SUB:2]] < NO${}_{2}^{+}$"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d7609f8a9978.webp]]\n\nWe know that higher the number of lone pair of electron on central atom, greater is the lp – lp repulsion between Nitrogen and oxygen atoms. Thus smaller is bond angle.\n\nThe correct order of bond angle is\n\nNO${}_{2}^{-}$ < NO[[SUB:2]] < NO${}_{2}^{+}$"
   ],
   [
     "In which of the following pairs, the two species are isostructural?",
@@ -1140,7 +1140,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2007 · Molecular Orbital Theory",
-    "Hybridisation of Br in BrO[[SUB:3]][[SUP:–]] :\n\n= $\\frac{1}{2}(7+0-0+1)$ = 4\n\nFour hybrid orbital means sp[[SUP:3]] hybridisation.\n\nHybridisation of Xe in XeO[[SUB:3]] :\n\n= $\\frac{1}{2}(8+0-0+0)$ = 4\n\nFour hybrid orbital means sp[[SUP:3]] hybridisation.\n\nThus, both BrO[[SUB:3]][[SUP:–]] and XeO[[SUB:3]] are sp[[SUP:3]] hybridised with three bond pairs of electrons and one lone pair of electrons and results in trigonal pyramidal shape.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8mohcu1/97fea339-512c-497e-ab6f-f040e385dde8/8b67a290-7708-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8mohcu2-320w.png]]"
+    "Hybridisation of Br in BrO[[SUB:3]][[SUP:–]] :\n\n= $\\frac{1}{2}(7+0-0+1)$ = 4\n\nFour hybrid orbital means sp[[SUP:3]] hybridisation.\n\nHybridisation of Xe in XeO[[SUB:3]] :\n\n= $\\frac{1}{2}(8+0-0+0)$ = 4\n\nFour hybrid orbital means sp[[SUP:3]] hybridisation.\n\nThus, both BrO[[SUB:3]][[SUP:–]] and XeO[[SUB:3]] are sp[[SUP:3]] hybridised with three bond pairs of electrons and one lone pair of electrons and results in trigonal pyramidal shape.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_c98414fc4f5b.webp]]"
   ],
   [
     "The correct order of C $-$ O bond length among CO, CO${}_{3}^{2-}$, CO[[SUB:2]] is",
@@ -1152,7 +1152,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2007 · Dipole Moment",
-    "All these structures exhibit resonance and can be represented by the following resonating structures.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8mp58xg/c25c25fa-4a64-4de7-8825-1578d237c66a/23cec340-770b-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8mp58xh-320w.png]]\n\nMore single bond character in resonance hybrid, more is the bond length. Hence the increasing bond length is\n\nCO $<$ CO[[SUB:2]] $<$ CO${}_{3}^{2-}$"
+    "All these structures exhibit resonance and can be represented by the following resonating structures.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_a00422d14c6f.webp]]\n\nMore single bond character in resonance hybrid, more is the bond length. Hence the increasing bond length is\n\nCO $<$ CO[[SUB:2]] $<$ CO${}_{3}^{2-}$"
   ],
   [
     "Which of the following is not a correct statement?",
@@ -1188,7 +1188,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2006 · Hybridization And Vsepr Theory",
-    "Due to sp hybridisation of N[[SUP:+]], NO[[SUB:2]][[SUP:+]] ion has linear shape.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8mpemn0/db464716-b3bb-430b-afed-eac601fa175c/28ae35c0-770c-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8mpemn1-255w.png]]"
+    "Due to sp hybridisation of N[[SUP:+]], NO[[SUB:2]][[SUP:+]] ion has linear shape.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_237ad32343ea.webp]]"
   ],
   [
     "The electronegativity difference berween N and F is greater than that between N and H yet the dipole moment of NH[[SUB:3]] (1.5D) is larger than that of NF[[SUB:3]] (0.2 D). This is because",
@@ -1200,7 +1200,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2006 · Dipole Moment",
-    "The dipole moment of NF[[SUB:3]] is 0.24 D and of NH[[SUB:3]] is 1.48 D. In NF[[SUB:3]], the dipole moment vector are aligned in opposite direction to that of the dipole moment vector of lone pair on N–atom which partly cancel out. On the other hand, N–H bonds in NH[[SUB:3]] are in the same direction of dipole moment of the lone pair on N-atom which adds up the new resultant dipole moment.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk93av9aj/031a9423-7394-427c-92cb-3811757243aa/a13a99b0-802c-11ea-aedc-f1c8d8e0194b/file-1qpqahkk93av9ak-320w.png]]"
+    "The dipole moment of NF[[SUB:3]] is 0.24 D and of NH[[SUB:3]] is 1.48 D. In NF[[SUB:3]], the dipole moment vector are aligned in opposite direction to that of the dipole moment vector of lone pair on N–atom which partly cancel out. On the other hand, N–H bonds in NH[[SUB:3]] are in the same direction of dipole moment of the lone pair on N-atom which adds up the new resultant dipole moment.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_40f1ab282c70.webp]]"
   ],
   [
     "The number of unpaired electrons in a paramagnetic diatomic molecule of an element with atomic number 16 is",
@@ -1224,7 +1224,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2005 · Hybridization And Vsepr Theory",
-    "IF[[SUB:3]] has three bond pairs and two lone pairs, thus, it has sp[[SUP:3]]d hybridization.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8mpi0lg/24fc8e9e-1c26-418e-9a4f-cd3b9939c462/86e3a440-770c-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8mpi0lh-436w.png]]\n\nPCl[[SUB:3]] has three bond pairs and one lone pair thus, it has sp[[SUP:3]] hybridization.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8mpltqt/3a06146d-5e0c-4c5b-b73f-ea3d6108d7fa/f0d56050-770c-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8mpltqu-311w.png]]\n\nNH[[SUB:3]] has three bond pairs and one lone pair thus, it has sp[[SUP:3]] hybridisation.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8mpn3zd/7bfab25c-499d-4154-bf89-55ca0a945d7b/148d0d90-770d-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8mpn3ze-294w.png]]\n\nBF[[SUB:3]] has three bond pairs and no lone pair thus, it has sp[[SUP:2]] hybridisation.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8mpp9cc/f0eb96c5-47a5-4563-a1ff-d7c5e08d158e/504f5cc0-770d-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8mpp9cd-371w.png]]"
+    "IF[[SUB:3]] has three bond pairs and two lone pairs, thus, it has sp[[SUP:3]]d hybridization.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_c1b5d12528e3.webp]]\n\nPCl[[SUB:3]] has three bond pairs and one lone pair thus, it has sp[[SUP:3]] hybridization.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_8ab8db3abb1b.webp]]\n\nNH[[SUB:3]] has three bond pairs and one lone pair thus, it has sp[[SUP:3]] hybridisation.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_5b2fd6c1778c.webp]]\n\nBF[[SUB:3]] has three bond pairs and no lone pair thus, it has sp[[SUP:2]] hybridisation.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_c852d02a9468.webp]]"
   ],
   [
     "The correct order in which the O $-$ O bond length increases in the following is",
@@ -1272,7 +1272,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2005 · Dipole Moment",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk94bprux/8ce62690-99de-4314-8a40-e210ad6176ed/ba7ea390-80bc-11ea-aedc-f1c8d8e0194b/file-1qpqahkk94bpruy-443w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_146696fc6287.webp]]"
   ],
   [
     "Among the following, the pair in which the two species are not isostructural is",
@@ -1296,7 +1296,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2004 · Hybridization And Vsepr Theory",
-    "The MX[[SUB:6]] molecule with regular octahedral geometry is as follows :\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8mpub10/9ba0a897-33d3-4594-97c7-4b7c171912d5/dca85140-770d-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8mpub11-500w.png]]\n\nThus, there are three X—M—X bonds with bond angle 180[[SUP:o]]."
+    "The MX[[SUB:6]] molecule with regular octahedral geometry is as follows :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_1538b9fce99f.webp]]\n\nThus, there are three X—M—X bonds with bond angle 180[[SUP:o]]."
   ],
   [
     "H[[SUB:2]]O is dipolar, whereas BeF[[SUB:2]] is not. It is because",
@@ -1308,7 +1308,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2004 · Dipole Moment",
-    "In H[[SUB:2]]O the central atom oxygen has two lone pairs of electrons and two bond pairs of electrons. Thus, the shape of H[[SUB:2]]O is bent or V-shape. Thus, the two dipoles of H-O bonds have some resultant value as they are not exactly in the opposite direction to cancel out each other. While in BeF[[SUB:2]], there are two bond pairs on central atom Be, hence it is linear in shape. Thus, the two dipoles of bonds are exactly in opposite direction to each other and cancel each other to give net zero dipole moment.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8mq03ax/ac898d6a-d0b3-4ed5-ab81-dfe80b1c11e7/7d8b9a90-770e-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8mq03ay-320w.png]]"
+    "In H[[SUB:2]]O the central atom oxygen has two lone pairs of electrons and two bond pairs of electrons. Thus, the shape of H[[SUB:2]]O is bent or V-shape. Thus, the two dipoles of H-O bonds have some resultant value as they are not exactly in the opposite direction to cancel out each other. While in BeF[[SUB:2]], there are two bond pairs on central atom Be, hence it is linear in shape. Thus, the two dipoles of bonds are exactly in opposite direction to each other and cancel each other to give net zero dipole moment.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_e6bec8a85c93.webp]]"
   ],
   [
     "In BrF[[SUB:3]] molecule, the lone pairs occupy equatorial positions to minimize",
@@ -1344,7 +1344,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2002 · Covalent And Co Ordinate Bond",
-    "Electronic structure of S atom in excited state\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8mryp3p/4edf2205-beef-48e3-b28d-56791932b9ed/29065c50-7716-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8mryp3q-320w.png]]\n\nIn 'S' unhybride d- orbital is present, which will\ninvolved in bond formation with oxygen\natom.\n\nIn oxygen two unpaired p- orbital is present in\nthese one is involved in $\\sigma$ bond formation\nwhile other is used in $\\pi$ bond formation.\n\nSo, in SO[[SUB:3]][[SUP:2$-$]], p$\\pi$ $-$ d$\\pi$ bonding present."
+    "Electronic structure of S atom in excited state\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_597c49ee1a05.webp]]\n\nIn 'S' unhybride d- orbital is present, which will\ninvolved in bond formation with oxygen\natom.\n\nIn oxygen two unpaired p- orbital is present in\nthese one is involved in $\\sigma$ bond formation\nwhile other is used in $\\pi$ bond formation.\n\nSo, in SO[[SUB:3]][[SUP:2$-$]], p$\\pi$ $-$ d$\\pi$ bonding present."
   ],
   [
     "In NO[[SUB:3]][[SUP:$-$]] ion number of bond pair and lone pair of electrons on nitrogen atom are",
@@ -1464,7 +1464,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2000 · Hybridization And Vsepr Theory",
-    "XeF[[SUB:4]] is sp[[SUP:3]]d[[SUP:2]] hybridised and it is square planar :\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk94gz0om/8a75e71d-5fe4-470c-b2bd-9b00b7cd9fdd/493d5d60-80d1-11ea-aedc-f1c8d8e0194b/file-1qpqahkk94gz0on-343w.png]]"
+    "XeF[[SUB:4]] is sp[[SUP:3]]d[[SUP:2]] hybridised and it is square planar :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_414cee667fb8.webp]]"
   ],
   [
     "The number of anti-bonding electrons in $\\mathrm{O}_{2}^{2-}$ molecular ion on the basis of molecular orbital theory is (Atomic no. of O is 8)",
@@ -1877,10 +1877,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which one of the following formulae does not correctly represent the bonding capacities of the two atoms involved?",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvj8u1z7/ba4ed372-dad1-4b8c-b25f-74422198d72d/8d84cd30-cded-11f1-9978-33bb8718e1dc/file-6y3zli1mvj8u1z8.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvj8u5ul/27969c45-a36f-4575-894b-4c8c59c1b21c/90827cd0-cded-11f1-9978-33bb8718e1dc/file-6y3zli1mvj8u5um.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvj8u8sx/0b65df60-1e89-4299-a776-410b63e9768e/92ca9810-cded-11f1-9978-33bb8718e1dc/file-6y3zli1mvj8u8sy.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvj8ue0h/4a8ace8c-d39e-458f-a654-199e94fa5779/96d0de10-cded-11f1-b859-4358a04d71be/file-6y3zli1mvj8ue0i.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1990_q093_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1990_q093_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1990_q093_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1990_q093_4.webp]]"
     ],
     4,
     "AIPMT 1990 · Lewis Theory",

@@ -3,16 +3,16 @@ import { buildChapterPyqs, RawPyqTuple } from './pyqHelper';
 
 const RAW_PYQS: RawPyqTuple[] = [
   [
-    "$\\text{ In the following reaction sequence, }\\mathrm{X}\\text{ and }\\ \\mathrm{Z}\\text{ respectively are : }$\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg1glk/9b2acb72-1e3e-46f6-a6d2-0da5ab1612d7/4592dc80-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg1gll.png]]",
+    "$\\text{ In the following reaction sequence, }\\mathrm{X}\\text{ and }\\ \\mathrm{Z}\\text{ respectively are : }$\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ab773e3df1b2.webp]]",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg1hkv/5ce904c7-e2d7-49f7-ad18-62fb64ce824c/4654ccf0-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg1hkw.png]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_cb3fbb48da77.webp]]",
       "$\\mathrm{X}=\\mathrm{POCl}_{3}\\ ;\\mathrm{Z}=\\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ -\\mathrm{Br}$",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg1i9p/b020eda6-3636-4933-bc5c-dcfcf557dbb3/46dd36d0-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg1i9q.png]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_eff964b73b51.webp]]",
       "$\\mathrm{X}=\\mathrm{H}_{3}\\ \\mathrm{PO}_{3}\\ ;\\mathrm{Z}=\\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ -\\mathrm{Br}$"
     ],
     2,
     "NEET 2026 · Haloalkanes",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg17be/9756da44-ac7e-483e-bb4d-615f13e683d7/3e673aa0-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg17bf.png]]\n$\\text{ }So,\\mathrm{X}=\\mathrm{POCl}_{3}\\mathrm{Z}=\\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{Br}$"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4ccc68b87bf2.webp]]\n$\\text{ }So,\\mathrm{X}=\\mathrm{POCl}_{3}\\mathrm{Z}=\\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{Br}$"
   ],
   [
     "The major product $\\mathrm{C}$ in the below mentioned reaction is:\n$\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{Br}\\ \\overset{\\text{ alc. }\\mathrm{KOH}}{\\underset{\\Delta }{\\rightarrow \\leftarrow }}\\ \\mathrm{A}\\overset{\\mathrm{HBr}}{\\rightarrow \\leftarrow }\\ \\mathrm{B}\\overset{\\text{ aq. }\\mathrm{KOH}}{\\underset{\\Delta }{\\rightarrow \\leftarrow }}\\ \\mathrm{C}$",
@@ -24,10 +24,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2024 (Re-Examination) · Haloalkanes",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly09ss23/96a8f2a1-ae88-4925-ae8f-08443f87136d/4b554db0-362b-11ef-a05f-cb2126b8c389/file-jaoe38c1ly09ss24.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_9051441e75df.webp]]"
   ],
   [
-    "The following reaction method\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly0tzg5s/301f05b6-b892-43a4-9efd-1a72b0e4b123/3b63c900-367a-11ef-b45a-3185835e7cc6/file-jaoe38c1ly0tzg5t.png]]\n\nis not suitable for the preparation of the corresponding haloarene products, due to high reactivity of halogen, when X is :",
+    "The following reaction method\n\nis not suitable for the preparation of the corresponding haloarene products, due to high reactivity of halogen, when X is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q144_1.webp]]",
     [
       "F",
       "I",
@@ -41,14 +41,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The compound that will undergo S[[SUB:N]]1 reaction with the fastest rate is",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvw193mk/0b55544a-591f-4da1-b658-39cb78422f6d/4db296b0-0c3e-11ef-be51-dd10a63f5d14/file-1lvw193ml.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvw19g7i/297a92cb-a36b-4cdd-933a-fce1825313cd/576ad6e0-0c3e-11ef-be51-dd10a63f5d14/file-1lvw19g7j.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvw19v5x/cd62d8fc-6623-459d-9587-aa023ba456c7/62f87350-0c3e-11ef-be51-dd10a63f5d14/file-1lvw19v5y.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1lvw1ad7z/6e31f5da-def1-41b2-b996-d220f7589a93/70eb4ff0-0c3e-11ef-be51-dd10a63f5d14/file-1lvw1ad80.png]]"
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c18ae9101ea5.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_601e9776fb26.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_70723290bcec.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_0ebacc18079b.webp]]"
     ],
     4,
     "NEET 2024 · Haloalkanes",
-    "Reactivity towards $\\mathrm{S}_{\\mathrm{N}}1$ depends upon stability of carbocation.\nOrder of stability is\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lvw1b8jn/8998e1af-4451-4889-854c-6286b1e123a9/891dc530-0c3e-11ef-be51-dd10a63f5d14/file-1lvw1b8jo.png]]"
+    "Reactivity towards $\\mathrm{S}_{\\mathrm{N}}1$ depends upon stability of carbocation.\nOrder of stability is\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_09be04e6cc7e.webp]]"
   ],
   [
     "Which amongst the following reactions of alkyl halides produces isonitrile as a major product?\n(A) $\\mathrm{R}-\\mathrm{X}+\\mathrm{HCN}\\ \\rightarrow$\n(B) $\\mathrm{R}-\\mathrm{X}+\\mathrm{AgCN}\\ \\rightarrow$\n(C) $\\mathrm{R}-\\mathrm{X}+\\mathrm{KCN}\\ \\rightarrow$\n(D) $\\mathrm{R}-\\mathrm{X}+\\mathrm{NaCN}\\ \\overset{\\mathrm{H}_{2}\\mathrm{O}}{\\underset{\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{OH}}{\\longrightarrow }}$\nChoose the most appropriate answer from the options given below:",
@@ -63,7 +63,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$[\\mathrm{B}]\\mathrm{R}-\\mathrm{X}+\\mathrm{Ag}\\ -\\mathrm{C}\\equiv \\mathrm{N}\\rightarrow \\ \\mathrm{R}-\\mathrm{NC}$ Isonitrile"
   ],
   [
-    "The correct order for the rate of $\\alpha ,\\beta$-dehydrohalogenation for the following compounds is _________.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1litmw2xz/2570fc81-e3eb-4d4b-b5db-cdaa110aac14/c29e7f70-098d-11ee-a44e-8b2ccbee719a/file-6y3zli1litmw2y0.png]]",
+    "The correct order for the rate of $\\alpha ,\\beta$-dehydrohalogenation for the following compounds is _________.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q109_1.webp]]",
     [
       "(i) < (ii) < (iii)",
       "(ii) < (i) < (iii)",
@@ -72,22 +72,22 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2023 Manipur · Haloalkanes",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvy9jnhw/15ced924-692d-4a7e-a0a2-34d08daad084/171c9740-d630-11f1-a59d-f97ee908d368/file-6y3zli1mvy9jnhx.png]]\n\nRate of Dehydrohalogenation : II < III < I"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4ede171456a8.webp]]\n\nRate of Dehydrohalogenation : II < III < I"
   ],
   [
-    "Identify 'X' in the following reaction.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1litm3f7f/021710c4-0f85-4df2-b4ed-0329ab38d5bb/a5a058b0-098a-11ee-a943-d566c9aa4314/file-1litm3f7g.png]]",
+    "Identify 'X' in the following reaction.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q119_1.webp]]",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1litm3hp4/4e51decb-c33d-447a-accd-91fabb4b314d/a78d0d80-098a-11ee-a943-d566c9aa4314/file-1litm3hp5.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1litm3kbv/a5465657-5bf2-45e1-a5da-3a968240b7fd/a99587b0-098a-11ee-a943-d566c9aa4314/file-1litm3kbw.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1litm3n1h/c57e1dc0-201e-4456-b0a0-2bd9aedc9f90/abadb950-098a-11ee-a943-d566c9aa4314/file-1litm3n1i.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1litm3pro/8502dd8b-0310-4611-ae3e-941a797422d6/adc94650-098a-11ee-a943-d566c9aa4314/file-1litm3prp.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q119_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q119_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q119_4.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q119_5.webp]]"
     ],
     1,
     "NEET 2023 Manipur · Haloarenes",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1litm3spd/e7011b7d-a902-4b03-b53e-64f21fabdcf0/b00db810-098a-11ee-a943-d566c9aa4314/file-1litm3spe.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_07ef93fb8a9b.webp]]"
   ],
   [
-    "The given compound\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lhu5ksw7/c4bfcbea-6307-4eaa-912e-a241328fd798/9f07d570-f60a-11ed-9fa4-ad2c1361782f/file-1lhu5ksw8.png]]\n\nis an example of _________.",
+    "The given compound\n\nis an example of _________.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q106_1.webp]]",
     [
       "aryl halide",
       "allylic halide",
@@ -96,7 +96,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2023 · Haloarenes",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1lhu5ldhi/fbf12783-6c5f-4da8-b550-6a87401b2d8c/aeeff260-f60a-11ed-9fa4-ad2c1361782f/file-1lhu5ldhj.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_af1a50299e57.webp]]"
   ],
   [
     "Predict the order of reactivity of the following four isomers towards S[[SUB:N]]2 reaction.\n(I) CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]CH[[SUB:2]]Cl\n(II) CH[[SUB:3]]CH[[SUB:2]]CH(Cl)CH[[SUB:3]]\n(III) (CH[[SUB:3]])[[SUB:2]]CHCH[[SUB:2]]Cl\n(IV) (CH[[SUB:3]])[[SUB:3]]CCl",
@@ -108,19 +108,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2022 Phase 2 · Haloalkanes",
-    "$\\bullet$ Lesser the steric hinderance on halide carbon, more will be the reactivity of alkyl halide towards S[[SUB:N]]2 reaction.\n$\\bullet$ So correct order towards S[[SUB:N]]2 reactivity is :\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1ldl3iloi/142deaf2-85d7-40be-a1f8-4b9b49ade971/a4387b10-a1de-11ed-af67-938f5dd4ea9c/file-1ldl3iloj.png]]"
+    "$\\bullet$ Lesser the steric hinderance on halide carbon, more will be the reactivity of alkyl halide towards S[[SUB:N]]2 reaction.\n$\\bullet$ So correct order towards S[[SUB:N]]2 reactivity is :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_0c4d91f3f3fa.webp]]"
   ],
   [
-    "The major product of the following chemical reaction is :\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwpa6sjk/f5489a51-b189-4379-a06b-3a65ff926d25/30df8000-539c-11ec-bfd6-3905384ffb4d/file-1kwpa6sjl.png]]",
+    "The major product of the following chemical reaction is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q090_1.webp]]",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1kwpc8x15/a0a952cb-4aae-4f98-9018-f2964c591d75/3e375b80-53a4-11ec-82ee-8b817390522d/file-1kwpc8x16.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1kwpc9iho/a4982c7c-dace-4b79-8c8b-b33fb21b999c/4ecb21c0-53a4-11ec-82ee-8b817390522d/file-1kwpc9ihp.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1kwpcaz1h/f7789dab-ed82-4dd9-ad15-57f0e6341cdc/77632150-53a4-11ec-82ee-8b817390522d/file-1kwpcaz1i.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1kwpcbno7/5cfef92c-1664-4dd5-8cc4-49ec4b61576d/8a6a0a70-53a4-11ec-82ee-8b817390522d/file-1kwpcbno8.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q090_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q090_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q090_4.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q090_5.webp]]"
     ],
     1,
     "NEET 2021 · Haloalkanes",
-    "Addition of HBr to an alkene in presence of a peroxide (benzoyl peroxide [(C[[SUB:6]]H[[SUB:5]]CO)[[SUB:2]]O[[SUB:2]]] gives an anti-Markownikoff’s product. Anti-Markownikoff’s rule states that hydrogen is added to a more substituted carbon atom of an unsymmetrical alkene.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwpcrl0j/9f344998-a7b1-4272-945d-893830705e15/454ec730-53a6-11ec-82ee-8b817390522d/file-1kwpcrl0k.png]]"
+    "Addition of HBr to an alkene in presence of a peroxide (benzoyl peroxide [(C[[SUB:6]]H[[SUB:5]]CO)[[SUB:2]]O[[SUB:2]]] gives an anti-Markownikoff’s product. Anti-Markownikoff’s rule states that hydrogen is added to a more substituted carbon atom of an unsymmetrical alkene.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_1bda98d66432.webp]]"
   ],
   [
     "The major product formed in dehydrohalogenation reaction of 2-Bromo pentane is Pent-2-ene. This product formation is based on?",
@@ -132,15 +132,15 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2021 · Haloalkanes",
-    "Major product formed in dehydrohalogenation reaction of 2-bromopentane is pent-2-ene because according to Saytzeff's Rule, in dehydrohalogenation reactions, the preferred product is that alkene which has greater number of alkyl group(s) attached to the doubly bonded carbon atoms.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwmkczfv/a898c6bf-ce73-414a-a690-3a0dab27c079/9e6633b0-521d-11ec-b7d8-7df5f94f6429/file-1kwmkczfw.png]]"
+    "Major product formed in dehydrohalogenation reaction of 2-bromopentane is pent-2-ene because according to Saytzeff's Rule, in dehydrohalogenation reactions, the preferred product is that alkene which has greater number of alkyl group(s) attached to the doubly bonded carbon atoms.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_2ce1fa65d560.webp]]"
   ],
   [
-    "Which of the following will NOT undergo $\\mathrm{S}_{\\mathrm{N}}1$ reaction with $\\mathrm{O}-\\mathrm{H}$ ?",
+    "Which of the following will NOT undergo $\\mathrm{S}_{\\mathrm{N}}1$ reaction with $\\mathrm{O}-\\mathrm{H}$ ?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q094_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q094_2.webp]]",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvil8u9y/13c5c5c3-3922-4e9f-b08b-ce7c345a8e95/4d9b6e60-cd91-11f1-9134-b3e96126f840/file-6y3zli1mvil8u9z.png]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_dd40151b5880.webp]]",
       "$\\mathrm{CH}_{2}=\\mathrm{CH}\\ -\\mathrm{CH}_{2}\\ \\mathrm{Cl}$",
       "$(\\mathrm{CH}_{3}\\ )_{3}\\mathrm{CCl}$",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvil90f8/88beaf12-69f6-42f7-96d2-1ffae2e3e2a2/525af240-cd91-11f1-8742-bb11dc653829/file-6y3zli1mvil90f9.png]]"
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_6b4fd572340b.webp]]"
     ],
     4,
     "NEET 2020 Phase 2 · Haloalkanes",
@@ -168,13 +168,13 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2020 Phase 1 · Haloalkanes",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1kixc4048/eefffa71-713d-4460-91f8-35261dc6a5fc/f3720180-42de-11eb-a18d-7b008893a728/file-1kixc4049-860w.jpeg]]\n\nSince $\\beta$-hydrogen is abstracted it is $\\beta$-elimination.\nSince more substituted alkene is formed (stable and major product), it follows Zaitsev's rule or Saytzev's rule.\nSince H and Br are removed, it is dehydrohalogenation."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d9e5b0d757b5.webp]]\n\nSince $\\beta$-hydrogen is abstracted it is $\\beta$-elimination.\nSince more substituted alkene is formed (stable and major product), it follows Zaitsev's rule or Saytzev's rule.\nSince H and Br are removed, it is dehydrohalogenation."
   ],
   [
-    "The hydrolysis reaction that takes place at the slowest rate, among the following is",
+    "The hydrolysis reaction that takes place at the slowest rate, among the following is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019-odisha_q100_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019-odisha_q100_2.webp]]",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvil5w5m/c44303eb-0f18-444a-bbc0-c68861c90ec1/fba1b6a0-cd90-11f1-8742-bb11dc653829/file-6y3zli1mvil5w5n.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvil5ye4/7a45739c-c4b9-472a-ba3d-3a95f88da194/fd5be9c0-cd90-11f1-8742-bb11dc653829/file-6y3zli1mvil5ye5.png]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d190bf0cb2d8.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_62c168621c07.webp]]",
       "$\\mathrm{H}_{3}\\mathrm{C}-\\mathrm{CH}_{2}\\ -\\mathrm{Cl}\\ \\overset{\\mathrm{aq}.\\text{ }\\mathrm{NaOH}}{\\rightarrow \\leftarrow }\\ \\mathrm{H}_{3}\\ \\mathrm{C}-\\mathrm{CH}_{2}\\ -\\mathrm{OH}$",
       "$\\mathrm{H}_{2}\\mathrm{C}=\\mathrm{CH}\\ -\\mathrm{CH}_{2}\\ \\mathrm{Cl}\\ \\overset{\\mathrm{aq}.\\text{ }\\mathrm{NaOH}}{\\rightarrow \\leftarrow }\\ \\mathrm{H}_{2}\\ \\mathrm{C}=\\mathrm{CH}\\ -\\mathrm{CH}_{2}\\ \\mathrm{OH}$"
     ],
@@ -183,7 +183,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Option 2 is an aryl halide (2-chlorotoluene). Resonance of the Cl lone pair with the ring gives the C–Cl bond partial double-bond character, and the $\\mathrm{sp}^{2}$ carbon holds it more tightly.\nThe phenyl cation is unstable and the ring blocks backside attack, so neither $\\mathrm{S}_{\\mathrm{N}}1$ nor $\\mathrm{S}_{\\mathrm{N}}2$ occurs easily; replacement of Cl by OH needs about 623 K and high pressure.\nBenzyl chloride (option 1) and allyl chloride (option 4) hydrolyse fastest through resonance-stabilised carbocations, and ethyl chloride (option 3) is an ordinary primary alkyl halide.\nSo the hydrolysis in option 2 is the slowest."
   ],
   [
-    "The compound C[[SUB:7]]H[[SUB:8]]\nundergoes the following\nreactions :\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka17avac/64c82607-515e-480b-978a-f992cbea46b5/54eb7a40-92d1-11ea-aedc-f1c8d8e0194b/file-1qpqahkka17avad-500w.png]]\n\nThe product ‘C’ is",
+    "The compound C[[SUB:7]]H[[SUB:8]]\nundergoes the following\nreactions :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_a1a01c41d397.webp]]\n\nThe product ‘C’ is",
     [
       "m–bromotoluene",
       "o–bromotoluene",
@@ -192,19 +192,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2018 · Haloarenes",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvy9knwq/9fc44774-8868-4481-afeb-6af0ac08c5d2/333d36a0-d630-11f1-a59d-f97ee908d368/file-6y3zli1mvy9knwr.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_86a07c03cadb.webp]]"
   ],
   [
-    "Identify $A$ and predict the type of reaction.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59o772p/3f6dafb9-f757-4b64-b233-082acdffcb2d/9a491010-347c-11ea-92dd-4b9c3519996f/file-7k9k2k59o772q-320w.jpg]]",
+    "Identify $A$ and predict the type of reaction.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q095_1.webp]]",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59o975x/405f6b00-eda7-4f63-b7eb-be64386ba325/d1f90b50-347c-11ea-92dd-4b9c3519996f/file-7k9k2k59o975y-500w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59oauk0/d6efba67-75a2-438c-9783-3216376eb8b8/ffd9e300-347c-11ea-92dd-4b9c3519996f/file-7k9k2k59oauk1-500w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59olpd5/ad827f5c-0e36-4e54-b306-c5ebe1d9a3d5/2dbdf990-347e-11ea-92dd-4b9c3519996f/file-7k9k2k59olpd6-500w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59ok4so/0c8c54ab-54d2-4b72-8fd0-f9438193efbf/020b4c80-347e-11ea-92dd-4b9c3519996f/file-7k9k2k59ok4sp-500w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q095_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q095_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q095_4.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q095_5.webp]]"
     ],
     4,
     "NEET 2017 · Haloarenes",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k59oqww6/6245893d-0776-437a-a75c-459f4c08bfaf/be9a7a60-347e-11ea-92dd-4b9c3519996f/file-7k9k2k59oqww7-500w.jpg]]\n\nm-Bromoanisole gives only the respective\nmeta substituted aniline. This is a substitution\nreaction which goes by an elimination-addition\npathway."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d693bcbe9da7.webp]]\n\nm-Bromoanisole gives only the respective\nmeta substituted aniline. This is a substitution\nreaction which goes by an elimination-addition\npathway."
   ],
   [
     "Consider the reaction,\n\nCH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]Br + NaCN $\\rightarrow$ CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]CN + NaBr\n\nThis reaction will be the fastest in",
@@ -233,17 +233,17 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The reaction of C[[SUB:6]]H[[SUB:5]]CH $=$ CHCH[[SUB:3]] with HBr produces",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8u8m11y/10169633-cce0-41eb-9d0a-3b3288e7266e/c07ac760-7b30-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8u8m11z-435w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8u8o074/215bee29-1686-4ecc-a548-927554299760/f76fd710-7b30-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8u8o075-340w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8u8pqt6/0b031ec5-645a-44be-bb94-d50f4f1b7cab/27cd95a0-7b31-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8u8pqt7-361w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8u8s1ql/07f12681-c03e-4084-8acd-37fcd09b1732/67dd1ee0-7b31-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8u8s1qm-361w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ccfba1803446.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_54d188bd9e99.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_830e2d71008a.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a14aea89f086.webp]]"
     ],
     3,
     "AIPMT 2015 Cancelled Paper · Haloarenes",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8u8terf/9977be32-ed1d-4d73-9977-5219b119ea71/8dbb7cb0-7b31-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8u8terg-496w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8ac1b29b23cb.webp]]"
   ],
   [
-    "Which of the following compounds will undergo racemisation when solution of KOH hydrolyses?\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5aye2ym/9a55926e-5d5f-48c9-bd56-758d9ab2357d/3db679e0-3531-11ea-92dd-4b9c3519996f/file-7k9k2k5aye2yn-680w.jpg]]",
+    "Which of the following compounds will undergo racemisation when solution of KOH hydrolyses?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q101_1.webp]]",
     [
       "(i) and (ii)",
       "(ii) and (iv)",
@@ -255,7 +255,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Out of the given four compounds only (iv)\ncompound is chiral and hence only this\ncompound will undergo racemisation."
   ],
   [
-    "In the replacement reaction\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5az5jqc/9fd2343f-f2f9-4d90-ad6a-931985a08273/39839e40-3534-11ea-92dd-4b9c3519996f/file-7k9k2k5az5jqd-320w.jpg]]\n\nThe reaction will be most favourable if M happens to be",
+    "In the replacement reaction\n\nThe reaction will be most favourable if M happens to be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q061_1.webp]]",
     [
       "Na",
       "K",
@@ -269,17 +269,17 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following compounds undergoes nucleophilic substitution reaction most easily?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ghfdoj/b737e6bc-f7d1-4b04-8c9d-3295e3d4bc95/2bbef530-10a3-11ea-a7bc-b7b08ce8d541/file-7kejek3ghfdok-387w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ghh0pa/4dbcff8e-8dcd-42d3-9add-c054da684509/59568ee0-10a3-11ea-a7bc-b7b08ce8d541/file-7kejek3ghh0pb-171w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ghks8t/674fa76f-fc02-4044-be82-495fc3c44e61/c20a9ad0-10a3-11ea-a7bc-b7b08ce8d541/file-7kejek3ghks8u-192w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ghn0v3/7e602b73-1b66-444d-ba4a-be0536319140/00514af0-10a4-11ea-a7bc-b7b08ce8d541/file-7kejek3ghn0v4-292w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q060_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q060_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q060_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q060_4.webp]]"
     ],
     1,
     "AIPMT 2011 Mains · Haloarenes",
     "Electron withdrawing group like -NO[[SUB:2]] facilitates nucleophilic substitution reaction in chlorobenzene."
   ],
   [
-    "Consider the reactions.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5c7pqxs/0500ce3d-e8ca-4fa5-a68b-ac1c5078caa0/7cf25a00-35e2-11ea-92dd-4b9c3519996f/file-7k9k2k5c7pqxt-860w.jpg]]\n\nThe mechanisms of reactions (i) and (ii) are respectively",
+    "Consider the reactions.\n\nThe mechanisms of reactions (i) and (ii) are respectively\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q062_1.webp]]",
     [
       "S[[SUB:N]]1 and S[[SUB:N]]2",
       "S[[SUB:N]]1 and S[[SUB:N]]1",
@@ -291,16 +291,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "These reactions are purely S[[SUB:N]]2\nreactions as in\nreaction (i) and (ii) no rearrangement takes\nplace (rearrangement occurs in S[[SUB:N]]1\nmechanism).\nSimple substitution of nucleophile takes place."
   ],
   [
-    "In the following reaction\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5c8hcro/ad6d9706-eeb5-4fbd-b2bb-5fbb89bbdd30/7ca82a40-35e5-11ea-92dd-4b9c3519996f/file-7k9k2k5c8hcrp-500w.jpg]]\n\nthe product 'X' is",
+    "In the following reaction\n\nthe product 'X' is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_1.webp]]",
     [
-      "C[[SUB:6]]H[[SUB:5]]CH[[SUB:2]]OCH[[SUB:2]]C[[SUB:6]]H[[SUB:5]]",
-      "C[[SUB:6]]H[[SUB:5]]CH[[SUB:2]]OH",
-      "C[[SUB:6]]H[[SUB:5]]CH[[SUB:3]]",
-      "C[[SUB:6]]H[[SUB:5]]CH[[SUB:2]]CH[[SUB:2]]C[[SUB:6]]H[[SUB:5]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_4.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_5.webp]]"
     ],
     3,
     "AIPMT 2010 Mains · Haloarenes",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5c8t44p/0dad3858-ad1b-4ccf-ade9-e1a0437e5f09/c3b1a190-35e6-11ea-92dd-4b9c3519996f/file-7k9k2k5c8t44q-346w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_0b1147e3c271.webp]]"
   ],
   [
     "Which one is most reactive towards S[[SUB:N]]1 reaction?",
@@ -315,7 +315,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "S[[SUB:N]]1 reactions involve the formation of\ncarbocations, hence higher the stability of\nintermediate carbocation, more will be reactivity\nof the parent alkyl halide. The tertiary carbocation\nformed from (c) is stabilized by two phenyl groups\nand one methyl group, hence most stable."
   ],
   [
-    "The correct order of increasing reactivity of\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvy9p5vi/6abdc658-e162-4ead-98de-6e73f07a9ff2/b05aa1e0-d630-11f1-a59d-f97ee908d368/file-6y3zli1mvy9p5vj.png]]\n\nC$-$X bond towards nucleophile in the following compounds is",
+    "The correct order of increasing reactivity of\n\nC$-$X bond towards nucleophile in the following compounds is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q112_1.webp]]",
     [
       "I < II < IV < III",
       "II < III < I < IV",
@@ -341,10 +341,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "In a S[[SUB:N]]2 substitution reaction of the type\n\nR $-$ Br + Cl[[SUP:$-$]] $\\overset{DMF}{\\longrightarrow }$ R$-$Cl + Br[[SUP:$-$]]\n\nwhich one of the following has the highest relative rate?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5cirbsm/98bc8585-92a0-408d-9b9c-c48654708ab0/ad49c870-360d-11ea-92dd-4b9c3519996f/file-7k9k2k5cirbsn-493w.jpg]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_cfb83727957e.webp]]",
       "CH[[SUB:3]]CH[[SUB:2]]Br",
       "CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]Br",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5ciswof/d1bd22d2-52ee-4959-bf38-9b96e0e4dd20/d93a8ff0-360d-11ea-92dd-4b9c3519996f/file-7k9k2k5ciswog-493w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_690514be5391.webp]]"
     ],
     2,
     "AIPMT 2008 · Haloalkanes",
@@ -353,14 +353,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "CH[[SUB:3]] $-$ CHCl $-$ CH[[SUB:2]] $-$ CH[[SUB:3]] has a chiral centre. Which one of the following represents its R-configuration?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hrq1ua/f565e51b-8718-4eb3-b7f8-520d0b05007f/3870eb20-1158-11ea-a7bc-b7b08ce8d541/file-7kejek3hrq1ub-285w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hrro7u/e6131e7c-9805-4d58-b051-74b28265899c/65891ba0-1158-11ea-a7bc-b7b08ce8d541/file-7kejek3hrro7v-287w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hrw3m1/2594762f-c1d2-4f9c-b239-c669ce8b776a/e0a9f390-1158-11ea-a7bc-b7b08ce8d541/file-7kejek3hrw3m2-285w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hrxxw7/4e72bec2-2513-474b-a9d5-fb7aa72c203f/13dd8e70-1159-11ea-a7bc-b7b08ce8d541/file-7kejek3hrxxw8-323w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4cdb7ce8ea36.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_34cedbdb495a.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d6765551698b.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ecaadf99e711.webp]]"
     ],
     2,
     "AIPMT 2007 · Haloalkanes",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hrkxcj/c8429259-b010-4911-82ba-29f24e929a75/a9ecd940-1157-11ea-a7bc-b7b08ce8d541/file-7kejek3hrkxck-186w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4c5323d080a8.webp]]"
   ],
   [
     "Which of the following is not chiral?",
@@ -372,7 +372,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2006 · Haloalkanes",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5cjp2sv/c90dfcc9-79d4-4bc1-901a-6cd530baeda1/57d9fff0-3611-11ea-92dd-4b9c3519996f/file-7k9k2k5cjp2sw-320w.jpg]]\n\nDue to absence of asymmetric carbon atom."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_bc4adec075d7.webp]]\n\nDue to absence of asymmetric carbon atom."
   ],
   [
     "Which of the following undergoes nucleophilic substitution exclusively by S[[SUB:N]]1 mechanism?",
@@ -396,7 +396,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2004 · Haloalkanes",
-    "Chlorine of vinyl chloride (CH[[SUB:2]]=CHCl) is\nnon-reactive in substitution reaction because it shows\nthe following resonating structure due to +M effect\nof –Cl atom.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7k9k2k5ck4zz6/84bb5da0-3ccd-47c0-be78-266a27833256/129dc730-3613-11ea-92dd-4b9c3519996f/file-7k9k2k5ck4zz7-439w.jpg]]\n\nIn second Cl–atom has positive charge and partial\ndouble bond character with C of vinyl group, so it\nis more tightly attracted towards the nucleus and it\ndoes not get replaced by nucleophile in nucleophilic\nsubstitution reaction."
+    "Chlorine of vinyl chloride (CH[[SUB:2]]=CHCl) is\nnon-reactive in substitution reaction because it shows\nthe following resonating structure due to +M effect\nof –Cl atom.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_09263e90d76d.webp]]\n\nIn second Cl–atom has positive charge and partial\ndouble bond character with C of vinyl group, so it\nis more tightly attracted towards the nucleus and it\ndoes not get replaced by nucleophile in nucleophilic\nsubstitution reaction."
   ],
   [
     "Reactivity order of halides for dehydrologenation is",
@@ -411,7 +411,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "atomic radii order :\n\nI > Br > Cl > F\n\nF, Cl, Br, I belongs to the same group orderly. Atomic radii go on increasing as the nuclear charge increases from top to bottom in a group. The decreasing order of bond length C – I > C – Br > C – Cl > C – F. The order of bond dissociation energy\n\nR – F > R – Cl > R – Br > R – I. During dehydrohalogenation C – I bond breaks more easily than C – F bond.So reactivity order of halides\n\n$R-\\mathrm{I}>R-Br>R-Cl>R-F$"
   ],
   [
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kd4dk77g06gz/4fd9b239-8c55-48d4-b5b5-4149cc3aeeb4/6b94c130-5adb-11ea-b62d-51ccc5d4afb6/file-7kd4dk77g06h0-860w.jpg]]\n\nZ in the above reaction sequence is",
+    "Z in the above reaction sequence is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q113_1.webp]]",
     [
       "CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]NHCOCH[[SUB:3]]",
       "CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]NH[[SUB:2]]",
@@ -420,7 +420,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2002 · Haloalkanes",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kd4dk77g452p/f31ed8ce-9875-462c-9248-21ed2168b3de/d9bd2210-5adb-11ea-b62d-51ccc5d4afb6/file-7kd4dk77g452q-465w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5e7792bb82d3.webp]]"
   ],
   [
     "An organic compound A(C[[SUB:4]]H[[SUB:9]]Cl) on reaction with Na/diethyl ether gives a hydrocarbon which on monochlorination gives only one chloro derivative then, A is",
@@ -432,10 +432,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2001 · Haloalkanes",
-    "2C[[SUB:4]]H[[SUB:9]]Cl+2Na $\\overset{Dryether}{\\longrightarrow }$ C[[SUB:4]]H[[SUB:9]] - C[[SUB:4]]H[[SUB:9]] + 2NaCl\n\nIn C[[SUB:4]]H[[SUB:9]] - C[[SUB:4]]H[[SUB:9]] i.e., (H[[SUB:3]]C)[[SUB:3]]C—C(CH[[SUB:3]])[[SUB:3]] there are primary hydrogens only.\n\nThus, only one chloro derivative is possible.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8u3cp7v/e824fbe4-2894-4247-90a5-540e68c31d73/2f68a7b0-7b1c-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8u3cp7w-320w.png]]"
+    "2C[[SUB:4]]H[[SUB:9]]Cl+2Na $\\overset{Dryether}{\\longrightarrow }$ C[[SUB:4]]H[[SUB:9]] - C[[SUB:4]]H[[SUB:9]] + 2NaCl\n\nIn C[[SUB:4]]H[[SUB:9]] - C[[SUB:4]]H[[SUB:9]] i.e., (H[[SUB:3]]C)[[SUB:3]]C—C(CH[[SUB:3]])[[SUB:3]] there are primary hydrogens only.\n\nThus, only one chloro derivative is possible.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b1c6c30ff6af.webp]]"
   ],
   [
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kd4dk77ga5i3/200a18ea-bb15-4cc8-89eb-923290a4a87e/80ec82b0-5adc-11ea-b62d-51ccc5d4afb6/file-7kd4dk77ga5i4-320w.jpg]]\n\nobtained by chlorination of n-butane will be",
+    "obtained by chlorination of n-butane will be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q107_1.webp]]",
     [
       "meso form",
       "racemic mixture",
@@ -444,7 +444,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2001 · Haloalkanes",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kd4dk77ggnqe/afaa037e-9d9f-4e7e-9f6f-a49ff15dc711/35dc8c60-5add-11ea-b62d-51ccc5d4afb6/file-7kd4dk77ggnqf-320w.jpg]]\n\nChlorination of n-butane takes place via free\nradical formation."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_560da67796a9.webp]]\n\nChlorination of n-butane takes place via free\nradical formation."
   ],
   [
     "Gammexane is",
@@ -471,7 +471,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "A strong base ($\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\bar{\\mathrm{O}}$) in ethanol on heating causes β-elimination (dehydrohalogenation) rather than substitution.\nBy Saytzeff's rule the more substituted alkene, pent-2-ene, is the major product (not pent-1-ene).\nOf the two pent-2-enes, the trans isomer is more stable (less steric strain) and is formed in larger amount.\n$\\mathrm{CH}_{3}\\mathrm{CHBrCH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{3}\\ \\overset{\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{OK}\\ ,\\text{ }\\Delta }{\\rightarrow \\leftarrow }\\ \\mathrm{CH}_{3}\\ \\mathrm{CH}\\ =\\mathrm{CHCH}_{2}\\ \\mathrm{CH}_{3}$ (mainly trans)"
   ],
   [
-    "The following reaction is described as\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvj8vu9u/17ceb3b6-4c7c-479a-be20-f85fbdf43330/bf2f7e20-cded-11f1-b859-4358a04d71be/file-6y3zli1mvj8vu9v.png]]",
+    "The following reaction is described as\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1997_q083_1.webp]]",
     [
       "$\\mathrm{S}_{\\mathrm{N}}2$",
       "$\\mathrm{S}_{\\mathrm{N}}0$",
@@ -567,11 +567,11 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Chloroform is made by distilling acetone (or ethanol) with bleaching powder, whose active part is calcium hypochlorite, $\\mathrm{Ca}(\\mathrm{OCl}\\ )_{2}$.\nThis is a haloform reaction: $\\bar{\\mathrm{OCl}}$ chlorinates the $\\mathrm{CH}_{3}$ group next to C=O, and the trichloro ketone is then cleaved by the base.\n$2\\mathrm{CH}_{3}\\ \\mathrm{COCH}_{3}\\ +3\\mathrm{Ca}\\ (\\mathrm{OCl}\\ )_{2}\\ \\rightarrow \\ 2\\mathrm{CHCl}_{3}\\ +(\\mathrm{CH}_{3}\\ \\mathrm{COO}\\ )_{2}\\mathrm{Ca}\\ +2\\mathrm{Ca}\\ (\\mathrm{OH}\\ )_{2}$"
   ],
   [
-    "Which chloro derivative of benzene among the following would undergo hydrolysis most readily with aqueous sodium hydroxide to furnish the corresponding hydroxy derivative?",
+    "Which chloro derivative of benzene among the following would undergo hydrolysis most readily with aqueous sodium hydroxide to furnish the corresponding hydroxy derivative?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q082_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q082_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q082_3.webp]]",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvj8t1bs/33f93c44-ef59-4c99-a4c1-7f4413578531/71350780-cded-11f1-b859-4358a04d71be/file-6y3zli1mvj8t1bt.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvj8t5ic/ff875907-16d8-46c7-9fd3-15685fa7f037/74700e40-cded-11f1-b859-4358a04d71be/file-6y3zli1mvj8t5id.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvj8t8de/5eefc797-205e-4f9f-8b5b-a07d9d4c4722/76a62820-cded-11f1-b859-4358a04d71be/file-6y3zli1mvj8t8df.png]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_68a97059af9a.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a79e8904711c.webp]]",
+      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_9b57897bde65.webp]]",
       "$\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{Cl}$"
     ],
     1,
@@ -591,7 +591,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Phosgene is $\\mathrm{COCl}_{2}$, carbonyl chloride, a very poisonous gas.\nIt forms when chloroform is slowly oxidised by air in light: $2\\mathrm{CHCl}_{3}\\ +\\mathrm{O}_{2}\\ \\overset{\\mathrm{light}}{\\rightarrow \\leftarrow }\\ 2\\mathrm{COCl}_{2}\\ +2\\mathrm{HCl}$; hence chloroform is stored in dark, completely filled bottles.\nPhosphoryl chloride is $\\mathrm{POCl}_{3}$ and thionyl chloride is $\\mathrm{SOCl}_{2}$."
   ],
   [
-    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) :\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1maqer459/f9848b2d-eb80-41d4-92c0-8c4eb63be9d5/a42146d0-321d-11f0-b797-6b961952230d/file-jaoe38c1maqer45a.png]]\n\nundergoes $S_{N}2$ reaction faster than\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1maqertws/294a7989-6b85-470e-be3f-c3e22e509e8b/b80856c0-321d-11f0-b797-6b961952230d/file-jaoe38c1maqertwt.png]]\n\nReason (R) : Iodine is a better leaving group because of its large size.\nIn the light of the above statements, choose the correct answer from the options given below:",
+    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) :\n\nundergoes $S_{N}2$ reaction faster than\n\nReason (R) : Iodine is a better leaving group because of its large size.\nIn the light of the above statements, choose the correct answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
     [
       "$\\mathbf{A}$ is true but $\\mathbf{R}$ is false",
       "$\\mathbf{A}$ is false but $\\mathbf{R}$ is true",
@@ -600,7 +600,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2025 · Haloalkanes",
-    "Rate of $S_{N}2$ reaction of\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1maqet8xq/fe1e93ee-4bdf-40e5-bf26-7301842457c7/df72f9e0-321d-11f0-b797-6b961952230d/file-jaoe38c1maqet8xr.png]]\nis faster than\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1maqetk92/01b00f2c-1a1e-4025-916b-8e7a99bdf6d9/e8308660-321d-11f0-b797-6b961952230d/file-jaoe38c1maqetk93.png]]\n\nBecause iodine is a good leaving group due to large size of iodine. Which stabilises the $\\bar{\\mathrm{I}}$ion."
+    "Rate of $S_{N}2$ reaction of\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_4607e007316d.webp]]\nis faster than\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_f9ba285b88f6.webp]]\n\nBecause iodine is a good leaving group due to large size of iodine. Which stabilises the $\\bar{\\mathrm{I}}$ion."
   ]
 ];
 

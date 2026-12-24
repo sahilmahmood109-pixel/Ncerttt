@@ -51,7 +51,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The time taken to slide down the rough surface is twice that of the smooth surface: ${t}_{\\text{rough}}=2{t}_{\\text{smooth}}$.\n\nThe acceleration on the smooth surface is given by:\n\n${a}_{\\text{smooth}}=g\\sin\\theta$\n\nThe time to slide down an inclined plane is inversely proportional to the square root of the acceleration:\n\n$t\\propto\\frac{1}{\\sqrt{a}}\\Rightarrow{t}_{\\text{smooth}}\\propto\\frac{1}{\\sqrt{g\\sin\\theta}}$\n\nThe acceleration on the rough surface is:\n\n${a}_{\\text{rough}}=g\\sin\\theta-{\\mu}_{k}g\\cos\\theta$\n\nRelating the times on both surfaces, we have:\n\n$\\frac{{t}_{\\text{rough}}}{{t}_{\\text{smooth}}}=\\frac{\\sqrt{\\sin\\theta}}{\\sqrt{\\sin\\theta-{\\mu}_{k}\\cos\\theta}}=2$\n\nSquaring both sides results in:\n\n$\\frac{\\sin\\theta}{\\sin\\theta-{\\mu}_{k}\\cos\\theta}=4$\n\nSubstituting $\\theta={45}^{\\circ}$ where $\\sin\\theta=\\cos\\theta=\\frac{1}{\\sqrt{2}}$, we find:\n\n$\\frac{\\frac{1}{\\sqrt{2}}}{\\frac{1}{\\sqrt{2}}-{\\mu}_{k}\\times\\frac{1}{\\sqrt{2}}}=4$\n\nSimplifying further:\n\n$1-{\\mu}_{k}=\\frac{1}{4}$\n\nSolving for ${\\mu}_{k}$:\n\n${\\mu}_{k}=\\frac{3}{4}=0.75$\n\nThus, the coefficient of kinetic friction is $0.75$."
   ],
   [
-    "A bob of heavy mass $m$ is suspended by a light string of length $l$. The bob is given a horizontal velocity ${v}_0$ as shown in figure. If the string gets slack at some point $P$ making an angle $\\theta$ from the horizontal, the ratio of the speed $v$ of the bob at point $P$ to its initial speed ${v}_0$ is:\n\n[[IMG:/assets/pyq-diagrams/physics/diag_fde01f0aeb2c.webp]]",
+    "A bob of heavy mass $m$ is suspended by a light string of length $l$. The bob is given a horizontal velocity ${v}_0$ as shown in figure. If the string gets slack at some point $P$ making an angle $\\theta$ from the horizontal, the ratio of the speed $v$ of the bob at point $P$ to its initial speed ${v}_0$ is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q165_1.webp]]",
     [
       "${(\\frac{\\cos\\theta}{2+3\\sin\\theta})}^{\\frac{1}{2}}$",
       "${(\\frac{\\sin\\theta}{2+3\\sin\\theta})}^{\\frac{1}{2}}$",
@@ -87,7 +87,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$T-Mg\\sin 30=Ma$\n\n[[IMG:/assets/pyq-diagrams/physics/diag_d26510c015e2.webp]]\n\n$$\\begin{aligned}&30-5\\times 10\\times\\frac{1}{2}=5a \\\\ &a=1\\ \\mathrm{m}/{\\mathrm{s}}^2\\end{aligned}$$"
   ],
   [
-    "A horizontal force $10\\ \\mathrm{N}$ is applied to a block $A$ as shown in figure. The mass of blocks $A$ and $B$ are $2\\ \\mathrm{kg}$ and 3 $\\mathrm{kg}$ respectively. The blocks slide over a frictionless surface. The force exerted by block $A$ on block $B$ is :\n\n[[IMG:/assets/pyq-diagrams/physics/diag_d4f6e67872a6.webp]]",
+    "A horizontal force $10\\ \\mathrm{N}$ is applied to a block $A$ as shown in figure. The mass of blocks $A$ and $B$ are $2\\ \\mathrm{kg}$ and 3 $\\mathrm{kg}$ respectively. The blocks slide over a frictionless surface. The force exerted by block $A$ on block $B$ is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q157_1.webp]]",
     [
       "Zero",
       "4 N",
@@ -111,7 +111,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_d4f39c24ff03.webp]]"
   ],
   [
-    "A block of mass 2 kg is placed on inclined rough surface AC (as shown in figure) of coefficient of friction $\\mu$. If g = 10 m s${}^{-2}$, the net force (in N) on the block will be:\n\n[[IMG:/assets/pyq-diagrams/physics/diag_5022232c7ea9.webp]]",
+    "A block of mass 2 kg is placed on inclined rough surface AC (as shown in figure) of coefficient of friction $\\mu$. If g = 10 m s${}^{-2}$, the net force (in N) on the block will be:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q159_1.webp]]",
     [
       "10$\\sqrt{3}$",
       "zero",
@@ -147,7 +147,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "To find the maximum acceleration (${a}_{\\max}$) of the car that allows a body to stay stationary relative to the car, we use the concept of static friction. Static friction (${F}_{s}$) is what keeps the body from sliding on the car's floor. It acts in the opposite direction of the potential movement of the body.\n\nThe maximum static friction force is given by ${F}_{{s}_{\\max}}={\\mu}_{s}\\times N$ where ${\\mu}_{s}$ is the coefficient of static friction and $N$ is the normal force. In this scenario, the normal force is equal to the gravitational force on the body ($mg$), where $m$ is the mass of the body and $g$ is the acceleration due to gravity.\n\nSince the maximum force of static friction equals the product of the mass and the maximum acceleration ($m{a}_{\\max}$), we have:\n\n${\\mu}_{s}mg=m{a}_{\\max}$\n\nBy canceling out the mass $m$ on both sides, we get:\n\n${a}_{\\max}={\\mu}_{s}g$\n\nSubstituting the given values (${\\mu}_{s}=0.15$ and $g=10{\\mathrm{m}/\\mathrm{s}}^2$):\n\n${a}_{\\max}=0.15\\times 10=1.5{\\mathrm{m}/\\mathrm{s}}^2$\n\nTherefore, the maximum acceleration of the car to ensure the body remains stationary with respect to the car's floor is $1.5{\\mathrm{m}/\\mathrm{s}}^2$."
   ],
   [
-    "In the diagram shown, the normal reaction force between 2 kg and 1 kg is (Consider the surface, to be smooth) :\n\n(Given g = 10 ms[[SUP:$-$2]])\n\n[[IMG:/assets/pyq-diagrams/physics/diag_fa648c0354a6.webp]]",
+    "In the diagram shown, the normal reaction force between 2 kg and 1 kg is (Consider the surface, to be smooth) :\n\n(Given g = 10 ms[[SUP:$-$2]])\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q153_1.webp]]",
     [
       "10 N",
       "25 N",
@@ -159,7 +159,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Assuming all three blocks as system\n\n[[IMG:/assets/pyq-diagrams/physics/diag_b7139947262b.webp]]\n\nHence, acceleration of system\n\n$a=\\frac{60-30-18}{6}=\\frac{12}{6}=2$ m/s[[SUP:2]]\n\n$a=2$ m/s[[SUP:2]], upward along the incline.\n\nNow, for 1 kg block\n\n[[IMG:/assets/pyq-diagrams/physics/diag_e447c6a2f9ac.webp]]\n\n$\\Rightarrow{N}_{12}-18-5=1\\times 2$\n\n$\\Rightarrow{N}_{12}-23=2$\n\n$\\Rightarrow{N}_{12}=25$ N"
   ],
   [
-    "Calculate the acceleration of the block and trolly system shown in the figure. The coefficient of kinetic friction between the trolly and the surface is 0.05. ($g=10\\ \\mathrm{m}/{\\mathrm{s}}^2$, mass of the string is negligible and no other friction exists).\n\n[[IMG:/assets/pyq-diagrams/physics/diag_ab910d3d6001.webp]]",
+    "Calculate the acceleration of the block and trolly system shown in the figure. The coefficient of kinetic friction between the trolly and the surface is 0.05. ($g=10\\ \\mathrm{m}/{\\mathrm{s}}^2$, mass of the string is negligible and no other friction exists).\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q145_1.webp]]",
     [
       "$1.00\\ \\mathrm{m}/{\\mathrm{s}}^2$",
       "$1.25\\ \\mathrm{m}/{\\mathrm{s}}^2$",
@@ -183,7 +183,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "At the lowest point, tension acts upward (towards the centre) and weight downward.\n\nNet force towards the centre gives the centripetal force: $T-mg=\\frac{m{v}^2}{r}$\n\n$T=mg+\\frac{m(7gr)}{r}=mg+7mg=8mg$"
   ],
   [
-    "Two bodies of mass 4 kg and 6 kg are tied to the ends of a massless string. The string passes over a pulley which is frictionless (see figure). The acceleration of the system in terms of acceleration due to gravity (g) is :\n\n[[IMG:/assets/pyq-diagrams/physics/diag_967d3faab1a0.webp]]",
+    "Two bodies of mass 4 kg and 6 kg are tied to the ends of a massless string. The string passes over a pulley which is frictionless (see figure). The acceleration of the system in terms of acceleration due to gravity (g) is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-1_q139_1.webp]]",
     [
       "g/2",
       "g/5",
@@ -255,7 +255,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "We know,\n\nF = $\\mu$N\n\n$\\Rightarrow$ MLT[[SUP:–2]] = $\\mu$MLT[[SUP:–2]]\n\n$\\Rightarrow$ $\\mu$ = M[[SUP:0]]L[[SUP:0]]T[[SUP:0]]\n\n$\\therefore$ Coefficient of sliding friction has no\ndimension."
   ],
   [
-    "A block of mass m is placed on a smooth inclined\nwedge ABC of inclination $\\theta$ as shown in the\nfigure. The wedge is given an acceleration ‘a’\ntowards the right. The relation between a and $\\theta$\nfor the block to remain stationary on the wedge\nis\n\n[[IMG:/assets/pyq-diagrams/physics/diag_d8ba87719c4b.webp]]",
+    "A block of mass m is placed on a smooth inclined\nwedge ABC of inclination $\\theta$ as shown in the\nfigure. The wedge is given an acceleration ‘a’\ntowards the right. The relation between a and $\\theta$\nfor the block to remain stationary on the wedge\nis\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2018_q114_1.webp]]",
     [
       "$a=\\frac{g}{\\cos ec\\theta}$",
       "$a=\\frac{g}{\\sin\\theta}$",
@@ -267,7 +267,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_0b4a86032d02.webp]]\n\nAt equilibrium\n\nma cos $\\theta$ = mg sin $\\theta$\n\n$\\Rightarrow$ a = g tan $\\theta$"
   ],
   [
-    "A body initially at rest\nand sliding along a\nfrictionless track from\na height h (as shown\nin the figure)\njust completes a vertical circle of diameter\nAB = D. The height h is equal to\n\n[[IMG:/assets/pyq-diagrams/physics/diag_ca8c6ea913d4.webp]]",
+    "A body initially at rest\nand sliding along a\nfrictionless track from\na height h (as shown\nin the figure)\njust completes a vertical circle of diameter\nAB = D. The height h is equal to\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2018_q116_1.webp]]",
     [
       "D",
       "$\\frac{3}{2}D$",
@@ -291,7 +291,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Centripetal force $(\\frac{m{v}^2}{l})$ is provided by\ntension so net force on the particle will be equal to tension T."
   ],
   [
-    "Two blocks A and B of masses 3m and m respectively are connected by a massless and inextensible string. The whole system is suspended by a massless spring as shown in figure. The magnitudes of acceleration of A and B immediately after the string is cut, are respectively\n\n[[IMG:/assets/pyq-diagrams/physics/diag_450bd8798e64.webp]]",
+    "Two blocks A and B of masses 3m and m respectively are connected by a massless and inextensible string. The whole system is suspended by a massless spring as shown in figure. The magnitudes of acceleration of A and B immediately after the string is cut, are respectively\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q122_1.webp]]",
     [
       "$\\frac{g}{3},g$",
       "$g,g$",
@@ -351,7 +351,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For the motion of both the blocks\n\nm[[SUB:1]]a = T – ${\\mu}_{k}$m[[SUB:1]]g\n\nm[[SUB:2]]g – T = m[[SUB:2]]a\n\n[[IMG:/assets/pyq-diagrams/physics/diag_78246a059358.webp]]\n\n$a=\\frac{{m}_2g-{\\mu}_{k}{m}_1g}{{m}_1+{m}_2}$\n\n${m}_2g-T=({m}_2)(\\frac{{m}_2g-{\\mu}_{k}{m}_1g}{{m}_1+{m}_2})$\n\nsolving we get tension in the string\n\n$T=\\frac{{m}_1{m}_2(1+{\\mu}_{k})g}{{m}_1+{m}_2}$"
   ],
   [
-    "Three blocks A, B and C, of masses 4 kg, 2 kg and 1 kg respectively, are in contact on a frictionless surface, as shown. If a force of 14 N is applied on the 4 kg block, then the contact force between A and B is\n\n[[IMG:/assets/pyq-diagrams/physics/diag_a49cce321d38.webp]]",
+    "Three blocks A, B and C, of masses 4 kg, 2 kg and 1 kg respectively, are in contact on a frictionless surface, as shown. If a force of 14 N is applied on the 4 kg block, then the contact force between A and B is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q118_1.webp]]",
     [
       "8 N",
       "18 N",
@@ -411,7 +411,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_6064cb6c7699.webp]]\n\nFor upper half of inclined plane\n\nv[[SUP:2]] = u[[SUP:2]] + 2a S/2 = 2 (g sin $\\theta$) S/2 = gS sin $\\theta$\n\nFor lower half of inclined plane\n\n0 = u[[SUP:2]] + 2 g (sin $\\theta$ – $\\mu$ cos $\\theta$) S/2\n\n$\\Rightarrow-gS\\sin\\theta=gS(\\sin\\theta-\\mu\\cos\\theta)$\n\n$\\Rightarrow 2\\sin\\theta=\\mu\\cos\\theta$\n\n$\\Rightarrow\\mu=\\frac{2\\sin\\theta}{\\cos\\theta}=2\\tan\\theta$"
   ],
   [
-    "Three blocks with masses m, 2m and 3m are connected by strings, as shown in the figure. After an upward force F is applied on block m, the masses move upwards at constant speed v. What is the net force on the block of mass 2m ? (g is the acceleration due to gravity)\n\n[[IMG:/assets/pyq-diagrams/physics/diag_569b58a967da.webp]]",
+    "Three blocks with masses m, 2m and 3m are connected by strings, as shown in the figure. After an upward force F is applied on block m, the masses move upwards at constant speed v. What is the net force on the block of mass 2m ? (g is the acceleration due to gravity)\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q121_1.webp]]",
     [
       "3mg",
       "6mg",
@@ -567,7 +567,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$F=\\frac{d}{dt}(Mv)=v\\frac{dM}{dt}+M\\frac{dv}{dt}$\n\nAs v is a constant,\n\n$F=v\\frac{dM}{dt}$\n\nBut $\\frac{dM}{dt}=Mkg/s$\n\n$\\therefore$ To keep the conveyer belt moving at v m/s,\nforce needed = vM newton."
   ],
   [
-    "[[IMG:/assets/pyq-diagrams/physics/diag_8cb0a42c9583.webp]]\n\nThree forces acting on a body are shown in the figure. To have the resultant force only along the y-direction, the magnitude of the minimum additional force needed is",
+    "Three forces acting on a body are shown in the figure. To have the resultant force only along the y-direction, the magnitude of the minimum additional force needed is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2008_q134_1.webp]]",
     [
       "$\\frac{\\sqrt{3}}{4}N$",
       "$\\sqrt{3}$ N",
@@ -579,7 +579,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The components of 1N and 2N forces\nalong + x axis = 1 cos 60° + 2 sin 30°\n\n$=1\\times\\frac{1}{2}+2\\times\\frac{1}{2}=\\frac{1}{2}+1=\\frac{3}{2}=1.5N$\n\n[[IMG:/assets/pyq-diagrams/physics/diag_00ef65e03ccb.webp]]\n\nThe component of 4 N force along – x-axis\n\n$=4\\sin{30}^{o}=4\\times\\frac{1}{2}=2N$\n\nTherefore, if a force of 0.5N is applied along + x-axis,\nthe resultant force along x-axis will become\nzero and the resultant force will be obtained only\nalong y-axis."
   ],
   [
-    "A block B is pushed momentarily along a horizontaly surface with an initial velocity V. If  $\\mu$  is the coefficient of sliding friction between B and the surface, block B will come to rest after a time\n\n[[IMG:/assets/pyq-diagrams/physics/diag_b5f74564201a.webp]]",
+    "A block B is pushed momentarily along a horizontaly surface with an initial velocity V. If  $\\mu$  is the coefficient of sliding friction between B and the surface, block B will come to rest after a time\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q133_1.webp]]",
     [
       "g$\\mu$/V",
       "g/V",
@@ -735,7 +735,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_addc03dd826b.webp]]\n\nChange in momentum = 2 × 3 × 10 × sin60°\n\n= $60\\times\\frac{\\sqrt{3}}{2}$\n\nForce = Change in momentum/Impact time\n\n$=\\frac{30\\sqrt{3}}{0.2}=150\\sqrt{3}N$"
   ],
   [
-    "Two masses as shown in the figure are suspended from a massless pulley. The acceleration of the system when masses are left free is\n\n[[IMG:/assets/pyq-diagrams/physics/diag_04a172e240ec.webp]]",
+    "Two masses as shown in the figure are suspended from a massless pulley. The acceleration of the system when masses are left free is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q141_1.webp]]",
     [
       "$\\frac{2g}{3}$",
       "$\\frac{g}{3}$",
@@ -747,7 +747,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_acdd74bbd2d2.webp]]\n\nLet T be the tension in the string.\n\n$\\therefore$ 10g – T = 10a     ....(i)\n\nT – 5g = 5a             ....(ii)\n\nAdding (i) and (ii),\n\n$5g=15a\\Rightarrow a=\\frac{g}{3}m/{s}^2$"
   ],
   [
-    "As shown in the figure at point O a mass is performing vertical circular motion. The average velocity of the particle is increased, then at which point will the string break\n\n[[IMG:/assets/pyq-diagrams/physics/diag_57b224716396.webp]]",
+    "As shown in the figure at point O a mass is performing vertical circular motion. The average velocity of the particle is increased, then at which point will the string break\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2000_q145_1.webp]]",
     [
       "A",
       "B",

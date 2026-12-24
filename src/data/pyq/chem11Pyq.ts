@@ -24,7 +24,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "RE-NEET 2026 · Group 13 Elements Boron Family",
-    "• Aluminium has nine valence orbitals\n\n• Beryllium has four valence orbitals\n\n• Magnesium has a maximum covalency of six.\n\n• Boron has maximum covalency of four\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp0fqpc/1e1e6aa7-cfad-49ae-9d63-64b11342543f/55735f00-6e1c-11f1-900e-4106e508ad92/file-jaoe38c1mqp0fqpd.png]]"
+    "• Aluminium has nine valence orbitals\n\n• Beryllium has four valence orbitals\n\n• Magnesium has a maximum covalency of six.\n\n• Boron has maximum covalency of four\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_0526ce0dea0f.webp]]"
   ],
   [
     "Identify the incorrect statement from the following:",
@@ -72,7 +72,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2023 · Group 14 Elements Carbon Family",
-    "Coke : It is used as reducing agent in carbon reduction methods. (in metallurgical process)\nDiamond : It is a allotrope of carbon in which each carbon is $\\mathrm{sp}^{3}$ hybridised.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lho6uhlx/764e4ca9-6475-49fd-b62d-202aa83c8e93/e1a30d50-f2c2-11ed-809d-67228f56bb79/file-1lho6uhly.png]]\n\nFullerene : It contains pentagonal & hexagonal rings (cage like structure)\nGraphite : It is soft solid because graphite layers are bonded with weak Vander Wall attractions."
+    "Coke : It is used as reducing agent in carbon reduction methods. (in metallurgical process)\nDiamond : It is a allotrope of carbon in which each carbon is $\\mathrm{sp}^{3}$ hybridised.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_8d7647f077fd.webp]]\n\nFullerene : It contains pentagonal & hexagonal rings (cage like structure)\nGraphite : It is soft solid because graphite layers are bonded with weak Vander Wall attractions."
   ],
   [
     "Taking stability as the factor, which one of the following represents correct relationship?",
@@ -132,7 +132,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2022 Phase 1 · Group 13 Elements Boron Family",
-    "Each boron atoms in diborane uses sp[[SUP:3]] hybrid orbitals for bonding.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1l67ktww0/d5f2afde-28ac-4338-8590-02e3b5923427/dd3b3c00-0fd9-11ed-9c4d-73052477100a/file-1l67ktww1.png]]"
+    "Each boron atoms in diborane uses sp[[SUP:3]] hybrid orbitals for bonding.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_fc24a18a514c.webp]]"
   ],
   [
     "Which of the following oxide is amphoteric in nature?",
@@ -360,7 +360,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2011 Prelims · Group 14 Elements Carbon Family",
-    "Pyrosilicate contains two units of SiO[[SUB:4]][[SUP:4–]]\njoined along a corner containing oxygen atom.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek43kqnyd/7acae779-da18-4470-b621-14e87adb27ef/27e7ff50-1d56-11ea-a7bc-b7b08ce8d541/file-7kejek43kqnye-398w.jpg]]"
+    "Pyrosilicate contains two units of SiO[[SUB:4]][[SUP:4–]]\njoined along a corner containing oxygen atom.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_20d82b978b4a.webp]]"
   ],
   [
     "Which one of the following molecular hydrides acts as a Lewis acid?",
@@ -408,7 +408,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2009 · Group 14 Elements Carbon Family",
-    "Hydrolysis of (CH[[SUB:3]])[[SUB:2]]SiCl[[SUB:2]] followed by\ncondensation polymerization.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek458hrev/c87a7112-a2e5-4146-961a-621b4fbd7345/d40b6170-1e3f-11ea-a7bc-b7b08ce8d541/file-7kejek458hrew-500w.jpg]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek458mrut/1b1f2ef1-8035-4ce2-b3a4-52905ae004b4/5f6eab50-1e40-11ea-a7bc-b7b08ce8d541/file-7kejek458mruu-860w.jpg]]"
+    "Hydrolysis of (CH[[SUB:3]])[[SUB:2]]SiCl[[SUB:2]] followed by\ncondensation polymerization.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_31b6a606b225.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_fdcd6026c095.webp]]"
   ],
   [
     "Which of the following oxidation states are the most characteristic for lead and tin respectively?",

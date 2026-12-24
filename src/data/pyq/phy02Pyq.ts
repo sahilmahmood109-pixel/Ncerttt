@@ -15,7 +15,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Position (s)\n\n$$\\begin{aligned}&S=\\alpha{t}^2-\\beta t+\\gamma \\\\ &S={t}^2-6t+5...(i)\\end{aligned}$$\n\nVelocity ( $v$ )\n\n$v=\\frac{ds}{dt}=2t-6...(ii)$\n\nWhen $v=0=2t-6$\n\n$t=3\\ \\mathrm{s}$\n\nFrom (ii), graph between $(v/t)$\n\n[[IMG:/assets/pyq-diagrams/physics/diag_6bc65ba9dfcb.webp]]\n\n$$\\begin{aligned}&\\text{For distance} \\\\ &\\begin{aligned}&d=(+{A}_1)+{A}_2 \\\\ &d=\\frac{1}{2}\\times 3\\times 6+\\frac{1}{2}\\times 3\\times 6 \\\\ &d=3\\times 6=18 \\\\ &\\text{Average speed}(\\mathrm{Vavg})=\\frac{\\text{Distance}}{\\text{Time}}=\\frac{d}{\\Delta t}=\\frac{18}{6}=3{\\ \\mathrm{ms}}^{-1}\\end{aligned}\\end{aligned}$$"
   ],
   [
-    "The following plots show variation of velocity $(v)$ with time $(t)$ of a ball thrown vertically upward, and falling back. Which of the following plots is/are correct?\n\n[[IMG:/assets/pyq-diagrams/physics/diag_bf047c007551.webp]]",
+    "The following plots show variation of velocity $(v)$ with time $(t)$ of a ball thrown vertically upward, and falling back. Which of the following plots is/are correct?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q150_1.webp]]",
     [
       "C only",
       "D only",
@@ -75,12 +75,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "To find the ratio of the initial velocity to the initial acceleration of a particle moving along the $x$-axis, we need to differentiate the given position function with respect to time $t$.\n\nLet's start by writing the position function:\n\n$x=\\alpha{t}^4+\\beta{t}^2+\\gamma t+\\delta$\n\nTo find the velocity ($v$), we differentiate $x$ with respect to $t$:\n\n$v=\\frac{dx}{dt}=\\frac{d}{dt}(\\alpha{t}^4+\\beta{t}^2+\\gamma t+\\delta)$\n\nThis gives us:\n\n$v=4\\alpha{t}^3+2\\beta t+\\gamma$\n\nThe initial velocity is the velocity at $t=0$:\n\n$v(0)=4\\alpha(0{)}^3+2\\beta(0)+\\gamma=\\gamma$\n\nNext, to find the acceleration ($a$), we differentiate $v$ with respect to $t$:\n\n$a=\\frac{dv}{dt}=\\frac{d}{dt}(4\\alpha{t}^3+2\\beta t+\\gamma)$\n\nThis gives us:\n\n$a=12\\alpha{t}^2+2\\beta$\n\nThe initial acceleration is the acceleration at $t=0$:\n\n$a(0)=12\\alpha(0{)}^2+2\\beta=2\\beta$\n\nNow, we find the ratio of the initial velocity to the initial acceleration:\n\n$\\text{Ratio}=\\frac{v(0)}{a(0)}=\\frac{\\gamma}{2\\beta}$\n\nTherefore, the correct answer is:\n\nOption D: $\\gamma:2\\beta$"
   ],
   [
-    "The velocity $(v)-$ time $(t)$ plot of the motion of a body is shown below:\n\n[[IMG:/assets/pyq-diagrams/physics/diag_025264d558bc.webp]]\n\nThe acceleration $(a)-$ time $(t)$ graph that best suits this motion is :",
+    "The velocity $(v)-$ time $(t)$ plot of the motion of a body is shown below:\n\nThe acceleration $(a)-$ time $(t)$ graph that best suits this motion is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q191_1.webp]]",
     [
-      "[[IMG:/assets/pyq-diagrams/physics/diag_45caf139de34.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_e7079dedc40b.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_f396ea3e80f8.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_71d7b5c3697a.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q191_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q191_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q191_4.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q191_5.webp]]"
     ],
     3,
     "NEET 2024 · Graphs of Motion in One Dimension",
@@ -125,10 +125,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The position-time (x - t) graph for positive acceleration is",
     [
-      "[[IMG:/assets/pyq-diagrams/physics/diag_32588fd31d9b.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_4143ee9cb19f.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_e3934fbe0f75.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_7bc9b0072dc4.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q164_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q164_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q164_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q164_4.webp]]"
     ],
     2,
     "NEET 2022 Phase 2 · Graphs of Motion in One Dimension",
@@ -147,7 +147,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "${S}_{{n}^{th}}=u+\\frac{1}{2}a(2n-1)$\n\n${S}_{{1}^{st}}=\\frac{1}{2}g(2\\times 1-1)=\\frac{g}{2}$\n\n${S}_{{2}^{nd}}=\\frac{1}{2}g(2\\times 2-1)=3\\times(\\frac{1}{2}g)$\n\n${S}_{{3}^{rd}}=\\frac{1}{2}g(2\\times 3-1)=5\\times(\\frac{1}{2}g)$\n\n${S}_{{4}^{th}}=\\frac{1}{2}g(2\\times 4-1)=7\\times(\\frac{1}{2}g)$\n\n${S}_{{1}^{st}}:{S}_{{2}^{nd}}:{S}_{{3}^{rd}}:{S}_{{4}^{th}}$\n\n$=1:3:5:7$"
   ],
   [
-    "The displacement-time graphs of two moving particles make angles of 30${}^{\\circ}$ and 45${}^{\\circ}$ with the x-axis as shown in the figure. The ratio of their respective velocity is\n\n[[IMG:/assets/pyq-diagrams/physics/diag_fa297d839a73.webp]]",
+    "The displacement-time graphs of two moving particles make angles of 30${}^{\\circ}$ and 45${}^{\\circ}$ with the x-axis as shown in the figure. The ratio of their respective velocity is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q152_1.webp]]",
     [
       "$\\sqrt{3}$ : 1",
       "1 : 1",
@@ -411,7 +411,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "distance travelled in nth seconds\n\nS(n th) = u + $\\frac{a}{2}(2n-1)$\n\nHere u = 0, $a$ = $\\frac{4}{3}$m s[[SUP:$-$2]], n = 3\n\nS(3 rd) = $\\frac{4}{3\\times 2}(2\\times 3-1)$ = $\\frac{10}{3}$ m"
   ],
   [
-    "A particle shows distance - time curve as given in this figure. The maximum instaneous velocity of the particle is around the point\n\n[[IMG:/assets/pyq-diagrams/physics/diag_7579be00dff1.webp]]",
+    "A particle shows distance - time curve as given in this figure. The maximum instaneous velocity of the particle is around the point\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2008_q131_1.webp]]",
     [
       "D",
       "A",
@@ -675,7 +675,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The velocity increases uniformly, so the acceleration is constant and the average velocity is $\\frac{u+v}{2}$.\n\n$s=\\frac{u+v}{2}t=\\frac{20+60}{2}\\times 4=160\\ \\mathrm{km}$"
   ],
   [
-    "The displacement-time graph of a moving particle is shown below. The instantaneous velocity of the particle is negative at the point\n\n[[IMG:/assets/pyq-diagrams/physics/diag_89d7360eb6d8.webp]]",
+    "The displacement-time graph of a moving particle is shown below. The instantaneous velocity of the particle is negative at the point\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1994_q129_1.webp]]",
     [
       "$E$",
       "$F$",
@@ -701,10 +701,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following curve does not represent motion in one dimension?",
     [
-      "[[IMG:/assets/pyq-diagrams/physics/diag_b64d121e7202.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_fd83c8b27577.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_0ac456d606a0.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_f448c4dbaa67.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1992_q121_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1992_q121_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1992_q121_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1992_q121_4.webp]]"
     ],
     2,
     "AIPMT 1992 · Graphs of Motion in One Dimension",

@@ -15,7 +15,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\text{ During free expansion }$\n$\\Delta S_{\\text{system }}=nR\\ln \\frac{V_{2}}{V_{1}}$\n$\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ =2.303\\times 2\\times R\\times \\log \\frac{100}{10}$\n$\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ =4.606R$\n$\\Delta S_{\\text{surroundings }}=0\\text{ as }q=0$"
   ],
   [
-    "$\\text{ Consider the reversible processes for }1.0\\ \\mathrm{mol}\\text{ of an ideal gas as shown in the figure. }$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp2k68k/09eddce8-fca0-4911-9ccc-ee58c5438855/a2f1f540-6e24-11f1-900e-4106e508ad92/file-jaoe38c1mqp2k68l.png]]\n\n$w_{1},w_{2},w_{3}$ and $w_{4}$ represent work done (in calories) in the processes $1,2,3$ and 4 , respectively; $\\Delta U_{2}$ and $\\Delta U_{4}$ are changes in the internal energy for the processes 2 and 4, respectively.\n[use $\\mathrm{R}=2\\mathrm{cal}\\mathrm{K}^{-1}\\ \\mathrm{mol}^{-1}$ ]\nThe correct option is",
+    "$\\text{ Consider the reversible processes for }1.0\\ \\mathrm{mol}\\text{ of an ideal gas as shown in the figure. }$\n\n$w_{1},w_{2},w_{3}$ and $w_{4}$ represent work done (in calories) in the processes $1,2,3$ and 4 , respectively; $\\Delta U_{2}$ and $\\Delta U_{4}$ are changes in the internal energy for the processes 2 and 4, respectively.\n[use $\\mathrm{R}=2\\mathrm{cal}\\mathrm{K}^{-1}\\ \\mathrm{mol}^{-1}$ ]\nThe correct option is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q125_1.webp]]",
     [
       "$\\mathrm{w}_{1}+\\mathrm{w}_{2}+\\mathrm{w}_{3}+\\mathrm{w}_{4}=0$",
       "$\\mathrm{w}_{1}+\\mathrm{w}_{3}=-2\\ \\mathrm{T}_{1}\\ln \\frac{\\ \\mathrm{V}_{2}}{\\ \\mathrm{V}_{1}}-2\\ \\mathrm{T}_{2}\\ln \\frac{\\ \\mathrm{V}_{4}}{\\ \\mathrm{V}_{3}}$",
@@ -77,14 +77,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "$\\mathrm{C}(\\mathrm{s})+2\\mathrm{H}_{2}(\\ \\mathrm{g})\\rightarrow \\mathrm{CH}_{4}(\\ \\mathrm{g});\\Delta \\mathrm{H}=-74.8\\ \\mathrm{kJ}\\ \\mathrm{mol}^{-1}$. Which of the following diagrams gives an accurate representation of the above reaction? [ $\\mathrm{R}\\rightarrow$ reactants; $\\mathrm{P}\\rightarrow$ products]",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mc90o5pn/1f9603e5-6f9e-451a-b186-377133b53878/add27bb0-5025-11f0-bca2-473aab5a5cd7/file-jaoe38c1mc90o5po.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mc90pbe0/23d69fae-dda0-4725-8fdf-1e8762bf04b0/ce043680-5025-11f0-bca2-473aab5a5cd7/file-jaoe38c1mc90pbe1.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mc90q9jt/b9f7ad8b-5365-47c9-8584-ef8a93e0bcc6/e867bc90-5025-11f0-bca2-473aab5a5cd7/file-jaoe38c1mc90q9ju.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mc90r2kc/8f774f67-15a3-44f7-8c2b-999ff412632a/fed17fc0-5025-11f0-bca2-473aab5a5cd7/file-jaoe38c1mc90r2kd.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q109_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q109_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q109_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q109_4.webp]]"
     ],
     3,
     "NEET 2025 · Reactions Related To Enthalpies And Hesss Law",
-    "$\\Delta \\mathrm{H}=-74.8\\mathrm{k}\\mathrm{J}\\mathrm{mol}^{-1}$, it is an exothermic reaction.\nSo, accurate representation is\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mc90q9jt/b9f7ad8b-5365-47c9-8584-ef8a93e0bcc6/e867bc90-5025-11f0-bca2-473aab5a5cd7/file-jaoe38c1mc90q9ju.png]]"
+    "$\\Delta \\mathrm{H}=-74.8\\mathrm{k}\\mathrm{J}\\mathrm{mol}^{-1}$, it is an exothermic reaction.\nSo, accurate representation is\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ef47c3d8fa0d.webp]]"
   ],
   [
     "Choose the correct statement for the work done in the expansion and heat absorbed or released when\n5 litres of an ideal gas at 10 atmospheric pressure isothermally expands into vacuum until volume is\n15 litres :",
@@ -108,7 +108,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2024 (Re-Examination) · Reactions Related To Enthalpies And Hesss Law",
-    "For endothermic reactions,\n\n$\\Delta H_{r}=\\text{ positive (Heat is absorbed) }$\n$\\Delta H=E_{a(f)}-E_{a(b)}$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly0q9p9u/af08f3a3-5c1c-47c4-b109-f372056b76ab/b4010120-366b-11ef-a30b-fb8cc7de00c2/file-jaoe38c1ly0q9p9v.png]]"
+    "For endothermic reactions,\n\n$\\Delta H_{r}=\\text{ positive (Heat is absorbed) }$\n$\\Delta H=E_{a(f)}-E_{a(b)}$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_e24892996323.webp]]"
   ],
   [
     "For the following reaction at $300\\ \\mathrm{K}$\n$\\mathrm{A}_{2}(\\ \\mathrm{g})+3\\ \\mathrm{B}_{2}(\\ \\mathrm{g})\\rightarrow 2\\mathrm{AB}_{3}(\\ \\mathrm{g})$\nthe enthalpy change is $+15\\ \\mathrm{kJ}$, then the internal energy change is :",
@@ -221,14 +221,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following p-V curve represents maximum work done?",
     [
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1l67jyem6/2835b2e4-802b-4660-b285-c29d8fb1206b/710822d0-0fd6-11ed-a125-f591546e6d4c/file-1l67jyem7.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1l67k3zfv/696ac3d3-f8fe-47c3-9877-45bf167a4c48/0c2a2fb0-0fd7-11ed-9c4d-73052477100a/file-1l67k3zfw.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1l67k5w3l/3e6d711e-7e85-4f1c-a379-8b5cc83f83b5/4133c310-0fd7-11ed-9c4d-73052477100a/file-1l67k5w3m.png]]",
-      "[[IMG:https://app-content.cdn.examgoal.net/image/1l67k6czo/81b5aecc-8472-4f13-b0e2-67a92fd9b1e0/4e405e60-0fd7-11ed-9c4d-73052477100a/file-1l67k6czq.png]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q085_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q085_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q085_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q085_4.webp]]"
     ],
     2,
     "NEET 2022 Phase 1 · Fundamentals Of Thermodynamics",
-    "Work done under any thermodynamic process can be determined by area under the 'p-V' graph. As it can be observed maximum area is covered in option '2'.\n1.\n[[IMG:https://app-content.cdn.examgoal.net/image/1l67kceju/8785a2b1-0129-4ebd-ab1f-be8e08bb1ad6/f64f70a0-0fd7-11ed-9c4d-73052477100a/file-1l67kcejv.png]]\n\n2.\n[[IMG:https://app-content.cdn.examgoal.net/image/1l67kdk6p/c50394ba-780d-4460-b2df-e4071bb3ef1c/1678ee10-0fd8-11ed-9c4d-73052477100a/file-1l67kdk6q.png]]\n\n3.\n[[IMG:https://app-content.cdn.examgoal.net/image/1l67keyd8/8f5209ce-1b16-4c39-a3e7-4d27ab20ca75/3d3c7bc0-0fd8-11ed-9c4d-73052477100a/file-1l67keyd9.png]]\n\n4.\n[[IMG:https://app-content.cdn.examgoal.net/image/1l67kfvbf/b4b3b894-b138-41b1-a1b7-9f5a678cb8b8/56b071b0-0fd8-11ed-9c4d-73052477100a/file-1l67kfvbg.png]]"
+    "Work done under any thermodynamic process can be determined by area under the 'p-V' graph. As it can be observed maximum area is covered in option '2'.\n1.\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_3fae4a804147.webp]]\n\n2.\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d45f1328260d.webp]]\n\n3.\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_7913160c2efe.webp]]\n\n4.\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_f940fecae080.webp]]"
   ],
   [
     "Which one among the following is the correct option for right relationship between C[[SUB:P]] and C[[SUB:V]] for one mole of ideal gas?",
@@ -327,7 +327,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Expansion against a constant external pressure: $w=-p_{ex}(V_{f}-V_{i})$\n$w=-10^{5}\\times (10^{-2}-10^{-3})=-10^{5}\\times 9\\times 10^{-3}\\ \\mathrm{J}$\n$w=-900\\ \\mathrm{J}$ (negative, because the gas does work on the surroundings)"
   ],
   [
-    "Reversible expansion of an ideal gas under isothermal and adiabatic conditions are as shown in the figure.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvil5rjv/f2670967-5d7f-4913-9c1b-20003a042f35/f81338b0-cd90-11f1-9134-b3e96126f840/file-6y3zli1mvil5rjw.png]]\n\nAB $\\rightarrow$ Isothermal expansion\nAC $\\rightarrow$ Adiabatic expansion\nWhich of the following options is not correct?",
+    "Reversible expansion of an ideal gas under isothermal and adiabatic conditions are as shown in the figure.\n\nAB $\\rightarrow$ Isothermal expansion\nAC $\\rightarrow$ Adiabatic expansion\nWhich of the following options is not correct?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019-odisha_q087_1.webp]]",
     [
       "$T_{C}>T_{A}$",
       "$\\Delta S_{\\mathrm{isothermal}}>\\Delta S_{\\mathrm{adiabatic}}$",
@@ -639,7 +639,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "We know, $\\Delta$G = $\\Delta$H – T$\\Delta$S\n\nFor reaction to be spontaneous, $\\Delta$G < 0\n\n$\\Rightarrow$ $\\Delta$H – T$\\Delta$S < 0\n\n$\\Rightarrow$ 170 $\\times$ 10[[SUP:3]] - T(170) < 0\n\n$\\Rightarrow$ T > 1000 K\n\nAmong the given temperatures, only 1110 K is\ngreater than 1000 K thus, at this temperate the reaction will be spontaneous."
   ],
   [
-    "From the following bond energies :\n\nH $-$ H bond energy   : 431.37 kJ mol[[SUP:$-$1]]\n\nC $=$ C bond energy   : 606.10 kJ mol[[SUP:$-$1]]\n\nC $-$ C bond energy   : 336.49 kJ mol[[SUP:$-$1]]\n\nC $-$ H bond energy   : 410.50 kJ mol[[SUP:$-$1]]\n\nEnthalpy for the reaction,\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3jd1ghw/cd043d64-8eee-4669-b1c2-ac28a4ab8da4/5e064840-1238-11ea-a7bc-b7b08ce8d541/file-7kejek3jd1ghx-860w.jpg]]\n\nwill be",
+    "From the following bond energies :\n\nH $-$ H bond energy   : 431.37 kJ mol[[SUP:$-$1]]\n\nC $=$ C bond energy   : 606.10 kJ mol[[SUP:$-$1]]\n\nC $-$ C bond energy   : 336.49 kJ mol[[SUP:$-$1]]\n\nC $-$ H bond energy   : 410.50 kJ mol[[SUP:$-$1]]\n\nEnthalpy for the reaction,\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b418b0cfa283.webp]]\n\nwill be",
     [
       "$-$ 243.6 kJ mol[[SUP:$-$1]]",
       "$-$ 120.0 kJ mol[[SUP:$-$1]]",
@@ -1169,10 +1169,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "For the reaction $\\mathrm{N}_{2}+3\\mathrm{H}_{2}\\rightleftharpoons 2\\mathrm{NH}_{3}$, $\\Delta H=?$",
     [
-      "$\\Delta E+2RT$",
-      "$\\Delta E-2RT$",
-      "$\\Delta H=RT$",
-      "$\\Delta E-RT$"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_4.webp]]"
     ],
     2,
     "AIPMT 1991 · First Law Of Thermodynamics",

@@ -48,7 +48,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2026 · Relative Lowering Of Vapour Pressure And Roults Law",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosg1iky/6b9720f4-8bcf-4365-8fad-8ffa220b6259/471b0320-4867-11f1-9a9b-01b18b992690/file-jaoe38c1mosg1ikz.png]]\n\nAcetone and chloroform show negative deviation from Raoult's law due to stronger H-bonding between acetone and chloroform mixture.\nHence, escaping tendency decreases\n∴ Vapour pressure decreases\n∴ Boiling point increases."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a0c8c9e60b6c.webp]]\n\nAcetone and chloroform show negative deviation from Raoult's law due to stronger H-bonding between acetone and chloroform mixture.\nHence, escaping tendency decreases\n∴ Vapour pressure decreases\n∴ Boiling point increases."
   ],
   [
     "Match List-I with List-II\n\n[[TABLE]]\n[[TH]] || List - I (Example) || || List - II (Type of Solution)\nA || Humidity || I || Solid in solid\nB || Alloys || II || Liquid in gas\nC || Amalgams || III || Solid in gas\nD || Smoke || IV || Liquid in solid\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",

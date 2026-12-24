@@ -24,7 +24,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "RE-NEET 2026 · Oxidation Number",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvy9vzld/0ddeab4c-decf-4e0f-9282-493c971c2229/6e2a6610-d631-11f1-ac00-bf8977ce7098/file-6y3zli1mvy9vzle.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_51a45279a8cc.webp]]"
   ],
   [
     "Consider the following compounds :\n\n$\\underline{\\mathrm{K}}\\mathrm{O}_{2},\\mathrm{H}_{2}\\underline{\\mathrm{O}}_{2}$ and $\\mathrm{H}_{2}\\underline{S}O_{4}$\n\nThe oxidation state of the underlined elements in them are, respectively,",
@@ -36,7 +36,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2025 · Oxidation Number",
-    "$\\mathrm{KO}_{2}\\rightarrow$ Alkali metal always shows +1 oxidation state. Therefore oxidation state of K is +1 .\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1maqggjh6/e8e443e9-8bbf-45f2-a50e-8c15dcac02a4/50547890-3224-11f0-a43e-814dcd00b460/file-jaoe38c1maqggjh7.png]]\nOxidation state of oxygen in $\\mathrm{H}_{2}\\mathrm{O}_{2}$ is -1\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1maqghmtq/6b23ecc9-a533-463a-afb8-7c4c202b10c8/6eb9fee0-3224-11f0-a43e-814dcd00b460/file-jaoe38c1maqghmtr.png]]\nOxidation state of sulphur in $\\mathrm{H}_{2}\\mathrm{SO}_{4}$ is +6 ."
+    "$\\mathrm{KO}_{2}\\rightarrow$ Alkali metal always shows +1 oxidation state. Therefore oxidation state of K is +1 .\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_48d46ec10205.webp]]\nOxidation state of oxygen in $\\mathrm{H}_{2}\\mathrm{O}_{2}$ is -1\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_55042ed15103.webp]]\nOxidation state of sulphur in $\\mathrm{H}_{2}\\mathrm{SO}_{4}$ is +6 ."
   ],
   [
     "The oxidation states not shown by Mn in given reaction are :\n$3\\mathrm{MnO}_{4}^{2-}+4\\mathrm{H}^{+}\\longrightarrow 2\\mathrm{MnO}_{4}^{-}+\\mathrm{MnO}_{2}+2\\mathrm{H}_{2}\\mathrm{O}$\nA. +6\nB. +2\nC. +4\nD. +7\nE. +3\nChoose the most appropriate answer from the options given below :",
@@ -60,7 +60,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2024 · Oxidation And Reduction Reactions",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1lvwh2caq/aa489736-a6ba-4823-8cad-0311f739643a/23cc8a20-0c7c-11ef-9031-83702d811e3d/file-1lvwh2car.png]]\n\nThis is not a redox reaction as there is no change in oxidation state."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_322cf2212287.webp]]\n\nThis is not a redox reaction as there is no change in oxidation state."
   ],
   [
     "The correct option for a redox couple is:",
@@ -132,7 +132,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2020 Phase 1 · Oxidation Number",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1kiwsq3y7/87a3cbf5-1791-4a47-827f-0bb9792fbca4/239fc0f0-4293-11eb-a33e-6b3c646419c1/file-1kiwsq3y8-1040w.jpeg]]\n\nChange in oxidation state of carbon is from $-$\n4 to + 4"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c8426c69ddb7.webp]]\n\nChange in oxidation state of carbon is from $-$\n4 to + 4"
   ],
   [
     "The oxidation state of Cr in $\\mathrm{CrO}_{6}$ is",
@@ -156,7 +156,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2019 · Types Of Redox Reactions",
-    "In a disproportionation reaction, same substance\nundergoes oxidation (increase in oxidation number)\nand reduction (decrease in oxidation number\nforming two different products.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkkacqjkrh/bf5be56e-1554-43c8-aaf6-d61eddedbc16/33abafe0-9929-11ea-aedc-f1c8d8e0194b/file-1qpqahkkacqjkri-500w.png]]"
+    "In a disproportionation reaction, same substance\nundergoes oxidation (increase in oxidation number)\nand reduction (decrease in oxidation number\nforming two different products.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_8d46b25cc750.webp]]"
   ],
   [
     "The correct order of N-compounds in its\ndecreasing order of oxidation states is",
@@ -216,7 +216,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2014 · Oxidation And Reduction Reactions",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3jdlut4/76494c44-0162-46f2-be90-a22f5e7a3b84/95434b80-123a-11ea-a7bc-b7b08ce8d541/file-7kejek3jdlut5-320w.jpg]]\n\nSo, H[[SUB:2]]O[[SUB:2]] acts as reducing agent in all those reactions\nin which O[[SUB:2]] is evolved."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_650103d6072a.webp]]\n\nSo, H[[SUB:2]]O[[SUB:2]] acts as reducing agent in all those reactions\nin which O[[SUB:2]] is evolved."
   ],
   [
     "In acidic medium, H[[SUB:2]]O[[SUB:2]] changes Cr[[SUB:2]]O[[SUB:7]][[SUP:2-]] to CrO[[SUB:5]] which has two\n\n($-$O$-$O$-$) bonds. Oxidation state of Cr in CrO[[SUB:5]] is",
@@ -228,7 +228,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2014 · Oxidation Number",
-    "CrO[[SUB:5]]\nhas butterfly structure having two\nperoxo bonds.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3je6s7v/9402d8ad-219f-436c-879a-f0267a954ede/db4102b0-123c-11ea-a7bc-b7b08ce8d541/file-7kejek3je6s7w-194w.jpg]]\n\nPeroxo oxygen has –1 oxidation state.\n\nLet oxidation state of Cr be ‘x’\n\nCrO5\n: x + 4(–1) + 1 (–2) = 0\n\n$\\Rightarrow$ x = +6"
+    "CrO[[SUB:5]]\nhas butterfly structure having two\nperoxo bonds.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_deb5a4dafb43.webp]]\n\nPeroxo oxygen has –1 oxidation state.\n\nLet oxidation state of Cr be ‘x’\n\nCrO5\n: x + 4(–1) + 1 (–2) = 0\n\n$\\Rightarrow$ x = +6"
   ],
   [
     "When Cl[[SUB:2]] gas reacts with hot and concentrated sodium hydroxide solution, the oxidation number of chlorine changes from",
@@ -240,7 +240,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2012 Prelims · Types Of Redox Reactions",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3keh98w/e64a4e0a-37fe-42f2-9125-7464706e660f/c7262100-12ca-11ea-a7bc-b7b08ce8d541/file-7kejek3keh98x-320w.jpg]]\n\nThis is an example of disproportionation reaction\nand oxidation state of chlorine changes from 0 to\n–1 and +5."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_92c23748892d.webp]]\n\nThis is an example of disproportionation reaction\nand oxidation state of chlorine changes from 0 to\n–1 and +5."
   ],
   [
     "A mixture of potassium chlorate, oxalic acid and sulphuric acid is heated. During the reaction which element undergoes maximum change in the oxidation number?",

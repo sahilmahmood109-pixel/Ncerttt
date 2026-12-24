@@ -96,7 +96,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2024 · Chemical Equilibrium Law Of Mass Action And Equilibrium Constant",
-    "$2\\mathrm{NO}_{(\\mathrm{g})}\\rightleftharpoons \\mathrm{N}_{2(\\ \\mathrm{g})}+\\mathrm{O}_{2(\\ \\mathrm{g})}$\n$\\mathrm{K}_{c}=\\frac{[\\mathrm{N}_{2}][\\mathrm{O}_{2}]}{[\\mathrm{NO}]^{2}}$\n$\\ =\\frac{3\\times 10^{-3}\\times 4.2\\times 10^{-3}}{2.8\\times 10^{-3}\\times 2.8\\times 10^{-3}}$\n$\\ =1.607$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lvxcxzk5/2fa440e1-49a3-4a64-96c4-e058a645dceb/cedb0e60-0cf8-11ef-8404-b1bcafd2a6d1/file-1lvxcxzk6.png]]\n\n$\\mathrm{K}_{\\mathrm{c}}=\\frac{0.05\\alpha \\times 0.05\\alpha}{(0.1-0.1\\alpha )^{2}}$\n\n$\\mathrm{K}_{\\mathrm{c}}=\\frac{0.05\\alpha \\times 0.05\\alpha}{0.01(1-\\alpha )^{2}}$\n$1.607=\\frac{(0.05)^{2}\\alpha ^{2}}{0.01(1-\\alpha )^{2}}$\n$\\frac{\\alpha ^{2}}{(1-\\alpha )^{2}}=\\frac{1.607\\times (0.1)^{2}}{(0.05)^{2}}$\n$\\frac{\\alpha}{1-\\alpha}=\\frac{1.27\\times 0.1}{0.05}$\n$\\frac{\\alpha}{1-\\alpha}=2.54$\n$\\alpha =2.54-2.54\\alpha$\n$3.54\\alpha =2.54$\n$\\alpha =\\frac{2.54}{3.54}=0.717$"
+    "$2\\mathrm{NO}_{(\\mathrm{g})}\\rightleftharpoons \\mathrm{N}_{2(\\ \\mathrm{g})}+\\mathrm{O}_{2(\\ \\mathrm{g})}$\n$\\mathrm{K}_{c}=\\frac{[\\mathrm{N}_{2}][\\mathrm{O}_{2}]}{[\\mathrm{NO}]^{2}}$\n$\\ =\\frac{3\\times 10^{-3}\\times 4.2\\times 10^{-3}}{2.8\\times 10^{-3}\\times 2.8\\times 10^{-3}}$\n$\\ =1.607$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_70a74f680761.webp]]\n\n$\\mathrm{K}_{\\mathrm{c}}=\\frac{0.05\\alpha \\times 0.05\\alpha}{(0.1-0.1\\alpha )^{2}}$\n\n$\\mathrm{K}_{\\mathrm{c}}=\\frac{0.05\\alpha \\times 0.05\\alpha}{0.01(1-\\alpha )^{2}}$\n$1.607=\\frac{(0.05)^{2}\\alpha ^{2}}{0.01(1-\\alpha )^{2}}$\n$\\frac{\\alpha ^{2}}{(1-\\alpha )^{2}}=\\frac{1.607\\times (0.1)^{2}}{(0.05)^{2}}$\n$\\frac{\\alpha}{1-\\alpha}=\\frac{1.27\\times 0.1}{0.05}$\n$\\frac{\\alpha}{1-\\alpha}=2.54$\n$\\alpha =2.54-2.54\\alpha$\n$3.54\\alpha =2.54$\n$\\alpha =\\frac{2.54}{3.54}=0.717$"
   ],
   [
     "K[[SUB:p]] for the following reaction is 3.0 at 1000 K.\nCO[[SUB:2]](g) + C(s) $\\rightleftharpoons$ 2CO(g)\nWhat will be the value of K[[SUB:c]] for the reaction at the same temperature?\n(Given : R = 0.083 L bar K[[SUP:$-$1]] mol[[SUP:$-$1]])",
@@ -375,7 +375,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Option C is incorrect as the value of K[[SUB:P]]\ngiven is wrong. It should have been\n\nK[[SUB:P]] = $\\frac{P_{CO2}}{P_{CH4}\\times [P_{O2}]^{2}}$"
   ],
   [
-    "Equilibrium constants K[[SUB:1]] and K[[SUB:2]] for the following equilibria:\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3bnye0l/68acbfdf-7dbc-424b-adef-f746f56fb7ea/c7e7fa50-0dfc-11ea-a7bc-b7b08ce8d541/file-7kejek3bnye0m-500w.jpg]]\n\nare related as",
+    "Equilibrium constants K[[SUB:1]] and K[[SUB:2]] for the following equilibria:\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_66608dac1d10.webp]]\n\nare related as",
     [
       "K[[SUB:2]] = 1/K[[SUB:1]][[SUP:2]]",
       "K[[SUB:2]] = K[[SUB:1]][[SUP:2]]",
@@ -660,7 +660,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2023 · Ostwalds Dilution Law And Concept Of Acid And Base",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1lrni5la1/a7b465b0-1093-4a35-a575-eab308db4626/7beebe90-b85c-11ee-ad1a-8d2807b9529d/file-6y3zli1lrni5la2.png]]\n\ncan not act as lewis acid because they does not contain vacant orbital\nBF${}_{3}$ $\\rightarrow$ Contains vacant orbital on central atom (Boron)."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_f657c0f8ff5b.webp]]\n\ncan not act as lewis acid because they does not contain vacant orbital\nBF${}_{3}$ $\\rightarrow$ Contains vacant orbital on central atom (Boron)."
   ],
   [
     "0.01 M acetic acid solution is 1% ionised, then pH of this acetic acid solution is :",
@@ -732,7 +732,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2020 Phase 1 · Solubility Product And Common Ion Effect",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1kiwse25y/056a23f1-52ab-4016-b02c-65c44c66a97e/d4892160-4291-11eb-a33e-6b3c646419c1/file-1kiwse25z-680w.jpeg]]\n\nTotal [OH[[SUP:-]]] = 2s + 0.1 $\\simeq$ 0.1\n\nIonic product = [Ni[[SUP:2+]]][OH[[SUP:-]]][[SUP:2]]\n\n$\\Rightarrow$ 2 $\\times$ 10[[SUP:-15]] = s(0.1)[[SUP:2]]\n\n$\\Rightarrow$ s = 2 $\\times$ 10[[SUP:-13]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_0192e12dc94c.webp]]\n\nTotal [OH[[SUP:-]]] = 2s + 0.1 $\\simeq$ 0.1\n\nIonic product = [Ni[[SUP:2+]]][OH[[SUP:-]]][[SUP:2]]\n\n$\\Rightarrow$ 2 $\\times$ 10[[SUP:-15]] = s(0.1)[[SUP:2]]\n\n$\\Rightarrow$ s = 2 $\\times$ 10[[SUP:-13]]"
   ],
   [
     "The pH of $0.01\\ \\mathrm{M}\\ \\mathrm{NaOH}\\ (\\mathrm{aq})$ solution will be",

@@ -24,7 +24,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "RE-NEET 2026 · Isomerism Of Coordination Compounds",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp0fhqj/c56ddd7e-629e-4c3e-b3bf-4322a0d8e590/4e8625b0-6e1c-11f1-900e-4106e508ad92/file-jaoe38c1mqp0fhqk.png]]\n\n$[\\mathrm{Fe}(\\mathrm{ox})_{3}]^{3-}\\text{ is optically active and chiral with two non-superimposable mirror images. }$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp0fi55/6c95e2a6-7f7b-40fd-beeb-128d5be55559/4ed66890-6e1c-11f1-900e-4106e508ad92/file-jaoe38c1mqp0fi56.png]]\n\nPlane of symmetry (POS) is present in given species.\n$\\therefore$ It is NOT chiral and optically inactive."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_fae8a728e0dc.webp]]\n\n$[\\mathrm{Fe}(\\mathrm{ox})_{3}]^{3-}\\text{ is optically active and chiral with two non-superimposable mirror images. }$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_1bafeb30c2cf.webp]]\n\nPlane of symmetry (POS) is present in given species.\n$\\therefore$ It is NOT chiral and optically inactive."
   ],
   [
     "The complex which has facial and meridional isomers is\n(Given : py = pyridine and en = $\\mathrm{H}_{2}\\ \\mathrm{N}-\\mathrm{CH}_{2}-\\mathrm{CH}_{2}-\\mathrm{NH}_{2}$ )",
@@ -72,7 +72,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "RE-NEET 2026 · Crystal Field Theory Cft",
-    "In $[\\mathrm{Ti}(\\mathrm{H}_{2}\\mathrm{O})_{6}]^{3+}\\Rightarrow \\mathrm{Ti}^{3+}\\Rightarrow [\\mathrm{Ar}]4\\ \\mathrm{s}^{0}3\\ \\mathrm{d}^{1}$\nNumber of unpaired electron $=1$\n$\\ln [\\mathrm{Mn}(\\mathrm{CN})_{6}]^{3-}\\Rightarrow \\mathrm{Mn}^{3+}\\Rightarrow [\\mathrm{Ar}]4\\ \\mathrm{s}^{0}3\\ \\mathrm{d}^{4}$\n$\\text{ Number of unpaired electrons }=2$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp0fs7m/379c8120-f8de-4805-b52f-e4372d35bf66/569d8720-6e1c-11f1-900e-4106e508ad92/file-jaoe38c1mqp0fs7n.png]]\n\n$\\ln [\\mathrm{Fe}(\\mathrm{CN})_{6}]^{3-}\\Rightarrow \\mathrm{Fe}^{3+}\\Rightarrow [\\mathrm{Ar}]4\\ \\mathrm{s}^{0}3\\ \\mathrm{d}^{5}$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp0fsxe/cb7d6911-0674-472c-87be-432235dbbf3c/572b2120-6e1c-11f1-900e-4106e508ad92/file-jaoe38c1mqp0fsxf.png]]\n\n$\\text{ Number of unpaired electron = }1$"
+    "In $[\\mathrm{Ti}(\\mathrm{H}_{2}\\mathrm{O})_{6}]^{3+}\\Rightarrow \\mathrm{Ti}^{3+}\\Rightarrow [\\mathrm{Ar}]4\\ \\mathrm{s}^{0}3\\ \\mathrm{d}^{1}$\nNumber of unpaired electron $=1$\n$\\ln [\\mathrm{Mn}(\\mathrm{CN})_{6}]^{3-}\\Rightarrow \\mathrm{Mn}^{3+}\\Rightarrow [\\mathrm{Ar}]4\\ \\mathrm{s}^{0}3\\ \\mathrm{d}^{4}$\n$\\text{ Number of unpaired electrons }=2$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_52aeb1467f8f.webp]]\n\n$\\ln [\\mathrm{Fe}(\\mathrm{CN})_{6}]^{3-}\\Rightarrow \\mathrm{Fe}^{3+}\\Rightarrow [\\mathrm{Ar}]4\\ \\mathrm{s}^{0}3\\ \\mathrm{d}^{5}$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_e9eb9bce4f43.webp]]\n\n$\\text{ Number of unpaired electron = }1$"
   ],
   [
     "$\\text{ Match List I with List II : }$\n\n[[TABLE]]\n[[TH]]List-I (Complex) || List-II (Type of isomerism)\nA. || $[\\mathrm{Pt}(\\mathrm{NH}_{3})_{2}\\mathrm{Cl}_{2}]$ || I. || Optical\nB. || $[\\mathrm{Co}(\\mathrm{en})_{3}]^{3+}$ || II. || Solvate\nC. || $[\\mathrm{Co}(\\mathrm{NH}_{3})_{5}\\mathrm{NO}_{2}]\\mathrm{Cl}_{2}$ || III. || Geometrical\nD. || $[\\mathrm{Cr}(\\mathrm{H}_{2}\\mathrm{O})_{6}]\\mathrm{Cl}_{3}$ || IV. || Linkage\n[[/TABLE]]\n\nChoose the correct answer from the options given below :",
@@ -84,7 +84,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2026 · Isomerism Of Coordination Compounds",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mosftwam/acab7af4-f34d-4b6a-a2c6-67c29acaad12/73440e20-4866-11f1-9a9b-01b18b992690/file-jaoe38c1mosftwci.png]]\nC. $[\\mathrm{Co}(\\mathrm{NH}_{3})_{5}\\mathrm{NO}_{2}]\\mathrm{Cl}_{2}$ and $[\\mathrm{Co}(\\mathrm{NH}_{3})_{5}(\\mathrm{ONO})]\\mathrm{Cl}_{2}$ are linkage isomers\nD. $[\\mathrm{Cr}(\\mathrm{H}_{2}\\mathrm{O})_{6}]\\mathrm{Cl}_{3}$ and $[\\mathrm{Cr}(\\mathrm{H}_{2}\\mathrm{O})_{5}\\mathrm{Cl}]\\mathrm{Cl}_{2}\\cdot \\mathrm{H}_{2}\\mathrm{O}$ are solvate isomers"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_6dec61b67f07.webp]]\nC. $[\\mathrm{Co}(\\mathrm{NH}_{3})_{5}\\mathrm{NO}_{2}]\\mathrm{Cl}_{2}$ and $[\\mathrm{Co}(\\mathrm{NH}_{3})_{5}(\\mathrm{ONO})]\\mathrm{Cl}_{2}$ are linkage isomers\nD. $[\\mathrm{Cr}(\\mathrm{H}_{2}\\mathrm{O})_{6}]\\mathrm{Cl}_{3}$ and $[\\mathrm{Cr}(\\mathrm{H}_{2}\\mathrm{O})_{5}\\mathrm{Cl}]\\mathrm{Cl}_{2}\\cdot \\mathrm{H}_{2}\\mathrm{O}$ are solvate isomers"
   ],
   [
     "Which one of the following is an ambidentate ligand?",
@@ -144,7 +144,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2024 (Re-Examination) · Nomenclature Of Coordination Compounds",
-    "Ethylene diaminetetraacetate\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly067cz1/0889132d-9ab0-4274-a196-00a7d015635d/3c585c70-361d-11ef-b9ac-151d0aafa42d/file-jaoe38c1ly067d15.png]]\n\nIt is hexadentate as it can bind through two nitrogen and four oxygen atoms to a central metal ion."
+    "Ethylene diaminetetraacetate\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_890cf7e044c6.webp]]\n\nIt is hexadentate as it can bind through two nitrogen and four oxygen atoms to a central metal ion."
   ],
   [
     "Which of the following is not an ambidentate ligand?",
@@ -156,7 +156,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2024 (Re-Examination) · Nomenclature Of Coordination Compounds",
-    "Ambidentate ligands are those ligands which have two different donor atoms and either of two donor atom is attached to the metal during complex formation.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly09bdl7/f94314ba-e0e1-4bd6-9505-979accc33288/6766bcc0-3629-11ef-a05f-cb2126b8c389/file-jaoe38c1ly09bdl8.png]]"
+    "Ambidentate ligands are those ligands which have two different donor atoms and either of two donor atom is attached to the metal during complex formation.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_a456915f0758.webp]]"
   ],
   [
     "$[\\mathrm{Mn}_{2}(\\mathrm{CO})_{10}]$ and $[\\mathrm{Co}_{2}(\\mathrm{CO})_{8}]$ structures have\nA. Metal-Metal linkage\nB. Terminal CO groups\nC. Bridging CO groups\nD. Metal in zero oxidation state\nChoose the correct answer from the options given below",
@@ -168,7 +168,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2024 (Re-Examination) · Application Of Coordination Compound And Organometallic Compounds",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1ly0v43g6/74bda44e-3ffc-4805-be63-ea4b58feaf69/a5bef870-367e-11ef-9361-ddcbb8a49b50/file-jaoe38c1ly0v43hz.png]]\n\nA. Metal-Metal linkage present.\nB. Terminal CO groups are present\nC. In $[\\mathrm{Mn}_{2}(\\mathrm{CO})_{10}]$ bridging $\\mathrm{CO}$ groups are not present.\nD. Metal is in zero oxidation state."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4104aad26f4e.webp]]\n\nA. Metal-Metal linkage present.\nB. Terminal CO groups are present\nC. In $[\\mathrm{Mn}_{2}(\\mathrm{CO})_{10}]$ bridging $\\mathrm{CO}$ groups are not present.\nD. Metal is in zero oxidation state."
   ],
   [
     "Match List I with List II.\n\n[[TABLE]]\n[[TH]] || List I (Complex) || || List II (Type of isomerism)\nA. || $[\\mathrm{Co}(\\mathrm{NH}_{3})_{5}(\\mathrm{NO}_{2})]\\mathrm{Cl}_{2}$ || I. || Solvate isomerism\nB. || $[\\mathrm{Co}(\\mathrm{NH}_{3})_{5}(\\mathrm{SO}_{4})]\\mathrm{Br}$ || II. || Linkage isomerism\nC. || $[\\mathrm{Co}(\\mathrm{NH}_{3})_{6}][\\mathrm{Cr}(\\mathrm{CN})_{6}]$ || III. || Ionization isomerism\nD. || $[\\mathrm{Co}(\\mathrm{H}_{2}\\mathrm{O})_{6}]\\mathrm{Cl}_{3}$ || IV. || Coordination isomerism\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
@@ -192,7 +192,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2024 · Crystal Field Theory Cft",
-    "$\\text{ In }[\\mathrm{Co}(\\mathrm{NH}_{3})6]^{3+},\\mathrm{Co}^{3+}\\text{ ion is having }3\\ \\mathrm{d}^{6}\\text{ configuration. }$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lvwmxhh7/b4d81c36-2003-4c7a-af71-1704a9c3aaa7/138788b0-0c93-11ef-b793-21d3b99c5566/file-1lvwmxhh8.png]]\n\n$\\text{ In presence of }\\mathrm{NH}_{3}\\text{ ligand, pairing of electrons takes place and it becomes diamagnetic complex ion. }$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lvwmynpz/93859f85-e5d8-42e7-8b42-d8546ecfe486/34296a70-0c93-11ef-b793-21d3b99c5566/file-1lvwmynq0.png]]\n\n$\\therefore \\ [\\mathrm{Co}(\\mathrm{NH}_{3})_{6}]^{3+}$ is octahedral with $\\mathrm{d}^{2}\\mathrm{sp}^{3}$ hybridisation and it is diamagnetic in nature.\nIn case of [CoF6]3-, Co is in +3 oxidation state and it is having 3d6 configuration.\nIn presence of weak field $\\mathrm{F}$ - ligand, pairing does not take place.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lvwn0nyl/95269ca7-fd32-4fcd-88a2-c3a8562a79c7/6bf6ffd0-0c93-11ef-b793-21d3b99c5566/file-1lvwn0nym.png]]\n\n$\\therefore \\ \\ln [\\mathrm{CoF}_{6}]^{3-},\\mathrm{Co}^{3+}\\text{ is }\\mathrm{sp}^{3}\\ \\mathrm{d}^{2}\\text{ hybridised with four unpaired electrons, so it is paramagnetic in nature. }$"
+    "$\\text{ In }[\\mathrm{Co}(\\mathrm{NH}_{3})6]^{3+},\\mathrm{Co}^{3+}\\text{ ion is having }3\\ \\mathrm{d}^{6}\\text{ configuration. }$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_e5d875ac4292.webp]]\n\n$\\text{ In presence of }\\mathrm{NH}_{3}\\text{ ligand, pairing of electrons takes place and it becomes diamagnetic complex ion. }$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_6025c3aabfe4.webp]]\n\n$\\therefore \\ [\\mathrm{Co}(\\mathrm{NH}_{3})_{6}]^{3+}$ is octahedral with $\\mathrm{d}^{2}\\mathrm{sp}^{3}$ hybridisation and it is diamagnetic in nature.\nIn case of [CoF6]3-, Co is in +3 oxidation state and it is having 3d6 configuration.\nIn presence of weak field $\\mathrm{F}$ - ligand, pairing does not take place.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_f940cbbcdacf.webp]]\n\n$\\therefore \\ \\ln [\\mathrm{CoF}_{6}]^{3-},\\mathrm{Co}^{3+}\\text{ is }\\mathrm{sp}^{3}\\ \\mathrm{d}^{2}\\text{ hybridised with four unpaired electrons, so it is paramagnetic in nature. }$"
   ],
   [
     "Given below are two statements :\nStatement I : $[\\mathrm{Co}(\\mathrm{NH}_{3})_{6}]^{3+}$ is a homoleptic complex whereas $[\\mathrm{Co}(\\mathrm{NH}_{3})_{4}\\mathrm{Cl}_{2}]^{+}$ is a heteroleptic complex.\nStatement II : Complex $[\\mathrm{Co}(\\mathrm{NH}_{3})_{6}]^{3+}$ has only one kind of ligands but $[\\mathrm{Co}(\\mathrm{NH}_{3})_{4}\\mathrm{Cl}_{2}]^{+}$ has more than one kind of ligands.\nIn the light of the above statements, choose the correct answer from the options given below.",
@@ -267,7 +267,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "(a) $[Co(NH_{3})_{5}NO_{2}]Cl_{2}$ and $[Co(NH_{3})_{5}ONO]Cl_{2}$ $\\rightarrow$ linkage isomerism\n(b) $[Cr(NH_{3})_{6}][Co(CN)_{6}]$ and $[Cr(CN)_{6}][Co(NH_{3})_{6}]$ $\\rightarrow$ coordination isomerism\n(c) $[Co(NH_{3})_{5}(SO_{4})]Br$ and $[Co(NH_{3})_{5}Br]SO_{4}$ $\\rightarrow$ ionisation isomerism\n(d) $[Cr(H_{2}O)_{6}]Cl_{3}$ and $[Cr(H_{2}O)_{5}Cl]Cl_{2}\\ .\\ H_{2}O$ $\\rightarrow$ solvate isomerism\n(a)-(iii), (b)-(ii), (c)-(i), (d)-(iv)"
   ],
   [
-    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : The metal carbon bond in metal carbonyls possesses both $\\sigma$ and $\\pi$ character.\nReason (R) : The ligand to metal bond is a $\\pi$ bond and metal to ligand bond is a $\\sigma$ bond.\nIn the light of the above statements, choose the most appropriate answer from the options given below.",
+    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : The metal carbon bond in metal carbonyls possesses both $\\sigma$ and $\\pi$ character.\nReason (R) : The ligand to metal bond is a $\\pi$ bond and metal to ligand bond is a $\\sigma$ bond.\nIn the light of the above statements, choose the most appropriate answer from the options given below.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
     [
       "(A) is not correct but (R) is correct",
       "Both (A) and (R) are correct and (R) is the correct explanation of (A)",
@@ -276,7 +276,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2022 Phase 2 · Werner's Theory And Valence Bond Theory",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1ldl4fyx7/60e53fff-d7fd-4b94-9a09-3918bc83297f/4426d5b0-a1e2-11ed-86df-09b64f1bed76/file-1ldl4fyx8.png]]\n\nIn case of metal carbonyls, the bonding has both $\\sigma$ and $\\pi$ nature, where ligand to metal bond is '$\\sigma$' (coordinate) bond and metal to ligand bond is '$\\pi$' (synergic) bond."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ddf4912c97dc.webp]]\n\nIn case of metal carbonyls, the bonding has both $\\sigma$ and $\\pi$ nature, where ligand to metal bond is '$\\sigma$' (coordinate) bond and metal to ligand bond is '$\\pi$' (synergic) bond."
   ],
   [
     "The IUPAC name of the complex -\n[Ag(H[[SUB:2]]O)[[SUB:2]]][Ag(CN)[[SUB:2]]] is:",
@@ -312,7 +312,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2021 · Nomenclature Of Coordination Compounds",
-    "Ethylene diaminetetraacetate (EDTA) ion is a hexadented ligand having four donor oxygen atoms and two donor nitrogen atoms\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwmozgbj/a1ffd00d-75f2-40d4-ae3e-f8835588f6fa/b3c1b600-522f-11ec-a605-117f1dc7c894/file-1kwmozgbk.png]]"
+    "Ethylene diaminetetraacetate (EDTA) ion is a hexadented ligand having four donor oxygen atoms and two donor nitrogen atoms\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_7d938a4f1227.webp]]"
   ],
   [
     "Match List-I with List-II :\n\n[[TABLE]]\n[[TH]] || List-I || || List-II\n(a) || $[Fe(CN)_{6}]^{3-}$ || (i) || 5.92 BM\n(b) || $[Fe(H_{2}O)_{6}]^{3+}$ || (ii) || 0 BM\n(c) || $[Fe(CN)_{6}]^{4-}$ || (iii) || 4.90 BM\n(d) || $[Fe(H_{2}O)_{6}]^{2+}$ || (iv) || 1.73 BM\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
@@ -324,7 +324,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2021 · Crystal Field Theory Cft",
-    "Magnetic moment, $\\mu =\\sqrt{n(n+2)}$ BM (where n = number of unpaired electrons)\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwo2w15w/8dd6f0a8-6f38-4cfb-aeed-ff87ecd6ec63/dd13fa40-52f2-11ec-a574-0f19f709ddbf/file-1kwo2w15x.png]]"
+    "Magnetic moment, $\\mu =\\sqrt{n(n+2)}$ BM (where n = number of unpaired electrons)\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_4b5bedff30a3.webp]]"
   ],
   [
     "Match the coordination number and type of hybridisation with distribution of hybrid orbitals in space based on Valence bond theory.\n\n[[TABLE]]\nCoordination number and type of hybridisation || Distribution of hybrid orbitals in space\n(a) 4, $\\mathrm{sp}^{3}$ || (i) trigonal bipyramidal\n(b) 4, $\\mathrm{dsp}^{2}$ || (ii) octahedral\n(c) 5, $\\mathrm{sp}^{3}\\mathrm{d}$ || (iii) tetrahedral\n(d) 6, $\\mathrm{d}^{2}\\mathrm{sp}^{3}$ || (iv) square planar\n[[/TABLE]]\n\nSelect the correct option :",
@@ -360,7 +360,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2020 Phase 1 · Coordination Number",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1kixbnn7g/6463a33b-59a1-495a-8fd1-4a71c1da7b7b/2c86ced0-42dd-11eb-a18d-7b008893a728/file-1kixbnn7h-680w.jpeg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c6b06607a4dc.webp]]"
   ],
   [
     "Which of the following is the correct order of increasing field strength of ligands to form coordination compounds?",
@@ -396,7 +396,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2019 · Crystal Field Theory Cft",
-    "Fe : [Ar]3d[[SUP:6]]4s[[SUP:2]]\n\nFe[[SUP:2+]] : 3d[[SUP:6]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9oz2d9c/2b1be917-cc3a-4a6d-bb4e-8dad3cbedc8f/b7b1ca00-8c17-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9oz2d9d-500w.jpg]]"
+    "Fe : [Ar]3d[[SUP:6]]4s[[SUP:2]]\n\nFe[[SUP:2+]] : 3d[[SUP:6]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_245e832cf4c6.webp]]"
   ],
   [
     "The type of isomerism shown by the complex\n[CoCl[[SUB:2]](en)[[SUB:2]]] is",
@@ -408,7 +408,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2018 · Isomerism Of Coordination Compounds",
-    "[CoCl[[SUB:2]](en)[[SUB:2]]] shows geometrical isomerism and exist in cis and trans form.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka15k6ot/ec0dacaf-07c5-4ba4-afad-9efb21b9cc87/85c068d0-92ca-11ea-aedc-f1c8d8e0194b/file-1qpqahkka15k6ou-424w.png]]"
+    "[CoCl[[SUB:2]](en)[[SUB:2]]] shows geometrical isomerism and exist in cis and trans form.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ba8a630df7c3.webp]]"
   ],
   [
     "The geometry and magnetic behaviour of the\ncomplex [Ni(CO)[[SUB:4]]] are",
@@ -420,7 +420,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2018 · Crystal Field Theory Cft",
-    "Ni(28) : [Ar]3d[[SUP:8]]4s[[SUP:2]]\n\nCO is a strong field ligand, so unpaired\nelectrons get paired. Hence, configuration\nwould be:\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka15r0o1/da563cb9-f712-4beb-90b2-a10349d92b0e/43c39910-92cb-11ea-aedc-f1c8d8e0194b/file-1qpqahkka15r0o2-443w.png]]\n\nFor, four ‘CO’-ligands hybridisation would be sp3\nand thus the complex would be diamagnetic and of\ntetrahedral geometry."
+    "Ni(28) : [Ar]3d[[SUP:8]]4s[[SUP:2]]\n\nCO is a strong field ligand, so unpaired\nelectrons get paired. Hence, configuration\nwould be:\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_c02da85fcc7d.webp]]\n\nFor, four ‘CO’-ligands hybridisation would be sp3\nand thus the complex would be diamagnetic and of\ntetrahedral geometry."
   ],
   [
     "Iron carbonyl, Fe(CO)[[SUB:5]]\nis",
@@ -480,7 +480,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2017 · Crystal Field Theory Cft",
-    "[[SUB:25]]Mn = [Ar] 3d[[SUP:5]]4s[[SUP:2]]\n\nMn[[SUP:+3]]\n= [Ar] 3d[[SUP:4]]\n\nCN[[SUP:–]] is a strong field ligand thus, it causes pairing of electrons in 3d-orbital.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8ojtgqx/9ca614c8-ef1c-44f5-935f-a04c8fc23f95/dfca6f90-780f-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8ojtgqy-320w.png]]\n\nAs, coordination number of Mn = 6, so it will form an octahedral complex."
+    "[[SUB:25]]Mn = [Ar] 3d[[SUP:5]]4s[[SUP:2]]\n\nMn[[SUP:+3]]\n= [Ar] 3d[[SUP:4]]\n\nCN[[SUP:–]] is a strong field ligand thus, it causes pairing of electrons in 3d-orbital.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_c424ccacf4cb.webp]]\n\nAs, coordination number of Mn = 6, so it will form an octahedral complex."
   ],
   [
     "The correct increasing order of trans-effect of the following species is",
@@ -504,7 +504,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2016 Phase 2 · Crystal Field Theory Cft",
-    "Jahn-Teller distortion is generally significant for asymmetrically occupied e[[SUB:g]] orbitals as they are directed towards the ligands and the energy gain is more.\n\nOn the other hand in unevenly occupied t[[SUB:2g]] orbitals, the John-Teller distortion is very weak. Since the t[[SUB:2g]] orbitals does not point directly at the ligand and thus energy gain is less.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8om1m4d/297a353d-3d73-4f07-bd32-289f5ad97db8/94ac4ed0-7818-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8om1m4e-320w.png]]"
+    "Jahn-Teller distortion is generally significant for asymmetrically occupied e[[SUB:g]] orbitals as they are directed towards the ligands and the energy gain is more.\n\nOn the other hand in unevenly occupied t[[SUB:2g]] orbitals, the John-Teller distortion is very weak. Since the t[[SUB:2g]] orbitals does not point directly at the ligand and thus energy gain is less.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_f47f2f399e23.webp]]"
   ],
   [
     "Which of the following has longest C$-$O bond length? (Free C$-$O bond length in CO is 1.128 $A^{o}$.)",
@@ -528,7 +528,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2015 · Werner's Theory And Valence Bond Theory",
-    "Electronic configuration of Ni[[SUP:2+]] : 3d[[SUP:8]]4s[[SUP:0]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8omigxw/4c498197-b4b2-4cf6-b85c-b308655f052a/696d6040-781a-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8omigxx-500w.png]]\n\nPairing of electrons in d-orbital takes place due to the presence of strong field ligand (CN [[SUP:-]])."
+    "Electronic configuration of Ni[[SUP:2+]] : 3d[[SUP:8]]4s[[SUP:0]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_18bb3e764f5b.webp]]\n\nPairing of electrons in d-orbital takes place due to the presence of strong field ligand (CN [[SUP:-]])."
   ],
   [
     "The name of complex ion, [Fe(CN)[[SUB:6]]][[SUP:3$-$]] is",
@@ -564,7 +564,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2015 · Isomerism Of Coordination Compounds",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8opvm5m/d5de8caa-6180-4e8f-986b-3e2eec6fc083/925c94a0-7827-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8opvm5n-320w.png]]\n\n$\\therefore$ Total possible isomers = 3"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_14d53b9e3e3e.webp]]\n\n$\\therefore$ Total possible isomers = 3"
   ],
   [
     "Cobalt (III) chloride forms several octahedral complexes with ammonia. Which of the following will not give test for chloride ions with silver nitrate at 25[[SUP:o]]C?",
@@ -588,7 +588,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2015 Cancelled Paper · Crystal Field Theory Cft",
-    "[Co(CN)[[SUB:6]]][[SUP:3$-$]]\n\noxidation no. of Co = +3\n\nCo[[SUP:+3]] = [Ar] 3d[[SUP:6]] 4s[[SUP:0]]\n\nCN[[SUP:–]] is a strong field ligand and as it approaches the metal ion the electrons must pair up.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8oxrmzl/132397f3-613b-4352-b702-cd1bce38c229/6ccd2910-7846-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8oxrmzm-680w.png]]\n\n$\\therefore$ [Co(CN)6][[SUP:3–]] has no unpaired electrons and will be in a low spin configuration."
+    "[Co(CN)[[SUB:6]]][[SUP:3$-$]]\n\noxidation no. of Co = +3\n\nCo[[SUP:+3]] = [Ar] 3d[[SUP:6]] 4s[[SUP:0]]\n\nCN[[SUP:–]] is a strong field ligand and as it approaches the metal ion the electrons must pair up.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_fe5cf714d2ac.webp]]\n\n$\\therefore$ [Co(CN)6][[SUP:3–]] has no unpaired electrons and will be in a low spin configuration."
   ],
   [
     "Among the following complexes the one which shows zero crystal field stabilization energy (CFSE) is",
@@ -600,7 +600,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2014 · Crystal Field Theory Cft",
-    "CFSE for octahedral complex\n\n= [– 0.4 (t[[SUB:2g]] electrons) + 0.6 (e[[SUB:g]] electrons)] $\\Delta$[[SUB:0]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8oxysdm/83d8fbcd-4411-49cd-9686-7603059affce/33a0f8a0-7847-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8oxysdn-320w.png]]"
+    "CFSE for octahedral complex\n\n= [– 0.4 (t[[SUB:2g]] electrons) + 0.6 (e[[SUB:g]] electrons)] $\\Delta$[[SUB:0]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_2ed2d9841f99.webp]]"
   ],
   [
     "Which of the following complexes is used to be as an anticancer agent?",
@@ -648,7 +648,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2013 (Karnataka) · Isomerism Of Coordination Compounds",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8oz0izn/f5dbcb61-8786-424b-b999-62541f52b8e9/4d1fee40-784b-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8oz0izo-365w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8a8af660cc9e.webp]]"
   ],
   [
     "The anion of acetylacetone (acac) forms Co (acac)[[SUB:3]] chelate with Co[[SUP:3+]]. The rings of the chelate are",
@@ -696,7 +696,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2013 (Karnataka) · Crystal Field Theory Cft",
-    "Ni[[SUP:+2]] = 3d[[SUP:8]]\n\nCN[[SUP:–]] is a strong ligand and causes pairing of 3d electrons of Ni[[SUP:2+]].\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8q2591u/67a46de1-bbaa-4685-97e9-531d65e707bd/54876f20-78e4-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8q2591v-320w.png]]\n\nAs no unpaired electrons presents so it is diamagnetic."
+    "Ni[[SUP:+2]] = 3d[[SUP:8]]\n\nCN[[SUP:–]] is a strong ligand and causes pairing of 3d electrons of Ni[[SUP:2+]].\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_eaccfb73cd4f.webp]]\n\nAs no unpaired electrons presents so it is diamagnetic."
   ],
   [
     "A magnetic moment at 1.73 BM will be shown by one among of the following",
@@ -708,7 +708,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2013 · Crystal Field Theory Cft",
-    "For $\\mu$ = 1.73 B.M. n will be :\n\n1.73 = $\\sqrt{n(n+2)}$\n\n$\\Rightarrow$ n = 1\n\nIn [Cu(NH[[SUB:3]])[[SUB:4]]][[SUP:2+]]. Cu[[SUP:+2]] = [Ar]3d[[SUP:9]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8oyieih/a37d82e9-580b-4333-9836-2b306a2454a5/551a15a0-7849-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8oyieii-311w.png]]\n\nNH[[SUB:3]] = Strong field ligand\n\nHere, unpaired electron gets excited to higher energy level but it still remains unpaired."
+    "For $\\mu$ = 1.73 B.M. n will be :\n\n1.73 = $\\sqrt{n(n+2)}$\n\n$\\Rightarrow$ n = 1\n\nIn [Cu(NH[[SUB:3]])[[SUB:4]]][[SUP:2+]]. Cu[[SUP:+2]] = [Ar]3d[[SUP:9]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_23af282bdb52.webp]]\n\nNH[[SUB:3]] = Strong field ligand\n\nHere, unpaired electron gets excited to higher energy level but it still remains unpaired."
   ],
   [
     "An excess of AgNO[[SUB:3]] is added to 100 mL of a 0.01 M solution of dichlorotetraaquachromium (III) chloride. The number of moles of AgCl precipitated would be",
@@ -735,7 +735,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For low spin d[[SUP:6]] complex electronic configuration\n\n= $t_{2g}^{6}e_{g}^{0}$\n\n$\\therefore$ x = 6, y = 0, z = 3\n\nC.F.S.E. = (– 0.4 × 6 + 0 × 0.6)$\\Delta$[[SUB:0]] + 3P\n\n= $-\\frac{12}{5}\\Delta _{0}+3P$"
   ],
   [
-    "Red precipitate is obtained when ethanol solution of dimethylglyoxime is added to ammoniacal Ni(II). Which of the following statements is not true?\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8u1zck6/05bf5b65-90ef-41a6-bde4-7b0403fc926b/d2fb8f60-7b16-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8u1zck7-680w.jpg]]",
+    "Red precipitate is obtained when ethanol solution of dimethylglyoxime is added to ammoniacal Ni(II). Which of the following statements is not true?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q078_1.webp]]",
     [
       "Red complex has a square planar geometry.",
       "Complex has symmetrical H-bonding.",
@@ -744,7 +744,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2012 Mains · Crystal Field Theory Cft",
-    "Ni[[SUP:+2]] + 2Dmg– → [Ni(Dmg)[[SUB:2]]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8u2f2st/a2ed7488-1e8d-43fc-acd5-44f40c027c84/8863b9d0-7b18-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8u2f2su-488w.png]]\n\nDimethyl glyoxime acts as bidentate ligand."
+    "Ni[[SUP:+2]] + 2Dmg– → [Ni(Dmg)[[SUB:2]]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_5181756f3e62.webp]]\n\nDimethyl glyoxime acts as bidentate ligand."
   ],
   [
     "Which one of the following is an outer orbital complex and exhibits paramagnetic behaviour?",
@@ -756,7 +756,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2012 Prelims · Werner's Theory And Valence Bond Theory",
-    "Those orbitals which utilizes 3d-orbitals for bonding and exhibit paramagnetic behaviour forms outer orbital complex.\n\nNi[[SUP:+2]] = [Ar] 3d[[SUP:8]]4s[[SUP:0]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8q2f8n1/8e938a7b-c212-4917-8324-9798dd749a3c/6a4d82d0-78e5-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8q2f8n2-320w.png]]\n\n$\\therefore$ It forms outer orbital complex.\n\n(b) [Zn(NH[[SUB:3]])[[SUB:6]]][[SUP:2+]] $\\Rightarrow$ outer orbital complex but diamagnetic\n\n(c) [Cr(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]] $\\Rightarrow$ inner orbital complex but paramagnetic\n\n(d) [Co(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]] $\\Rightarrow$ inner orbital complex but diamagnetic"
+    "Those orbitals which utilizes 3d-orbitals for bonding and exhibit paramagnetic behaviour forms outer orbital complex.\n\nNi[[SUP:+2]] = [Ar] 3d[[SUP:8]]4s[[SUP:0]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b545e56c0037.webp]]\n\n$\\therefore$ It forms outer orbital complex.\n\n(b) [Zn(NH[[SUB:3]])[[SUB:6]]][[SUP:2+]] $\\Rightarrow$ outer orbital complex but diamagnetic\n\n(c) [Cr(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]] $\\Rightarrow$ inner orbital complex but paramagnetic\n\n(d) [Co(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]] $\\Rightarrow$ inner orbital complex but diamagnetic"
   ],
   [
     "Which of the following carbonyls will have the\nstrongest C–O bond ?",
@@ -792,7 +792,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2011 Prelims · Crystal Field Theory Cft",
-    "For [Ni(CN)[[SUB:4]]][[SUP:2–]]\n\nNi[[SUP:+2]] = 3d[[SUP:8]]4s[[SUP:0]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8q3kkg7/22b10acf-6cdf-4f75-9509-1e06e9454a9c/e799c970-78e9-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8q3kkg8-320w.png]]\n\nCN– is a strong field ligand thus, it pair up the electrons.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8q3lrdz/7530ee88-1456-4bce-868a-81c5a98a566b/08c4ff70-78ea-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8q3lre0-320w.png]]\n\n$\\therefore$ [Ni(CN)[[SUB:4]]][[SUP:–2]] is diamagnetic in nature."
+    "For [Ni(CN)[[SUB:4]]][[SUP:2–]]\n\nNi[[SUP:+2]] = 3d[[SUP:8]]4s[[SUP:0]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b9c3af7a652e.webp]]\n\nCN– is a strong field ligand thus, it pair up the electrons.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_7c505d21e3ff.webp]]\n\n$\\therefore$ [Ni(CN)[[SUB:4]]][[SUP:–2]] is diamagnetic in nature."
   ],
   [
     "The complexes [Co(NH[[SUB:3]])[[SUB:6]]] [Cr(CN)[[SUB:6]]] and [Cr(NH[[SUB:3]])[[SUB:6]]] [Co(CN)[[SUB:6]]] are the examples of which type of isomerism?",
@@ -816,7 +816,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2011 Prelims · Isomerism Of Coordination Compounds",
-    "Complexes of the type M[[SUB:ABCD]] may exist in three isomeric forms.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8q3ylv6/3baf5d54-9fe6-4ffc-94dc-b0abd1bb9464/6e05c120-78eb-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8q3ylv7-680w.png]]\n\nSimilarly, [Pt(Py)(NH[[SUB:3]])BrCl] may exist in three isomeric form in which\n\nM = Pt, A = Py, B = NH[[SUB:3]], C = Br, D = Cl."
+    "Complexes of the type M[[SUB:ABCD]] may exist in three isomeric forms.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d454ead571d2.webp]]\n\nSimilarly, [Pt(Py)(NH[[SUB:3]])BrCl] may exist in three isomeric form in which\n\nM = Pt, A = Py, B = NH[[SUB:3]], C = Br, D = Cl."
   ],
   [
     "The d-electron configurations of Cr[[SUP:2+]], Mn[[SUP:2+]], Fe[[SUP:2+]] and Co[[SUP:2+]] are d[[SUP:4]], d[[SUP:5]], d[[SUP:6]] and d[[SUP:7]] respectively. Which one of the following will exhibit minimum paramagnetic behaviour?\n\n(At. Nos. Cr = 24, Mn = 25, Fe = 26, Co = 27)",
@@ -876,7 +876,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2010 Prelims · Crystal Field Theory Cft",
-    "A transition metal complex absorbs visible light only if it has unpaired electrons.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8q88z4h/2f54e8a0-1bc8-42e4-a2f5-457763c19a73/32df5410-78fc-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8q88z4i-500w.png]]\n\nPairing occur because CN[[SUP:–]] is a strong field ligand. Thus, [Ni(CN)[[SUB:4]]][[SUP:2–]] does not contain any unpaired electron so it does not absorb visible light.\n\nAll other in the option contains pair of electrons thus absorb visible light."
+    "A transition metal complex absorbs visible light only if it has unpaired electrons.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_4d193b212eb7.webp]]\n\nPairing occur because CN[[SUP:–]] is a strong field ligand. Thus, [Ni(CN)[[SUB:4]]][[SUP:2–]] does not contain any unpaired electron so it does not absorb visible light.\n\nAll other in the option contains pair of electrons thus absorb visible light."
   ],
   [
     "Crystal field stabilization energy for high spin d[[SUP:4]] octahedral complex is",
@@ -888,7 +888,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2010 Prelims · Crystal Field Theory Cft",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8qza1sq/69a5bdd1-43ff-4f98-91d9-341728478b09/e73bdfa0-7965-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8qza1sr-500w.png]]\n\n$\\therefore$ CFSE = [(– 3 $\\times$ 0.4) + (1 $\\times$ 0.6)] $\\Delta$[[SUB:0]] = – 0.6$\\Delta$[[SUB:0]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d6a73dd38066.webp]]\n\n$\\therefore$ CFSE = [(– 3 $\\times$ 0.4) + (1 $\\times$ 0.6)] $\\Delta$[[SUB:0]] = – 0.6$\\Delta$[[SUB:0]]"
   ],
   [
     "The existance of two different coloured complexes with the composition of [Co(NH[[SUB:3]])[[SUB:4]]Cl[[SUB:2]]][[SUP:+]] is due to",
@@ -900,7 +900,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2010 Prelims · Isomerism Of Coordination Compounds",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8r2xtvh/0e88699b-f0c7-4997-9bb6-98436b669f4e/37eb82d0-7974-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8r2xtvi-318w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_3b1a1763e1e0.webp]]"
   ],
   [
     "Out of TiF[[SUB:6]][[SUP:2$-$]], CoF[[SUB:6]][[SUP:3$-$]], Cu[[SUB:2]]Cl[[SUB:2]] and NiCl[[SUB:4]][[SUP:2$-$]] (Z of Ti = 22, Co = 27, Cu = 29, Ni = 28) the colourless species are",
@@ -924,7 +924,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2009 · Isomerism Of Coordination Compounds",
-    "The octahedral coordination compounds of the type MA[[SUB:3]]B[[SUB:3]] exhibit fac-mer isomerism.\n\n[[IMG:https://app-content.cdn.examgoal.net/image/6y3zli1mvy9jv1t/d2d4a9f3-c47f-43db-85f4-6a59b7dd4dad/1cf24610-d630-11f1-a59d-f97ee908d368/file-6y3zli1mvy9jv1u.png]]"
+    "The octahedral coordination compounds of the type MA[[SUB:3]]B[[SUB:3]] exhibit fac-mer isomerism.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_dcd6384e5fec.webp]]"
   ],
   [
     "Which of the following complex ions is expected to absorb visible light?\n\n(At. nos. Zn = 30, Sc = 21, Ti = 22, Cr = 24)",
@@ -936,7 +936,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2009 · Crystal Field Theory Cft",
-    "In [Cr(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]], Cr is present as Cr[[SUP:+3]]\n\nCr[[SUP:+3]] = [Ar] 3d[[SUP:3]]4s[[SUP:0]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8r8uzy8/f055c8a5-8e21-4c63-b9e9-587cef3f6494/5ff61800-798b-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8r8uzy9-475w.png]]\n\nDue to presence of 3 unpaired electrons it absorbs light of visible region."
+    "In [Cr(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]], Cr is present as Cr[[SUP:+3]]\n\nCr[[SUP:+3]] = [Ar] 3d[[SUP:3]]4s[[SUP:0]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ae1772d20549.webp]]\n\nDue to presence of 3 unpaired electrons it absorbs light of visible region."
   ],
   [
     "Which of the following complexes exhibits the highest paramagnetic behaviour?\n\nwhere gly = glycine, en = ethylenediamine and bpy = bipyridyl moities.\n\n(At. nos. Ti = 22, V = 23, Fe = 26, Co = 27)",
@@ -972,7 +972,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2007 · Isomerism Of Coordination Compounds",
-    "Either a pair of crystals, molecules or compounds that are mirror images of each other but are not identical, and that rotate the plane of polarised light equally, but in opposite directions are called as enantiomorphs.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8rgrhip/1767e94b-11f6-47ee-b277-c469568cfed3/47544e10-79aa-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8rgrhiq-320w.png]]"
+    "Either a pair of crystals, molecules or compounds that are mirror images of each other but are not identical, and that rotate the plane of polarised light equally, but in opposite directions are called as enantiomorphs.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_7d32aee67cae.webp]]"
   ],
   [
     "The d electron configurations of Cr[[SUP:2+]], Mn[[SUP:2+]], Fe[[SUP:2+]] and Ni[[SUP:2+]] are 3d[[SUP:4]], 3d[[SUP:5]], 3d[[SUP:6]] and 3d[[SUP:8]] respectively. Which one of the following aqua complexes will exhibit the minimum paramagnetic behaviour?\n\n(At. No. Cr = 24, Mn = 25, Fe = 26, Ni = 28)",
@@ -1008,7 +1008,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2006 · Isomerism Of Coordination Compounds",
-    "Ionization isomerism arises when the coordination compounds give different ions in solution.\n\nCo(NH[[SUB:3]])[[SUB:4]](NO[[SUB:2]])[[SUB:2]]]Cl ⇌ Co(NH[[SUB:3]])[[SUB:4]](NO[[SUB:2]])[[SUB:2]]][[SUP:+]] + Cl[[SUP:-]]\n\nCo(NH[[SUB:3]])[[SUB:4]](NO[[SUB:2]])[[SUB:2]]]Cl and Co(NH[[SUB:3]])[[SUB:4]](ONO)[[SUB:2]]]Cl are linkage isomers as NO[[SUB:2]][[SUP:–]] is linked through N or through O.\n\nOctahedral complexes of the type MA[[SUB:4]]B[[SUB:2]] exhibit geometrical isomerism.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8sj6hph/23e6d18b-8399-4d0f-b47f-e3b27edea4a2/83850550-7a40-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8sj6hpi-320w.png]]"
+    "Ionization isomerism arises when the coordination compounds give different ions in solution.\n\nCo(NH[[SUB:3]])[[SUB:4]](NO[[SUB:2]])[[SUB:2]]]Cl ⇌ Co(NH[[SUB:3]])[[SUB:4]](NO[[SUB:2]])[[SUB:2]]][[SUP:+]] + Cl[[SUP:-]]\n\nCo(NH[[SUB:3]])[[SUB:4]](NO[[SUB:2]])[[SUB:2]]]Cl and Co(NH[[SUB:3]])[[SUB:4]](ONO)[[SUB:2]]]Cl are linkage isomers as NO[[SUB:2]][[SUP:–]] is linked through N or through O.\n\nOctahedral complexes of the type MA[[SUB:4]]B[[SUB:2]] exhibit geometrical isomerism.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_a91b67748741.webp]]"
   ],
   [
     "Which one of the following is an inner orbital complex as well as diamagnetic in behaviour?",
@@ -1020,7 +1020,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2005 · Crystal Field Theory Cft",
-    "In [Co(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]]\n\nCo[[SUP:+3]] = [[[SUB:18]]Ar] 3d[[SUP:6]]4s[[SUP:0]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8sx4cmw/99310be5-828c-438b-8a27-040967fb8c0e/07caa780-7a77-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8sx4cmx-320w.png]]\n\n[Co(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]] is an inner orbital complex as well as diamagnetic in behaviour (due to absence of unpaired electrons)."
+    "In [Co(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]]\n\nCo[[SUP:+3]] = [[[SUB:18]]Ar] 3d[[SUP:6]]4s[[SUP:0]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_73f2df1c190d.webp]]\n\n[Co(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]] is an inner orbital complex as well as diamagnetic in behaviour (due to absence of unpaired electrons)."
   ],
   [
     "Which one of the following is expected to exhibit optical isomerism? (en = ethylenediamine)",
@@ -1032,7 +1032,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2005 · Isomerism Of Coordination Compounds",
-    "cis-[Co(en)[[SUB:2]]Cl[[SUB:2]]][[SUP:+]] show optical isomerism because it forms a non-superimposable mirror image.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8sy0y0k/21dc1a77-be93-49a4-84af-9bdb4465349f/92330f40-7a7a-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8sy0y0l-369w.png]]\n\nWhile trans-form contains plain of symmetry thus optically inactive.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8sy947l/b1fed77c-fd80-4a35-a668-ccb10b14e87b/75755010-7a7b-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8sy947m-320w.png]]"
+    "cis-[Co(en)[[SUB:2]]Cl[[SUB:2]]][[SUP:+]] show optical isomerism because it forms a non-superimposable mirror image.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_a9e4abc37315.webp]]\n\nWhile trans-form contains plain of symmetry thus optically inactive.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_a514d67af4b0.webp]]"
   ],
   [
     "Which of the following coordination compounds would exhibit optical isomerism?",
@@ -1044,7 +1044,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2004 · Isomerism Of Coordination Compounds",
-    "tris-(Ethylenediamine) cobalt (III) bromide [Co(en)3]Br[[SUB:3]] exhibits optical isomerism.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8syc679/598884a2-252e-4087-8a19-ce0bd2257f75/ca6c6950-7a7b-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8syc67a-500w.png]]"
+    "tris-(Ethylenediamine) cobalt (III) bromide [Co(en)3]Br[[SUB:3]] exhibits optical isomerism.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_8d2b4490cd24.webp]]"
   ],
   [
     "Among [Ni(CO)[[SUB:4]]], [Ni(CN)[[SUB:4]]][[SUP:2$-$]], [NiCl[[SUB:4]]][[SUP:2$-$]] species, the hybridisation states at the Ni atom are, respectively\n\n[Atomic number of Ni = 28]",
@@ -1056,7 +1056,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2004 · Werner's Theory And Valence Bond Theory",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8syl4uh/cfcd5f5b-5821-49ac-a8f5-4e69b5df803e/c3a8bb90-7a7c-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8syl4ui-320w.png]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_321ff9c40fe4.webp]]"
   ],
   [
     "CN[[SUP:$-$]] is a strong field ligand. This is due to the fact that",
@@ -1080,7 +1080,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2004 · Crystal Field Theory Cft",
-    "In [Mn(H[[SUB:2]]O)[[SUB:6]]][[SUP:2+]]\n\nMn[[SUP:+2]] = [Ar] 3d[[SUP:5]]4s[[SUP:0]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8sywc68/6f60b794-00f2-4f16-88c1-da15bca5124f/fb381a00-7a7d-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8sywc69-424w.png]]\n\nIn presence of weak field ligand H[[SUB:2]]O, there will be no pairing of electrons. So it will form a high spin complex, i.e. the number of unpaired electrons = 5."
+    "In [Mn(H[[SUB:2]]O)[[SUB:6]]][[SUP:2+]]\n\nMn[[SUP:+2]] = [Ar] 3d[[SUP:5]]4s[[SUP:0]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_625f1f41e5aa.webp]]\n\nIn presence of weak field ligand H[[SUB:2]]O, there will be no pairing of electrons. So it will form a high spin complex, i.e. the number of unpaired electrons = 5."
   ],
   [
     "Which of the following does not have a metal carbon bond?",
@@ -1092,7 +1092,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2004 · Application Of Coordination Compound And Organometallic Compounds",
-    "Al(OC[[SUB:2]]H[[SUB:5]])[[SUB:3]] does not have metal-carbon bond. Its structure is\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8syzvhk/5c326b60-163c-4163-8456-f07e8123a1fd/5d911a80-7a7e-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8syzvhl-320w.png]]"
+    "Al(OC[[SUB:2]]H[[SUB:5]])[[SUB:3]] does not have metal-carbon bond. Its structure is\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_e988e9b26746.webp]]"
   ],
   [
     "In an octahedral structure, the pair of $d$ orbitals involved in d[[SUP:2]]sp[[SUP:3]] hybridisation is",
@@ -1109,10 +1109,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following is considered to be an anticancer species?",
     [
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8u2jj7o/1ca27ca7-bcc7-4683-a9aa-bff6a654420c/044dfc40-7b19-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8u2jj7p-325w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8u2lo08/5b0fc100-f8e2-423d-be29-859126e19836/3fa02480-7b19-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8u2lo09-325w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8u2nj9o/2b5394bb-228a-4b4b-b83b-469947b6320d/739588c0-7b19-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8u2nj9p-333w.jpg]]",
-      "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8u2plvu/f4e8cb4c-4020-4fc8-9e32-864f5df8cbe5/ad3916a0-7b19-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8u2plvv-364w.jpg]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q128_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q128_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q128_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q128_4.webp]]"
     ],
     3,
     "AIPMT 2004 · Application Of Coordination Compound And Organometallic Compounds",
@@ -1128,7 +1128,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2003 · Crystal Field Theory Cft",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8t2kiq1/5811ffc2-574a-49e5-96ea-e0baced72fcf/5715fb90-7a8c-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8t2kiq2-320w.png]]\n\nThus, the number of unpaired electrons = 4."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_2cced667c13b.webp]]\n\nThus, the number of unpaired electrons = 4."
   ],
   [
     "Among the following which is not the $\\pi$-bonded organometallic compound?",
@@ -1176,7 +1176,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2002 · Crystal Field Theory Cft",
-    "Atoms, ions or molecules containing unpaired electrons are paramagnetic.\n\nIn [Cr(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]]\n\nCr[[SUP:+3]]= [Ar]3d[[SUP:3]]4s[[SUP:0]]\n\nThe three d-electrons of Cr[[SUP:3+]] occupy three separate d-orbitals (Hund's rule) whatever the ligand, so no pairing takes place.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8t3owmf/ec1c3681-0f36-49ea-8c4b-2ae49f79dd1d/ba305370-7a90-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8t3owmg-320w.png]]\n\nHere, Number of unpaired electrons = 3\n\nSo it is paramagnetic.\n\nIn other cases pairing of d-electrons take place in presence of strong field ligands such as CO or CN[[SUP:–]].\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8t3qxjt/18538403-6a5e-4d92-b9a2-8894f962c2ee/f2860490-7a90-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8t3qxju-320w.png]]"
+    "Atoms, ions or molecules containing unpaired electrons are paramagnetic.\n\nIn [Cr(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]]\n\nCr[[SUP:+3]]= [Ar]3d[[SUP:3]]4s[[SUP:0]]\n\nThe three d-electrons of Cr[[SUP:3+]] occupy three separate d-orbitals (Hund's rule) whatever the ligand, so no pairing takes place.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ecafd3cd585c.webp]]\n\nHere, Number of unpaired electrons = 3\n\nSo it is paramagnetic.\n\nIn other cases pairing of d-electrons take place in presence of strong field ligands such as CO or CN[[SUP:–]].\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_4ef34ca28f7b.webp]]"
   ],
   [
     "The hypothetical complex chloro diaquatriammine cobalt(III) chloride can be represented as",
@@ -1251,7 +1251,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[Co(CO)[[SUB:5]]NH[[SUB:3]]][[SUP:2+]] : In this complex, Co-atom is attached with NH[[SUB:3]] through $\\sigma$ bonding and with CO with dative $\\pi$-bond."
   ],
   [
-    "Which statement is incorrect?",
+    "Which statement is incorrect?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q115_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q115_2.webp]]",
     [
       "Ni(CO)[[SUB:4]] $-$ tetrahedral, paramagnetic",
       "[Ni(CN)[[SUB:4]]][[SUP:2$-$]] - square planar, diamagnetic",
@@ -1260,7 +1260,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2001 · Crystal Field Theory Cft",
-    "In Ni(CO)[[SUB:4]], Ni in zero oxidation state\n\nNi(0) = [Ar] 3d[[SUP:8]]4s[[SUP:2]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8tukpsl/85994c86-5d01-4d86-be6f-69204e64cbd4/dc2a0c50-7af9-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8tukpsm-500w.png]]\n\nIt has no unpaired electron so acts as diamagnetic and has tetrahedral structure."
+    "In Ni(CO)[[SUB:4]], Ni in zero oxidation state\n\nNi(0) = [Ar] 3d[[SUP:8]]4s[[SUP:2]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_7deccd627cfb.webp]]\n\nIt has no unpaired electron so acts as diamagnetic and has tetrahedral structure."
   ],
   [
     "Which of the following will exhibit maximum ionic conductivity?",
@@ -1296,7 +1296,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2000 · Werner's Theory And Valence Bond Theory",
-    "In Fe(CO)[[SUB:5]], the Fe-atom is dsp[[SUP:3]] hybridised and has shape of trigonal bipyramidal.\n\n[[SUB:26]]Fe = [Ar]3d[[SUP:6]]4s[[SUP:2]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8tutix7/ba95e56e-ec3c-4054-86c0-8860d9c4ed25/d1235db0-7afa-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8tutix8-500w.png]]\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8tuvdo3/64271d1a-49d1-441b-b64a-9704e63810f7/04b2d430-7afb-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8tuvdo4-284w.png]]"
+    "In Fe(CO)[[SUB:5]], the Fe-atom is dsp[[SUP:3]] hybridised and has shape of trigonal bipyramidal.\n\n[[SUB:26]]Fe = [Ar]3d[[SUP:6]]4s[[SUP:2]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b30159b2a600.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_fa18095c2c0d.webp]]"
   ],
   [
     "Which complex compound will give four isomers?",
@@ -1308,7 +1308,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2000 · Isomerism Of Coordination Compounds",
-    "[Fe(PPh[[SUB:3]])[[SUB:3]]NH[[SUB:3]]ClBr]Cl is an octahedral complex of the type [Ma[[SUB:3]]bcd]. It has four geometrical isomers: one fac form, with the three PPh[[SUB:3]] on one face, and three mer forms, with the three PPh[[SUB:3]] in one plane and NH[[SUB:3]], Cl or Br trans to the middle PPh[[SUB:3]]. The fac form is also optically active, but that does not add a geometrical isomer.\n\nThe other complexes do not give four. [Co(en)[[SUB:2]]Cl[[SUB:2]]]Cl has only three isomers: trans, and the d and l forms of cis (see the figure; the cis form in (i) is one of the two forms in (ii), so it is not counted again). [Fe(en)[[SUB:3]]]Cl[[SUB:3]] has only d and l forms, and [Co(PPh[[SUB:3]])[[SUB:3]]Cl]Cl[[SUB:3]] has no geometrical or optical isomers.\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk8tv2wsd/f306f780-951a-4e8d-8226-1d7bb0dd798c/d621a2d0-7afb-11ea-aedc-f1c8d8e0194b/file-1qpqahkk8tv2wse-491w.png]]"
+    "[Fe(PPh[[SUB:3]])[[SUB:3]]NH[[SUB:3]]ClBr]Cl is an octahedral complex of the type [Ma[[SUB:3]]bcd]. It has four geometrical isomers: one fac form, with the three PPh[[SUB:3]] on one face, and three mer forms, with the three PPh[[SUB:3]] in one plane and NH[[SUB:3]], Cl or Br trans to the middle PPh[[SUB:3]]. The fac form is also optically active, but that does not add a geometrical isomer.\n\nThe other complexes do not give four. [Co(en)[[SUB:2]]Cl[[SUB:2]]]Cl has only three isomers: trans, and the d and l forms of cis (see the figure; the cis form in (i) is one of the two forms in (ii), so it is not counted again). [Fe(en)[[SUB:3]]]Cl[[SUB:3]] has only d and l forms, and [Co(PPh[[SUB:3]])[[SUB:3]]Cl]Cl[[SUB:3]] has no geometrical or optical isomers.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_de59a447d261.webp]]"
   ],
   [
     "The total number of possible isomers for the complex compound $[\\mathrm{Cu}^{\\mathrm{II}}(\\mathrm{NH}_{3})_{4}][\\mathrm{Pt}^{\\mathrm{II}}\\mathrm{Cl}_{4}]$",

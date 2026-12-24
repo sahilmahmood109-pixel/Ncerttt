@@ -75,7 +75,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Escape velocity of object from planet is given by\n\n$$\\begin{aligned}&{({v}_{e})}_{p}=\\sqrt{\\frac{2G{M}_{p}}{{R}_{p}}} \\\\ &\\therefore{({v}_{e})}_{p}\\propto\\sqrt{\\frac{{M}_{p}}{{R}_{p}}}\\end{aligned}$$\n\nNow, ${M}_{p}=9{M}_{e}$ and ${R}_{\\rho}=16{R}_{e}$ (given)\n\n$$\\begin{aligned}&\\frac{{({v}_{e})}_{p}}{{({v}_{e})}_{e}}=\\sqrt{\\frac{{M}_{p}}{{R}_{p}}\\times\\frac{{R}_{e}}{{M}_{e}}}=\\sqrt{\\frac{9{M}_{e}}{16{R}_{e}}\\times\\frac{{R}_{e}}{{M}_{e}}}=\\sqrt{\\frac{9}{16}}=\\frac{3}{4} \\\\ &\\Rightarrow{({v}_{e})}_{p}=\\frac{3}{4}v\\end{aligned}$$"
   ],
   [
-    "An object of mass $100\\ \\mathrm{kg}$ falls from point $A$ to $B$ as shown in figure. The change in its weight, corrected to the nearest integer is (${R}_{E}$ is the radius of the earth)\n\n[[IMG:/assets/pyq-diagrams/physics/diag_b9bcd4aa3d83.webp]]",
+    "An object of mass $100\\ \\mathrm{kg}$ falls from point $A$ to $B$ as shown in figure. The change in its weight, corrected to the nearest integer is (${R}_{E}$ is the radius of the earth)\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q189_1.webp]]",
     [
       "49 N",
       "89 N",
@@ -365,10 +365,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Starting from the centre of the earth having radius R, the variation of g (acceleration due to gravity) is shown by",
     [
-      "[[IMG:/assets/pyq-diagrams/physics/diag_f87ab31297f7.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_c9ef101574ce.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_fc59f3ad0f6e.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_5ae68de7ad45.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q125_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q125_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q125_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q125_4.webp]]"
     ],
     2,
     "NEET 2016 Phase 2 · Acceleration Due to Gravity And Its Variation",
@@ -461,10 +461,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Dependence of intensity of gravitational field (E) of earth with distance (r) from centre of earth is correctly represented by",
     [
-      "[[IMG:/assets/pyq-diagrams/physics/diag_c81d54051729.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_967d2ad34b9f.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_2c2972554d6d.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_e637d86a9b6c.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q131_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q131_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q131_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q131_4.webp]]"
     ],
     1,
     "AIPMT 2014 · Acceleration Due to Gravity And Its Variation",
@@ -533,10 +533,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which one of the following plots represents the variation of gravitiational field on a particle with distance r due to a thin spherical shell of radius R? (r is measured from the centre of the spherical shell)",
     [
-      "[[IMG:/assets/pyq-diagrams/physics/diag_68408345b6c1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_d02c0bc4151c.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_aa596f916ca4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_f764411b48f1.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q087_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q087_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q087_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q087_4.webp]]"
     ],
     2,
     "AIPMT 2012 Mains · Gravitational Potential And Gravitational Potential Energy",
@@ -627,7 +627,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Total energy of the orbiting satellite of mass m having orbital radius r is\n\n$E=-\\frac{GMm}{2r}$\n\nwhere M is the mass of the planet.\n\nAdditional kinetic energy required to transfer the satellite from a circular orbit of radius R[[SUB:1]] to another radius R[[SUB:2]] is E[[SUB:2]]−E[[SUB:1]]\n\n$=-\\frac{GMm}{2{R}_2}-(-\\frac{GMm}{2{R}_1})=-\\frac{GMm}{2{R}_2}+\\frac{GMm}{2{R}_1}$\n\n$=\\frac{GMm}{2}(\\frac{1}{{R}_1}-\\frac{1}{{R}_2})$"
   ],
   [
-    "The dependence of acceleration due to gravity g on the distance r from the centre of the earth, assumed to be a sphere of radius R of uniform density is as shown in figures below\n\n[[IMG:/assets/pyq-diagrams/physics/diag_8b1d5322f776.webp]]\n\nThe correct figure is",
+    "The dependence of acceleration due to gravity g on the distance r from the centre of the earth, assumed to be a sphere of radius R of uniform density is as shown in figures below\n\nThe correct figure is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-mains_q090_1.webp]]",
     [
       "(4)",
       "(1)",

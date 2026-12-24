@@ -12,7 +12,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "RE-NEET 2026 · Inner Transition Elements Lanthanoids And Actinoids",
-    "$\\text{ The outermost electronic configuration is }$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp0ff6d/88efb352-e6e0-4294-8e75-5564ca8f20d1/4c8bdc50-6e1c-11f1-900e-4106e508ad92/file-jaoe38c1mqp0ff6e.png]]\n\n$\\mathrm{Nd}^{3+}4f^{3}3$ unpaired electrons\n$\\mathrm{Ce}^{3+}4f^{1}1$ unpaired electron\n\n[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp0ffhv/c56e2949-f54a-488b-b0f2-07dd10d0736c/4ccb0830-6e1c-11f1-900e-4106e508ad92/file-jaoe38c1mqp0ffhw.png]]"
+    "$\\text{ The outermost electronic configuration is }$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_f3ab41c2c9bd.webp]]\n\n$\\mathrm{Nd}^{3+}4f^{3}3$ unpaired electrons\n$\\mathrm{Ce}^{3+}4f^{1}1$ unpaired electron\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_cf326c21426a.webp]]"
   ],
   [
     "The green paramagnetic species formed by heating $\\mathrm{KMnO}_{4}$ at 513 K is",
@@ -27,7 +27,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$2\\mathrm{KMnO}_{4}\\rightarrow \\ \\mathrm{K}_{2}\\mathrm{MnO}_{4}+\\mathrm{MnO}_{2}+\\mathrm{O}_{2}$\n$\\mathrm{K}_{2}\\mathrm{MnO}_{4}$ will form on heating $\\mathrm{KMnO}_{4}$ which has green colour."
   ],
   [
-    "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A: Generally, $3d$ transition metals have high melting points.\nReason R: Involvement of $3d$-electrons in addition to $4s$-electrons in the interatomic metallic bonding.\nIn light of the above statements, choose the most appropriate answer from the options given below:",
+    "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A: Generally, $3d$ transition metals have high melting points.\nReason R: Involvement of $3d$-electrons in addition to $4s$-electrons in the interatomic metallic bonding.\nIn light of the above statements, choose the most appropriate answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
     [
       "$\\mathbf{A}$ is not correct but $\\mathbf{R}$ is correct",
       "Both $\\mathbf{A}$ and $\\mathbf{R}$ are correct and $\\mathbf{R}$ is the correct explanation of $\\mathbf{A}$",
@@ -168,10 +168,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2024 · Inner Transition Elements Lanthanoids And Actinoids",
-    "Magnetic moment $\\mu =\\sqrt{n(n+2)}$\n$\\mathrm{n}\\rightarrow$ number of unpaired electron\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1lvx87wsu/b972d702-e42b-4318-bd41-2c739e85cff6/552b7ee0-0ce6-11ef-8520-7f5af05ca34f/file-1lvx87wsv.png]]\n\nHence $\\mathrm{Ce}^{4+}$ and $\\mathrm{Yb}^{2+}$ are only diamagnetic."
+    "Magnetic moment $\\mu =\\sqrt{n(n+2)}$\n$\\mathrm{n}\\rightarrow$ number of unpaired electron\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_f1e46c1673e5.webp]]\n\nHence $\\mathrm{Ce}^{4+}$ and $\\mathrm{Yb}^{2+}$ are only diamagnetic."
   ],
   [
-    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : Ionisation enthalpy increases along each series of the transition elements from left to right. However, small variations occur.\nReason (R) : There is corresponding increase in nuclear charge which accompanies the filling of electrons in the inner d-orbitals.\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
+    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : Ionisation enthalpy increases along each series of the transition elements from left to right. However, small variations occur.\nReason (R) : There is corresponding increase in nuclear charge which accompanies the filling of electrons in the inner d-orbitals.\nIn the light of the above statements, choose the most appropriate answer from the options given below :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
     [
       "(A) is correct but (R) is not correct.",
       "(A) is not correct but (R) is correct.",
@@ -183,7 +183,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Reason is the correct explanation of Assertion."
   ],
   [
-    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : Ionisation enthalpies of early actinoids are lower than for early lanthanoids.\nReason (R) : Electrons are entering 5f orbitals in actinoids which experience greater shielding from nuclear charge.\nIn the light of the above statements, choose the correct answer from the options given below :",
+    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : Ionisation enthalpies of early actinoids are lower than for early lanthanoids.\nReason (R) : Electrons are entering 5f orbitals in actinoids which experience greater shielding from nuclear charge.\nIn the light of the above statements, choose the correct answer from the options given below :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
     [
       "(A) is true but (R) is false.",
       "(A) is false but (R) is true.",
@@ -204,7 +204,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2023 · Properties Of Transition Elements",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1lhu5gl0z/35dbfb79-51df-442a-aded-168703a3f75d/29b7a340-f60a-11ed-9fa4-ad2c1361782f/file-1lhu5gl10.png]]\n\n$\\mathrm{Cu}^{+2}$ is more stable than $\\mathrm{Cu}^{+1}$ because released hydration energy is more in case of $\\mathrm{Cu}^{+2}$ than $\\mathrm{Cu}^{+1}$."
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_186de06a6e39.webp]]\n\n$\\mathrm{Cu}^{+2}$ is more stable than $\\mathrm{Cu}^{+1}$ because released hydration energy is more in case of $\\mathrm{Cu}^{+2}$ than $\\mathrm{Cu}^{+1}$."
   ],
   [
     "Which of the following statements are INCORRECT?\nA. All the transition metals except scandium form MO oxides which are ionic.\nB. The highest oxidation number corresponding to the group number in transition metal oxides is attained in $\\mathrm{Sc}_{2}\\mathrm{O}_{3}$ to $\\mathrm{Mn}_{2}\\mathrm{O}_{7}$.\nC. Basic character increases from $\\mathrm{V}_{2}\\mathrm{O}_{3}$ to $\\mathrm{V}_{2}\\mathrm{O}_{4}$ to $\\mathrm{V}_{2}\\mathrm{O}_{5}$.\nD. $\\mathrm{V}_{2}\\mathrm{O}_{4}$ dissolves in acids to give $\\mathrm{VO}_{4}^{3-}$ salts.\nE. $\\mathrm{CrO}$ is basic but $\\mathrm{Cr}_{2}\\mathrm{O}_{3}$ is amphoteric.\nChoose the correct answer from the options given below:",
@@ -216,7 +216,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2023 · Important Compounds Of Transition Elements",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1lhu6dpju/49e50aeb-a825-40fc-8fbe-e6c584736024/c2e9bfa0-f60d-11ed-9fa4-ad2c1361782f/file-1lhu6dpjv.png]]\n\n$\\mathrm{D}\\rightarrow \\mathrm{V}_{2}\\mathrm{O}_{5}$ dissolve in acid to give $\\mathrm{VO}_{4}^{-3}$ salts. This doesn't shown by $\\mathrm{V}_{2}\\mathrm{O}_{4}$"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_652d57a52f3e.webp]]\n\n$\\mathrm{D}\\rightarrow \\mathrm{V}_{2}\\mathrm{O}_{5}$ dissolve in acid to give $\\mathrm{VO}_{4}^{-3}$ salts. This doesn't shown by $\\mathrm{V}_{2}\\mathrm{O}_{4}$"
   ],
   [
     "Decrease in size from left to right in actinoid series is greater and gradual than that in lanthanoid series due to",
@@ -336,7 +336,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2019 · Important Compounds Of Transition Elements",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkkaakaeg4/e16a9bbb-2838-47fc-b30f-c580a4fc6bf6/2c6f7640-97f7-11ea-aedc-f1c8d8e0194b/file-1qpqahkkaakaeg5-483w.jpg]]"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5da82d3fae5c.webp]]"
   ],
   [
     "Which one of the following ions exhibits d-d\ntransition and paramagnetism as well?",

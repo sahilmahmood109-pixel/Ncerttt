@@ -17,10 +17,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "In the measurement of viscosity of liquids using terminal velocity experiment, spherical balls of same radius but having different densities are used. The variation of the terminal velocity ( $v$ ) with the ratio of density of spherical ball ( $\\sigma$ ) to density of the liquid ( $\\rho$ ), is best represented by:",
     [
-      "[[IMG:/assets/pyq-diagrams/physics/diag_04727b5b8ea3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_4e8cb7cbe2f8.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_bb53832cfcee.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_23e7656cdcd6.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q144_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q144_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q144_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q144_4.webp]]"
     ],
     2,
     "RE-NEET 2026 · Fluid Flow Bernoullis Principle And Viscosity",
@@ -63,7 +63,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_ae7f016365d7.webp]]\n\n$$\\begin{aligned}&ROC=\\text{Radius of curvature at point}A \\\\ &\\text{Curvature}=\\frac{1}{ROC}=\\frac{|\\frac{{d}^2y}{d{x}^2}|}{{(1+{(\\frac{dy}{dx})}^2)}^{\\frac{3}{2}}}=\\frac{|\\frac{{d}^2y}{d{x}^2}|}{(1+0{)}^{\\frac{3}{2}}}=\\frac{{d}^2y}{d{x}^2}[\\because\\frac{dy}{dx}=\\tan\\theta=0] \\\\ &\\Delta P=S\\times\\text{curvature} \\\\ &\\Rightarrow\\rho gy=S\\frac{{d}^2y}{d{x}^2} \\\\ &\\therefore\\frac{{d}^2y}{d{x}^2}=\\frac{\\rho gy}{S}\\end{aligned}$$\n\nAlternate Solution :\n\n[[IMG:/assets/pyq-diagrams/physics/diag_2419204414f5.webp]]\n\nFor the given element, (consider length d in Z direction) Net force in upward direction $=$ Weight $(\\mathrm{S}\\sin(\\theta+\\mathrm{d}\\theta)-\\mathrm{S}\\sin\\theta)\\mathrm{d}=\\mathrm{mg}$\n\nAngle is small $\\therefore\\sin\\theta\\approx\\theta$\n\n$$\\begin{aligned}&\\Rightarrow\\frac{d\\theta}{ydx}=\\frac{\\rho g}{S} \\\\ &\\tan\\theta=\\frac{dy}{dx}\\Rightarrow\\text{Differentiating wrt}x \\\\ &{\\sec}^2\\theta\\frac{d\\theta}{dx}=\\frac{{d}^2y}{d{x}^2}\\end{aligned}$$\n\nPut $d\\theta$ from (2) in (1) $d$ take $\\cos\\theta\\approx 1$, we get\n\n$\\frac{{d}^2y}{d{x}^2}=\\frac{\\rho gy}{S}$"
   ],
   [
-    "An ideal fluid is flowing in a non-uniform cross-sectional tube $XY$ (as shown in the figure) from end $X$ to end $Y$. If ${K}_1$ and ${K}_2$ are the kinetic energy per unit volume of the fluid at $X$ and $Y$ respectively, then the correct option is :\n\n[[IMG:/assets/pyq-diagrams/physics/diag_0b405dba4ee0.webp]]",
+    "An ideal fluid is flowing in a non-uniform cross-sectional tube $XY$ (as shown in the figure) from end $X$ to end $Y$. If ${K}_1$ and ${K}_2$ are the kinetic energy per unit volume of the fluid at $X$ and $Y$ respectively, then the correct option is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q155_1.webp]]",
     [
       "${K}_1={K}_2$",
       "$2{K}_1={K}_2$",
@@ -207,7 +207,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "F[[SUB:viscous]] = $-$6$\\pi$$\\eta$av\n\nF[[SUB:viscous]] = 6 $\\times$ 3.14 $\\times$ 0.9 $\\times$ 5 $\\times$ 10[[SUP:$-$3]] $\\times$ 10 $\\times$ 10[[SUP:$-$2]]\n\n= 84.78 $\\times$ 10[[SUP:$-$4]]\n\n= 8.478 $\\times$ 10[[SUP:$-$3]] N"
   ],
   [
-    "A spherical ball is dropped in a long column of a highly viscous liquid. The curve in the graph shown, which represents the speed of the ball (v) as a function of time (t) is\n\n[[IMG:/assets/pyq-diagrams/physics/diag_b475bc6bc72e.webp]]",
+    "A spherical ball is dropped in a long column of a highly viscous liquid. The curve in the graph shown, which represents the speed of the ball (v) as a function of time (t) is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q128_1.webp]]",
     [
       "A",
       "B",
@@ -603,7 +603,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Let the temperature of surroundings be ${\\theta}_0$\nBy Newton's law of cooling\n\n$\\frac{{\\theta}_1-{\\theta}_2}{t}=k[\\frac{{\\theta}_1-{\\theta}_2}{2}-{\\theta}_0]$\n\n$\\Rightarrow\\frac{70-60}{5}=k[\\frac{70+60}{2}-{\\theta}_0]$\n\n$\\Rightarrow 2=k[65-{\\theta}_0]$\n\nSimilarly, $\\frac{60-54}{5}=k[\\frac{60+54}{2}-{\\theta}_0]$\n\n$\\Rightarrow\\frac{6}{5}=k[57-{\\theta}_0]$\n\nBy dividing (i) by (ii) we have\n\n$\\frac{10}{6}=\\frac{65-{\\theta}_0}{57-{\\theta}_0}\\Rightarrow{\\theta}_0={45}^{o}$"
   ],
   [
-    "If the ratio of diameters, lengths and Young's modulus of steel and copper wires shown in the figure are p, q and s respectively, then the corresponding ratio of increase in their lengths would be\n\n[[IMG:/assets/pyq-diagrams/physics/diag_453dae6a7144.webp]]",
+    "If the ratio of diameters, lengths and Young's modulus of steel and copper wires shown in the figure are p, q and s respectively, then the corresponding ratio of increase in their lengths would be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013-karnataka_q133_1.webp]]",
     [
       "$(\\frac{5q}{7s{p}^2})$",
       "$(\\frac{7q}{5s{p}^2})$",
@@ -677,10 +677,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Liquid oxygen at 50 K is heated to 300 K at constant pressure of 1 atm. The rate of heating is constant. Which one of the following graphs represents the variation of temperature with time ?",
     [
-      "[[IMG:/assets/pyq-diagrams/physics/diag_62c8b2f578a6.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_76c9ba45b83f.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_5b84606f286e.webp]]",
-      "[[IMG:/assets/pyq-diagrams/physics/diag_b8ee513ab4ad.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q142_1.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q142_2.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q142_3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q142_4.webp]]"
     ],
     1,
     "AIPMT 2012 Prelims · Newtons Law of Cooling",

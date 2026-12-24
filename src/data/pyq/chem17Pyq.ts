@@ -12,7 +12,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "RE-NEET 2026 · Electrochemical Series Cell And Their Emf",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/jaoe38c1mqp0fpof/71e1cda1-1882-416e-89b3-e81bc6e45155/54a894f0-6e1c-11f1-900e-4106e508ad92/file-jaoe38c1mqp0fpog.png]]\n\n$\\Delta \\mathrm{G}^{\\circ }\\mathrm{Fe}^{3+}/\\mathrm{Fe}=\\Delta \\mathrm{G}^{\\circ }\\mathrm{Fe}^{3+}/\\mathrm{Fe}^{2+}+\\Delta \\mathrm{G}^{\\circ }\\mathrm{Fe}^{2+}/\\mathrm{Fe}$\n$-\\mathrm{nFE}\\mathrm{E}^{\\circ }=-\\mathrm{nFE}\\mathrm{E}^{\\circ }+-\\mathrm{nFE}\\ \\mathrm{F}^{\\circ }$\n$-3\\ \\mathrm{F}(-0.04)=-1\\mathrm{FE}^{\\circ }+2\\ \\mathrm{F}(0.44)$\n$3\\ \\mathrm{F}(0.04)=-\\mathrm{Fe}^{\\circ }+0.88\\ \\mathrm{F}$\n$0.12=-\\mathrm{E}^{\\circ }+0.88$\n$0.12-0.88=-\\mathrm{E}^{\\circ }$\n$-0.76=-\\mathrm{E}^{\\circ }$\n$\\mathrm{E}^{\\circ }=0.76\\ \\mathrm{V}$"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_612c4c7f30e6.webp]]\n\n$\\Delta \\mathrm{G}^{\\circ }\\mathrm{Fe}^{3+}/\\mathrm{Fe}=\\Delta \\mathrm{G}^{\\circ }\\mathrm{Fe}^{3+}/\\mathrm{Fe}^{2+}+\\Delta \\mathrm{G}^{\\circ }\\mathrm{Fe}^{2+}/\\mathrm{Fe}$\n$-\\mathrm{nFE}\\mathrm{E}^{\\circ }=-\\mathrm{nFE}\\mathrm{E}^{\\circ }+-\\mathrm{nFE}\\ \\mathrm{F}^{\\circ }$\n$-3\\ \\mathrm{F}(-0.04)=-1\\mathrm{FE}^{\\circ }+2\\ \\mathrm{F}(0.44)$\n$3\\ \\mathrm{F}(0.04)=-\\mathrm{Fe}^{\\circ }+0.88\\ \\mathrm{F}$\n$0.12=-\\mathrm{E}^{\\circ }+0.88$\n$0.12-0.88=-\\mathrm{E}^{\\circ }$\n$-0.76=-\\mathrm{E}^{\\circ }$\n$\\mathrm{E}^{\\circ }=0.76\\ \\mathrm{V}$"
   ],
   [
     "For a salt XY, which is a strong electrolyte, the plot of $\\Lambda _{\\mathrm{m}}$ versus $\\sqrt{\\mathrm{c}}$ has a slope of $-90.0\\ \\mathrm{S}\\ \\mathrm{cm}^{2}\\ \\mathrm{mol}^{-3/2}\\mathrm{L}^{1/2}$ at 298 K . At 0.01 M concentration of $\\mathbf{X}\\mathbf{Y}$, the value of $\\Lambda _{\\mathrm{m}}$ is $145.0\\ \\mathrm{S}\\ \\mathrm{cm}^{2}\\ \\mathrm{mol}^{-1}$. The limiting molar conductivity of $\\mathbf{Y}^{-}$ion $(\\lambda _{\\mathbf{Y}^{-}}^{0}$, in $\\ \\mathrm{S}\\mathrm{cm}^{2}\\ \\mathrm{mol}^{-1})$ at 298 K will be\n(Given : $\\lambda _{\\mathrm{X}^{+}}^{0}=74.0\\ \\mathrm{S}\\ \\mathrm{cm}^{2}\\ \\mathrm{mol}^{-1}$ )",
@@ -159,7 +159,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Centimolar solution $=\\frac{1}{100}\\mathrm{M}=0.01\\ \\mathrm{M}$\nConductivity $(k)=0.0210\\ \\mathrm{ohm}^{-1}\\ \\mathrm{cm}^{-1}$\nResistance $(\\mathrm{R})=60\\ \\mathrm{ohm}$\n$k=\\frac{1}{\\mathrm{R}}(\\frac{\\ell}{\\mathrm{A}})$\n$\\Rightarrow 0.0210=\\frac{1}{60}(\\frac{\\ell}{\\mathrm{A}})\\Rightarrow \\frac{\\ell}{\\mathrm{A}}=1.26\\ \\mathrm{cm}^{-1}$"
   ],
   [
-    "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R:\nAssertion A : In equation $\\Delta _{\\mathrm{rG}}=-\\mathrm{nFE}_{\\mathrm{cell}}$, value of $\\Delta _{\\mathrm{rG}}$ depends on n.\nReason R : $\\mathrm{E}_{\\mathrm{cell}}$ is an intensive property and $\\Delta _{\\mathrm{rG}}$ is an extensive property.\nIn the light of the above statements, choose the correct answer from the options given below:",
+    "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R:\nAssertion A : In equation $\\Delta _{\\mathrm{rG}}=-\\mathrm{nFE}_{\\mathrm{cell}}$, value of $\\Delta _{\\mathrm{rG}}$ depends on n.\nReason R : $\\mathrm{E}_{\\mathrm{cell}}$ is an intensive property and $\\Delta _{\\mathrm{rG}}$ is an extensive property.\nIn the light of the above statements, choose the correct answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
     [
       "Both A and R are true but R is NOT the correct explanation of A.",
       "A is true but R is false.",
@@ -252,7 +252,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2021 · Conductance And Electrolysis",
-    "$\\Lambda _{m}$ = 20 S cm[[SUP:2]] mol[[SUP:$-$1]]\n\nAccording to Kohlrausch’s law,\n\n$\\Lambda _{mCH_{3}COOH}^{o}=\\Lambda _{CH_{3}COO^{-}}^{o}+\\Lambda _{mH^{+}}^{o}$\n\n= 50 + 350 = 400 S cm[[SUP:2]] mol[[SUP:$-$1]]\n\nDegree of dissociation,\n\n$\\alpha =\\frac{\\Lambda _{m}}{\\Lambda _{m}^{o}}=\\frac{20}{400}=\\frac{1}{20}$\n\n[[IMG:https://app-content.cdn.examgoal.net/image/1kwr6sgdo/030f75d9-01ff-45a8-aa8f-b2dff20f65a3/780f72c0-54a8-11ec-8b23-1f92a292dda0/file-1kwr6sgdp.png]]\n\n$K_{a}=\\frac{C\\alpha ^{2}}{1-\\alpha}\\simeq C\\alpha ^{2}$\n\nAs $\\alpha$ << 1 so 1 - $\\alpha$ $\\approx$ 1\n\n$=7\\times 10^{-3}\\times (\\frac{1}{20})^{2}$\n\n$=7\\times 10^{-3}\\times \\frac{1}{4}\\times 10^{-2}$\n\n$=1.75\\times 10^{-5}$ mol L[[SUP:-1]]"
+    "$\\Lambda _{m}$ = 20 S cm[[SUP:2]] mol[[SUP:$-$1]]\n\nAccording to Kohlrausch’s law,\n\n$\\Lambda _{mCH_{3}COOH}^{o}=\\Lambda _{CH_{3}COO^{-}}^{o}+\\Lambda _{mH^{+}}^{o}$\n\n= 50 + 350 = 400 S cm[[SUP:2]] mol[[SUP:$-$1]]\n\nDegree of dissociation,\n\n$\\alpha =\\frac{\\Lambda _{m}}{\\Lambda _{m}^{o}}=\\frac{20}{400}=\\frac{1}{20}$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d708073cd217.webp]]\n\n$K_{a}=\\frac{C\\alpha ^{2}}{1-\\alpha}\\simeq C\\alpha ^{2}$\n\nAs $\\alpha$ << 1 so 1 - $\\alpha$ $\\approx$ 1\n\n$=7\\times 10^{-3}\\times (\\frac{1}{20})^{2}$\n\n$=7\\times 10^{-3}\\times \\frac{1}{4}\\times 10^{-2}$\n\n$=1.75\\times 10^{-5}$ mol L[[SUP:-1]]"
   ],
   [
     "In a typical fuel cell, the reactants (R) and product (P) are",
@@ -351,7 +351,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Here, n = 2\n\n$\\Delta$G[[SUP:o]] = -nFE[[SUP:o]]\n\n= – 2 × 96500 × 0.24\n\n= – 46320 J mol[[SUP:–1]]\n\n= – 46.32 kJ mol[[SUP:–1]]"
   ],
   [
-    "Consider the change in oxidation state of\nbromine corresponding to different emf values\nas shown in the given diagram :\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkk9zzuvru/b2007310-dfad-4ea1-9647-e2486348cce8/6fcbaba0-9227-11ea-aedc-f1c8d8e0194b/file-1qpqahkk9zzuvrv-500w.png]]\n\nThen the species undergoing disproportionation\nis :",
+    "Consider the change in oxidation state of\nbromine corresponding to different emf values\nas shown in the given diagram :\n\nThen the species undergoing disproportionation\nis :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q087_1.webp]]",
     [
       "BrO[[SUB:4]][[SUP:–]]",
       "BrO[[SUB:3]][[SUP:–]]",
@@ -855,7 +855,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "We know, from Nernst Equation\n\nE[[SUB:cell]] = E[[SUP:o]][[SUB:cell]] - $\\frac{2.303RT}{nF}\\log _{10}K$\n\nAt equilibrium E[[SUB:cell]] = 0\n\n$\\therefore$ 0 = E[[SUP:o]][[SUB:cell]] - $\\frac{2.303\\times 8.314\\times 298}{2\\times 96500}\\log _{10}K$\n\n$\\Rightarrow$ 0 = 0.295 - $\\frac{2.303\\times 8.314\\times 298}{2\\times 96500}\\log _{10}K$\n\n$\\Rightarrow$ 0.295 = $\\frac{0.0591}{2}\\log _{10}K$\n\n$\\Rightarrow$ $\\log _{10}K$ = 10\n\n$\\Rightarrow$ K = 1 $\\times$ 10[[SUP:10]]"
   ],
   [
-    "The e.m.f. of a Daniell cell at 298 K is E[[SUB:1]].\n\n[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3utfcbx/ffcbd49e-3b7e-42dd-a1bd-35921eb9a63e/115854e0-1885-11ea-a7bc-b7b08ce8d541/file-7kejek3utfcby-426w.jpg]]\n\nWhen the concentration of ZnSO[[SUB:4]] is 1.0 M and that of CuSO[[SUB:4]] is 0.01 M, the e.m.f. changed to E[[SUB:2]]. What is the relationship between E[[SUB:1]] and E[[SUB:2]]?",
+    "The e.m.f. of a Daniell cell at 298 K is E[[SUB:1]].\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_61f520a03e8b.webp]]\n\nWhen the concentration of ZnSO[[SUB:4]] is 1.0 M and that of CuSO[[SUB:4]] is 0.01 M, the e.m.f. changed to E[[SUB:2]]. What is the relationship between E[[SUB:1]] and E[[SUB:2]]?",
     [
       "E[[SUB:1]] > E[[SUB:2]]",
       "E[[SUB:1]] < E[[SUB:2]]",
