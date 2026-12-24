@@ -687,7 +687,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the reaction\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q105_1.webp]]",
+      "In the reaction",
       [
         "1.0 mole of is produced",
         "1.0 mole of NO will be produced",
@@ -4915,10 +4915,10 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
     [
       "The structure of is",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q091_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q091_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q091_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q091_4.webp]]"
+        "planar",
+        "non-planar",
+        "spherical",
+        "linear"
       ],
       2,
       "AIPMT 1999 · p-Block (XI)",
@@ -5359,6 +5359,18 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
+      "The IUPAC name of the compound CH3CH CHC CH is",
+      [
+        "pent-4-yn-2-ene",
+        "pent-3-en-1-yne",
+        "pent-2-en-4-yne",
+        "pent-1-yn-3-ene"
+      ],
+      2,
+      "AIPMT 2010 Mains · Basic Organic Chem",
+      ""
+    ],
+    [
       "AB crystallizes in a body centered cubic lattice with edge length ' ' equal to 387 pm. The distance between two oppositely charged ions in the lattice is",
       [
         "335 pm",
@@ -5368,6 +5380,18 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2010 Prelims · Basic Organic Chem",
+      ""
+    ],
+    [
+      "The IUPAC name of the compound having the formula CH C CH CH2 is",
+      [
+        "1-butyne-3-ene",
+        "but-1-yne-3-ene",
+        "1-butene-3-yne",
+        "3-butene-1-yne."
+      ],
+      3,
+      "AIPMT 2009 · Basic Organic Chem",
       ""
     ],
     [
@@ -5416,6 +5440,18 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 1995 · Basic Organic Chem",
+      ""
+    ],
+    [
+      "The IUPAC name of",
+      [
+        "4-hydroxy-1-methylpentanal",
+        "4-hydroxy-2-methylpent-2-en-1al",
+        "2-hydroxy-4-methylpent-3-en-5-al",
+        "2-hydroxy-3-methylpent-2-en-5-al"
+      ],
+      2,
+      "AIPMT 1992 · Basic Organic Chem",
       ""
     ],
     [
@@ -7455,6 +7491,18 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Reason R: The minimum extra amount of energy absorbed by reactant molecules so that their energy becomes equal to threshold value, is called activation energy. In the light of the above statements, choose the correct answer from the options given below:",
+      [
+        "Both A and R are true but R is NOT the correct explanation of A.",
+        "A is true but R is false.",
+        "A is false but R is true.",
+        "Both A and R are true and R is the correct explanation of A."
+      ],
+      3,
+      "NEET 2023 · Chemical Kinetics",
+      ""
+    ],
+    [
       "For a first order reaction A Products, initial concentration of A is 0.1 M, which becomes 0.001 M after 5 minutes. Rate constant for the reaction in min 1 is",
       [
         "1.3818",
@@ -8017,6 +8065,18 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       1,
       "NEET 2023 · Chemical Kinetics",
       ""
+    ],
+    [
+      "Shown below are adsorption isotherms for a gas 'X' at temperatures T1, T2 and T3 : p and represent pressure and extent of adsorption, respectively. The correct order of temperatures for the given adsorption is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q189_1.webp]]",
+      [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      3,
+      "NEET 2022 Phase 2 · Chemical Kinetics & Surface Chemistry",
+      ""
     ]
   ],
   "chem-ch21": [
@@ -8054,6 +8114,18 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2024 · p-Block (XII)",
+      ""
+    ],
+    [
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Reason R: Helium has high solubility in O. In the light of the above statements, choose the correct answer from the options given below:",
+      [
+        "Both A and R are true but R is NOT the correct explanation of A.",
+        "A is true but R is false.",
+        "A is false but R is true.",
+        "Both A and R are true and R is the correct explanation of A."
+      ],
+      2,
+      "NEET 2023 · p-Block (XII)",
       ""
     ],
     [
@@ -8371,6 +8443,30 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
+      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R. Reason R: Involvement of -electrons in addition to -electrons in the interatomic metallic bonding. In light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      [
+        "is not correct but is correct",
+        "Both and are correct and is the correct explanation of",
+        "Both and are correct and is NOT the correct explanation of",
+        "is correct but is not correct."
+      ],
+      2,
+      "RE-NEET 2026 · d- and f-Block",
+      ""
+    ],
+    [
+      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R. Reason R: The loss of an electron from O leads to stable half-filled orbital In light of the above statements,\n\nchoose the most appropriate answer from the options given below:",
+      [
+        "is not correct but is correct",
+        "Both and are correct and is the correct explanation of",
+        "Both and are correct and is NOT the correct explanation of",
+        "is correct but is not correct."
+      ],
+      2,
+      "RE-NEET 2026 · d- and f-Block",
+      ""
+    ],
+    [
       "'Spin only' magnetic moment is same for which of the following ions? A. B. C. D. E.\n\nChoose the most appropriate answer from the options given below.",
       [
         "B and D only",
@@ -8395,12 +8491,36 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
+      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R: Reason R: is an intensive property and is an extensive property. In the light of the above statements, choose the correct answer from the options given below:",
+      [
+        "Both A and R are true but R is NOT the correct explanation of A.",
+        "A is true but R is false.",
+        "A is false but R is true.",
+        "Both A and R are true and R is the correct explanation of A."
+      ],
+      4,
+      "NEET 2023 · d- and f-Block",
+      ""
+    ],
+    [
       "The stability of is more than salts in aqueous solution due to -",
       [
         "enthalpy of atomization.",
         "hydration energy.",
         "second ionisation enthalpy.",
         "first ionisation enthalpy."
+      ],
+      2,
+      "NEET 2023 · d- and f-Block",
+      ""
+    ],
+    [
+      "Given below are two statements: one is labelled as Assertion and the other is labelled as Reason: paramagnetic. Reason R: The deep blue solution is due to the formation of amide. In the light of the above statements, choose the correct answer from the options given below:",
+      [
+        "Both and are true but is NOT the correct explanation of.",
+        "is true but is false",
+        "is false but is true",
+        "Both and are true and is the correct explanation of."
       ],
       2,
       "NEET 2023 · d- and f-Block",
@@ -9611,6 +9731,18 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
+      "The reaction, is",
+      [
+        "electrophilic substitution",
+        "free radical addition",
+        "nucleophilic addition",
+        "electrophilic addition."
+      ],
+      4,
+      "AIPMT 1996 · Haloalkanes",
+      ""
+    ],
+    [
       "In the reaction, a chiral centre is produced. This product is",
       [
         "dextrorotatory",
@@ -9984,6 +10116,18 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2022 Phase 1 · Aldehydes & Ketones",
+      ""
+    ],
+    [
+      "Identify compound\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q081_1.webp]]",
+      [
+        "in the following reaction :",
+        "Benzoyl chloride",
+        "Toluene",
+        "Acetophenone"
+      ],
+      2,
+      "NEET 2020 Phase 2 · Aldehydes & Ketones",
       ""
     ],
     [
@@ -10912,6 +11056,18 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 1989 · Biomolecules",
+      ""
+    ],
+    [
+      "Structures of some common polymers are given. Which one is not correctly presented?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q192_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q192_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q192_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q192_4.webp]]",
+      [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      1,
+      "AIPMT 2009 · Biomolecules & Polymers",
       ""
     ]
   ],

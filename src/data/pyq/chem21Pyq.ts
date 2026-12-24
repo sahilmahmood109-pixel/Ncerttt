@@ -99,7 +99,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\mathrm{LaH}_{2.87}$ $\\rightarrow$ non-stoichiometric\n$\\rightarrow$ Metallic/Interstitial hydride."
   ],
   [
-    "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A : Helium is used to dilute oxygen in diving apparatus.\nReason R : Helium has high solubility in O${}_{2}$.\nIn the light of the above statements, choose the correct answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
+    "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A : Helium is used to dilute oxygen in diving apparatus.\nReason R : Helium has high solubility in O${}_{2}$.\nIn the light of the above statements, choose the correct answer from the options given below:",
     [
       "Both A and R are true but R is NOT the correct explanation of A.",
       "A is true but R is false.",
@@ -159,7 +159,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Fluorine is a stronger oxidising agent than chlorine due to\n(i) Low dissociation enthalpy of F-F bond\n(ii) High hydration enthalpy of F[[SUP:$-$]] ion"
   ],
   [
-    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R)\nAssertion (A) : ICl is more reactive than I[[SUB:2]]\nReason (R) : I-Cl bond is weaker than I-I bond.\nIn the light of the above statements, choose the most appropriate answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
+    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R)\nAssertion (A) : ICl is more reactive than I[[SUB:2]]\nReason (R) : I-Cl bond is weaker than I-I bond.\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
     [
       "Both (A) and (R) are correct and (R) is the correct explanation of (A).",
       "Both (A) and (R) are correct but (R) is not the correct explanation of (A).",

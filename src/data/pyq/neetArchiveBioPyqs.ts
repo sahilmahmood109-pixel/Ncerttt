@@ -1729,6 +1729,18 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       3,
       "AIPMT 1989 · Animal Kingdom",
       ""
+    ],
+    [
+      "The figures (A – D) show four animals. Select the correct option with respect to a common characteristic of two of these animals.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-mains_q048_1.webp]]",
+      [
+        "Option A",
+        "have cnidoblasts for self-defence",
+        "Option C",
+        "respire mainly through body wall"
+      ],
+      3,
+      "AIPMT 2011 Mains · Animal Kingdom",
+      ""
     ]
   ],
   "ch2a": [
@@ -27289,6 +27301,18 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       4,
       "AIPMT 2010 Mains · Plant Kingdom",
       ""
+    ],
+    [
+      "Examine the figure given below and select the correct option giving all the four parts (A, B, C and D) rightly identified.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2011-mains_q047_1.webp]]",
+      [
+        "Option A",
+        "Female thallus",
+        "Gemmacup",
+        "Rhizoids"
+      ],
+      1,
+      "AIPMT 2011 Mains · Plant Kingdom",
+      ""
     ]
   ],
   "bot-ch4": [
@@ -31101,7 +31125,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Smooth endoplasmic reticulum.\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q047_1.webp]]",
+      "Smooth endoplasmic reticulum.",
       [
         "is a site for the synthesis of carbohydrates",
         "has ribosomes attached to its surface",
@@ -31689,7 +31713,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Match the columns and identify the correct option.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Thylakoids || (i) Disc-shaped sacs in Golgi apparatus\n(b) Cristae || (ii) Condensed structure of DNA\n(c) Cisternae || (iii) Flat membranous sacs in stroma\n(d) Chromatin || (iv) Infoldings in mitochondria\n[[/TABLE]]\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2024_q093_1.webp]]",
+      "Match the columns and identify the correct option.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Thylakoids || (i) Disc-shaped sacs in Golgi apparatus\n(b) Cristae || (ii) Condensed structure of DNA\n(c) Cisternae || (iii) Flat membranous sacs in stroma\n(d) Chromatin || (iv) Infoldings in mitochondria\n[[/TABLE]]",
       [
         "(a) (iv), (b) (ii), (c) (i), (d) (iii)",
         "(a) (iv), (b) (iii), (c) (i), (d) (ii)",
@@ -33067,6 +33091,18 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       4,
       "AIPMT 1989 · Cell: Unit of Life",
       ""
+    ],
+    [
+      "Identify the components labelled A, B, C and D in the diagram below from the list (i) to (viii) given along with – Components : (i) Cristae of mitochondria (ii) Inner membrane of mitochondria (iii) Cytoplasm (iv) Smooth endoplasmic reticulum (v) Rough endoplasmic reticulum (vi) Mitochondrial matrix (vii) Cell vacuole (viii) Nucleus The correct components are :\n\n[[IMG:/assets/pyq-diagrams/neet-bio/aipmt-2010-mains_q047_1.webp]]",
+      [
+        "Option A",
+        "(iv),",
+        "(viii),",
+        "(iii)"
+      ],
+      1,
+      "AIPMT 2010 Mains · Cell : The Unit of Life",
+      ""
     ]
   ],
   "bot-ch7": [
@@ -33625,10 +33661,10 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
     [
       "Select the incorrect match.",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2022-phase-2_q052_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2022-phase-2_q052_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2022-phase-2_q052_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-bio/neet-2022-phase-2_q052_4.webp]]"
+        "Allosomes – Sex chromosomes",
+        "Sub-metacentric chromosomes – L-shaped chromosomes",
+        "Lampbrush chromosomes – Diplotene bivalents",
+        "Polytene chromosomes – Oocytes of amphibians"
       ],
       4,
       "NEET 2018 · Cell Cycle & Division",
@@ -42858,6 +42894,18 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2010 Prelims · Principles of Inheritance and Variation",
+      ""
+    ],
+    [
+      "Select the incorrect match regarding the symbols used in the Pedigree analysis:\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2022-phase-2_q052_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2022-phase-2_q052_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2022-phase-2_q052_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-bio/neet-2022-phase-2_q052_4.webp]]",
+      [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      4,
+      "NEET 2022 Phase 2 · Principles of Inheritance and Variation",
       ""
     ]
   ],

@@ -27,18 +27,6 @@ const RAW_PYQS: RawPyqTuple[] = [
     "In case both nitrogen and sulphur are present in an organic compound, it gives blood red colour with sodium nitroprusside.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_387049407823.webp]]"
   ],
   [
-    "$\\text{ Match the vitamins in List I with their sources in List II }$\n\n$\\ \\text{ List I }\\ \\ \\text{ List II }$\n$\\text{ A. }\\ \\text{ vitamin A }\\ \\text{ I. }\\ \\text{ meat }\\text{ B. }\\ \\text{ vitamin B }_{12}\\ \\text{ II. }\\ \\text{ sunflower oil }$\n$\\text{ C. }\\ \\text{ vitamin E }\\ \\text{ III. }\\ \\text{ green leafy vegetables }$\n$\\text{ D }\\ \\text{ vitamin K }\\ \\text{ IV. }\\ \\text{ carrots }$\n\nChoose the correct answer from the options given below.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q110_1.webp]]",
-    [
-      "A-III, B-I, C-IV, D-II",
-      "A-II, B-III, C-IV, D-I",
-      "A-IV, B-I, C-II, D-III",
-      "A-IV, B-II, C-I, D-III"
-    ],
-    3,
-    "RE-NEET 2026 · Vitamins And Nucleic Acids",
-    "[[TABLE]]\n|| Vitamin || Sources\nA. || Vitamin A || Carrot\nB. || Vitamin B ${}_{12}$ || Meat\nC. || Vitamin E || Sunflower oil\nD || Vitamin K || Green leafy vegetables\n[[/TABLE]]"
-  ],
-  [
     "The correct statement with regard to the secondary structure of DNA/RNA is",
     [
       "RNA possesses a single strand helix structure and contains thymine as one of the four bases",
@@ -351,16 +339,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Deficiency of vitamin B[[SUB:1]] causes Beri-beri."
   ],
   [
-    "Which one of the following sets of monosaccharides forms sucrose?",
+    "Which one of the following sets forms the biodegradable polymer?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q115_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q115_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q115_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q115_4.webp]]",
     [
-      "$\\alpha$-$D$-galactopyranose\n\nand $\\alpha$-$D$ glucopyranose",
-      "$\\alpha$-$D$-glucopyranose\n\nand $\\beta$-$D$ fructofuranose",
-      "$\\beta$-$D$-glucopyranose\n\nand $\\alpha$-$D$ fructofuranose",
-      "$\\alpha$-$D$-glucopyranose\n\nand $\\beta$-$D$ fructopyranose"
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
     ],
     2,
     "AIPMT 2012 Prelims · Carbohydrates",
-    "Sucrose is formed by the condensation of\n$\\alpha$-D-glucopyranose and $\\beta$-D-fructofuranose."
+    ""
   ],
   [
     "Which of the following is not a fat soluble vitamin?",
@@ -733,18 +721,6 @@ const RAW_PYQS: RawPyqTuple[] = [
     1,
     "AIPMT 2001 · Carbohydrates",
     "Starch is also know as amylum which\noccurs in all green plants. A molecule of starch\n(C[[SUB:6]]H[[SUB:10]]O[[SUB:5]])[[SUB:n]] is built of a large number of\n$\\alpha$-glucose ring joined through oxygen-atom."
-  ],
-  [
-    "Which statement is incorrect about peptide bond?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q115_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q115_2.webp]]",
-    [
-      "C $-$ N bond length in proteins is longer than usual bond length of C $-$ N bond.",
-      "Spectroscopic analysis shows planar structure of\ngroup.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_6c7f59d06491.webp]]",
-      "C $-$ N bond length in proteins is smaller than usual bond length of C $-$ N bond.",
-      "None of the above."
-    ],
-    1,
-    "AIPMT 2001 · Proteins And Enzymes",
-    "Due to resonance C — N bond in protein\nacquires double bond character and is smaller\nthan usual C — N bond.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_5c720a4ab57b.webp]]\n\nThe question asks for the incorrect statement. Statement (A) says this bond is longer than usual, so (A) is incorrect. Statements (B) and (C) are correct: the same resonance also keeps the group planar."
   ],
   [
     "$\\alpha$ -$D$-glucose and $\\beta$-$D$-glucose are",

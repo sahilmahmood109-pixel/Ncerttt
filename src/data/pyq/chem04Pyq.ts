@@ -51,16 +51,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\mathrm{ClF}_{3}$ has two lone pairs of electrons on Cl atom with bent T -shape structure (geometry)\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_0bef04a6d395.webp]]"
   ],
   [
-    "$\\text{ The correct formal charges on oxygen atoms numbered }2,1\\text{ and }3\\text{ respectively are : }$\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_8df1fed2699f.webp]]",
+    "The correct formal charges on oxygen atoms numbered 2, 1 and 3 respectively are :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q127_1.webp]]",
     [
-      "$-1,0,+1$",
-      "$0,+1,-1$",
-      "$0,0,0$",
-      "$+1,0,-1$"
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
     ],
     2,
     "NEET 2026 · Lewis Theory",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4740c227445c.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_c96e7acc6adf.webp]]\n\nFormal charge on $2^{\\text{nd }}$ oxygen atom $=6-\\frac{1}{2}(4)-4=0$\nFormal charge on $1^{\\text{st }}$ oxygen atom $=6-\\frac{1}{2}(6)-2=+1$\nFormal charge on $3^{\\text{rd }}$ oxygen atom $=6-\\frac{1}{2}(2)-6=-1$"
+    ""
   ],
   [
     "Given below are two statements :\n\nStatement I: A hypothetical diatomic molecule with bond order zero is quite stable.\n\nStatement II: As bond order increases, the bond length increases.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
@@ -603,7 +603,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_765981835b96.webp]]\n\nXe has 4 bond pairs and 2 lone pairs, so it is sp[[SUP:3]]d[[SUP:2]] hybridised. The six electron pairs point to the corners of an octahedron, but the two lone pairs sit opposite each other, so the atoms form a square planar molecule. Hence XeF[[SUB:4]] is square planar, sp[[SUP:3]]d[[SUP:2]]."
   ],
   [
-    "Among the following, which one is a wrong statement ?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q078_1.webp]]",
+    "Among the following, which one is a wrong statement ?",
     [
       "PH[[SUB:5]] and BiCl[[SUB:5]] do not exist.",
       "p$\\pi$-d$\\pi$ bonds are present in SO[[SUB:2]].",
@@ -612,7 +612,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2016 Phase 2 · Hybridization And Vsepr Theory",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_89a366a85c44.webp]]"
+    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka6r976p/31b1aa52-cbee-4608-a55b-19f5ca5ba8c7/4852c110-95df-11ea-aedc-f1c8d8e0194b/file-1qpqahkka6r976q-320w.png]]"
   ],
   [
     "Consider the molecules CH[[SUB:4]], NH[[SUB:3]] and H[[SUB:2]]O.\n\nWhich of the given statements is false?",

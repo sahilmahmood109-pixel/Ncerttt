@@ -267,7 +267,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "(a) $[Co(NH_{3})_{5}NO_{2}]Cl_{2}$ and $[Co(NH_{3})_{5}ONO]Cl_{2}$ $\\rightarrow$ linkage isomerism\n(b) $[Cr(NH_{3})_{6}][Co(CN)_{6}]$ and $[Cr(CN)_{6}][Co(NH_{3})_{6}]$ $\\rightarrow$ coordination isomerism\n(c) $[Co(NH_{3})_{5}(SO_{4})]Br$ and $[Co(NH_{3})_{5}Br]SO_{4}$ $\\rightarrow$ ionisation isomerism\n(d) $[Cr(H_{2}O)_{6}]Cl_{3}$ and $[Cr(H_{2}O)_{5}Cl]Cl_{2}\\ .\\ H_{2}O$ $\\rightarrow$ solvate isomerism\n(a)-(iii), (b)-(ii), (c)-(i), (d)-(iv)"
   ],
   [
-    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : The metal carbon bond in metal carbonyls possesses both $\\sigma$ and $\\pi$ character.\nReason (R) : The ligand to metal bond is a $\\pi$ bond and metal to ligand bond is a $\\sigma$ bond.\nIn the light of the above statements, choose the most appropriate answer from the options given below.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
+    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : The metal carbon bond in metal carbonyls possesses both $\\sigma$ and $\\pi$ character.\nReason (R) : The ligand to metal bond is a $\\pi$ bond and metal to ligand bond is a $\\sigma$ bond.\nIn the light of the above statements, choose the most appropriate answer from the options given below.",
     [
       "(A) is not correct but (R) is correct",
       "Both (A) and (R) are correct and (R) is the correct explanation of (A)",
@@ -276,7 +276,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2022 Phase 2 · Werner's Theory And Valence Bond Theory",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ddf4912c97dc.webp]]\n\nIn case of metal carbonyls, the bonding has both $\\sigma$ and $\\pi$ nature, where ligand to metal bond is '$\\sigma$' (coordinate) bond and metal to ligand bond is '$\\pi$' (synergic) bond."
+    "[[IMG:https://app-content.cdn.examgoal.net/image/1ldl4fyx7/60e53fff-d7fd-4b94-9a09-3918bc83297f/4426d5b0-a1e2-11ed-86df-09b64f1bed76/file-1ldl4fyx8.png]]\n\nIn case of metal carbonyls, the bonding has both $\\sigma$ and $\\pi$ nature, where ligand to metal bond is '$\\sigma$' (coordinate) bond and metal to ligand bond is '$\\pi$' (synergic) bond."
   ],
   [
     "The IUPAC name of the complex -\n[Ag(H[[SUB:2]]O)[[SUB:2]]][Ag(CN)[[SUB:2]]] is:",

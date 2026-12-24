@@ -3,7 +3,6 @@ import {
   Bookmark,
   Clock,
   FileCheck2,
-  Image as ImageIcon,
   NotebookPen,
   Search,
 } from 'lucide-react';
@@ -42,13 +41,6 @@ type PyqYearFilter =
   | 'pre-2015';
 
 type PyqSortMode = 'most-asked' | 'ncert' | 'in-progress';
-type PyqViewTab = 'all' | 'image';
-
-function isImageBasedQuestion(q: Question): boolean {
-  if (q.diagramKey) return true;
-  if (q.prompt.includes('[[IMG:')) return true;
-  return q.options.some((opt) => opt.includes('[[IMG:'));
-}
 
 const PYQ_YEAR_TABS: { id: PyqYearFilter; label: string }[] = [
   { id: 'all', label: 'All Years' },
@@ -72,6 +64,13 @@ function matchesPyqYear(ref: string | undefined, filter: PyqYearFilter): boolean
   if (filter === '2015-2019') return yr >= 2015 && yr <= 2019;
   if (filter === 'pre-2015') return yr < 2015;
   return yr === Number(filter);
+}
+
+function isImagePyq(q: Question): boolean {
+  return (
+    q.prompt.includes('[[IMG:') ||
+    q.options.some((opt) => opt.includes('[[IMG:'))
+  );
 }
 
 interface PyqViewProps {
@@ -99,9 +98,6 @@ const STATIC_ALL_PYQ_QUESTIONS: Question[] = CHAPTERS.flatMap((c) =>
   c.questions.filter((q) => q.section === 'pyq')
 );
 
-const STATIC_ALL_IMAGE_PYQ_QUESTIONS: Question[] =
-  STATIC_ALL_PYQ_QUESTIONS.filter(isImageBasedQuestion);
-
 const STATIC_SUBJECT_PYQ_COUNTS: Record<SubjectId, number> = (() => {
   const counts: Record<SubjectId, number> = {
     chemistry: 0,
@@ -116,25 +112,8 @@ const STATIC_SUBJECT_PYQ_COUNTS: Record<SubjectId, number> = (() => {
   return counts;
 })();
 
-const STATIC_SUBJECT_IMAGE_PYQ_COUNTS: Record<SubjectId, number> = (() => {
-  const counts: Record<SubjectId, number> = {
-    chemistry: 0,
-    zoology: 0,
-    botany: 0,
-    physics: 0,
-  };
-  for (const ch of CHAPTERS) {
-    const subj: SubjectId = ch.subject ?? 'zoology';
-    counts[subj] += ch.questions.filter(
-      (q) => q.section === 'pyq' && isImageBasedQuestion(q)
-    ).length;
-  }
-  return counts;
-})();
-
 const STATIC_PYQ_BY_CHAPTER = CHAPTERS.map((ch) => {
   const pyqQs = ch.questions.filter((q) => q.section === 'pyq');
-  const imagePyqQs = pyqQs.filter(isImageBasedQuestion);
   let latestYear: number | null = null;
   for (const q of pyqQs) {
     const m = (q.ncertRef ?? '').match(/(20\d{2}|19\d{2})/);
@@ -153,9 +132,7 @@ const STATIC_PYQ_BY_CHAPTER = CHAPTERS.map((ch) => {
   return {
     chapter: ch,
     pyqQs,
-    imagePyqQs,
     pyqCount: pyqQs.length,
-    imagePyqCount: imagePyqQs.length,
     latestYear,
     avgPerYear: Math.max(0.8, Math.round((pyqQs.length / 18) * 10) / 10),
     yearTags,
@@ -164,20 +141,19 @@ const STATIC_PYQ_BY_CHAPTER = CHAPTERS.map((ch) => {
 
 export const PyqView: React.FC<PyqViewProps> = React.memo(
   ({ progress, resumeCursors, onStartChapter, onStartCustomMock }) => {
-    const [pyqTab, setPyqTab] = useState<PyqViewTab>('all');
     const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
     const [classFilter, setClassFilter] = useState<'all' | ClassLevel>('all');
     const [yearFilter, setYearFilter] = useState<PyqYearFilter>('all');
+    const [imageOnly, setImageOnly] = useState(false);
     const [sortMode, setSortMode] = useState<PyqSortMode>('most-asked');
     const [query, setQuery] = useState('');
 
-    const isImageTab = pyqTab === 'image';
-    const allPyqQuestions = isImageTab
-      ? STATIC_ALL_IMAGE_PYQ_QUESTIONS
-      : STATIC_ALL_PYQ_QUESTIONS;
-    const subjectPyqCounts = isImageTab
-      ? STATIC_SUBJECT_IMAGE_PYQ_COUNTS
-      : STATIC_SUBJECT_PYQ_COUNTS;
+    const allPyqQuestions = STATIC_ALL_PYQ_QUESTIONS;
+    const subjectPyqCounts = STATIC_SUBJECT_PYQ_COUNTS;
+    const imagePyqTotalCount = useMemo(
+      () => allPyqQuestions.filter((q) => isImagePyq(q)).length,
+      [allPyqQuestions]
+    );
 
     const pyqSummary = useMemo(() => {
       let attempted = 0;
@@ -205,12 +181,14 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
     }, [allPyqQuestions, progress.attempts]);
 
     const filteredByYearPool = useMemo(() => {
-      if (yearFilter === 'all') return allPyqQuestions;
-      return allPyqQuestions.filter((q) => matchesPyqYear(q.ncertRef, yearFilter));
-    }, [allPyqQuestions, yearFilter]);
+      return allPyqQuestions.filter((q) => {
+        if (imageOnly && !isImagePyq(q)) return false;
+        return matchesPyqYear(q.ncertRef, yearFilter);
+      });
+    }, [allPyqQuestions, yearFilter, imageOnly]);
 
     const yearAwareSubjectCounts = useMemo(() => {
-      if (yearFilter === 'all') return subjectPyqCounts;
+      if (yearFilter === 'all' && !imageOnly) return subjectPyqCounts;
       const counts: Record<SubjectId, number> = {
         chemistry: 0,
         zoology: 0,
@@ -219,23 +197,24 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
       };
       for (const item of STATIC_PYQ_BY_CHAPTER) {
         const subj: SubjectId = item.chapter.subject ?? 'zoology';
-        const baseQs = isImageTab ? item.imagePyqQs : item.pyqQs;
-        counts[subj] += baseQs.filter((q) =>
-          matchesPyqYear(q.ncertRef, yearFilter)
+        counts[subj] += item.pyqQs.filter(
+          (q) =>
+            (!imageOnly || isImagePyq(q)) &&
+            matchesPyqYear(q.ncertRef, yearFilter)
         ).length;
       }
       return counts;
-    }, [yearFilter, subjectPyqCounts, isImageTab]);
+    }, [yearFilter, imageOnly, subjectPyqCounts]);
 
     const allChapterPyqStats = useMemo(() => {
       const bookmarkSet = new Set(progress.bookmarks);
       return STATIC_PYQ_BY_CHAPTER.map(
-        ({ chapter, pyqQs, imagePyqQs, latestYear, avgPerYear, yearTags }) => {
-          const baseQs = isImageTab ? imagePyqQs : pyqQs;
-          const scopedPyqQs =
-            yearFilter === 'all'
-              ? baseQs
-              : baseQs.filter((q) => matchesPyqYear(q.ncertRef, yearFilter));
+        ({ chapter, pyqQs, latestYear, avgPerYear, yearTags }) => {
+          const scopedPyqQs = pyqQs.filter(
+            (q) =>
+              (!imageOnly || isImagePyq(q)) &&
+              matchesPyqYear(q.ncertRef, yearFilter)
+          );
           const pyqCount = scopedPyqQs.length;
           let attempted = 0;
           let correct = 0;
@@ -285,7 +264,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
           };
         }
       );
-    }, [progress, resumeCursors, yearFilter, isImageTab]);
+    }, [progress, resumeCursors, yearFilter, imageOnly]);
 
     const chapterItems = useMemo(() => {
       const qLower = query.trim().toLowerCase();
@@ -328,15 +307,18 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
       const isRecentPaper = (ref?: string) =>
         Boolean(ref && /(2026|2025|2024)/.test(ref));
       const activeSubjPool = allPyqQuestions.filter((q) => {
+        if (imageOnly && !isImagePyq(q)) return false;
         const ch = CHAPTERS.find((c) => c.id === q.chapterId);
         const subj = ch?.subject ?? 'zoology';
         if (subjectFilter !== 'all' && subj !== subjectFilter) return false;
         if (recentOnly && !isRecentPaper(q.ncertRef)) return false;
         return true;
       });
-      const fallbackPool = recentOnly
-        ? allPyqQuestions.filter((q) => isRecentPaper(q.ncertRef))
-        : allPyqQuestions;
+      const fallbackPool = allPyqQuestions.filter((q) => {
+        if (imageOnly && !isImagePyq(q)) return false;
+        if (recentOnly && !isRecentPaper(q.ncertRef)) return false;
+        return true;
+      });
       const pool = activeSubjPool.length > 0 ? activeSubjPool : fallbackPool;
       if (pool.length === 0) return;
 
@@ -345,15 +327,9 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
         Math.min(count, pool.length)
       );
       onStartCustomMock({
-        title: isImageTab
-          ? recentOnly
-            ? `Image-Based NEET 2024–26 PYQs (${chosen.length} Qs)`
-            : `Image-Based NEET PYQ ${
-                mode === 'test' ? 'Timed Mock' : 'Sprint'
-              } (${chosen.length} Qs)`
-          : recentOnly
-          ? `NEET 2024–2026 Solved Paper PYQs (${chosen.length} Qs)`
-          : `NEET 39 Years PYQ ${
+        title: recentOnly
+          ? `NEET 2024–2026${imageOnly ? ' Image-Based' : ''} Solved Paper PYQs (${chosen.length} Qs)`
+          : `NEET 39 Years${imageOnly ? ' Image-Based' : ''} PYQ ${
               mode === 'test' ? 'Timed Mock' : 'Sprint'
             } (${chosen.length} Qs)`,
         questions: chosen,
@@ -434,7 +410,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
 
       return (
         <div
-          key={`${pyqTab}-${subjectFilter}-${classFilter}-${yearFilter}-${sortMode}-${chapter.id}`}
+          key={`${subjectFilter}-${classFilter}-${yearFilter}-${sortMode}-${chapter.id}`}
           className={`group p-4 sm:p-5 rounded-3xl border-2 border-b-[5px] bg-white dark:bg-[#14151D] transition-colors duration-150 flex flex-col justify-between gap-3.5 ${
             isActiveCard
               ? activeBorder
@@ -509,9 +485,11 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
                 type="button"
                 onClick={() => {
                   triggerHaptic(10);
-                  if (isImageTab) {
+                  if (imageOnly || yearFilter !== 'all') {
                     onStartCustomMock({
-                      title: `${chapter.title} · Image-Based PYQs (${item.pyqQs.length} Qs)`,
+                      title: `${chapter.title} · ${imageOnly ? 'Image-Based ' : ''}PYQs${
+                        yearFilter !== 'all' ? ` (${yearFilter})` : ''
+                      } (${item.pyqQs.length} Qs)`,
                       questions: item.pyqQs,
                       mode: 'test',
                       timeLimitSec: item.pyqQs.length * 60,
@@ -529,9 +507,11 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
                 type="button"
                 onClick={() => {
                   triggerHaptic(10);
-                  if (isImageTab) {
+                  if (imageOnly || yearFilter !== 'all') {
                     onStartCustomMock({
-                      title: `${chapter.title} · Image-Based PYQs (${item.pyqQs.length} Qs)`,
+                      title: `${chapter.title} · ${imageOnly ? 'Image-Based ' : ''}PYQs${
+                        yearFilter !== 'all' ? ` (${yearFilter})` : ''
+                      } (${item.pyqQs.length} Qs)`,
                       questions: item.pyqQs,
                       mode: 'study',
                     });
@@ -543,7 +523,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
               >
                 <VectorPlaySolid className="w-2.5 h-2.5" />
                 <span>
-                  {!isImageTab && resumePreview.canResume
+                  {!imageOnly && yearFilter === 'all' && resumePreview.canResume
                     ? `Resume #${resumePreview.questionNumber}`
                     : attempted > 0
                     ? 'Continue'
@@ -558,60 +538,6 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
 
     return (
       <div className="space-y-5">
-        {/* Top Segmented Tab Switcher: All PYQs vs Image-Based */}
-        <div
-          role="tablist"
-          aria-label="PYQ view mode"
-          className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-800 bg-zinc-100/90 dark:bg-[#11121A]"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={!isImageTab}
-            onClick={() => {
-              triggerHaptic(10);
-              setPyqTab('all');
-            }}
-            className={`h-10 px-3 rounded-xl text-xs sm:text-sm font-black tracking-tight transition-all inline-flex items-center justify-center gap-2 cursor-pointer ${
-              !isImageTab
-                ? 'bg-white dark:bg-[#1D1F2B] border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-50 shadow-xs'
-                : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 border-2 border-transparent'
-            }`}
-          >
-            <FileCheck2 className="w-4 h-4 stroke-[2.5]" />
-            <span>All PYQs</span>
-            <span className="px-1.5 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[10.5px] font-mono font-extrabold tabular-nums text-zinc-600 dark:text-zinc-300">
-              {STATIC_ALL_PYQ_QUESTIONS.length}
-            </span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={isImageTab}
-            onClick={() => {
-              triggerHaptic(10);
-              setPyqTab('image');
-            }}
-            className={`h-10 px-3 rounded-xl text-xs sm:text-sm font-black tracking-tight transition-all inline-flex items-center justify-center gap-2 cursor-pointer ${
-              isImageTab
-                ? 'bg-indigo-500 border-2 border-indigo-600 border-b-[3px] border-b-indigo-800 text-white shadow-xs'
-                : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 border-2 border-transparent'
-            }`}
-          >
-            <ImageIcon className="w-4 h-4 stroke-[2.5]" />
-            <span>Image-Based</span>
-            <span
-              className={`px-1.5 py-0.5 rounded-lg text-[10.5px] font-mono font-extrabold tabular-nums ${
-                isImageTab
-                  ? 'bg-white/20 text-white'
-                  : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300'
-              }`}
-            >
-              {STATIC_ALL_IMAGE_PYQ_QUESTIONS.length}
-            </span>
-          </button>
-        </div>
-
         {/* Top 3-Column Duolingo Summary Card + Quick Sprints */}
         <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] overflow-hidden">
           <div className="grid grid-cols-3 divide-x-2 divide-zinc-100 dark:divide-zinc-800/90 border-b-2 border-zinc-100 dark:border-zinc-800/90">
@@ -643,18 +569,13 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
               <p className="text-xl sm:text-2xl font-black font-mono tabular-nums text-indigo-600 dark:text-indigo-400">
                 <AnimatedNumber value={pyqSummary.total} />
               </p>
-              <p className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 mt-0.5">
-                {isImageTab ? 'Image PYQs' : 'Total PYQs'}
-              </p>
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 mt-0.5">Total PYQs</p>
             </div>
           </div>
 
           <div className="px-4 py-3.5 bg-zinc-50/90 dark:bg-[#191B26] flex flex-wrap items-center justify-between gap-2.5">
             <p className="text-xs font-extrabold text-zinc-500 dark:text-zinc-400">
-              {isImageTab
-                ? 'Clean diagram PYQs · '
-                : 'Quick PYQ sprints · '}
-              <span className="font-mono tabular-nums">1988–2026</span>
+              Quick PYQ sprints · <span className="font-mono tabular-nums">1988–2026</span>
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -699,6 +620,52 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
 
         {/* Tactile Duolingo Filters & Year Strip */}
         <div className="space-y-3">
+          {/* Primary PYQ Mode Tabs: All PYQs vs Image-Based PYQs */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                triggerHaptic(10);
+                setImageOnly(false);
+              }}
+              className={`h-10 px-4 rounded-2xl border-2 border-b-[3px] text-xs font-black tracking-wide transition-all active:translate-y-[1px] active:border-b-2 inline-flex items-center gap-2 cursor-pointer ${
+                !imageOnly
+                  ? 'bg-zinc-900 dark:bg-zinc-100 border-zinc-950 dark:border-zinc-200 border-b-black dark:border-b-zinc-300 text-white dark:text-zinc-900'
+                  : 'bg-white dark:bg-[#14151D] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-zinc-300'
+              }`}
+            >
+              <span>All PYQs ({allPyqQuestions.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                triggerHaptic(10);
+                setImageOnly(true);
+              }}
+              className={`h-10 px-4 rounded-2xl border-2 border-b-[3px] text-xs font-black tracking-wide transition-all active:translate-y-[1px] active:border-b-2 inline-flex items-center gap-2 cursor-pointer ${
+                imageOnly
+                  ? 'bg-amber-500 border-amber-600 border-b-amber-700 text-white'
+                  : 'bg-white dark:bg-[#14151D] border-zinc-200 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-900 text-zinc-700 dark:text-zinc-200 hover:border-amber-400'
+              }`}
+            >
+              <svg
+                className="w-4 h-4 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="3" ry="3" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <span>Image-Based ({imagePyqTotalCount})</span>
+            </button>
+          </div>
+
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
               {(

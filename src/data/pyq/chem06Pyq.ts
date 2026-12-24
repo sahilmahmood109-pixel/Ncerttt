@@ -1169,10 +1169,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "For the reaction $\\mathrm{N}_{2}+3\\mathrm{H}_{2}\\rightleftharpoons 2\\mathrm{NH}_{3}$, $\\Delta H=?$",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_4.webp]]"
+      "$\\Delta E+2RT$",
+      "$\\Delta E-2RT$",
+      "$\\Delta H=RT$",
+      "$\\Delta E-RT$"
     ],
     2,
     "AIPMT 1991 · First Law Of Thermodynamics",

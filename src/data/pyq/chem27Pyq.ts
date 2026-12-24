@@ -27,18 +27,6 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\text{ Oxidation of p-nitrotoluene with acidic }\\mathrm{KMnO}_{4}\\ \\text{ converts into p-nitrobenzoic acid. }$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_c051c9e83112.webp]]\n\n$\\text{ because of -I effect and -M effect, making p -nitrobenzoic acid as stronger acid than benzoic acid. }$\nReduction of p-nitrotoluene with $\\mathrm{Sn}/\\mathrm{HCl}$ followed by neutralization reduces the ( $-\\mathrm{NO}_{2}$ ) to an amino group ( $-\\mathrm{NH}_{2}$ ), forming p-toluidine.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_f1f162bd74d5.webp]]\n\n$\\text{ i.e., }\\mathrm{p}\\text{-methylaniline is more basic than aniline due to the }\\ +\\mathrm{I}\\text{ effect and hyperconjugation. }$"
   ],
   [
-    "$\\text{ Identify the reactions which give aniline as the major product. }$\n\nChoose the correct answer from the options given below.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q110_1.webp]]",
-    [
-      "C and D only",
-      "A and B only",
-      "B and D only",
-      "A and C only"
-    ],
-    3,
-    "RE-NEET 2026 · Aromatic Amines",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c56262537e04.webp]]"
-  ],
-  [
     "Select the reagents that reduce nitriles to primary amines.\nA. (i) $\\mathrm{LiAlH}_{4}$; (ii) $\\mathrm{H}_{2}\\mathrm{O}$\nB. $\\mathrm{Sn}+\\mathrm{HCl}$\nC. $\\mathrm{H}_{2}/\\mathrm{Ni}$\nD. $\\mathrm{Na}(\\mathrm{Hg}\\ )/\\mathrm{C}_{2}\\ \\mathrm{H}_{5}\\ \\mathrm{OH}$\nE. $\\mathrm{Br}_{2}/\\mathrm{aq}.\\mathrm{NaOH}$\nChoose the correct answer from the options given below.",
     [
       "B, D and E only",
@@ -207,18 +195,6 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_6a823367ff32.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_46d9cb15161c.webp]]"
   ],
   [
-    "The product formed from the following reaction sequence is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q117_1.webp]]",
-    [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q117_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q117_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q117_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q117_5.webp]]"
-    ],
-    2,
-    "NEET 2022 Phase 2 · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_afd65909eeec.webp]]"
-  ],
-  [
     "Which of the following sequence of reactions is suitable to synthesize chlorobenzene?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q099_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q099_2.webp]]",
     [
       "Benzene, Cl[[SUB:2]], anhydrous FeCl[[SUB:3]]",
@@ -327,16 +303,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The basic strength of methyl substituted amines\nin aqueous form is together affected by inductive\neffect, solvation effect and steric hindrance. So, the\ncorrect order of basic strength will be :\n\n(CH[[SUB:3]])[[SUB:2]]NH > CH[[SUB:3]]NH[[SUB:2]] > (CH[[SUB:3]])[[SUB:3]]N"
   ],
   [
-    "The major product of the following reaction is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q135_1.webp]]",
+    "The major product of the following reaction is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q108_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q108_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q108_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q108_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q108_5.webp]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q135_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q135_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q135_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q135_5.webp]]"
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
     ],
     4,
     "NEET 2019 · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_df80fef1e696.webp]]"
+    ""
   ],
   [
     "Nitration of aniline in strong acidic medium\nalso gives m-nitroaniline because",
@@ -387,16 +363,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Tertiary nitroalkanes do not react with nitrous acid as they do not contain $\\alpha$-hydrogen atom."
   ],
   [
-    "A given nitrogen-containing aromatic compound 'A' reacts with Sn/HCl, followed by HNO[[SUB:2]] to give instable compound 'B'. 'B', on treatment with phenol, forms a beautiful coloured compound 'C' with the molecular formula C[[SUB:12]]H[[SUB:10]]N[[SUB:2]]O. The structure of compound 'A' is",
+    "A given nitrogen-containing aromatic compound 'A' reacts with Sn/HCl, followed by HNO2 to give instable compound 'B'. 'B', on treatment with phenol, forms a beautiful coloured compound 'C' with\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q099_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q099_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q099_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q099_4.webp]]",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_f3e35399ec86.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_72fa18b2a7ad.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_cc40df532a07.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_17409160c56d.webp]]"
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
     ],
     2,
     "NEET 2016 Phase 2 · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5ab80bd617c0.webp]]"
+    ""
   ],
   [
     "The correct statement regarding the basicity of arylamines is",
@@ -639,16 +615,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_b178399571e2.webp]]\n\nNitric acid acts as a base by accepting a proton."
   ],
   [
-    "Predict the product.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q113_1.webp]]",
+    "Predict the product.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q111_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q111_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q111_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q111_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q111_5.webp]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q113_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q113_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q113_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q113_5.webp]]"
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
     ],
     4,
     "AIPMT 2009 · Aromatic Amines",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c1e954a99e91.webp]]"
+    ""
   ],
   [
     "In a reaction of aniline a coloured product C was obtained.\n\nThe structure of C would be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q114_1.webp]]",
@@ -711,16 +687,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5e355ad261e9.webp]]"
   ],
   [
-    "In a reaction of aniline a coloured product C was obtained.\n\nThe structure of C would be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q114_1.webp]]",
+    "In a reaction of aniline a coloured product C was obtained. The structure of C would be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q108_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q108_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q108_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q108_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q108_5.webp]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q114_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q114_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q114_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q114_5.webp]]"
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
     ],
     2,
     "AIPMT 2004 · Aromatic Amines",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_83605e29dfd3.webp]]"
+    ""
   ],
   [
     "The final product C, obtained in this reaction\n\nwould be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q115_1.webp]]",

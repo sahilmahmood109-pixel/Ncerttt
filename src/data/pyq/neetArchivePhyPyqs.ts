@@ -1553,7 +1553,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The current in the circuit will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015_q151_1.webp]]",
+      "The current in the circuit will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2001_q172_1.webp]]",
       [
         "5/40 A",
         "5/50 A",
@@ -7809,12 +7809,12 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In a p-n junction\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q155_1.webp]]",
+      "In a p-n junction",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q155_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q155_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q155_4.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q155_5.webp]]"
+        "high potential at n side and low potential at p side",
+        "high potential at P side and low potential at n side",
+        "p and n both are at same potential",
+        "undetermined."
       ],
       1,
       "AIPMT 2002 · Properties of Matter",
@@ -11691,7 +11691,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following statement is correct?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q161_1.webp]]",
+      "Which of the following statement is correct?",
       [
         "The photocurrent increases with intensity of light",
         "The stopping potential increases with increase of incident light",
@@ -12087,6 +12087,18 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       4,
       "AIPMT 1990 · Current Electricity",
       ""
+    ],
+    [
+      "The current I in the following circuit is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1997_q136_1.webp]]",
+      [
+        "\\dfrac{2}{3}\\ \\text{A}",
+        "1\\ \\text{A}",
+        "\\dfrac{1}{8}\\ \\text{A}",
+        "\\dfrac{2}{9}\\ \\text{A}"
+      ],
+      2,
+      "AIPMT 1997 · Current Electricity",
+      "Two 3 Ω resistors in series (6 Ω) are in parallel with the third 3 Ω resistor: R_eq = (6×3)/(6+3) = 2 Ω. Therefore I = V/R_eq = 2/2 = 1 A."
     ]
   ],
   "phy-ch15": [
@@ -13268,6 +13280,42 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 1998 · Semiconductor Electronics",
+      ""
+    ],
+    [
+      "The given graph represents V-I characteristic for a semiconductor device. Which of the following statement is correct ?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q161_1.webp]]",
+      [
+        "It is V-I characteristic for solar cell where, point A represents open circuit voltage and point B short circuit current.",
+        "It is for a solar cell and popints A and B represent open circuit voltage and current, respectively.",
+        "It is for a photodiode and points A and B represent open circuit voltage and current, respectively.",
+        "It is for a LED and points A and B represent open circuit voltage and short circuit current, respectively."
+      ],
+      1,
+      "AIPMT 2014 · Semiconductor Electronics",
+      ""
+    ],
+    [
+      "In the given figure, a diode D is connected to an external resistance R = 100 and an e.m.f. of 3.5 V. If the barrier potential developed across the diode is 0.5 V, the current in the circuit will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015_q151_1.webp]]",
+      [
+        "20 mA",
+        "35 mA",
+        "30 mA",
+        "40 mA Out of syllabus 29 questions These questions are on topics no longer in the current syllabus. They are kept for practice, after everything else."
+      ],
+      1,
+      "AIPMT 2015 · Semiconductor Electronics",
+      ""
+    ],
+    [
+      "If in a p-n junction, a square input signal of 10 V is applied, as shown, then the output across RL will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q155_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q155_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q155_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q155_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q155_5.webp]]",
+      [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Out of syllabus 25 questions These questions are on topics no longer in the current syllabus. They are kept for practice, after everything else."
+      ],
+      1,
+      "AIPMT 2015 Cancelled Paper · Semiconductor Electronics",
       ""
     ]
   ],

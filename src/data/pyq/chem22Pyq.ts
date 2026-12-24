@@ -27,7 +27,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$2\\mathrm{KMnO}_{4}\\rightarrow \\ \\mathrm{K}_{2}\\mathrm{MnO}_{4}+\\mathrm{MnO}_{2}+\\mathrm{O}_{2}$\n$\\mathrm{K}_{2}\\mathrm{MnO}_{4}$ will form on heating $\\mathrm{KMnO}_{4}$ which has green colour."
   ],
   [
-    "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A: Generally, $3d$ transition metals have high melting points.\nReason R: Involvement of $3d$-electrons in addition to $4s$-electrons in the interatomic metallic bonding.\nIn light of the above statements, choose the most appropriate answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
+    "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A: Generally, $3d$ transition metals have high melting points.\nReason R: Involvement of $3d$-electrons in addition to $4s$-electrons in the interatomic metallic bonding.\nIn light of the above statements, choose the most appropriate answer from the options given below:",
     [
       "$\\mathbf{A}$ is not correct but $\\mathbf{R}$ is correct",
       "Both $\\mathbf{A}$ and $\\mathbf{R}$ are correct and $\\mathbf{R}$ is the correct explanation of $\\mathbf{A}$",
@@ -171,7 +171,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Magnetic moment $\\mu =\\sqrt{n(n+2)}$\n$\\mathrm{n}\\rightarrow$ number of unpaired electron\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_f1e46c1673e5.webp]]\n\nHence $\\mathrm{Ce}^{4+}$ and $\\mathrm{Yb}^{2+}$ are only diamagnetic."
   ],
   [
-    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : Ionisation enthalpy increases along each series of the transition elements from left to right. However, small variations occur.\nReason (R) : There is corresponding increase in nuclear charge which accompanies the filling of electrons in the inner d-orbitals.\nIn the light of the above statements, choose the most appropriate answer from the options given below :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
+    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : Ionisation enthalpy increases along each series of the transition elements from left to right. However, small variations occur.\nReason (R) : There is corresponding increase in nuclear charge which accompanies the filling of electrons in the inner d-orbitals.\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
     [
       "(A) is correct but (R) is not correct.",
       "(A) is not correct but (R) is correct.",
@@ -183,7 +183,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Reason is the correct explanation of Assertion."
   ],
   [
-    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : Ionisation enthalpies of early actinoids are lower than for early lanthanoids.\nReason (R) : Electrons are entering 5f orbitals in actinoids which experience greater shielding from nuclear charge.\nIn the light of the above statements, choose the correct answer from the options given below :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
+    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : Ionisation enthalpies of early actinoids are lower than for early lanthanoids.\nReason (R) : Electrons are entering 5f orbitals in actinoids which experience greater shielding from nuclear charge.\nIn the light of the above statements, choose the correct answer from the options given below :",
     [
       "(A) is true but (R) is false.",
       "(A) is false but (R) is true.",

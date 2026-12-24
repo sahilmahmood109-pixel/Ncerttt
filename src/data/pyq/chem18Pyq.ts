@@ -195,7 +195,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Rate $=k[A]^{2}[\\ \\mathrm{B}]$\nIf $[A]$ is tripled and $[B]$ is kept constant.\n$r^{1}=k[3A]^{2}[B]$\n$r^{1}=9k[A]^{2}[B]$\n$r^{1}=9r$\nIncreased by a factor of nine"
   ],
   [
-    "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A : A reaction can have zero activation energy.\nReason R : The minimum extra amount of energy absorbed by reactant molecules so that their energy becomes equal to threshold value, is called activation energy.\nIn the light of the above statements, choose the correct answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
+    "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A : A reaction can have zero activation energy.\nReason R : The minimum extra amount of energy absorbed by reactant molecules so that their energy becomes equal to threshold value, is called activation energy.\nIn the light of the above statements, choose the correct answer from the options given below:",
     [
       "Both A and R are true but R is NOT the correct explanation of A.",
       "A is true but R is false.",
@@ -255,16 +255,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For first order reaction,\n$K=\\frac{2.303}{t}\\log \\frac{[A_{0}]}{[A]}$; where A[[SUB:0]] is the initial concentration of reactant A.\nA[[SUB:0]] = 0.1 M\nA = 0.001 M\nt = 5 minute\n$K=\\frac{2.303}{5}\\log \\frac{0.1}{0.001}=\\frac{2.303}{5}\\log 10^{2}$\n$=\\frac{2.303}{5}\\times 2$\nK = 0.9212 min[[SUP:$-$1]]"
   ],
   [
-    "For a reaction, A $\\rightarrow$ B, enthalpy of reaction is $-$4.2 kJ mol[[SUP:$-$1]] and enthalpy of activation is 9.6 kJ mol[[SUP:$-$1]]. The correct potential energy profile for the reaction is shown in option.",
+    "For a reaction, A B, enthalpy of reaction is 4.2 kJ mol 1 and enthalpy of activation is 9.6 kJ mol . The correct potential energy profile for the reaction is shown in option.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_4.webp]]",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_3cdd363f9ca0.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_283661ac27c8.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ee3566421d2b.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8ec80b4b56c6.webp]]"
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
     ],
     2,
     "NEET 2021 · Rate Of Reaction",
-    "The enthalpy of reaction is negative,\n– 4.2 kJ mol[[SUP:−1]]\n. The reaction is an\nexothermic reaction i.e. the energy of\nproduct B, is less than the energy of\nreactant A. So, the potential energy\nprofile for the reaction is\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_14128b63c9a5.webp]]"
+    ""
   ],
   [
     "The slope of Arrhenius plot $(\\ln \\ k\\ v/s\\frac{1}{T})$ of first order reaction is $-$5 $\\times$ 10[[SUP:3]]K. The value of E[[SUB:a]] of the reaction is. Choose the correct option for your answer.\n\n[Given R = 8.314 JK[[SUP:$-$1]]mol[[SUP:$-$1]]]",

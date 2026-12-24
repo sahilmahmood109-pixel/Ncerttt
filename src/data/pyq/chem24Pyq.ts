@@ -3,16 +3,16 @@ import { buildChapterPyqs, RawPyqTuple } from './pyqHelper';
 
 const RAW_PYQS: RawPyqTuple[] = [
   [
-    "$\\text{ In the following reaction sequence, }\\mathrm{X}\\text{ and }\\ \\mathrm{Z}\\text{ respectively are : }$\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ab773e3df1b2.webp]]",
+    "In the following reaction sequence, and respectively are :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q112_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q112_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q112_3.webp]]",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_cb3fbb48da77.webp]]",
-      "$\\mathrm{X}=\\mathrm{POCl}_{3}\\ ;\\mathrm{Z}=\\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ -\\mathrm{Br}$",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_eff964b73b51.webp]]",
-      "$\\mathrm{X}=\\mathrm{H}_{3}\\ \\mathrm{PO}_{3}\\ ;\\mathrm{Z}=\\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ -\\mathrm{Br}$"
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
     ],
     2,
     "NEET 2026 · Haloalkanes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4ccc68b87bf2.webp]]\n$\\text{ }So,\\mathrm{X}=\\mathrm{POCl}_{3}\\mathrm{Z}=\\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{Br}$"
+    ""
   ],
   [
     "The major product $\\mathrm{C}$ in the below mentioned reaction is:\n$\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{Br}\\ \\overset{\\text{ alc. }\\mathrm{KOH}}{\\underset{\\Delta }{\\rightarrow \\leftarrow }}\\ \\mathrm{A}\\overset{\\mathrm{HBr}}{\\rightarrow \\leftarrow }\\ \\mathrm{B}\\overset{\\text{ aq. }\\mathrm{KOH}}{\\underset{\\Delta }{\\rightarrow \\leftarrow }}\\ \\mathrm{C}$",
@@ -291,16 +291,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "These reactions are purely S[[SUB:N]]2\nreactions as in\nreaction (i) and (ii) no rearrangement takes\nplace (rearrangement occurs in S[[SUB:N]]1\nmechanism).\nSimple substitution of nucleophile takes place."
   ],
   [
-    "In the following reaction\n\nthe product 'X' is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_1.webp]]",
+    "In the following reaction the product 'X' is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-mains_q068_1.webp]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_5.webp]]"
+      "C6H5CH2OCH2C6H5",
+      "C6H5CH2OH",
+      "C6H5CH3",
+      "C6H5CH2CH2C6H5"
     ],
     3,
     "AIPMT 2010 Mains · Haloarenes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_0b1147e3c271.webp]]"
+    ""
   ],
   [
     "Which one is most reactive towards S[[SUB:N]]1 reaction?",

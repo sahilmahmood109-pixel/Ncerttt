@@ -303,7 +303,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Huckle's rule = (4n + 2)$\\pi$ electrons\nComp (i), (ii), (v), (vii) obey Huckle's rule"
   ],
   [
-    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : Chlorine is an electron withdrawing group but it is ortho, para directing in electrophilic aromatic substitution.\nReason (R) : Inductive effect of chlorine destabilises the intermediate carbocation formed during the electrophilic substitution, however due to the more pronounced resonance effect, the halogen stabilises the carbocation at ortho and para positions.\nIn the light of the above statements, choose the most appropriate answer from the options given below :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
+    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : Chlorine is an electron withdrawing group but it is ortho, para directing in electrophilic aromatic substitution.\nReason (R) : Inductive effect of chlorine destabilises the intermediate carbocation formed during the electrophilic substitution, however due to the more pronounced resonance effect, the halogen stabilises the carbocation at ortho and para positions.\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
     [
       "(A) is not correct but (R) is correct",
       "Both (A) and (R) are correct and (R) is the correct explanation of (A)",
@@ -375,7 +375,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Kjeldahl method is not applicable to compounds containing nitrogen in nitro group, azo groups and nitrogen present in the ring (e.g., pyridine) as nitrogen of these compounds does not change to ammonium sulphate under these conditions."
   ],
   [
-    "The correct IUPAC name of the following compound is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q100_1.webp]]",
+    "The correct IUPAC name of the following compound is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q115_1.webp]]",
     [
       "1-bromo-5-chloro-4-methylhexan-3-ol",
       "6-bromo-2-chloro-4-methylhexan-4-ol",
@@ -384,7 +384,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2022 Phase 1 · Iupac Nomenclature",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_1f86a00354f9.webp]]"
+    ""
   ],
   [
     "The compound which shows metamerism is :",
@@ -461,10 +461,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The most stable carbocation, among the following, is",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q110_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q110_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q110_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q110_4.webp]]"
+      "$\\mathrm{CH}_{3}-\\mathrm{CH}_{2}\\ -\\mathrm{C}^{\\oplus }\\mathrm{H}_{2}$",
+      "$(\\mathrm{CH}_{3}\\ )_{3}\\mathrm{C}-\\mathrm{C}^{\\oplus }\\mathrm{H}-\\mathrm{CH}_{3}$",
+      "$\\mathrm{CH}_{3}-\\mathrm{CH}_{2}\\ -\\mathrm{C}^{\\oplus }\\mathrm{H}-\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{3}$",
+      "$\\mathrm{CH}_{3}-\\mathrm{C}^{\\oplus }\\mathrm{H}-\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{3}$"
     ],
     4,
     "NEET 2019 (Odisha) · Stability Of Intermediate",
@@ -915,7 +915,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "H[[SUB:3]]$O^{+}$ has a lone pair of\nelectrons on oxygen atom, thus it is not an\nelectrophile. Also the octet is complete"
   ],
   [
-    "The IUPAC name of the compound\n\nCH[[SUB:3]]CH$=$CHC$\\equiv$CH is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q091_1.webp]]",
+    "The IUPAC name of the compound\n\nCH[[SUB:3]]CH$=$CHC$\\equiv$CH is",
     [
       "pent-4-yn-2-ene",
       "pent-3-en-1-yne",
@@ -924,7 +924,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2010 Mains · Iupac Nomenclature",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d970300cc691.webp]]\n\nIf a molecule contains both carbon-carbon\ndouble and triple bonds, those two are treated at par in\nseeking the lowest number combination. However,\nif the sum of numbers turns out to be the same\nstarting from either of the carbon chain, then lowest\nnumber is given to the C = C double bond."
+    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ho8dn0/8ca44b96-9618-464c-99b8-be16db475095/919a44c0-114a-11ea-a7bc-b7b08ce8d541/file-7kejek3ho8dn1-420w.jpg]]\n\nIf a molecule contains both carbon-carbon\ndouble and triple bonds, those two are treated at par in\nseeking the lowest number combination. However,\nif the sum of numbers turns out to be the same\nstarting from either of the carbon chain, then lowest\nnumber is given to the C = C double bond."
   ],
   [
     "Which of the following conformers for ethylene glycol is most stable?",
@@ -939,16 +939,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The conformation (d) is most stable because of intramolecular H-bonding.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ba9f1cc8a7be.webp]]"
   ],
   [
-    "Which one of the following is most reactive towards electrophilic reagent?",
+    "Which one of the following is most reactive towards electrophilic reagent?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q106_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q106_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q106_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q106_4.webp]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q098_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q098_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q098_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q098_4.webp]]"
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
     ],
     2,
     "AIPMT 2010 Prelims · Electron Displacement Effect",
-    "+R effect of -OH group is greater than of -OCH[[SUB:3]] group. That is why it is highly reactive towards electrophilic\nsubstitutions."
+    ""
   ],
   [
     "In the following the most stable conformation of n-butane is",
@@ -963,7 +963,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The anti-conformation is the most stable conformation of n-butane. In this, the bulky methyl groups are as far apart as possible thereby keeping steric repulsion at a minimum."
   ],
   [
-    "The IUPAC name of the compound having the formula\n\nCH$\\equiv$C$-$CH$=$CH[[SUB:2]] is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q091_1.webp]]",
+    "The IUPAC name of the compound having the formula\n\nCH$\\equiv$C$-$CH$=$CH[[SUB:2]] is",
     [
       "1-butyne-3-ene",
       "but-1-yne-3-ene",
@@ -972,7 +972,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2009 · Iupac Nomenclature",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4351cde5d5dc.webp]]\n\nSince the sum of numbers starting from either side\nof the carbon chain turns out to be the same, so\nlowest number is given to the C = C end."
+    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hof7ck/4cd00b67-01fa-4fb9-b601-78230fc03e4e/4f685b40-114b-11ea-a7bc-b7b08ce8d541/file-7kejek3hof7cl-320w.jpg]]\n\nSince the sum of numbers starting from either side\nof the carbon chain turns out to be the same, so\nlowest number is given to the C = C end."
   ],
   [
     "Base strength of\n\nis in the order of\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q103_1.webp]]",
@@ -1287,7 +1287,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "o-Nitrophenol has intramolecular hydrogen bonding, so its molecules are not associated; it is volatile (steam volatile) and has a lower boiling point.\np-Nitrophenol has intermolecular hydrogen bonding, so its molecules are associated and it is much less volatile.\nBecause of this large difference in volatility the two isomers are separated by distillation (in practice steam distillation, in which the ortho isomer distils over with steam)."
   ],
   [
-    "IUPAC name of the compound\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q115_1.webp]]",
+    "IUPAC name of the compound\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1998_q092_1.webp]]",
     [
       "trans-3-iodo-4-chloro-3-pentene",
       "cis-2-chloro-3-iodo-2-pentene",
@@ -1296,7 +1296,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 1998 · Iupac Nomenclature",
-    "The compound is $\\mathrm{CH}_{3}-\\mathrm{C}(\\mathrm{Cl})=\\mathrm{C}(\\mathrm{I})-\\mathrm{CH}_{2}\\ \\mathrm{CH}_{3}$; the longest chain containing the double bond has 5 carbons (pentene).\nNumbering from the $\\mathrm{CH}_{3}$ end gives the double bond the lower locant: C-2, so Cl is on C-2 and I on C-3 (prefixes in alphabetical order: chloro, iodo).\nThe chain carbons C-1 ($\\mathrm{CH}_{3}$) and C-4 ($\\mathrm{CH}_{2}$ of the ethyl group) lie on opposite sides of the double bond, so the isomer is trans.\nName: trans-2-chloro-3-iodo-2-pentene (trans-2-chloro-3-iodopent-2-ene)."
+    ""
   ],
   [
     "Which one of the following orders is correct regarding the $-I$ effect of the substituents?",
@@ -1359,7 +1359,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Alcohols (4): butan-1-ol, butan-2-ol, 2-methylpropan-1-ol and 2-methylpropan-2-ol.\nEthers (3): $\\mathrm{CH}_{3}\\mathrm{OCH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{3}$ (1-methoxypropane), $\\mathrm{CH}_{3}\\mathrm{OCH}\\ (\\mathrm{CH}_{3}\\ )_{2}$ (2-methoxypropane) and $\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{OC}_{2}\\ \\mathrm{H}_{5}$ (ethoxyethane).\nTotal structural isomers $=4+3=7$."
   ],
   [
-    "The IUPAC name of $(\\mathrm{CH}_{3}\\ )_{2}\\mathrm{CH}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ \\mathrm{Br}$ is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2006_q100_1.webp]]",
+    "The IUPAC name of $(\\mathrm{CH}_{3}\\ )_{2}\\mathrm{CH}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ \\mathrm{Br}$ is",
     [
       "1-bromo-3-methylbutane",
       "2-methyl-3-bromopropane",
@@ -1419,7 +1419,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "2-Methyl-2-butene: a four-carbon chain (butene) with the C=C between C2 and C3 and a methyl group on C2.\nStructure: $\\mathrm{CH}_{3}-\\mathrm{C}(\\mathrm{CH}_{3}\\ )=\\mathrm{CH}\\ -\\mathrm{CH}_{3}$, which is option 2.\nOption 1 is 2-methylbutane, option 3 is 2-methylbut-1-ene and option 4 is 3-methylbut-1-ene."
   ],
   [
-    "The IUPAC name of\n\n$\\mathrm{CH}_{3}-\\mathrm{C}_{|}\\mathrm{H}$\n$\\mathrm{OH}\\ -\\mathrm{CH}\\ =\\mathrm{C}_{|}$\n$\\mathrm{CH}_{3}\\ -\\mathrm{CHO}$\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q107_1.webp]]",
+    "The IUPAC name of\n\n$\\mathrm{CH}_{3}-\\mathrm{C}_{|}\\mathrm{H}$\n$\\mathrm{OH}\\ -\\mathrm{CH}\\ =\\mathrm{C}_{|}$\n$\\mathrm{CH}_{3}\\ -\\mathrm{CHO}$",
     [
       "4-hydroxy-1-methylpentanal",
       "4-hydroxy-2-methylpent-2-en-1al",
@@ -1457,10 +1457,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following is the most stable carbocation (carbonium ion)?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q114_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q114_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q114_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q114_4.webp]]"
+      "$\\mathrm{CH}_{3}\\mathrm{C}^{+}\\mathrm{H}_{2}$",
+      "$(\\mathrm{CH}_{3}\\ )_{2}\\mathrm{C}^{+}\\mathrm{H}$",
+      "$(\\mathrm{CH}_{3}\\ )_{3}\\mathrm{C}^{+}$",
+      "$\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{C}^{+}\\mathrm{H}_{2}$"
     ],
     3,
     "AIPMT 1991 · Stability Of Intermediate",

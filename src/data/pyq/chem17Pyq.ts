@@ -159,7 +159,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Centimolar solution $=\\frac{1}{100}\\mathrm{M}=0.01\\ \\mathrm{M}$\nConductivity $(k)=0.0210\\ \\mathrm{ohm}^{-1}\\ \\mathrm{cm}^{-1}$\nResistance $(\\mathrm{R})=60\\ \\mathrm{ohm}$\n$k=\\frac{1}{\\mathrm{R}}(\\frac{\\ell}{\\mathrm{A}})$\n$\\Rightarrow 0.0210=\\frac{1}{60}(\\frac{\\ell}{\\mathrm{A}})\\Rightarrow \\frac{\\ell}{\\mathrm{A}}=1.26\\ \\mathrm{cm}^{-1}$"
   ],
   [
-    "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R:\nAssertion A : In equation $\\Delta _{\\mathrm{rG}}=-\\mathrm{nFE}_{\\mathrm{cell}}$, value of $\\Delta _{\\mathrm{rG}}$ depends on n.\nReason R : $\\mathrm{E}_{\\mathrm{cell}}$ is an intensive property and $\\Delta _{\\mathrm{rG}}$ is an extensive property.\nIn the light of the above statements, choose the correct answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
+    "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R:\nAssertion A : In equation $\\Delta _{\\mathrm{rG}}=-\\mathrm{nFE}_{\\mathrm{cell}}$, value of $\\Delta _{\\mathrm{rG}}$ depends on n.\nReason R : $\\mathrm{E}_{\\mathrm{cell}}$ is an intensive property and $\\Delta _{\\mathrm{rG}}$ is an extensive property.\nIn the light of the above statements, choose the correct answer from the options given below:",
     [
       "Both A and R are true but R is NOT the correct explanation of A.",
       "A is true but R is false.",

@@ -135,7 +135,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Fehling's solution is a chemical reagent used to differentiate between water-soluble carbohydrates and ketone-functional groups, and as a test for monosaccharides. It is used specially in the Fehling's test for reducing sugars. The test involves two solutions, generally known as Fehling's A and Fehling's B, which are mixed together and added to perform the test.\nFehling's solution 'A' is an aqueous solution of copper(II) sulfate. Thus, the correct option is:\nOption A: aqueous copper sulphate\nThe function of Fehling's A is to provide copper(II) ions, $Cu^{2+}$, which act as the oxidizing agent in the reaction with the reducing sugar. When Fehling's Solution A and B are mixed and heated with a reducing sugar, the copper(II) ions are reduced to copper(I) oxide, which precipitates as a red solid, indicating a positive result.\nFehling's Solution B, on the other hand, contains alkaline sodium potassium tartrate, which helps to maintain the solution in an alkaline condition and keeps the copper(II) ions in solution.\nThus, in summary, Fehling's A consists of aqueous copper sulfate, which directly matches with Option A."
   ],
   [
-    "Match List I with List II.\n\n[[TABLE]]\n[[TH]] || List I (Reaction) || || List II (Reagents/Condition)\nA. || [[IMG:/assets/pyq-diagrams/chem-legacy/c_d79392f4366f.webp]] || I. || [[IMG:/assets/pyq-diagrams/chem-legacy/c_fd2e6a333bd8.webp]]\nB. || [[IMG:/assets/pyq-diagrams/chem-legacy/c_336aa0ee98f1.webp]] || II. || CrO${}_{3}$\nC. || [[IMG:/assets/pyq-diagrams/chem-legacy/c_64426d8f3c7f.webp]] || III. || KMnO${}_{4}$/KOH, $\\Delta$\nD. || [[IMG:/assets/pyq-diagrams/chem-legacy/c_902ee29fcce6.webp]] || IV. || (i) O${}_{3}$ (ii) Zn-H${}_{2}$O\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
+    "Match List I with List II. List I List II (Reaction) (Reagents/Condition) A. I. B. II. CrO C. III. KMnO /KOH, D. IV. (i) O (ii) Zn-H O Choose the correct answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q134_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q134_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q134_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q134_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q134_5.webp]]",
     [
       "A-IV, B-I, C-III, D-II",
       "A-III, B-I, C-II, D-IV",
@@ -144,7 +144,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2024 · Preparation Properties And Uses Of Carboxylic Acids",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_26fffed769a9.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ef7b9ccfdf79.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_1d297b901ed0.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_904e1362758c.webp]]"
+    ""
   ],
   [
     "For the given reaction:\n\n'P' is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q139_1.webp]]",
@@ -207,16 +207,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_32047d52841a.webp]]"
   ],
   [
-    "Identify the product in the following reaction\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q097_1.webp]]",
+    "Identify the product in the following reaction\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q113_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q113_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q113_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q113_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q113_5.webp]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q097_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q097_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q097_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q097_5.webp]]"
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
     ],
     2,
     "NEET 2023 Manipur · Preparation Properties And Uses Of Carboxylic Acids",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_09531490bb55.webp]]"
+    ""
   ],
   [
     "The major product formed in the following conversion is ___________.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q120_1.webp]]",
@@ -291,16 +291,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "It is an example of nucleophilic addition reaction\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_3dae4d4dabc0.webp]]"
   ],
   [
-    "The product formed from the following reaction sequence is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q117_1.webp]]",
+    "The product formed from the following reaction sequence is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q103_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q103_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q103_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q103_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q103_5.webp]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q117_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q117_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q117_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q117_5.webp]]"
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
     ],
     3,
     "NEET 2022 Phase 2 · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ce5ab33946a7.webp]]"
+    ""
   ],
   [
     "Match List-I with List-II :\n\n[[TABLE]]\n[[TH]] || List-I (Reaction) || || List-II (Product formed)\n(a) || Gabriel synthesis || (i) || Benzaldehyde\n(b) || Kolbe synthesis || (ii) || Ethers\n(c) || Williamson synthesis || (iii) || Primary amines\n(d) || Etard reaction || (iv) || Salicylic acid\n[[/TABLE]]\n\nChoose the correct answer from the options given below :",
@@ -399,7 +399,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "In this reaction, removal of carbon dioxide takes place. So, this is a decarboxylation reaction. A decarboxylation reaction takes place with soda lime (NaOH + CaO).\n\nSo, missing reagent is CaO."
   ],
   [
-    "Match List-I with List-II\n\nChoose the correct answer from the options given below.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q110_1.webp]]",
+    "Match List-I with List-II Choose the correct answer from the options given below.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q111_1.webp]]",
     [
       "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
       "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)",
@@ -408,7 +408,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2021 · Preparation Properties And Uses Of Carboxylic Acids",
-    "$\\bullet$ Gattermann-Koch reaction :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_f12018a9bd35.webp]]\n\n$\\bullet$ Haloform reaction :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_54750a57eab8.webp]]\n\n$\\bullet$ Esterification :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_c02db0c94ab4.webp]]\n\n$\\bullet$ Hell-Volhard-Zelinsky reaction :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_bff43c05da93.webp]]"
+    ""
   ],
   [
     "The intermediate compound 'X' in the following chemical reaction is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q112_1.webp]]",

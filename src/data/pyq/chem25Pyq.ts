@@ -279,16 +279,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_584fe7d94a64.webp]]"
   ],
   [
-    "Compound A, C[[SUB:8]]H[[SUB:10]]O, is found to react with\nNaOI (produced by reacting Y with NaOH) and\nyields a yellow precipitate with characteristic\nsmell. A and Y are respectively",
+    "Compound A, C8H10O, is found to react with NaOI (produced by reacting Y with NaOH) and yields a yellow precipitate with characteristic smell. A and Y are respectively\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q106_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q106_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q106_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q106_4.webp]]",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_e6a75d114ffa.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a94939ca527d.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d7a6f81423b8.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8e6a1d0b60f5.webp]]"
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
     ],
     3,
     "NEET 2018 · Properties Preparation And Uses Of Phenols",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5445291cecb7.webp]]"
+    ""
   ],
   [
     "Identify the major products P, Q and R in the\nfollowing sequence of reactions :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q107_1.webp]]",
@@ -541,18 +541,6 @@ const RAW_PYQS: RawPyqTuple[] = [
     2,
     "AIPMT 2010 Prelims · Properties Preparation And Uses Of Phenols",
     "Phenol is most acidic among the given options. In phenol, the electron withdrawing phenyl ring polarises the O-H bond thereby facilitating the release of H[[SUP:+]].\n\nIn option (A) the -I effect of phenyl ring is diminished by -CH[[SUB:2]] group.\n\nMoreover, the phenolate ion is stabilised by resonance."
-  ],
-  [
-    "Consider the following reaction :\n\nthe product Z is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q104_1.webp]]",
-    [
-      "benzaldehyde",
-      "benzoic acid",
-      "benzene",
-      "toluene"
-    ],
-    2,
-    "AIPMT 2009 · Properties Preparation And Uses Of Phenols",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_3ad815d41c24.webp]]"
   ],
   [
     "HOCH[[SUB:2]]CH[[SUB:2]]OH on heating with periodic acid gives",

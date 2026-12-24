@@ -15,7 +15,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\text{ Group 17 Elements }\\text{ Electron gain enthalpy (kJ/mol) }$\n$\\mathrm{F}-328$\n$\\mathrm{Cl}-349$\n$\\mathrm{Br}-325$\n$\\mathrm{I}-295$\n\nSo, the correct order of electron gain enthalpy is $\\mathrm{Cl}>\\mathrm{F}>\\mathrm{Br}>\\mathrm{I}$."
   ],
   [
-    "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A: The first ionization enthalpy of O is lower than that of N and F .\nReason R: The loss of an electron from O leads to stable half-filled $p$ orbital\nIn light of the above statements, choose the most appropriate answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
+    "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A: The first ionization enthalpy of O is lower than that of N and F .\nReason R: The loss of an electron from O leads to stable half-filled $p$ orbital\nIn light of the above statements, choose the most appropriate answer from the options given below:",
     [
       "$\\mathbf{A}$ is not correct but $\\mathbf{R}$ is correct",
       "Both $\\mathbf{A}$ and $\\mathbf{R}$ are correct and $\\mathbf{R}$ is the correct explanation of $\\mathbf{A}$",
