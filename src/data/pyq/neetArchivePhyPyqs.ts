@@ -2023,18 +2023,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "phy-ch2": [
     [
-      "The following plots show variation of velocity with time of a ball thrown vertically upward, and falling back. Which of the following plots is/are correct?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q150_1.webp]]",
-      [
-        "C only",
-        "D only",
-        "B only",
-        "A and E only"
-      ],
-      1,
-      "NEET 2026 · Motion in Straight Line",
-      ""
-    ],
-    [
       "In a metre bridge experiment (see figure), the positions of the cell,, and galvanometer,, are interchanged. We shall observe in the galvanometer:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q172_1.webp]]",
       [
         "Only the left-sided deflection",
@@ -2391,18 +2379,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
         "4 m"
       ],
       1,
-      "AIPMT 2008 · Motion in Straight Line",
-      ""
-    ],
-    [
-      "A particle shows distance - time curve as given in this figure. The maximum instaneous velocity of the particle is around the point\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2008_q131_1.webp]]",
-      [
-        "D",
-        "A",
-        "B",
-        "C"
-      ],
-      4,
       "AIPMT 2008 · Motion in Straight Line",
       ""
     ],
@@ -2913,18 +2889,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A particle moving with velocity is acted by three forces shown by the vector triangle PQR. The velocity of the particle will:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q154_1.webp]]",
-      [
-        "remain constant",
-        "increase",
-        "decrease",
-        "change according to the smallest force 26 questions These questions are on topics no longer in the current syllabus. They are kept for practice, after everything else."
-      ],
-      1,
-      "NEET 2019 · Motion in a Plane",
-      ""
-    ],
-    [
       "The x and y coordinates of the particle at any time are x = 5t 2t2 and y = 10t respectively, where x and y are in metres and t in seconds. The acceleration of the particle at t = 2 s is",
       [
         "5 m s 2",
@@ -3371,30 +3335,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A horizontal force is applied to a block as shown in figure. The mass of blocks and are and 3 respectively. The blocks slide over a frictionless surface. The force exerted by block\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q157_1.webp]]",
-      [
-        "Zero",
-        "4 N",
-        "6 N",
-        "10 N"
-      ],
-      3,
-      "NEET 2024 · Laws of Motion",
-      ""
-    ],
-    [
-      "A block of mass 2 kg is placed on inclined rough surface AC (as shown in figure) of coefficient of friction. If g = 10 m s, the net force (in N) on the block will be:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q159_1.webp]]",
-      [
-        "10",
-        "zero",
-        "10",
-        "20"
-      ],
-      2,
-      "NEET 2023 Manipur · Laws of Motion",
-      ""
-    ],
-    [
       "A capacitor of capacitance C = 900 pF is charged fully by 100 V battery B as shown in figure (a). Then it is disconnected from the battery and connected to another uncharged capacitor of\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q165_1.webp]]",
       [
         "4.5 10 6 J",
@@ -3416,18 +3356,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2022 Phase 1 · Laws of Motion",
-      ""
-    ],
-    [
-      "In the diagram shown, the normal reaction force between 2 kg and 1 kg is (Consider the surface, to be smooth):\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q153_1.webp]]",
-      [
-        "10 N",
-        "25 N",
-        "39 N",
-        "6 N"
-      ],
-      2,
-      "NEET 2022 Phase 2 · Laws of Motion",
       ""
     ],
     [
@@ -3548,18 +3476,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2008 · Laws of Motion",
-      ""
-    ],
-    [
-      "A block B is pushed momentarily along a horizontaly surface with an initial velocity V. If is the coefficient of sliding friction between B and the surface, block B will come to rest after a time\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q133_1.webp]]",
-      [
-        "g /V",
-        "g/V",
-        "V/g",
-        "V/(g )."
-      ],
-      4,
-      "AIPMT 2007 · Laws of Motion",
       ""
     ],
     [
@@ -4237,18 +4153,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Force F on a particle moving in a straight line varies with distance d as shown in figure. The work done on the particle during its displacement of 12 m is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q132_1.webp]]",
-      [
-        "18 J",
-        "21 J",
-        "26 J",
-        "13 J"
-      ],
-      4,
-      "AIPMT 2011 Prelims · Work, Energy & Power",
-      ""
-    ],
-    [
       "If power dissipated in the 9 resistor in the circuit shown is 36 watt, the potential difference across the 2 resistor is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q145_1.webp]]",
       [
         "4 volt",
@@ -4426,18 +4330,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2006 · Work, Energy & Power",
-      ""
-    ],
-    [
-      "A force F acting on an object varies with distance x as shown here. The force is in N and x in m. The work done by the force in moving the object from x = 0 to x = 6 m is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q139_1.webp]]",
-      [
-        "18.0 J",
-        "13.5 J",
-        "9.0 J",
-        "4.5 J"
-      ],
-      2,
-      "AIPMT 2005 · Work, Energy & Power",
       ""
     ],
     [
@@ -5585,18 +5477,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The moment of inertia of a uniform circular disc is maximum about an axis perpendicular to the disc and passing through\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q084_1.webp]]",
-      [
-        "B",
-        "C",
-        "D",
-        "A"
-      ],
-      1,
-      "AIPMT 2012 Mains · Rotational Motion",
-      ""
-    ],
-    [
       "A rod of length 10 cm lies along the principal axis of a concave mirror of focal length 10 cm in such a way that its end closer to the pole is 20 cm away from the mirror. The length of the image is",
       [
         "10 cm",
@@ -5979,18 +5859,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
         "Solar cell"
       ],
       4,
-      "NEET 2024 (Re-Examination) · Gravitation",
-      ""
-    ],
-    [
-      "An object of mass falls from point to as shown in figure. The change in its weight, corrected to the nearest integer is ( is the radius of the earth)\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q189_1.webp]]",
-      [
-        "49 N",
-        "89 N",
-        "5 N",
-        "10 N"
-      ],
-      1,
       "NEET 2024 (Re-Examination) · Gravitation",
       ""
     ],
@@ -8435,18 +8303,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "A thermodynamic system is taken through the cycle. The work done by the gas along the path is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q164_1.webp]]",
-      [
-        "Zero",
-        "30 J",
-        "90 J",
-        "60 J"
-      ],
-      1,
-      "NEET 2024 · Heat & Thermodynamics",
-      ""
-    ],
-    [
       "Given below are two statements: One is labelled as Assertion and the other is labelled as Reason. summer. Reason R: The layer of foam insulation prohibits heat transfer, as it contains air pockets. In the light of the above statements, choose the correct answer from the options given below.",
       [
         "A is true but R is false.",
@@ -8504,18 +8360,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2023 · Heat & Thermodynamics",
-      ""
-    ],
-    [
-      "For the given cycle, the work done during isobaric process is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q130_1.webp]]",
-      [
-        "200 J",
-        "Zero",
-        "400 J",
-        "600 J"
-      ],
-      4,
-      "NEET 2023 Manipur · Heat & Thermodynamics",
       ""
     ],
     [
@@ -8855,18 +8699,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Figure below shows two paths that may be taken by a gas to go from a state A to a state C. In process AB, 400 J of heat is added to the system and in process BC, 100 J of heat is added to the system. The heat absorbed by the system in the process AC will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q134_1.webp]]",
-      [
-        "460 J",
-        "300 J",
-        "380 J",
-        "500 J"
-      ],
-      1,
-      "AIPMT 2015 Cancelled Paper · Heat & Thermodynamics",
-      ""
-    ],
-    [
       "A Carnot engine, having an efficiency of as heat engine, is used as a refrigerator. If the work done on the system is 10 J, the amount of energy absorbed from the reservoir at lower temperature",
       [
         "90 J",
@@ -8935,18 +8767,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
         "P2 > P1"
       ],
       1,
-      "NEET 2013 · Heat & Thermodynamics",
-      ""
-    ],
-    [
-      "A gas is taken through the cycle A B C A, as shown. What is the net work done by the gas?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q132_1.webp]]",
-      [
-        "Zero",
-        "2000 J",
-        "2000 J",
-        "1000 J"
-      ],
-      4,
       "NEET 2013 · Heat & Thermodynamics",
       ""
     ],
@@ -9020,18 +8840,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2012 Mains · Heat & Thermodynamics",
-      ""
-    ],
-    [
-      "A thermodynamic system is taken through the cycle ABCD as shown in figure. Heat rejected by the gas during the cycle is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q144_1.webp]]",
-      [
-        "2PV",
-        "4PV",
-        "PV",
-        "PV"
-      ],
-      1,
-      "AIPMT 2012 Prelims · Heat & Thermodynamics",
       ""
     ],
     [
@@ -10210,18 +10018,6 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2020 Phase 1 · Oscillations",
-      ""
-    ],
-    [
-      "The radius of circle, the period of revolution, initial position and sense of revolution are indicated is the figure. y- projection of the radius vector of rotating particle P is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q121_1.webp]]",
-      [
-        "y(t) = 4sin, where y in m",
-        "y(t) = 3cos, where y in m",
-        "y(t) = 3cos, where y in m",
-        "y(t) = -3cos2 t, where y in m"
-      ],
-      3,
-      "NEET 2019 · Oscillations",
       ""
     ],
     [

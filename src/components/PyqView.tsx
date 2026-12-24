@@ -3,6 +3,7 @@ import {
   Bookmark,
   Clock,
   FileCheck2,
+  Image as ImageIcon,
   NotebookPen,
   Search,
 } from 'lucide-react';
@@ -41,6 +42,13 @@ type PyqYearFilter =
   | 'pre-2015';
 
 type PyqSortMode = 'most-asked' | 'ncert' | 'in-progress';
+type PyqViewTab = 'all' | 'image';
+
+function isImageBasedQuestion(q: Question): boolean {
+  if (q.diagramKey) return true;
+  if (q.prompt.includes('[[IMG:')) return true;
+  return q.options.some((opt) => opt.includes('[[IMG:'));
+}
 
 const PYQ_YEAR_TABS: { id: PyqYearFilter; label: string }[] = [
   { id: 'all', label: 'All Years' },
@@ -91,6 +99,9 @@ const STATIC_ALL_PYQ_QUESTIONS: Question[] = CHAPTERS.flatMap((c) =>
   c.questions.filter((q) => q.section === 'pyq')
 );
 
+const STATIC_ALL_IMAGE_PYQ_QUESTIONS: Question[] =
+  STATIC_ALL_PYQ_QUESTIONS.filter(isImageBasedQuestion);
+
 const STATIC_SUBJECT_PYQ_COUNTS: Record<SubjectId, number> = (() => {
   const counts: Record<SubjectId, number> = {
     chemistry: 0,
@@ -105,8 +116,25 @@ const STATIC_SUBJECT_PYQ_COUNTS: Record<SubjectId, number> = (() => {
   return counts;
 })();
 
+const STATIC_SUBJECT_IMAGE_PYQ_COUNTS: Record<SubjectId, number> = (() => {
+  const counts: Record<SubjectId, number> = {
+    chemistry: 0,
+    zoology: 0,
+    botany: 0,
+    physics: 0,
+  };
+  for (const ch of CHAPTERS) {
+    const subj: SubjectId = ch.subject ?? 'zoology';
+    counts[subj] += ch.questions.filter(
+      (q) => q.section === 'pyq' && isImageBasedQuestion(q)
+    ).length;
+  }
+  return counts;
+})();
+
 const STATIC_PYQ_BY_CHAPTER = CHAPTERS.map((ch) => {
   const pyqQs = ch.questions.filter((q) => q.section === 'pyq');
+  const imagePyqQs = pyqQs.filter(isImageBasedQuestion);
   let latestYear: number | null = null;
   for (const q of pyqQs) {
     const m = (q.ncertRef ?? '').match(/(20\d{2}|19\d{2})/);
@@ -125,7 +153,9 @@ const STATIC_PYQ_BY_CHAPTER = CHAPTERS.map((ch) => {
   return {
     chapter: ch,
     pyqQs,
+    imagePyqQs,
     pyqCount: pyqQs.length,
+    imagePyqCount: imagePyqQs.length,
     latestYear,
     avgPerYear: Math.max(0.8, Math.round((pyqQs.length / 18) * 10) / 10),
     yearTags,
@@ -134,14 +164,20 @@ const STATIC_PYQ_BY_CHAPTER = CHAPTERS.map((ch) => {
 
 export const PyqView: React.FC<PyqViewProps> = React.memo(
   ({ progress, resumeCursors, onStartChapter, onStartCustomMock }) => {
+    const [pyqTab, setPyqTab] = useState<PyqViewTab>('all');
     const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectId>('all');
     const [classFilter, setClassFilter] = useState<'all' | ClassLevel>('all');
     const [yearFilter, setYearFilter] = useState<PyqYearFilter>('all');
     const [sortMode, setSortMode] = useState<PyqSortMode>('most-asked');
     const [query, setQuery] = useState('');
 
-    const allPyqQuestions = STATIC_ALL_PYQ_QUESTIONS;
-    const subjectPyqCounts = STATIC_SUBJECT_PYQ_COUNTS;
+    const isImageTab = pyqTab === 'image';
+    const allPyqQuestions = isImageTab
+      ? STATIC_ALL_IMAGE_PYQ_QUESTIONS
+      : STATIC_ALL_PYQ_QUESTIONS;
+    const subjectPyqCounts = isImageTab
+      ? STATIC_SUBJECT_IMAGE_PYQ_COUNTS
+      : STATIC_SUBJECT_PYQ_COUNTS;
 
     const pyqSummary = useMemo(() => {
       let attempted = 0;
@@ -183,19 +219,23 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
       };
       for (const item of STATIC_PYQ_BY_CHAPTER) {
         const subj: SubjectId = item.chapter.subject ?? 'zoology';
-        counts[subj] += item.pyqQs.filter((q) => matchesPyqYear(q.ncertRef, yearFilter)).length;
+        const baseQs = isImageTab ? item.imagePyqQs : item.pyqQs;
+        counts[subj] += baseQs.filter((q) =>
+          matchesPyqYear(q.ncertRef, yearFilter)
+        ).length;
       }
       return counts;
-    }, [yearFilter, subjectPyqCounts]);
+    }, [yearFilter, subjectPyqCounts, isImageTab]);
 
     const allChapterPyqStats = useMemo(() => {
       const bookmarkSet = new Set(progress.bookmarks);
       return STATIC_PYQ_BY_CHAPTER.map(
-        ({ chapter, pyqQs, latestYear, avgPerYear, yearTags }) => {
+        ({ chapter, pyqQs, imagePyqQs, latestYear, avgPerYear, yearTags }) => {
+          const baseQs = isImageTab ? imagePyqQs : pyqQs;
           const scopedPyqQs =
             yearFilter === 'all'
-              ? pyqQs
-              : pyqQs.filter((q) => matchesPyqYear(q.ncertRef, yearFilter));
+              ? baseQs
+              : baseQs.filter((q) => matchesPyqYear(q.ncertRef, yearFilter));
           const pyqCount = scopedPyqQs.length;
           let attempted = 0;
           let correct = 0;
@@ -245,7 +285,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
           };
         }
       );
-    }, [progress, resumeCursors, yearFilter]);
+    }, [progress, resumeCursors, yearFilter, isImageTab]);
 
     const chapterItems = useMemo(() => {
       const qLower = query.trim().toLowerCase();
@@ -305,7 +345,13 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
         Math.min(count, pool.length)
       );
       onStartCustomMock({
-        title: recentOnly
+        title: isImageTab
+          ? recentOnly
+            ? `Image-Based NEET 2024–26 PYQs (${chosen.length} Qs)`
+            : `Image-Based NEET PYQ ${
+                mode === 'test' ? 'Timed Mock' : 'Sprint'
+              } (${chosen.length} Qs)`
+          : recentOnly
           ? `NEET 2024–2026 Solved Paper PYQs (${chosen.length} Qs)`
           : `NEET 39 Years PYQ ${
               mode === 'test' ? 'Timed Mock' : 'Sprint'
@@ -388,7 +434,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
 
       return (
         <div
-          key={`${subjectFilter}-${classFilter}-${yearFilter}-${sortMode}-${chapter.id}`}
+          key={`${pyqTab}-${subjectFilter}-${classFilter}-${yearFilter}-${sortMode}-${chapter.id}`}
           className={`group p-4 sm:p-5 rounded-3xl border-2 border-b-[5px] bg-white dark:bg-[#14151D] transition-colors duration-150 flex flex-col justify-between gap-3.5 ${
             isActiveCard
               ? activeBorder
@@ -463,7 +509,16 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
                 type="button"
                 onClick={() => {
                   triggerHaptic(10);
-                  onStartChapter(chapter.id, 'test', 'pyq');
+                  if (isImageTab) {
+                    onStartCustomMock({
+                      title: `${chapter.title} · Image-Based PYQs (${item.pyqQs.length} Qs)`,
+                      questions: item.pyqQs,
+                      mode: 'test',
+                      timeLimitSec: item.pyqQs.length * 60,
+                    });
+                  } else {
+                    onStartChapter(chapter.id, 'test', 'pyq');
+                  }
                 }}
                 className="h-9 px-3 text-[11.5px] font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#191B24] text-zinc-700 dark:text-zinc-200 hover:border-zinc-300 active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap inline-flex items-center gap-1 cursor-pointer"
               >
@@ -474,13 +529,21 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
                 type="button"
                 onClick={() => {
                   triggerHaptic(10);
-                  onStartChapter(chapter.id, 'study', 'pyq');
+                  if (isImageTab) {
+                    onStartCustomMock({
+                      title: `${chapter.title} · Image-Based PYQs (${item.pyqQs.length} Qs)`,
+                      questions: item.pyqQs,
+                      mode: 'study',
+                    });
+                  } else {
+                    onStartChapter(chapter.id, 'study', 'pyq');
+                  }
                 }}
                 className={`h-9 px-3.5 text-[11.5px] font-black uppercase tracking-wide rounded-xl border-2 border-b-[3px] active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${ctaButtonCls}`}
               >
                 <VectorPlaySolid className="w-2.5 h-2.5" />
                 <span>
-                  {resumePreview.canResume
+                  {!isImageTab && resumePreview.canResume
                     ? `Resume #${resumePreview.questionNumber}`
                     : attempted > 0
                     ? 'Continue'
@@ -495,6 +558,60 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
 
     return (
       <div className="space-y-5">
+        {/* Top Segmented Tab Switcher: All PYQs vs Image-Based */}
+        <div
+          role="tablist"
+          aria-label="PYQ view mode"
+          className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-800 bg-zinc-100/90 dark:bg-[#11121A]"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!isImageTab}
+            onClick={() => {
+              triggerHaptic(10);
+              setPyqTab('all');
+            }}
+            className={`h-10 px-3 rounded-xl text-xs sm:text-sm font-black tracking-tight transition-all inline-flex items-center justify-center gap-2 cursor-pointer ${
+              !isImageTab
+                ? 'bg-white dark:bg-[#1D1F2B] border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-50 shadow-xs'
+                : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 border-2 border-transparent'
+            }`}
+          >
+            <FileCheck2 className="w-4 h-4 stroke-[2.5]" />
+            <span>All PYQs</span>
+            <span className="px-1.5 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[10.5px] font-mono font-extrabold tabular-nums text-zinc-600 dark:text-zinc-300">
+              {STATIC_ALL_PYQ_QUESTIONS.length}
+            </span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isImageTab}
+            onClick={() => {
+              triggerHaptic(10);
+              setPyqTab('image');
+            }}
+            className={`h-10 px-3 rounded-xl text-xs sm:text-sm font-black tracking-tight transition-all inline-flex items-center justify-center gap-2 cursor-pointer ${
+              isImageTab
+                ? 'bg-indigo-500 border-2 border-indigo-600 border-b-[3px] border-b-indigo-800 text-white shadow-xs'
+                : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 border-2 border-transparent'
+            }`}
+          >
+            <ImageIcon className="w-4 h-4 stroke-[2.5]" />
+            <span>Image-Based</span>
+            <span
+              className={`px-1.5 py-0.5 rounded-lg text-[10.5px] font-mono font-extrabold tabular-nums ${
+                isImageTab
+                  ? 'bg-white/20 text-white'
+                  : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300'
+              }`}
+            >
+              {STATIC_ALL_IMAGE_PYQ_QUESTIONS.length}
+            </span>
+          </button>
+        </div>
+
         {/* Top 3-Column Duolingo Summary Card + Quick Sprints */}
         <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] overflow-hidden">
           <div className="grid grid-cols-3 divide-x-2 divide-zinc-100 dark:divide-zinc-800/90 border-b-2 border-zinc-100 dark:border-zinc-800/90">
@@ -526,13 +643,18 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
               <p className="text-xl sm:text-2xl font-black font-mono tabular-nums text-indigo-600 dark:text-indigo-400">
                 <AnimatedNumber value={pyqSummary.total} />
               </p>
-              <p className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 mt-0.5">Total PYQs</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-400 mt-0.5">
+                {isImageTab ? 'Image PYQs' : 'Total PYQs'}
+              </p>
             </div>
           </div>
 
           <div className="px-4 py-3.5 bg-zinc-50/90 dark:bg-[#191B26] flex flex-wrap items-center justify-between gap-2.5">
             <p className="text-xs font-extrabold text-zinc-500 dark:text-zinc-400">
-              Quick PYQ sprints · <span className="font-mono tabular-nums">1988–2026</span>
+              {isImageTab
+                ? 'Clean diagram PYQs · '
+                : 'Quick PYQ sprints · '}
+              <span className="font-mono tabular-nums">1988–2026</span>
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <button

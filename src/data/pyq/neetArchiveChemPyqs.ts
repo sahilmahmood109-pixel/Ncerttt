@@ -917,18 +917,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Consider the following schematic plots of orbital wavefunction against distance from the nucleus. The figure representing two radial nodes in the orbital is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q109_1.webp]]",
-      [
-        "D",
-        "A",
-        "B",
-        "C"
-      ],
-      4,
-      "RE-NEET 2026 · Structure of Atom",
-      ""
-    ],
-    [
       "The correct order of the wavelength of light absorbed by the following complexes is, A. B. C. D.\n\nChoose the correct answer from the options given below:",
       [
         "C D A B",
@@ -1483,18 +1471,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Fluorine is a stronger oxidising agent than chlorine because:\n\n(a) F-F bond has a low enthalpy of dissociation.\n(b) Fluoride ion (F ) has high hydration enthalpy.\n(c) Electron gain enthalpy of fluorine is less negative than chlorine.\n(d) Fluorine has a very small size.\n\nChoose the most appropriate answer from the options given:",
-      [
-        "(b) and (c) only",
-        "(a) and (b) only",
-        "(a) and (c) only",
-        "(a) and (d) only"
-      ],
-      2,
-      "NEET 2022 Phase 2 · Periodicity",
-      ""
-    ],
-    [
       "If first ionization enthalpies of elements X and Y are 419 kJ mol 1 and 590 kJ mol 1, respectively and second ionization enthalpies of X and Y are 3069 kJ mol 1 and 1145 kJ mol 1, respectively.",
       [
         "Both X and Y are alkaline earth metals",
@@ -1576,18 +1552,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2020 Phase 2 · Periodicity",
-      ""
-    ],
-    [
-      "Consider the following species: CN+, CN–, NO and CN. Which one of these will have the highest bond order?",
-      [
-        "NO",
-        "CN–",
-        "CN+",
-        "CN"
-      ],
-      2,
-      "NEET 2018 · Periodicity",
       ""
     ],
     [
@@ -1675,18 +1639,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given: The enthalpy of hydrogenation of these compounds will be in the order as\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q097_1.webp]]",
-      [
-        "II > III > I",
-        "II > I > III",
-        "I > II > III",
-        "III > II > I"
-      ],
-      4,
-      "AIPMT 2015 Cancelled Paper · Periodicity",
-      ""
-    ],
-    [
       "Solubility of the alkaline earth metal sulphates in water decreases in the sequence",
       [
         "Sr > Ca > Mg > Ba",
@@ -1732,18 +1684,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2014 · Periodicity",
-      ""
-    ],
-    [
-      "Arrange the following in increasing order of stability\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q096_1.webp]]",
-      [
-        "5 < 4 < 3 < 1< 2",
-        "4 < 5 < 3 < 1 < 2",
-        "1 < 5 < 4 < 3 < 2",
-        "5 < 4 < 3 < 2 < 1"
-      ],
-      1,
-      "NEET 2013 (Karnataka) · Periodicity",
       ""
     ],
     [
@@ -1819,18 +1759,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "For\n\n(i) I,\n(ii) Cl,\n(iii) Br, the increasing order of nucleophilicity would be",
-      [
-        "Cl < Br <I",
-        "I < Cl < Br",
-        "Br < Cl <I",
-        "I < Br < Cl"
-      ],
-      1,
-      "AIPMT 2007 · Periodicity",
-      ""
-    ],
-    [
       "In which of the following the hydration energy is higher than the lattice energy?",
       [
         "MgSO4",
@@ -1888,18 +1816,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2002 · Periodicity",
-      ""
-    ],
-    [
-      "The correct acidic order of the following is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q104_1.webp]]",
-      [
-        "I > II > III",
-        "III > I > II",
-        "II > III > I",
-        "I > III > II"
-      ],
-      2,
-      "AIPMT 2001 · Periodicity",
       ""
     ],
     [
@@ -2370,18 +2286,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2009 · Chemical Bonding",
-      ""
-    ],
-    [
-      "In the hydrocarbon, The state of hybridization of carbons 1, 3 and 5 are in the following sequence\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q107_1.webp]]",
-      [
-        "sp, sp2, sp3",
-        "sp3, sp2, sp",
-        "sp2, sp, sp3",
-        "sp, sp3, sp2"
-      ],
-      4,
-      "AIPMT 2008 · Chemical Bonding",
       ""
     ],
     [
@@ -3853,18 +3757,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Equal volumes of three acid solutions of pH 3, 4 and 5 are mixed in a vessel. What will be the H+ ion concentration in the mixture?",
-      [
-        "3.7 10 3 M",
-        "1.11 10 3 M",
-        "1.11 10 4 M",
-        "3.7 10 4 M"
-      ],
-      4,
-      "AIPMT 2008 · Equilibrium",
-      ""
-    ],
-    [
       "The value of equilibrium constant of the reaction HI(g) H2(g) + I2(g) H2(g) + I2(g) 2HI(g) will be",
       [
         "16",
@@ -3957,18 +3849,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
         "K2 = K1/2 2 1 2 1"
       ],
       1,
-      "AIPMT 2005 · Equilibrium",
-      ""
-    ],
-    [
-      "Products of the following reaction:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q102_1.webp]]",
-      [
-        "CH3COOH + CO2",
-        "CH3COOH + HOOC.CH2CH3",
-        "CH3CHO + CH3CH2CHO",
-        "CH3COOH + CH3COCH3"
-      ],
-      2,
       "AIPMT 2005 · Equilibrium",
       ""
     ],
@@ -4118,18 +3998,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
     ]
   ],
   "chem-ch8": [
-    [
-      "The number of chlorine atoms present in the organic products and of the following reactions, respectively, are:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q135_1.webp]]",
-      [
-        "3 and 3",
-        "6 and 3",
-        "6 and 6",
-        "3 and 6"
-      ],
-      3,
-      "NEET 2026 · Redox Reactions",
-      ""
-    ],
     [
       "In an acidic medium, 10 mL of 0.25 M oxalic acid is titrated with solution. If the volume of solution required to reach end point is 10 mL, the strength of the solution is",
       [
@@ -4296,18 +4164,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2014 · Redox Reactions",
-      ""
-    ],
-    [
-      "In the reaction A is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q099_1.webp]]",
-      [
-        "H3PO2 and H2O",
-        "H+/H O",
-        "HgSO4/H2SO4",
-        "Cu2Cl2"
-      ],
-      1,
-      "NEET 2013 · Redox Reactions",
       ""
     ],
     [
@@ -4673,18 +4529,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "How many (i) hybridised carbon atoms and (ii) bonds are present in the following compound?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q113_1.webp]]",
-      [
-        "8, 5",
-        "7, 5",
-        "8, 6",
-        "7, 6"
-      ],
-      4,
-      "NEET 2020 Phase 2 · p-Block (XI)",
-      ""
-    ],
-    [
       "Match the elements in Column I with methods of purification in Column II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Boron || (i) Van Arkel method\n(b) Tin || (ii) Mond's process\n(c) Zirconium || (iii) Liquation\n(d) Nickel || (iv) Zone refining\n[[/TABLE]]",
       [
         "(a)-(iii) (b)-(iv) (c)-(i) (d)-(ii)",
@@ -4829,18 +4673,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The total number of -bond electrons in the following structure is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q088_1.webp]]",
-      [
-        "12",
-        "16",
-        "4",
-        "8"
-      ],
-      4,
-      "AIPMT 2015 Cancelled Paper · p-Block (XI)",
-      ""
-    ],
-    [
       "Which of the following species contains equal number of - and -bonds?",
       [
         "(CN)2",
@@ -4850,18 +4682,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2015 Cancelled Paper · p-Block (XI)",
-      ""
-    ],
-    [
-      "The order of stability of the following tautomeric compounds is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q097_1.webp]]",
-      [
-        "II > I > III",
-        "II > III > I",
-        "I > II > III",
-        "III > II > I"
-      ],
-      4,
-      "NEET 2013 · p-Block (XI)",
       ""
     ],
     [
@@ -5371,18 +5191,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Two products and are formed in the following reaction sequence. The suitable method that can be used for the separation of products X and Y is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q115_1.webp]]",
-      [
-        "Fractional distillation",
-        "Sublimation",
-        "Differential extraction",
-        "Continuous extraction"
-      ],
-      1,
-      "NEET 2026 · Basic Organic Chem",
-      ""
-    ],
-    [
       "The following carbocation is stabilized by the interaction of the empty orbital with\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q110_1.webp]]",
       [
         "empty and empty orbitals",
@@ -5395,30 +5203,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Consider the following reaction sequences and choose the correct option.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q131_1.webp]]",
-      [
-        "and are stereoisomers",
-        "and are geometrical isomers",
-        "and are enantiomers",
-        "and are geometrical isomers"
-      ],
-      2,
-      "RE-NEET 2026 · Basic Organic Chem",
-      ""
-    ],
-    [
-      "How many products (including stereoisomers) are expected from monochlorination of the following compound?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q105_1.webp]]",
-      [
-        "5",
-        "6",
-        "2",
-        "3"
-      ],
-      2,
-      "NEET 2025 · Basic Organic Chem",
-      ""
-    ],
-    [
       "Total number of possible isomers (both structural as well as stereoisomers) of cyclic ethers of molecular formula is:",
       [
         "10",
@@ -5427,18 +5211,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
         "8"
       ],
       1,
-      "NEET 2025 · Basic Organic Chem",
-      ""
-    ],
-    [
-      "Among the given compounds I-III, the correct order of bond dissociation energy of C-H bond marked with * is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q120_1.webp]]",
-      [
-        "III II I",
-        "II III I",
-        "II I III",
-        "I II III"
-      ],
-      3,
       "NEET 2025 · Basic Organic Chem",
       ""
     ],
@@ -5455,18 +5227,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The correct IUPAC name of the compound is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q115_1.webp]]",
-      [
-        "4-ethyl-1-fluoro-2-nitrobenzene",
-        "4-ethyl-1-fluoro-6-nitrobenzene",
-        "3-ethyl-6-fluoro-1-nitrobenzene",
-        "1-ethyl-4-fluoro-3-nitrobenzene"
-      ],
-      1,
-      "NEET 2024 (Re-Examination) · Basic Organic Chem",
-      ""
-    ],
-    [
       "A steam volatile organic compound which is immiscible with water has a boiling point of. During steam distillation, a mixture of this organic compound and water will boil:",
       [
         "above but below",
@@ -5476,18 +5236,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2024 (Re-Examination) · Basic Organic Chem",
-      ""
-    ],
-    [
-      "Consider the following compounds/species: The number of compounds/species which obey Huckel's rule is ___________.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q116_1.webp]]",
-      [
-        "6",
-        "2",
-        "5",
-        "4"
-      ],
-      4,
-      "NEET 2023 · Basic Organic Chem",
       ""
     ],
     [
@@ -5527,18 +5275,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "What is the IUPAC name of the organic compound formed in the following chemical reaction?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q107_1.webp]]",
-      [
-        "2-methylbutan-2-ol",
-        "2-methylpropan-2-ol",
-        "pentan-2-ol",
-        "pentan-3-ol"
-      ],
-      1,
-      "NEET 2021 · Basic Organic Chem",
-      ""
-    ],
-    [
       "Which one of the following methods can be used to obtain highly pure metal which is liquid at room temperature?",
       [
         "Zone refining",
@@ -5548,18 +5284,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2021 · Basic Organic Chem",
-      ""
-    ],
-    [
-      "The IUPAC name of the compound\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q091_1.webp]]",
-      [
-        "5-formylhex-2-en-3-one",
-        "5-methyl-4-oxohex-2-en-5-al",
-        "3-keto-2-methylhex-5-enal",
-        "3-keto-2-methylhex-4-enal"
-      ],
-      4,
-      "NEET 2017 · Basic Organic Chem",
       ""
     ],
     [
@@ -5587,18 +5311,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which among the given molecules can exhibit tautomerism?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q087_1.webp]]",
-      [
-        "III only",
-        "Both I and III",
-        "Both I and II",
-        "Both II and III"
-      ],
-      1,
-      "NEET 2016 Phase 2 · Basic Organic Chem",
-      ""
-    ],
-    [
       "The possible stereo-structures of CH3CHOHCOOH, which are optically active, are called",
       [
         "atropisomers",
@@ -5620,90 +5332,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2015 · Basic Organic Chem",
-      ""
-    ],
-    [
-      "Given: Which of the given compounds can exhibit tautomerism?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q090_1.webp]]",
-      [
-        "II and III",
-        "I, II and III",
-        "I and II",
-        "I and III"
-      ],
-      2,
-      "AIPMT 2015 Cancelled Paper · Basic Organic Chem",
-      ""
-    ],
-    [
-      "The enolic form of ethyl acetoacetate as shown below has\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q094_1.webp]]",
-      [
-        "9 sigma bonds and 2 pi-bonds",
-        "9 sigma bonds and 1 pi-bond",
-        "18 sigma bonds and 2 pi-bonds",
-        "16 sigma bonds and 1 pi-bond."
-      ],
-      3,
-      "AIPMT 2015 Cancelled Paper · Basic Organic Chem",
-      ""
-    ],
-    [
-      "The radical, is aromatic because it has\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q090_1.webp]]",
-      [
-        "7 p-orbitals and 7 unpaired electrons",
-        "6 p-orbitals and 7 unpaired electrons",
-        "6 p-orbitals and 6 unpaired electrons",
-        "7 p-orbitals and 6 unpaired electrons."
-      ],
-      3,
-      "NEET 2013 · Basic Organic Chem",
-      ""
-    ],
-    [
-      "What is the hybridisation state of benzyl carbonium ion?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q097_1.webp]]",
-      [
-        "sp2",
-        "spd2",
-        "sp2d",
-        "sp3"
-      ],
-      1,
-      "NEET 2013 (Karnataka) · Basic Organic Chem",
-      ""
-    ],
-    [
-      "Given: I and II are\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q102_1.webp]]",
-      [
-        "identical",
-        "a pair of conformers",
-        "a pair of geometrical isomers",
-        "a pair of optical isomers"
-      ],
-      2,
-      "NEET 2013 (Karnataka) · Basic Organic Chem",
-      ""
-    ],
-    [
-      "The IUPAC name of the following compound is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q061_1.webp]]",
-      [
-        "trans-2-chloro-3-iodo-2-pentene",
-        "cis-3-iodo-4-chloro-3-pentane",
-        "trans-3-iodo-4-chloro-3-pentene",
-        "cis-2-chloro -3-iodo-2-pentene."
-      ],
-      1,
-      "AIPMT 2011 Mains · Basic Organic Chem",
-      ""
-    ],
-    [
-      "The correct IUPAC name for the compound is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q099_1.webp]]",
-      [
-        "4-ethyl-3-propylhex-1-ene",
-        "3-ethyl-4-ethenylheptane",
-        "3-ethyl-4-propylhex-5-ene",
-        "3-(1-ethylpropyl)hex-1-ene"
-      ],
-      1,
-      "AIPMT 2011 Prelims · Basic Organic Chem",
       ""
     ],
     [
@@ -5731,18 +5359,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The IUPAC name of the compound CH3CH CHC CH is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q091_1.webp]]",
-      [
-        "pent-4-yn-2-ene",
-        "pent-3-en-1-yne",
-        "pent-2-en-4-yne",
-        "pent-1-yn-3-ene"
-      ],
-      2,
-      "AIPMT 2010 Mains · Basic Organic Chem",
-      ""
-    ],
-    [
       "AB crystallizes in a body centered cubic lattice with edge length ' ' equal to 387 pm. The distance between two oppositely charged ions in the lattice is",
       [
         "335 pm",
@@ -5755,30 +5371,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The IUPAC name of the compound having the formula CH C CH CH2 is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q091_1.webp]]",
-      [
-        "1-butyne-3-ene",
-        "but-1-yne-3-ene",
-        "1-butene-3-yne",
-        "3-butene-1-yne."
-      ],
-      3,
-      "AIPMT 2009 · Basic Organic Chem",
-      ""
-    ],
-    [
-      "The stability of carbanions in the following. is in the order of\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q105_1.webp]]",
-      [
-        "(iv) > (ii) > (iii) > (i)",
-        "(i) > (iii) > (ii) > (iv)",
-        "(i) > (ii) > (iii) > (iv)",
-        "(ii) > (iii) > (iv) > (i)"
-      ],
-      3,
-      "AIPMT 2008 · Basic Organic Chem",
-      ""
-    ],
-    [
       "How many stereoisomers does this molecule have?",
       [
         "8",
@@ -5788,54 +5380,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2008 · Basic Organic Chem",
-      ""
-    ],
-    [
-      "The IUPAC name of is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2006_q100_1.webp]]",
-      [
-        "1-chloro-1-oxo-2, 3-dimethylpentane",
-        "2-ethyl-3-methylbutanoyl chloride",
-        "2, 3-dimethylpentanoyl chloride",
-        "3, 4-dimethylpentanoyl chloride."
-      ],
-      3,
-      "AIPMT 2006 · Basic Organic Chem",
-      ""
-    ],
-    [
-      "The chirality of the compound\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q097_1.webp]]",
-      [
-        "R",
-        "S",
-        "E",
-        "Z"
-      ],
-      1,
-      "AIPMT 2005 · Basic Organic Chem",
-      ""
-    ],
-    [
-      "The molecular formula of diphenyl methane, How many structural isomers are possible when one of the hydrogens is replaced by a chlorine atom?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q101_1.webp]]",
-      [
-        "6",
-        "4",
-        "8",
-        "7"
-      ],
-      2,
-      "AIPMT 2004 · Basic Organic Chem",
-      ""
-    ],
-    [
-      "Name of the compound given below is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q104_1.webp]]",
-      [
-        "4-ethyl-3-methyloctane",
-        "3-methyl-4-ethyloctane",
-        "2, 3-diethylheptane",
-        "5-ethyl-6-methyloctane"
-      ],
-      1,
-      "AIPMT 2003 · Basic Organic Chem",
       ""
     ],
     [
@@ -5863,18 +5407,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "IUPAC name of the compound\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q115_1.webp]]",
-      [
-        "trans-3-iodo-4-chloro-3-pentene",
-        "cis-2-chloro-3-iodo-2-pentene",
-        "trans-2-chloro-3-iodo-2-pentene",
-        "cis-3-iodo-4-chloro-3-pentene"
-      ],
-      3,
-      "AIPMT 1998 · Basic Organic Chem",
-      ""
-    ],
-    [
       "The IUPAC name for is",
       [
         "3-amino-5-heptenoic acid",
@@ -5884,18 +5416,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 1995 · Basic Organic Chem",
-      ""
-    ],
-    [
-      "The IUPAC name of\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q107_1.webp]]",
-      [
-        "4-hydroxy-1-methylpentanal",
-        "4-hydroxy-2-methylpent-2-en-1al",
-        "2-hydroxy-4-methylpent-3-en-5-al",
-        "2-hydroxy-3-methylpent-2-en-5-al"
-      ],
-      2,
-      "AIPMT 1992 · Basic Organic Chem",
       ""
     ],
     [
@@ -5924,30 +5444,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
     ]
   ],
   "chem-ch13": [
-    [
-      "Given below are two statements:\n\nStatement I: trans-But-2-ene upon treatment with in gives the following product.\nStatement II: cis-But-2-ene upon treatment with alkaline gives the following product.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q096_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q096_2.webp]]",
-      [
-        "Statement I is incorrect but Statement II is correct",
-        "Both Statement I and Statement II are correct",
-        "Both Statement I and Statement II are incorrect",
-        "Statement I is correct but Statement II is incorrect"
-      ],
-      1,
-      "RE-NEET 2026 · Hydrocarbons",
-      ""
-    ],
-    [
-      "Given below are two statements:\n\nStatement I: Propene on treatment with diborane gives an addition product with the formula\nStatement II: Oxidation of with hydrogen peroxide in presence of gives propan-2-ol.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q103_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q103_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q103_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q103_4.webp]]",
-      [
-        "Statement I is correct but Statement II is incorrect",
-        "Statement I is incorrect but Statement II is correct",
-        "Both Statement I and Statement II are correct",
-        "Both Statement I and Statement II are incorrect"
-      ],
-      2,
-      "NEET 2024 (Re-Examination) · Hydrocarbons",
-      ""
-    ],
     [
       "Compound X on reaction with O3 followed by Zn/H2O gives formaldehyde and 2-methyl propanal as products. The compound X is",
       [
@@ -5994,30 +5490,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2016 Phase 1 · Hydrocarbons",
-      ""
-    ],
-    [
-      "In the reaction X and Y are\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-1_q094_1.webp]]",
-      [
-        "X = 2-Butyne, Y = 2-Hexyne",
-        "X = 1-Butyne, Y = 2-Hexyne",
-        "X = 1-Butyne, Y = 3-Hexyne",
-        "X = 2-Butyne, Y = 3-Hexyne"
-      ],
-      3,
-      "NEET 2016 Phase 1 · Hydrocarbons",
-      ""
-    ],
-    [
-      "In pyrrole the electron density is maximum on\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q090_1.webp]]",
-      [
-        "2 and 3",
-        "3 and 4",
-        "2 and 4",
-        "2 and 5"
-      ],
-      4,
-      "NEET 2016 Phase 2 · Hydrocarbons",
       ""
     ],
     [
@@ -7887,18 +7359,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "chem-ch18": [
     [
-      "For a certain reaction Product, the plot of concentration vs time has a negative slope as shown. The order of reaction is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q120_1.webp]]",
-      [
-        "0",
-        "1",
-        "2",
-        "2.5"
-      ],
-      1,
-      "NEET 2026 · Chemical Kinetics",
-      ""
-    ],
-    [
       "Given below is an expression for the rate constant of a first-order reaction occurring at a certain temperature,. The energy of activation in for the reaction is: (Given: )",
       [
         "24.84",
@@ -7908,18 +7368,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2026 · Chemical Kinetics",
-      ""
-    ],
-    [
-      "For an elementary chemical reaction, the Arrhenius plot is given below. If the energy of activation is and, the temperature at which the rate constant becomes, is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q094_1.webp]]",
-      [
-        "250 K",
-        "125 K",
-        "150 K",
-        "200 K"
-      ],
-      4,
-      "RE-NEET 2026 · Chemical Kinetics",
       ""
     ],
     [
@@ -8003,18 +7451,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
         "decrease by a factor of nine"
       ],
       2,
-      "NEET 2023 · Chemical Kinetics",
-      ""
-    ],
-    [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Reason R: The minimum extra amount of energy absorbed by reactant molecules so that their energy becomes equal to threshold value, is called activation energy. In the light of the above statements, choose the correct answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
-      [
-        "Both A and R are true but R is NOT the correct explanation of A.",
-        "A is true but R is false.",
-        "A is false but R is true.",
-        "Both A and R are true and R is the correct explanation of A."
-      ],
-      3,
       "NEET 2023 · Chemical Kinetics",
       ""
     ],
@@ -8621,18 +8057,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Reason R: Helium has high solubility in O. In the light of the above statements, choose the correct answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
-      [
-        "Both A and R are true but R is NOT the correct explanation of A.",
-        "A is true but R is false.",
-        "A is false but R is true.",
-        "Both A and R are true and R is the correct explanation of A."
-      ],
-      2,
-      "NEET 2023 · p-Block (XII)",
-      ""
-    ],
-    [
       "Which one is an example of heterogenous catalysis?",
       [
         "Hydrolysis of sugar catalysed by ions.",
@@ -8750,18 +8174,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2019 · p-Block (XII)",
-      ""
-    ],
-    [
-      "The correct increasing order of basic strength for the following compounds is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q100_1.webp]]",
-      [
-        "III < I < II",
-        "III < II < I",
-        "II < I < III",
-        "II < III < I"
-      ],
-      3,
-      "NEET 2017 · p-Block (XII)",
       ""
     ],
     [
@@ -8959,30 +8371,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R. Reason R: Involvement of -electrons in addition to -electrons in the interatomic metallic bonding. In light of the above statements,\n\nchoose the most appropriate answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
-      [
-        "is not correct but is correct",
-        "Both and are correct and is the correct explanation of",
-        "Both and are correct and is NOT the correct explanation of",
-        "is correct but is not correct."
-      ],
-      2,
-      "RE-NEET 2026 · d- and f-Block",
-      ""
-    ],
-    [
-      "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R. Reason R: The loss of an electron from O leads to stable half-filled orbital In light of the above statements,\n\nchoose the most appropriate answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
-      [
-        "is not correct but is correct",
-        "Both and are correct and is the correct explanation of",
-        "Both and are correct and is NOT the correct explanation of",
-        "is correct but is not correct."
-      ],
-      2,
-      "RE-NEET 2026 · d- and f-Block",
-      ""
-    ],
-    [
       "'Spin only' magnetic moment is same for which of the following ions? A. B. C. D. E.\n\nChoose the most appropriate answer from the options given below.",
       [
         "B and D only",
@@ -9007,36 +8395,12 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R: Reason R: is an intensive property and is an extensive property. In the light of the above statements, choose the correct answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
-      [
-        "Both A and R are true but R is NOT the correct explanation of A.",
-        "A is true but R is false.",
-        "A is false but R is true.",
-        "Both A and R are true and R is the correct explanation of A."
-      ],
-      4,
-      "NEET 2023 · d- and f-Block",
-      ""
-    ],
-    [
       "The stability of is more than salts in aqueous solution due to -",
       [
         "enthalpy of atomization.",
         "hydration energy.",
         "second ionisation enthalpy.",
         "first ionisation enthalpy."
-      ],
-      2,
-      "NEET 2023 · d- and f-Block",
-      ""
-    ],
-    [
-      "Given below are two statements: one is labelled as Assertion and the other is labelled as Reason: paramagnetic. Reason R: The deep blue solution is due to the formation of amide. In the light of the above statements, choose the correct answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
-      [
-        "Both and are true but is NOT the correct explanation of.",
-        "is true but is false",
-        "is false but is true",
-        "Both and are true and is the correct explanation of."
       ],
       2,
       "NEET 2023 · d- and f-Block",
@@ -9873,18 +9237,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "CN is a strong field ligand. This is due to the fact that",
-      [
-        "it carries negative charge",
-        "it is a pseudohalide",
-        "it can accept electrons from metal species",
-        "it forms high spin complexes with metal species."
-      ],
-      3,
-      "AIPMT 2004 · Coordination Comp.",
-      ""
-    ],
-    [
       "Considering H2O as a weak field ligand, the number of unpaired electrons in [Mn(H2O)6]2+ will be (atomic number of Mn = 25)",
       [
         "three",
@@ -10079,18 +9431,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "chem-ch24": [
     [
-      "Given below are two statements: one is labelled as Assertion\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
-      [
-        "and the other is labelled as Reason (R). undergoes reaction faster than Reason (R): Iodine is a better leaving group because of its large size. In the light of the above statements, choose the correct answer from the options given below:",
-        "is false but is true",
-        "Both and are true and is the correct explanation of",
-        "Both and are true but is not the correct explanation of"
-      ],
-      3,
-      "NEET 2025 · Haloalkanes",
-      ""
-    ],
-    [
       "The major product in the below mentioned reaction is: alc. aq.",
       [
         "Propan-1-ol",
@@ -10100,42 +9440,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2024 (Re-Examination) · Haloalkanes",
-      ""
-    ],
-    [
-      "The following reaction method is not suitable for the preparation of the corresponding haloarene products, due to high reactivity of halogen, when X is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q144_1.webp]]",
-      [
-        "F",
-        "I",
-        "Cl",
-        "Br"
-      ],
-      1,
-      "NEET 2024 (Re-Examination) · Haloalkanes",
-      ""
-    ],
-    [
-      "The given compound is an example of _________.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q106_1.webp]]",
-      [
-        "aryl halide",
-        "allylic halide",
-        "vinylic halide",
-        "benzylic halide"
-      ],
-      2,
-      "NEET 2023 · Haloalkanes",
-      ""
-    ],
-    [
-      "The correct order for the rate of -dehydrohalogenation for the following compounds is _________.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q109_1.webp]]",
-      [
-        "(i) < (ii) < (iii)",
-        "(ii) < (i) < (iii)",
-        "(iii) < (ii) < (i)",
-        "(ii) < (iii) < (i)"
-      ],
-      4,
-      "NEET 2023 Manipur · Haloalkanes",
       ""
     ],
     [
@@ -10223,102 +9527,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following reaction(s) can be used for the preparation of alkyl halides?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q091_1.webp]]",
-      [
-        "(I) and (II) only",
-        "(IV) only",
-        "(III) and (IV) only",
-        "(I), (III) and (IV) only"
-      ],
-      4,
-      "AIPMT 2015 · Haloalkanes",
-      ""
-    ],
-    [
-      "Consider the following compounds: Hyperconjugation occurs in\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q093_1.webp]]",
-      [
-        "III only",
-        "I and III",
-        "I only",
-        "II only"
-      ],
-      1,
-      "AIPMT 2015 Cancelled Paper · Haloalkanes",
-      ""
-    ],
-    [
-      "Which of the following compounds will undergo racemisation when solution of KOH hydrolyses?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q101_1.webp]]",
-      [
-        "(i) and (ii)",
-        "(ii) and (iv)",
-        "(iv)",
-        "(i) and (iv)"
-      ],
-      3,
-      "AIPMT 2014 · Haloalkanes",
-      ""
-    ],
-    [
-      "In the replacement reaction The reaction will be most favourable if M happens to be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q061_1.webp]]",
-      [
-        "Na",
-        "K",
-        "Rb",
-        "Li"
-      ],
-      3,
-      "AIPMT 2012 Mains · Haloalkanes",
-      ""
-    ],
-    [
-      "Consider the following reaction The product A is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q065_1.webp]]",
-      [
-        "C6H5CHO",
-        "C6H5OH",
-        "C6H5COCH3",
-        "C6H5Cl"
-      ],
-      1,
-      "AIPMT 2012 Mains · Haloalkanes",
-      ""
-    ],
-    [
-      "Consider the reactions. The mechanisms of reactions (i) and (ii) are respectively\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q062_1.webp]]",
-      [
-        "SN1 and SN2",
-        "SN1 and SN1",
-        "SN2 and SN2",
-        "SN2 and SN1"
-      ],
-      3,
-      "AIPMT 2011 Mains · Haloalkanes",
-      ""
-    ],
-    [
-      "The order of reactivity of phenyl magnesium bromide (PhMgBr) with the following compounds:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q064_1.webp]]",
-      [
-        "III > II > I",
-        "II > I > III",
-        "I > III > II",
-        "I > II > III"
-      ],
-      4,
-      "AIPMT 2011 Mains · Haloalkanes",
-      ""
-    ],
-    [
-      "In the following reaction the product 'X' is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_1.webp]]",
-      [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_4.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_5.webp]]"
-      ],
-      3,
-      "AIPMT 2010 Mains · Haloalkanes",
-      ""
-    ],
-    [
       "Some statements about heavy water are given below: (i) Heavy water is used as a moderator in nuclear reactors. (iii) Heavy water is more effective solvent than ordinary water. Which of the above statements are correct?",
       [
         "(i) and (ii)",
@@ -10343,36 +9551,12 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The correct order of increasing reactivity of C X bond towards nucleophile in the following compounds is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q112_1.webp]]",
-      [
-        "I < II < IV < III",
-        "II < III < I < IV",
-        "IV < III < I < II",
-        "III < II < I < IV"
-      ],
-      1,
-      "AIPMT 2010 Prelims · Haloalkanes",
-      ""
-    ],
-    [
       "The order of decreasing reactivity towards an electrophilic reagent, for the following would be (i) benzene (iii) chlorobenzene (iv) phenol",
       [
         "(ii) > (iv) > (i) > (iii)",
         "(iv) > (iii) > (ii) > (i)",
         "(iv) > (ii) > (i) > (iii)",
         "(i) > (ii) > (iii) > (iv)"
-      ],
-      3,
-      "AIPMT 2007 · Haloalkanes",
-      ""
-    ],
-    [
-      "Consider the following compounds The correct decreasing order of their reactivity towards hydrolysis is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q107_1.webp]]",
-      [
-        "(i) > (ii) > (iii) > (iv)",
-        "(iv) > (ii) > (i) > (iii)",
-        "(ii) > (iv) > (i) > (iii)",
-        "(ii) > (iv) > (iii) > (i)"
       ],
       3,
       "AIPMT 2007 · Haloalkanes",
@@ -10403,18 +9587,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Z in the above reaction sequence is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q113_1.webp]]",
-      [
-        "CH3CH2CH2NHCOCH3",
-        "CH3CH2CH2NH2",
-        "CH3CH2CH2CONHCH3",
-        "CH3CH2CH2CONHCOCH3"
-      ],
-      1,
-      "AIPMT 2002 · Haloalkanes",
-      ""
-    ],
-    [
       "An organic compound A(C4H9Cl) on reaction with Na/diethyl ether gives a hydrocarbon which on monochlorination gives only one chloro derivative then, A is",
       [
         "t-butyl chloride",
@@ -10427,30 +9599,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "obtained by chlorination of n-butane will be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q107_1.webp]]",
-      [
-        "meso form",
-        "racemic mixture",
-        "d-form",
-        "-form"
-      ],
-      2,
-      "AIPMT 2001 · Haloalkanes",
-      ""
-    ],
-    [
-      "Increasing order of electrophilic substitution for following compounds\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2000_q108_1.webp]]",
-      [
-        "IV < I < II < III",
-        "III < II < I < IV",
-        "I < IV < III < II",
-        "II < III < I < IV"
-      ],
-      1,
-      "AIPMT 2000 · Haloalkanes",
-      ""
-    ],
-    [
       "Which one of the following is used to make 'non-stick' cookware?",
       [
         "Poly-ethylene terephthalate",
@@ -10460,18 +9608,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 1997 · Haloalkanes",
-      ""
-    ],
-    [
-      "The reaction, is",
-      [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_4.webp]]"
-      ],
-      4,
-      "AIPMT 1996 · Haloalkanes",
       ""
     ],
     [
@@ -10561,18 +9697,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Identify D in the following sequence of reactions:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q136_1.webp]]",
-      [
-        "n-propyl alcohol",
-        "isopropyl alcohol",
-        "propanal",
-        "propionic acid"
-      ],
-      1,
-      "NEET 2024 (Re-Examination) · Alcohols & Phenols",
-      ""
-    ],
-    [
       "Consider the given reaction: dil ''X\" The functional groups present in compound \" \" are:",
       [
         "ketone and double bond",
@@ -10633,30 +9757,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the reaction, the electrophile involved is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q105_1.webp]]",
-      [
-        "dichloromethyl cation ( HCl )",
-        "formyl cation ( HO)",
-        "dichloromethyl anion ( HCl )",
-        "dichlorocarbene (:CCl2)"
-      ],
-      4,
-      "NEET 2018 · Alcohols & Phenols",
-      ""
-    ],
-    [
-      "The reaction can be classified as\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-1_q095_1.webp]]",
-      [
-        "dehydration reaction",
-        "Williamson alcohol synthesis reaction",
-        "Williamson ether synthesis reaction",
-        "alcohol formation reaction."
-      ],
-      3,
-      "NEET 2016 Phase 1 · Alcohols & Phenols",
-      ""
-    ],
-    [
       "Which of the following is an analgesic?",
       [
         "streptomycin",
@@ -10666,18 +9766,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "NEET 2016 Phase 1 · Alcohols & Phenols",
-      ""
-    ],
-    [
-      "The reaction, is called\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q099_1.webp]]",
-      [
-        "Etard reaction",
-        "Gattermann-Koch reaction",
-        "Williamson synthesis",
-        "Williamson continuous etherification process"
-      ],
-      3,
-      "AIPMT 2015 Cancelled Paper · Alcohols & Phenols",
       ""
     ],
     [
@@ -10717,18 +9805,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In the following sequence of reactions the end product\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q108_1.webp]]",
-      [
-        "acetone",
-        "methane",
-        "is",
-        "ethyl alcohol"
-      ],
-      4,
-      "AIPMT 2012 Prelims · Alcohols & Phenols",
-      ""
-    ],
-    [
       "Among the following four compounds (i) Phenol (iii) Meta-nitrophenol (iv) Para-nitrophenol The acidity order is",
       [
         "(iv) > (iii) > (i) > (ii)",
@@ -10737,18 +9813,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
         "(ii) > (i) > (iii) > (iv)"
       ],
       1,
-      "AIPMT 2010 Mains · Alcohols & Phenols",
-      ""
-    ],
-    [
-      "Following compounds are given Which of the above compound(s), on being warmed with iodine solution and NaOH, will give iodoform?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-mains_q071_1.webp]]",
-      [
-        "(i), (iii) and (iv)",
-        "Only (ii)",
-        "(i), (ii) and (iii)",
-        "(i) and (ii)"
-      ],
-      3,
       "AIPMT 2010 Mains · Alcohols & Phenols",
       ""
     ],
@@ -10887,42 +9951,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
   ],
   "chem-ch26": [
     [
-      "Identify the correct reagents that would bring about the following transformation.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q127_1.webp]]",
-      [
-        "(i) (ii)",
-        "(i) (ii) (iii) PCC",
-        "(i) (ii) (iii) alk.",
-        "(i) (ii) PCC"
-      ],
-      2,
-      "NEET 2024 · Aldehydes & Ketones",
-      ""
-    ],
-    [
-      "Identify 'X' in above reactions\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q092_1.webp]]",
-      [
-        "B H",
-        "LiAlH",
-        "NaBH",
-        "H /Pd"
-      ],
-      1,
-      "NEET 2023 Manipur · Aldehydes & Ketones",
-      ""
-    ],
-    [
-      "The following conversion is known as:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q094_1.webp]]",
-      [
-        "Stephen reaction",
-        "Gattermann-Koch reaction",
-        "Etard reaction",
-        "Rosenmund reaction"
-      ],
-      4,
-      "NEET 2023 Manipur · Aldehydes & Ketones",
-      ""
-    ],
-    [
       "Given below are two statements:\n\nStatement I: The boiling points of aldehydes and ketones are higher than hydrocarbons of due to dipole - dipole interactions.\nStatement II: The boiling points of aldehydes and ketones are lower than the alcohols of similar molecular masses due to the absence of H-bonding.\n\nIn the light of the above statements, choose the most appropriate answer from the given below",
       [
         "Both Statement I and Statement II are correct",
@@ -10959,42 +9987,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Consider the above reaction and identify the missing reagent/chemical.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q109_1.webp]]",
-      [
-        "DIBAL-H",
-        "B2H6",
-        "Red Phosphorus",
-        "CaO"
-      ],
-      4,
-      "NEET 2021 · Aldehydes & Ketones",
-      ""
-    ],
-    [
-      "Identify compound\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q109_1.webp]]",
-      [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q109_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q109_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q109_4.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q109_5.webp]]"
-      ],
-      2,
-      "NEET 2020 Phase 2 · Aldehydes & Ketones",
-      ""
-    ],
-    [
-      "Consider the reactions, Identify A, X, Y and Z.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q099_1.webp]]",
-      [
-        "A-Methoxymethane, X-Ethanol, Y-Ethanoic acid, Z-Semicarbazide.",
-        "A-Ethanal, X-Ethanol, Y-But-2-enal, Z-Semicarbazone.",
-        "A-Ethanol, X-Acetaldehyde, Y-Butanone, Z-Hydrazone.",
-        "A-Methoxymethane, X-Ethanoic acid, Y-Acetate ion, Z-Hydrazine."
-      ],
-      2,
-      "NEET 2017 · Aldehydes & Ketones",
-      ""
-    ],
-    [
       "The oxidation of benzene by V2O5 in the presence of air produces",
       [
         "maleic anhydride",
@@ -11004,18 +9996,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2015 · Aldehydes & Ketones",
-      ""
-    ],
-    [
-      "Treatment of cyclopentanone with methyl lithium gives which of the following species?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q087_1.webp]]",
-      [
-        "Cyclopentanonyl radical",
-        "Cyclopentanonyl biradical",
-        "Cyclopentanonyl anion",
-        "Cyclopentanonyl cation"
-      ],
-      3,
-      "AIPMT 2015 Cancelled Paper · Aldehydes & Ketones",
       ""
     ],
     [
@@ -11067,18 +10047,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Consider the following reaction: the product Z is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q104_1.webp]]",
-      [
-        "benzaldehyde",
-        "benzoic acid",
-        "benzene",
-        "toluene"
-      ],
-      2,
-      "AIPMT 2009 · Aldehydes & Ketones",
-      ""
-    ],
-    [
       "A strong base can abstract an -hydrogen from",
       [
         "ketone",
@@ -11103,18 +10071,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "In a set of reactions propionic acid yielded a compound D. The structure of D would be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2006_q107_1.webp]]",
-      [
-        "CH3CH2NH2",
-        "CH3CH2CH2NH2",
-        "CH3CH2CONH2",
-        "CH3CH2NHCH3"
-      ],
-      1,
-      "AIPMT 2006 · Aldehydes & Ketones",
-      ""
-    ],
-    [
       "In this reaction: CH3CHO + HCN CH3CH(OH)CN CH3CH(OH)COOH an asymmetric centre is generated. The acid obtained would be",
       [
         "-isomer",
@@ -11124,18 +10080,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2003 · Aldehydes & Ketones",
-      ""
-    ],
-    [
-      "In the following reaction product is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q117_1.webp]]",
-      [
-        "RCH2OH",
-        "RCOOH",
-        "RCHO",
-        "RCH3"
-      ],
-      3,
-      "AIPMT 2002 · Aldehydes & Ketones",
       ""
     ],
     [
@@ -11232,30 +10176,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 1992 · Aldehydes & Ketones",
-      ""
-    ],
-    [
-      "The given compound describes a condensation polymer which can be obtained in two ways: either treating 3 molecules of acetone ( ) with conc. or passing propyne ( ) through a red hot tube. The polymer is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q090_1.webp]]",
-      [
-        "phorone",
-        "mesityl oxide",
-        "deacetonyl alcohol",
-        "mesitylene."
-      ],
-      4,
-      "AIPMT 1989 · Aldehydes & Ketones",
-      ""
-    ],
-    [
-      "The above shown polymer is obtained when a carbonyl compound is allowed to stand. It is a white solid. The polymer is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q091_1.webp]]",
-      [
-        "trioxane",
-        "formose",
-        "paraformaldehyde",
-        "metaldehyde."
-      ],
-      1,
-      "AIPMT 1989 · Aldehydes & Ketones",
       ""
     ],
     [
@@ -11405,18 +10325,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The reagent 'R' in the given sequence of chemical reaction is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q115_1.webp]]",
-      [
-        "CuCN/KCN",
-        "H2O",
-        "CH3CH2OH",
-        "HI"
-      ],
-      3,
-      "NEET 2021 · Amines",
-      ""
-    ],
-    [
       "The product obtained as a result of a reaction of nitrogen with CaC2 is",
       [
         "CaCN2",
@@ -11426,30 +10334,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2016 Phase 1 · Amines",
-      ""
-    ],
-    [
-      "The following reaction is known by the name\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q095_1.webp]]",
-      [
-        "Perkin's reaction",
-        "Acetylation reaction",
-        "Schotten-Baumann reaction",
-        "Friedel-Craft's reaction"
-      ],
-      3,
-      "AIPMT 2015 · Amines",
-      ""
-    ],
-    [
-      "Identify Z in the sequence of reactions:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q099_1.webp]]",
-      [
-        "CH3 (CH2)3 O CH2CH3",
-        "(CH3)2CH O CH2CH3",
-        "CH3(CH2)4 O CH3",
-        "CH3CH2 CH(CH3) O CH2CH3"
-      ],
-      1,
-      "AIPMT 2014 · Amines",
       ""
     ],
     [
@@ -11498,42 +10382,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2009 · Amines",
-      ""
-    ],
-    [
-      "Base strength of is in the order of\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q103_1.webp]]",
-      [
-        "(i) > (iii) > (ii)",
-        "(i) > (ii) > (iii)",
-        "(ii) > (i) > (iii)",
-        "(iii) > (ii) > (i)"
-      ],
-      2,
-      "AIPMT 2008 · Amines",
-      ""
-    ],
-    [
-      "Aniline in a set of reactions yielded a product D. The structure of the product D would be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q108_1.webp]]",
-      [
-        "C6H5NHOH",
-        "C6H5NHCH2CH3",
-        "C6H5CH2NH2",
-        "C6H5CH2OH"
-      ],
-      4,
-      "AIPMT 2005 · Amines",
-      ""
-    ],
-    [
-      "Intermediates formed during reaction of are\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q111_1.webp]]",
-      [
-        "RCONHBr and RNCO",
-        "RNHCOBr and RNCO",
-        "RNH Br and RCONHBr",
-        "RCONBr2"
-      ],
-      1,
-      "AIPMT 2001 · Amines",
       ""
     ],
     [
@@ -11803,18 +10651,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The correct corresponding order of names of four aldoses with configuration given below respectively, is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q101_1.webp]]",
-      [
-        "L-erythrose, L-threose, L-erythrose, D-threose",
-        "D-threose, D-erythrose, L-threose, L-erythrose",
-        "L-erythrose, L-threose, D-erythrose, D-threose",
-        "D-erythrose, D-threose. L-erythrose, L-threose"
-      ],
-      4,
-      "NEET 2016 Phase 2 · Biomolecules",
-      ""
-    ],
-    [
       "Biodegradable polymer which can be produced from glycine and aminocaproic acid is",
       [
         "buna - N",
@@ -11983,18 +10819,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which statement is incorrect about peptide bond?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q115_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q115_2.webp]]",
-      [
-        "C N bond length in proteins is longer than usual bond length of C N bond.",
-        "Spectroscopic analysis shows planar structure of group.",
-        "C N bond length in proteins is smaller than usual bond length of C N bond.",
-        "None of the above."
-      ],
-      1,
-      "AIPMT 2001 · Biomolecules",
-      ""
-    ],
-    [
       "d p bond present in",
       [
         "CO 2",
@@ -12117,18 +10941,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Consider the following reaction, and choose the correct option.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q091_1.webp]]",
-      [
-        "Compound is obtained by the hydrogenation of benzoyl chloride with Pd on",
-        "On treating compound with saturated solution, brisk effervescence is observed",
-        "Compound can be prepared by treating benzene with anhydrous and",
-        "On treating with bromine water, compound gives a white precipitate"
-      ],
-      1,
-      "RE-NEET 2026 · Practical Chemistry",
-      ""
-    ],
-    [
       "For the following reaction sequence, choose the correct option\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q135_1.webp]]",
       [
         "Both and are carbonyl compounds",
@@ -12189,18 +11001,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The most suitable reagent for the following conversion, is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q094_1.webp]]",
-      [
-        "Zn / HCl",
-        "Hg2+ / H+, H O",
-        "Na / liquid NH3",
-        "H2, Pd/C, quinoline"
-      ],
-      4,
-      "NEET 2019 · Practical Chemistry",
-      ""
-    ],
-    [
       "Which of the alkali metal chloride (MCl) forms its dihydrate salt ( ) easily?",
       [
         "KCl",
@@ -12222,18 +11022,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "NEET 2016 Phase 1 · Practical Chemistry",
-      ""
-    ],
-    [
-      "The correct order of strengths of the carboxylic acids is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q096_1.webp]]",
-      [
-        "I > II > III",
-        "II > III > I",
-        "III > II > I",
-        "II > I > III"
-      ],
-      2,
-      "NEET 2016 Phase 2 · Practical Chemistry",
       ""
     ],
     [
@@ -12282,18 +11070,6 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2013 · Practical Chemistry",
-      ""
-    ],
-    [
-      "In the following reaction: Product 'P' will not give\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q101_1.webp]]",
-      [
-        "Tollen's reagent test",
-        "Brady's reagent test",
-        "Victor Meyer test",
-        "Iodoform test"
-      ],
-      3,
-      "NEET 2013 (Karnataka) · Practical Chemistry",
       ""
     ],
     [
