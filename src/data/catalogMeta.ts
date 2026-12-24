@@ -783,3 +783,7 @@ export const CATALOG_CHAPTERS: ChapterCatalogEntry[] = [
     "questionCount": 151
   }
 ];
+
+export const CATALOG_CHAPTER_BY_ID: Record<string, ChapterCatalogEntry> = Object.fromEntries(
+  CATALOG_CHAPTERS.map((entry) => [entry.id, entry])
+);
