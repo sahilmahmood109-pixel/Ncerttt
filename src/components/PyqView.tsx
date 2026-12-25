@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo, useState } from 'react';
 import {
   Bookmark,
   Clock,
@@ -266,8 +266,9 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
       );
     }, [progress, resumeCursors, yearFilter, imageOnly]);
 
+    const deferredQuery = useDeferredValue(query);
     const chapterItems = useMemo(() => {
-      const qLower = query.trim().toLowerCase();
+      const qLower = deferredQuery.trim().toLowerCase();
       const filtered = allChapterPyqStats.filter((item) => {
         if (item.pyqCount === 0) return false;
         const subj: SubjectId = item.chapter.subject ?? 'zoology';
@@ -297,7 +298,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
         );
       }
       return filtered;
-    }, [allChapterPyqStats, subjectFilter, classFilter, query, sortMode]);
+    }, [allChapterPyqStats, subjectFilter, classFilter, deferredQuery, sortMode]);
 
     const handleLaunchPyqSprint = (
       mode: 'study' | 'test',

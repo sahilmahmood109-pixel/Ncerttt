@@ -322,7 +322,7 @@ export function queueDailyActivityDelta(
     }
     existing.timer = window.setTimeout(() => {
       void flushDailyBufferKey(key);
-    }, 700);
+    }, 300);
   } else {
     const buf: DailyDeltaBuffer = {
       user,
@@ -337,7 +337,7 @@ export function queueDailyActivityDelta(
     };
     buf.timer = window.setTimeout(() => {
       void flushDailyBufferKey(key);
-    }, 700);
+    }, 300);
     pendingDailyDeltas.set(key, buf);
   }
 }
@@ -364,7 +364,7 @@ export function queueUserCheckpoint(
   };
   buf.timer = window.setTimeout(() => {
     void flushCheckpointBufferKey(uid);
-  }, 1000);
+  }, 350);
   pendingCheckpoints.set(uid, buf);
 }
 
@@ -2033,32 +2033,56 @@ export function subscribeToUserProgress(
 
   let readyMask = 0;
   const FULL_MASK = 0b11111111111; // 11 listeners
+  let hasEmittedInitial = false;
+  let emitTimer: number | null = null;
+  let disposed = false;
+
+  const flushProgressSnapshot = () => {
+    if (disposed) return;
+    if (emitTimer !== null) {
+      window.clearTimeout(emitTimer);
+      emitTimer = null;
+    }
+    hasEmittedInitial = true;
+    onProgress({
+      attempts: { ...state.attempts },
+      bookmarks: [...state.bookmarks],
+      mistakes: { ...state.mistakes },
+      notes: { ...state.notes },
+      whiteboards: { ...(state.whiteboards ?? {}) },
+      sessions: [...state.sessions].sort((a, b) =>
+        a.timestamp.localeCompare(b.timestamp)
+      ),
+      dailyActivity: { ...state.dailyActivity },
+      flashcardStatuses: { ...(state.flashcardStatuses ?? {}) },
+      aiMistakeNotes: [...(state.aiMistakeNotes ?? [])].sort((a, b) =>
+        b.generatedAtIso.localeCompare(a.generatedAtIso)
+      ),
+      aiAnalyzedMistakes: { ...(state.aiAnalyzedMistakes ?? {}) },
+      blitzHighScore: state.blitzHighScore ?? 0,
+      blitzBestStreak: state.blitzBestStreak ?? 0,
+      blitzGamesPlayed: state.blitzGamesPlayed ?? 0,
+      lastVisitedChapterId: state.lastVisitedChapterId,
+      lastVisitedQuestionId: state.lastVisitedQuestionId,
+      dailyGoal: state.dailyGoal,
+    });
+  };
 
   const emitIfReady = (bit: number) => {
     readyMask |= bit;
     if (readyMask === FULL_MASK) {
-      onProgress({
-        attempts: { ...state.attempts },
-        bookmarks: [...state.bookmarks],
-        mistakes: { ...state.mistakes },
-        notes: { ...state.notes },
-        whiteboards: { ...(state.whiteboards ?? {}) },
-        sessions: [...state.sessions].sort((a, b) =>
-          a.timestamp.localeCompare(b.timestamp)
-        ),
-        dailyActivity: { ...state.dailyActivity },
-        flashcardStatuses: { ...(state.flashcardStatuses ?? {}) },
-        aiMistakeNotes: [...(state.aiMistakeNotes ?? [])].sort((a, b) =>
-          b.generatedAtIso.localeCompare(a.generatedAtIso)
-        ),
-        aiAnalyzedMistakes: { ...(state.aiAnalyzedMistakes ?? {}) },
-        blitzHighScore: state.blitzHighScore ?? 0,
-        blitzBestStreak: state.blitzBestStreak ?? 0,
-        blitzGamesPlayed: state.blitzGamesPlayed ?? 0,
-        lastVisitedChapterId: state.lastVisitedChapterId,
-        lastVisitedQuestionId: state.lastVisitedQuestionId,
-        dailyGoal: state.dailyGoal,
-      });
+      if (!hasEmittedInitial) {
+        flushProgressSnapshot();
+        return;
+      }
+      if (emitTimer === null) {
+        emitTimer = window.setTimeout(flushProgressSnapshot, 32);
+      }
+      return;
+    }
+    // Progressive hydration: once profile doc arrives, coalesce remaining initial subcollections within 120ms
+    if ((readyMask & 1) !== 0 && emitTimer === null) {
+      emitTimer = window.setTimeout(flushProgressSnapshot, 120);
     }
   };
 
@@ -2362,6 +2386,11 @@ export function subscribeToUserProgress(
   );
 
   return () => {
+    disposed = true;
+    if (emitTimer !== null) {
+      window.clearTimeout(emitTimer);
+      emitTimer = null;
+    }
     for (const unsub of unsubscribers) {
       unsub();
     }

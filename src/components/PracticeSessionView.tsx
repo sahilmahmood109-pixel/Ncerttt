@@ -2474,7 +2474,7 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                       </div>
                     )}
 
-                    {currentQuestion.explanation && (
+                    {currentQuestion.explanation ? (
                       <div className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 pt-0.5 whitespace-pre-line">
                         <span className="font-semibold text-[#1E1B5E] dark:text-indigo-200">
                           {currentQuestion.section === 'module' ? 'Solution: ' : 'NCERT Explanation: '}
@@ -2489,6 +2489,16 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                               : currentQuestion.explanation
                           }
                         />
+                      </div>
+                    ) : (
+                      <div className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 pt-0.5">
+                        <span className="font-semibold text-[#1E1B5E] dark:text-indigo-200">
+                          Verified Answer Key:{' '}
+                        </span>
+                        <span>
+                          Option ({String.fromCharCode(65 + currentQuestion.correctIndex)}) is correct.
+                          Tap &ldquo;Ask Sahil AI&rdquo; below for a full step-by-step NCERT explanation.
+                        </span>
                       </div>
                     )}
 
