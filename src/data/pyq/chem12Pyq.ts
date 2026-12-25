@@ -924,7 +924,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2010 Mains · Iupac Nomenclature",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3ho8dn0/8ca44b96-9618-464c-99b8-be16db475095/919a44c0-114a-11ea-a7bc-b7b08ce8d541/file-7kejek3ho8dn1-420w.jpg]]\n\nIf a molecule contains both carbon-carbon\ndouble and triple bonds, those two are treated at par in\nseeking the lowest number combination. However,\nif the sum of numbers turns out to be the same\nstarting from either of the carbon chain, then lowest\nnumber is given to the C = C double bond."
+    "If a molecule contains both carbon-carbon\ndouble and triple bonds, those two are treated at par in\nseeking the lowest number combination. However,\nif the sum of numbers turns out to be the same\nstarting from either of the carbon chain, then lowest\nnumber is given to the C = C double bond."
   ],
   [
     "Which of the following conformers for ethylene glycol (HOCH₂CH₂OH) is most stable?",
@@ -972,7 +972,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2009 · Iupac Nomenclature",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/7kejek3hof7ck/4cd00b67-01fa-4fb9-b601-78230fc03e4e/4f685b40-114b-11ea-a7bc-b7b08ce8d541/file-7kejek3hof7cl-320w.jpg]]\n\nSince the sum of numbers starting from either side\nof the carbon chain turns out to be the same, so\nlowest number is given to the C = C end."
+    "Since the sum of numbers starting from either side\nof the carbon chain turns out to be the same, so\nlowest number is given to the C = C end."
   ],
   [
     "The base strength of the carbanions shown below is in the order of:\n\n$$\\underset{\\text{(i)}}{\\text{H}_3\\text{C}-\\overset{-}{\\text{C}}\\text{H}_2}\\ ,\\quad \\underset{\\text{(ii)}}{\\text{H}_2\\text{C}=\\overset{-}{\\text{C}}\\text{H}}\\quad \\text{and} \\quad \\underset{\\text{(iii)}}{\\text{H}-\\text{C}\\equiv\\text{C}^-}$$",

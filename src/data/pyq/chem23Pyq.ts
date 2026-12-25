@@ -276,7 +276,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2022 Phase 2 · Werner's Theory And Valence Bond Theory",
-    "[[IMG:https://app-content.cdn.examgoal.net/image/1ldl4fyx7/60e53fff-d7fd-4b94-9a09-3918bc83297f/4426d5b0-a1e2-11ed-86df-09b64f1bed76/file-1ldl4fyx8.png]]\n\nIn case of metal carbonyls, the bonding has both $\\sigma$ and $\\pi$ nature, where ligand to metal bond is '$\\sigma$' (coordinate) bond and metal to ligand bond is '$\\pi$' (synergic) bond."
+    "In case of metal carbonyls, the bonding has both $\\sigma$ and $\\pi$ nature, where ligand to metal bond is '$\\sigma$' (coordinate) bond and metal to ligand bond is '$\\pi$' (synergic) bond."
   ],
   [
     "The IUPAC name of the complex -\n[Ag(H[[SUB:2]]O)[[SUB:2]]][Ag(CN)[[SUB:2]]] is:",

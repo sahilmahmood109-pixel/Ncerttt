@@ -612,7 +612,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2016 Phase 2 · Hybridization And Vsepr Theory",
-    "[[IMG:https://neetcare-image.cdn.examgoal.net/1qpqahkka6r976p/31b1aa52-cbee-4608-a55b-19f5ca5ba8c7/4852c110-95df-11ea-aedc-f1c8d8e0194b/file-1qpqahkka6r976q-320w.png]]"
+    ""
   ],
   [
     "Consider the molecules CH[[SUB:4]], NH[[SUB:3]] and H[[SUB:2]]O.\n\nWhich of the given statements is false?",
