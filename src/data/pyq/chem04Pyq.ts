@@ -51,16 +51,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\mathrm{ClF}_{3}$ has two lone pairs of electrons on Cl atom with bent T -shape structure (geometry)\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_0bef04a6d395.webp]]"
   ],
   [
-    "The correct formal charges on oxygen atoms numbered 2, 1 and 3 respectively are :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q127_1.webp]]",
+    "The correct formal charges on oxygen atoms numbered 2, 1 and 3 in ozone (O₃) respectively are:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2026_q127_1.svg]]",
     [
-      "Option A",
-      "Option B",
-      "Option C",
-      "Option D"
+      "−1, 0, +1",
+      "0, +1, −1",
+      "0, 0, 0",
+      "+1, 0, −1"
     ],
     2,
     "NEET 2026 · Lewis Theory",
-    ""
+    "O(2) has a double bond and 2 lone pairs (FC = 6 − 4 − 2 = 0); central O(1) has 3 bonds and 1 lone pair (FC = 6 − 2 − 3 = +1); O(3) has 1 bond and 3 lone pairs (FC = 6 − 6 − 1 = −1)."
   ],
   [
     "Given below are two statements :\n\nStatement I: A hypothetical diatomic molecule with bond order zero is quite stable.\n\nStatement II: As bond order increases, the bond length increases.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
@@ -171,16 +171,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The given question involves understanding the boiling points of Group 16 hydrides and the effect of molecular mass and hydrogen bonding on these boiling points.\nStatement I claims that the boiling points of Group 16 hydrides follow this order:\n\n$\\mathrm{H}_{2}\\mathrm{O}>\\mathrm{H}_{2}\\mathrm{Te}>\\mathrm{H}_{2}\\mathrm{Se}>\\mathrm{H}_{2}\\mathrm{S}.$\nThis statement is indeed true. Water ($\\mathrm{H}_{2}\\mathrm{O}$) has a much higher boiling point compared to the other hydrides in Group 16. This anomaly primarily arises due to the extensive hydrogen bonding present in water, which greatly increases its boiling point. In the absence of such strong hydrogen bonding, heavier molecules like $\\mathrm{H}_{2}\\mathrm{Te}$, $\\mathrm{H}_{2}\\mathrm{Se}$, and $\\mathrm{H}_{2}\\mathrm{S}$ would typically have higher boiling points due to increased van der Waals forces (attributable to larger molecular mass and size). But in this case, $\\mathrm{H}_{2}\\mathrm{O}$ surpasses them because hydrogen bonds are much stronger than van der Waals forces.\nStatement II states that based on molecular mass alone, $\\mathrm{H}_{2}\\mathrm{O}$ should have a lower boiling point than the other Group 16 hydrides but has a higher boiling point due to extensive hydrogen bonding. This statement is also true. Water, having a lower molecular mass, would typically have a lower boiling point if we consider only molecular mass. However, the strong hydrogen bonds between water molecules contribute to a much higher boiling point. Hydrogen bonding significantly impacts physical properties like boiling point because it requires more energy to break these bonds during the phase change from liquid to gas.\nIn summary, based on the analysis of the two statements:\nOption A: Both Statement I and Statement II are true is the correct answer. Each statement is correct, and both relate accurately to the anomalous behavior of water among the hydrides of Group 16 elements."
   ],
   [
-    "Intramolecular hydrogen bonding is present in\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q104_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q104_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q104_3.webp]]",
+    "Intramolecular hydrogen bonding is present in:",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_862a0123d385.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_7560467db408.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4318c06ba602.webp]]",
-      "HF"
+      "o-Nitrophenol $o\\text{-}\\mathrm{NO_2C_6H_4OH}$",
+      "p-Nitrophenol $p\\text{-}\\mathrm{NO_2C_6H_4OH}$",
+      "m-Nitrophenol $m\\text{-}\\mathrm{NO_2C_6H_4OH}$",
+      "HF $\\mathrm{HF}$"
     ],
     1,
     "NEET 2024 · Hydrogen Bonding",
-    "In o-nitrophenol intramolecular H-bonding is present.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_8d6bf169cff1.webp]]"
+    "In o-nitrophenol, the –OH and –NO₂ groups lie adjacent on the benzene ring, allowing intramolecular chelate hydrogen bonding (unlike meta/para isomers or HF)."
   ],
   [
     "Match List I with List II.\n\n[[TABLE]]\n[[TH]] || List I (Compound) || || List II (Shape/geometry)\nA. || NH${}_{3}$ || I. || Trigonal Pyramidal\nB. || BrF${}_{5}$ || II. || Square Planar\nC. || XeF${}_{4}$ || III. || Octahedral\nD. || SF${}_{6}$ || IV. || Square Pyramidal\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
@@ -387,16 +387,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "SbCl[[SUB:5]] :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_90fb766bed9e.webp]]\n\nNet vector summation of bond moments will be zero so SbCl[[SUB:5]] is a non-polar molecule.\n\n$\\cdot$ NO[[SUB:2]] :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_3400d8fc09ff.webp]]\n\n$\\cdot$ POCl[[SUB:3]] :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_3944fd68bace.webp]]\n\n$\\cdot$ CH[[SUB:2]]O :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_111de2cf967d.webp]]"
   ],
   [
-    "The potential energy (y) curve for $\\mathrm{H}_{2}$ formation as a function of internuclear distance (x) of the H atoms is shown below.\n\nThe bond energy of $\\mathrm{H}_{2}$ is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q089_1.webp]]",
+    "The potential energy (y) curve for H₂ formation as a function of internuclear distance (x) of the H atoms is shown below. The bond energy of H₂ is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2020-phase-2_q089_1.svg]]",
     [
-      "$(c-a)$",
-      "$(b-a)$",
-      "$\\frac{(c-a)}{2}$",
-      "$\\frac{(b-a)}{2}$"
+      "(c − a) $(c - a)$",
+      "(b − a) $(b - a)$",
+      "(c − a) / 2 $\\frac{(c - a)}{2}$",
+      "(b − a) / 2 $\\frac{(b - a)}{2}$"
     ],
     2,
     "NEET 2020 Phase 2 · Valence Bond Theory",
-    "At large internuclear distance the two H atoms do not interact; their potential energy is a.\nAs they approach, the energy falls to a minimum b at the equilibrium bond length, where the H–H bond is formed.\nEnergy change on forming the bond $=b-a$; the bond energy is the depth of this well, so it is given by $(b-a)$ (numerically $a-b$).\nc is only the zero of the axis, and halving would give the energy per atom, not per bond."
+    "Bond energy is the energy difference between the separated atoms (level a) and the potential energy minimum at the equilibrium bond length (level b), i.e., (b − a) as plotted on the given axis."
   ],
   [
     "Among the compounds shown below which one revealed a linear structure?",
@@ -423,7 +423,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\mathrm{NH}_{3}$: 3 bond pairs + 1 lone pair (sp³) – trigonal pyramidal, correct.\n$\\mathrm{PCl}_{5}$: 5 bond pairs, no lone pair on P (sp³d) – trigonal bipyramidal, not trigonal planar, so this pair is wrong.\n$\\mathrm{SF}_{6}$: 6 bond pairs (sp³d²) – octahedral, correct.\n$\\mathrm{BeCl}_{2}$: 2 bond pairs (sp), $\\mathrm{Cl}-\\mathrm{Be}-\\mathrm{Cl}$ – linear, correct."
   ],
   [
-    "How many (i) $\\mathrm{sp}^{2}$ hybridised carbon atoms and (ii) $\\pi$ bonds are present in the following compound?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q113_1.webp]]",
+    "How many (i) sp² hybridised carbon atoms and (ii) π bonds are present in the following compound?\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2020-phase-2_q113_1.svg]]",
     [
       "8, 5",
       "7, 5",
@@ -432,7 +432,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2020 Phase 2 · Hybridization And Vsepr Theory",
-    "The compound is $\\mathrm{C}_{6}\\mathrm{H}_{5}-\\mathrm{C}\\equiv \\mathrm{C}-\\mathrm{COOCH}_{3}$.\nBenzene ring: 6 sp² carbons and 3 π bonds.\n$\\mathrm{C}\\equiv \\mathrm{C}$: 2 sp carbons and 2 π bonds.\nEster group: the C=O carbon is sp² (1 π bond); the $\\mathrm{CH}_{3}$ carbon is sp³.\nsp² carbons $=6+1=7$; π bonds $=3+2+1=6$."
+    "sp² carbons = 6 (phenyl ring) + 1 (ester C=O) = 7. π bonds = 3 (phenyl ring) + 2 (C≡C triple bond) + 1 (C=O) = 6."
   ],
   [
     "Which of the following set of molecules will have zero dipole moment?",
@@ -495,16 +495,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "H–C $\\equiv$ C – CH = CH – CH[[SUB:3]]\n\nHere, 10 $\\sigma$ bonds and 3 $\\pi$ bonds are present."
   ],
   [
-    "The correct structure of tribromooctaoxide is :",
+    "The correct structure of tribromooctaoxide (Br₃O₈) is:",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q081_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q081_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q081_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q081_4.webp]]"
+      "Linear Br–Br–Br with one terminal O⁻",
+      "Linear Br–Br–Br with three O⁻ groups",
+      "Linear Br–Br–Br with one O⁻ on right Br",
+      "Neutral Br₃O₈ with 3 O on each terminal Br and 2 O on central Br\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019_q081_opt4.svg]]"
     ],
     4,
     "NEET 2019 · Lewis Theory",
-    "Br[[SUB:3]]O[[SUB:8]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_cac7960cd981.webp]]"
+    "Br₃O₈ is a neutral oxide containing a Br–Br–Br chain with 3 double-bonded oxygens on each terminal Br (oxidation state +6) and 2 on the central Br (oxidation state +4)."
   ],
   [
     "Which of the following diatomic molecular species has only $\\pi$ bonds according to Molecular Orbital Theory?",
@@ -939,16 +939,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "O[[SUB:2]][[SUP:2-]] $\\rightarrow$ 1\n\nB[[SUB:2]] $\\rightarrow$ 1\n\nO[[SUB:2]][[SUP:+]] $\\rightarrow$ 2.5\n\nNO[[SUP:+]] $\\rightarrow$ 3\n\nNO $\\rightarrow$ 2.5\n\nCO $\\rightarrow$ 3\n\nN[[SUB:2]] $\\rightarrow$ 3\n\nO[[SUB:2]] $\\rightarrow$ 2"
   ],
   [
-    "Which of the following structures is the most preferred and hence of lowest energy for SO[[SUB:3]]?",
+    "Which of the following structures is the most preferred and hence of lowest energy for SO₃?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q057_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q057_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q057_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q057_4.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-mains_q057_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-mains_q057_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-mains_q057_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-mains_q057_opt4.svg]]"
     ],
     4,
     "AIPMT 2011 Mains · Hybridization And Vsepr Theory",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8d5b689cbb8d.webp]]\n\nhas maximum number of covalent bonds."
+    "The structure with three S=O double bonds (option D) gives zero formal charge on sulfur and on every oxygen atom, making it the lowest-energy Lewis structure."
   ],
   [
     "The pairs of species of oxygen and their\nmagnetic behaviours are noted below. Which of\nthe following presents the correct description?",
@@ -1875,16 +1875,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Hybrid orbitals point along the line joining the two nuclei, so they can overlap only head-on (axially), which forms a $\\sigma$ bond.\nEach orbital brings one electron, so it is an ordinary covalent bond, not a coordinate bond (where one atom supplies both electrons).\nA $\\pi$ bond needs sideways overlap of unhybridised $p$ orbitals, and a double bond needs one $\\sigma$ and one $\\pi$ bond."
   ],
   [
-    "Which one of the following formulae does not correctly represent the bonding capacities of the two atoms involved?",
+    "Which one of the following formulae does NOT correctly represent the bonding capacities of the atoms involved?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1990_q093_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1990_q093_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1990_q093_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1990_q093_4.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q003_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q003_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q003_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q003_opt4.svg]]"
     ],
     4,
     "AIPMT 1990 · Lewis Theory",
-    "Normal covalencies: H 1, F 1, O 2, C 4; N and P can form four bonds in an onium ion or by using a coordinate bond.\nOption 1, $[\\mathrm{PH}_{4}]^{+}$: $\\mathrm{P}^{+}$ forms four P–H bonds, which is correct.\nOption 2, $\\mathrm{OF}_{2}$: O forms two bonds and each F one bond, which is correct.\nOption 3, $\\mathrm{HNO}_{3}$: N forms one double bond, one single bond and one coordinate bond (N→O), four bonds in all, which is correct.\nOption 4: the left carbon (H–C=) has only three bonds and the right carbon (=C(=O)–OH) has five, so the covalency of carbon (4) is not respected."
+    "In option D, the right-hand carbon atom forms five covalent bonds (2 with left C, 2 with =O, 1 with –OH), violating carbon's tetravalency."
   ],
   [
     "Which of the following molecule does not have a linear arrangement of atoms?",

@@ -147,16 +147,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "To calculate the impulse imparted to the ball, we need to look at the change in momentum during the collision with the ground. The impulse $I$ can be determined by the following relationship:\n\n$I=\\Delta p$\n\nWhere:\n\n• $\\Delta p$ is the change in momentum.\n\n• Momentum $p$ is defined as the product of the mass $m$ of an object and its velocity $v$.\n\nSince the ball rebounds to the same height, its speed just before it hits the ground and just after it leaves the ground will be the same (ignoring air resistance), although the direction of the velocity will change.\n\nLet's calculate the speed of the ball just before the impact. The ball drops from a height $h$ with initial velocity $u=0$ m/s. Using the kinematic equation for constant acceleration under gravity $g$, we have:\n\n${v}^2={u}^2+2gh$\n\nPlugging in the values for $u=0$, $g=10$ m/s[[SUP:2]], and $h=10$ m, we get:\n\n${v}^2={0}^2+2\\cdot 10\\cdot 10$\n\n${v}^2=200$\n\n$v=\\sqrt{200}$\n\n$v=10\\sqrt{2}$ m/s\n\nSince the ball bounces back to the same height, its speed on the way up just after the collision will be $10\\sqrt{2}$ m/s but in the opposite direction.\n\nThe change in velocity $\\Delta v$ is:\n\n$\\Delta v={v}_{\\text{final}}-{v}_{\\text{initial}}$\n\n$\\Delta v=10\\sqrt{2}-(-10\\sqrt{2})$\n\n$\\Delta v=20\\sqrt{2}$ m/s\n\nGiven that the mass $m$ is 0.15 kg, we can now calculate $\\Delta p$:\n\n$\\Delta p=m\\Delta v$\n\n$\\Delta p=0.15\\cdot 20\\sqrt{2}$\n\n$\\Delta p=3\\sqrt{2}$\n\n$\\Delta p\\approx 3\\cdot 1.414$\n\n$\\Delta p\\approx 4.242$ kg m/s\n\nThe magnitude of the impulse imparted to the ball is therefore approximately 4.242 kg m/s, which most closely matches:\n\nOption C: 4.2 kg m/s."
   ],
   [
-    "Three identical spheres, each of mass $M$, are placed at the corners of a right angle triangle with mutually perpendicular sides equal to 2 m (see figure). Taking the point of intersection of the two mutually perpendicular sides as the origin, find the position vector of centre of mass.\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q135_1.webp]]",
+    "Three identical spheres, each of mass M, are placed at the corners of a right triangle with mutually perpendicular sides of 2 m (at (0,0), (2,0) and (0,2)). The position vector of the centre of mass is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2020-phase-2_q135_1.svg]]",
     [
-      "$\\frac{4}{3}(\\hat{i}+\\hat{j})$",
-      "$2(\\hat{i}+\\hat{j})$",
-      "$(\\hat{i}+\\hat{j})$",
-      "$\\frac{2}{3}(\\hat{i}+\\hat{j})$"
+      "(4/3)(î + ĵ) $\\frac{4}{3}(\\hat{i}+\\hat{j})$",
+      "2(î + ĵ) $2(\\hat{i}+\\hat{j})$",
+      "î + ĵ $\\hat{i}+\\hat{j}$",
+      "(2/3)(î + ĵ) $\\frac{2}{3}(\\hat{i}+\\hat{j})$"
     ],
     4,
     "NEET 2020 Phase 2 · Center of Mass of Discrete Particles",
-    "The three masses are at $(0,0)$, $(2,0)$ and $(0,2)$ (in m).\n\n${x}_{cm}=\\frac{M(0)+M(2)+M(0)}{3M}=\\frac{2}{3}\\ \\mathrm{m}$\n\n${y}_{cm}=\\frac{M(0)+M(0)+M(2)}{3M}=\\frac{2}{3}\\ \\mathrm{m}$\n\n${\\vec{r}}_{cm}=\\frac{2}{3}(\\hat{i}+\\hat{j})\\ \\mathrm{m}$"
+    "x_cm = (0 + 2M + 0)/(3M) = 2/3, y_cm = (0 + 0 + 2M)/(3M) = 2/3 ⇒ r⃗_cm = (2/3)(î + ĵ)."
   ],
   [
     "Two particles of mass 5 kg and 10 kg respectively are attached to the two ends of a rigid rod of length 1 m with negligible mass.\nThe centre of mass of the system from the 5 kg particle is nearly at a distance of :",
@@ -303,16 +303,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_14ded8c7d769.webp]]\n\nLet the distance moved by spherical body of mass M is x[[SUB:1]] and by spherical body of mass 5m is x[[SUB:2]].\n\nAs their C.M. will remain stationary\n\n$\\therefore$ (M) (x[[SUB:1]]) = (5M) (x[[SUB:2]]) $\\Rightarrow$ x[[SUB:1]] = 5x[[SUB:2]]\n\nx[[SUB:1]] + x[[SUB:2]] = 9R\n\nSo, x[[SUB:1]] = 7.5 R"
   ],
   [
-    "The force F acting on a particle of mass m is indicated by the force-time graph shown below. The change in momentum of the particle over the time interval from zero to 8 s is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q126_1.webp]]",
+    "The force F acting on a particle is shown by the F–t graph below. The change in momentum of the particle from t = 0 to t = 8 s is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2014_q126_1.svg]]",
     [
-      "24 N s",
-      "20 N s",
-      "12 N s",
-      "6 N s"
+      "24 N·s $24\\,\\text{N}\\cdot\\text{s}$",
+      "20 N·s $20\\,\\text{N}\\cdot\\text{s}$",
+      "12 N·s $12\\,\\text{N}\\cdot\\text{s}$",
+      "6 N·s $6\\,\\text{N}\\cdot\\text{s}$"
     ],
     3,
     "AIPMT 2014 · Impulse Momentum Theorem",
-    "[[IMG:/assets/pyq-diagrams/physics/diag_28b3a66cf2d3.webp]]\n\nChange in momentum = Area under F-t graph\nin that interval\n\n= Area of $\\Delta$ABC – Area of rectangle CDEF\n+ Area of rectangle FGHI\n\n= $\\frac{1}{2}$ $\\times$ 2 $\\times$ 6 - 3 $\\times$ 2 + 4 $\\times$ 3 = 12 N s"
+    "Δp = area = (½×2×6) + (−2×3) + (4×3) = 6 − 6 + 12 = 12 N·s."
   ],
   [
     "A body of mass (4m) is lying in x-y plane at rest. It suddenly explodes into three pieces. Two pieces, each of mass (m) move perpendicular to each other with equal speeds (v). The total kinetic energy generated due to explosion is :",

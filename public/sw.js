@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'kyn-pwa-v7';
+const CACHE_VERSION = 'kyn-pwa-v8';
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
 const CACHE_FIRST_PATTERNS = [

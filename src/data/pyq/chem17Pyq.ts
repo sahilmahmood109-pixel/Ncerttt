@@ -351,16 +351,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Here, n = 2\n\n$\\Delta$G[[SUP:o]] = -nFE[[SUP:o]]\n\n= – 2 × 96500 × 0.24\n\n= – 46320 J mol[[SUP:–1]]\n\n= – 46.32 kJ mol[[SUP:–1]]"
   ],
   [
-    "Consider the change in oxidation state of\nbromine corresponding to different emf values\nas shown in the given diagram :\n\nThen the species undergoing disproportionation\nis :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q087_1.webp]]",
+    "Consider the change in oxidation state of bromine corresponding to different emf values as shown in the given diagram. Then the species undergoing disproportionation is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2018_q087_1.svg]]",
     [
-      "BrO[[SUB:4]][[SUP:–]]",
-      "BrO[[SUB:3]][[SUP:–]]",
-      "Br[[SUB:2]]",
-      "HBrO"
+      "BrO₄⁻ $\\mathrm{BrO_4^-}$",
+      "BrO₃⁻ $\\mathrm{BrO_3^-}$",
+      "Br₂ $\\mathrm{Br_2}$",
+      "HBrO $\\mathrm{HBrO}$"
     ],
     4,
     "NEET 2018 · Electrochemical Series Cell And Their Emf",
-    "Calculate E[[SUP:o]][[SUB:cell]] corresponding to each\ncompound undergoing disproportionation\nreaction. The reaction for which E[[SUP:o]][[SUB:cell]] comes\nout + ve is spontaneous.\n\nHBrO $\\rightarrow$ Br[[SUB:2]], E[[SUP:o]][[SUB:HBrO/Br2]] = 1.595 V\n\nHBrO $\\rightarrow$ BrO[[SUB:3]][[SUP:–]], E[[SUP:o]][[SUB:BrO3]][[SUP:-]]/HBrO = 1.5 V\n\nE[[SUP:o]][[SUB:cell]] for the disproportionation of HBrO,\n\nE[[SUP:o]][[SUB:cell]] = E[[SUP:o]][[SUB:HBrO/Br2]] - E[[SUP:o]][[SUB:BrO3]][[SUP:-]]/HBrO\n\n= 1.595 - 1.5\n\n= 0.095 V = + ve\n\nSo, E[[SUP:o]][[SUB:cell]] > 0\n\nSo, $\\Delta$G[[SUP:o]] < 0 (Spontaneous)"
+    "A species disproportionates when E°_right > E°_left. For HBrO: E°_right = 1.595 V > E°_left = 1.5 V, so E°_cell = +0.095 V > 0 (spontaneous)."
   ],
   [
     "In the electrochemical cell :\n\n$Zn|ZnSO_{4}(0.01\\ M)|$$|CuSO_{4}(1.0M)|Cu,$\n\nthe emf of this Daniell cell is E[[SUB:1]]. When the concentration of ZnSO[[SUB:4]] is changed to 1.0 M and that of CuSO4 changed to 0.01 M, the emf changes to E[[SUB:2]]. From the followings, which one is the relationship between E[[SUB:1]] and E[[SUB:2]]? (Given, RT/F = 0.059)",

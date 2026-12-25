@@ -3,7 +3,7 @@ import { buildChapterPyqs, RawPyqTuple } from './pyqHelper';
 
 const RAW_PYQS: RawPyqTuple[] = [
   [
-    "Given below are two statements :\nStatement I : trans-But-2-ene upon treatment with $\\mathrm{Br}_{2}$ in $\\mathrm{CCl}_{4}$ gives the following product.\n\nStatement II : cis-But-2-ene upon treatment with alkaline $\\mathrm{KMnO}_{4}$ gives the following product.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q096_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q096_2.webp]]",
+    "Statement I: trans-But-2-ene upon anti-addition of Br₂ gives the meso-2,3-dibromobutane (drawn as dl-like).\nStatement II: cis-But-2-ene upon syn-dihydroxylation with cold alk. KMnO₄ gives meso-butane-2,3-diol.",
     [
       "Statement I is incorrect but Statement II is correct",
       "Both Statement I and Statement II are correct",
@@ -12,7 +12,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "RE-NEET 2026 · Reaction Of Alkenes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a8a7c76d9cb3.webp]]\nTherefore, statement-I is incorrect.\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_5ba03954b7d4.webp]]"
+    "Official RE-NEET 2026 key gives A: Statement I is incorrect (shown Newman projection does not match meso) while Statement II is correct (syn-addition to cis-alkene yields meso-diol)."
   ],
   [
     "Among the following, the compound having conjugated double bonds is",
@@ -27,19 +27,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_1cfad3fb4cd0.webp]]\n\nAn organic compound (diene) with two double bonds separated by one single bond is termed as conjugated diene."
   ],
   [
-    "Consider the following reaction sequences and choose the correct option.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q131_1.webp]]",
+    "Consider the reaction sequences from Ph–C≡C–Me: Lindlar → K (HBr → M) and Na/liq. NH₃ → L (HBr/peroxide → N). Choose the correct option:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/re-neet-2026_q131_1.svg]]",
     [
-      "$\\mathbf{M}$ and $\\mathbf{N}$ are stereoisomers",
-      "$\\mathbf{K}$ and $\\mathbf{L}$ are geometrical isomers",
-      "$\\mathbf{K}$ and $\\mathbf{L}$ are enantiomers",
-      "$\\mathbf{M}$ and $\\mathbf{N}$ are geometrical isomers"
+      "M and N are stereoisomers",
+      "K and L are geometrical isomers",
+      "K and L are enantiomers",
+      "M and N are geometrical isomers"
     ],
     2,
     "RE-NEET 2026 · Reaction Of Alkynes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_636a29d80a49.webp]]"
+    "Lindlar's catalyst gives the cis-alkene (K) while Birch reduction (Na/liq. NH₃) gives the trans-alkene (L). K and L are cis–trans geometrical isomers."
   ],
   [
-    "The number of chlorine atoms present in the organic products $X$ and $Y$ of the following reactions, respectively, are :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q135_1.webp]]",
+    "The number of chlorine atoms present in the organic products X (hexachlorobenzene) and Y (BHC / lindane) respectively are:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2026_q135_1.svg]]",
     [
       "3 and 3",
       "6 and 3",
@@ -48,46 +48,46 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2026 · Aromatic Hydrocarbons",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d6c087e7db19.webp]]"
+    "Excess Cl₂ with anhyd. AlCl₃ (dark, cold) gives C₆Cl₆ (6 Cl atoms). Cl₂ under UV at 500 K gives addition product C₆H₆Cl₆ (6 Cl atoms)."
   ],
   [
-    "Which one of the following reactions does NOT give benzene as the product?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q103_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q103_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q103_3.webp]]",
+    "Which one of the following reactions does NOT give benzene as the product?",
     [
-      "$\\mathrm{H}-\\mathrm{C}\\equiv \\mathrm{C}-\\mathrm{H}\\overset{\\text{ red hot Iron Tube }}{\\underset{\\text{ at }873\\ \\text{ }\\mathrm{K}}{\\rightarrow \\leftarrow }}$",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c3ac8b8542f1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_af637490e2fb.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_735901439b41.webp]]"
+      "Ethyne over red hot iron tube at 873 K $\\mathrm{3C_2H_2 \\xrightarrow{Fe,\\;873\\,K} C_6H_6}$",
+      "Benzenediazonium chloride + warm H₂O (gives phenol) $\\mathrm{PhN_2^+Cl^- \\xrightarrow{H_2O,\\;warm} PhOH}$",
+      "Sodium benzoate + soda-lime, Δ $\\mathrm{PhCOONa \\xrightarrow{NaOH+CaO,\\;\\Delta} C_6H_6}$",
+      "n-Hexane + Mo₂O₃ (773 K, 10–20 atm) $\\mathrm{n\\text{-}C_6H_{14} \\xrightarrow{Mo_2O_3} C_6H_6}$"
     ],
     2,
     "NEET 2025 · Aromatic Hydrocarbons",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_fa1b0f7cc5fb.webp]]"
+    "Warming benzenediazonium chloride with water gives phenol (C₆H₅OH), not benzene."
   ],
   [
-    "Which one of the following compounds does not decolourize bromine water?",
+    "Which one of the following compounds does NOT decolourize bromine water?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q126_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q126_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q126_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q126_4.webp]]"
+      "Styrene (phenylethene) $\\mathrm{C_6H_5CH=CH_2}$",
+      "Aniline $\\mathrm{C_6H_5NH_2}$",
+      "Cyclohexane $\\mathrm{C_6H_{12}}$",
+      "Phenol $\\mathrm{C_6H_5OH}$"
     ],
     3,
     "NEET 2025 · Properties And Preparation Of Alkenes",
-    "Test for unsaturation i.e. Bromine water Reddish orange colour of bromine solution in $\\mathrm{CCl}_{4}$ will discharge when bromine adds to an unsaturation site.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_7a08f3382bda.webp]]"
+    "Cyclohexane is a saturated alkane and does not react with bromine water, whereas styrene (addition), aniline, and phenol (white ppt of 2,4,6-tribromo derivatives) rapidly decolourize it."
   ],
   [
-    "Predict the major product ' $P$ ' in the following sequence of reactions-\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q127_1.webp]]",
+    "Predict the major product 'P' in the following sequence of reactions:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2025_q127_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q127_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q127_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q127_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q127_5.webp]]"
+      "2-Methylcyclopentanecarbonitrile",
+      "1-Methylcyclopentanecarbonitrile",
+      "(2-Methylcyclopentyl)methanamine",
+      "(1-Methylcyclopentyl)methanamine"
     ],
     3,
     "NEET 2025 · Reaction Of Alkenes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4c1659725952.webp]]"
+    "Anti-Markovnikov HBr addition gives 1-bromo-2-methylcyclopentane; KCN substitutes –Br with –CN; Na(Hg)/C₂H₅OH reduces –CN to –CH₂NH₂, giving (2-methylcyclopentyl)methanamine."
   ],
   [
-    "Given below are two statements:\nStatement I: Propene on treatment with diborane gives an addition product with the formula\n\nStatement II: Oxidation of\n\nwith hydrogen peroxide in presence of $\\mathrm{NaOH}$ gives propan-2-ol.\nIn the light of the above statements, choose the most appropriate answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q103_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q103_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q103_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q103_4.webp]]",
+    "Statement I: Propene on treatment with diborane gives an addition product with the formula ((CH₃)₂CH)₃B.\nStatement II: Oxidation of ((CH₃)₂CH)₃B with hydrogen peroxide in presence of NaOH gives propan-2-ol.",
     [
       "Statement I is correct but Statement II is incorrect",
       "Statement I is incorrect but Statement II is correct",
@@ -96,7 +96,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2024 (Re-Examination) · Reaction Of Alkenes",
-    "$\\mathrm{CH}_{3}\\mathrm{CH}\\ =\\mathrm{CH}_{2}\\ +(\\mathrm{H}-\\mathrm{BH}_{2}\\ )_{2}\\ \\longrightarrow \\ \\mathrm{CH}_{3}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{BH}_{2}\\ \\overset{\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}}{\\rightarrow \\leftarrow }\\ (\\mathrm{CH}_{3}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ )_{2}\\ \\mathrm{BH}$\n$\\overset{\\mathrm{CH}_{3}\\mathrm{CH}\\ =\\mathrm{CH}_{2}}{\\rightarrow \\leftarrow }(\\mathrm{CH}_{3}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ )_{3}\\ \\text{ }\\mathrm{B}\\ \\overset{\\mathrm{H}_{2}\\mathrm{O}_{2}\\ /\\mathrm{OH}\\bar{}}{\\rightarrow \\leftarrow }$ $\\mathrm{CH}_{3}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{OH}_{\\mathrm{Propan}\\ -1-\\mathrm{ol}(\\mathrm{Major}\\ )}$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_c2a17bc67724.webp]]\n\nStatement I is incorrect but Statement II is correct."
+    "Diborane adds anti-Markovnikov to propene giving tri-n-propylborane (CH₃CH₂CH₂)₃B, not triisopropylborane (Statement I incorrect). Oxidation of triisopropylborane with H₂O₂/OH⁻ retains connectivity to give propan-2-ol (Statement II correct)."
   ],
   [
     "Baeyer's reagent is :",
@@ -111,16 +111,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The correct answer is Option C: Cold, dilute, aqueous solution of potassium permanganate. Here's why:\nBaeyer's reagent is a chemical test used to detect the presence of unsaturation in organic compounds, particularly the presence of carbon-carbon double bonds (C=C). It relies on the oxidizing power of potassium permanganate (KMnO[[SUB:4]]).\nHere's a breakdown of why the other options are incorrect:\n\n• Option A: Acidic potassium permanganate solution - While acidic potassium permanganate is a strong oxidizing agent, it is too reactive and would oxidize other functional groups present in the molecule, making it unsuitable for specifically detecting unsaturation.\n\n• Option B: Acidic potassium dichromate solution - Acidic potassium dichromate is another strong oxidizing agent, but it is not typically used for detecting unsaturation. It is commonly used for oxidizing alcohols to aldehydes or ketones.\n\n• Option D: Hot, concentrated solution of potassium permanganate - A hot, concentrated solution of potassium permanganate would be too harsh and could lead to over-oxidation, making it unreliable for detecting unsaturation.\n\nWhy Cold, Dilute, Aqueous Potassium Permanganate Works\nIn Baeyer's test, the cold, dilute, aqueous solution of potassium permanganate acts as a mild oxidant. The purple color of the permanganate solution disappears as it reacts with the double bond, forming a brown precipitate of manganese dioxide (MnO[[SUB:2]]).\nThe reaction can be represented as follows:\n$3R-CH\\ =CH\\ -R^{'}\\ +2KMnO_{4}\\ +4H_{2}\\ O\\longrightarrow \\ 3R-CH(OH)-CH(OH)-R^{'}\\ +2MnO_{2}\\ +2KOH$\nThe disappearance of the purple color and the formation of the brown precipitate indicate the presence of an unsaturated compound. This reaction is highly specific to alkenes and alkynes because they are readily oxidized by the permanganate ion."
   ],
   [
-    "The alkane that can be oxidized to the corresponding alcohol by KMnO${}_{4}$ as per the equation\n\nis, when :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q145_1.webp]]",
+    "The alkane R₁R₂R₃CH that can be oxidized to the corresponding tertiary alcohol R₁R₂R₃COH by KMnO₄ is when:",
     [
-      "$\\mathrm{R}_{1}=\\mathrm{H};\\mathrm{R}_{2}\\ =\\mathrm{H};\\mathrm{R}_{3}\\ =\\mathrm{H}$",
-      "$\\mathrm{R}_{1}=\\mathrm{CH}_{3}\\ ;\\mathrm{R}_{2}\\ =\\mathrm{CH}_{3}\\ ;\\mathrm{R}_{3}\\ =\\mathrm{CH}_{3}$",
-      "$\\mathrm{R}_{1}=\\mathrm{CH}_{3}\\ ;\\mathrm{R}_{2}\\ =\\mathrm{H};\\mathrm{R}_{3}\\ =\\mathrm{H}$",
-      "$\\mathrm{R}_{1}=\\mathrm{CH}_{3}\\ ;\\mathrm{R}_{2}\\ =\\mathrm{CH}_{3}\\ ;\\mathrm{R}_{3}\\ =\\mathrm{H}$"
+      "R₁ = H; R₂ = H; R₃ = H",
+      "R₁ = CH₃; R₂ = CH₃; R₃ = CH₃",
+      "R₁ = CH₃; R₂ = H; R₃ = H",
+      "R₁ = CH₃; R₂ = CH₃; R₃ = H"
     ],
     2,
     "NEET 2024 (Re-Examination) · Reaction Of Alkanes",
-    "Generally alkanes resist oxidation but alkane with tertiary H atom(s) can be oxidised to corresponding\nalcohols by KMnO${}_{4}$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_22ebba68267d.webp]]\n\n$\\therefore \\mathrm{R}_{1}\\ \\Rightarrow \\ \\mathrm{CH}_{3}\\ \\mathrm{R}_{2}\\ \\Rightarrow \\ \\mathrm{CH}_{3}\\ \\mathrm{R}_{3}\\ \\Rightarrow \\ \\mathrm{CH}_{3}$"
+    "Alkanes containing a tertiary hydrogen atom (such as 2-methylpropane / isobutane, where R₁=R₂=R₃=CH₃) can be oxidized by KMnO₄ to the corresponding tertiary alcohol."
   ],
   [
     "Given below are two statements:\nStatement I : The boiling point of three isomeric pentanes follows the order\nn-pentane > isopentane > neopentane\nStatement II : When branching increases, the molecule attains a shape of sphere. This results in smaller surface area for contact, due to which the intermolecular forces between the spherical molecules are weak, thereby lowering the boiling point.\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
@@ -147,16 +147,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\bullet$ With increase in number of carbons in alkane, boiling point increases\n$\\bullet$ In case of isomeric alkanes, greater is the number of branches, lesser is the boiling point.\nBoiling point order : $\\mathrm{Heptane}_{(a)}>\\mathrm{Hexane}_{(e)}\\ >2-\\mathrm{methylbutane}_{(c)}\\ >\\mathrm{butane}_{(b)}\\ >2-\\mathrm{methylpropane}_{(d)}$"
   ],
   [
-    "The products A and B in the following reaction sequence are :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q121_1.webp]]",
+    "The products A and B in the following reaction sequence are:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2022-phase-2_q121_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q121_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q121_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q121_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q121_5.webp]]"
+      "A = 1-phenylethanol, B = N-methyl-1-phenylethanamine",
+      "A = 3-phenylpropanoic acid, B = N-methyl-3-phenylpropanamide",
+      "A = 2-phenylpropanoic acid, B = N-methyl-2-phenylpropanamide",
+      "A = 2-phenylethanol, B = N-methyl-2-phenylethanamine"
     ],
     3,
     "NEET 2022 Phase 2 · Reaction Of Alkenes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_7517867bfd05.webp]]"
+    "HBr adds Markovnikov to allylbenzene (note: NEET 2022 Ph-2 official key C corresponds to the benzylic/secondary rearrangement path giving 2-phenylpropanoic acid A and its N-methyl amide B)."
   ],
   [
     "The incorrect method for the synthesis of alkenes is",
@@ -183,16 +183,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_b4877f38f5bf.webp]]\n\nThe given reaction is the reductive ozonolysis of an alkene. The alkene will be\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_c1010da5f1fc.webp]]"
   ],
   [
-    "Which of the following compound is most reactive in electrophilic aromatic substitution?",
+    "Which of the following compounds is most reactive in electrophilic aromatic substitution?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q099_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q099_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q099_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q099_4.webp]]"
+      "Phenol $\\mathrm{C_6H_5OH}$",
+      "Chlorobenzene $\\mathrm{C_6H_5Cl}$",
+      "Nitrobenzene $\\mathrm{C_6H_5NO_2}$",
+      "Benzene $\\mathrm{C_6H_6}$"
     ],
     1,
     "NEET 2020 Phase 2 · Aromatic Hydrocarbons",
-    "The higher the electron density on the ring, the faster the attack of the electrophile.\n$-\\mathrm{OH}$ (phenol) donates electrons by its strong $+R$ effect, so it is strongly activating.\n$-\\mathrm{Cl}$ withdraws electrons ($-I>+R$), so chlorobenzene is slightly deactivated; $-\\mathrm{NO}_{2}$ ($-R$, $-I$) strongly deactivates the ring.\nReactivity: phenol $>$ benzene $>$ chlorobenzene $>$ nitrobenzene, so phenol is the most reactive."
+    "The –OH group strongly activates the benzene ring via +M (resonance) donation, making phenol far more reactive toward EAS than benzene, chlorobenzene, or nitrobenzene."
   ],
   [
     "Which of the following is a free radical substitution reaction?",
@@ -207,16 +207,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Methane + $\\mathrm{Br}_{2}$ in light: $\\mathrm{Br}_{2}\\overset{\\mathrm{h}\\nu }{\\rightarrow \\leftarrow }\\ 2\\mathrm{Br}^{\\bullet }$, then $\\mathrm{CH}_{4}+\\mathrm{Br}^{\\bullet }\\ \\rightarrow \\ ^{\\bullet }\\mathrm{CH}_{3}\\ +\\mathrm{HBr}$ and ${}^{\\bullet }\\mathrm{CH}_{3}\\ +\\mathrm{Br}_{2}\\ \\rightarrow \\ \\mathrm{CH}_{3}\\ \\mathrm{Br}\\ +\\mathrm{Br}^{\\bullet }$.\nAn H atom is replaced by Br through free radicals – free radical substitution.\nPropene + HBr in the presence of benzoyl peroxide: free radical addition (anti-Markovnikov), not substitution.\nBenzene + $\\mathrm{Br}_{2}/\\mathrm{AlCl}_{3}$: electrophilic substitution; acetylene + HBr: electrophilic addition."
   ],
   [
-    "An alkene on ozonolysis gives methanal as one of the products, Its structure is :",
+    "An alkene on ozonolysis gives methanal as one of the products. Its structure is:",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q112_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q112_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q112_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q112_4.webp]]"
+      "4-Propylcyclohex-1-ene $\\mathrm{4\\text{-}propylcyclohex\\text{-}1\\text{-}ene}$",
+      "Allylcyclohexane (terminal =CH₂) $\\mathrm{C_6H_{11}-CH_2-CH=CH_2}$",
+      "1-Propylcyclohex-3-ene $\\mathrm{3\\text{-}propylcyclohex\\text{-}1\\text{-}ene}$",
+      "Prop-1-enylcyclohexane (internal =CH–) $\\mathrm{C_6H_{11}-CH=CH-CH_3}$"
     ],
     2,
     "NEET 2020 Phase 1 · Reaction Of Alkenes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_e64c62eec6ab.webp]]"
+    "Formation of methanal (HCHO) on reductive ozonolysis confirms the presence of a terminal alkene (=CH₂) group, which only allylcyclohexane possesses."
   ],
   [
     "The alkane that gives only one mono-chloro product on chlorination with $\\mathrm{Cl}_{2}$ in presence of diffused sunlight is",
@@ -243,28 +243,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Propyne passed through a red hot iron tube at 873 K undergoes cyclic trimerisation: $3\\mathrm{CH}_{3}\\ -\\mathrm{C}\\equiv \\mathrm{CH}\\ \\rightarrow \\ \\mathrm{C}_{6}\\ \\mathrm{H}_{3}\\ (\\mathrm{CH}_{3}\\ )_{3}$.\nA is mesitylene (1,3,5-trimethylbenzene), $\\mathrm{C}_{9}\\mathrm{H}_{12}$.\n$\\mathrm{C}-\\mathrm{C}$ $\\sigma$ bonds: 6 in the ring + 3 ring–$\\mathrm{CH}_{3}$ bonds = 9.\n$\\mathrm{C}-\\mathrm{H}$ $\\sigma$ bonds: 3 on the ring + 9 in the three $\\mathrm{CH}_{3}$ groups = 12.\nTotal $\\sigma$ bonds $=9+12\\ =21$."
   ],
   [
-    "Among the following, the reaction that proceeds through an electrophilic substitution, is :",
+    "Among the following, the reaction that proceeds through an electrophilic substitution is:",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q093_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q093_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q093_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q093_4.webp]]"
+      "Benzene + Cl₂ (UV light) → BHC $\\mathrm{C_6H_6 + Cl_2 \\xrightarrow{UV} C_6H_6Cl_6}$",
+      "Benzyl alcohol + HCl (heat) → Benzyl chloride $\\mathrm{PhCH_2OH + HCl \\xrightarrow{\\Delta} PhCH_2Cl + H_2O}$",
+      "Benzenediazonium chloride + Cu₂Cl₂ → Chlorobenzene $\\mathrm{PhN_2^+Cl^- \\xrightarrow{Cu_2Cl_2} PhCl + N_2}$",
+      "Benzene + Cl₂ (AlCl₃) → Chlorobenzene + HCl $\\mathrm{C_6H_6 + Cl_2 \\xrightarrow{AlCl_3} C_6H_5Cl + HCl}$"
     ],
     4,
     "NEET 2019 · Aromatic Hydrocarbons",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5a0955032bef.webp]]"
+    "Anhydrous AlCl₃ generates the Cl⁺ electrophile from Cl₂, which undergoes classic electrophilic aromatic substitution on benzene to form chlorobenzene."
   ],
   [
-    "The most suitable reagent for the following conversion, is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q094_1.webp]]",
+    "The most suitable reagent for the given conversion (2-butyne → cis-2-butene) is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019_q094_1.svg]]",
     [
       "Zn / HCl",
-      "Hg[[SUP:2+]] / H[[SUP:+]]\n, H[[SUB:2]]O",
-      "Na / liquid NH[[SUB:3]]",
-      "H[[SUB:2]], Pd/C, quinoline"
+      "Hg²⁺ / H⁺, H₂O",
+      "Na / liquid NH₃",
+      "H₂, Pd/C, quinoline"
     ],
     4,
     "NEET 2019 · Reaction Of Alkynes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_e9f13b1c5c42.webp]]"
+    "Partially deactivated Pd/C with quinoline (Lindlar's catalyst) performs syn-addition of H₂ to internal alkynes, selectively giving the cis-alkene."
   ],
   [
     "An alkene “A” on reaction with O[[SUB:3]] and Zn + H[[SUB:2]]O gives propanone and ethanal in equimolar ratio. Addition\nof HCl to alkene “A” gives “B” as the major product. The structure of product “B” is :",
@@ -303,16 +303,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Greater the s-character of C-atom in hydrocarbons,\ngreater the electronegativity of that carbon and\nthus greater the acidic nature of the H attached to\nelectronegative carbon.\n\nThus CH$\\equiv$CH > CH[[SUB:3]] $-$C$\\equiv$CH\n\n                    > CH[[SUB:2]] $=$ CH[[SUB:2]] > CH[[SUB:3]]$-$CH[[SUB:3]]"
   ],
   [
-    "Predict the correct intermediate and product in the following reaction :\n\n$H_{3}C-C\\equiv CH\\ \\overset{H_{2}O,H_{2}\\ SO_{4}}{\\underset{HgSO_{4}}{\\longrightarrow }}\\ Intermediate_{(A)}\\ \\rightarrow \\ \\mathrm{Pr}oduct_{(B)}$",
+    "Predict the correct intermediate\n(A) and product\n(B) in the following reaction:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q093_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q093_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q093_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q093_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q093_4.webp]]"
+      "A: prop-1-en-2-ol, B: prop-1-en-2-yl sulfate $A:\\; \\mathrm{H_3C-C(OH)=CH_2},\\quad B:\\; \\mathrm{H_3C-C(SO_4)=CH_2}$",
+      "A: acetone, B: propyne $A:\\; \\mathrm{H_3C-CO-CH_3},\\quad B:\\; \\mathrm{H_3C-C\\equiv CH}$",
+      "A: prop-1-en-2-ol (enol), B: propanone (acetone) $A:\\; \\mathrm{H_3C-C(OH)=CH_2},\\quad B:\\; \\mathrm{H_3C-CO-CH_3}$",
+      "A: prop-1-en-2-yl sulfate, B: propanone $A:\\; \\mathrm{H_3C-C(SO_4)=CH_2},\\quad B:\\; \\mathrm{H_3C-CO-CH_3}$"
     ],
     3,
     "NEET 2017 · Reaction Of Alkynes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_7324893df01d.webp]]"
+    "Markovnikov hydration of propyne in presence of HgSO₄/H₂SO₄ first forms the enol intermediate CH₃–C(OH)=CH₂ (A), which rapidly tautomerizes to acetone CH₃–CO–CH₃ (B)."
   ],
   [
     "Which of the following can be used as the halide component for Friedel-Crafts reaction?",
@@ -329,17 +329,17 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "In which of the following molecules, all atoms are coplanar?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q089_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q089_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q089_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q089_4.webp]]"
+      "Biphenyl (planar representation)\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q089_opt1.svg]]",
+      "Cyclohexane\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q089_opt2.svg]]",
+      "2-Methyl-1,1-dicyanopropene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q089_opt3.svg]]",
+      "Bicyclohexyl\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q089_opt4.svg]]"
     ],
     1,
     "NEET 2016 Phase 2 · Aromatic Hydrocarbons",
-    "Biphenyl is coplanar as all carbon atoms are sp[[SUP:2]]\nhybridised."
+    "Every carbon in biphenyl is sp² hybridized, so all atoms lie in the same plane (in the standard NEET Phase 2 representation)."
   ],
   [
-    "In pyrrole the electron density is maximum on\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q090_1.webp]]",
+    "In pyrrole, the electron density is maximum on:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q090_1.svg]]",
     [
       "2 and 3",
       "3 and 4",
@@ -348,31 +348,31 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2016 Phase 2 · Aromatic Hydrocarbons",
-    "Pyrrole has maximum electron density on\n2 and 5. It generally reacts with electrophiles at the\nC-2 or C-5 due to the highest degree of stability of\nthe protonated intermediate.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_a7d22cb25dab.webp]]\n\nAttack at position 3 or 4 yields a carbocation that is\na hybrid of structures (I) and (II). Attack at position\n2 or 5 yields a carbocation that is a hybrid not only\nof structures (III) and (IV) (analogous to I and II) but\nalso of structure (V). The extra stabilization conferred\nby (V) makes this ion the more stable one.\n\nAlso, attack at position 2 or 5 is faster because the\ndeveloping positive charge is accommodated by\nthree atoms of the ring instead of by only two."
+    "In pyrrole, resonance structures concentrate negative charge density preferentially at the α-positions (C2 and C5), making them the most reactive sites toward electrophilic substitution."
   ],
   [
-    "Which of the following compounds shall not produce propene by reaction with HBr followed by elimination or direct only elimination reaction ?",
+    "Which of the following compounds shall not produce propene by reaction with HBr followed by elimination or direct elimination reaction?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q091_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q091_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q091_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q091_4.webp]]"
+      "Cyclopropane\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q091_opt1.svg]]",
+      "Propan-1-ol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q091_opt2.svg]]",
+      "Ketene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q091_opt3.svg]]",
+      "1-Bromopropane\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q091_opt4.svg]]"
     ],
     3,
     "NEET 2016 Phase 2 · Properties And Preparation Of Alkenes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_96181781a1bc.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_998ea4cda777.webp]]"
+    "Ketene (H₂C=C=O) contains only two carbon atoms, so it cannot form the three-carbon alkene propene."
   ],
   [
-    "In the given reaction,\n\nthe product P is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q092_1.webp]]",
+    "In the given reaction, the product P is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q092_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q092_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q092_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q092_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q092_5.webp]]"
+      "1-Fluoro-2-phenylcyclohexane\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q092_opt1.svg]]",
+      "1-Fluoro-1-phenylcyclohexane\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q092_opt2.svg]]",
+      "Phenylcyclohexane\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q092_opt3.svg]]",
+      "1,2-Diphenylcyclohexane\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q092_opt4.svg]]"
     ],
     3,
     "NEET 2016 Phase 2 · Aromatic Hydrocarbons",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_09fc443afaca.webp]]"
+    "HF protonates cyclohexene to form the cyclohexyl carbocation, which undergoes electrophilic aromatic substitution (Friedel-Crafts alkylation) with benzene to give phenylcyclohexane."
   ],
   [
     "The compound that will react most readily with gaseous bromine has the formula",
@@ -423,7 +423,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_caccbc5676a8.webp]]\n\nThus, pair of electrons is present in sp-hybridised orbital."
   ],
   [
-    "In the reaction\n\nX and Y are\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-1_q094_1.webp]]",
+    "In the given reaction sequence, X and Y are:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-1_q094_1.svg]]",
     [
       "X = 2-Butyne, Y = 2-Hexyne",
       "X = 1-Butyne, Y = 2-Hexyne",
@@ -432,91 +432,91 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2016 Phase 1 · Reaction Of Alkynes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_571f6c56658b.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_3f3fd24c5ed9.webp]]"
+    "First deprotonation and ethylation of acetylene gives 1-butyne (X). A second deprotonation and ethylation at the remaining terminal alkyne carbon gives 3-hexyne (Y)."
   ],
   [
-    "Which of the following is not the product of dehydration of\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q085_1.webp]]",
+    "Which of the following is NOT the product of dehydration of 2-cyclohexylbutan-2-ol shown below?\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015_q085_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q085_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q085_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q085_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q085_5.webp]]"
+      "1-(2-methylbutyl)cyclohexene (wrong carbon skeleton)\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015_q085_opt1.svg]]",
+      "1-(but-2-en-2-yl)cyclohexane\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015_q085_opt2.svg]]",
+      "butan-2-ylidenecyclohexane\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015_q085_opt3.svg]]",
+      "1-(but-1-en-2-yl)cyclohexane\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015_q085_opt4.svg]]"
     ],
     1,
     "AIPMT 2015 · Properties And Preparation Of Alkenes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_eff8a9d4dbc5.webp]]"
+    "Dehydration removes –OH and an adjacent β-H (either ring C1, ethyl CH₂, or methyl CH₃) to form B, C, or D. Option A has an extra carbon and a wrong skeleton."
   ],
   [
-    "In the reaction with HCl, an alkene reacts in accordance with the Markovnikov's rule to give a product 1-chloro-1-methylcyclohexane. The possible alkene is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q086_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q086_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q086_3.webp]]",
+    "In the reaction with HCl, an alkene reacts according to Markovnikov's rule to give 1-chloro-1-methylcyclohexane. The possible alkene(s) is/are:",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d6e6809d799c.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_231c2962062c.webp]]",
-      "(A) and (B)",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_85a98b6b94dd.webp]]"
+      "Methylenecyclohexane (A)\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015_q086_opt1.svg]]",
+      "1-Methylcyclohexene (B)\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015_q086_opt2.svg]]",
+      "Both\n(A) and (B)",
+      "3-Methylcyclohexene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015_q086_opt4.svg]]"
     ],
     3,
     "AIPMT 2015 · Reaction Of Alkenes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_400cab850144.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_4e91c21332f8.webp]]"
+    "Both methylenecyclohexane\n(A) and 1-methylcyclohexene\n(B) protonate to form the same tertiary 1-methylcyclohexyl carbocation, which traps Cl⁻ to give 1-chloro-1-methylcyclohexane."
   ],
   [
-    "2,3-Dimethyl-2-butene can be prepared by heating which of the following compounds with a strong acid?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q087_1.webp]]",
+    "2,3-Dimethyl-2-butene can be prepared by heating which of the following compounds with a strong acid?",
     [
-      "(CH[[SUB:3]])[[SUB:3]]CCH $=$ CH[[SUB:2]]",
-      "(CH[[SUB:3]])[[SUB:2]]C $=$ CHCH[[SUB:2]]CH[[SUB:3]]",
-      "(CH[[SUB:3]])[[SUB:2]]CHCH[[SUB:2]]CH $=$ CH[[SUB:2]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_49e75b265f2f.webp]]"
+      "$(\\text{CH}_3)_3\\text{C}-\\text{CH}=\\text{CH}_2$",
+      "$(\\text{CH}_3)_2\\text{C}=\\text{CHCH}_2\\text{CH}_3$",
+      "$(\\text{CH}_3)_2\\text{CHCH}_2\\text{CH}=\\text{CH}_2$",
+      "$(\\text{CH}_3)_2\\text{CH}-\\text{CH(CH}_3)-\\text{CH}=\\text{CH}_2$"
     ],
     1,
     "AIPMT 2015 · Reaction Of Alkenes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_1af4f6daadef.webp]]"
+    "Protonation of 3,3-dimethylbut-1-ene\n(A) gives a 2° carbocation that undergoes a 1,2-methyl shift to a 3° carbocation; deprotonation yields the symmetrical tetrasubstituted alkene 2,3-dimethyl-2-butene."
   ],
   [
-    "A single compound of the structure,\n\nis obtainable from ozonolysis of which of the following cyclic compounds?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q096_1.webp]]",
+    "The single compound shown below is obtainable from ozonolysis of which cyclic alkene?\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015-cancelled-paper_q096_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q096_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q096_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q096_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q096_5.webp]]"
+      "3,3-dimethylcyclopentene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015-cancelled-paper_q096_opt1.svg]]",
+      "1,2-dimethylcyclopentene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015-cancelled-paper_q096_opt2.svg]]",
+      "1,4-dimethylcyclopentene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015-cancelled-paper_q096_opt3.svg]]",
+      "4,5-dimethylcyclopentene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015-cancelled-paper_q096_opt4.svg]]"
     ],
     3,
     "AIPMT 2015 Cancelled Paper · Aromatic Hydrocarbons",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_39d7ea3f725a.webp]]"
+    "Rejoining the aldehyde (–CHO) and ketone (–COCH₃) carbons restores the C=C bond of 1,4-dimethylcyclopentene (option C)."
   ],
   [
-    "Given :\n\nThe enthalpy of hydrogenation of these compounds will be in the order as\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q097_1.webp]]",
+    "The enthalpy of hydrogenation of compounds I, II and III will be in the order:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015-cancelled-paper_q097_1.svg]]",
     [
-      "II > III > I",
-      "II > I > III",
-      "I > II > III",
-      "III > II > I"
+      "$\\text{II} > \\text{III} > \\text{I}$",
+      "$\\text{II} > \\text{I} > \\text{III}$",
+      "$\\text{I} > \\text{II} > \\text{III}$",
+      "$\\text{III} > \\text{II} > \\text{I}$"
     ],
     4,
     "AIPMT 2015 Cancelled Paper · Properties And Preparation Of Alkenes",
-    "Enthalpy of hydrogenation is inversely proportional to the stability of alkenes.\n\nStability of alkenes : I $>$ II $>$ III\n\nEnthalpy of hydrogenation : I $<$ II $<$ III"
+    "All three hydrogenate to the same trimethylcyclohexane. Highest stability = lowest enthalpy of hydrogenation: aromatic I is most stable, non-conjugated exocyclic III is least stable → III > II > I."
   ],
   [
-    "What products are formed when the following compound is treated with Br2 in the presence of FeBr3?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q098_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q098_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q098_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q098_5.webp]]",
+    "What major products are formed when m-xylene is treated with Br₂ in the presence of FeBr₃?\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q098_1.svg]]",
     [
-      "Option A",
-      "Option B",
-      "Option C",
-      "Option D"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q098_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q098_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q098_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q098_opt4.svg]]"
     ],
     3,
     "AIPMT 2014 · Aromatic Hydrocarbons",
-    ""
+    "In m-xylene, both –CH₃ groups direct to the 4- and 6-positions (sterically favoured over the crowded 2-position), giving 4-bromo-1,3-dimethylbenzene (major) and 2-bromo-1,3-dimethylbenzene (minor)."
   ],
   [
-    "Identify Z in the sequence of reactions :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q099_1.webp]]",
+    "Identify Z in the sequence of reactions:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q099_1.svg]]",
     [
-      "CH[[SUB:3]] $-$(CH[[SUB:2]])[[SUB:3]] $-$ O $-$ CH[[SUB:2]]CH[[SUB:3]]",
-      "(CH[[SUB:3]])[[SUB:2]]CH $-$ O $-$ CH[[SUB:2]]CH[[SUB:3]]",
-      "CH[[SUB:3]](CH[[SUB:2]])[[SUB:4]] $-$ O $-$ CH[[SUB:3]]",
-      "CH[[SUB:3]]CH[[SUB:2]] $-$ CH(CH[[SUB:3]]) $-$ O $-$ CH[[SUB:2]]CH[[SUB:3]]"
+      "$\\text{CH}_3(\\text{CH}_2)_3\\text{OCH}_2\\text{CH}_3$",
+      "$(\\text{CH}_3)_2\\text{CH}-\\text{O}-\\text{CH}_2\\text{CH}_3$",
+      "$\\text{CH}_3(\\text{CH}_2)_4-\\text{O}-\\text{CH}_3$",
+      "$\\text{CH}_3\\text{CH}_2\\text{CH(CH}_3)-\\text{O}-\\text{CH}_2\\text{CH}_3$"
     ],
     1,
     "AIPMT 2014 · Reaction Of Alkenes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_7c5be7520e03.webp]]"
+    "Anti-Markovnikov addition of HBr/H₂O₂ to 1-butene gives 1-bromobutane (Y). Williamson synthesis with sodium ethoxide (C₂H₅ONa) gives butyl ethyl ether, CH₃(CH₂)₃OCH₂CH₃ (Z)."
   ],
   [
     "Which of the following organic compounds has same hybridization as its combustion product (CO[[SUB:2]])?",
@@ -531,16 +531,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The combustion reaction of ethyne is\n\nC[[SUB:2]]H[[SUB:2]] + $\\frac{5}{2}$O[[SUB:2]] $\\rightarrow$ 2CO[[SUB:2]] + H[[SUB:2]]O\n\nBoth ethyne and CO[[SUB:2]] have sp-hybridisation."
   ],
   [
-    "In the following reaction :\n\nProduct 'P' will not give\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q101_1.webp]]",
+    "In the reaction below, product 'P' will NOT give:\n\n$$\\text{HC}\\equiv\\text{CH} \\xrightarrow[\\text{Hg}^{2+}]{\\text{H}_2\\text{SO}_4} \\text{'P'}$$",
     [
       "Tollen's reagent test",
-      "Brady's reagent test",
+      "Brady's reagent test (2,4-DNP)",
       "Victor Meyer test",
       "Iodoform test"
     ],
     3,
     "NEET 2013 (Karnataka) · Reaction Of Alkynes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_72b8f06bd495.webp]]\n\nCH[[SUB:3]]CHO does not give Victor Meyer test."
+    "Hydration of acetylene gives acetaldehyde (CH₃CHO), which gives Tollen's, Brady's (2,4-DNP), and iodoform tests, but NOT Victor Meyer test (which is for primary, secondary, and tertiary alcohols)."
   ],
   [
     "Which of the following compounds will not undergo Friedal-Craft's reaction easily?",
@@ -579,16 +579,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Due to electron releasing group like —R,\n—OH etc. increases the electron density at ortho\nand para position and thus makes the benzene\nring more reactive towards electrophile. On the\nother hand, electron withdrawing groups like —\nCOOH, —NO[[SUB:2]] etc. reduces electron density and\nthus reduces the reactivity of benzene towards\nelectrophile. Thus, the order is\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_5f9d32bce89b.webp]]"
   ],
   [
-    "In the following reaction\n\nThe major product is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q106_1.webp]]",
+    "In the acid-catalysed hydration reaction shown below, the major product A is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2012-prelims_q106_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q106_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q106_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q106_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q106_5.webp]]"
+      "$\\text{CH}_3\\text{C(OH)(CH}_3)\\text{CH(CH}_3)_2$",
+      "$\\text{HOCH}_2\\text{C(CH}_3)_2\\text{CH}_2\\text{CH}_3$",
+      "$(\\text{CH}_3)_3\\text{C}-\\text{CH(OH)CH}_3$",
+      "$(\\text{CH}_3)_3\\text{C}-\\text{CH}_2\\text{CH}_2\\text{OH}$"
     ],
     1,
     "AIPMT 2012 Prelims · Reaction Of Alkenes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_1aa35bc08742.webp]]"
+    "Protonation forms a 2° carbocation that undergoes a 1,2-methyl shift to yield the more stable 3° carbocation; water capture gives 2,3-dimethylbutan-2-ol (option A)."
   ],
   [
     "Liquid hydrocarbons can be converted to a mixture of gaseous hydrocarbons by",
@@ -651,40 +651,40 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_2d1daa0d0cba.webp]]"
   ],
   [
-    "A (predominantly) is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q106_1.webp]]",
+    "In the reaction shown below, the predominant product A is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2008_q106_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q106_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q106_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q106_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q106_5.webp]]"
+      "$\\text{CH}_3\\text{CH(Br)CH(CH}_3)_2$",
+      "$\\text{CH}_3\\text{CH(CH}_3)\\text{CH(Br)CH}_3$",
+      "$\\text{CH}_3\\text{CH(CH}_3)\\text{CH}_2\\text{CH}_2\\text{Br}$",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2008_q106_opt4.svg]]"
     ],
     4,
     "AIPMT 2008 · Reaction Of Alkenes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_bd653fb8b3a8.webp]]\n\nWe know that in case of an unsymmetrical alkene there is the possibility of forming two products. In such cases the formation of major product is decided on the basis of Markownikoffs rule which is rationalized in terms of stability of the carbocation. Also 3[[SUP:o]] carbocation is more stable than 2[[SUP:o]] carbocation and 2[[SUP:o]] carbocation is more stable than 1[[SUP:o]] carbocation."
+    "Protonation gives a 2° carbocation that rapidly undergoes a 1,2-hydride shift to form the more stable 3° carbocation; Br⁻ attack yields 2-bromo-2-methylbutane (option D)."
   ],
   [
-    "In the hydrocarbon,\n\nThe state of hybridization of carbons 1, 3 and 5 are in the following sequence\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q107_1.webp]]",
+    "In the hydrocarbon shown below, the state of hybridization of carbons 1, 3 and 5 are in the sequence:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2008_q107_1.svg]]",
     [
-      "sp, sp[[SUP:2]], sp[[SUP:3]]",
-      "sp[[SUP:3]], sp[[SUP:2]], sp",
-      "sp[[SUP:2]], sp, sp[[SUP:3]]",
-      "sp, sp[[SUP:3]], sp[[SUP:2]]"
+      "$sp,\\ sp^2,\\ sp^3$",
+      "$sp^3,\\ sp^2,\\ sp$",
+      "$sp^2,\\ sp,\\ sp^3$",
+      "$sp,\\ sp^3,\\ sp^2$"
     ],
     4,
     "AIPMT 2008 · Properties And Preparation Of Alkynes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_0e7f8f4125eb.webp]]\n\nThe state of hybridization of carbons 1, 3 and 5\nare sp, sp[[SUP:3]] and sp[[SUP:2]]\nrespectively."
+    "C1 (alkyne carbon, ≡CH) is sp; C3 (saturated –CH₂–) is sp³; C5 (alkene carbon, =CH–) is sp²."
   ],
   [
-    "Predict the product C obtained in the following reaction of 1-butyne.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q100_1.webp]]",
+    "Predict the product C obtained in the following reaction of 1-butyne:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2007_q100_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q100_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q100_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q100_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q100_5.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2007_q100_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2007_q100_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2007_q100_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2007_q100_opt4.svg]]"
     ],
     3,
     "AIPMT 2007 · Properties And Preparation Of Alkynes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ceb79c9d5d53.webp]]"
+    "Both HCl and HI add according to Markovnikov's rule to C-2 of 1-butyne, giving 2-chloro-2-iodo-butane (geminal dihalide, option C)."
   ],
   [
     "Which of the compound with molecular formula C[[SUB:5]]H[[SUB:10]] yields acetone on ozonolysis?",
@@ -711,16 +711,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Greater the number of alkyl groups(R) attached to the double bonded carbon atoms more stable is the alkene. Further the relative rates of hydrogenation decrease with increase of steric hindrance.\nThus, the stability of alkene will be\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_dc61c96221e3.webp]]\n\nHence alkene which will react faster with H[[SUB:2]] is that which is most unstable.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_6a366d70fa71.webp]]"
   ],
   [
-    "Products of the following reaction :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q102_1.webp]]",
+    "What are the products of the following ozonolysis reaction?\n\n$$\\text{CH}_3\\text{C}\\equiv\\text{CCH}_2\\text{CH}_3 \\xrightarrow[\\text{(ii) hydrolysis}]{\\text{(i) O}_3} \\ ?$$",
     [
-      "CH[[SUB:3]]COOH + CO[[SUB:2]]",
-      "CH[[SUB:3]]COOH + HOOC.CH[[SUB:2]]CH[[SUB:3]]",
-      "CH[[SUB:3]]CHO + CH[[SUB:3]]CH[[SUB:2]]CHO",
-      "CH[[SUB:3]]COOH + CH[[SUB:3]]COCH[[SUB:3]]"
+      "$\\text{CH}_3\\text{COOH} + \\text{CO}_2$",
+      "$\\text{CH}_3\\text{COOH} + \\text{HOOCCH}_2\\text{CH}_3$",
+      "$\\text{CH}_3\\text{CHO} + \\text{CH}_3\\text{CH}_2\\text{CHO}$",
+      "$\\text{CH}_3\\text{COOH} + \\text{CH}_3\\text{COCH}_3$"
     ],
     2,
     "AIPMT 2005 · Reaction Of Alkynes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_b8fd5c434ec3.webp]]"
+    "Oxidative ozonolysis of an internal alkyne (pent-2-yne) cleaves the triple bond completely to yield two carboxylic acids: ethanoic acid (CH₃COOH) and propanoic acid (CH₃CH₂COOH)."
   ],
   [
     "Using anhydrous AlCl[[SUB:3]] as catalyst, which one of the following reactions produces ethylbenzene (PhEt)?",
@@ -759,16 +759,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a2ce2581833a.webp]]"
   ],
   [
-    "Which one of the following is a free-radical substitution reaction ?",
+    "Which one of the following is a free-radical substitution reaction?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q107_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q107_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q107_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q107_4.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q107_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q107_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q107_opt3.svg]]",
+      "$\\text{CH}_3\\text{CHO} + \\text{HCN} \\rightarrow \\text{CH}_3\\text{CH(OH)CN}$"
     ],
     1,
     "AIPMT 2003 · Aromatic Hydrocarbons",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_9aec56280fac.webp]]"
+    "Side-chain chlorination of boiling toluene proceeds via a free-radical substitution mechanism to give benzyl chloride. B is electrophilic aromatic substitution, C is nucleophilic substitution, and D is nucleophilic addition."
   ],
   [
     "The correct order of reactivity towards the electrophilic substitution of the compounds aniline (I), benzene (II) and nitrobenzene (III) is",
@@ -807,16 +807,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_fc32027fcedd.webp]]"
   ],
   [
-    "Increasing order of electrophilic substitution for following compounds\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2000_q108_1.webp]]",
+    "The increasing order of electrophilic aromatic substitution reactivity for the following compounds is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2000_q108_1.svg]]",
     [
-      "IV < I < II < III",
-      "III < II < I < IV",
-      "I < IV < III < II",
-      "II < III < I < IV"
+      "$\\text{IV} < \\text{I} < \\text{II} < \\text{III}$",
+      "$\\text{III} < \\text{II} < \\text{I} < \\text{IV}$",
+      "$\\text{I} < \\text{IV} < \\text{III} < \\text{II}$",
+      "$\\text{II} < \\text{III} < \\text{I} < \\text{IV}$"
     ],
     1,
     "AIPMT 2000 · Aromatic Hydrocarbons",
-    "Among —CH[[SUB:3]], —OCH[[SUB:3]] and CF[[SUB:3]],\n\nCH[[SUB:3]] and —OCH[[SUB:3]] are electron donating groups. Hence, they activate the benzene ring. In these the order of activation is —OCH[[SUB:3]] $>$ —CH[[SUB:3]] while —CF[[SUB:3]] group deactivates the benzene nucleus. So, it shows lower rate of electrophilic substitution on benzene ring. Thus, order of electrophilic substitution is :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_7700bd1bdf7b.webp]]"
+    "–CF₃ is strongly deactivating (–I), benzene is neutral, –CH₃ is weakly activating (+I/hyperconjugation), and –OCH₃ is strongly activating (+M): IV < I < II < III."
   ],
   [
     "In Friedel-Crafts reaction , toluene can be prepared by",
@@ -893,14 +893,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following compounds will be more easily attacked by an electrophile?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1999_q096_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1999_q096_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1999_q096_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1999_q096_4.webp]]"
+      "Benzene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1999_q096_opt1.svg]]",
+      "Chlorobenzene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1999_q096_opt2.svg]]",
+      "Phenol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1999_q096_opt3.svg]]",
+      "Toluene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1999_q096_opt4.svg]]"
     ],
     3,
     "AIPMT 1999 · Aromatic Hydrocarbons",
-    "The options are benzene, chlorobenzene, phenol and toluene.\n–OH is a strongly activating group: the lone pair on oxygen is donated into the ring (+R effect), greatly increasing its electron density.\n–$\\mathrm{CH}_{3}$ activates the ring only weakly (+I effect and hyperconjugation), while –Cl deactivates it because its –I effect outweighs its +R effect.\nReactivity towards electrophiles: phenol $>$ toluene $>$ benzene $>$ chlorobenzene, so phenol is attacked most easily."
+    "Phenol carries the strongest activating group (–OH, +M effect), directing electrophilic attack rapidly at the ortho and para positions."
   ],
   [
     "Which one of these, is not compatible with arenes?",
@@ -917,14 +917,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which one of the following compounds will be most easily attacked by an electrophile?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1998_q096_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1998_q096_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1998_q096_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1998_q096_4.webp]]"
+      "Chlorobenzene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1998_q096_opt1.svg]]",
+      "Benzene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1998_q096_opt2.svg]]",
+      "Toluene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1998_q096_opt3.svg]]",
+      "Phenol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1998_q096_opt4.svg]]"
     ],
     4,
     "AIPMT 1998 · Aromatic Hydrocarbons",
-    "The options are chlorobenzene, benzene, toluene and phenol.\n$-\\mathrm{OH}$ strongly activates the ring by its $+R$ effect (lone pair of O delocalised into the ring), so phenol reacts fastest.\n$-\\mathrm{CH}_{3}$ activates only weakly ($+I$, hyperconjugation); $-\\mathrm{Cl}$ deactivates the ring ($-I$ outweighs $+R$).\nReactivity towards electrophiles: phenol $>$ toluene $>$ benzene $>$ chlorobenzene."
+    "The –OH group in phenol is strongly electron-donating by resonance (+M), making it much more reactive toward electrophilic substitution than toluene, benzene, or chlorobenzene."
   ],
   [
     "Which of the following reaction is expected to readily give a hydrocarbon product in good yields?",
@@ -975,16 +975,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "A good petrol should burn smoothly in the engine without knocking, i.e. it should have a high octane number.\nBranched-chain alkanes knock far less than straight-chain alkanes: iso-octane (2,2,4-trimethylpentane) is rated 100, while n-heptane is rated 0.\nSo branched hydrocarbons are the more desirable type in gasoline."
   ],
   [
-    "Among the following compounds (I-III) the correct reaction with electrophile is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1997_q090_1.webp]]",
+    "Among the following compounds (I–III), the correct order of reactivity with an electrophile is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1997_q090_1.svg]]",
     [
-      "$\\mathrm{I}>\\mathrm{II}>\\mathrm{III}$",
-      "$\\mathrm{I}=\\mathrm{II}>\\mathrm{III}$",
-      "$\\mathrm{II}>\\mathrm{III}\\ >\\mathrm{I}$",
-      "$\\mathrm{III}<\\mathrm{I}<\\mathrm{II}$"
+      "$\\text{I} > \\text{II} > \\text{III}$",
+      "$\\text{I} = \\text{II} > \\text{III}$",
+      "$\\text{II} > \\text{III} > \\text{I}$",
+      "$\\text{III} < \\text{I} < \\text{II}$"
     ],
     1,
     "AIPMT 1997 · Aromatic Hydrocarbons",
-    "Reactivity towards an electrophile depends on the electron density of the benzene ring.\n$-\\mathrm{OCH}_{3}$ releases electrons by its +R effect, so anisole (I) is more reactive than benzene (II).\n$-\\mathrm{NO}_{2}$ withdraws electrons (−R, −I), so nitrobenzene (III) is less reactive than benzene.\nOrder: $\\mathrm{I}>\\mathrm{II}>\\mathrm{III}$."
+    "–OCH₃ strongly activates the ring (+M effect), while –NO₂ strongly deactivates it (–M/–I effect). Hence reactivity order is I > II > III."
   ],
   [
     "The most stable conformation of n-butane is",

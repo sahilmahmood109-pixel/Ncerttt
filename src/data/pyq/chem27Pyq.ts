@@ -39,19 +39,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "• $\\mathrm{R}-\\mathrm{CN}\\ \\overset{\\mathrm{Na}(\\mathrm{Hg}\\ )/\\mathrm{C}_{2}\\ \\mathrm{H}_{5}\\ \\mathrm{OH}}{\\rightarrow \\leftarrow }\\ \\mathrm{R}-\\mathrm{CH}_{2}\\ -\\mathrm{NH}_{2}$\n\n• $\\mathrm{R}-\\mathrm{CN}\\ \\overset{\\text{ (i) }\\mathrm{LiAlH}_{4}}{\\underset{\\text{ (ii) }\\mathrm{H}_{2}\\ \\mathrm{O}}{\\rightarrow \\leftarrow }}\\ \\mathrm{R}-\\mathrm{CH}_{2}\\ -\\mathrm{NH}_{2}$\n\n• $\\mathrm{R}-\\mathrm{CN}\\ \\overset{\\mathrm{Sn}+\\mathrm{HCl}}{\\rightarrow \\leftarrow }\\ \\mathrm{R}-\\mathrm{CHO}$\n\n• $\\mathrm{R}-\\mathrm{CN}\\ \\overset{\\mathrm{H}_{2}/\\mathrm{Ni}}{\\rightarrow \\leftarrow }\\ \\mathrm{R}-\\mathrm{CH}_{2}\\ -\\mathrm{NH}_{2}$"
   ],
   [
-    "$\\text{ The following two reactions give the same foul smelling product }Z\\text{. }$\n$\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{Cl}\\ \\overset{\\mathrm{X}}{\\rightarrow \\leftarrow }\\ \\mathrm{Z}$\n\n$X$ and $Z$, respectively, are :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q105_1.webp]]",
+    "The reactions C₂H₅Cl + X → Z and C₂H₅CONH₂ → (Br₂, NaOH) Y → (CHCl₃/alc. KOH, Δ) Z give the same foul-smelling product Z. X and Z are:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2026_q105_1.svg]]",
     [
-      "$\\mathrm{X}=\\mathrm{AgCN}\\ ;\\mathrm{Z}=\\mathrm{C}_{2}\\ \\mathrm{H}_{5}\\ \\mathrm{NC}$",
-      "$\\mathrm{X}=\\mathrm{KCN}\\ ;\\mathrm{Z}=\\mathrm{C}_{2}\\ \\mathrm{H}_{5}\\ \\mathrm{CN}$",
-      "$\\mathrm{X}=\\mathrm{AgCN}\\ ;\\mathrm{Z}=\\mathrm{C}_{2}\\ \\mathrm{H}_{5}\\ \\mathrm{CN}$",
-      "$\\mathrm{X}=\\mathrm{KCN}\\ ;\\mathrm{Z}=\\mathrm{C}_{2}\\ \\mathrm{H}_{5}\\ \\mathrm{NC}$"
+      "X = AgCN; Z = C₂H₅NC $X=\\mathrm{AgCN};\\; Z=\\mathrm{C_2H_5NC}$",
+      "X = KCN; Z = C₂H₅CN $X=\\mathrm{KCN};\\; Z=\\mathrm{C_2H_5CN}$",
+      "X = AgCN; Z = C₂H₅CN $X=\\mathrm{AgCN};\\; Z=\\mathrm{C_2H_5CN}$",
+      "X = KCN; Z = C₂H₅NC $X=\\mathrm{KCN};\\; Z=\\mathrm{C_2H_5NC}$"
     ],
     1,
     "NEET 2026 · Aliphatic Amines",
-    "$\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{Cl}\\ \\overset{\\mathrm{AgCN}}{\\rightarrow \\leftarrow }\\ \\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{NC}\\ (\\mathrm{Z})_{\\text{ (foul smell compound) }}$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_8ca5b5c1adee.webp]]\n$\\text{ So, }X\\ =\\mathrm{AgCN}Z=\\mathrm{C}_{2}\\ \\mathrm{H}_{5}\\ \\mathrm{NC}$"
+    "Hofmann bromamide gives ethylamine (Y), and carbylamine reaction gives foul-smelling ethyl isocyanide (C₂H₅NC, Z). Isocyanides are also formed directly from alkyl halides with covalent AgCN (X)."
   ],
   [
-    "$\\text{ Two products }X\\text{ and }\\ Y\\text{ are formed in the following reaction sequence. }$\n\nThe suitable method that can be used for the separation of products X and Y is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q115_1.webp]]",
+    "Two products X and Y (o-nitrotoluene and p-nitrotoluene) are formed in the given reaction sequence. The suitable method for separating X and Y is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2026_q115_1.svg]]",
     [
       "Fractional distillation",
       "Sublimation",
@@ -60,19 +60,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2026 · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a06c1b05f2fc.webp]]\n\nThe ortho and para isomers are separated by fractional distillation under reduced pressure.\no-isomer, (M.P. $\\rightarrow -4^{\\circ }\\mathrm{C}$, B.P. $\\rightarrow 222^{\\circ }\\ \\mathrm{C}$ )\np-isomer, (M.P. $\\rightarrow 54^{\\circ }\\ \\mathrm{C}$, B.P. $\\rightarrow 238^{\\circ }\\ \\mathrm{C}$ )"
+    "o-Nitrotoluene and p-nitrotoluene are miscible liquids with close but distinct boiling points, so they are separated by fractional distillation."
   ],
   [
-    "The major product Z formed in the following sequence of reactions is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q130_1.webp]]",
+    "The major product Z formed in the following sequence of reactions is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2026_q130_1.svg]]",
     [
-      "$\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{NO}_{2}$",
-      "$\\mathrm{C}_{2}\\mathrm{H}_{5}\\ -\\mathrm{N}=\\mathrm{N}-\\mathrm{OH}$",
-      "$\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{OH}$",
-      "$\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{NH}_{2}$"
+      "Nitroethane $\\mathrm{C_2H_5NO_2}$",
+      "Ethyldiazohydroxide $\\mathrm{C_2H_5N=N-OH}$",
+      "Ethanol $\\mathrm{C_2H_5OH}$",
+      "Ethylamine $\\mathrm{C_2H_5NH_2}$"
     ],
     3,
     "NEET 2026 · Aliphatic Amines",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ba1b78316e8e.webp]]"
+    "C₂H₆ → C₂H₅Cl (X) → C₂H₅NH₂ (Y). Reaction of ethylamine with HNO₂ (NaNO₂/HCl) and H₂O yields ethanol (Z)."
   ],
   [
     "The correct order of decreasing basic strength of the given amines is:",
@@ -99,28 +99,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Benzene diazonium chloride is prepared by the reaction of aniline with nitrous acid at 273-278 K .\nNitrous acid is produced in the reaction mixture by reaction of $\\mathrm{NaNO}_{2}$ with HCl.\n$\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{NH}_{2}\\ +\\mathrm{NaNO}_{2}\\ +2\\mathrm{HCl}\\ \\overset{273-278\\ \\text{ }\\mathrm{K}}{\\rightarrow \\leftarrow }\\ \\mathrm{C}_{6}\\ \\mathrm{H}_{5}\\ N{^{+}_{2}}^{+}\\ \\bar{\\mathrm{Cl}}\\ +\\mathrm{NaCl}\\ +2\\mathrm{H}_{2}\\ \\mathrm{O}$\nBenzene diazonium chloride decomposes easily in the dry state\nlodobenzene is prepared by shaking benzene diazonium salt with KI because direct insertion of iodine into benzene ring is difficult\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_462ac07cee37.webp]]"
   ],
   [
-    "The major product X formed in the following reaction sequence is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q106_1.webp]]",
+    "The major product X formed in the following reaction sequence is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2024-re-examination_q106_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q106_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q106_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q106_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q106_5.webp]]"
+      "1-Chloro-4-ethyl-2-iodobenzene",
+      "1-Chloro-4-ethyl-3-iodobenzene",
+      "2-Chloro-1-ethyl-4-iodobenzene",
+      "3-Chloro-1-ethyl-4-iodobenzene"
     ],
     3,
     "NEET 2024 (Re-Examination) · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_dd727402e06d.webp]]"
+    "Both –C₂H₅ (ortho-para) and –NO₂ (meta) direct Cl⁺ ortho to –C₂H₅. Reduction (Sn/HCl), diazotization, and KI convert –NO₂ to –I, yielding 2-chloro-1-ethyl-4-iodobenzene."
   ],
   [
-    "The major product D formed in the following reaction sequence is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q123_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q123_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q123_3.webp]]",
+    "The major product D formed in the following reaction sequence is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2024-re-examination_q123_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_f94e82eb769a.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a3b2c3c5c530.webp]]",
-      "$\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{OH}$",
-      "$\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{Cl}$"
+      "Ethanal $\\mathrm{CH_3CHO}$",
+      "Acetamide $\\mathrm{CH_3CONH_2}$",
+      "Ethanol $\\mathrm{CH_3CH_2OH}$",
+      "Chloroethane $\\mathrm{CH_3CH_2Cl}$"
     ],
     3,
     "NEET 2024 (Re-Examination) · Aliphatic Amines",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_e2319dd49eec.webp]]"
+    "CH₃OH → CH₃Cl\n(A) → CH₃CN\n(B) → CH₃CH₂NH₂ (C). Reaction of ethylamine with HNO₂ (NaNO₂ + HCl) followed by H₂O yields ethanol (D)."
   ],
   [
     "The compound that does not undergo Friedel-Crafts alkylation reaction but gives a positive carbylamine test\nis :",
@@ -171,16 +171,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_9017ff31053a.webp]]"
   ],
   [
-    "Identify the product in the following reaction:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q097_1.webp]]",
+    "Identify the product in the following reaction:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2023_q097_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q097_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q097_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q097_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q097_5.webp]]"
+      "Benzene $\\mathrm{C_6H_6}$",
+      "Phenylmagnesium bromide $\\mathrm{C_6H_5MgBr}$",
+      "4-Bromophenol $\\mathrm{p\\text{-}BrC_6H_4OH}$",
+      "Phenol $\\mathrm{C_6H_5OH}$"
     ],
     1,
     "NEET 2023 · Aromatic Amines",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_3ebcd499fe7b.webp]]"
+    "Sandmeyer reaction gives bromobenzene; Mg/dry ether forms PhMgBr; hydrolysis with H₂O protonates the carbanion to yield benzene (C₆H₆)."
   ],
   [
     "Which of the following reactions will NOT give primary amine as the product?",
@@ -195,16 +195,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_6a823367ff32.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_46d9cb15161c.webp]]"
   ],
   [
-    "Which of the following sequence of reactions is suitable to synthesize chlorobenzene?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q099_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q099_2.webp]]",
+    "Which of the following sequence of reactions is suitable to synthesize chlorobenzene?",
     [
-      "Benzene, Cl[[SUB:2]], anhydrous FeCl[[SUB:3]]",
-      "Phenol, NaNO[[SUB:2]], HCl, CuCl",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_b7a5fbaf6b8e.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_37bda00539bf.webp]]"
+      "Benzene, Cl₂, anhydrous FeCl₃ $\\mathrm{C_6H_6 + Cl_2 \\xrightarrow{anhyd.\\,FeCl_3} C_6H_5Cl}$",
+      "Phenol, NaNO₂, HCl, CuCl",
+      "Benzene, HCl",
+      "Aniline, HCl, heating"
     ],
     1,
     "NEET 2022 Phase 1 · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c3db09e4beb7.webp]]\n\nBenzene reacts with chlorine in presence of anhydrous FeCl[[SUB:3]] to give chlorobenzene."
+    "Direct chlorination of benzene with Cl₂ in presence of a Lewis acid catalyst (anhydrous FeCl₃) yields chlorobenzene via electrophilic aromatic substitution."
   ],
   [
     "Given below are two statements\nStatement I : Primary aliphatic amines react with HNO[[SUB:2]] to give unstable diazonium salts.\nStatement II : Primary aromatic amines react with HNO[[SUB:2]] to form diazonium salts which are stable even above 300 K.\nIn the light of the above statements, choose the most appropriate answer from the options given below.",
@@ -219,40 +219,40 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\bullet$ Primary aliphatic amines react with HNO[[SUB:2]] and give unstable diazonium salt which turns into alcohol\n$R-NH_{2}\\ +HNO_{2}\\ \\overset{}{\\longrightarrow }\\ [R-N_{2}^{+}\\ -C\\bar{l}\\ ]\\ \\overset{H_{2}O}{\\longrightarrow }\\ ROH\\ +N_{2}\\ +HCl$\n$\\bullet$ Primary aromatic amines reacts with HNO[[SUB:2]] and give stable diazonium salt which are stable at 273 to 278 K.\n$C_{6}H_{5}\\ -NH_{2}\\ +HNO_{2}\\ \\overset{273-278\\ K}{\\longrightarrow }\\ C_{6}\\ H_{5}\\ N_{2}^{+}\\ C\\bar{l}$"
   ],
   [
-    "The product formed from the following reaction sequence is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q117_1.webp]]",
+    "The product formed from the following reaction sequence is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2022_q117_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q117_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q117_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q117_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q117_5.webp]]"
+      "Benzamide $\\mathrm{C_6H_5CONH_2}$",
+      "Benzyl diazonium chloride $\\mathrm{C_6H_5CH_2N_2^+Cl^-}$",
+      "Benzyl chloride $\\mathrm{C_6H_5CH_2Cl}$",
+      "Benzyl alcohol $\\mathrm{C_6H_5CH_2OH}$"
     ],
     4,
     "NEET 2022 Phase 1 · Aromatic Amines",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a8c2be4b2410.webp]]"
+    "LiAlH₄ reduces benzonitrile to benzylamine (PhCH₂NH₂). Treatment with HNO₂ (NaNO₂ + HCl) generates an unstable aliphatic diazonium salt that rapidly hydrolyzes to benzyl alcohol (PhCH₂OH)."
   ],
   [
     "Identify the compound that will react with Hinsberg's reagent to give a solid which dissolves in alkali.",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q096_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q096_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q096_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q096_4.webp]]"
+      "Nitroethane $\\mathrm{CH_3CH_2NO_2}$",
+      "N-Methylethanamine (2°) $\\mathrm{CH_3CH_2NHCH_3}$",
+      "Ethanamine (1°) $\\mathrm{CH_3CH_2NH_2}$",
+      "N,N-Diethylmethylamine (3°) $\\mathrm{(CH_3CH_2)_2NCH_3}$"
     ],
     3,
     "NEET 2021 · Aromatic Amines",
-    "$\\bullet$ Benzenesulphonyl chloride (C[[SUB:6]]H[[SUB:5]]SO[[SUB:2]]Cl) is also known as Hinsberg's reagent.\n\n$\\bullet$The reaction of Hinsberg's reagent (C[[SUB:6]]H[[SUB:5]]SO[[SUB:2]]Cl) with primary amine (CH[[SUB:3]]CH[[SUB:2]]NH[[SUB:2]]) yields N-ethylbenzene sulphonamide.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_c4a8883365af.webp]]\n\n$\\bullet$ The reaction of Hinsberg's reagent (C[[SUB:6]]H[[SUB:5]]SO[[SUB:2]]Cl) with secondary amine (C[[SUB:2]]H[[SUB:5]]NHCH[[SUB:3]]) gives, N-Ethyl-N-Methyl benzene sulphonamide\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_6156fd861f22.webp]]\n\n$\\bullet$ 3${}^{\\circ }$ amine do not react with Hinsberg reagent."
+    "Primary amines react with Hinsberg's reagent to form N-alkylbenzenesulfonamides that still retain an acidic N–H proton, making them soluble in aqueous alkali."
   ],
   [
-    "The reagent 'R' in the given sequence of chemical reaction is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q115_1.webp]]",
+    "The reagent 'R' in the given sequence of chemical reaction is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2021_q115_1.svg]]",
     [
-      "CuCN/KCN",
-      "H[[SUB:2]]O",
-      "CH[[SUB:3]]CH[[SUB:2]]OH",
+      "CuCN / KCN",
+      "H₂O",
+      "CH₃CH₂OH",
       "HI"
     ],
     3,
     "NEET 2021 · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d079ada2fd26.webp]]\n\nReagent R is C[[SUB:2]]H[[SUB:5]]OH with diazonium salt."
+    "Replacement of the diazonium group (–N₂⁺Cl⁻) by –H (deamination) is carried out using mild reducing agents such as ethanol (CH₃CH₂OH) or hypophosphorous acid (H₃PO₂)."
   ],
   [
     "Reaction of propanamide with ethanolic sodium hydroxide and bromine will give",
@@ -267,28 +267,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "This is the Hoffmann bromamide degradation: an amide with $\\mathrm{Br}_{2}$ and NaOH gives a primary amine with one carbon atom less.\n$\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CONH}_{2}\\ +\\mathrm{Br}_{2}\\ +4\\mathrm{NaOH}\\ \\rightarrow \\ \\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{NH}_{2}\\ +\\mathrm{Na}_{2}\\ \\mathrm{CO}_{3}\\ +2\\mathrm{NaBr}\\ +2\\mathrm{H}_{2}\\ \\mathrm{O}$\nPropanamide (3 C) gives ethylamine (2 C)."
   ],
   [
-    "Which of the following amine will give the carbylamine test?",
+    "Which of the following amines will give the carbylamine test?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q108_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q108_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q108_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q108_4.webp]]"
+      "N-Methylaniline (2°) $\\mathrm{C_6H_5NHCH_3}$",
+      "N,N-Dimethylaniline (3°) $\\mathrm{C_6H_5N(CH_3)_2}$",
+      "N-Ethylaniline (2°) $\\mathrm{C_6H_5NHC_2H_5}$",
+      "Aniline (1°) $\\mathrm{C_6H_5NH_2}$"
     ],
     4,
     "NEET 2020 Phase 1 · Aromatic Amines",
-    "Aliphatic and aromatic primary amines give carbylamine reaction (isocyanide test)."
+    "Only primary amines (both aliphatic and aromatic) respond positively to the carbylamine (isocyanide) test with CHCl₃ + alc. KOH. Aniline is the only primary amine here."
   ],
   [
-    "The amine that reacts with Hinsberg’s reagent to give an alkali insoluble product is",
+    "The amine that reacts with Hinsberg's reagent to give an alkali insoluble product is:",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019-odisha_q081_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019-odisha_q081_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019-odisha_q081_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019-odisha_q081_4.webp]]"
+      "3,3-Dimethylbutan-2-amine (1° amine) $\\mathrm{(CH_3)_3C-CH(CH_3)-NH_2}$",
+      "Diisopropylamine (2° amine) $\\mathrm{(CH_3)_2CH-NH-CH(CH_3)_2}$",
+      "Triethylamine (3° amine) $\\mathrm{(C_2H_5)_3N}$",
+      "2-Methylpentan-2-amine (1° amine) $\\mathrm{(CH_3)_2C(NH_2)CH_2CH_2CH_3}$"
     ],
     2,
     "NEET 2019 (Odisha) · Aliphatic Amines",
-    "Hinsberg's reagent is benzenesulphonyl chloride, $\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{SO}_{2}\\ \\mathrm{Cl}$.\nA primary amine gives $\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{SO}_{2}\\ \\mathrm{NHR}$; the H on N is acidic, so the product dissolves in alkali.\nA secondary amine gives $\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{SO}_{2}\\ \\mathrm{NR}_{2}$, which has no H on N and is insoluble in alkali; a tertiary amine does not react.\nOptions (1) and (4) carry an $\\mathrm{NH}_{2}$ group (primary amines) and option (3) is triethylamine (tertiary).\nOption (2), $[(\\mathrm{CH}_{3}\\ )_{2}\\mathrm{CH}\\ ]_{2}\\mathrm{NH}$ (diisopropylamine), is the secondary amine."
+    "Secondary amines react with benzenesulfonyl chloride (Hinsberg's reagent) to form N,N-dialkylbenzenesulfonamides, which lack an acidic N–H hydrogen and are insoluble in alkali."
   ],
   [
     "The correct order of the basic strength of methyl substituted amines in aqueous solution is :",
@@ -303,16 +303,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The basic strength of methyl substituted amines\nin aqueous form is together affected by inductive\neffect, solvation effect and steric hindrance. So, the\ncorrect order of basic strength will be :\n\n(CH[[SUB:3]])[[SUB:2]]NH > CH[[SUB:3]]NH[[SUB:2]] > (CH[[SUB:3]])[[SUB:3]]N"
   ],
   [
-    "The major product of the following reaction is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q108_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q108_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q108_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q108_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q108_5.webp]]",
+    "The major product of the following reaction is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019_q108_1.svg]]",
     [
-      "Option A",
-      "Option B",
-      "Option C",
-      "Option D"
+      "Anthranilic acid\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019_q108_opt1.svg]]",
+      "o-Phenylenediamine\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019_q108_opt2.svg]]",
+      "Phthalamic acid\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019_q108_opt3.svg]]",
+      "Phthalimide\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019_q108_opt4.svg]]"
     ],
     4,
     "NEET 2019 · Diazonium Salts And Other Nitrogen Containing Compounds",
-    ""
+    "Phthalic acid with NH₃ forms ammonium phthalate, which loses H₂O on heating to give phthalamide and on strong heating loses NH₃ to form cyclic phthalimide."
   ],
   [
     "Nitration of aniline in strong acidic medium\nalso gives m-nitroaniline because",
@@ -327,7 +327,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d5c03be1f04a.webp]]\n\nIn acidic medium, aniline is protonated to form\nanilinium ion which is m-directing. Hence besides\npara (51%) and ortho (2%), meta product (47%) is\nalso formed in significant yield."
   ],
   [
-    "The correct increasing order of basic strength for the following compounds is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q100_1.webp]]",
+    "The correct increasing order of basic strength for the following compounds is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q100_1.svg]]",
     [
       "III < I < II",
       "III < II < I",
@@ -336,7 +336,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2017 · Aliphatic Amines",
-    "– NO[[SUB:2]] group has strong – R effect and – CH[[SUB:3]] shows +R effect.\n\n$\\therefore$ Order of basic strength is\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_7105568ed800.webp]]"
+    "Electron-withdrawing –NO₂ (-M, -I) decreases basicity of aniline (II), whereas electron-donating –CH₃ (+I, hyperconjugation) increases it (III). Thus II < I < III."
   ],
   [
     "Which of the following reactions is appropriate for converting acetamide to methanamine?",
@@ -353,26 +353,26 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which one of the following nitro-compounds does not react with nitrous acid?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q098_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q098_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q098_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q098_4.webp]]"
+      "1-Nitropropane $\\mathrm{CH_3CH_2CH_2NO_2}$",
+      "2-Methyl-1-nitropropane $\\mathrm{(CH_3)_2CHCH_2NO_2}$",
+      "2-Methyl-2-nitropropane $\\mathrm{(CH_3)_3CNO_2}$",
+      "3-Nitrobutan-2-one $\\mathrm{CH_3COCH(NO_2)CH_3}$"
     ],
     3,
     "NEET 2016 Phase 2 · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "Tertiary nitroalkanes do not react with nitrous acid as they do not contain $\\alpha$-hydrogen atom."
+    "Reaction of nitroalkanes with HNO₂ requires an α-hydrogen. Tertiary nitroalkane 2-methyl-2-nitropropane has no α-H atom and does not react with HNO₂."
   ],
   [
-    "A given nitrogen-containing aromatic compound 'A' reacts with Sn/HCl, followed by HNO2 to give instable compound 'B'. 'B', on treatment with phenol, forms a beautiful coloured compound 'C' with\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q099_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q099_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q099_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q099_4.webp]]",
+    "A given nitrogen-containing aromatic compound 'A' reacts with Sn/HCl, followed by HNO₂ to give an unstable compound 'B'. 'B', on treatment with phenol, forms a beautiful coloured compound with molecular formula C₁₂H₁₀N₂O. The structure of compound 'A' is:",
     [
-      "Option A",
-      "Option B",
-      "Option C",
-      "Option D"
+      "Aniline $\\mathrm{C_6H_5NH_2}$",
+      "Nitrobenzene $\\mathrm{C_6H_5NO_2}$",
+      "Benzonitrile $\\mathrm{C_6H_5CN}$",
+      "Benzamide $\\mathrm{C_6H_5CONH_2}$"
     ],
     2,
     "NEET 2016 Phase 2 · Diazonium Salts And Other Nitrogen Containing Compounds",
-    ""
+    "Nitrobenzene\n(A) is reduced by Sn/HCl to aniline, which with HNO₂ yields benzenediazonium chloride (B). Coupling with phenol gives p-hydroxyazobenzene (C₁₂H₁₀N₂O, orange dye)."
   ],
   [
     "The correct statement regarding the basicity of arylamines is",
@@ -399,16 +399,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_1017f3e38f8b.webp]]"
   ],
   [
-    "The following reaction\n\nis known by the name\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q095_1.webp]]",
+    "The benzoylation reaction shown below is known by the name:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015_q095_1.svg]]",
     [
       "Perkin's reaction",
       "Acetylation reaction",
-      "Schotten-Baumann reaction",
-      "Friedel-Craft's reaction"
+      "Schotten–Baumann reaction",
+      "Friedel–Crafts reaction"
     ],
     3,
     "AIPMT 2015 · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "Schotten-Bauman reaction is a method to synthesize amides from amines and acid chlorides."
+    "Benzoylation of amines or phenols using benzoyl chloride in the presence of aqueous NaOH is the Schotten–Baumann reaction."
   ],
   [
     "Method by which aniline cannot be prepared is",
@@ -447,16 +447,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5b6ff6ba3869.webp]]"
   ],
   [
-    "In the following reaction, the product (A) is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_1.webp]]",
+    "In the following reaction, the product (A, yellow dye) is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q108_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q108_5.webp]]"
+      "Diazoaminobenzene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q108_opt1.svg]]",
+      "o-Aminoazobenzene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q108_opt2.svg]]",
+      "m-Aminoazobenzene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q108_opt3.svg]]",
+      "p-Aminoazobenzene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q108_opt4.svg]]"
     ],
     4,
     "AIPMT 2014 · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ea666f49ad64.webp]]"
+    "In weakly acidic medium, benzenediazonium chloride couples with aniline at the para-position to yield p-aminoazobenzene (yellow dye, option D)."
   ],
   [
     "Which of the following will be most stable diazonium salt RN[[SUB:2]][[SUP:+]]X[[SUP:$-$]]?",
@@ -483,16 +483,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Hydrolysis of propyl isocyanide (CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]NC) gives CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]NH[[SUB:2]] + HCOOH.\n\nOn treatment with NaNO[[SUB:2]] and HCl I(CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]NH[[SUB:2]]) gives CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]OH which does not give iodoform test. II (HCOOH) reduces Tollen’s reagent and Fehling’s solution.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_449e5fd20525.webp]]"
   ],
   [
-    "Some reactions of amines are given. Which one is not correct?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q105_1.webp]]",
+    "Some reactions of amines are given below. Which one is NOT correct?",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_50e4f555a30c.webp]]",
-      "CH[[SUB:3]]CH[[SUB:2]]NH[[SUB:2]] + HNO[[SUB:2]] $\\rightarrow$ CH[[SUB:3]]CH[[SUB:2]]OH + N[[SUB:2]]",
-      "CH[[SUB:3]]NH[[SUB:2]] + C[[SUB:6]]H[[SUB:5]]SO[[SUB:2]]Cl $\\rightarrow$ CH[[SUB:3]]NHSO[[SUB:2]]C[[SUB:6]]H[[SUB:5]]",
-      "(CH[[SUB:3]])[[SUB:2]]NH + NaNO[[SUB:2]] + HCl  $\\rightarrow$ (CH[[SUB:3]])[[SUB:2]]N $-$ N $=$ O"
+      "$(\\text{CH}_3)_2\\text{N}-\\text{C}_6\\text{H}_5 + \\text{NaNO}_2 + \\text{HCl} \\rightarrow (\\text{CH}_3)_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{NCl}$",
+      "$\\text{CH}_3\\text{CH}_2\\text{NH}_2 + \\text{HNO}_2 \\rightarrow \\text{CH}_3\\text{CH}_2\\text{OH} + \\text{N}_2$",
+      "$\\text{CH}_3\\text{NH}_2 + \\text{C}_6\\text{H}_5\\text{SO}_2\\text{Cl} \\rightarrow \\text{CH}_3\\text{NHSO}_2\\text{C}_6\\text{H}_5$",
+      "$(\\text{CH}_3)_2\\text{NH} + \\text{NaNO}_2 + \\text{HCl} \\rightarrow (\\text{CH}_3)_2\\text{N}-\\text{N}=\\text{O}$"
     ],
     1,
     "NEET 2013 (Karnataka) · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "N,N-Dimethylaniline, (CH[[SUB:3]])[[SUB:2]]N-C[[SUB:6]]H[[SUB:5]], is a tertiary aromatic amine. With NaNO[[SUB:2]] + HCl (nitrous acid) it does not form a diazonium salt; it undergoes ring nitrosation at the para position to give p-nitroso-N,N-dimethylaniline. Only primary aromatic amines give diazonium salts, so the reaction in option (A) is not correct.\n(B) primary aliphatic amine gives alcohol + N[[SUB:2]]; (C) Hinsberg reaction of a primary amine gives a sulphonamide; (D) a secondary amine gives an N-nitrosoamine. All are correct."
+    "Tertiary aromatic amines like N,N-dimethylaniline undergo para-C-nitrosation with HNO₂ to give p-nitroso-N,N-dimethylaniline (–NO), NOT a diazonium salt (–N=NCl)."
   ],
   [
     "Nitrobenzene on reaction with conc. HNO[[SUB:3]]/H[[SUB:2]]SO[[SUB:4]] at 80$-$100[[SUP:o]]C forms which one of the following products?",
@@ -507,16 +507,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_22b2faf1aee2.webp]]"
   ],
   [
-    "In the reaction\n\nA is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q099_1.webp]]",
+    "In the reductive deamination reaction shown below, reagent A is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2013_q099_1.svg]]",
     [
-      "H[[SUB:3]]PO[[SUB:2]] and H[[SUB:2]]O",
-      "H[[SUP:+]]/H[[SUB:2]]O",
-      "HgSO[[SUB:4]]/H[[SUB:2]]SO[[SUB:4]]",
-      "Cu[[SUB:2]]Cl[[SUB:2]]"
+      "$\\text{H}_3\\text{PO}_2\\ \\text{and}\\ \\text{H}_2\\text{O}$",
+      "$\\text{H}^+/\\text{H}_2\\text{O}$",
+      "$\\text{HgSO}_4/\\text{H}_2\\text{SO}_4$",
+      "$\\text{Cu}_2\\text{Cl}_2$"
     ],
     1,
     "NEET 2013 · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "H[[SUB:3]]PO[[SUB:2]] and H[[SUB:2]]O works as a reducing agent."
+    "Hypophosphorous acid (H₃PO₂) with water (or ethanol) cleanly reduces the diazonium group (–N₂⁺Cl⁻) to –H, removing it from the ring."
   ],
   [
     "An organic compound (C[[SUB:3]]H[[SUB:9]]N) (A), when treated with nitrous acid, gave an alcohol and N[[SUB:2]] gas was evolved. (A) on warming with CHCl[[SUB:3]] and caustic potash gave (C) which on reduction gave isopropylmethylamine. Predict the structure of (A)",
@@ -533,38 +533,38 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following compounds is most basic?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q066_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q066_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q066_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q066_4.webp]]"
+      "p-Nitroaniline\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-mains_q066_opt1.svg]]",
+      "Benzylamine\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-mains_q066_opt2.svg]]",
+      "Acetanilide\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-mains_q066_opt3.svg]]",
+      "Aniline\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-mains_q066_opt4.svg]]"
     ],
     2,
     "AIPMT 2011 Mains · Aromatic Amines",
-    "In benzylamine the electron pair present on the nitrogen is not delocalised with the benzene ring."
+    "In benzylamine (PhCH₂NH₂), the nitrogen lone pair is localized on the aliphatic –CH₂NH₂ group and is NOT delocalized into the benzene ring, making it far more basic than aniline, acetanilide, or p-nitroaniline."
   ],
   [
-    "In a set of reactions m-bromobenzoic acid gave a product D. Identify the product D.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q104_1.webp]]",
+    "In the set of reactions shown below, m-bromobenzoic acid gave a product D. Identify D:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-prelims_q104_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q104_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q104_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q104_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q104_5.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-prelims_q104_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-prelims_q104_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-prelims_q104_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-prelims_q104_opt4.svg]]"
     ],
     3,
     "AIPMT 2011 Prelims · Aromatic Amines",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_49296e4f34d0.webp]]"
+    "m-Bromobenzoic acid\n(A) → m-bromobenzoyl chloride (B, SOCl₂) → m-bromobenzamide (C, NH₃) → m-bromoaniline (D, Hofmann bromamide degradation)."
   ],
   [
-    "What is the product obtained in the following reaction?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q105_1.webp]]",
+    "What is the product obtained in the following neutral reduction of nitrobenzene?\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-prelims_q105_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q105_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q105_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q105_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q105_5.webp]]"
+      "Phenylhydroxylamine\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-prelims_q105_opt1.svg]]",
+      "Azobenzene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-prelims_q105_opt2.svg]]",
+      "Azoxybenzene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-prelims_q105_opt3.svg]]",
+      "Aniline\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-prelims_q105_opt4.svg]]"
     ],
     1,
     "AIPMT 2011 Prelims · Aromatic Amines",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_2dcdcdf42d77.webp]]"
+    "Reduction of nitrobenzene with Zn dust and aqueous NH₄Cl (neutral medium) stops at N-phenylhydroxylamine (C₆H₅NHOH)."
   ],
   [
     "Acetamide is treated with the following reagents separately. Which one of these would yield methyl amine?",
@@ -591,16 +591,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Aryl amines react with nitrous acid to form diazonium salt.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_9a0dfd5e1389.webp]]"
   ],
   [
-    "Aniline in a set of the following reactions yielded a coloured product Y.\n\nThe structure of 'Y' would be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q119_1.webp]]",
+    "Aniline in the reaction sequence shown below yielded a coloured product Y. The structure of Y would be:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q119_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q119_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q119_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q119_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q119_5.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q119_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q119_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q119_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q119_opt4.svg]]"
     ],
     1,
     "AIPMT 2010 Prelims · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_0b3ed406c20f.webp]]"
+    "Diazotization of aniline gives benzenediazonium chloride (X), which couples at the para-position of N,N-dimethylaniline to give p-dimethylaminoazobenzene (yellow dye, option A)."
   ],
   [
     "Nitrobenzene can be prepared from benzene by using a mixture of conc. HNO[[SUB:3]] and conc. H[[SUB:2]]SO[[SUB:4]]. In the mixture, nitric acid acts as a/an",
@@ -615,28 +615,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_b178399571e2.webp]]\n\nNitric acid acts as a base by accepting a proton."
   ],
   [
-    "Predict the product.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q111_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q111_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q111_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q111_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q111_5.webp]]",
+    "Predict the major product of the following reaction:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q111_1.svg]]",
     [
-      "Option A",
-      "Option B",
-      "Option C",
-      "Option D"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q111_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q111_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q111_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q111_opt4.svg]]"
     ],
     4,
     "AIPMT 2009 · Aromatic Amines",
-    ""
+    "Secondary aromatic amines react with nitrous acid (NaNO₂ + HCl) to form yellow oily N-nitrosoamines: N-methyl-N-nitrosoaniline (option D)."
   ],
   [
-    "In a reaction of aniline a coloured product C was obtained.\n\nThe structure of C would be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q114_1.webp]]",
+    "In a reaction of aniline, a coloured product C was obtained. The structure of C would be:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2008_q114_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q114_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q114_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q114_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q114_5.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2008_q114_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2008_q114_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2008_q114_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2008_q114_opt4.svg]]"
     ],
     2,
     "AIPMT 2008 · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_83605e29dfd3.webp]]"
+    "Diazotization of aniline followed by para-coupling with N,N-dimethylaniline yields p-dimethylaminoazobenzene (butter yellow dye, option B)."
   ],
   [
     "Which one of the following on reduction with lithium aluminium hydride yields a secondary amine?",
@@ -675,64 +675,64 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_e472248cd3ca.webp]]"
   ],
   [
-    "Aniline in a set of reactions yielded a product D.\n\nThe structure of the product D would be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q108_1.webp]]",
+    "Aniline in the set of reactions shown below yielded a product D. The structure of product D would be:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q108_1.svg]]",
     [
-      "C[[SUB:6]]H[[SUB:5]]NHOH",
-      "C[[SUB:6]]H[[SUB:5]]NHCH[[SUB:2]]CH[[SUB:3]]",
-      "C[[SUB:6]]H[[SUB:5]]CH[[SUB:2]]NH[[SUB:2]]",
-      "C[[SUB:6]]H[[SUB:5]]CH[[SUB:2]]OH"
+      "$\\text{C}_6\\text{H}_5\\text{NHOH}$",
+      "$\\text{C}_6\\text{H}_5\\text{NHCH}_2\\text{CH}_3$",
+      "$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{NH}_2$",
+      "$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{OH}$"
     ],
     4,
     "AIPMT 2005 · Aromatic Amines",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5e355ad261e9.webp]]"
+    "Aniline → benzenediazonium chloride\n(A) → benzonitrile (B, Sandmeyer) → benzylamine (C, hydrogenation) → benzyl alcohol, C₆H₅CH₂OH (D, HNO₂)."
   ],
   [
-    "In a reaction of aniline a coloured product C was obtained. The structure of C would be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q108_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q108_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q108_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q108_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q108_5.webp]]",
+    "In the reaction sequence starting from aniline, a coloured product C was obtained. The structure of C would be:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2004_q108_1.svg]]",
     [
-      "Option A",
-      "Option B",
-      "Option C",
-      "Option D"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2004_q108_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2004_q108_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2004_q108_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2004_q108_opt4.svg]]"
     ],
     2,
     "AIPMT 2004 · Aromatic Amines",
-    ""
+    "Diazotization of aniline gives benzenediazonium chloride (B), which undergoes para-electrophilic azo coupling with N,N-dimethylaniline to give butter yellow dye (option B)."
   ],
   [
-    "The final product C, obtained in this reaction\n\nwould be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q115_1.webp]]",
+    "The final product C obtained in this reaction sequence would be:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q115_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q115_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q115_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q115_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q115_5.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q115_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q115_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q115_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q115_opt4.svg]]"
     ],
     3,
     "AIPMT 2003 · Aromatic Amines",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_eb486f4f715f.webp]]"
+    "Acetylation protects –NH₂ as –NHCOCH₃ (A); bromination occurs ortho to the stronger activating –NHCOCH₃ group (B); acid hydrolysis restores –NH₂ to give 2-bromo-4-methylaniline (C)."
   ],
   [
-    "Product 'P' in the above reaction is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q118_1.webp]]",
+    "In the reaction shown below, identify the product P:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2002_q118_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q118_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q118_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q118_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q118_5.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2002_q118_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2002_q118_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2002_q118_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2002_q118_opt4.svg]]"
     ],
     2,
     "AIPMT 2002 · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_335ab472eca8.webp]]"
+    "Addition of one equivalent of CH₃MgBr to the nitrile (–C≡N) group gives an imine salt, which hydrolyzes to the ketone 3-methoxyacetophenone (option B)."
   ],
   [
-    "Intermediates formed during reaction of\n\nare\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q111_1.webp]]",
+    "Which of the following intermediates are formed during the reaction of RCONH₂ with Br₂ and KOH (Hofmann bromamide reaction)?",
     [
-      "RCONHBr and RNCO",
-      "RNHCOBr and RNCO",
-      "RNH $-$ Br and RCONHBr",
-      "RCONBr[[SUB:2]]"
+      "$\\text{RCONHBr}\\ \\text{and}\\ \\text{RNCO}$",
+      "$\\text{RNHCOBr}\\ \\text{and}\\ \\text{RNCO}$",
+      "$\\text{RNHBr}\\ \\text{and}\\ \\text{RCONHBr}$",
+      "$\\text{RCONBr}_2$"
     ],
     1,
     "AIPMT 2001 · Diazonium Salts And Other Nitrogen Containing Compounds",
-    "The Hofmann bromamide reaction is as :\n\nRCONH[[SUB:2]] + Br[[SUB:2]] + KOH $\\rightarrow$ RNH[[SUB:2]]\n\nThe mechanism is as follows :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_33cc7466f34b.webp]]"
+    "In the Hofmann bromamide degradation, the amide reacts with Br₂/KOH to form N-bromoamide (RCONHBr), which undergoes rearrangement to an alkyl isocyanate (RNCO) before hydrolyzing to RNH₂."
   ],
   [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_2feeebcb77e2.webp]]\n\nthen A is",
@@ -795,16 +795,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "This is the carbylamine (isocyanide) reaction of a primary amine:\n$\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{NH}_{2}\\ +\\mathrm{CHCl}_{3}\\ +3\\mathrm{KOH}\\overset{\\Delta }{\\rightarrow \\leftarrow }\\ \\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{NC}\\ +3\\mathrm{KCl}\\ +3\\mathrm{H}_{2}\\ \\mathrm{O}$\nThe product is ethyl isocyanide (ethyl carbylamine), $\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{N}\\equiv \\mathrm{C}$, recognised by its very unpleasant smell.\nOnly primary amines give this reaction; secondary and tertiary amines do not."
   ],
   [
-    "An aniline on nitration gives\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1996_q099_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1996_q099_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1996_q099_3.webp]]",
+    "Aniline on direct nitration gives:",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_11e5da6cc30f.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_194b1747eb14.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d15fa82c02e8.webp]]",
-      "both (a) and (c)."
+      "p-Nitroaniline\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1996_q099_opt1.svg]]",
+      "2,4-Dinitrotoluene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1996_q099_opt2.svg]]",
+      "o-Nitroaniline\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1996_q099_opt3.svg]]",
+      "Both\n(A) and (C)"
     ],
     4,
     "AIPMT 1996 · Aromatic Amines",
-    "The $-\\mathrm{NH}_{2}$ group is strongly activating and ortho/para-directing, so nitration of aniline puts $-\\mathrm{NO}_{2}$ at the ortho and para positions.\nThe products are o-nitroaniline (structure (c)) and p-nitroaniline (structure (a)); the para isomer predominates because the ortho positions are more hindered.\nStructure (b) is a dinitrotoluene, which cannot be formed from aniline.\n(In practice mixed acid also oxidises aniline and, through the anilinium ion, gives much m-nitroaniline, so the $-\\mathrm{NH}_{2}$ group is first protected by acetylation.)"
+    "Direct nitration of aniline yields a mixture of para- and ortho-nitroaniline (along with substantial meta-nitroaniline via the anilinium ion in strongly acidic media)."
   ],
   [
     "Which product is formed, when acetonitrile is hydrolysed partially with cold concentrated HCl?",

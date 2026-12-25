@@ -15,19 +15,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "On the basis of polarity the correct order is\n$\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{OC}_{2}\\ \\mathrm{H}_{5}\\ <\\mathrm{CH}_{3}\\ \\mathrm{COCH}_{3}\\ <\\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}\\ <\\mathrm{CH}_{3}\\ \\mathrm{COOH}$\nSo correct order is\n$A<C<B<D$"
   ],
   [
-    "The pair of molecules that are metamers among the following is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q097_1.webp]]",
+    "The pair of molecules that are metamers among the following is:",
     [
-      "$\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}$ and $\\mathrm{CH}_{3}-\\mathrm{CH}\\ (\\mathrm{OH}\\ )-\\mathrm{CH}_{3}$",
-      "$\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{3}$ and $(\\mathrm{CH}_{3}\\ )_{2}\\mathrm{CHCH}_{2}\\ \\mathrm{CH}_{3}$",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_695b6281841a.webp]]",
-      "$\\mathrm{CH}_{3}\\mathrm{OCH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{3}\\ \\text{ and }\\ \\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{OCH}_{2}\\ \\mathrm{CH}_{3}$"
+      "Propan-1-ol and Propan-2-ol (position isomers) $\\mathrm{CH_3CH_2CH_2OH\\;\\&\\;CH_3CH(OH)CH_3}$",
+      "Pentane and Isopentane (chain isomers) $\\mathrm{C_5H_{12}\\;\\&\\;(CH_3)_2CHCH_2CH_3}$",
+      "Acetone and Propanal (functional isomers) $\\mathrm{CH_3COCH_3\\;\\&\\;CH_3CH_2CHO}$",
+      "Methyl propyl ether and Diethyl ether $\\mathrm{CH_3OC_3H_7\\;\\&\\;C_2H_5OC_2H_5}$"
     ],
     4,
     "NEET 2026 · Properties Preparation And Uses Of Ethers",
-    "Metamerism arises due to different alkyl chains on either side of the functional group in the molecule pair of molecules $\\mathrm{CH}_{3}\\mathrm{OCH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{3}$ and $\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{OCH}_{2}\\ \\mathrm{CH}_{3}$ are metamers of each other."
+    "Metamers have the same functional group (ether, –O–) but different alkyl chains attached on either side of the oxygen atom."
   ],
   [
-    "$\\text{ Match List I with List II: }$\n\nChoose the correct answer from the options given below :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q110_1.webp]]",
+    "Match List I with List II: A. Cumene → Phenol + acetone, B. CH₃COOH → CH₃CH₂OH, C. Propan-1-ol → Propan-2-ol, D. Benzene → Phenol. Reagents: (I) Oleum/NaOH/H⁺, (II) O₂/H₃O⁺, (III) EtOH/H⁺, H₂/cat, (IV) conc. H₂SO₄, Δ, H⁺/H₂O.",
     [
       "A-II, B-III, C-I, D-IV",
       "A-II, B-III, C-IV, D-I",
@@ -36,7 +36,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2026 · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a05ff6f475e8.webp]]\n\n$\\text{ }B.\\mathrm{CH}_{3}\\mathrm{COOH}\\ \\overset{\\text{ (i) }\\mathrm{CH}_{3}\\ \\mathrm{OH}\\ ,\\mathrm{H}^{+}}{\\underset{\\text{ (ii) }\\mathrm{H}_{2}\\ \\text{, catalyst }}{\\rightarrow \\leftarrow }}\\ \\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}$\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_93485e6423e5.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_0d41c85f71bb.webp]]"
+    "Cumene process (A-II), esterification + hydrogenolysis (B-III), dehydration + Markovnikov hydration (C-IV), and sulfonation-alkali fusion to phenol (D-I)."
   ],
   [
     "The functional group that can be identified through phthalein dye test is :",
@@ -51,7 +51,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Phthalein Dye test: Phenol on heating with phthalic anhydride in presence of concentrated sulphuric acid forms a colourless condensation compound called phenolphthalein. On further reaction with NaOH it gives pink colour.\nSo phenolic group is correct answer."
   ],
   [
-    "Identify D in the following sequence of reactions:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q136_1.webp]]",
+    "Identify D in the following sequence of reactions:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2024-re-examination_q136_1.svg]]",
     [
       "n-propyl alcohol",
       "isopropyl alcohol",
@@ -60,19 +60,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2024 (Re-Examination) · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_289376c266fb.webp]]"
+    "Ethanol → C₂H₅I\n(A) → C₂H₅MgI (B). Addition of ethylmagnesium iodide to formaldehyde (HCHO) followed by hydrolysis gives propan-1-ol (n-propyl alcohol, D)."
   ],
   [
-    "Which one of the following alcohols reacts instantaneously with Lucas reagent?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q107_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q107_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q107_3.webp]]",
+    "Which one of the following alcohols reacts instantaneously with Lucas reagent?",
     [
-      "$\\mathrm{CH}_{3}-\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ \\mathrm{OH}$",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_f7a4bef1384f.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_474a65f71d87.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a49efeb84c4c.webp]]"
+      "Butan-1-ol (1°) $\\mathrm{CH_3CH_2CH_2CH_2OH}$",
+      "Butan-2-ol (2°) $\\mathrm{CH_3CH_2CH(OH)CH_3}$",
+      "2-Methylpropan-1-ol (1°) $\\mathrm{(CH_3)_2CHCH_2OH}$",
+      "2-Methylpropan-2-ol (3°) $\\mathrm{(CH_3)_3COH}$"
     ],
     4,
     "NEET 2024 · Properties Preparation And Uses Of Alcohols",
-    "Tertiary alcohols react instantaneously with Lucas reagent and give immediate turbidity. In case of tertiary alcohols, they form halides easily with Lucas reagent (conc. $\\mathrm{HCl}$ and $\\mathrm{ZnCl}_{2}$)"
+    "Tertiary alcohols (2-methylpropan-2-ol) form a stable 3° carbocation immediately, producing instant turbidity with Lucas reagent (conc. HCl + anhyd. ZnCl₂)."
   ],
   [
     "The products $\\mathrm{A}$ and $\\mathrm{B}$ obtained in the following reactions, respectively, are\n$3\\mathrm{ROH}\\ +\\mathrm{PCl}_{3}\\ \\rightarrow \\ 3\\mathrm{RCl}\\ +\\mathrm{AROH}+\\mathrm{PCl}_{5}\\ \\rightarrow \\ \\mathrm{RCl}\\ +\\mathrm{HCl}\\ +\\mathrm{B}$",
@@ -87,52 +87,52 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Let's analyze the given reactions and determine the products $\\mathrm{A}$ and $\\mathrm{B}$.\nReaction with PCl[[SUB:3]]:\nWhen an alcohol ($\\mathrm{ROH}$) reacts with phosphorus trichloride ($\\mathrm{PCl}_{3}$), the hydroxyl group ($\\mathrm{OH}$) of the alcohol is replaced by a chloro group ($\\mathrm{Cl}$), resulting in the formation of an alkyl chloride ($\\mathrm{RCl}$). Additionally, the reaction produces phosphorous acid as a byproduct. This can be represented as:\n\n$3\\mathrm{ROH}\\ +\\mathrm{PCl}_{3}\\ \\rightarrow \\ 3\\mathrm{RCl}\\ +\\mathrm{H}_{3}\\ \\mathrm{PO}_{3}$\n\nHere, $\\mathrm{A}$ is $\\mathrm{H}_{3}\\mathrm{PO}_{3}$ (phosphorous acid).\nReaction with PCl[[SUB:5]]:\nWhen an alcohol reacts with phosphorus pentachloride ($\\mathrm{PCl}_{5}$), it also replaces the hydroxyl group with a chloro group. The reaction differs slightly in the byproducts; phosphorus oxychloride ($\\mathrm{POCl}_{3}$) and hydrogen chloride ($\\mathrm{HCl}$) are produced:\n\n$\\mathrm{ROH}+\\mathrm{PCl}_{5}\\ \\rightarrow \\ \\mathrm{RCl}\\ +\\mathrm{HCl}\\ +\\mathrm{POCl}_{3}$\n\nHere, $\\mathrm{B}$ is $\\mathrm{POCl}_{3}$ (phosphorus oxychloride).\nThus, in the reactions provided:\n\n• $\\mathrm{A}=\\mathrm{H}_{3}\\ \\mathrm{PO}_{3}$\n\n• $\\mathrm{B}=\\mathrm{POCl}_{3}$\n\nMatching these findings against the provided options, we see that Option D correctly identifies $\\mathrm{A}$ as $\\mathrm{H}_{3}\\mathrm{PO}_{3}$ and $\\mathrm{B}$ as $\\mathrm{POCl}_{3}$:\nOption D: $\\mathrm{H}_{3}\\mathrm{PO}_{3}$ and $\\mathrm{POCl}_{3}$\nThis is the correct answer."
   ],
   [
-    "Major products A and B formed in the following reaction sequence, are\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q143_1.webp]]",
+    "Major products A and B formed in the following reaction sequence are:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2024_q143_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q143_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q143_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q143_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q143_5.webp]]"
+      "A = 1-bromo-2-methylcyclohexane, B = 1-methylcyclohexene",
+      "A = 1-bromo-2-methylcyclohexane, B = 3-methylcyclohexene",
+      "A = 2-bromo-6-methylcyclohexanol, B = 2-methylcyclohexenol",
+      "A = 2-bromo-6-methylcyclohexanol, B = 2-methylcyclohexanone"
     ],
     1,
     "NEET 2024 · Properties Preparation And Uses Of Phenols",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_1a5b69af583e.webp]]"
+    "PBr₃ replaces –OH with –Br to give A. Dehydrobromination with alc. KOH/Δ yields the more substituted Saytzeff alkene, 1-methylcyclohexene (B)."
   ],
   [
-    "Consider the following reaction and identify the product (P).",
+    "Consider the following reaction and identify the product (P):\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2023_q094_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q094_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q094_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q094_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q094_4.webp]]"
+      "2-Methylbut-2-ene $\\mathrm{CH_3CH=C(CH_3)_2}$",
+      "2-Bromo-3-methylbutane $\\mathrm{CH_3CH(Br)CH(CH_3)_2}$",
+      "Neopentyl bromide $\\mathrm{(CH_3)_3CCH_2Br}$",
+      "2-Bromo-2-methylbutane $\\mathrm{CH_3CH_2C(Br)(CH_3)_2}$"
     ],
     4,
     "NEET 2023 · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_82fcc54ef385.webp]]"
+    "Protonation and loss of H₂O gives a 2° carbocation that undergoes a 1,2-hydride shift to form the more stable 3° carbocation, which traps Br⁻ to give 2-bromo-2-methylbutane."
   ],
   [
-    "Consider the following reaction\n\nIdentify products A and B :-\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q109_1.webp]]",
+    "Consider the following reaction. Identify products A and B:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2023_q109_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q109_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q109_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q109_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q109_5.webp]]"
+      "A = benzyl alcohol, B = iodobenzene $A=\\mathrm{PhCH_2OH},\\; B=\\mathrm{PhI}$",
+      "A = benzyl iodide, B = phenol $A=\\mathrm{PhCH_2I},\\; B=\\mathrm{PhOH}$",
+      "A = toluene, B = iodobenzene $A=\\mathrm{PhCH_3},\\; B=\\mathrm{PhI}$",
+      "A = toluene, B = phenol $A=\\mathrm{PhCH_3},\\; B=\\mathrm{PhOH}$"
     ],
     2,
     "NEET 2023 · Properties Preparation And Uses Of Ethers",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c5ee1adc9e8a.webp]]"
+    "The Ph–O bond resists cleavage due to resonance, while the benzylic C–O bond breaks easily via Sₙ1/Sₙ2 with HI, yielding benzyl iodide\n(A) and phenol (B)."
   ],
   [
     "Which amongst the following will be most readily dehydrated under acidic conditions?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q110_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q110_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q110_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q110_4.webp]]"
+      "Pentane-2,4-diol (no –NO₂ withdrawing group) $\\mathrm{CH_3CH(OH)CH_2CH(OH)CH_3}$",
+      "3-Nitrobutane-1,2-diol (strong -I near –OH) $\\mathrm{CH_3CH(NO_2)CH(OH)CH_2OH}$",
+      "4-Nitropentan-2-ol (-I group) $\\mathrm{CH_3CH(NO_2)CH_2CH_2CH(OH)CH_3}$",
+      "4-Nitropentan-2-ol isomer (-I near –OH) $\\mathrm{CH_3CH(NO_2)CH_2CH(OH)CH_3}$"
     ],
     1,
     "NEET 2023 · Properties Preparation And Uses Of Alcohols",
-    "Due to presence of conjugation in product.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_91c754383ea1.webp]]"
+    "Acid-catalyzed dehydration proceeds through a carbocation intermediate. Electron-withdrawing –NO₂ groups in B, C, and D destabilize the carbocation, so pentane-2,4-diol\n(A) dehydrates fastest."
   ],
   [
     "Match the reagents (List-I) with the product (List-II) obtained from phenol.\n\n[[TABLE]]\n[[TH]] || List-I || || List-II\n(a) || (i) NaOH (ii) CO${}_{2}$ (iii) H${}^{+}$ || (i) || Benzoquinone\n(b) || (i) Aqueous NaOH + CHCl${}_{3}$ (ii) H${}^{+}$ || (ii) || Benzene\n(c) || Zn dust, $\\Delta$ || (iii) || Salicyl aldehyde\n(d) || Na${}_{2}$Cr${}_{2}$O${}_{7}$, H${}_{2}$SO${}_{4}$ || (iv) || Salicylic acid\n[[/TABLE]]\n\nChoose the correct answer from the options given below :",
@@ -147,16 +147,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_e8371142b910.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d24e6940f190.webp]]"
   ],
   [
-    "Which one of the following reaction sequence is incorrect method to prepare phenol?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q118_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q118_2.webp]]",
+    "Which one of the following reaction sequences is an INCORRECT method to prepare phenol?",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ed162e2ef551.webp]]",
-      "Aniline, NaNO[[SUB:2]] + HCl, H[[SUB:2]]O, heating",
-      "Cumene, O[[SUB:2]], H[[SUB:3]]O[[SUP:+]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_0e1b590235dc.webp]]"
+      "Benzene, oleum, NaOH, H₃O⁺",
+      "Aniline, NaNO₂ + HCl, H₂O, heating",
+      "Cumene, O₂, H₃O⁺",
+      "Chlorobenzene, NaOH, STP conditions"
     ],
     4,
     "NEET 2022 Phase 2 · Properties Preparation And Uses Of Phenols",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4eadb33b7c6f.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_0f63b1913175.webp]]\n\nAt STP condition substitution at sp[[SUP:2]] carbon atom is not feasible."
+    "Dow's process (chlorobenzene → phenol) requires drastic conditions (623 K, 300 atm), not STP conditions, because of the strong aryl C–Cl bond."
   ],
   [
     "Given below are two statements:\nStatement I: The acidic strength of monosubstituted nitrophenol is higher than phenol because of electron withdrawing nitro group.\nStatement II : o-nitrophenol, m-nitrophenol and p-nitrophenol will have same acidic strength as they have one nitro group attached to the phenolic ring.\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
@@ -183,16 +183,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Primary, secondary and tertiary alcohols can be differentiated by their reaction with (HCl + anhy ZnCl[[SUB:2]]) Lucas reagent\n$\\bullet$ 3${}^{\\circ }$ alcohol $\\overset{ZnCl_{2}+HCl}{\\longrightarrow }$ Immediate turbidity at room temperature\n$\\bullet$ 2${}^{\\circ }$ alcohol $\\overset{ZnCl_{2}+HCl}{\\longrightarrow }$ Turbidity after 5 minutes at room temperature\n$\\bullet$ 1${}^{\\circ }$ alcohol $\\overset{ZnCl_{2}+HCl}{\\longrightarrow }$ Does not give turbidity at room temperature"
   ],
   [
-    "Which of the following substituted phenols is the strongest acid ?",
+    "Which of the following substituted phenols is the strongest acid?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q091_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q091_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q091_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q091_4.webp]]"
+      "p-Cresol $p\\text{-}\\mathrm{CH_3C_6H_4OH}$",
+      "p-Nitrophenol $p\\text{-}\\mathrm{NO_2C_6H_4OH}$",
+      "p-Methoxyphenol $p\\text{-}\\mathrm{CH_3OC_6H_4OH}$",
+      "p-Ethylphenol $p\\text{-}\\mathrm{C_2H_5C_6H_4OH}$"
     ],
     2,
     "NEET 2020 Phase 2 · Properties Preparation And Uses Of Phenols",
-    "A group that withdraws electrons stabilises the phenoxide ion and increases acidity; an electron-releasing group does the opposite.\n$-\\mathrm{NO}_{2}$ at the para position withdraws electrons by $-I$ and $-R$ effects and delocalises the negative charge of the phenoxide ion, so p-nitrophenol is the strongest acid.\n$-\\mathrm{CH}_{3}$, $-\\mathrm{C}_{2}\\ \\mathrm{H}_{5}$ (+I, hyperconjugation) and $-\\mathrm{OCH}_{3}$ (+R) release electrons, so these phenols are even weaker acids than phenol."
+    "The strongly electron-withdrawing –NO₂ group (-M, -I) stabilizes the p-nitrophenoxide conjugate base, making p-nitrophenol the strongest acid among the four."
   ],
   [
     "$\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}\\ =\\mathrm{CH}_{2}\\ \\overset{\\mathrm{B}_{2}\\mathrm{H}_{6}}{\\underset{\\mathrm{H}_{2}\\mathrm{O},\\text{ }\\mathrm{H}_{2}\\ \\mathrm{O}_{2}\\ ,\\text{ }\\bar{\\mathrm{OH}}}{\\rightarrow \\leftarrow }}\\ \\mathrm{Z}$\nWhat is Z?",
@@ -207,16 +207,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "This is hydroboration–oxidation.\n$\\mathrm{B}_{2}\\mathrm{H}_{6}$ adds across the C=C with boron going to the terminal (less substituted) carbon: $6\\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}\\ =\\mathrm{CH}_{2}\\ +\\mathrm{B}_{2}\\ \\mathrm{H}_{6}\\ \\rightarrow \\ 2(\\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ )_{3}\\mathrm{B}$\nAlkaline $\\mathrm{H}_{2}\\mathrm{O}_{2}$ replaces boron by –OH: $(\\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ )_{3}\\mathrm{B}+3\\mathrm{H}_{2}\\ \\mathrm{O}_{2}\\ \\overset{\\bar{\\mathrm{OH}}}{\\rightarrow \\leftarrow }\\ 3\\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}\\ +\\mathrm{B}(\\mathrm{OH}\\ )_{3}$\nNet result: anti-Markovnikov addition of water, so Z is butan-1-ol, $\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}$."
   ],
   [
-    "Anisole on cleavage with HI gives :",
+    "Anisole on cleavage with HI gives:",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q113_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q113_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q113_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q113_4.webp]]"
+      "Iodobenzene + CH₃OH $\\mathrm{C_6H_5I + CH_3OH}$",
+      "Phenol + C₂H₅I $\\mathrm{C_6H_5OH + C_2H_5I}$",
+      "Iodobenzene + C₂H₅OH $\\mathrm{C_6H_5I + C_2H_5OH}$",
+      "Phenol + CH₃I $\\mathrm{C_6H_5OH + CH_3I}$"
     ],
     4,
     "NEET 2020 Phase 1 · Properties Preparation And Uses Of Ethers",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_aacbed3fb1a6.webp]]"
+    "The aryl C–O bond in anisole is stronger due to partial double-bond character (resonance), so I⁻ attacks the methyl carbon via Sₙ2, yielding phenol and methyl iodide (CH₃I)."
   ],
   [
     "When vapours of a secondary alcohol is passed over heated copper at 573 K, the product formed is",
@@ -243,16 +243,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The ether carries a tertiary alkyl group, so cleavage by HI follows $\\mathrm{S}_{\\mathrm{N}}1$: after protonation the stable tert-butyl carbocation leaves and takes up $\\bar{\\mathrm{I}}$.\n$\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ -\\mathrm{O}-\\mathrm{C}(\\mathrm{CH}_{3}\\ )_{3}+\\mathrm{HI}\\ \\rightarrow \\ \\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}\\ +(\\mathrm{CH}_{3}\\ )_{3}\\mathrm{C}-\\mathrm{I}$\nWith excess HI the alcohol is converted further: $\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}\\ +\\mathrm{HI}\\ \\rightarrow \\ \\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{I}+\\mathrm{H}_{2}\\ \\mathrm{O}$.\nSo C is $\\mathrm{H}_{3}\\mathrm{C}-\\mathrm{CH}_{2}\\ -\\mathrm{CH}_{2}\\ -\\mathrm{I}$ and D is $\\mathrm{I}-\\mathrm{C}(\\mathrm{CH}_{3}\\ )_{3}$."
   ],
   [
-    "The structure of intermediate A in the following reaction, is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q106_1.webp]]",
+    "The structure of intermediate A in the following reaction is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019_q106_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q106_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q106_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q106_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q106_5.webp]]"
+      "Isopropyl phenyl ether $\\mathrm{C_6H_5-O-CH(CH_3)_2}$",
+      "Cumene hydroperoxide $\\mathrm{C_6H_5-C(CH_3)_2-O-O-H}$",
+      "Isopropyl phenyl peroxide $\\mathrm{C_6H_5-O-O-CH(CH_3)_2}$",
+      "1-Methylmethoxy-1-phenylperoxide $\\mathrm{C_6H_5-CH(CH_3)-O-O-CH_3}$"
     ],
     2,
     "NEET 2019 · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_2963bb0560fe.webp]]"
+    "Aerial oxidation of cumene inserts O₂ into the benzylic tertiary C–H bond to give cumene hydroperoxide (B), which undergoes acid-catalyzed Hock rearrangement to phenol and acetone."
   ],
   [
     "The compound A on treatment with Na gives\nB, and with PCl[[SUB:5]]\ngives C. B and C react together\nto give diethyl ether. A, B and C are in the order",
@@ -267,40 +267,40 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c2b395e20676.webp]]"
   ],
   [
-    "In the reaction,\n\nthe electrophile involved is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q105_1.webp]]",
+    "In the given reaction, the electrophile involved is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2018_q105_1.svg]]",
     [
-      "dichloromethyl cation ($C^{+}$HCl[[SUB:2]])",
-      "formyl cation ($C^{+}$HO)",
-      "dichloromethyl anion ($\\bar{C}$HCl[[SUB:2]])",
-      "dichlorocarbene (:CCl[[SUB:2]])"
+      "dichloromethyl cation $^+\\mathrm{CHCl_2}$",
+      "formyl cation $^+\\mathrm{CHO}$",
+      "dichloromethyl anion $^-\\mathrm{CHCl_2}$",
+      "dichlorocarbene $:\\mathrm{CCl_2}$"
     ],
     4,
     "NEET 2018 · Properties Preparation And Uses Of Phenols",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_584fe7d94a64.webp]]"
+    "In the Reimer-Tiemann reaction, CHCl₃ reacts with strong base (NaOH) to generate neutral dichlorocarbene (:CCl₂), which acts as the electrophile attacking the phenoxide ring."
   ],
   [
-    "Compound A, C8H10O, is found to react with NaOI (produced by reacting Y with NaOH) and yields a yellow precipitate with characteristic smell. A and Y are respectively\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q106_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q106_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q106_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q106_4.webp]]",
+    "Compound A (C₈H₁₀O) is found to react with NaOI (produced by reacting Y with NaOH) and yields a yellow precipitate with characteristic smell. A and Y are respectively:",
     [
-      "Option A",
-      "Option B",
-      "Option C",
-      "Option D"
+      "p-Tolylmethanol and I₂ $\\mathrm{p\\text{-}CH_3C_6H_4CH_2OH\\; and\\; I_2}$",
+      "2-Phenylethanol and I₂ $\\mathrm{C_6H_5CH_2CH_2OH\\; and\\; I_2}$",
+      "1-Phenylethanol and I₂ $\\mathrm{C_6H_5CH(OH)CH_3\\; and\\; I_2}$",
+      "2,4-Dimethylphenol and I₂ $\\mathrm{(CH_3)_2C_6H_3OH\\; and\\; I_2}$"
     ],
     3,
     "NEET 2018 · Properties Preparation And Uses Of Phenols",
-    ""
+    "A positive iodoform test (yellow CHI₃ ppt with NaOH + I₂) requires a CH₃CH(OH)– or CH₃CO– group. Only 1-phenylethanol (C₆H₅CH(OH)CH₃) contains this moiety."
   ],
   [
-    "Identify the major products P, Q and R in the\nfollowing sequence of reactions :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q107_1.webp]]",
+    "Identify the major products P, Q and R in the following sequence of reactions:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2018_q107_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q107_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q107_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q107_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q107_5.webp]]"
+      "P = cumene, Q = phenol, R = propan-2-ol $P=\\mathrm{PhCH(CH_3)_2},\\; Q=\\mathrm{PhOH},\\; R=\\mathrm{CH_3CH(OH)CH_3}$",
+      "P = n-propylbenzene, Q = benzaldehyde, R = benzoic acid $P=\\mathrm{PhCH_2CH_2CH_3},\\; Q=\\mathrm{PhCHO},\\; R=\\mathrm{PhCOOH}$",
+      "P = n-propylbenzene, Q = benzaldehyde, R = ethanol $P=\\mathrm{PhCH_2CH_2CH_3},\\; Q=\\mathrm{PhCHO},\\; R=\\mathrm{CH_3CH_2OH}$",
+      "P = cumene, Q = phenol, R = acetone $P=\\mathrm{PhCH(CH_3)_2},\\; Q=\\mathrm{PhOH},\\; R=\\mathrm{CH_3COCH_3}$"
     ],
     4,
     "NEET 2018 · Properties Preparation And Uses Of Phenols",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_81d58e609310.webp]]"
+    "Friedel-Crafts alkylation with 1-chloropropane undergoes carbocation rearrangement to form isopropylbenzene (cumene, P). Aerial oxidation and acid hydrolysis cleave cumene hydroperoxide into phenol (Q) and acetone (R)."
   ],
   [
     "The heating of phenyl methyl ether with HI produces",
@@ -317,26 +317,26 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which one is the most acidic compound?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q097_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q097_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q097_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q097_4.webp]]"
+      "Phenol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q097_opt1.svg]]",
+      "4-Nitrophenol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q097_opt2.svg]]",
+      "2,4,6-Trinitrophenol (Picric acid)\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q097_opt3.svg]]",
+      "4-Methylphenol (p-Cresol)\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q097_opt4.svg]]"
     ],
     3,
     "NEET 2017 · Properties Preparation And Uses Of Phenols",
-    "Electron withdrawing group at o and\np-position w.r.t. OH group of phenol, increase the\nacidic strength.\n\nPicric acid (2, 4, 6-trinitrophenol) is extremely more\nacidic among the given compounds due to the\npresence of three strong electron withdrawing\ngroups ( NO[[SUB:2]] group) at ortho and para-positions."
+    "Three strongly electron-withdrawing –NO₂ groups at the ortho and para positions stabilize the phenoxide ion by both -I and -M effects, making picric acid far more acidic than the others."
   ],
   [
-    "The reaction\n\ncan be classified as\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-1_q095_1.webp]]",
+    "The given reaction can be classified as:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-1_q095_1.svg]]",
     [
       "dehydration reaction",
       "Williamson alcohol synthesis reaction",
       "Williamson ether synthesis reaction",
-      "alcohol formation reaction."
+      "alcohol formation reaction"
     ],
     3,
     "NEET 2016 Phase 1 · Properties Preparation And Uses Of Ethers",
-    "The treatment of sodium alkoxide with a suitable alkyl halide to form an ether is called as Williamson ether synthesis reaction."
+    "Sodium alkoxide reacts with methyl iodide via an Sₙ2 mechanism to form an unsymmetrical ether (cyclopentyl methyl ether) — the Williamson ether synthesis."
   ],
   [
     "Reaction of phenol with chloroform in presence of dilute sodium hydroxide finally introduces which one of the following functional group?",
@@ -351,7 +351,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "This is Reimer–Tiemann reaction.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_1de6500d4a08.webp]]"
   ],
   [
-    "Which of the following reaction(s) can be used for the preparation of alkyl halides?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q091_1.webp]]",
+    "Which of the following reaction(s) can be used for the preparation of alkyl halides?\n\n$$\\text{(I) }\\text{CH}_3\\text{CH}_2\\text{OH}+\\text{HCl}\\xrightarrow{\\text{anh. ZnCl}_2}\\quad \\text{(II) }\\text{CH}_3\\text{CH}_2\\text{OH}+\\text{HCl}\\longrightarrow \\\\ \\text{(III) }(\\text{CH}_3)_3\\text{COH}+\\text{HCl}\\longrightarrow\\quad \\text{(IV) }(\\text{CH}_3)_2\\text{CHOH}+\\text{HCl}\\xrightarrow{\\text{anh. ZnCl}_2}$$",
     [
       "(I) and (II) only",
       "(IV) only",
@@ -360,19 +360,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2015 · Properties Preparation And Uses Of Alcohols",
-    "Lucas reagent [HCl + ZnCl[[SUB:2]]] can be used for\n\n1[[SUP:o]] / 2[[SUP:o]] / 3[[SUP:o]]-alcohol but if ZnCl[[SUB:2]] is absent then\nonly 3[[SUP:o]] alcohol can be used because it is most\nreactive due to 3[[SUP:o]] carbocation."
+    "Primary (I) and secondary (IV) alcohols require anhydrous ZnCl₂ (Lucas reagent) to react with HCl, whereas tertiary alcohols (III) react readily with HCl alone."
   ],
   [
-    "The reaction,\n\nis called\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q099_1.webp]]",
+    "The ether synthesis reaction shown below is called:\n\n$$(\\text{CH}_3)_3\\text{C}-\\text{ONa} + \\text{CH}_3\\text{CH}_2\\text{Cl} \\xrightarrow{-\\text{NaCl}} (\\text{CH}_3)_3\\text{C}-\\text{O}-\\text{CH}_2\\text{CH}_3$$",
     [
-      "Etard reaction",
-      "Gattermann-Koch reaction",
+      "Étard reaction",
+      "Gattermann–Koch reaction",
       "Williamson synthesis",
       "Williamson continuous etherification process"
     ],
     3,
     "AIPMT 2015 Cancelled Paper · Properties Preparation And Uses Of Ethers",
-    "Williamson synthesis is the best method for the preparation of ethers."
+    "SN2 reaction of an alkoxide ion with a primary alkyl halide to prepare an ether is the Williamson ether synthesis."
   ],
   [
     "Among the following sets of reactants which one produces anisole?",
@@ -411,28 +411,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The iodoform test is positive for alcohols\n\nwith formula R — CHOH — CH[[SUB:3]]\n.\n\nAmong C[[SUB:6]]H[[SUB:14]]O\nisomers, the ones with positive iodoform test are:\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_a413b1b39580.webp]]"
   ],
   [
-    "Phenol is distilled with Zn dust followed by Friedel-Crafts alkylation with propyl chloride in the presence of $\\mathrm{AlCl}_{3}$ to give a compound (B). (B) is oxidised in the presence of air to form the compound (C). The structural formula of (C) is",
+    "Phenol is distilled with Zn dust followed by Friedel–Crafts alkylation with propyl chloride in the presence of AlCl₃ to give (B).\n(B) is oxidised in air to form (C). The structural formula of\n(C) is:",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q121_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q121_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q121_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013-karnataka_q121_4.webp]]"
+      "Salicylic acid\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2013-karnataka_q121_opt1.svg]]",
+      "Cumene hydroperoxide\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2013-karnataka_q121_opt2.svg]]",
+      "2-hydroxycumene hydroperoxide\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2013-karnataka_q121_opt3.svg]]",
+      "Benzoic acid\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2013-karnataka_q121_opt4.svg]]"
     ],
     2,
     "NEET 2013 (Karnataka) · Properties Preparation And Uses Of Phenols",
-    "Distillation with zinc dust reduces phenol to benzene: $\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{OH}\\ +\\mathrm{Zn}\\ \\rightarrow \\ \\mathrm{C}_{6}\\ \\mathrm{H}_{6}\\ +\\mathrm{ZnO}$.\nIn the Friedel-Crafts alkylation the n-propyl carbocation rearranges by a hydride shift to the more stable isopropyl carbocation: $\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}^{+}\\ \\rightarrow \\ (\\mathrm{CH}_{3}\\ )_{2}\\mathrm{CH}^{+}$.\nSo (B) is isopropylbenzene (cumene), $\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{CH}\\ (\\mathrm{CH}_{3}\\ )_{2}$.\nCumene is oxidised by air at its tertiary benzylic C–H: $\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{CH}\\ (\\mathrm{CH}_{3}\\ )_{2}+\\mathrm{O}_{2}\\ \\rightarrow \\ \\mathrm{C}_{6}\\ \\mathrm{H}_{5}\\ \\mathrm{C}(\\mathrm{CH}_{3}\\ )_{2}-\\mathrm{O}-\\mathrm{O}-\\mathrm{H}$.\n(C) is cumene hydroperoxide; the ring carries no OH and no COOH group."
+    "Phenol → benzene (Zn dust) → isopropylbenzene/cumene (B, via carbocation rearrangement) → cumene hydroperoxide (C, aerial oxidation, option B)."
   ],
   [
-    "Among the following ethers, which one will produce methyl alcohol on treatment with hot concentrated HI?",
+    "Among the following ethers, which one will produce methyl alcohol (CH₃OH) on treatment with hot concentrated HI?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q095_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q095_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q095_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q095_4.webp]]"
+      "tert-butyl methyl ether $(\\text{CH}_3)_3\\text{C}-\\text{O}-\\text{CH}_3$",
+      "isobutyl methyl ether $(\\text{CH}_3)_2\\text{CHCH}_2-\\text{O}-\\text{CH}_3$",
+      "propyl methyl ether $\\text{CH}_3\\text{CH}_2\\text{CH}_2-\\text{O}-\\text{CH}_3$",
+      "sec-butyl methyl ether $\\text{CH}_3\\text{CH}_2\\text{CH(CH}_3)-\\text{O}-\\text{CH}_3$"
     ],
     1,
     "NEET 2013 · Properties Preparation And Uses Of Ethers",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_6da1143e781e.webp]]"
+    "Because (CH₃)₃C⁺ is a very stable tertiary carbocation, cleavage of tert-butyl methyl ether proceeds via SN1, giving tert-butyl iodide and methanol (CH₃OH)."
   ],
   [
     "Which of the following compounds can be used as antifreeze in automobile radiators?",
@@ -447,7 +447,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Glycol is used as an antifreeze in automobiles."
   ],
   [
-    "In the following sequence of reactions\n\nthe end product (C) is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q108_1.webp]]",
+    "In the following sequence of reactions, the end product C is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2012-prelims_q108_1.svg]]",
     [
       "acetone",
       "methane",
@@ -456,19 +456,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2012 Prelims · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_81b35f520c01.webp]]"
+    "CH₃Br → CH₃CN (A, KCN) → CH₃COOH (B, acidic hydrolysis) → CH₃CH₂OH (C, reduction by LiAlH₄ in ether)."
   ],
   [
-    "In the following reactions,\n\nthe major products (A) and (C) are respectively\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q102_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q102_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q102_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q102_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q102_5.webp]]",
+    "In the following reactions, the major products A and C are respectively:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-prelims_q102_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8f0b8aa49403.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4741ba981519.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_91dc5a2dee35.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c601779bc7fe.webp]]"
+      "$\\text{CH}_2=\\text{C(CH}_3)\\text{CH}_2\\text{CH}_3 \\text{ and } \\text{CH}_3\\text{CH(CH}_3)\\text{CH}_2\\text{CH}_2\\text{Br}$",
+      "$\\text{CH}_3\\text{C(CH}_3)=\\text{CHCH}_3 \\text{ and } \\text{CH}_3\\text{C(Br)(CH}_3)\\text{CH}_2\\text{CH}_3$",
+      "$\\text{CH}_2=\\text{C(CH}_3)\\text{CH}_2\\text{CH}_3 \\text{ and } \\text{CH}_3\\text{C(Br)(CH}_3)\\text{CH}_2\\text{CH}_3$",
+      "$\\text{CH}_3\\text{C(CH}_3)=\\text{CHCH}_3 \\text{ and } \\text{CH}_3\\text{CH(CH}_3)\\text{CH(Br)CH}_3$"
     ],
     2,
     "AIPMT 2011 Prelims · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_fb22a9435f2d.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b7f8d714f762.webp]]"
+    "Acid-catalysed dehydration with rearrangement yields the more substituted Saytzeff alkene 2-methylbut-2-ene (A). Subsequent Markovnikov addition of HBr (no peroxide) gives 2-bromo-2-methylbutane (C)."
   ],
   [
     "Among the following four compounds\n\n(i) Phenol\n\n(ii) Methyl phenol\n\n(iii) Meta-nitrophenol\n\n(iv) Para-nitrophenol\n\nThe acidity order is",
@@ -495,7 +495,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Glycerol when treated with excess HI\nproduces 2–iodopropane.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_9ad66b7f0cc9.webp]]"
   ],
   [
-    "Following compounds are given\n\nWhich of the above compound(s), on being warmed with iodine solution and NaOH, will give iodoform?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-mains_q071_1.webp]]",
+    "Which of the following compound(s), on being warmed with iodine solution and NaOH, will give iodoform (CHI₃)?\n\n$$\\text{(i) CH}_3\\text{CH}_2\\text{OH}\\quad \\text{(ii) CH}_3\\text{COCH}_3\\quad \\text{(iii) (CH}_3)_2\\text{CHOH}\\quad \\text{(iv) CH}_3\\text{OH}$$",
     [
       "(i), (iii) and (iv)",
       "Only (ii)",
@@ -504,7 +504,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2010 Mains · Properties Preparation And Uses Of Alcohols",
-    "The iodoform test is exhibited by ethyl\nalcohol, acetaldehyde, acetone, methyl ketones,\nthose alcohols which possess\nCH[[SUB:3]]CH(OH)— group,\nacetophenone, $\\alpha$-hydroxypropionic acid, keto acid,\n2-aminoalkanes, etc."
+    "Compounds containing CH₃CO– or CH₃CH(OH)– give a positive iodoform test: ethanol (i), acetone (ii), and propan-2-ol (iii). Methanol (iv) does not."
   ],
   [
     "Match the compounds given in List I with their characteristic reactions given in List II. Select the correct option.\n\n[[TABLE]]\n[[TH]]List I (Compounds) || List II (Reactions)\nA. || CH[[SUB:3]](CH[[SUB:2]])[[SUB:3]]NH[[SUB:2]] || (i) || Alkaline hydrolysis\nB. || CH[[SUB:3]]C$\\equiv$CH || (ii) || With KOH (alcohol) and CHCl[[SUB:3]] produces bad smell\nC. || CH[[SUB:3]]CH[[SUB:2]]COOCH[[SUB:3]] || (iii) || Gives white ppt. with ammoniacal AgNO[[SUB:3]]\nD. || CH[[SUB:3]]CH(OH)CH[[SUB:3]] || (iv) || With Lucas reagent cloudiness appears after 5 minutes\n[[/TABLE]]",
@@ -533,14 +533,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following compounds has the most acidic nature?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q114_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q114_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q114_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q114_4.webp]]"
+      "Benzyl alcohol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q114_opt1.svg]]",
+      "Phenol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q114_opt2.svg]]",
+      "Cyclohexanol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q114_opt3.svg]]",
+      "Dicyclohexylmethanol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q114_opt4.svg]]"
     ],
     2,
     "AIPMT 2010 Prelims · Properties Preparation And Uses Of Phenols",
-    "Phenol is most acidic among the given options. In phenol, the electron withdrawing phenyl ring polarises the O-H bond thereby facilitating the release of H[[SUP:+]].\n\nIn option (A) the -I effect of phenyl ring is diminished by -CH[[SUB:2]] group.\n\nMoreover, the phenolate ion is stabilised by resonance."
+    "Phenol is far more acidic than aliphatic/alicyclic alcohols because its conjugate base (phenoxide ion) is strongly stabilized by resonance over the benzene ring."
   ],
   [
     "HOCH[[SUB:2]]CH[[SUB:2]]OH on heating with periodic acid gives",
@@ -555,28 +555,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d96bcafccee9.webp]]"
   ],
   [
-    "Consider the following reaction :\n\nthe product Z is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q104_1.webp]]",
+    "Consider the following reaction sequence. The final product Z is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q106_1.svg]]",
     [
-      "CH[[SUB:3]]CH[[SUB:2]] $-$ O $-$ CH[[SUB:2]] $-$ CH[[SUB:3]]",
-      "CH[[SUB:3]] $-$ CH[[SUB:2]] $-$ O $-$ SO[[SUB:3]]H",
-      "CH[[SUB:3]]CH[[SUB:2]]OH",
-      "CH[[SUB:2]]$=$CH[[SUB:2]]"
+      "$\\text{CH}_3\\text{CH}_2\\text{OCH}_2\\text{CH}_3$",
+      "$\\text{CH}_3\\text{CH}_2\\text{OSO}_3\\text{H}$",
+      "$\\text{CH}_3\\text{CH}_2\\text{OH}$",
+      "$\\text{CH}_2=\\text{CH}_2$"
     ],
     3,
     "AIPMT 2009 · Properties Preparation And Uses Of Alcohols",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c57785af988c.webp]]"
+    "Ethanol → bromoethane (X, PBr₃) → ethene (Y, alc. KOH elimination) → ethyl hydrogen sulphate → ethanol (Z, hydrolysis)."
   ],
   [
-    "In the reaction :\n\nWhich of the following compounds will be formed?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q103_1.webp]]",
+    "In the reaction shown below, which of the following products will be formed?\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2007_q103_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q103_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q103_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q103_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q103_5.webp]]"
+      "$(\\text{CH}_3)_2\\text{CHCH}_3 + \\text{CH}_3\\text{CH}_2\\text{OH}$",
+      "$(\\text{CH}_3)_2\\text{CHCH}_2\\text{OH} + \\text{CH}_3\\text{CH}_3$",
+      "$(\\text{CH}_3)_2\\text{CHCH}_2\\text{OH} + \\text{CH}_3\\text{CH}_2\\text{I}$",
+      "$(\\text{CH}_3)_2\\text{CHCH}_2\\text{I} + \\text{CH}_3\\text{CH}_2\\text{OH}$"
     ],
     3,
     "AIPMT 2007 · Properties Preparation And Uses Of Ethers",
-    "In the cleavage of mixed ethers with two different alkyl groups, the alcohol and alkyl iodide that form depend on the nature of alkyl group. When primary or secondary alkyl groups are present, it is the lower alkyl group that forms alkyl iodide therefore\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d389589b3441.webp]]"
+    "SN2 cleavage by I⁻ attacks the less sterically hindered ethyl carbon rather than the β-branched isobutyl carbon, giving isobutyl alcohol and ethyl iodide (option C)."
   ],
   [
     "The general molecular formula, which represents the homologous series of alkanols is",
@@ -603,28 +603,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_369be08d937a.webp]]"
   ],
   [
-    "The major organic product in the reaction is\n\nCH[[SUB:3]] $-$ O $-$ CH(CH[[SUB:3]])[[SUB:2]] + HI $\\rightarrow$ products\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2006_q104_1.webp]]",
+    "The major organic products in the cleavage reaction of isopropyl methyl ether with HI are:\n\n$$(\\text{CH}_3)_2\\text{CH}-\\text{O}-\\text{CH}_3 + \\text{HI} \\longrightarrow \\ ?$$",
     [
-      "CH[[SUB:3]]I + (CH[[SUB:3]])[[SUB:2]]CHOH",
-      "CH[[SUB:3]]OH + (CH[[SUB:3]])[[SUB:2]]CHI",
-      "ICH[[SUB:2]]OCH(CH[[SUB:3]])[[SUB:2]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_0de3ff2172e7.webp]]"
+      "$\\text{CH}_3\\text{I} + (\\text{CH}_3)_2\\text{CHOH}$",
+      "$\\text{CH}_3\\text{OH} + (\\text{CH}_3)_2\\text{CHI}$",
+      "$\\text{ICH}_2\\text{OCH}(\\text{CH}_3)_2$",
+      "$\\text{CH}_3\\text{OC(I)}(\\text{CH}_3)_2$"
     ],
     1,
     "AIPMT 2006 · Properties Preparation And Uses Of Ethers",
-    "In case of unsymmetric ethers when treated with HI then I[[SUP:–]] attaches to smaller and less complex alkyl group as it follows S[[SUB:N]]2 mechanism\n\nCH[[SUB:3]] $-$ O $-$ CH(CH[[SUB:3]])[[SUB:2]] + HI $\\rightarrow$ CH[[SUB:3]]I + (CH[[SUB:3]])[[SUB:2]]CHOH"
+    "For a primary–secondary mixed ether, protonated ether undergoes SN2 attack by I⁻ at the less sterically hindered methyl carbon, giving CH₃I and isopropyl alcohol."
   ],
   [
-    "Which one of the following compounds is most acidic?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q103_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q103_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q103_3.webp]]",
+    "Which one of the following compounds is most acidic?",
     [
-      "Cl $-$ CH[[SUB:2]] $-$ CH[[SUB:2]] $-$ OH",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_33f0f69b33ff.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_ba07d7738a45.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a9ca7d80c6f3.webp]]"
+      "$\\text{ClCH}_2\\text{CH}_2\\text{OH}$",
+      "Phenol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q103_opt2.svg]]",
+      "o-Nitrophenol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q103_opt3.svg]]",
+      "o-Cresol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q103_opt4.svg]]"
     ],
     3,
     "AIPMT 2005 · Properties Preparation And Uses Of Alcohols",
-    "Phenols are more acidic than alcohols as they are resonance stabilised whereas alcohols are not.\n\nFurther –NO[[SUB:2]] is an electron withdrawing group which increases acidic character and facilitates release of proton, whereas –CH[[SUB:3]] is an electron donating group which decreases acidic character, thus removal of H[[SUP:+]] becomes difficult."
+    "The strongly electron-withdrawing –NO₂ group (–M, –I) stabilizes the o-nitrophenoxide conjugate base, making o-nitrophenol the most acidic among the four."
   ],
   [
     "Which one of the following will not form a yellow precipitate on heating with an alkaline solution of iodine?",
@@ -711,16 +711,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Methyl acetate, acetonitrile and acetamide have an electron-deficient carbon (C=O or C≡N) that $\\bar{\\mathrm{OH}}$ attacks: they are hydrolysed by alkali (ester → acetate + methanol, nitrile and amide → acetate + $\\mathrm{NH}_{3}$).\nDimethyl ether has no such multiple-bonded carbon, and $\\mathrm{CH}_{3}\\bar{\\mathrm{O}}$ is a very poor leaving group, so $\\bar{\\mathrm{OH}}$ does not attack it.\nEthers are therefore stable towards bases and nucleophiles."
   ],
   [
-    "Reaction of\n\nwith $R\\mathrm{MgX}$ leads to formation of\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1998_q101_1.webp]]",
+    "Reaction of ethylene oxide (oxirane) with a Grignard reagent (RMgX), followed by hydrolysis, leads to the formation of:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1998_q101_1.svg]]",
     [
-      "$R\\mathrm{CHOH}\\ R$",
-      "$R\\mathrm{CHOHCH}_{3}$",
-      "$R\\mathrm{CH}_{2}\\mathrm{CH}_{2}\\ \\mathrm{OH}$",
-      "$R_{2}\\mathrm{CHCH}_{2}\\mathrm{OH}$"
+      "$R\\text{CH}(\\text{OH})R$",
+      "$R\\text{CH}(\\text{OH})\\text{CH}_3$",
+      "$R\\text{CH}_2\\text{CH}_2\\text{OH}$",
+      "$R_2\\text{CHCH}_2\\text{OH}$"
     ],
     3,
     "AIPMT 1998 · Properties Preparation And Uses Of Alcohols",
-    "The compound is ethylene oxide (oxirane), a strained three-membered cyclic ether.\nThe nucleophilic $\\bar{R}$ of the Grignard reagent attacks a ring carbon and opens the ring: $R\\mathrm{MgX}\\ +\\mathrm{CH}_{2}\\mathrm{CH}_{2}\\ \\mathrm{O}\\ \\rightarrow \\ R\\mathrm{CH}_{2}\\mathrm{CH}_{2}\\ \\mathrm{OMgX}$.\nHydrolysis: $R\\mathrm{CH}_{2}\\mathrm{CH}_{2}\\ \\mathrm{OMgX}\\ +\\mathrm{H}_{2}\\mathrm{O}\\ \\rightarrow \\ R\\mathrm{CH}_{2}\\mathrm{CH}_{2}\\ \\mathrm{OH}\\ +\\mathrm{Mg}(\\mathrm{OH}\\ )\\mathrm{X}$\nSo a primary alcohol with two more carbon atoms than $R$ is formed."
+    "Nucleophilic ring opening of ethylene oxide by RMgX adds two carbons and yields a primary alcohol RCH₂CH₂OH after hydrolysis."
   ],
   [
     "When 3,3-dimethyl-2-butanol is heated with $\\mathrm{H}_{2}\\mathrm{SO}_{4}$, the major product obtained is",

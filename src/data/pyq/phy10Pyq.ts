@@ -51,7 +51,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$$\\begin{aligned}&{\\lambda}_{A}=\\frac{1}{2}{\\lambda}_{B} \\\\ &\\lambda=\\frac{1}{\\sqrt{2}\\pi{d}^2n} \\\\ &{d}_{A}=2{d}_{B} \\\\ &{\\lambda}_{A}=\\frac{1}{\\sqrt{2}\\pi{d}_{A}^2{n}_{A}} \\\\ &{\\lambda}_{B}=\\frac{1}{\\sqrt{2}\\pi{d}_{B}^2{n}_{B}} \\\\ &\\frac{{\\lambda}_{A}}{{\\lambda}_{B}}=\\frac{1}{2}=\\frac{{d}_{B}^2}{{d}_{A}^2}\\frac{{n}_{B}}{{n}_{A}} \\\\ &\\frac{{n}_{A}}{{n}_{B}}=\\frac{2\\cdot{d}_{B}^2}{{d}_{A}^2} \\\\ &\\frac{{n}_{A}}{{n}_{B}}=\\frac{2\\cdot{d}_{B}^2}{4{d}_{B}^2}=\\frac{1}{2}\\end{aligned}$$"
   ],
   [
-    "One mole of an ideal monatomic gas undergoes a cyclic process as shown in the figure. The total heat supplied to the gas is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q178_1.webp]]",
+    "One mole of an ideal monatomic gas undergoes a cyclic process a → b → c → d → a as shown in the figure. The total heat supplied to the gas is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/re-neet-2026_q178_1.svg]]",
     [
       "800 J",
       "400 J",
@@ -60,7 +60,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "RE-NEET 2026 · Zeroth And First Law of Thermodynamics",
-    "$\\text{For any cyclic process, change in internal energy}\\Delta U=0$\n\n[[IMG:/assets/pyq-diagrams/physics/diag_3be6fce12da0.webp]]\n\n$$\\begin{aligned}&\\text{Here, total heat exchange} \\\\ &\\begin{aligned}\\Delta Q & =W+\\Delta U \\\\ &=W \\\\ &=(300-100)(5-2) \\\\ &=200\\times 3 \\\\ &=600\\ \\mathrm{J}\\end{aligned}\\end{aligned}$$"
+    "For a cyclic process, ΔU = 0, so Q_net = W_net = area of the rectangle = (300 − 100)(5 − 2) = 200 × 3 = 600 J."
   ],
   [
     "A flask contains argon and chlorine in the ratio of $2:1$ by mass. The temperature of the mixture is ${27}^{\\circ}\\mathrm{C}$. The ratio of root mean square speed of the molecules of the two gases $(\\frac{{V}_{\\mathrm{rms}}^{\\mathrm{Ar}}}{{V}_{\\mathrm{rms}}^{\\mathrm{Cl}}})$ is:\n\n(Atomic mass of argon $=40.0\\mathrm{u}$ and molecular mass of chlorine $=70.0\\mathrm{u}$ )",
@@ -171,16 +171,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "A polyatomic gas has 3 translational, 3 rotational and $f$ vibration modes\n\n$$\\begin{aligned}&U=\\frac{3}{2}{k}_{B}T+\\frac{3}{2}{k}_{B}T+f{k}_{B}T \\\\ &U=(3+f){k}_{B}T \\\\ &{C}_{V}=(3+f)R \\\\ &{C}_{p}=(4+f)R \\\\ &\\frac{{C}_{p}}{{C}_{v}}=\\frac{4+f}{3+f}=\\gamma \\\\ &4+f=3\\gamma+f\\gamma \\\\ &4-3\\gamma=f(\\gamma-1)\\Rightarrow f=\\frac{4-3\\gamma}{\\gamma-1}\\end{aligned}$$"
   ],
   [
-    "A thermodynamic system is taken through the cycle $abcda$. The work done by the gas along the path $bc$ is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q164_1.webp]]",
+    "A thermodynamic system is taken through the cycle a → b → c → d → a. The work done by the gas along the path bc is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2024_q164_1.svg]]",
     [
       "Zero",
       "30 J",
-      "$-$90 J",
-      "$-$60 J"
+      "90 J",
+      "60 J"
     ],
     1,
     "NEET 2024 · Thermodynamics Process",
-    "Path $bc$ is an isochoric process.\n\n$\\therefore$ Work done by gas along path $bc$ is zero."
+    "Along path bc, the volume remains constant at 400 cm³ (isochoric process). Hence W = ∫P dV = 0."
   ],
   [
     "The following graph represents the $T$-$V$ curves of an ideal gas (where $T$ is the temperature and $V$ the volume) at three pressures ${P}_1,{P}_2$ and ${P}_3$ compared with those of Charles's law represented as dotted lines.\n\n[[IMG:/assets/pyq-diagrams/physics/diag_cedf9cd45848.webp]]\n\nThen the correct relation is :",
@@ -195,16 +195,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "At same temperature, curve with higher volume corresponds to lower pressure.\n\n$$\\begin{aligned}&{V}_3>{V}_2>{V}_1 \\\\ &\\Rightarrow{P}_1>{P}_2>{P}_3\\end{aligned}$$\n\n(We draw a straight line parallel to volume axis to get this)"
   ],
   [
-    "For the given cycle, the work done during isobaric process is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q130_1.webp]]",
+    "For the cyclic P–V diagram shown (isobaric expansion A→B at P = 300 N/m² from V = 1 m³ to 3 m³), the work done during the isobaric process is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2023-manipur_q130_1.svg]]",
     [
-      "200 J",
-      "Zero",
-      "400 J",
-      "600 J"
+      "200 J $200\\,\\text{J}$",
+      "Zero $0$",
+      "400 J $400\\,\\text{J}$",
+      "600 J $600\\,\\text{J}$"
     ],
     4,
     "NEET 2023 Manipur · Thermodynamics Process",
-    "[[IMG:/assets/pyq-diagrams/physics/diag_e6f9d7ca7b6b.webp]]\n\n$\\mathrm{AB}$ is isobaric process\n\n$$\\begin{aligned}&{\\mathrm{W}}_{\\mathrm{AB}}=\\mathrm{P}({\\mathrm{V}}_2-{\\mathrm{V}}_1) \\\\ &{\\mathrm{W}}_{\\mathrm{AB}}=3\\times{10}^2(3-1) \\\\ &{\\mathrm{W}}_{\\mathrm{AB}}=3\\times 100\\times 2 \\\\ &{\\ \\mathrm{W}}_{\\mathrm{AB}}=600\\ \\mathrm{J}\\end{aligned}$$"
+    "W_AB = P ΔV = 300 × (3 − 1) = 600 J."
   ],
   [
     "A container of volume $200{\\ \\mathrm{cm}}^3$ contains 0.2 mole of hydrogen gas and 0.3 mole of argon gas. The pressure of the system at temperature $200\\ \\mathrm{K}$ ($\\mathrm{R}=8.3{\\mathrm{JK}}^{-1}{\\ \\mathrm{mol}}^{-1}$) will be :-",
@@ -267,16 +267,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "All three vessels have equal volume and same temperature and pressure.\n\nFrom ideal gas equation\n\n$PV=nRT$\n\n$nR=\\frac{PV}{T}$\n\n$n=\\frac{PV}{RT}=$ constant\n\nSo, here all three vessels contains equal number of moles and number of gas molecules.\n\nNow, ${v}_{rms}=\\sqrt{\\frac{3RT}{M}}\\Rightarrow{v}_{rms}\\propto\\frac{1}{\\sqrt{M}}$\n\nHere, rms speed of helium is the largest."
   ],
   [
-    "An ideal gas undergoes four different processes from the same initial state as shown in the figure below. Those processes are adiabatic, isothermal, isobaric and isochoric. The curve which represents the adiabatic process among 1, 2, 3 and 4 is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q123_1.webp]]",
+    "An ideal gas undergoes four processes from the same initial state on a P–V diagram: 1 (vertical), 2 (steeper expansion), 3 (gentler expansion), 4 (horizontal). Which curve corresponds to the adiabatic process?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2022_q123_1.svg]]",
     [
-      "1",
-      "2",
-      "3",
-      "4"
+      "1 $1$",
+      "2 $2$",
+      "3 $3$",
+      "4 $4$"
     ],
     2,
     "NEET 2022 Phase 1 · Thermodynamics Process",
-    "${(\\frac{dP}{dV})}_{adiabatic}=-\\gamma P$\n\n${(\\frac{dP}{dV})}_{isothermal}=-P$\n${(\\frac{dP}{dV})}_{adiabatic}>{(\\frac{dP}{dV})}_{isothermal}$\n\n[[IMG:/assets/pyq-diagrams/physics/diag_6338b417d3ad.webp]]"
+    "Adiabatic expansion has a steeper slope (−γP/V) than isothermal expansion (−P/V), so curve 2 is adiabatic."
   ],
   [
     "The volume occupied by the molecules contained in 4.5 kg water at STP, if the intermolecular forces vanish away is",
@@ -327,16 +327,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$PV=nRT=\\frac{m}{{M}_0}RT$, where $m$ is the mass of the gas and ${M}_0$ its molar mass.\n\n$P=\\frac{m}{V}\\cdot\\frac{RT}{{M}_0}=\\frac{\\rho RT}{{M}_0}$.\n\nSo $\\rho=m/V$ is the mass density and ${M}_0$ is the molar mass."
   ],
   [
-    "The $P$-$V$ diagram for an ideal gas in a piston cylinder assembly undergoing a thermodynamic process is shown in the figure. The process is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2020-phase-2_q130_1.webp]]",
+    "The P–V diagram for an ideal gas shows a horizontal line at constant pressure from initial state to final state. The process is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2020-phase-2_q130_1.svg]]",
     [
-      "isothermal",
-      "adiabatic",
-      "isochoric",
-      "isobaric"
+      "isothermal $\\text{isothermal}$",
+      "adiabatic $\\text{adiabatic}$",
+      "isochoric $\\text{isochoric}$",
+      "isobaric $\\text{isobaric}$"
     ],
     4,
     "NEET 2020 Phase 2 · Thermodynamics Process",
-    "The process line is parallel to the $V$-axis: the volume increases while the pressure stays constant.\n\nA process at constant pressure is isobaric."
+    "A horizontal line on a P–V diagram represents constant pressure — an isobaric process."
   ],
   [
     "Three stars $A$, $B$, $C$ have surface temperatures ${T}_{A}$, ${T}_{B}$, ${T}_{C}$ respectively. Star $A$ appears bluish, star $B$ appears reddish and star $C$ yellowish. Hence,",
@@ -519,16 +519,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Using first law of thermodynamics,\n\n$\\Delta$Q = $\\Delta$U + $\\Delta$W\n\n$\\Rightarrow$ 54 × 4.18 = $\\Delta$U + 1.013 × 10[[SUP:5]](167.1 × 10[[SUP:–6]] – 0)\n\n$\\Rightarrow$ $\\Delta$U = 208.7 J"
   ],
   [
-    "The volume (V) of a monatomic\ngas varies with its temperature\n(T), as shown in the graph. The\nratio of work done by the gas,\nto the heat absorbed by it, when\nit undergoes a change from state\nA to state B, is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2018_q127_1.webp]]",
+    "The volume V of a monatomic ideal gas varies linearly with temperature T through the origin (isobaric process A → B). The ratio of work done W to heat absorbed Q is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2018_q127_1.svg]]",
     [
-      "$\\frac{2}{5}$",
-      "$\\frac{2}{3}$",
-      "$\\frac{1}{3}$",
-      "$\\frac{2}{7}$"
+      "2/5 $\\frac{2}{5}$",
+      "2/3 $\\frac{2}{3}$",
+      "1/3 $\\frac{1}{3}$",
+      "2/7 $\\frac{2}{7}$"
     ],
     1,
     "NEET 2018 · Thermodynamics Process",
-    "Gas is monatomic, so C[[SUB:p]] = $\\frac{5}{2}R$\n\nGiven process is isobaric.\n\n$\\therefore$ dQ = nC[[SUB:p]]dT\n\nor dQ = n$(\\frac{5}{2}R)$dT\n\nAlso, dW = PdV = nRdT ($\\because$ PV = nRT)\n\n$\\therefore$ Required ratio = $\\frac{dW}{dQ}$ = $\\frac{nRdT}{n(\\frac{5}{2}R)dT}$ = $\\frac{2}{5}$"
+    "At constant pressure, W/Q = (nRΔT) / (nC_pΔT) = R / (5R/2) = 2/5 for a monatomic gas."
   ],
   [
     "At what temperature will the rms speed of\noxygen molecules become just sufficient for\nescaping from the Earth’s atmosphere?\n(Given :\nMass of oxygen molecule (m) = 2.76 × 10[[SUP:–26]] kg,\nBoltzmann’s constant k[[SUB:B]]\n= 1.38 × 10[[SUP:–23]] J K[[SUP:–1]])",
@@ -567,16 +567,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Given r[[SUB:1]] = 12 cm , r[[SUB:2]] = 6 cm\n\nT[[SUB:1]] = 500 K and T[[SUB:2]] = 2 × 500 = 1000 K\n\nP[[SUB:1]] = 450 watt\n\nRate of power loss $P\\propto{r}^2{T}^4$\n\n$\\frac{{P}_1}{{P}_2}=\\frac{{r}_1^2{T}_1^4}{{r}_2^2{T}_2^4}$\n\n${P}_2={P}_1\\frac{{r}_1^2{T}_1^4}{{r}_2^2{T}_2^4}$\n\nSolving we get, P[[SUB:2]] = 1800 watt"
   ],
   [
-    "Thermodynamic processes are indicated in the following diagram.\n\nMatch the following\n\n[[TABLE]]\n[[TH]]Column-1 || Column-2\nP. Process I || A. Adiabatic\nQ. Process II || B. Isobaric\nR. Process III || C. Isochoric\nS. Process IV || D. Isothermal\n[[/TABLE]]\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2017_q133_1.webp]]",
+    "Four thermodynamic processes from state i are plotted on a P–V diagram (I: vertical, II: steeper drop, III: gentler drop, IV: horizontal). Match them with: A. Adiabatic, B. Isobaric, C. Isochoric, D. Isothermal.\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2017_q133_1.svg]]",
     [
-      "P $\\rightarrow$ C,  Q $\\rightarrow$ A,  R $\\rightarrow$ D,   S $\\rightarrow$ B",
-      "P $\\rightarrow$ C,  Q $\\rightarrow$ D,  R $\\rightarrow$ B,   S $\\rightarrow$ A",
-      "P $\\rightarrow$ D,  Q $\\rightarrow$ B,  R $\\rightarrow$ A,   S $\\rightarrow$ C",
-      "P $\\rightarrow$ A,  Q $\\rightarrow$ C,  R $\\rightarrow$ D,   S $\\rightarrow$ B"
+      "P→C, Q→A, R→D, S→B $I\\to C,\\;II\\to A,\\;III\\to D,\\;IV\\to B$",
+      "P→C, Q→D, R→B, S→A $I\\to C,\\;II\\to D,\\;III\\to B,\\;IV\\to A$",
+      "P→D, Q→B, R→A, S→C $I\\to D,\\;II\\to B,\\;III\\to A,\\;IV\\to C$",
+      "P→A, Q→C, R→D, S→B $I\\to A,\\;II\\to C,\\;III\\to D,\\;IV\\to B$"
     ],
     1,
     "NEET 2017 · Thermodynamics Process",
-    "Process I volume is constant hence, it is isochoric\n\nIn process IV, pressure is constant hence, it is isobaric."
+    "I is isochoric (C), II is steeper so adiabatic (A), III is isothermal (D), and IV is isobaric (B)."
   ],
   [
     "A gas mixture consists of 2 moles of O[[SUB:2]] and 4 moles of Ar at temperature T. Neglecting all vibrational modes, the total internal energy of the system is",
@@ -771,28 +771,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For n degrees of freedom, ${C}_{v}=\\frac{n}{2}R$\n\nAlso, ${C}_{p}-{C}_{v}=R$\n\n${C}_{p}={C}_{v}+R=\\frac{n}{2}R+R=(\\frac{n}{2}+1)R$\n\n$\\gamma=\\frac{{C}_{p}}{{C}_{v}}=\\frac{(\\frac{n}{2}+1)R}{\\frac{n}{2}R}=\\frac{n+2}{n}$\n\n$\\therefore$ $\\gamma=1+\\frac{2}{n}$"
   ],
   [
-    "One mole of an ideal diatomic gas undergoes a transition from A to B along a path AB as shown in the figure.\n\nThe change in internal energy of the gas during the transition is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q133_1.webp]]",
+    "One mole of an ideal diatomic gas undergoes a transition from A (5 kPa, 4 m³) to B (2 kPa, 6 m³) as shown. The change in internal energy ΔU of the gas is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2015-cancelled-paper_q133_1.svg]]",
     [
-      "20 J",
-      "$-$ 12 kJ",
-      "20 kJ",
-      "$-$ 20 kJ"
+      "20 J $20\\,\\text{J}$",
+      "12 kJ $12\\,\\text{kJ}$",
+      "20 kJ $20\\,\\text{kJ}$",
+      "−20 kJ $-20\\,\\text{kJ}$"
     ],
     4,
     "AIPMT 2015 Cancelled Paper · Degree of Freedom And Law of Equipartition of Energy",
-    "Change in internal energy from A $\\rightarrow$ B\n\n$\\Delta U=\\frac{f}{2}nR\\Delta T=\\frac{f}{2}nR({T}_{f}-{T}_{i})$\n\n$=\\frac{5}{2}\\{{P}_{f}{V}_{f}-{P}_{i}{V}_{i}\\}$\n\n(As gas is diatomic $\\therefore$ f = 5)\n\n$=\\frac{5}{2}\\{2\\times{10}^3\\times 6-5\\times{10}^3\\times 4\\}$\n\n$=\\frac{5}{2}\\{12-20\\}\\times{10}^3J=5\\times(-4)\\times{10}^3J$\n\n$\\therefore\\Delta U=-20KJ$"
+    "For diatomic gas (C_v = 5R/2): ΔU = (5/2)(P_B V_B − P_A V_A) = (5/2)(2×6 − 5×4) kJ = (5/2)(−8) kJ = −20 kJ."
   ],
   [
-    "Figure below shows two paths that may be taken by a gas to go from a state A to a state C.\n\nIn process AB, 400 J of heat is added to the system and in process BC, 100 J of heat is added to the system. The heat absorbed by the system in the process AC will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q134_1.webp]]",
+    "A gas goes from state A (2×10⁻³ m³, 2×10⁵ Pa) to C (4×10⁻³ m³, 6×10⁵ Pa) via ABC or AC. In AB, 400 J heat is added; in BC, 100 J heat is added. The heat absorbed by the system in process AC is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2015-cancelled-paper_q134_1.svg]]",
     [
-      "460 J",
-      "300 J",
-      "380 J",
-      "500 J"
+      "460 J $460\\,\\text{J}$",
+      "300 J $300\\,\\text{J}$",
+      "380 J $380\\,\\text{J}$",
+      "500 J $500\\,\\text{J}$"
     ],
     1,
     "AIPMT 2015 Cancelled Paper · Thermodynamics Process",
-    "[[IMG:/assets/pyq-diagrams/physics/diag_bda0f695e51f.webp]]\n\nConsidering the cyclic process ABCA\nQ[[SUB:cyclic]] = W = area of $\\Delta$ABC\n\n${Q}_{AB}+{Q}_{BC}+{Q}_{CA}=\\frac{1}{2}\\times BC\\times AB$\n\n$400+100+{Q}_{CA}=\\frac{1}{2}\\times(2\\times{10}^{-3})\\times 4\\times{10}^4$\n\n$400+100-{Q}_{AC}=40$\n\nHence, Q[[SUB:AC]] = 460 J"
+    "Along path ABC, ΔU = Q_ABC − W_ABC = 500 J − W_ABC. Using the P–V diagram areas for the two paths, Q_AC = 460 J."
   ],
   [
     "A monatomic gas at a pressure P, having a volume V expands isothermally to a volume 2V and then adiabatically to a volume 16V. The final pressure of the gas is (Take $\\gamma$ = 5/3)",
@@ -807,16 +807,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "First, isothermal expansion\n\n$PV=P'(2V);P'=\\frac{P}{2}$\n\nThen, adiabatic expansion\n\n$P'{(2V)}^{\\gamma}={P}_{f}{(16V)}^{\\gamma}$\n\n(For adiabatic process, PV[[SUP:$\\gamma$]] = constant)\n\n$\\frac{P}{2}(2V)={P}_{f}{(16V)}^{5/3}$\n\n${P}_{f}=\\frac{P}{2}{(\\frac{2V}{16V})}^{5/3}=\\frac{P}{2}{(\\frac{1}{8})}^{5/3}$\n\n$=\\frac{P}{2}{(\\frac{1}{{2}^3})}^{5/3}=\\frac{P}{2}(\\frac{1}{{2}^5})=\\frac{P}{64}$"
   ],
   [
-    "A thermodynamic system undergoes cyclic process ABCDA as shown in figure. The work done by the system in the cycle is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q137_1.webp]]",
+    "A thermodynamic system undergoes the cyclic process ABCDA as shown (two equal triangles traced in opposite senses). The work done by the system in the cycle is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2014_q137_1.svg]]",
     [
-      "P[[SUB:0]]V[[SUB:0]]",
-      "2P[[SUB:0]]V[[SUB:0]]",
-      "$\\frac{{P}_0{V}_0}{2}$",
-      "zero"
+      "P₀V₀ $P_0 V_0$",
+      "2P₀V₀ $2P_0 V_0$",
+      "P₀V₀ / 2 $\\frac{P_0 V_0}{2}$",
+      "zero $0$"
     ],
     4,
     "AIPMT 2014 · Thermodynamics Process",
-    "[[IMG:/assets/pyq-diagrams/physics/diag_0e08ced5e5cd.webp]]\n\nIn a cyclic process work done is equal to the area under the cycle and is positive if the cycle is clockwise and negative if anticlockwise. As is clear from figure,\n\n${W}_{AEDA}=+areaof\\Delta AED=+\\frac{1}{2}{P}_0{V}_0$\n\n${W}_{BCEB}=-areaof\\Delta BCE=-\\frac{1}{2}{P}_0{V}_0$\n\nThe net work done by the system is\n\n${W}_{net}={W}_{AEDA}+{W}_{BCEB}$\n\n$=+\\frac{1}{2}{P}_0{V}_0-\\frac{1}{2}{P}_0{V}_0=0$"
+    "The two symmetric triangular loops have equal areas with opposite orientations (+W and −W), so net work done is zero."
   ],
   [
     "The mean free path of molecules of a gas, (radius r) is inversely proportional to",
@@ -915,16 +915,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_74dd3a539141.webp]]\n\nAccording to ideal gas equation PV = nRT\n\n$\\Rightarrow V=\\frac{nRT}{P}$\n\nFor an isobaric process, P = constant and V $\\propto$ T\nTherefore, V – T graph is a straight line passing through origin. Slope of this line is inversely proportional to P.\nIn the given figure,\n\n(Slope)[[SUB:2]] > (Slope)[[SUB:1]]   $\\therefore$ P[[SUB:2]] < P[[SUB:1]]"
   ],
   [
-    "A gas is taken through the cycle\n\nA $\\rightarrow$ B $\\rightarrow$ C $\\rightarrow$ A, as shown. What is the net work done by the gas?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q132_1.webp]]",
+    "A gas is taken through the clockwise triangular cycle A → B → C → A as shown (V from 2×10⁻³ to 7×10⁻³ m³, P from 2×10⁵ to 6×10⁵ Pa). What is the net work done by the gas?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2013_q132_1.svg]]",
     [
-      "Zero",
-      "$-$ 2000 J",
-      "2000 J",
-      "1000 J"
+      "Zero $0$",
+      "−2000 J $-2000\\,\\text{J}$",
+      "2000 J $2000\\,\\text{J}$",
+      "1000 J $1000\\,\\text{J}$"
     ],
     4,
     "NEET 2013 · Thermodynamics Process",
-    "W[[SUB:net]] = Area of triangle ABC\n\n$=\\frac{1}{2}AC\\times BC$\n\n$=\\frac{1}{2}\\times 5\\times{10}^{-3}\\times 4\\times{10}^5=1000J$"
+    "Net work = area of triangle = ½ × (7 − 2)×10⁻³ × (6 − 2)×10⁵ = ½ × 5 × 4 × 10² = 1000 J."
   ],
   [
     "During an adiabatic process, the pressure of a gas is found to be proportional to the cube of its temperature. The ratio of $\\frac{{C}_{p}}{{C}_{v}}$ for the gas is",
@@ -975,28 +975,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Initial and final condition is same for all process\n\n$\\Delta{U}_1=\\Delta{U}_2=\\Delta{U}_3$\n\nfrom first law of thermodynamics\n\n$\\Delta Q=\\Delta U+\\Delta W$\n\nWork done\n\n$\\Delta{W}_1>\\Delta{W}_2>\\Delta{W}_3$   (Area of P.V. graph)\n\nSo $\\Delta{Q}_1>\\Delta{Q}_2>\\Delta{Q}_3$"
   ],
   [
-    "One mole of an ideal gas goes from an initial state A to final state B via two processes : It first undergoes isothermal expansion from volume V to 3V and then its volume is reduced from 3V to V at constant pressure. The correct P-V diagram representing the two process is",
+    "One mole of an ideal gas goes from initial state A to final state B via two processes: first isothermal expansion from V to 3V, then volume is reduced from 3V to V at constant pressure. Which P–V diagram is correct?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-prelims_q143_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q143_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q143_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q143_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q143_4.webp]]"
+      "B above A (incorrect) $\\text{wrong order}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-prelims_q143_opt1.svg]]",
+      "Sloped second step $\\text{not isobaric}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-prelims_q143_opt2.svg]]",
+      "Straight first step $\\text{not isothermal}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-prelims_q143_opt3.svg]]",
+      "Hyperbolic drop A→(3V), then horizontal return to B $PV=\\text{const},\\;P=\\text{const}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-prelims_q143_opt4.svg]]"
     ],
     4,
     "AIPMT 2012 Prelims · Thermodynamics Process",
-    "[[IMG:/assets/pyq-diagrams/physics/diag_15e4045c8afb.webp]]\n\nFrom the above P-V diagrams, (d) is correct, as from the question, the initial gas goes from volume V to 3V and then volume of the gas get reduced from 3V to V at constant pressure. In case of an isothermal expansion, P-V curve is rectangular hyperbola which is stated by (d)."
+    "Isothermal expansion is a hyperbola concave upward from A(V) to 3V, followed by a horizontal isobaric compression back to B(V)."
   ],
   [
-    "A thermodynamic system is taken through the cycle ABCD as shown in figure. Heat rejected by the gas during the cycle is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q144_1.webp]]",
+    "A thermodynamic system is taken through the cycle ABCD as shown in the figure (anticlockwise rectangle between V→3V and P→2P). The heat rejected by the gas during the cycle is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-prelims_q144_1.svg]]",
     [
-      "2PV",
-      "4PV",
-      "$\\frac{1}{2}$ PV",
-      "PV"
+      "2PV $2PV$",
+      "4PV $4PV$",
+      "½ PV $\\frac{1}{2}PV$",
+      "PV $PV$"
     ],
     1,
     "AIPMT 2012 Prelims · Thermodynamics Process",
-    "[[IMG:/assets/pyq-diagrams/physics/diag_8d05a7676d6d.webp]]\n\nIn a cyclic process,\n\n$\\Delta U=0$\n\nIn a cyclic process work done is equal to the area under the cycle and is positive if the cycle is clockwise and negative if anticlockwise.\n\n$\\therefore\\Delta$W = – Area of rectangle ABCD = – P(2V) = – 2PV\n\nAccording to first law of thermodynamics\n\n$\\Delta Q=\\Delta U+\\Delta W\\Rightarrow\\Delta Q=\\Delta W$\n\n(As $\\Delta U=0$)\n\ni.e., heat supplied to the system is equal to the work done\n\nSo heat absorbed, $\\Delta$Q = $\\Delta$W = – 2PV\n\n$\\therefore$ Heat rejected by the gas = 2PV"
+    "For an anticlockwise cycle, net work done on the gas is area = (3V − V)(2P − P) = 2PV. Since ΔU = 0, heat rejected = 2PV."
   ],
   [
     "A mass of diatomic gas $(\\gamma=1.4)$ at a pressure of 2 atmospheres is compressed adiabatically so that its temperature rises from 27[[SUP:o]]C to 927[[SUP:o]]C. The pressure of the gas in the final state is",
@@ -1539,16 +1539,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "A mercury thermometer works only while mercury is a liquid, i.e. between its freezing point (about $-{39}^{\\circ}\\mathrm{C}$) and its boiling point (about ${357}^{\\circ}\\mathrm{C}$).\n\nSo its upper limit is about ${360}^{\\circ}\\mathrm{C}$."
   ],
   [
-    "A thermodynamic system is taken from state $A$ to $B$ along $ACB$ and is brought back to $A$ along $BDA$ as shown in the $PV$ diagram. The net work done during the complete cycle is given by the area\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1992_q131_1.webp]]",
+    "A thermodynamic system is taken from state A to B along ACB and brought back to A along BDA. The net work done during the complete cycle is given by the area of:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-1992_q131_1.svg]]",
     [
-      "${P}_1ACB{P}_2{P}_1$",
-      "$ACBB'A'A$",
-      "$ACBDA$",
-      "$ADBB'A'A$"
+      "P₁ACBP₂P₁",
+      "ACBB'A'A",
+      "ACBDA",
+      "ADBB'A'A"
     ],
     3,
     "AIPMT 1992 · Thermodynamics Process",
-    "On a $P$–$V$ diagram the work in a process is the area under its curve, positive for expansion and negative for compression.\n\nAlong $ACB$ (expansion): ${W}_1=+$ area $ACBB'A'A$.\n\nAlong $BDA$ (compression): ${W}_2=-$ area $ADBB'A'A$.\n\nNet work ${W}_1+{W}_2$ = area enclosed by the loop, i.e. area $ACBDA$."
+    "The net work done in any closed cyclic process equals the area enclosed by the loop, i.e., ACBDA."
   ],
   [
     "If for a gas, $\\frac{R}{{C}_{V}}=0.67$, this gas is made up of molecules which are",

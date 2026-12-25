@@ -3,16 +3,16 @@ import { buildChapterPyqs, RawPyqTuple } from './pyqHelper';
 
 const RAW_PYQS: RawPyqTuple[] = [
   [
-    "Consider the following reaction, and choose the correct option.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q091_1.webp]]",
+    "Consider the Etard reaction (toluene + CrO₂Cl₂/CS₂, then H₃O⁺ → P). Choose the correct option:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/re-neet-2026_q091_1.svg]]",
     [
-      "Compound $\\mathbf{P}$ is obtained by the hydrogenation of benzoyl chloride with Pd on $\\mathrm{BaSO}_{4}$",
-      "On treating compound $\\mathbf{P}$ with saturated $\\mathrm{NaHCO}_{3}$ solution, brisk effervescence is observed",
-      "Compound $\\mathbf{P}$ can be prepared by treating benzene with anhydrous $\\mathrm{AlCl}_{3}$ and $\\mathrm{CH}_{3}\\mathrm{COCl}$",
-      "On treating with bromine water, compound $\\mathbf{P}$ gives a white precipitate"
+      "Compound P (benzaldehyde) is also obtained by hydrogenation of benzoyl chloride with Pd/BaSO₄",
+      "With saturated NaHCO₃, P gives brisk effervescence",
+      "P is prepared by benzene + anhyd. AlCl₃",
+      "With bromine water, P gives a white precipitate"
     ],
     1,
     "RE-NEET 2026 · Method Of Preparation For Aldehydes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_b86121ab9ea7.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_fe05b871e107.webp]]"
+    "Etard oxidation of toluene produces benzaldehyde (P), which is also prepared by Rosenmund reduction of benzoyl chloride using H₂ over Pd–BaSO₄."
   ],
   [
     "$\\text{ The compound that CANNOT be obtained from the aldol condensation reaction shown below, is }$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_a13c87497800.webp]]",
@@ -39,16 +39,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_759b48a70d6e.webp]]"
   ],
   [
-    "Compound $\\mathrm{P}(\\mathrm{C}_{8}\\ \\mathrm{H}_{8}\\ \\mathrm{O})$ gives a red orange precipitate with 2,4-DNP reagent and it does not reduce Fehling's reagent. On drastic oxidation with chromic acid, $P$ gives an aromatic product $Q$ that produces effervescence on treating with aq. $\\mathrm{NaHCO}_{3}$. Compounds P and Q , respectively, are :",
+    "Compound P gives a red-orange precipitate with 2,4-DNP reagent and does not reduce Fehling's reagent. On drastic oxidation with chromic acid, P gives an aromatic carboxylic acid Q. P and Q are:",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q103_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q103_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q103_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q103_4.webp]]"
+      "P = acetophenone, Q = 2-oxo-2-phenylacetic acid",
+      "P = p-tolualdehyde, Q = p-toluic acid",
+      "P = p-tolualdehyde, Q = terephthalic acid",
+      "P = acetophenone, Q = benzoic acid"
     ],
     4,
     "NEET 2026 · Tests For Aldehyde And Ketones",
-    "$\\text{ Degree of unsaturation }=(8+1)-(\\frac{8}{2})$\n$=9-4=5$\n$\\text{ In question it is mentioned that oxidation under drastic condition, therefore it must be ketone }$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_aabeaf8478a5.webp]]"
+    "Positive 2,4-DNP confirms a carbonyl group; negative Fehling's confirms a ketone (acetophenone). Drastic oxidation of acetophenone yields benzoic acid (Q)."
   ],
   [
     "In a test tube containing a salt, a few drops of dilute $\\mathrm{H}_{2}\\mathrm{SO}_{4}$ was added, which gave colourless vapours having the smell of vinegar. The vapours turned the blue litmus paper red.\nIdentify the correct anion from the following :",
@@ -63,16 +63,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c1d271aec135.webp]]\n\n$\\text{ So, correct Answer is : Acetate, }\\mathrm{CH}_{3}\\ \\bar{\\mathrm{COO}}$"
   ],
   [
-    "Identify the suitable reagent for the following conversion.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q091_1.webp]]",
+    "Identify the suitable reagent for the conversion of methyl benzoate to benzaldehyde:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2025_q091_1.svg]]",
     [
-      "(i) $\\mathrm{NaBH}_{4}$, (ii) $\\mathrm{H}^{+}/\\mathrm{H}_{2}\\ \\mathrm{O}$",
-      "$\\mathrm{H}_{2}\\ /\\mathrm{Pd}\\ -\\mathrm{BaSO}_{4}$",
-      "(i) $\\mathrm{LiAlH}_{4}$, (ii) $\\mathrm{H}^{+}/\\mathrm{H}_{2}\\ \\mathrm{O}$",
-      "(i) $\\mathrm{AlH}(\\mathrm{iBu}\\ )_{2}$, (ii) $\\mathrm{H}_{2}\\mathrm{O}$"
+      "(i) LiAlH₄, (ii) H₂O",
+      "H₂ / Pd–BaSO₄",
+      "(i) NaBH₄, (ii) H₂O",
+      "(i) DIBAL-H, (ii) H₂O"
     ],
     4,
     "NEET 2025 · Preparation Methods For Both Aldehydes And Ketones",
-    "Esters are reduced to aldehydes with DIBAL-H\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_9989918cdc04.webp]]"
+    "Diisobutylaluminium hydride (DIBAL-H) followed by aqueous workup selectively reduces esters to aldehydes without over-reduction to primary alcohols."
   ],
   [
     "The correct order of decreasing acidity of the following aliphatic acids is",
@@ -87,40 +87,40 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Electron donating group decreases the acidity of carboxylic acids.\nSo correct order is\n$\\mathrm{HCOOH}>\\mathrm{CH}_{3}\\ \\mathrm{COOH}\\ >(\\mathrm{CH}_{3}\\ )_{2}\\ \\mathrm{CHCOOH}\\ >(\\mathrm{CH}_{3}\\ )_{3}\\ \\mathrm{CCOOH}$"
   ],
   [
-    "The major product of the following reaction is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q135_1.webp]]",
+    "The major product of the following reaction is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2025_q135_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q135_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q135_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q135_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q135_5.webp]]"
+      "Diol from double reduction",
+      "Diketone",
+      "Hydroxy-nitrile (CN unreacted)",
+      "5-Hydroxy-5-phenylhexan-2-one (ketone → 3° alcohol, –CN → –COCH₃)"
     ],
     4,
     "NEET 2025 · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_bf1ae18079c2.webp]]"
+    "Excess CH₃MgBr adds once to the ketone (forming a 3° alcohol after H₃O⁺) and once to the nitrile (hydrolyzing the imine intermediate to a methyl ketone, –COCH₃)."
   ],
   [
-    "Select the incorrect reaction among the following :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q117_1.webp]]",
+    "Select the incorrect reaction among the following:",
     [
-      "$\\mathrm{CH}_{3}\\mathrm{COCl}\\ \\overset{\\mathrm{H}_{2}\\mathrm{O}}{\\underset{\\Delta }{\\rightarrow \\leftarrow }}\\ \\mathrm{CH}_{3}\\ \\mathrm{COOH}$",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_45fd7d1191a8.webp]]",
-      "$\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{OH}\\ \\overset{\\text{ (i) }\\mathrm{KMnO}_{4}\\ /\\bar{\\mathrm{OH}}}{\\underset{\\text{ (ii) }\\mathrm{H}_{3}\\ \\mathrm{O}^{\\oplus }}{\\rightarrow \\leftarrow }}\\ \\mathrm{CH}_{3}\\ \\mathrm{COOH}$",
-      "$\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}\\ \\overset{\\mathrm{CrO}_{3}-\\mathrm{H}_{2}\\ \\mathrm{SO}_{4}}{\\rightarrow \\leftarrow }\\ \\mathrm{CH}_{3}\\ \\mathrm{CH}_{2}\\ \\mathrm{COOH}$"
+      "CH₃COCl + H₂O/Δ → CH₃COOH $\\mathrm{CH_3COCl \\xrightarrow{H_2O/\\Delta} CH_3COOH}$",
+      "Benzamide + (i) LiAlH₄, (ii) H₂O → Benzoic acid $\\mathrm{PhCONH_2 \\xrightarrow{(i)\\,LiAlH_4\\;(ii)\\,H_2O} PhCOOH}$",
+      "Nitration/standard hydrolysis reaction",
+      "Propan-1-ol + CrO₃–H₂SO₄ → Propanoic acid $\\mathrm{CH_3CH_2CH_2OH \\xrightarrow{CrO_3\\text{-}H_2SO_4} CH_3CH_2COOH}$"
     ],
     2,
     "NEET 2024 (Re-Examination) · Preparation Properties And Uses Of Carboxylic Acids",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_c5153604b92e.webp]]"
+    "LiAlH₄ reduces amides (PhCONH₂) to primary amines (benzylamine, PhCH₂NH₂), not carboxylic acids."
   ],
   [
-    "Identify the correct reagents that would bring about the following transformation.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q127_1.webp]]",
+    "Identify the correct reagents that would bring about the following transformation:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2024_q127_1.svg]]",
     [
-      "(i) $\\mathrm{H}_{2}\\mathrm{O}/\\mathrm{H}^{+}$\n(ii) $\\mathrm{CrO}_{3}$",
-      "(i) $\\mathrm{BH}_{3}$\n(ii) $\\mathrm{H}_{2}\\mathrm{O}_{2}\\ /\\mathrm{O}^{\\ominus }\\mathrm{H}$\n(iii) PCC",
-      "(i) $\\mathrm{BH}_{3}$\n(ii) $\\mathrm{H}_{2}\\mathrm{O}_{2}\\ /\\mathrm{O}^{\\ominus }\\mathrm{H}$\n(iii) alk. $\\mathrm{KMnO}_{4}$",
-      "(i) $\\mathrm{H}_{2}\\mathrm{O}/\\mathrm{H}^{+}$\n(ii) PCC"
+      "(i) H₂O/H⁺ (ii) CrO₃",
+      "(i) B₂H₆ (ii) H₂O₂/OH⁻ (iii) PCC",
+      "(i) B₂H₆ (ii) H₂O₂/OH⁻ (iii) alk. KMnO₄",
+      "(i) HBr/peroxide (ii) PCC"
     ],
     2,
     "NEET 2024 · Method Of Preparation For Aldehydes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_0884ab576561.webp]]"
+    "Hydroboration-oxidation (B₂H₆, then H₂O₂/OH⁻) gives the anti-Markovnikov primary alcohol, which mild oxidant PCC converts selectively to the aldehyde."
   ],
   [
     "Fehling's solution 'A' is",
@@ -135,7 +135,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Fehling's solution is a chemical reagent used to differentiate between water-soluble carbohydrates and ketone-functional groups, and as a test for monosaccharides. It is used specially in the Fehling's test for reducing sugars. The test involves two solutions, generally known as Fehling's A and Fehling's B, which are mixed together and added to perform the test.\nFehling's solution 'A' is an aqueous solution of copper(II) sulfate. Thus, the correct option is:\nOption A: aqueous copper sulphate\nThe function of Fehling's A is to provide copper(II) ions, $Cu^{2+}$, which act as the oxidizing agent in the reaction with the reducing sugar. When Fehling's Solution A and B are mixed and heated with a reducing sugar, the copper(II) ions are reduced to copper(I) oxide, which precipitates as a red solid, indicating a positive result.\nFehling's Solution B, on the other hand, contains alkaline sodium potassium tartrate, which helps to maintain the solution in an alkaline condition and keeps the copper(II) ions in solution.\nThus, in summary, Fehling's A consists of aqueous copper sulfate, which directly matches with Option A."
   ],
   [
-    "Match List I with List II. List I List II (Reaction) (Reagents/Condition) A. I. B. II. CrO C. III. KMnO /KOH, D. IV. (i) O (ii) Zn-H O Choose the correct answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q134_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q134_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q134_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q134_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q134_5.webp]]",
+    "Match List I with List II: A. Alkene → 2 Ketone (reductive ozonolysis), B. Benzene + PhCOCl/AlCl₃ → Benzophenone, C. Cyclohexanol → Cyclohexanone, D. Ethylbenzene → Benzoate. Reagents: I. Anhyd. AlCl₃, II. CrO₃, III. KMnO₄/KOH, Δ, IV. (i) O₃ (ii) Zn-H₂O.",
     [
       "A-IV, B-I, C-III, D-II",
       "A-III, B-I, C-II, D-IV",
@@ -144,19 +144,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2024 · Preparation Properties And Uses Of Carboxylic Acids",
-    ""
+    "Reductive ozonolysis (A-IV), Friedel-Crafts acylation (B-I), CrO₃ oxidation of 2° alcohol to ketone (C-II), and side-chain oxidation with KMnO₄/KOH, Δ (D-III)."
   ],
   [
-    "For the given reaction:\n\n'P' is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q139_1.webp]]",
+    "For the given reaction, the major product 'P' is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2024_q139_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q139_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q139_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q139_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q139_5.webp]]"
+      "Cyclohexanecarbaldehyde",
+      "Cyclohexanecarboxylic acid",
+      "1,2-Dicyclohexylethane-1,2-diol",
+      "1,2-Dicyclohexylethane-1,2-dione"
     ],
     2,
     "NEET 2024 · Preparation Properties And Uses Of Carboxylic Acids",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_1dfe49d7001c.webp]]"
+    "Hot acidic KMnO₄ cleaves the internal C=C double bond oxidatively; each =CH– carbon is oxidized all the way to –COOH, giving cyclohexanecarboxylic acid."
   ],
   [
     "Consider the given reaction:\n$\\mathrm{CH}_{3}\\mathrm{COCH}_{3}\\ \\overset{\\text{ dil }\\mathrm{Ba}\\ (\\mathrm{OH}\\ )_{2}}{\\longrightarrow }\\ \\text{ ”X\" }$\nThe functional groups present in compound \"$\\mathrm{X}$\" are:",
@@ -171,19 +171,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_507aa57a4be2.webp]]\n\nFunctional groups present in product are alcohol and ketone."
   ],
   [
-    "Identify 'X' in above reactions\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q092_1.webp]]",
+    "Identify 'X' in the above reactions:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2023-manipur_q092_1.svg]]",
     [
-      "B${}_{2}$H${}_{6}$",
-      "LiAlH${}_{4}$",
-      "NaBH${}_{4}$",
-      "H${}_{2}$/Pd"
+      "B₂H₆ (diborane) $\\mathrm{B_2H_6}$",
+      "LiAlH₄ $\\mathrm{LiAlH_4}$",
+      "NaBH₄ $\\mathrm{NaBH_4}$",
+      "H₂/Pd $\\mathrm{H_2/Pd}$"
     ],
     1,
     "NEET 2023 Manipur · Preparation Properties And Uses Of Carboxylic Acids",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_90bc946db43c.webp]]"
+    "Diborane (B₂H₆) both reduces carboxylic acids cleanly to primary alcohols and carries out hydroboration-oxidation of alkenes to anti-Markovnikov primary alcohols."
   ],
   [
-    "The following conversion is known as:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q094_1.webp]]",
+    "The following conversion is known as:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2023-manipur_q094_1.svg]]",
     [
       "Stephen reaction",
       "Gattermann-Koch reaction",
@@ -192,7 +192,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2023 Manipur · Reactions Involving Aldehydes",
-    "Rosenmund reaction\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_57ac06347467.webp]]"
+    "Catalytic hydrogenation of benzoyl chloride to benzaldehyde using H₂ over Pd–BaSO₄ is the Rosenmund reduction."
   ],
   [
     "Reagents which can be used to convert alcohols to carboxylic acids, are\n(A) $\\mathrm{CrO}_{3}-\\mathrm{H}_{2}\\ \\mathrm{SO}_{4}$\n(B) $\\mathrm{K}_{2}\\mathrm{Cr}_{2}\\ \\mathrm{O}_{7}\\ +\\mathrm{H}_{2}\\ \\mathrm{SO}_{4}$\n(C) $\\mathrm{KMnO}_{4}+\\mathrm{KOH}\\ /\\mathrm{H}_{3}\\ \\mathrm{O}^{+}$\n(D) $\\mathrm{Cu},573\\ \\text{ }\\mathrm{K}$\n(E) $\\mathrm{CrO}_{3},(\\mathrm{CH}_{3}\\ \\mathrm{CO}\\ )_{2}\\ \\mathrm{O}$\nChoose the most appropriate answer from the options given below :",
@@ -207,100 +207,100 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_32047d52841a.webp]]"
   ],
   [
-    "Identify the product in the following reaction\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q113_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q113_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q113_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q113_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q113_5.webp]]",
+    "Identify the product in the following reaction:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2023-manipur_q113_1.svg]]",
     [
-      "Option A",
-      "Option B",
-      "Option C",
-      "Option D"
+      "Cyclobutanecarbonyl bromide",
+      "1-Bromocyclobutane-1-carboxylic acid",
+      "1-Bromo-1-chlorocyclobutane",
+      "Bromocyclobutane"
     ],
     2,
     "NEET 2023 Manipur · Preparation Properties And Uses Of Carboxylic Acids",
-    ""
+    "Substitution with KCN and hydrolysis gives cyclobutanecarboxylic acid. Hell-Volhard-Zelinsky (Br₂/red P, then H₂O) brominates the α-carbon to give 1-bromocyclobutane-1-carboxylic acid."
   ],
   [
-    "The major product formed in the following conversion is ___________.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q120_1.webp]]",
+    "The major product formed in the following conversion is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2023-manipur_q120_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q120_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q120_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q120_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q120_5.webp]]"
+      "1-(Prop-1-en-1-yl)cyclopent-1-ene (conjugated diene)",
+      "1-Allylcyclopent-1-ene (isolated diene)",
+      "2-(Prop-1-en-1-yl)cyclopentanone",
+      "3-(Prop-1-en-1-yl)cyclopent-1-ene"
     ],
     1,
     "NEET 2023 Manipur · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_982f07f00303.webp]]"
+    "NaBH₄ reduces both ketone groups to secondary alcohols. Acid-catalyzed dehydration (H₂SO₄, Δ) gives the most stable (most substituted and conjugated) diene: 1-(prop-1-en-1-yl)cyclopent-1-ene."
   ],
   [
-    "Identify product $(\\mathrm{A})$ in the following reaction :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q086_1.webp]]",
+    "Identify product\n(A) in the following reaction:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2023_q086_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q086_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q086_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q086_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q086_5.webp]]"
+      "Both ketones reduced to –CH(OH)CH₃",
+      "Both ketones reduced to –CH₂CH₂OH",
+      "Both ketones converted to –CH₃",
+      "Both –COCH₃ reduced to –CH₂CH₃ (ethyl groups)"
     ],
     4,
     "NEET 2023 · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_07c7f9842ae8.webp]]"
+    "Clemmensen reduction (Zn–Hg / conc. HCl) converts carbonyl groups (C=O) directly to methylene groups (–CH₂–), turning both –COCH₃ groups into –CH₂CH₃."
   ],
   [
-    "Complete the following reaction:\n\n[C] is _______.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q107_1.webp]]",
+    "Complete the following reaction: [C] is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2023_q107_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q107_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q107_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q107_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q107_5.webp]]"
+      "Cyclohexanecarboxylic acid",
+      "Cyclohex-1-ene-1-carbaldehyde",
+      "Cyclohex-1-ene-1-carboxylic acid",
+      "Cyclohexanol"
     ],
     3,
     "NEET 2023 · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_42820f6da282.webp]]"
+    "Heating cyclohexanone cyanohydrin with concentrated H₂SO₄ simultaneously hydrolyzes –CN to –COOH and dehydrates the tertiary –OH group to form cyclohex-1-ene-1-carboxylic acid."
   ],
   [
-    "Identify the major product obtained in the following reaction:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q114_1.webp]]",
+    "Identify the major product obtained in the following reaction:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2023_q114_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q114_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q114_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q114_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q114_5.webp]]"
+      "2-Acetylbenzyl alcohol",
+      "2-Acetylbenzoate ion (–CHO oxidized to –COO⁻, ketone intact)",
+      "2-(1-Hydroxyethyl)benzoate ion",
+      "2-(1-Hydroxyethyl)benzyl alcohol"
     ],
     2,
     "NEET 2023 · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_0876acb3748f.webp]]"
+    "Tollens' reagent selectively oxidizes the aldehyde group (–CHO) to carboxylate (–COO⁻) in alkaline medium without affecting the ketone group (–COCH₃)."
   ],
   [
-    "Identify the final product [D] obtained in the following sequence of reactions.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q119_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q119_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q119_3.webp]]",
+    "Identify the final product [D] obtained in the following sequence of reactions:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2023_q119_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_9f0af840510f.webp]]",
-      "C${}_{4}$H${}_{10}$",
-      "$\\mathrm{HC}\\equiv \\mathrm{C}^{\\ominus }\\ \\mathrm{Na}^{+}$",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_1ae150f368a0.webp]]"
+      "Biphenyl $\\mathrm{C_6H_5-C_6H_5}$",
+      "Ethane $\\mathrm{C_2H_6}$",
+      "Sodium acetylide $\\mathrm{HC\\equiv C^-Na^+}$",
+      "Ethylbenzene $\\mathrm{C_6H_5-CH_2CH_3}$"
     ],
     4,
     "NEET 2023 · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_90d28b9416e9.webp]]"
+    "CH₃CHO → ethanol [A] → ethene [B] → ethyl bromide [C]. Wurtz-Fittig coupling of C₂H₅Br and bromobenzene with Na/dry ether yields ethylbenzene [D]."
   ],
   [
-    "Which of the following reactions is not an example for nucleophilic addition-elimination reaction?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q102_1.webp]]",
+    "Which of the following reactions is NOT an example of nucleophilic addition-elimination reaction?",
     [
-      "CH[[SUB:3]]CHO + NH[[SUB:3]] $\\rightleftharpoons$ CH[[SUB:3]]CH = NH + H[[SUB:2]]O",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_cdc48b11904c.webp]]",
-      "CH[[SUB:3]]CHO + NH[[SUB:2]]OH $\\rightleftharpoons$ CH[[SUB:3]]CH = N $-$ OH + H[[SUB:2]]O",
-      "CH[[SUB:3]]CHO + C[[SUB:6]]H[[SUB:5]]NHNH[[SUB:2]] $\\rightleftharpoons$ CH[[SUB:3]]CH = N $-$ NHC[[SUB:6]]H[[SUB:5]] + H[[SUB:2]]O"
+      "Acetaldehyde + NH₃ → imine + H₂O $\\mathrm{CH_3CHO + NH_3 \\to CH_3CH=NH + H_2O}$",
+      "Acetaldehyde + NaHSO₃ ⇌ bisulfite adduct $\\mathrm{CH_3CHO + NaHSO_3 \\rightleftharpoons CH_3CH(OH)OSO_2Na}$",
+      "Acetaldehyde + NH₂OH → oxime + H₂O $\\mathrm{CH_3CHO + NH_2OH \\to CH_3CH=N-OH + H_2O}$",
+      "Acetaldehyde + phenylhydrazine → hydrazone + H₂O $\\mathrm{CH_3CHO + PhNHNH_2 \\to CH_3CH=N-NHPh + H_2O}$"
     ],
     2,
     "NEET 2022 Phase 2 · Chemical Reactions For Aldehydes And Ketones",
-    "It is an example of nucleophilic addition reaction\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_3dae4d4dabc0.webp]]"
+    "Reaction of aldehydes with NaHSO₃ is a reversible nucleophilic addition reaction with no elimination of water."
   ],
   [
-    "The product formed from the following reaction sequence is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q103_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q103_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q103_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q103_4.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q103_5.webp]]",
+    "The product formed from the following reaction sequence is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2022-phase-2_q099_1.svg]]",
     [
-      "Option A",
-      "Option B",
-      "Option C",
-      "Option D"
+      "Disubstituted hydroxyethylaniline",
+      "N-Ethylaniline $\\mathrm{C_6H_5-NH-CH_2CH_3}$",
+      "o-(1-Hydroxyethyl)aniline",
+      "p-(1-Hydroxyethyl)aniline"
     ],
-    3,
+    2,
     "NEET 2022 Phase 2 · Chemical Reactions For Aldehydes And Ketones",
-    ""
+    "Acetylation of aniline with Ac₂O/pyridine gives acetanilide (PhNHCOCH₃). Reduction of the amide with LiAlH₄ yields N-ethylaniline (PhNHCH₂CH₃)."
   ],
   [
     "Match List-I with List-II :\n\n[[TABLE]]\n[[TH]] || List-I (Reaction) || || List-II (Product formed)\n(a) || Gabriel synthesis || (i) || Benzaldehyde\n(b) || Kolbe synthesis || (ii) || Ethers\n(c) || Williamson synthesis || (iii) || Primary amines\n(d) || Etard reaction || (iv) || Salicylic acid\n[[/TABLE]]\n\nChoose the correct answer from the options given below :",
@@ -315,16 +315,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\bullet$ Gabriel phthalimide synthesis is used for preparation of aliphatic primary amines.\n$\\bullet$ Kolbe synthesis with phenol gives salicylic acid\n$\\bullet$ Williamson synthesis gives ether on reaction of alkyl halide and alcoxide\n$\\bullet$ Etard reaction gives benzaldehyde from benzene"
   ],
   [
-    "The incorrect method to synthesize benzaldehyde is",
+    "The incorrect method to synthesize benzaldehyde is:",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q124_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q124_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q124_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q124_4.webp]]"
+      "Benzonitrile + CH₃MgBr, followed by H₃O⁺ $\\mathrm{PhCN \\xrightarrow{(i)\\,CH_3MgBr\\;(ii)\\,H_3O^+} PhCOCH_3}$",
+      "Benzoyl chloride + H₂, Pd-BaSO₄ (Rosenmund) $\\mathrm{PhCOCl \\xrightarrow{H_2/Pd\\text{-}BaSO_4} PhCHO}$",
+      "Ethyl benzoate + DIBAL-H, followed by H₂O $\\mathrm{PhCOOEt \\xrightarrow{DIBAL\\text{-}H/H_2O} PhCHO}$",
+      "Toluene + CrO₂Cl₂, followed by H₃O⁺ in CS₂ (Etard) $\\mathrm{PhCH_3 \\xrightarrow{CrO_2Cl_2/CS_2} PhCHO}$"
     ],
     1,
     "NEET 2022 Phase 2 · Method Of Preparation For Aldehydes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_96527398069e.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_e9846b3e077a.webp]]"
+    "Reacting benzonitrile with CH₃MgBr followed by hydrolysis produces acetophenone (a ketone), not benzaldehyde."
   ],
   [
     "Given below are two statements :\nStatement I : The boiling points of aldehydes and ketones are higher than hydrocarbons of comparable molecular masses because of weak molecular association in aldehydes and ketones due to dipole - dipole interactions.\nStatement II : The boiling points of aldehydes and ketones are lower than the alcohols of similar molecular masses due to the absence of H-bonding.\nIn the light of the above statements, choose the most appropriate answer from the given below",
@@ -363,19 +363,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[TABLE]]\n[[TH]] || List - I (Products formed) || || List - II (Reaction of carbonyl compound with)\n(a) || Cyanohydrin || $\\rightarrow$ || HCN\n(b) || Acetal || $\\rightarrow$ || Alcohol\n(c) || Schiff's base || $\\rightarrow$ || RNH${}_{2}$\n(d) || Oxime || $\\rightarrow$ || NH${}_{2}$OH\n[[/TABLE]]\n\n(a) - (iv), (b) - (iii), (c) - (ii), (d) - (i)\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_df6826a5a789.webp]]"
   ],
   [
-    "Which one of the following is not formed when acetone reacts with 2-pentanone in the presence of dilute NaOH followed by heating?",
+    "Which one of the following is NOT formed when acetone reacts with 2-pentanone in the presence of dilute NaOH followed by heating?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q121_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q121_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q121_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q121_4.webp]]"
+      "4-Methylpent-3-en-2-one (self-aldol of acetone) $\\mathrm{CH_3COCH=C(CH_3)_2}$",
+      "4,5-Diethyl / branched C8 enone (invalid C-skeleton) $\\mathrm{CH_3CH_2COC(CH_3)=C(CH_2CH_3)_2}$",
+      "4-Methylhept-3-en-2-one (cross-aldol product) $\\mathrm{CH_3COCH=C(CH_3)CH_2CH_2CH_3}$",
+      "3,4-Dimethylhex-3-en-2-one (isomer) $\\mathrm{CH_3COC(CH_3)=C(CH_3)CH_2CH_3}$"
     ],
     2,
     "NEET 2022 Phase 1 · Chemical Reactions For Aldehydes And Ketones",
-    "Cross Aldol condensation reaction:\nBoth reactants contain $\\alpha$-Hydrogens, so multiple products are possible which are as follows:\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d4dd7a0b0a81.webp]]"
+    "The enone shown in option B cannot arise from any self- or cross-aldol condensation of acetone (C₃) and 2-pentanone (C₅)."
   ],
   [
-    "What is the IUPAC name of the organic compound formed in the following chemical reaction?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q107_1.webp]]",
+    "What is the IUPAC name of the organic compound formed in the following chemical reaction?\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2021_q107_1.svg]]",
     [
       "2-methylbutan-2-ol",
       "2-methylpropan-2-ol",
@@ -384,22 +384,22 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2021 · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_46f1e2345b67.webp]]\n\nIUPAC name of product is\n2-methylbutan-2-ol."
+    "Addition of ethylmagnesium bromide (C₂H₅MgBr) to acetone followed by acidic hydrolysis gives a tertiary alcohol: (CH₃)₂C(OH)CH₂CH₃, whose IUPAC name is 2-methylbutan-2-ol."
   ],
   [
-    "Consider the above reaction and identify the missing reagent/chemical.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q109_1.webp]]",
+    "Consider the given reaction and identify the missing reagent/chemical.\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2021_q109_1.svg]]",
     [
       "DIBAL-H",
-      "B[[SUB:2]]H[[SUB:6]]",
+      "B₂H₆",
       "Red Phosphorus",
       "CaO"
     ],
     4,
     "NEET 2021 · Chemical Reactions For Aldehydes And Ketones",
-    "In this reaction, removal of carbon dioxide takes place. So, this is a decarboxylation reaction. A decarboxylation reaction takes place with soda lime (NaOH + CaO).\n\nSo, missing reagent is CaO."
+    "Sodium propanoate heated with soda-lime (NaOH + CaO) undergoes decarboxylation to give ethane and Na₂CO₃."
   ],
   [
-    "Match List-I with List-II Choose the correct answer from the options given below.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q111_1.webp]]",
+    "Match List-I with List-II: (a) Benzene + CO, HCl (Anhyd. AlCl₃/CuCl), (b) R–CO–CH₃ + NaOX, (c) R–CH₂OH + R'COOH (conc. H₂SO₄), (d) R–CH₂COOH + (i) X₂/Red P, (ii) H₂O. List-II: (1) HVZ, (2) Gattermann-Koch, (3) Haloform, (4) Esterification.",
     [
       "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
       "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)",
@@ -408,31 +408,31 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2021 · Preparation Properties And Uses Of Carboxylic Acids",
-    ""
+    "Gattermann-Koch formylation = (a)-(ii); Haloform reaction = (b)-(iii); Fischer esterification = (c)-(iv); Hell-Volhard-Zelinsky (HVZ) = (d)-(i)."
   ],
   [
-    "The intermediate compound 'X' in the following chemical reaction is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q112_1.webp]]",
+    "The intermediate compound 'X' in the following chemical reaction is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2021_q112_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q112_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q112_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q112_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q112_5.webp]]"
+      "Chromium complex $\\mathrm{C_6H_5CH(OCrOHCl_2)_2}$",
+      "Benzylidene diacetate $\\mathrm{C_6H_5CH(OCOCH_3)_2}$",
+      "Benzal chloride $\\mathrm{C_6H_5CHCl_2}$",
+      "Benzyl chloride $\\mathrm{C_6H_5CH_2Cl}$"
     ],
     1,
     "NEET 2021 · Preparation Methods For Both Aldehydes And Ketones",
-    "This is Etard reaction in which reaction of toluene with chromyl chloride in CCl[[SUB:4]] followed by hydrolysis gives benzaldehyde. Toluene reacts with chromyl chloride to form a precipitate called the Etard complex.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d5277a954b4d.webp]]"
+    "In the Etard reaction, chromyl chloride (CrO₂Cl₂) oxidizes the methyl group of toluene to form a brown chromium complex intermediate C₆H₅CH(OCrOHCl₂)₂, which hydrolyzes to benzaldehyde."
   ],
   [
-    "The product formed in the following chemical reaction is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q113_1.webp]]",
+    "The product formed in the following chemical reaction is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2021_q113_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q113_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q113_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q113_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q113_5.webp]]"
+      "Both ketone and ester reduced (hemiacetal)",
+      "Only ester reduced to –CH₂CH₂OH",
+      "Ketone reduced and ester reduced to 2° alcohol",
+      "Only ring ketone reduced to –OH; ester –CH₂COOCH₃ intact"
     ],
     4,
     "NEET 2021 · Chemical Reactions For Aldehydes And Ketones",
-    "NaBH[[SUB:4]] is a reducing agent. It reduces carbonyl group into alcohols but does not reduce esters.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_8b6519050a9a.webp]]"
+    "NaBH₄ is a mild reducing agent that selectively reduces aldehydes and ketones to alcohols while leaving ester groups untouched."
   ],
   [
     "Identify compound (A) in the following reaction :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_26f6050a3b3d.webp]]",
@@ -447,28 +447,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\mathrm{H}_{2}$ over Pd poisoned with $\\mathrm{BaSO}_{4}$ is the Rosenmund reduction: an acyl chloride is reduced to an aldehyde.\n$\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{COCl}\\ +\\mathrm{H}_{2}\\overset{\\mathrm{Pd}/\\mathrm{BaSO}_{4}}{\\rightarrow \\leftarrow }\\ \\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{CHO}\\ +\\mathrm{HCl}$\nThe product is benzaldehyde, so A is benzoyl chloride; the poisoned catalyst stops the reduction at the aldehyde stage.\nBenzoic acid, toluene and acetophenone are not converted into benzaldehyde by this reagent."
   ],
   [
-    "Which of the following acid will form an (a) Anhydride on heating and (b) Acid imide on strong heating with ammonia?",
+    "Which of the following acids will form (a) an anhydride on heating and (b) an acid imide on strong heating with ammonia?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q107_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q107_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q107_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q107_4.webp]]"
+      "3-Hydroxybenzoic acid $\\mathrm{3\\text{-}OH\\text{-}C_6H_4COOH}$",
+      "Phthalic acid (benzene-1,2-dicarboxylic acid) $\\mathrm{1,2\\text{-}C_6H_4(COOH)_2}$",
+      "Isophthalic acid (benzene-1,3-dicarboxylic acid) $\\mathrm{1,3\\text{-}C_6H_4(COOH)_2}$",
+      "Terephthalic acid (benzene-1,4-dicarboxylic acid) $\\mathrm{1,4\\text{-}C_6H_4(COOH)_2}$"
     ],
     2,
     "NEET 2020 Phase 2 · Preparation Properties And Uses Of Carboxylic Acids",
-    "A cyclic anhydride and a cyclic imide can form only when the two –COOH groups are close together (ortho), giving a five-membered ring.\nPhthalic acid (benzene-1,2-dicarboxylic acid) on heating: $\\mathrm{C}_{6}\\mathrm{H}_{4}\\ (\\mathrm{COOH}\\ )_{2}\\ \\overset{\\Delta }{\\rightarrow \\leftarrow }\\ \\mathrm{C}_{6}\\ \\mathrm{H}_{4}\\ (\\mathrm{CO}\\ )_{2}\\mathrm{O}+\\mathrm{H}_{2}\\ \\mathrm{O}$ (phthalic anhydride).\nWith ammonia on strong heating: $\\mathrm{C}_{6}\\mathrm{H}_{4}\\ (\\mathrm{COOH}\\ )_{2}+\\mathrm{NH}_{3}\\ \\overset{\\mathrm{strong}\\text{ }\\Delta }{\\rightarrow \\leftarrow }\\ \\mathrm{C}_{6}\\ \\mathrm{H}_{4}\\ (\\mathrm{CO}\\ )_{2}\\mathrm{NH}\\ +2\\mathrm{H}_{2}\\ \\mathrm{O}$ (phthalimide).\nIsophthalic (meta) and terephthalic (para) acids cannot close such a ring, and 3-hydroxybenzoic acid has only one –COOH group."
+    "Ortho-dicarboxylic acids (phthalic acid) readily undergo intramolecular dehydration to form phthalic anhydride and with NH₃ on strong heating form phthalimide."
   ],
   [
-    "Identify compound X in the following sequence of reactions :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q109_1.webp]]",
+    "Identify compound X in the following sequence of reactions:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2020-phase-1_q109_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q109_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q109_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q109_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-1_q109_5.webp]]"
+      "Benzyl chloride $\\mathrm{C_6H_5CH_2Cl}$",
+      "Benzal chloride $\\mathrm{C_6H_5CHCl_2}$",
+      "Benzotrichloride (missing H typo) $\\mathrm{C_6H_5CCl_2}$",
+      "Chlorobenzene $\\mathrm{C_6H_5Cl}$"
     ],
     2,
     "NEET 2020 Phase 1 · Preparation Methods For Both Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_b3e01885e780.webp]]"
+    "Free-radical chlorination of toluene yields benzal chloride (C₆H₅CHCl₂, X), which on hydrolysis with water at 373 K gives benzaldehyde (industrial method)."
   ],
   [
     "Reaction between benzaldehyde and acetophenone in presence of dilute NaOH is known as :",
@@ -495,16 +495,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_7e4f8d8b852f.webp]]"
   ],
   [
-    "The reaction that does not give benzoic acid as the major product is",
+    "The reaction that does not give benzoic acid as the major product is:",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019-odisha_q080_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019-odisha_q080_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019-odisha_q080_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019-odisha_q080_4.webp]]"
+      "Benzyl alcohol + KMnO₄/H⁺\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019-odisha_q080_opt1.svg]]",
+      "Benzyl alcohol + K₂Cr₂O₇\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019-odisha_q080_opt2.svg]]",
+      "Acetophenone + (i) NaOCl, (ii) H₃O⁺\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019-odisha_q080_opt3.svg]]",
+      "Benzyl alcohol + PCC\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019-odisha_q080_opt4.svg]]"
     ],
     4,
     "NEET 2019 (Odisha) · Preparation Properties And Uses Of Carboxylic Acids",
-    "Acidified $\\mathrm{KMnO}_{4}$ and $\\mathrm{K}_{2}\\mathrm{Cr}_{2}\\ \\mathrm{O}_{7}$ are strong oxidising agents: they oxidise benzyl alcohol ($\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}$) completely to benzoic acid.\nNaOCl converts the methyl ketone acetophenone ($\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{COCH}_{3}$) into sodium benzoate (haloform reaction); $\\mathrm{H}_{3}\\mathrm{O}^{+}$ then gives benzoic acid.\nPCC is a mild oxidising agent and stops at the aldehyde stage: $\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{CH}_{2}\\ \\mathrm{OH}\\ \\rightarrow \\ \\mathrm{C}_{6}\\ \\mathrm{H}_{5}\\ \\mathrm{CHO}$ (benzaldehyde).\nSo the reaction with PCC does not give benzoic acid."
+    "Pyridinium chlorochromate (PCC) is a mild oxidizing agent that stops at the aldehyde stage, converting benzyl alcohol to benzaldehyde rather than benzoic acid."
   ],
   [
     "Carboxylic acids have higher boiling points\nthan aldehydes, ketones and even alcohols of\ncomparable molecular mass. It is due to their",
@@ -521,29 +521,29 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Of the following, which is the product formed when cyclohexanone undergoes aldol condensation followed by heating?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q098_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q098_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q098_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q098_4.webp]]"
+      "2-Cyclohexylidenecyclohexanone\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q098_opt1.svg]]",
+      "2-Cyclohexylcyclohexanol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q098_opt2.svg]]",
+      "Diketone coupling product\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q098_opt3.svg]]",
+      "2-(2-Hydroxycyclohexyl)cyclohexanone\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q098_opt4.svg]]"
     ],
     1,
     "NEET 2017 · Preparation Methods For Both Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_279cd9511e55.webp]]"
+    "Self-aldol addition of two cyclohexanone molecules followed by dehydration on heating forms the α,β-unsaturated ketone 2-cyclohexylidenecyclohexanone."
   ],
   [
-    "Consider the reactions,\n\nIdentify A, X, Y and Z.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q099_1.webp]]",
+    "Consider the given reactions. Identify A, X, Y and Z.\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q099_1.svg]]",
     [
-      "A-Methoxymethane, X-Ethanol,\n\nY-Ethanoic acid, Z-Semicarbazide.",
-      "A-Ethanal, X-Ethanol,\n\nY-But-2-enal, Z-Semicarbazone.",
-      "A-Ethanol, X-Acetaldehyde,\n\nY-Butanone, Z-Hydrazone.",
-      "A-Methoxymethane, X-Ethanoic acid,\n\nY-Acetate ion, Z-Hydrazine."
+      "A-Methoxymethane, X-Ethanol, Y-Ethanoic acid, Z-Semicarbazide.",
+      "A-Ethanal, X-Ethanol, Y-But-2-enal, Z-Semicarbazone.",
+      "A-Ethanol, X-Acetaldehyde, Y-Butanone, Z-Hydrazone.",
+      "A-Methoxymethane, X-Ethanoic acid, Y-Acetate ion, Z-Hydrazine."
     ],
     2,
     "NEET 2017 · Chemical Reactions For Aldehydes And Ketones",
-    "Since, A gives silver mirror test, it must be\nan aldehyde and aldehydes are formed by oxidation\nof 1[[SUP:o]] alcohols. Thus, ‘X’ is a 1[[SUP:o]] alcohol, i.e.,\nCH[[SUB:3]]CH[[SUB:2]]OH.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ea307f1e33a9.webp]]"
+    "Dehydrogenation of ethanol (X) over Cu at 573 K gives ethanal (A), which gives a silver mirror with Tollens' reagent, condenses to but-2-enal (Y) on heating with OH⁻, and forms semicarbazone (Z) with semicarbazide."
   ],
   [
-    "The correct order of strengths of the carboxylic acids\n\nis\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q096_1.webp]]",
+    "The correct order of strengths of the carboxylic acids is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q096_1.svg]]",
     [
       "I > II > III",
       "II > III > I",
@@ -552,19 +552,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2016 Phase 2 · Preparation Properties And Uses Of Carboxylic Acids",
-    "We know, Acidic strength $\\propto$ – I effect\n\nAs oxygen is more electron withdrawing (II) and\n(III) show greater – I effect than (I). Thus, (I) is least\nacidic. Out of (II) and (III), (II) is more acidic than\n(III) as distance of O increases from —COOH group\nand acidic strength decreases."
+    "The electronegative ring oxygen exerts a -I effect that stabilizes the carboxylate ion. Because the inductive effect weakens with distance, (II) (oxygen closer) > (III) > (I) (no oxygen)."
   ],
   [
-    "The correct structure of the product 'A' formed in the reaction\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q097_1.webp]]",
+    "The correct structure of the product 'A' formed in the reaction is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q097_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q097_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q097_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q097_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q097_5.webp]]"
+      "Cyclohex-2-en-1-ol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q097_opt1.svg]]",
+      "Cyclohexanone\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q097_opt2.svg]]",
+      "Cyclohex-3-en-1-ol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q097_opt3.svg]]",
+      "Cyclohexanol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q097_opt4.svg]]"
     ],
     2,
     "NEET 2016 Phase 2 · Tests For Aldehyde And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_6bcd15f94f86.webp]]\n\nWhen H[[SUB:2]], Pd/C catalyst is used then C=C is reduced\nat faster rate than C=O bond."
+    "Mild catalytic hydrogenation (H₂, 1 atm, Pd/C) selectively reduces the conjugated C=C double bond while leaving the C=O carbonyl intact, giving cyclohexanone."
   ],
   [
     "Which of the following reagents would distinguish cis-cyclopenta-1-2-diol from the trans-isomer?",
@@ -615,19 +615,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Carbonyl compounds react with ammonia\nderivatives in weakly acidic medium as follows :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_a7a9105a1d52.webp]]"
   ],
   [
-    "Which one of the following esters gets hydrolysed most easily under alkaline conditions?",
+    "Which one of the following phenyl acetate esters gets hydrolysed most easily under alkaline conditions?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q094_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q094_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q094_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015_q094_4.webp]]"
+      "p-Methoxyphenyl acetate\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015_q094_opt1.svg]]",
+      "Phenyl acetate\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015_q094_opt2.svg]]",
+      "p-Chlorophenyl acetate\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015_q094_opt3.svg]]",
+      "p-Nitrophenyl acetate\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015_q094_opt4.svg]]"
     ],
     4,
     "AIPMT 2015 · Preparation Properties And Uses Of Carboxylic Acids",
-    "Among the substituent attached to the\nbenzene ring, –NO[[SUB:2]] group is the most electron\nwithdrawing, thus withdraws electron density\nfrom carbonyl carbon thus facilitate the attack\nof OH[[SUP:–]] ion."
+    "The strongly electron-withdrawing –NO₂ group stabilizes the departing p-nitrophenoxide ion, making p-nitrophenyl acetate hydrolyse fastest in base."
   ],
   [
-    "Treatment of cyclopentanone\n\nwith methyl lithium gives which of the following species ?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q087_1.webp]]",
+    "Treatment of cyclopentanone with methyl lithium gives which of the following species?\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2015-cancelled-paper_q087_1.svg]]",
     [
       "Cyclopentanonyl radical",
       "Cyclopentanonyl biradical",
@@ -636,7 +636,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2015 Cancelled Paper · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_22f71397c5e2.webp]]"
+    "Methyl lithium acts as a strong base here (official key), abstracting an α-proton from cyclopentanone to generate the enolate / cyclopentanonyl anion (option C)."
   ],
   [
     "An organic compound 'X' having molecular formula C[[SUB:5]]H[[SUB:10]]O yields phenylhydrazone and gives negative response to the iodoform test and Tollens' test. It produces n-pentane on reduction. 'X' could be",
@@ -653,38 +653,38 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which one is most reactive towards nucleophilic addition reaction?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q107_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q107_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q107_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q107_4.webp]]"
+      "Benzaldehyde\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q107_opt1.svg]]",
+      "Acetophenone\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q107_opt2.svg]]",
+      "p-Tolualdehyde\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q107_opt3.svg]]",
+      "p-Nitrobenzaldehyde\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q107_opt4.svg]]"
     ],
     4,
     "AIPMT 2014 · Reactions Involving Aldehydes",
-    "Electron withdrawing (–I, –M) groups are more\nreactive towards nucleophilic addition reactions.\nThus, correct order is :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_019a551e0797.webp]]"
+    "Electron-withdrawing –NO₂ at the para position increases the partial positive charge on the aldehyde carbonyl carbon, making p-nitrobenzaldehyde most reactive toward nucleophilic addition."
   ],
   [
-    "Reaction by which benzaldehyde cannot be prepared",
+    "Which reaction CANNOT be used to prepare benzaldehyde?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q096_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q096_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q096_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q096_4.webp]]"
+      "Benzene + CO + HCl (anhyd. AlCl₃) [Gattermann–Koch]\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2013_q096_opt1.svg]]",
+      "Benzoic acid + Zn/Hg + conc. HCl [Clemmensen]\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2013_q096_opt2.svg]]",
+      "Toluene + CrO₂Cl₂ in CS₂, then H₃O⁺ [Étard]\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2013_q096_opt3.svg]]",
+      "Benzoyl chloride + H₂ / Pd–BaSO₄ [Rosenmund]\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2013_q096_opt4.svg]]"
     ],
     2,
     "NEET 2013 · Preparation Properties And Uses Of Carboxylic Acids",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_16f078f96cbe.webp]]"
+    "Clemmensen reduction (Zn/Hg + conc. HCl) reduces aldehydes and ketones to alkanes, NOT carboxylic acids to aldehydes. A, C, and D are all classic benzaldehyde syntheses."
   ],
   [
-    "The order of stability of the following tautomeric compounds is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q097_1.webp]]",
+    "The order of stability of the following tautomeric forms of acetylacetone is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2013_q097_1.svg]]",
     [
-      "II > I > III",
-      "II > III > I",
-      "I > II > III",
-      "III > II > I"
+      "$\\text{II} > \\text{I} > \\text{III}$",
+      "$\\text{II} > \\text{III} > \\text{I}$",
+      "$\\text{I} > \\text{II} > \\text{III}$",
+      "$\\text{III} > \\text{II} > \\text{I}$"
     ],
     4,
     "NEET 2013 · Chemical Reactions For Aldehydes And Ketones",
-    "Enolic form predominates in compounds\ncontaining two carbonyl groups separated by a\n–CH[[SUB:2]]\ngroup. This is due to following two\nfactors.\n\n(i) Presence of conjugation which increases\nstability.\n\n(ii) Formation of intramolecular hydrogen\nbond between enolic hydroxyl group and\nsecond carbonyl group which leads to\nstabilisation of the molecule.\n\nHence the correct answer is III > II > I"
+    "Enol form III is most stable due to extended conjugation AND intramolecular 6-membered H-bonding. Diketone II is more stable than non-conjugated enol I: III > II > I."
   ],
   [
     "Consider the reaction :\n\nRCHO + NH[[SUB:2]]NH[[SUB:2]] $\\rightarrow$ RCH $=$ N $-$ NH[[SUB:2]]\n\nWhat sort of reaction is it?",
@@ -699,16 +699,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "RCHO + NH[[SUB:2]]NH[[SUB:2]] $\\rightarrow$ RCH $=$ N $-$ NH[[SUB:2]]\n\nSuch reactions take place in slightly acidic\nmedium and involve nucleophilic addition of the\nammonia derivative."
   ],
   [
-    "Consider the following reaction\n\nThe product A is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q065_1.webp]]",
+    "Consider the following Rosenmund reduction. The product A is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2012-mains_q065_1.svg]]",
     [
-      "C[[SUB:6]]H[[SUB:5]]CHO",
-      "C[[SUB:6]]H[[SUB:5]]OH",
-      "C[[SUB:6]]H[[SUB:5]]COCH[[SUB:3]]",
-      "C[[SUB:6]]H[[SUB:5]]Cl"
+      "$\\text{C}_6\\text{H}_5\\text{CHO}$",
+      "$\\text{C}_6\\text{H}_5\\text{OH}$",
+      "$\\text{C}_6\\text{H}_5\\text{COCH}_3$",
+      "$\\text{C}_6\\text{H}_5\\text{Cl}$"
     ],
     1,
     "AIPMT 2012 Mains · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_75ef36d9f8d6.webp]]\n\nIt is Rosenmund’s reaction."
+    "Benzoyl chloride undergoes selective hydrogenation over poisoned Pd–BaSO₄ catalyst (Rosenmund reduction) to yield benzaldehyde (C₆H₅CHO)."
   ],
   [
     "CH[[SUB:3]]CHO and C[[SUB:6]]H[[SUB:5]]CH[[SUB:2]]CHO can be distinguished chemically by",
@@ -735,28 +735,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "As –I effect increases, COOH group\nbecomes more electron deficient and tendency to\nloose H[[SUP:+]]\nions increases i.e., acid strength increases.\nAs +I effect increases, acid strength decreases.\nThus, correct order of acid strength is\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b8646840f9db.webp]]"
   ],
   [
-    "Predict the products in the given reaction.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q113_1.webp]]",
+    "Predict the products in the given Cannizzaro reaction:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2012-prelims_q113_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q113_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q113_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q113_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q113_5.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2012-prelims_q113_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2012-prelims_q113_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2012-prelims_q113_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2012-prelims_q113_opt4.svg]]"
     ],
     3,
     "AIPMT 2012 Prelims · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_72dc478cabc8.webp]]"
+    "m-Chlorobenzaldehyde lacks α-hydrogens, so 50% KOH triggers Cannizzaro disproportionation to m-chlorobenzyl alcohol and m-chlorobenzoate ion (option C)."
   ],
   [
-    "Acetone is treated with excess of ethanol in the presence of hydrochloric acid. The product obtained is",
+    "Acetone is treated with excess of ethanol in the presence of dry HCl gas. The product obtained is:",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q114_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q114_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q114_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-prelims_q114_4.webp]]"
+      "$\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{COCH}_3$",
+      "$\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{COCH}_2\\text{CH}_2\\text{CH}_3$",
+      "Hemiketal\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2012-prelims_q114_opt3.svg]]",
+      "Ketal (2,2-diethoxypropane)\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2012-prelims_q114_opt4.svg]]"
     ],
     4,
     "AIPMT 2012 Prelims · Tests For Aldehyde And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_110c6b5ae577.webp]]"
+    "Ketones react with excess alcohol under dry HCl catalysis to form a geminal dialkoxy compound called a ketal: (CH₃)₂C(OC₂H₅)₂ (option D)."
   ],
   [
     "Match the compounds given in List-I with List-II and select the suitable option using the code given below.\n\n[[TABLE]]\n[[TH]]List-I || List-II\n(A) || Benzaldehyde || (i) || Phenolphthalein\n(B) || Phthalic anhydride || (ii) || Benzoin condensation\n(C) || Phenyl benzoate || (iii) || Oil of wintergreen\n(D) || Methyl salicylate || (iv) || Fries rearrangement\n[[/TABLE]]",
@@ -771,16 +771,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "(A) Benzaldehyde (ii) Benzoin\ncondensation\n\n(B) Phthalic anhydride (i) Phenolphthalein\n\n(C) Phenyl benzoate (iv) Fries\nrearrangement\n\n(D) methyl salicylate (iii) Oil of\nwintergreen"
   ],
   [
-    "The order of reactivity of phenyl magnesium bromide (PhMgBr) with the following compounds:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q064_1.webp]]",
+    "What is the order of reactivity of phenyl magnesium bromide (PhMgBr) with the following carbonyl compounds?\n\n$$\\text{I: CH}_3\\text{CHO}\\qquad \\text{II: (CH}_3)_2\\text{C}=\\text{O}\\qquad \\text{III: Ph}_2\\text{C}=\\text{O}$$",
     [
-      "III > II > I",
-      "II > I > III",
-      "I > III > II",
-      "I > II > III"
+      "$\\text{III} > \\text{II} > \\text{I}$",
+      "$\\text{II} > \\text{I} > \\text{III}$",
+      "$\\text{I} > \\text{III} > \\text{II}$",
+      "$\\text{I} > \\text{II} > \\text{III}$"
     ],
     4,
     "AIPMT 2011 Mains · Chemical Reactions For Aldehydes And Ketones",
-    "The reactivity of the carbonyl group\ntowards the nucleophilic addition reactions\ndepend upon the magnitude of the positive\ncharge on the carbonyl carbon atom (electronic\nfactor) and also on the crowding around the carboxyl carbon atom in the transition state\n(steric factor). Both these factors predict the\nfollowing order\n\nI > II > III"
+    "Nucleophilic addition by PhMgBr decreases with increasing steric hindrance and electron donation: ethanal (I) > acetone (II) > benzophenone (III)."
   ],
   [
     "An organic compound A on treatment with NH[[SUB:3]] gives B, which on heating gives C. C when treated with Br[[SUB:2]] in the presence of KOH produces ethyl amine. Compound A is",
@@ -795,16 +795,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_43f87b966b09.webp]]"
   ],
   [
-    "Which one is a nucleophilic substitution reaction among the following ?",
+    "Which one of the following is a nucleophilic substitution reaction?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q100_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q100_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q100_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-prelims_q100_4.webp]]"
+      "$\\text{CH}_3\\text{CH}=\\text{CH}_2 + \\text{H}_2\\text{O} \\xrightarrow{\\text{H}^+} \\text{CH}_3\\text{CH(OH)CH}_3$",
+      "$\\text{RCHO} + \\text{R}'\\text{MgX} \\longrightarrow \\text{RCH(OH)R}'$",
+      "$(\\text{CH}_3)_2\\text{CHCH}_2\\text{Br} + \\text{NH}_3 \\longrightarrow (\\text{CH}_3)_2\\text{CHCH}_2\\text{NH}_2$",
+      "$\\text{CH}_3\\text{CHO} + \\text{HCN} \\longrightarrow \\text{CH}_3\\text{CH(OH)CN}$"
     ],
     3,
     "AIPMT 2011 Prelims · Chemical Reactions For Aldehydes And Ketones",
-    "Because of high electronegativities of the\nhalogen atom, the carbon halogen (C – X) bond is a highly\npolarised covalent bond. Thus, the carbon atom\nof the C – X bond becomes a good site for attack\nby nucleophiles (electron rich species).\nNucleophilic substitution reactions are the most\ncommon reactions of alkyl halides."
+    "In option C, the nucleophile NH₃ substitutes the leaving group Br⁻ on the alkyl halide (nucleophilic substitution). A is electrophilic addition; B and D are nucleophilic additions."
   ],
   [
     "Clemmensen reduction of a ketone is carried out in the presence of which of the following?",
@@ -821,26 +821,26 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which one of the following compounds will be most readily dehydrated?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-mains_q073_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-mains_q073_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-mains_q073_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-mains_q073_4.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-mains_q073_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-mains_q073_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-mains_q073_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-mains_q073_opt4.svg]]"
     ],
     3,
     "AIPMT 2010 Mains · Chemical Reactions For Aldehydes And Ketones",
-    "The intermediate is carbocation which is\ndestabilised by C = O group (present on -\ncarbon to the –OH group) in the first three cases.\nIn (c), –hydrogen is more acidic which can be\nremoved as water. Moreover, the positive charge\non the intermediate carbocation is relatively away\nfrom the C = O group."
+    "β-Hydroxy ketones (aldol products, option C) readily lose H₂O to form a thermodynamically stabilized α,β-unsaturated ketone conjugated with the carbonyl group."
   ],
   [
-    "In a set of reactions, ethylbenzene yielded a product D.\n\nD would be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q110_1.webp]]",
+    "In the set of reactions shown below, ethylbenzene yielded a product D. Product D would be:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q110_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q110_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q110_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q110_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q110_5.webp]]"
+      "$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{CH(Br)COOC}_2\\text{H}_5$",
+      "2,4-dibromophenylacetate\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q110_opt2.svg]]",
+      "m-ethoxybenzoic acid\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q110_opt3.svg]]",
+      "ethyl m-bromobenzoate\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q110_opt4.svg]]"
     ],
     4,
     "AIPMT 2010 Prelims · Preparation Properties And Uses Of Carboxylic Acids",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_74a8d1c65e24.webp]]"
+    "Ethylbenzene → benzoic acid (B, KMnO₄) → m-bromobenzoic acid (C, –COOH is meta-directing) → ethyl m-bromobenzoate (D, Fischer esterification)."
   ],
   [
     "Which of the following reactions will not result in the formation of carbon-carbon bonds?",
@@ -951,28 +951,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The aldehydes or ketones containing $\\alpha$-H\natom in presence of dilute alkali undergo self\ncondensation reaction to form $\\beta$-hydroxyaldehyde\nor $\\beta$-hydroxyketone. This reaction is known as Aldol\ncondensation."
   ],
   [
-    "Which one of the following on treatment with 50% aqueous sodium hydroxide yields the corresponding alcohol and acid?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q106_1.webp]]",
+    "Which one of the following on treatment with 50% aqueous sodium hydroxide yields the corresponding alcohol and acid?",
     [
-      "C[[SUB:6]]H[[SUB:5]]CHO",
-      "CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]CHO",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_70c8fab44fff.webp]]",
-      "C[[SUB:6]]H[[SUB:5]]CH[[SUB:2]]CHO"
+      "$\\text{C}_6\\text{H}_5\\text{CHO}$",
+      "$\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CHO}$",
+      "$\\text{CH}_3\\text{COCH}_3$",
+      "$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{CHO}$"
     ],
     1,
     "AIPMT 2007 · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_21d3489624ab.webp]]"
+    "Benzaldehyde (C₆H₅CHO) has no α-hydrogen, so with 50% aqueous NaOH it undergoes Cannizzaro disproportionation to yield benzyl alcohol and sodium benzoate."
   ],
   [
-    "Consider the following compounds\n\nThe correct decreasing order of their reactivity towards hydrolysis is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q107_1.webp]]",
+    "Consider the following compounds. The correct decreasing order of their reactivity towards hydrolysis is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2007_q107_1.svg]]",
     [
-      "(i) > (ii) > (iii) > (iv)",
-      "(iv) > (ii) > (i) > (iii)",
-      "(ii) > (iv) > (i) > (iii)",
-      "(ii) > (iv) > (iii) > (i)"
+      "$\\text{(i)} > \\text{(ii)} > \\text{(iii)} > \\text{(iv)}$",
+      "$\\text{(iv)} > \\text{(ii)} > \\text{(i)} > \\text{(iii)}$",
+      "$\\text{(ii)} > \\text{(iv)} > \\text{(i)} > \\text{(iii)}$",
+      "$\\text{(ii)} > \\text{(iv)} > \\text{(iii)} > \\text{(i)}$"
     ],
     3,
     "AIPMT 2007 · Chemical Reactions For Aldehydes And Ketones",
-    "The ease of hydrolysis depends upon the\nmagnitude of the +ve charge on the carbonyl group.\nElectron-withdrawing groups increase the\nmagnitude of positive charge and electron donating\ngroups decrease the magnitude of positive charge.\nHence, the decreasing order of reactivity towards\nhydrolysis is\n\n(ii) > (iv) > (i) > (iii)"
+    "Electron-withdrawing groups increase the electrophilicity of the acyl carbon toward nucleophilic hydrolysis (–NO₂ > –CHO > –H > –CH₃): (ii) > (iv) > (i) > (iii)."
   ],
   [
     "Which of the following represents the correct order of the acidity in the given compounds ?",
@@ -999,28 +999,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_af4663374a08.webp]]"
   ],
   [
-    "Nucleophilic addition reaction will be most favoured in\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2006_q106_1.webp]]",
+    "Nucleophilic addition reaction will be most favoured in:",
     [
-      "CH[[SUB:3]]CHO",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_1b6ba0db3e0b.webp]]",
-      "(CH[[SUB:3]])[[SUB:2]]C $=$ O",
-      "CH[[SUB:3]]CH[[SUB:2]]CHO"
+      "$\\text{CH}_3\\text{CHO}$",
+      "$\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{COCH}_3$",
+      "$(\\text{CH}_3)_2\\text{C}=\\text{O}$",
+      "$\\text{CH}_3\\text{CH}_2\\text{CHO}$"
     ],
     1,
     "AIPMT 2006 · Chemical Reactions For Aldehydes And Ketones",
-    "Aldehydes are more reactive than ketones\ndue to +I effect of –CH[[SUB:3]]\ngroup. There are two –CH[[SUB:3]]\ngroup in acetone which reduces +ve charge\ndensity on carbon atom of carbonyl group. More\nhindered carbonyl group too becomes less\nreactive. So in the given case CH[[SUB:3]]CHO is the\nright choice."
+    "Aldehydes are more reactive than ketones toward nucleophilic addition due to less steric hindrance and weaker +I effect. Ethanal (CH₃CHO) is smaller and more electrophilic than propanal (CH₃CH₂CHO)."
   ],
   [
-    "In a set of reactions propionic acid yielded a compound D.\n\nThe structure of D would be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2006_q107_1.webp]]",
+    "In the set of reactions shown below, propionic acid yielded a compound D. The structure of D would be:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2006_q107_1.svg]]",
     [
-      "CH[[SUB:3]]CH[[SUB:2]]NH[[SUB:2]]",
-      "CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]NH[[SUB:2]]",
-      "CH[[SUB:3]]CH[[SUB:2]]CONH[[SUB:2]]",
-      "CH[[SUB:3]]CH[[SUB:2]]NHCH[[SUB:3]]"
+      "$\\text{CH}_3\\text{CH}_2\\text{NH}_2$",
+      "$\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{NH}_2$",
+      "$\\text{CH}_3\\text{CH}_2\\text{CONH}_2$",
+      "$\\text{CH}_3\\text{CH}_2\\text{NHCH}_3$"
     ],
     1,
     "AIPMT 2006 · Preparation Properties And Uses Of Carboxylic Acids",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a8e97552b099.webp]]"
+    "CH₃CH₂COOH → CH₃CH₂COCl\n(B) → CH₃CH₂CONH₂\n(C) → CH₃CH₂NH₂ (D, Hofmann bromamide degradation drops one carbon)."
   ],
   [
     "Self condensation of two moles of ethyl acetate in presence of sodium ethoxide yields",
@@ -1035,28 +1035,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_63296ad5f9ba.webp]]"
   ],
   [
-    "The major organic product formed from the following reaction :\n\nis\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q105_1.webp]]",
+    "The major organic product formed from the following reaction is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q105_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q105_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q105_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q105_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q105_5.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q105_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q105_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q105_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q105_opt4.svg]]"
     ],
     2,
     "AIPMT 2005 · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4a0f89e79583.webp]]"
+    "3-methylbutan-2-one condenses with CH₃NH₂ to form an imine (Schiff base), which LiAlH₄ reduces to the secondary amine N,3-dimethylbutan-2-amine (option B)."
   ],
   [
-    "In a set of reactions acetic acid yielded a product D.\n\nThe structure of D would be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q106_1.webp]]",
+    "In the set of reactions shown below, acetic acid yielded a product D. The structure of D would be:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q106_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q106_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q106_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q106_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q106_5.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q106_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q106_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q106_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q106_opt4.svg]]"
     ],
     4,
     "AIPMT 2005 · Preparation Properties And Uses Of Carboxylic Acids",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a37d2c969778.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_eb39c15160ea.webp]]"
+    "CH₃COOH → CH₃COCl\n(A) → acetophenone\n(B) → acetophenone cyanohydrin\n(C) → 2-hydroxy-2-phenylpropanoic acid (D, option D) after complete nitrile hydrolysis."
   ],
   [
     "The $-$ OH group of an alcohol or the $-$ COOH group of a carboxylic acid can be replaced by $-$ Cl using",
@@ -1095,52 +1095,52 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d1beacc62007.webp]]"
   ],
   [
-    "When $m$-chlorobenzaldehyde is treated with 50% KOH solution, the product(s) obtained is (are)",
+    "When m-chlorobenzaldehyde is treated with 50% KOH solution, the product(s) obtained is (are):",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q112_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q112_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q112_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q112_4.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q112_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q112_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q112_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q112_opt4.svg]]"
     ],
     2,
     "AIPMT 2003 · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_03a38fa4f6d5.webp]]\n\nIt is a Cannizzaro reaction."
+    "Having no α-hydrogen, m-chlorobenzaldehyde undergoes Cannizzaro disproportionation with concentrated KOH to yield m-chlorobenzoate ion and m-chlorobenzyl alcohol."
   ],
   [
-    "$A$ and $B$ in the following reactions are :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q113_1.webp]]",
+    "A and B in the following reaction sequence are:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q113_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q113_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q113_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q113_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q113_5.webp]]"
+      "$A = \\text{RR}'\\text{C(OH)COOH},\\ B = \\text{NH}_3$",
+      "$A = \\text{RR}'\\text{C(OH)CN},\\ B = \\text{H}_3\\text{O}^+$",
+      "$A = \\text{RR}'\\text{CH}_2\\text{CN},\\ B = \\text{NaOH}$",
+      "$A = \\text{RR}'\\text{C(OH)CN},\\ B = \\text{LiAlH}_4$"
     ],
     4,
     "AIPMT 2003 · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_b8c71842d5ce.webp]]"
+    "Addition of HCN/KCN to a ketone forms a cyanohydrin RR'C(OH)CN (A), which reduces with LiAlH₄\n(B) to the β-amino alcohol RR'C(OH)CH₂NH₂."
   ],
   [
-    "In a set of the given reactions, acetic acid yielded a product C.\n\nProduct $C$ would be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q114_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q114_2.webp]]",
+    "In the set of reactions given below, acetic acid yielded a product C. Product C would be:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q114_1.svg]]",
     [
-      "CH[[SUB:3]]CH(OH)C[[SUB:2]]H[[SUB:5]]",
-      "CH[[SUB:3]]COC[[SUB:6]]H[[SUB:6]]",
-      "CH[[SUB:3]]CH(OH)C[[SUB:6]]H[[SUB:5]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_6903cec60f87.webp]]"
+      "$\\text{CH}_3\\text{CH(OH)C}_2\\text{H}_5$",
+      "$\\text{CH}_3\\text{COC}_6\\text{H}_5$",
+      "$\\text{CH}_3\\text{CH(OH)C}_6\\text{H}_5$",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q114_opt4.svg]]"
     ],
     4,
     "AIPMT 2003 · Preparation Properties And Uses Of Carboxylic Acids",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_b87041de7dc7.webp]]"
+    "CH₃COOH → CH₃COCl\n(A) → acetophenone, CH₃COC₆H₅ (B, Friedel–Crafts acylation) → 2-phenylbutan-2-ol, CH₃C(OH)(C₂H₅)C₆H₅ (C, Grignard addition)."
   ],
   [
-    "In the above reaction product P is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q110_1.webp]]",
+    "In the reaction shown below, the product P is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2002_q110_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q110_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q110_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q110_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q110_5.webp]]"
+      "Benzaldehyde\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2002_q110_opt1.svg]]",
+      "Benzoic acid\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2002_q110_opt2.svg]]",
+      "Phenol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2002_q110_opt3.svg]]",
+      "Benzophenone\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2002_q110_opt4.svg]]"
     ],
     2,
     "AIPMT 2002 · Preparation Properties And Uses Of Carboxylic Acids",
-    "Grignard reagent forms addition product with bubbled carbon dioxide which on hydrolysis with HCl yields benzoic acid.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_84506e7b8f87.webp]]"
+    "Phenylmagnesium bromide (Grignard reagent) undergoes nucleophilic addition to CO₂ followed by acidic hydrolysis to yield benzoic acid (C₆H₅COOH)."
   ],
   [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_e7cf6d7cebd6.webp]]\n\nare",
@@ -1155,16 +1155,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "They are resonating forms because the\nposition of the atomic nuclei remain the same and\nonly electron redistribution has occurred."
   ],
   [
-    "In the following reaction product $P$ is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q117_1.webp]]",
+    "In the Rosenmund reduction shown below, the product P is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2002_q117_1.svg]]",
     [
-      "RCH[[SUB:2]]OH",
-      "RCOOH",
-      "RCHO",
-      "RCH[[SUB:3]]"
+      "$\\text{RCH}_2\\text{OH}$",
+      "$\\text{RCOOH}$",
+      "$\\text{RCHO}$",
+      "$\\text{RCH}_3$"
     ],
     3,
     "AIPMT 2002 · Chemical Reactions For Aldehydes And Ketones",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a7fdbab07c74.webp]]"
+    "Acyl chlorides are selectively reduced to aldehydes (RCHO) by H₂ over poisoned Pd/BaSO₄ catalyst (Rosenmund reduction)."
   ],
   [
     "Which of the following is incorrect?",
@@ -1239,16 +1239,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_9a9fbeeca00b.webp]]"
   ],
   [
-    "Polarisation in acrolein can be described as",
+    "Polarisation in acrolein (propenal) can be described as:",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2000_q117_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2000_q117_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2000_q117_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2000_q117_4.webp]]"
+      "$\\overset{+\\delta}{\\text{CH}}_2 = \\text{CH} - \\overset{+\\delta}{\\text{CHO}}$",
+      "$\\overset{-\\delta}{\\text{CH}}_2 = \\text{CH} - \\overset{+\\delta}{\\text{CHO}}$",
+      "$\\overset{-\\delta}{\\text{CH}}_2 - \\text{CH} = \\overset{+\\delta}{\\text{CHO}}$",
+      "$\\overset{+\\delta}{\\text{CH}}_2 = \\text{CH} - \\overset{-\\delta}{\\text{CHO}}$"
     ],
     4,
     "AIPMT 2000 · Reactions Involving Aldehydes",
-    "O-atom is more electronegative than C-atom, therefore O-atom bears partial –ve charge and C-atom to which it is attached bear partial +ve charge.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_2d7520962c8a.webp]]"
+    "Due to the electron-withdrawing −CHO group (−M effect), electron density shifts toward the aldehyde end, creating +δ on the terminal CH₂ carbon and −δ on the CHO group."
   ],
   [
     "Aldol condensation will not take place in",
@@ -1407,16 +1407,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "With $\\mathrm{CrO}_{3}$ in acetic anhydride the $-\\mathrm{CH}_{3}$ group of toluene is oxidised only to the aldehyde stage, and the aldehyde is trapped at once as benzylidene diacetate, which resists further oxidation:\n$\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{CH}_{3}\\overset{\\mathrm{CrO}_{3},\\text{ }(\\mathrm{CH}_{3}\\ \\mathrm{CO}\\ )_{2}\\mathrm{O}}{\\rightarrow \\leftarrow }\\ \\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{CH}\\ (\\mathrm{OCOCH}_{3}\\ ){_{2}}_{A}$\nHydrolysis of this gem-diacetate by aqueous alkali sets the aldehyde free:\n$\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{CH}\\ (\\mathrm{OCOCH}_{3}\\ )_{2}+2\\mathrm{NaOH}\\rightarrow \\ \\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{CHO}\\ +2\\mathrm{CH}_{3}\\ \\mathrm{COONa}\\ +\\mathrm{H}_{2}\\ \\mathrm{O}$"
   ],
   [
-    "Which one of the following product is formed when adipic acid is heated?",
+    "Which one of the following products is formed when adipic acid is heated?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1995_q096_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1995_q096_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1995_q096_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1995_q096_4.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1995_q096_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1995_q096_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1995_q096_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1995_q096_opt4.svg]]"
     ],
     4,
     "AIPMT 1995 · Preparation Properties And Uses Of Carboxylic Acids",
-    "Adipic acid is hexanedioic acid, $\\mathrm{HOOC}(\\mathrm{CH}_{2}\\ )_{4}\\mathrm{COOH}$, a 1,6-dicarboxylic acid.\nOn heating, succinic and glutaric acids (1,4- and 1,5-diacids) lose water and form 5- or 6-membered cyclic anhydrides; adipic acid would need a strained 7-membered anhydride ring.\nInstead it loses both $\\mathrm{CO}_{2}$ and $\\mathrm{H}_{2}\\mathrm{O}$ and closes a five-membered carbon ring (Blanc's rule):\n$\\mathrm{HOOC}(\\mathrm{CH}_{2}\\ )_{4}\\mathrm{COOH}\\overset{\\Delta }{\\rightarrow \\leftarrow }\\ (\\mathrm{CH}_{2}\\ )_{4}\\mathrm{C}=\\mathrm{O}+\\mathrm{CO}_{2}\\ +\\mathrm{H}_{2}\\ \\mathrm{O}$\nThe product is cyclopentanone, the ring ketone drawn in the last option; the first option is the 7-membered anhydride and the second is adipic acid itself."
+    "According to Blanc's rule, heating a 1,6-dicarboxylic acid (adipic acid) yields a cyclic five-membered ketone (cyclopentanone) with loss of H₂O and CO₂."
   ],
   [
     "Compound $A$ has a molecular formula $\\mathrm{C}_{2}\\mathrm{Cl}_{3}\\ \\mathrm{OH}$. It reduces Fehling's solution and on oxidation, it gives a monocarboxylic acid $B$. If $A$ is obtained by the action of chlorine on ethyl alcohol, then compound $A$ is",
@@ -1575,28 +1575,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Dry HCl condenses acetone step by step (aldol-type addition followed by dehydration).\nTwo molecules give mesityl oxide: $2\\mathrm{CH}_{3}\\ \\mathrm{COCH}_{3}\\overset{\\mathrm{HCl}}{\\rightarrow \\leftarrow }\\ (\\mathrm{CH}_{3}\\ )_{2}\\mathrm{C}=\\mathrm{CHCOCH}_{3}\\ +\\mathrm{H}_{2}\\ \\mathrm{O}$\nA third molecule condenses at its other methyl group: $(\\mathrm{CH}_{3}\\ )_{2}\\mathrm{C}=\\mathrm{CHCOCH}_{3}\\ +\\mathrm{CH}_{3}\\ \\mathrm{COCH}_{3}\\rightarrow \\ (\\mathrm{CH}_{3}\\ )_{2}\\mathrm{C}=\\mathrm{CH}\\ -\\mathrm{CO}\\ -\\mathrm{CH}\\ =\\mathrm{C}(\\mathrm{CH}_{3}\\ )_{2}+\\mathrm{H}_{2}\\ \\mathrm{O}$\n$B$, a ketone with a $\\mathrm{C}=\\mathrm{C}$ bond on each side of $\\mathrm{C}=\\mathrm{O}$, is phorone, $\\mathrm{C}_{9}\\mathrm{H}_{14}\\ \\mathrm{O}$."
   ],
   [
-    "The given compound describes a condensation polymer which can be obtained in two ways : either treating 3 molecules of acetone ($\\mathrm{CH}_{3}\\mathrm{COCH}_{3}$) with conc. $\\mathrm{H}_{2}\\mathrm{SO}_{4}$ or passing propyne ($\\mathrm{CH}_{3}\\mathrm{C}\\equiv \\mathrm{CH}$) through a red hot tube. The polymer is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q090_1.webp]]",
+    "The given compound can be obtained by treating 3 molecules of acetone (CH₃COCH₃) with conc. H₂SO₄ or passing propyne (CH₃C≡CH) through a red-hot iron tube. The compound is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q002_1.svg]]",
     [
-      "phorone",
-      "mesityl oxide",
-      "deacetonyl alcohol",
-      "mesitylene."
+      "Phorone",
+      "Mesityl oxide",
+      "Diacetone alcohol",
+      "Mesitylene"
     ],
     4,
     "AIPMT 1989 · Chemical Reactions For Aldehydes And Ketones",
-    "The compound is 1,3,5-trimethylbenzene, $\\mathrm{C}_{6}\\mathrm{H}_{3}\\ (\\mathrm{CH}_{3}\\ )_{3}$, i.e. mesitylene.\nConc. $\\mathrm{H}_{2}\\mathrm{SO}_{4}$ condenses three acetone molecules with loss of three molecules of water:\n$3\\mathrm{CH}_{3}\\ \\mathrm{COCH}_{3}\\overset{\\text{conc. }\\mathrm{H}_{2}\\mathrm{SO}_{4}}{\\rightarrow \\leftarrow }\\ \\mathrm{C}_{6}\\mathrm{H}_{3}\\ (\\mathrm{CH}_{3}\\ )_{3}+3\\mathrm{H}_{2}\\ \\mathrm{O}$\nThree propyne molecules trimerise in a red-hot iron tube to the same product: $3\\mathrm{CH}_{3}\\ \\mathrm{C}\\equiv \\mathrm{CH}\\overset{\\text{red hot Fe tube}}{\\rightarrow \\leftarrow }\\ \\mathrm{C}_{6}\\mathrm{H}_{3}\\ (\\mathrm{CH}_{3}\\ )_{3}$\nPhorone and mesityl oxide are open-chain unsaturated ketones and diacetone alcohol is a β-hydroxy ketone; none of them is aromatic."
+    "1,3,5-Trimethylbenzene is commonly known as mesitylene."
   ],
   [
-    "The above shown polymer is obtained when a carbonyl compound is allowed to stand. It is a white solid. The polymer is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q091_1.webp]]",
+    "The polymer shown below is a white solid obtained when formaldehyde is allowed to stand. It is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1989_q091_1.svg]]",
     [
-      "trioxane",
-      "formose",
-      "paraformaldehyde",
-      "metaldehyde."
+      "Trioxane",
+      "Formose",
+      "Paraformaldehyde",
+      "Metaldehyde"
     ],
     1,
     "AIPMT 1989 · Reactions Involving Aldehydes",
-    "The ring has three $\\mathrm{CH}_{2}$ groups alternating with three O atoms, i.e. $(\\mathrm{CH}_{2}\\ \\mathrm{O})_{3}$, a cyclic trimer of formaldehyde:\n$3\\mathrm{HCHO}\\rightarrow \\ (\\mathrm{HCHO}\\ )_{3}$ (1,3,5-trioxane, also called metaformaldehyde), a white crystalline solid.\nParaformaldehyde is the open-chain polymer $\\mathrm{HO}(\\mathrm{CH}_{2}\\ \\mathrm{O})_{n}\\mathrm{H}$, formose is a sugar mixture formed from HCHO in alkali, and metaldehyde is a cyclic polymer of acetaldehyde."
+    "The cyclic trimer of formaldehyde (1,3,5-trioxane) contains three –CH₂–O– units in a six-membered ring."
   ],
   [
     "If formaldehyde and KOH are heated, then we get",

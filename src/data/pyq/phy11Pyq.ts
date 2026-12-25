@@ -27,16 +27,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Velocity $v$ as a function of $n$ is given by\n\n$$\\begin{aligned}&v=\\omega\\sqrt{{A}^2-{x}^2} \\\\ &{v}^2={\\omega}^2({A}^2-{x}^2) \\\\ &\\frac{{v}^2}{{\\omega}^2}+{x}^2={A}^2\\end{aligned}$$\n\nGiven that above equation is of a circle\n\nHence, ${\\omega}^2=1$\n\n$$\\begin{aligned}&\\frac{k}{m}=1 \\\\ &k=m\\end{aligned}$$"
   ],
   [
-    "For a simple pendulum, having time period $T$, the variation of kinetic energy (K.E.) with time $(t)$ is represented by:",
+    "For a simple pendulum having time period T, the variation of kinetic energy (K.E.) with time t is represented by:",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q140_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q140_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q140_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q140_4.webp]]"
+      "Constant horizontal line\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2026_q140_opt1.svg]]",
+      "Sinusoid centered at positive value\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2026_q140_opt2.svg]]",
+      "Non-negative wave with period T/2\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2026_q140_opt3.svg]]",
+      "Sine wave going negative\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2026_q140_opt4.svg]]"
     ],
     3,
     "NEET 2026 · Energy in Shm",
-    "$$\\begin{aligned}&\\text{Kinetic energy,}K=\\frac{1}{2}m{v}^2 \\\\ &\\begin{aligned}&=\\frac{1}{2}m{A}^2{\\omega}^2{\\cos}^2(\\omega t+\\phi) \\\\ &\\therefore K\\propto{\\cos}^2(\\omega t+\\phi)\\end{aligned}\\end{aligned}$$"
+    "Kinetic energy K.E. = ½mω²A² sin²(ωt) is always non-negative and oscillates with period T/2, returning to zero at every extreme position."
   ],
   [
     "The sum of kinetic energy and potential energy of a simple pendulum bob is 0.02 joule. The speed of the simple pendulum bob at equilibrium position is approximately:\n\n(Consider mass of the bob $=20\\ \\mathrm{g}$ )",
@@ -147,16 +147,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$$\\begin{aligned}&{\\mathrm{T}}_{\\text{air}}=2\\pi\\sqrt{\\frac{\\ell}{\\mathrm{g}}}=\\sqrt{3}\\ \\sec \\\\ &\\text{In Liquid}\\rightarrow{g}_{\\text{net}}=g(1-\\frac{\\rho}{\\sigma}) \\\\ &\\rho=\\text{density of liquid} \\\\ &\\sigma=\\text{density of material of bob} \\\\ &\\text{so}{\\mathrm{T}}_{\\text{Liq}}=2\\pi\\sqrt{(\\frac{\\ell}{{g}_{\\text{net}}})}=2\\pi\\sqrt{\\frac{\\ell}{g(1-\\frac{\\rho}{\\sigma})}} \\\\ &{\\mathrm{T}}_{\\text{Liq}}=\\frac{{\\mathrm{T}}_{\\text{air}}}{\\sqrt{1-\\frac{\\rho}{\\sigma}}}=\\frac{\\sqrt{3}}{\\sqrt{1-\\frac{1}{4}}}=\\frac{\\sqrt{3}}{\\frac{\\sqrt{3}}{2}}=2\\ \\sec\\end{aligned}$$"
   ],
   [
-    "The $x$ - $t$ graph of a particle performing simple harmonic motion is shown in the figure. The acceleration of the particle at $t=2\\ \\mathrm{s}$ is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023_q155_1.webp]]",
+    "The x–t graph of a particle performing SHM has amplitude A = 1 m and period T = 8 s (x = sin(πt/4)). The acceleration at t = 2 s is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2023_q155_1.svg]]",
     [
-      "$-\\frac{{\\pi}^2}{8}{\\ \\mathrm{ms}}^{-2}$",
-      "$\\frac{{\\pi}^2}{16}{\\ \\mathrm{ms}}^{-2}$",
-      "$-\\frac{{\\pi}^2}{16}{\\ \\mathrm{ms}}^{-2}$",
-      "$\\frac{{\\pi}^2}{8}{\\ \\mathrm{ms}}^{-2}$"
+      "−π²/8 m/s² $-\\frac{\\pi^2}{8}\\,\\text{m/s}^2$",
+      "π²/16 m/s² $\\frac{\\pi^2}{16}\\,\\text{m/s}^2$",
+      "−π²/16 m/s² $-\\frac{\\pi^2}{16}\\,\\text{m/s}^2$",
+      "π²/8 m/s² $\\frac{\\pi^2}{8}\\,\\text{m/s}^2$"
     ],
     3,
     "NEET 2023 · Mathematical Representation of Shm",
-    "$$\\begin{aligned}&\\mathrm{x}=\\mathrm{A}\\sin(\\omega\\mathrm{t}) \\\\ &\\frac{\\mathrm{dx}}{\\mathrm{dt}}=\\mathrm{v}=\\mathrm{A}\\omega\\cos(\\omega\\mathrm{t}) \\\\ &\\frac{\\mathrm{dv}}{\\mathrm{dt}}=\\mathrm{a}=-{\\omega}^2\\ \\mathrm{A}\\sin(\\omega\\mathrm{t}) \\\\ &\\mathrm{a}=-{(\\frac{2\\pi}{8})}^2\\times 1\\sin(\\frac{2\\pi}{8}\\times 2) \\\\ &\\Rightarrow\\mathrm{a}=-\\frac{{\\pi}^2}{16}\\times\\sin(\\frac{\\pi}{2}) \\\\ &\\therefore\\mathrm{a}=\\frac{-{\\pi}^2}{16}\\ \\mathrm{m}/{\\mathrm{s}}^2\\end{aligned}$$"
+    "At t = 2 s, x = +1 m. ω = 2π/8 = π/4 rad/s. So a = −ω²x = −π²/16 m/s²."
   ],
   [
     "Match List-I with List-II\n\n[[TABLE]]\n[[TH]]List-I (x-y graphs) || List-II (Situations)\n(a) [[IMG:/assets/pyq-diagrams/physics/diag_61312e064962.webp]] || (i) Total mechanical energy is conserved\n(b) [[IMG:/assets/pyq-diagrams/physics/diag_127a61bebcf4.webp]] || (ii) Bob of a pendulum is oscillating under negligible air friction\n(c) [[IMG:/assets/pyq-diagrams/physics/diag_e0c73d41761d.webp]] || (iii) Restoring force of a spring\n(d) [[IMG:/assets/pyq-diagrams/physics/diag_d7eb27a00efb.webp]] || (iv) Bob of a pendulum is oscillating along with air friction\n[[/TABLE]]\n\nChoose the correct answer from the options given below",
@@ -255,16 +255,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "In one period the particle goes from the mean position to one extreme ($A$), back to the mean position ($A$), on to the other extreme ($A$) and back to the mean position ($A$).\n\nDistance $=A+A+A+A=4A$ (the displacement in one period is zero, but the distance is not)."
   ],
   [
-    "The radius of circle, the period of revolution, initial position and sense of revolution are indicated is the figure.\n\ny- projection of the radius vector of rotating particle P is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q121_1.webp]]",
+    "A particle P revolves clockwise in a circle of radius 3 m with period T = 4 s, starting at the top (0, 3 m) at t = 0. The y-projection of its position vector is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2019_q121_1.svg]]",
     [
-      "y(t) = 4sin$(\\frac{\\pi t}{2})$, where y in m",
-      "y(t) = 3cos$(\\frac{3\\pi t}{2})$, where y in m",
-      "y(t) = 3cos$(\\frac{\\pi t}{2})$, where y in m",
-      "y(t) = -3cos2$\\pi$t, where y in m"
+      "y(t) = 4 sin(πt/2) $y(t) = 4\\sin(\\pi t/2)$",
+      "y(t) = 3 cos(3πt/2) $y(t) = 3\\cos(3\\pi t/2)$",
+      "y(t) = 3 cos(πt/2) $y(t) = 3\\cos(\\pi t/2)$",
+      "y(t) = −3 cos(2πt) $y(t) = -3\\cos(2\\pi t)$"
     ],
     3,
     "NEET 2019 · Mathematical Representation of Shm",
-    "Angular velocity, ($\\omega$) = $\\frac{2\\pi}{T}=\\frac{2\\pi}{4}=\\frac{\\pi}{2}$ rad/s\n\nSince, at t = 0, displacement (y) is maximum, so\nequation will be cosine function.\n\ny = a cos $\\omega$t\n\n$\\Rightarrow$ y = 3 cos $(\\frac{\\pi t}{2})$"
+    "At t = 0, y = +3 m (cosine) and ω = 2π/T = π/2 rad/s, so y(t) = 3 cos(πt/2)."
   ],
   [
     "Average velocity of a particle executing SHM in one complete vibration is :",
@@ -411,16 +411,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Equation of SHM is given by $x=A\\sin(\\omega t+\\delta)$\n$(\\omega t+\\delta)$ is called phase.\n\nWhen x = $\\frac{A}{2}$, then\n\n$\\sin(\\omega t+\\delta)=\\frac{1}{2}$\n\n$\\Rightarrow\\omega t+\\delta=\\frac{\\pi}{6}$\n\n$\\Rightarrow{\\phi}_1=\\frac{\\pi}{6}$\n\nFor second particle,\n\n[[IMG:/assets/pyq-diagrams/physics/diag_e6c0ea77bb93.webp]]\n\n${\\phi}_2=\\pi-\\frac{\\pi}{6}=\\frac{5\\pi}{6}$\n\n$\\therefore$ $\\phi={\\phi}_2-{\\phi}_1$\n\n$=\\frac{4\\pi}{6}=\\frac{2\\pi}{3}$"
   ],
   [
-    "A particle of mass m is released from rest and follows a parabolic path as shown. Assuming that the displacement of the mass from the origin is small, which graph correctly depicts the position of the particle as a function of time ?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q131_1.webp]]",
+    "A particle of mass m is released from rest and follows a parabolic path V(x) as shown. Assuming the displacement from the origin is small, which graph correctly depicts the position x(t) as a function of time?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2011-prelims_q131_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q131_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q131_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q131_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q131_5.webp]]"
+      "Triangular wave from origin $x(t)\\text{ triangular}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2011-prelims_q131_opt1.svg]]",
+      "Cosine wave starting at positive max $x(t) = A\\cos(\\omega t)$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2011-prelims_q131_opt2.svg]]",
+      "Sawtooth/linear wave $x(t)\\text{ linear}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2011-prelims_q131_opt3.svg]]",
+      "Sine wave starting at zero $x(t) = A\\sin(\\omega t)$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2011-prelims_q131_opt4.svg]]"
     ],
     2,
     "AIPMT 2011 Prelims · Simple Harmonic Motion Shm",
-    "The potential energy curve is parabolic with its minimum at the origin, so it can be expressed as\n\n$V(x)=c{x}^2$\n\nwhere $c$ is a positive constant. The restoring force acting on the particle is\n\n$F=-\\frac{\\mathrm{d}V}{\\mathrm{d}x}=-2cx$\n\nSince the restoring force is directly proportional to displacement and directed towards the mean position, the particle executes simple harmonic motion about the origin.\n\nThe general solution for the displacement is\n\n$x(t)=A\\cos(\\omega t+\\phi)$\n\nThe particle is released from rest at $t=0$ from an initial positive displacement ${x}_0>0$. Applying the initial conditions $x(0)={x}_0$ and ${\\frac{\\mathrm{d}x}{\\mathrm{d}t}|}_{t=0}=0$,\n\n$x(t)={x}_0\\cos(\\omega t)$\n\nThe displacement varies cosinusoidally with time, starting from a positive maximum with zero initial slope at $t=0$. This corresponds to the curve shown in graph (B).\n\nHence, the correct option is (B)."
+    "A parabolic potential V(x) produces SHM. Because the particle is released from rest at positive displacement x = +A, x(t) = A cos(ωt)."
   ],
   [
     "Out of the following functions representing motion of a particle which represents SHM\n\n(1)  y = sin$\\omega$t $-$ cos$\\omega$t\n\n(2)  y = sin[[SUP:3]]$\\omega$t\n\n(3)  y = 5cos$(\\frac{3\\pi}{4}-3\\omega t)$\n\n(4)  y = 1 + $\\omega$t + $\\omega$[[SUP:2]]t[[SUP:2]]",
@@ -519,16 +519,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Displacement from the mean position\n\n$y=a\\sin(\\frac{2\\pi}{T})t$\n\nAccording to problem y = a/2\n\n$a/2=a\\sin(\\frac{2\\pi}{T})t$\n\n$\\Rightarrow\\frac{\\pi}{6}=(\\frac{2\\pi}{T})t\\Rightarrow t=T/12$\n\nThis is the minimum time taken by the particle to travel half of the amplitude from the equilibrium position."
   ],
   [
-    "A mass of 2.0 kg is put on a flat pan attached to a vertical spring fixed on the ground as shown in the figure. The mass of the spring and the pan is negligible.\n\nWhen pressed slightly and released the mass executes a simple harmonic motion. The spring constant is 200 N/m. What should be the minimum amplitude of the motion so that the mass gets detached from the pan (take g = 10 m/s[[SUP:2]]).\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2007_q142_1.webp]]",
+    "A mass of 2.0 kg is put on a flat pan attached to a vertical spring (k = 196 N/m) fixed on the ground. When pressed slightly and released, it executes SHM. What should be the minimum amplitude of motion so that the mass gets detached from the pan? (g = 9.8 m/s²)\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2007_q142_1.svg]]",
     [
-      "10.0 cm",
-      "any value less than 12.0 cm",
-      "4.0 cm",
-      "8.0 cm"
+      "10.0 cm $10.0\\,\\text{cm}$",
+      "any value less than 12.0 cm $<12.0\\,\\text{cm}$",
+      "4.0 cm $4.0\\,\\text{cm}$",
+      "8.0 cm $8.0\\,\\text{cm}$"
     ],
     1,
     "AIPMT 2007 · Spring Mass System",
-    "Mass gets detached at the upper extreme position when pan returns to its mean position. At that point, $R=mg-m{\\omega}^2a=0$,\ni.e. $g={\\omega}^2a$\n\n$\\Rightarrow a=g/{\\omega}^2=mg/k$\n\n$\\Rightarrow a=\\frac{2\\times 10}{200}$   $[\\because As={\\omega}^2=\\frac{k}{m}]$\n\n$\\Rightarrow$ a = 1/10 m = 10 cm"
+    "Mass detaches at the highest point when ω²A = g ⇒ A = g/ω² = mg/k = (2.0 × 9.8)/196 = 0.10 m = 10.0 cm."
   ],
   [
     "The particle executing simple harmonic motion has a kinetic energy K[[SUB:0]]cos[[SUP:2]]$\\omega$t. The maximum values of the potential energy and the total energy are respectively",
@@ -783,16 +783,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$x=a\\sin\\omega t$ and $y=a\\sin(\\omega t+\\pi/2)=a\\cos\\omega t$\n\nSquaring and adding: ${x}^2+{y}^2={a}^2({\\sin}^2\\omega t+{\\cos}^2\\omega t)={a}^2$\n\nThis is a circle of radius $a$, so the resultant motion is circular."
   ],
   [
-    "A particle starts with S.H.M. from the mean position as shown in the figure. Its amplitude is $A$ and its time period is $T$. At one time, its speed is half that of the maximum speed. What is this displacement?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1996_q134_1.webp]]",
+    "A particle starts SHM from its mean position with amplitude A and time period T. When its speed is half the maximum speed (v = v_max/2), its displacement is:",
     [
-      "$\\frac{2A}{\\sqrt{3}}$",
-      "$\\frac{3A}{\\sqrt{2}}$",
-      "$\\frac{\\sqrt{2}A}{3}$",
-      "$\\frac{\\sqrt{3}A}{2}$"
+      "2A/√3 $\\frac{2A}{\\sqrt{3}}$",
+      "3A/√2 $\\frac{3A}{\\sqrt{2}}$",
+      "√2 A / 3 $\\frac{\\sqrt{2}A}{3}$",
+      "√3 A / 2 $\\frac{\\sqrt{3}A}{2}$"
     ],
     4,
     "AIPMT 1996 · Simple Harmonic Motion Shm",
-    "In SHM, $v=\\omega\\sqrt{{A}^2-{x}^2}$ and ${v}_{max}=\\omega A$\n\nGiven $v=\\frac{{v}_{max}}{2}$: $\\omega\\sqrt{{A}^2-{x}^2}=\\frac{\\omega A}{2}$\n\n${A}^2-{x}^2=\\frac{{A}^2}{4}\\Rightarrow{x}^2=\\frac{3{A}^2}{4}$\n\n$x=\\frac{\\sqrt{3}A}{2}$"
+    "Using v = ω√(A² − x²) with v = ωA/2 gives A²/4 = A² − x² ⇒ x = (√3/2)A."
   ],
   [
     "A linear harmonic oscillator of force constant $2\\times{10}^6\\ \\mathrm{N}/\\mathrm{m}$ and amplitude $0.01\\ \\mathrm{m}$ has a total mechanical energy of $160\\ \\mathrm{J}$. Its",
@@ -807,16 +807,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Potential energy due to the oscillation is maximum at the extreme position $x=A$:\n\n$U=\\frac{1}{2}k{A}^2=\\frac{1}{2}\\times 2\\times{10}^6\\times(0.01{)}^2=100\\ \\mathrm{J}$\n\nThe given total of $160\\ \\mathrm{J}$ exceeds $\\frac{1}{2}k{A}^2$; the extra $60\\ \\mathrm{J}$ is present even at the mean position and takes no part in the oscillation."
   ],
   [
-    "A simple pendulum with a bob of mass $m$ oscillates from $A$ to $C$ and back to $A$ such that $PB$ is $H$. If the acceleration due to gravity is $g$, then the velocity of the bob as it passes through $B$ is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q128_1.webp]]",
+    "A simple pendulum with a bob of mass m oscillates from A to C and back such that vertical height PB is H. The velocity of the bob as it passes through lowest point B is:",
     [
-      "$mgH$",
-      "$\\sqrt{2gH}$",
-      "zero",
-      "$2gH$"
+      "mgH $mgH$",
+      "√(2gH) $\\sqrt{2gH}$",
+      "zero $0$",
+      "2gH $2gH$"
     ],
     2,
     "AIPMT 1995 · Simple Pendulum",
-    "At the extreme position $A$ the bob is momentarily at rest; $B$ is a height $H$ below the level of $A$.\n\nEnergy conservation: $mgH=\\frac{1}{2}m{v}_{B}^2$\n\n${v}_{B}=\\sqrt{2gH}$"
+    "By conservation of mechanical energy, ½mv² = mgH ⇒ v = √(2gH)."
   ],
   [
     "In a simple harmonic motion, when the displacement is one-half the amplitude, what fraction of the total energy is kinetic?",

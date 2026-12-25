@@ -891,16 +891,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "then A is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2000_q118_qmath.webp]]",
+      "In the reaction sequence given below, identify compound A:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2000_q118_1.svg]]",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2000_q118_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2000_q118_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2000_q118_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2000_q118_4.webp]]"
+        "Aniline\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2000_q118_opt1.svg]]",
+        "Nitrobenzene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2000_q118_opt2.svg]]",
+        "$\\text{CH}_3\\text{NH}_2$",
+        "Phenyl isocyanide\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2000_q118_opt4.svg]]"
       ],
       2,
       "AIPMT 2000 · Some Basic Concepts of Chemistry",
-      ""
+      "Nitrobenzene\n(A) reduces to aniline (B), which gives phenyl isocyanide\n(C) via the carbylamine reaction (CHCl₃/KOH), and C reduces to N-methylaniline."
     ]
   ],
   "chem-ch2": [
@@ -1963,16 +1963,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which of the following is not correctly matched?",
+      "Which of the following polymer–structure pairs is NOT correctly matched? (Multiple correct)",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q191_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q191_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q191_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q191_4.webp]]"
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2001_q191_opt1.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2001_q191_opt2.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2001_q191_opt3.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2001_q191_opt4.svg]]"
       ],
       1,
       "AIPMT 2001 · Classification of Elements and Periodicity in Properties",
-      ""
+      "Nylon-6,6\n(B) is a polyamide and lacks the extra ester –O– shown after –C(=O). Terylene\n(C) has a misplaced carbonyl linkage adjacent to –OCH₂CH₂– instead of –O–CH₂CH₂–O–C(=O)–C₆H₄–C(=O)–."
     ]
   ],
   "chem-ch4": [
@@ -2867,16 +2867,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "From the following bond energies: H H bond energy: 431.37 kJ mol 1 C C bond energy: 336.49 kJ mol 1 C H bond energy: 410.50 kJ mol 1 Enthalpy for the reaction, will be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q094_1.webp]]",
+      "Given bond energies: H–H = 431.37 kJ mol⁻¹, C=C = 606.10 kJ mol⁻¹, C–C = 336.49 kJ mol⁻¹, and C–H = 410.50 kJ mol⁻¹, what is the enthalpy change (ΔH) for the hydrogenation of ethene?\n\n$$\\text{H}_2\\text{C}=\\text{CH}_2 + \\text{H}-\\text{H} \\longrightarrow \\text{H}_3\\text{C}-\\text{CH}_3$$",
       [
-        "243.6 kJ mol 1",
-        "120.0 kJ mol 1",
-        "553.0 kJ mol 1",
-        "1523.6 kJ mol 1"
+        "$-243.6\\text{ kJ mol}^{-1}$",
+        "$-120.0\\text{ kJ mol}^{-1}$",
+        "$+553.0\\text{ kJ mol}^{-1}$",
+        "$+1523.6\\text{ kJ mol}^{-1}$"
       ],
       2,
       "AIPMT 2009 · Thermodynamics",
-      ""
+      "ΔH = ΣBE(reactants) − ΣBE(products) = [606.10 + 431.37] − [336.49 + 2(410.50)] = 1037.47 − 1157.49 = −120.0 kJ mol⁻¹."
     ],
     [
       "Bond dissociation enthalpy of H2, Cl2 and HCl are 434, 242 and 431 kJ mol 1 respectively. Enthalpy of formation of HCl is",
@@ -3841,16 +3841,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Equilibrium constants K1 and K2 for the following equilibria: are related as\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q094_1.webp]]",
+      "Equilibrium constants K₁ and K₂ for the equilibria shown below are related as:\n\n$$\\text{NO}_{(g)} + \\tfrac{1}{2}\\text{O}_{2(g)} \\xrightleftharpoons{K_1} \\text{NO}_{2(g)} \\quad \\text{and} \\quad 2\\text{NO}_{2(g)} \\xrightleftharpoons{K_2} 2\\text{NO}_{(g)} + \\text{O}_{2(g)}$$",
       [
-        "K = 1/K 2",
-        "K = K 2",
-        "K2 = 1/K1",
-        "K2 = K1/2 2 1 2 1"
+        "$K_2 = \\dfrac{1}{K_1^2}$",
+        "$K_2 = K_1^2$",
+        "$K_2 = \\dfrac{1}{K_1}$",
+        "$K_2 = \\dfrac{K_1}{2}$"
       ],
       1,
       "AIPMT 2005 · Equilibrium",
-      ""
+      "Reversing the first equilibrium gives 1/K₁, and doubling the stoichiometric coefficients squares the constant: K₂ = (1/K₁)² = 1/K₁²."
     ],
     [
       "The solubility product of a sparingly soluble salt AX2 is 3.2 10 11. Its solubility (in moles/L) is",
@@ -4769,16 +4769,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The state of hybridisation of C2, C3, C5 and C6 of the hydrocarbon, is in the following sequence\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q100_1.webp]]",
+      "The state of hybridisation of C2, C3, C5 and C6 of the hydrocarbon shown below is in the sequence:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q100_1.svg]]",
       [
-        "sp3, sp2, sp2 and sp",
-        "sp, sp2, sp2 and sp3",
-        "sp, sp2, sp3 and sp2",
-        "sp, sp3, sp2 and sp3"
+        "$sp^3,\\ sp^2,\\ sp^2,\\ sp$",
+        "$sp,\\ sp^2,\\ sp^2,\\ sp^3$",
+        "$sp,\\ sp^2,\\ sp^3,\\ sp^2$",
+        "$sp,\\ sp^3,\\ sp^2,\\ sp^3$"
       ],
       4,
       "AIPMT 2009 · p-Block (XI)",
-      ""
+      "C2 (≡C–) is sp; C3 (–CH(CH₃)–) is sp³; C5 (–CH=) is sp²; C6 (–C(CH₃)₂–) is sp³."
     ],
     [
       "With which one of the following elements silicon should be doped so as to give p-type of semiconductor?",
@@ -5129,57 +5129,57 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which is the monomer of neoprene in the following?",
+      "Which is the monomer of neoprene among the following?",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q174_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q174_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q174_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2013_q174_4.webp]]"
+        "Chloroprene $\\text{CH}_2=\\text{C(Cl)}-\\text{CH}=\\text{CH}_2$",
+        "Vinylacetylene $\\text{CH}_2=\\text{CH}-\\text{C}\\equiv\\text{CH}$",
+        "1,3-Butadiene $\\text{CH}_2=\\text{CH}-\\text{CH}=\\text{CH}_2$",
+        "Isoprene $\\text{CH}_2=\\text{C(CH}_3)-\\text{CH}=\\text{CH}_2$"
       ],
       1,
       "NEET 2013 · The p-Block Elements (Group 13 & 14)",
-      ""
+      "Neoprene (polychloroprene) is made by polymerizing chloroprene, 2-chloro-1,3-butadiene (option A)."
     ],
     [
-      "The monomer of the polymer\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q196_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q196_2.webp]]",
+      "The monomer of the growing cationic polymer chain shown below is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q196_1.svg]]",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q196_opt1.webp]]",
-        "CH3CH CHCH3",
-        "CH3CH CH2",
-        "(CH3)2C C(CH3)2"
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q196_opt1.svg]]",
+        "$\\text{CH}_3\\text{CH}=\\text{CHCH}_3$",
+        "$\\text{CH}_3\\text{CH}=\\text{CH}_2$",
+        "$(\\text{CH}_3)_2\\text{C}=\\text{C}(\\text{CH}_3)_2$"
       ],
       1,
       "AIPMT 2005 · The p-Block Elements (Group 13 & 14)",
-      ""
+      "Each repeating unit is –CH₂–C(CH₃)₂–, derived from cationic polymerization of isobutylene (2-methylpropene, option A)."
     ],
     [
-      "Acrilan is a hard, horny and a high melting material. Which one of the following represents its structure?",
+      "Acrilan is a hard, horny and high-melting material. Which one of the following represents its structure?",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q190_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q190_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q190_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q190_4.webp]]"
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q190_opt1.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q190_opt2.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q190_opt3.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q190_opt4.svg]]"
       ],
       1,
       "AIPMT 2003 · The p-Block Elements (Group 13 & 14)",
-      ""
+      "Acrilan (polyacrylonitrile, PAN) is the addition polymer of acrylonitrile (CH₂=CH–CN), represented by [–CH₂–CH(CN)–]ₙ."
     ],
     [
-      "Which one of the following monomers gives the polymer neoprene on polymerization?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q191_1.webp]]",
+      "Which one of the following monomers gives the polymer neoprene on polymerization?",
       [
-        "CH2 CHCl",
-        "CCl2 CCl2",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q191_opt3.webp]]",
-        "CF2 CF2"
+        "$\\text{CH}_2=\\text{CHCl}$",
+        "$\\text{CCl}_2=\\text{CCl}_2$",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2003_q191_opt3.svg]]",
+        "$\\text{CF}_2=\\text{CF}_2$"
       ],
       3,
       "AIPMT 2003 · The p-Block Elements (Group 13 & 14)",
-      ""
+      "Neoprene (polychloroprene) is obtained by the free-radical polymerization of chloroprene, 2-chloro-1,3-butadiene (option C)."
     ]
   ],
   "chem-ch12": [
     [
-      "The correct IUPAC name of the following compound is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q100_1.webp]]",
+      "The correct IUPAC name of the following compound is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2026_q100_1.svg]]",
       [
         "3-ethyl-5-methylheptane",
         "2,4-diethylhexane",
@@ -5188,19 +5188,19 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2026 · Basic Organic Chem",
-      ""
+      "The longest continuous chain has 7 carbons (heptane). Lowest locant set gives 3-ethyl and 5-methyl (alphabetically: 3-ethyl-5-methylheptane)."
     ],
     [
-      "The following carbocation is stabilized by the interaction of the empty orbital with\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q110_1.webp]]",
+      "The 1-phenylethyl carbocation is stabilized by the interaction of the empty p-orbital with:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/re-neet-2026_q110_1.svg]]",
       [
-        "empty and empty orbitals",
-        "filled and filled orbitals",
-        "empty and empty orbitals",
-        "empty and filled orbitals"
+        "empty σ* and empty π* orbitals",
+        "filled σ and filled π orbitals",
+        "empty σ and empty π* orbitals",
+        "empty σ and filled π orbitals"
       ],
       2,
       "RE-NEET 2026 · Basic Organic Chem",
-      ""
+      "The empty carbocation p-orbital accepts electron density from adjacent filled π orbitals (benzene resonance) and filled C–H σ orbitals (hyperconjugation)."
     ],
     [
       "Total number of possible isomers (both structural as well as stereoisomers) of cyclic ethers of molecular formula is:",
@@ -5467,16 +5467,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "are\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q116_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q116_1.webp]]",
+      "The two species shown below are:\n\n$$\\left[\\text{CH}_2^- - \\overset{\\text{O}}{\\overset{\\parallel}{\\text{C}}} - \\text{CH}_3\\right] \\quad \\text{and} \\quad \\left[\\text{CH}_2 = \\overset{\\text{O}^-}{\\overset{|}{\\text{C}}} - \\text{CH}_3\\right]$$",
       [
         "resonating structures",
         "tautomers",
         "geometrical isomers",
-        "optical isomers."
+        "optical isomers"
       ],
       1,
       "AIPMT 2002 · Organic Chemistry – Some Basic Principles and Techniques",
-      ""
+      "Only the positions of π-electrons and the negative charge differ while all atomic positions remain fixed — hence they are resonating structures of the enolate ion."
     ]
   ],
   "chem-ch13": [
@@ -5649,43 +5649,43 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "An alkene “A” on reaction with O3 and Zn + H2O gives propanone and ethanal in equimolar ratio. Addition of HCl to alkene “A” gives “B” as the major product. The structure of product “B” is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q095_qmath.webp]]",
+      "An alkene 'A' on reaction with O₃ and Zn + H₂O gives propanone and ethanal in equimolar ratio. Addition of HCl to alkene 'A' gives 'B' as the major product. The structure of product 'B' is:",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q095_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q095_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q095_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q095_4.webp]]"
+        "2-Chloro-2-methylbutane $\\mathrm{CH_3CH_2C(Cl)(CH_3)_2}$",
+        "2-Chloro-3-methylbutane $\\mathrm{CH_3CH(Cl)CH(CH_3)_2}$",
+        "1-Chloro-3-methylbutane $\\mathrm{ClCH_2CH_2CH(CH_3)_2}$",
+        "1-Chloro-2-methylbutane $\\mathrm{CH_3CH_2CH(CH_3)CH_2Cl}$"
       ],
       1,
       "NEET 2019 · Hydrocarbons",
-      ""
+      "Joining the carbonyl carbons of propanone and ethanal gives 2-methylbut-2-ene (A). Markovnikov addition of HCl forms the more stable tertiary carbocation, giving 2-chloro-2-methylbutane (B)."
     ],
     [
-      "For the following reactions : CH3CH CH2 + KBr + H2O Which of the following statements is correct?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-1_q090_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-1_q090_1.webp]]",
+      "For the given reactions (A),\n(B) and (C), which of the following statements is correct?\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-1_q090_1.svg]]",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-1_q090_opt1.webp]]",
-        "and",
-        "are substitution reactions.",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-1_q090_opt4.webp]]"
+        "(A) and\n(B) are elimination reactions and\n(C) is addition reaction.",
+        "(A) is elimination,\n(B) and\n(C) are substitution reactions.",
+        "(A) is substitution,\n(B) and\n(C) are addition reactions.",
+        "(A) is elimination,\n(B) is substitution and\n(C) is addition reaction."
       ],
       4,
       "NEET 2016 Phase 1 · Hydrocarbons",
-      ""
+      "(A) is dehydrohalogenation (elimination),\n(B) is nucleophilic substitution of Br⁻ by OH⁻, and\n(C) is electrophilic addition of Br₂ across the C=C bond."
     ],
     [
-      "Which one of the following alkenes will react faster with H2 under catalytic hydrogenation conditions ?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q101_qmath.webp]]",
+      "Which one of the following alkenes will react fastest with H₂ under catalytic hydrogenation conditions?",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q101_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q101_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q101_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2005_q101_4.webp]]"
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q101_opt1.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q101_opt2.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q101_opt3.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2005_q101_opt4.svg]]"
       ],
       1,
       "AIPMT 2005 · Hydrocarbons",
-      ""
+      "Catalytic hydrogenation rate decreases with increasing steric hindrance around the double bond. The disubstituted cis-alkene (option A) is least hindered (compared to tri-/tetrasubstituted C and D) and less stable than the gem-disubstituted/trans comparison, so it hydrogenates fastest."
     ],
     [
-      "Monomer of is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q193_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q193_1.webp]]",
+      "The monomer of the polymer repeating unit shown below is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2002_q193_1.svg]]",
       [
         "2-methylpropene",
         "styrene",
@@ -5694,19 +5694,19 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2002 · Hydrocarbons",
-      ""
+      "Removing the end bonds and placing a double bond between the two backbone carbons gives (CH₃)₂C=CH₂, which is 2-methylpropene (isobutylene)."
     ],
     [
-      "Which alkene on ozonolysis gives CH3CH2CHO and CH3COCH3?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q110_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q110_2.webp]]",
+      "Which alkene on ozonolysis gives CH₃CH₂CHO and CH₃COCH₃?",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q110_opt1.webp]]",
-        "CH3CH2CH CHCH2CH3",
-        "CH3CH2CH CHCH3",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q110_opt4.webp]]"
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2001_q110_opt1.svg]]",
+        "$\\text{CH}_3\\text{CH}_2\\text{CH}=\\text{CHCH}_2\\text{CH}_3$",
+        "$\\text{CH}_3\\text{CH}_2\\text{CH}=\\text{CHCH}_3$",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2001_q110_opt4.svg]]"
       ],
       1,
       "AIPMT 2001 · Hydrocarbons",
-      ""
+      "Rejoining the two carbonyl carbons of CH₃CH₂CH=O and O=C(CH₃)₂ gives 2-methylpent-2-ene: CH₃CH₂CH=C(CH₃)₂ (option A)."
     ]
   ],
   "chem-ch16": [
@@ -6539,16 +6539,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Choose the correct option for graphical representation of Boyle's law, which shows a graph of pressure vs. volume of a gas at different temperatures :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q195_qmath.webp]]",
+      "Choose the correct option for graphical representation of Boyle's law, which shows a graph of pressure vs. volume of a gas at different temperatures:",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q195_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q195_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q195_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q195_4.webp]]"
+        "Hyperbolic isotherms with 600 K above 400 K above 200 K\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2021_q195_opt1.svg]]",
+        "Hyperbolic isotherms with 200 K above 400 K above 600 K\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2021_q195_opt2.svg]]",
+        "Horizontal isobars (constant P)",
+        "Straight lines through origin"
       ],
       1,
       "NEET 2021 · Solutions",
-      ""
+      "By Boyle's law (PV = nRT), P–V isotherms are rectangular hyperbolas. At constant V, higher T gives higher P, so the 600 K curve lies outermost (above 400 K and 200 K)."
     ]
   ],
   "chem-ch17": [
@@ -7213,16 +7213,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The e.m.f. of a Daniell cell at 298 K is E1. When the concentration of ZnSO4 is 1.0 M and that of CuSO4 is 0.01 M, the e.m.f. changed to E2. What is the relationship between E1 and E2?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q120_1.webp]]",
+      "The e.m.f. of the Daniell cell below at 298 K is E₁. When [ZnSO₄] = 1.0 M and [CuSO₄] = 0.01 M, the e.m.f. changes to E₂. What is the relationship between E₁ and E₂?\n\n$$\\text{Zn} \\mid \\text{ZnSO}_4\\ (0.01\\text{ M}) \\parallel \\text{CuSO}_4\\ (1.0\\text{ M}) \\mid \\text{Cu}$$",
       [
-        "E1 > E2",
-        "E1 < E2",
-        "E1 = E2",
-        "E2 = 0 E1"
+        "$E_1 > E_2$",
+        "$E_1 < E_2$",
+        "$E_1 = E_2$",
+        "$E_2 = 0$"
       ],
       1,
       "AIPMT 2003 · Electrochemistry",
-      ""
+      "By the Nernst equation, E = E° − (0.0591/2) log([Zn²⁺]/[Cu²⁺]). Higher [Cu²⁺] and lower [Zn²⁺] in cell 1 give E₁ = E° + 0.0591 V, while cell 2 gives E₂ = E° − 0.0591 V, so E₁ > E₂."
     ],
     [
       "On the basis of the information available from the reaction, the minimum e.m.f. required to carry out an electrolysis of Al2O3 is (F = 96500 C mol 1)",
@@ -8055,28 +8055,28 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which amongst the following options is correct graphical representation of Boyle's law?",
+      "Which amongst the following options is the correct graphical representation of Boyle's law?",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q186_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q186_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q186_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q186_4.webp]]"
+        "Straight lines of P vs 1/V through origin with slope increasing with T (T₃ > T₂ > T₁)\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2023_q186_opt1.svg]]",
+        "Hyperbolic curves of P vs 1/V",
+        "Straight lines of P vs T with V₁ < V₂ < V₃ (Charles'/Gay-Lussac)",
+        "Hyperbolic curves of P vs V with T₃ at bottom"
       ],
       1,
       "NEET 2023 · Chemical Kinetics",
-      ""
+      "P = (nRT)(1/V) is a straight line through the origin on a P vs 1/V plot with slope ∝ T. Thus for T₃ > T₂ > T₁, the T₃ line has the steepest slope."
     ],
     [
-      "Shown below are adsorption isotherms for a gas 'X' at temperatures T1, T2 and T3 : p and represent pressure and extent of adsorption, respectively. The correct order of temperatures for the given adsorption is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022-phase-2_q189_1.webp]]",
+      "Shown below are adsorption isotherms for a gas 'X' at temperatures T₁, T₂ and T₃ (p = pressure, x/m = extent of adsorption). The correct order of temperatures is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2022-phase-2_q189_1.svg]]",
       [
-        "Option A",
-        "Option B",
-        "Option C",
-        "Option D"
+        "T₁ = T₂ > T₃ $T_1 = T_2 > T_3$",
+        "T₁ > T₂ > T₃ $T_1 > T_2 > T_3$",
+        "T₃ > T₂ > T₁ $T_3 > T_2 > T_1$",
+        "T₁ = T₂ = T₃ $T_1 = T_2 = T_3$"
       ],
       3,
       "NEET 2022 Phase 2 · Chemical Kinetics & Surface Chemistry",
-      ""
+      "Physical adsorption is exothermic, so extent of adsorption (x/m) decreases as temperature increases. Since (x/m) is highest at T₁ and lowest at T₃, T₃ > T₂ > T₁."
     ]
   ],
   "chem-ch21": [
@@ -9611,16 +9611,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The compound C7H8 undergoes the following reactions: The product ‘C’ is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q104_1.webp]]",
+      "The compound C₇H₈ undergoes the given sequence of reactions. The product 'C' is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2018_q104_1.svg]]",
       [
-        "m–bromotoluene",
-        "o–bromotoluene",
-        "3–bromo–2,4,6–trichlorotoluene",
-        "p–bromotoluene"
+        "m-bromotoluene",
+        "o-bromotoluene",
+        "3-bromo-2,4,6-trichlorotoluene",
+        "p-bromotoluene"
       ],
       1,
       "NEET 2018 · Haloalkanes",
-      ""
+      "Toluene with 3Cl₂/Δ gives benzotrichloride (–CCl₃, meta-directing). Bromination (Br₂/Fe) puts Br at the meta position, and Zn/HCl reduces –CCl₃ back to –CH₃, yielding m-bromotoluene."
     ],
     [
       "Consider the reaction, CH3CH2CH2Br + NaCN CH3CH2CH2CN + NaBr This reaction will be the fastest in",
@@ -9767,52 +9767,52 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The compound that will undergo SN1 reaction with the fastest rate is",
+      "The compound that will undergo Sₙ1 reaction with the fastest rate is:",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q106_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q106_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q106_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q106_4.webp]]"
+        "(Bromomethyl)cyclohexane (1°) $\\mathrm{C_6H_{11}CH_2Br}$",
+        "Bromocyclohexane (2°) $\\mathrm{C_6H_{11}Br}$",
+        "Bromobenzene (aryl) $\\mathrm{C_6H_5Br}$",
+        "1-Bromo-1-phenylethane (benzylic 2°) $\\mathrm{C_6H_5CH(Br)CH_3}$"
       ],
       4,
       "NEET 2024 · Haloalkanes and Haloarenes",
-      ""
+      "1-Bromo-1-phenylethane forms a secondary benzylic carbocation strongly stabilized by resonance with the phenyl ring, giving the fastest Sₙ1 rate."
     ],
     [
-      "The reaction of C6H5CH CHCH3 with HBr produces",
+      "The reaction of β-methylstyrene (C₆H₅CH=CHCH₃) with HBr produces:",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q098_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q098_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q098_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2015-cancelled-paper_q098_4.webp]]"
+        "$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{Br}$",
+        "$p\\text{-Br}-\\text{C}_6\\text{H}_4-\\text{CH}=\\text{CHCH}_3$",
+        "$\\text{C}_6\\text{H}_5\\text{CH(Br)CH}_2\\text{CH}_3$",
+        "$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{CH(Br)CH}_3$"
       ],
       3,
       "AIPMT 2015 Cancelled Paper · Haloalkanes and Haloarenes",
-      ""
+      "Protonation generates the resonance-stabilized benzylic carbocation C₆H₅–C⁺H–CH₂CH₃, which traps Br⁻ to yield 1-bromo-1-phenylpropane (option C)."
     ],
     [
-      "In a SN2 substitution reaction of the type R Br + Cl R Cl + Br\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q109_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q109_2.webp]]",
+      "In an SN2 substitution reaction of the type R–Br + Cl⁻ → R–Cl + Br⁻, which one of the following has the highest relative rate?",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q109_opt1.webp]]",
-        "CH3CH2Br",
-        "CH3CH2CH2Br",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q109_opt4.webp]]"
+        "$(\\text{CH}_3)_3\\text{CCH}_2\\text{Br}$",
+        "$\\text{CH}_3\\text{CH}_2\\text{Br}$",
+        "$\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{Br}$",
+        "$(\\text{CH}_3)_2\\text{CHCH}_2\\text{Br}$"
       ],
       2,
       "AIPMT 2008 · Haloalkanes and Haloarenes",
-      ""
+      "SN2 rates depend heavily on steric hindrance at the α- and β-carbons. Ethyl bromide (CH₃CH₂Br) is the least sterically hindered primary bromide here, so it reacts fastest."
     ],
     [
-      "CH3 CHCl CH2 CH3 has a chiral centre. Which one of the following represents its R- configuration?",
+      "2-Chlorobutane (CH₃CHClCH₂CH₃) has a chiral centre. Which one of the following Fischer projections represents its R-configuration?",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q097_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q097_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q097_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2007_q097_4.webp]]"
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q005_opt1.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q005_opt2.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q005_opt3.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q005_opt4.svg]]"
       ],
       2,
       "AIPMT 2007 · Haloalkanes and Haloarenes",
-      ""
+      "CIP priorities: −Cl (1) > −C₂H₅ (2) > −CH₃ (3) > −H (4). With lowest-priority −H on the vertical bond, 1 → 2 → 3 goes clockwise in B, giving the R-configuration."
     ]
   ],
   "chem-ch25": [
@@ -10057,28 +10057,28 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which amongst the following molecules on polymerization produces neoprene?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q189_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q189_2.webp]]",
+      "Which amongst the following molecules on polymerization produces neoprene?",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q189_opt1.webp]]",
-        "H C = CH C CH",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q189_opt3.webp]]",
-        "H C = CH CH = CH"
+        "Chloroprene (2-chlorobuta-1,3-diene) $\\mathrm{H_2C=C(Cl)-CH=CH_2}$",
+        "But-1-yne $\\mathrm{H_3C-CH_2-C\\equiv CH}$",
+        "Isoprene (2-methylbuta-1,3-diene) $\\mathrm{H_2C=C(CH_3)-CH=CH_2}$",
+        "Buta-1,3-diene $\\mathrm{H_2C=CH-CH=CH_2}$"
       ],
       1,
       "NEET 2023 · Alcohols, Phenols and Ethers",
-      ""
+      "Neoprene (polychloroprene) is a synthetic rubber obtained by free-radical polymerization of chloroprene (2-chlorobuta-1,3-diene)."
     ],
     [
-      "HOCH2CH2OH on heating with periodic acid gives\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q105_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q105_2.webp]]",
+      "Ethylene glycol (HOCH₂CH₂OH) on heating with periodic acid (HIO₄) gives:",
       [
-        "2HCOOH",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q105_opt2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q105_opt3.webp]]",
-        "2CO2"
+        "$2\\,\\text{HCOOH}$",
+        "$\\text{OHC}-\\text{CHO}$",
+        "$2\\,\\text{H}_2\\text{C}=\\text{O}$",
+        "$2\\,\\text{CO}_2$"
       ],
       3,
       "AIPMT 2009 · Alcohols, Phenols and Ethers",
-      ""
+      "Periodic acid cleaves vicinal diols at the C–C bond; each –CH₂OH terminal group is oxidized to formaldehyde (HCHO), giving 2 moles of H₂C=O."
     ]
   ],
   "chem-ch26": [
@@ -10119,16 +10119,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Identify compound\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q081_1.webp]]",
+      "Identify compound A in the following reaction:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2020-phase-2_q081_1.svg]]",
       [
-        "in the following reaction :",
+        "Benzoic acid",
         "Benzoyl chloride",
         "Toluene",
         "Acetophenone"
       ],
       2,
       "NEET 2020 Phase 2 · Aldehydes & Ketones",
-      ""
+      "Rosenmund reduction converts acyl chlorides into aldehydes using H₂ over poisoned Pd/BaSO₄. Thus A is benzoyl chloride (C₆H₅COCl)."
     ],
     [
       "The oxidation of benzene by V2O5 in the presence of air produces",
@@ -10323,64 +10323,64 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The compound that CANNOT be obtained from the aldol condensation reaction shown below, is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q105_1.webp]]",
+      "The compound that CANNOT be obtained from the aldol condensation of 2,2-dimethylcyclopentanone and benzaldehyde (NaOH, Δ) is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/re-neet-2026_q105_1.svg]]",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q105_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q105_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q105_4.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q105_5.webp]]"
+        "E-benzylidene product (cross-aldol)",
+        "Non-conjugated β,γ-unsaturated self-aldol product",
+        "Z-benzylidene product (cross-aldol)",
+        "Conjugated α,β-unsaturated self-aldol product"
       ],
       2,
       "RE-NEET 2026 · Aldehydes, Ketones and Carboxylic Acids",
-      ""
+      "Under basic aldol dehydration conditions, the conjugated α,β-unsaturated enone forms preferentially; the isolated β,γ-unsaturated alkene\n(B) is not the expected aldol product."
     ],
     [
-      "An organic compound A on treatment with NH3 gives B, which on heating gives C. C when treated with Br2 in the presence of KOH produces ethyl amine. Compound A is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q065_1.webp]]",
+      "An organic compound A on treatment with NH₃ gives B, which on heating gives C. C when treated with Br₂ in the presence of KOH produces ethylamine. Compound A is:",
       [
-        "CH3COOH",
-        "CH3CH2CH2COOH",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q065_opt3.webp]]",
-        "CH3CH2COOH"
+        "$\\text{CH}_3\\text{COOH}$",
+        "$\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{COOH}$",
+        "$(\\text{CH}_3)_2\\text{CHCOOH}$",
+        "$\\text{CH}_3\\text{CH}_2\\text{COOH}$"
       ],
       4,
       "AIPMT 2011 Mains · Aldehydes, Ketones and Carboxylic Acids",
-      ""
+      "Hofmann bromamide degradation (Br₂/KOH) reduces the chain by one carbon to yield ethylamine (C₂H₅NH₂), so amide C is propanamide (C₂H₅CONH₂), and acid A is propanoic acid (CH₃CH₂COOH)."
     ],
     [
-      "Trichloroacetaldehyde, CCl3CHO reacts with chlorobenzene in presence of sulphuric acid and produces",
+      "Trichloroacetaldehyde (CCl₃CHO) reacts with chlorobenzene in the presence of concentrated H₂SO₄ and produces:",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q108_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q108_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q108_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q108_4.webp]]"
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q108_opt1.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q108_opt2.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q108_opt3.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q108_opt4.svg]]"
       ],
       3,
       "AIPMT 2009 · Aldehydes, Ketones and Carboxylic Acids",
-      ""
+      "Acid-catalysed condensation of 1 mole of chloral (CCl₃CHO) with 2 moles of chlorobenzene produces DDT — p,p'-dichlorodiphenyltrichloroethane (option C)."
     ],
     [
-      "Propionic acid with Br2/P yields a dibromo product. Its structure would be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q109_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q109_2.webp]]",
+      "Propionic acid with Br₂ / red P (HVZ reaction) yields a dibromo product. Its structure would be:",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q109_opt1.webp]]",
-        "CH2(Br) CH2 COBr",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q109_opt3.webp]]",
-        "CH2(Br) CH(Br) COOH"
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q109_opt1.svg]]",
+        "$\\text{CH}_2\\text{(Br)CH}_2\\text{COBr}$",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q109_opt3.svg]]",
+        "$\\text{CH}_2\\text{(Br)CH(Br)COOH}$"
       ],
       3,
       "AIPMT 2009 · Aldehydes, Ketones and Carboxylic Acids",
-      ""
+      "In the Hell–Volhard–Zelinsky (HVZ) reaction, halogenation occurs exclusively at the α-carbon next to –COOH, giving 2,2-dibromopropanoic acid: CH₃CBr₂COOH (option C)."
     ],
     [
-      "Acetophenone when reacted with a base, C2H5ONa, yields a stable compound which has the structure",
+      "Acetophenone, when reacted with a base (C₂H₅ONa), yields a stable condensation compound which has the structure:",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q113_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q113_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q113_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2008_q113_4.webp]]"
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q008_opt1.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q008_opt2.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q008_opt3.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q008_opt4.svg]]"
       ],
       3,
       "AIPMT 2008 · Aldehydes, Ketones and Carboxylic Acids",
-      ""
+      "Base-catalyzed aldol condensation of two acetophenone molecules followed by dehydration yields the conjugated α,β-unsaturated ketone (dypnone, option C)."
     ]
   ],
   "chem-ch27": [
@@ -10409,7 +10409,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Identify the reactions which give aniline as the major product.\n\nChoose the correct answer from the options given below.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q103_1.webp]]",
+      "Identify the reactions which give aniline as the major product: A. PhCN + LiAlH₄, B. PhCONH₂ + KOH/Br₂ (Hofmann), C. PhNO₂ + NaBH₄, D. PhNHCOCH₃ + HCl/H₂O, Δ.",
       [
         "C and D only",
         "A and B only",
@@ -10418,7 +10418,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "RE-NEET 2026 · Amines",
-      ""
+      "Hofmann bromamide degradation of benzamide\n(B) and acid hydrolysis of acetanilide\n(D) both yield aniline. PhCN + LiAlH₄ gives benzylamine; NaBH₄ does not reduce nitrobenzene."
     ],
     [
       "Given below are two statements:\n\nStatement-I: Benzenediazonium salt is prepared by the reaction of aniline with nitrous acid at\nStatement-II: Insertion of iodine into the benzene ring is difficult and hence iodobenzene is prepared through the reaction of benzenediazonium salt with KI.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
@@ -10505,16 +10505,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "An organic compound (C3H9N)\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q066_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q066_2.webp]]",
+      "An organic compound (C₃H₉N) when treated with nitrous acid (HNO₂) gave an alcohol and N₂ gas was evolved. Which of the following structures represents the compound?",
       [
-        ", when treated with nitrous acid, gave an alcohol and N2 gas was evolved.",
-        "CH3CH2 NH CH3",
-        "which on reduction gave",
-        "CH3CH2CH2 NH2"
+        "$(\\text{CH}_3)_2\\text{CH}-\\text{NH}_2$",
+        "$\\text{CH}_3\\text{CH}_2-\\text{NH}-\\text{CH}_3$",
+        "$(\\text{CH}_3)_3\\text{N}$",
+        "$\\text{CH}_3\\text{CH}_2\\text{CH}_2-\\text{NH}_2$"
       ],
       1,
       "AIPMT 2012 Mains · Amines",
-      ""
+      "Only primary aliphatic amines evolve N₂ gas with HNO₂ to yield alcohols. In the AIPMT 2012 key, option A is isopropylamine ((CH₃)₂CHNH₂), which gives propan-2-ol."
     ],
     [
       "Nitrobenzene can be prepared from benzene by using a mixture of conc. HNO3 and conc. H2SO4. In the mixture, nitric acid acts as a/an",
@@ -10541,28 +10541,28 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "One of the products formed in the following reaction is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q097_1.webp]]",
+      "One of the products formed in the reaction of cyclohexylmagnesium bromide with cyclohexylamine is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/re-neet-2026_q097_1.svg]]",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q097_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q097_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q097_4.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q097_5.webp]]"
+        "Cyclohexane $\\mathrm{C_6H_{12}}$",
+        "Dicyclohexylamine",
+        "2-Cyclohexylcyclohexylamine",
+        "Bicyclohexyl"
       ],
       1,
       "RE-NEET 2026 · Amines",
-      ""
+      "Grignard reagents act as strong bases toward protic amines (–NH₂), abstracting an acidic N–H proton to liberate the parent alkane, cyclohexane (C₆H₁₂)."
     ],
     [
-      "When CH3CH2CHCl2 is treated with NaNH2, the product formed is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q111_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q111_2.webp]]",
+      "When CH₃CH₂CHCl₂ is treated with NaNH₂, the product formed is:",
       [
-        "CH3 CH CH2",
-        "CH3 C CH",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q111_opt3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q111_opt4.webp]]"
+        "$\\text{CH}_3\\text{CH}=\\text{CH}_2$",
+        "$\\text{CH}_3\\text{C}\\equiv\\text{CH}$",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2002_q111_opt3.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2002_q111_opt4.svg]]"
       ],
       2,
       "AIPMT 2002 · Amines",
-      ""
+      "Geminal dihalide 1,1-dichloropropane undergoes double dehydrohalogenation in the presence of strong base NaNH₂ to give propyne (CH₃C≡CH)."
     ]
   ],
   "chem-ch28": [
@@ -10999,76 +10999,76 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "Which one of the following structures represents nylon 6, 6 polymer?",
+      "Which one of the following structures represents nylon 6,6 polymer?",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q174_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q174_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q174_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q174_4.webp]]"
+        "Poly(2-aminopropene) variant $[-\\mathrm{CH_2-CH(NH_2)-CH(CH_3)}]_n$",
+        "Poly(diaminoalkane) variant $[-\\mathrm{CH_2-CH(NH_2)-CH(NH_2)}]_n$",
+        "Copolymer of styrene and butadiene $[-\\mathrm{CH_2-CH=CH-CH_2-CH_2-CH(Ph)}]_n$",
+        "Nylon 6,6 (hexamethylenediamine + adipic acid) $[-\\mathrm{CO-(CH_2)_4-CO-NH-(CH_2)_6-NH}]_n$"
       ],
       4,
       "NEET 2016 Phase 2 · Biomolecules",
-      ""
+      "Nylon 6,6 is a condensation polyamide formed from adipic acid (6 carbons, –CO–(CH₂)₄–CO–) and hexamethylenediamine (6 carbons, –NH–(CH₂)₆–NH–)."
     ],
     [
-      "Which one of the following is an example of thermosetting polymer?",
+      "Which one of the following is an example of a thermosetting polymer?",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q173_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q173_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q173_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q173_4.webp]]"
+        "Neoprene $\\left[-\\text{CH}_2-\\text{C(Cl)}=\\text{CH}-\\text{CH}_2-\\right]_n$",
+        "PVC $\\left[-\\text{CH}_2-\\text{CH(Cl)}-\\right]_n$",
+        "Nylon-6,6 $\\left[-\\text{NH(CH}_2)_6\\text{NHCO(CH}_2)_4\\text{CO}-\\right]_n$",
+        "Bakelite\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q173_opt4.svg]]"
       ],
       4,
       "AIPMT 2014 · Biomolecules",
-      ""
+      "Bakelite (phenol–formaldehyde cross-linked resin, option D) is a classic thermosetting polymer that hardens irreversibly on heating."
     ],
     [
       "Which of the following structures represents neoprene polymer?",
       [
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q194_1.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q194_2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q194_3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q194_4.webp]]"
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q194_opt1.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q194_opt2.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q194_opt3.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q194_opt4.svg]]"
       ],
       1,
       "AIPMT 2010 Prelims · Biomolecules",
-      ""
+      "Neoprene is polychloroprene, [–CH₂–C(Cl)=CH–CH₂–]ₙ (option A). B is PVC, C is PAN/Acrilan, and D is polystyrene."
     ],
     [
-      "is a\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2006_q195_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2006_q195_1.webp]]",
+      "The polymer shown below (Nylon-6,6) is a:\n\n$$\\left[-\\text{NH}(\\text{CH}_2)_6\\text{NHCO}(\\text{CH}_2)_4\\text{CO}-\\right]_n$$",
       [
         "homopolymer",
         "copolymer",
         "addition polymer",
-        "thermosetting polymer."
+        "thermosetting polymer"
       ],
       2,
       "AIPMT 2006 · Biomolecules",
-      ""
+      "Nylon-6,6 is formed by condensation polymerization of two different monomers — hexamethylenediamine and adipic acid — hence it is a copolymer."
     ],
     [
-      "Which of the following is the true structure of ?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q157_qmath.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q157_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q157_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q157_3.webp]]",
+      "Which of the following is the true structure of H₂O₂?",
       [
-        "H—O—O—H",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q157_opt2.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q157_opt3.webp]]",
-        "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q157_opt4.webp]]"
+        "$\\text{H}-\\text{O}-\\text{O}-\\text{H}\\ (\\text{linear})$",
+        "Non-planar (skew/open-book)\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1989_q157_opt2.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1989_q157_opt3.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1989_q157_opt4.svg]]"
       ],
       2,
       "AIPMT 1989 · Biomolecules",
-      ""
+      "Hydrogen peroxide has a non-planar, open-book (skew) structure with an O–O bond connecting the two –OH groups."
     ],
     [
-      "Structures of some common polymers are given. Which one is not correctly presented?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q192_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q192_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q192_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2009_q192_4.webp]]",
+      "Structures of some common polymers are given. Which one is NOT correctly presented?",
       [
-        "Option A",
-        "Option B",
-        "Option C",
-        "Option D"
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q192_opt1.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q192_opt2.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q192_opt3.svg]]",
+        "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2009_q192_opt4.svg]]"
       ],
       1,
       "AIPMT 2009 · Biomolecules & Polymers",
-      ""
+      "In the official AIPMT 2009 key, option A (Neoprene) is marked as incorrect because the double bond should be between C2 and C3 with –Cl on C2 as drawn without misplaced bracket/bond valence; B, C, and D are standard correct representations."
     ]
   ],
   "chem-ch29": [
@@ -11097,16 +11097,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "For the following reaction sequence, choose the correct option\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q135_1.webp]]",
+      "For benzene → (i) CH₃COCl, AlCl₃ (ii) NaOCl → P + Q, choose the correct option:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/re-neet-2026_q135_1.svg]]",
       [
-        "Both and are carbonyl compounds",
-        "If is the sodium salt of a carboxylic acid, is a primary alcohol",
-        "and are aromatic compounds",
-        "If gives a carboxylic acid on acidification, gives a poisonous gas on exposure to air and light"
+        "Both P and Q are carbonyl compounds",
+        "If P is sodium benzoate, Q is a primary alcohol",
+        "P and Q are aromatic compounds",
+        "If P gives a carboxylic acid on acidification, Q (CHCl₃) gives a poisonous gas (phosgene) on exposure to air and light"
       ],
       4,
       "RE-NEET 2026 · Practical Chemistry",
-      ""
+      "Acetophenone undergoes the haloform reaction with NaOCl to give sodium benzoate (P, giving benzoic acid on acidification) and chloroform (Q, CHCl₃, which oxidizes in air/light to poisonous phosgene COCl₂)."
     ],
     [
       "Given below are certain cations. Using inorganic qualitative analysis, arrange them in increasing group number from 0 to. B. C. D. E.\n\nChoose the correct answer from the options given below.",
@@ -11301,16 +11301,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ""
     ],
     [
-      "The compound on reaction with NaIO4 in the presence of KMnO4 gives\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2003_q106_1.webp]]",
+      "What are the products formed in the oxidative cleavage of 2-methylbut-2-ene with NaIO₄ / KMnO₄?\n\n$$\\text{CH}_3 - \\overset{\\text{CH}_3}{\\overset{|}{\\text{C}}} = \\text{CH} - \\text{CH}_3 \\xrightarrow{\\text{NaIO}_4\\,/\\,\\text{KMnO}_4} \\ ?$$",
       [
-        "CH3COCH3",
-        "CH3COCH3 + CH3COOH",
-        "CH3COCH3 + CH3CHO",
-        "CH3CHO + CO2"
+        "$\\text{CH}_3\\text{COCH}_3$",
+        "$\\text{CH}_3\\text{COCH}_3 + \\text{CH}_3\\text{COOH}$",
+        "$\\text{CH}_3\\text{COCH}_3 + \\text{CH}_3\\text{CHO}$",
+        "$\\text{CH}_3\\text{CHO} + \\text{CO}_2$"
       ],
       2,
       "AIPMT 2003 · Practical Chemistry",
-      ""
+      "Lemieux-von Rudloff oxidation (NaIO₄/KMnO₄) cleaves the C=C bond oxidatively: the disubstituted carbon gives acetone (CH₃COCH₃) and the monosubstituted carbon oxidizes to acetic acid (CH₃COOH)."
     ],
     [
       "In quantitative analysis of second group in laboratory, H2S gas is passed in acidic medium for precipitation. When Cu2+ and Cd2+ react with KCN, then in which of the following conditions will the",

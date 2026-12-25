@@ -15,7 +15,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Position (s)\n\n$$\\begin{aligned}&S=\\alpha{t}^2-\\beta t+\\gamma \\\\ &S={t}^2-6t+5...(i)\\end{aligned}$$\n\nVelocity ( $v$ )\n\n$v=\\frac{ds}{dt}=2t-6...(ii)$\n\nWhen $v=0=2t-6$\n\n$t=3\\ \\mathrm{s}$\n\nFrom (ii), graph between $(v/t)$\n\n[[IMG:/assets/pyq-diagrams/physics/diag_6bc65ba9dfcb.webp]]\n\n$$\\begin{aligned}&\\text{For distance} \\\\ &\\begin{aligned}&d=(+{A}_1)+{A}_2 \\\\ &d=\\frac{1}{2}\\times 3\\times 6+\\frac{1}{2}\\times 3\\times 6 \\\\ &d=3\\times 6=18 \\\\ &\\text{Average speed}(\\mathrm{Vavg})=\\frac{\\text{Distance}}{\\text{Time}}=\\frac{d}{\\Delta t}=\\frac{18}{6}=3{\\ \\mathrm{ms}}^{-1}\\end{aligned}\\end{aligned}$$"
   ],
   [
-    "The following plots show variation of velocity $(v)$ with time $(t)$ of a ball thrown vertically upward, and falling back. Which of the following plots is/are correct?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q150_1.webp]]",
+    "The following plots show variation of velocity with time of a ball thrown vertically upward and falling back. Which of the following plots is/are correct?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2026_q150_1.svg]]",
     [
       "C only",
       "D only",
@@ -24,7 +24,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2026 · Graphs of Motion in One Dimension",
-    "During the whole journey, acceleration due to gravity is vertically downward. Therefore, slope of velocity vs time curve should be negative throughout the journey.\n[[IMG:/assets/pyq-diagrams/physics/diag_04074d7f0eec.webp]]\n\n∴ Statement (C) is correct"
+    "Under uniform gravity, v = u − gt is a straight line with positive intercept u, constant negative slope −g, crossing zero at the peak, and continuing negative as the ball falls back (plot C)."
   ],
   [
     "When a ruler falls vertically, 5 different persons catch it with different reaction times. ( $g=9.8\\ \\mathrm{m}{\\ \\mathrm{s}}^{-2}$ )\n\nA. Person A has reaction time of 0.20 s .\n\nB. Person $B$ has reaction time of 0.22 s .\n\nC. Person C has reaction time of 0.18 s .\n\nD. Person D has reaction time of 0.19 s .\n\nE. Person E has reaction time of 0.21 s .\n\nWhat is the correct order of the distance travelled by the ruler for each person?",
@@ -75,16 +75,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "To find the ratio of the initial velocity to the initial acceleration of a particle moving along the $x$-axis, we need to differentiate the given position function with respect to time $t$.\n\nLet's start by writing the position function:\n\n$x=\\alpha{t}^4+\\beta{t}^2+\\gamma t+\\delta$\n\nTo find the velocity ($v$), we differentiate $x$ with respect to $t$:\n\n$v=\\frac{dx}{dt}=\\frac{d}{dt}(\\alpha{t}^4+\\beta{t}^2+\\gamma t+\\delta)$\n\nThis gives us:\n\n$v=4\\alpha{t}^3+2\\beta t+\\gamma$\n\nThe initial velocity is the velocity at $t=0$:\n\n$v(0)=4\\alpha(0{)}^3+2\\beta(0)+\\gamma=\\gamma$\n\nNext, to find the acceleration ($a$), we differentiate $v$ with respect to $t$:\n\n$a=\\frac{dv}{dt}=\\frac{d}{dt}(4\\alpha{t}^3+2\\beta t+\\gamma)$\n\nThis gives us:\n\n$a=12\\alpha{t}^2+2\\beta$\n\nThe initial acceleration is the acceleration at $t=0$:\n\n$a(0)=12\\alpha(0{)}^2+2\\beta=2\\beta$\n\nNow, we find the ratio of the initial velocity to the initial acceleration:\n\n$\\text{Ratio}=\\frac{v(0)}{a(0)}=\\frac{\\gamma}{2\\beta}$\n\nTherefore, the correct answer is:\n\nOption D: $\\gamma:2\\beta$"
   ],
   [
-    "The velocity $(v)-$ time $(t)$ plot of the motion of a body is shown below:\n\nThe acceleration $(a)-$ time $(t)$ graph that best suits this motion is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q191_1.webp]]",
+    "The velocity–time plot of the motion of a body is shown below. The acceleration–time graph that best suits this motion is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2024_q191_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q191_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q191_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q191_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q191_5.webp]]"
+      "Trapezoidal positive acceleration\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2024_q191_opt1.svg]]",
+      "Ramp then constant positive acceleration\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2024_q191_opt2.svg]]",
+      "Zero, constant positive, zero, constant negative, zero\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2024_q191_opt3.svg]]",
+      "Negative constant then rising ramp\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2024_q191_opt4.svg]]"
     ],
     3,
     "NEET 2024 · Graphs of Motion in One Dimension",
-    "Initially, the body has zero velocity and zero slope. Hence the acceleration would be zero initially. After that, the slope of v-t curve is constant and positive.\n\nAfter some time, velocity becomes constant and acceleration is zero.\n\nAfter that, the slope of v-t curve is constant and negative.\n\n[[IMG:/assets/pyq-diagrams/physics/diag_3c15a04bcccc.webp]]"
+    "Acceleration is the slope dv/dt of the v–t graph: 0 initially, constant positive during linear rise, 0 on the flat segment, constant negative during linear fall, and 0 afterwards."
   ],
   [
     "A vehicle travels half the distance with speed $v$ and the remaining distance with speed $2v$. Its average speed is :",
@@ -123,16 +123,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$By{v}^2={u}^2+2as$\n\n${(\\frac{u}{3})}^2={u}^2-2ax$\n\n$2ax={u}^2-\\frac{{u}^2}{9}$\n\n$2\\mathrm{ax}=\\frac{8{\\mathrm{u}}^2}{9}$ ..... (1)\n\nSimilarly from starting\n\n${v}^2={u}^2+2ax$\n\n$0={u}^2-2a{x}_2$\n\n$2{\\mathrm{ax}}_2={\\mathrm{u}}^2$ ..... (2)\n\n$\\mathrm{By}\\ (1)/(2)$\n\n$\\frac{x}{{x}_2}=\\frac{8}{9}$\n\n$\\frac{24}{{x}_2}=\\frac{8}{9}$\n\n${\\mathrm{x}}_2=27\\ \\mathrm{cm}$"
   ],
   [
-    "The position-time (x - t) graph for positive acceleration is",
+    "Which position–time (x–t) graph represents positive acceleration?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2022-phase-2_q164_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q164_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q164_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q164_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q164_4.webp]]"
+      "Line sloping down $a = 0$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2022-phase-2_q164_opt1.svg]]",
+      "Upward concave curve $d^2x/dt^2 > 0$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2022-phase-2_q164_opt2.svg]]",
+      "Downward concave curve $d^2x/dt^2 < 0$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2022-phase-2_q164_opt3.svg]]",
+      "Line sloping up $a = 0$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2022-phase-2_q164_opt4.svg]]"
     ],
     2,
     "NEET 2022 Phase 2 · Graphs of Motion in One Dimension",
-    "Slope of position-time (x - t) graph represents velocity.\n\nIn graph-2, the slope is increasing hence the velocity is increasing hence acceleration is positive."
+    "Positive acceleration corresponds to a position–time curve that bends concave upward (increasing slope)."
   ],
   [
     "The ratio of the distances travelled by a freely falling body in the 1[[SUP:st]], 2[[SUP:nd]], 3[[SUP:rd]] and 4[[SUP:th]] second",
@@ -147,16 +147,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "${S}_{{n}^{th}}=u+\\frac{1}{2}a(2n-1)$\n\n${S}_{{1}^{st}}=\\frac{1}{2}g(2\\times 1-1)=\\frac{g}{2}$\n\n${S}_{{2}^{nd}}=\\frac{1}{2}g(2\\times 2-1)=3\\times(\\frac{1}{2}g)$\n\n${S}_{{3}^{rd}}=\\frac{1}{2}g(2\\times 3-1)=5\\times(\\frac{1}{2}g)$\n\n${S}_{{4}^{th}}=\\frac{1}{2}g(2\\times 4-1)=7\\times(\\frac{1}{2}g)$\n\n${S}_{{1}^{st}}:{S}_{{2}^{nd}}:{S}_{{3}^{rd}}:{S}_{{4}^{th}}$\n\n$=1:3:5:7$"
   ],
   [
-    "The displacement-time graphs of two moving particles make angles of 30${}^{\\circ}$ and 45${}^{\\circ}$ with the x-axis as shown in the figure. The ratio of their respective velocity is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q152_1.webp]]",
+    "The displacement–time graphs of two moving particles make angles of 30° and 45° with the time axis. The ratio of their respective velocities (v₁ : v₂) is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2022_q152_1.svg]]",
     [
-      "$\\sqrt{3}$ : 1",
-      "1 : 1",
-      "1 : 2",
-      "1 : $\\sqrt{3}$"
+      "√3 : 1 $\\sqrt{3} : 1$",
+      "1 : 1 $1 : 1$",
+      "1 : 2 $1 : 2$",
+      "1 : √3 $1 : \\sqrt{3}$"
     ],
     4,
     "NEET 2022 Phase 1 · Graphs of Motion in One Dimension",
-    "Slope of x-t curves gives the velocity\n\n$\\Rightarrow$ Ratio $=\\frac{\\tan{30}^{\\circ}}{\\tan{45}^{\\circ}}=\\frac{\\frac{1}{\\sqrt{3}}}{1}=1:\\sqrt{3}$"
+    "v₁ / v₂ = tan 30° / tan 45° = (1/√3) / 1 = 1 : √3."
   ],
   [
     "A small block slides down on a smooth inclined plane, starting from rest at time t = 0. Let S[[SUB:n]] be the distance travelled by the block in the interval t = n $-$ 1 to t = n. Then the ratio $\\frac{{S}_{n}}{{S}_{n+1}}$ is :",
@@ -411,16 +411,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "distance travelled in nth seconds\n\nS(n th) = u + $\\frac{a}{2}(2n-1)$\n\nHere u = 0, $a$ = $\\frac{4}{3}$m s[[SUP:$-$2]], n = 3\n\nS(3 rd) = $\\frac{4}{3\\times 2}(2\\times 3-1)$ = $\\frac{10}{3}$ m"
   ],
   [
-    "A particle shows distance - time curve as given in this figure. The maximum instaneous velocity of the particle is around the point\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2008_q131_1.webp]]",
+    "A particle shows the distance–time curve as given in this figure. The maximum instantaneous velocity of the particle is around the point:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2008_q131_1.svg]]",
     [
-      "D",
-      "A",
-      "B",
-      "C"
+      "D $D$",
+      "A $A$",
+      "B $B$",
+      "C $C$"
     ],
     4,
     "AIPMT 2008 · Graphs of Motion in One Dimension",
-    "The slope of the graph $\\frac{ds}{dt}$ is maximum at C and hence the instantaneous velocity is\nmaximum at C."
+    "Instantaneous velocity v = ds/dt is the slope of the distance–time curve. The curve is steepest at point C."
   ],
   [
     "A particle moving along x-axis has acceleration f, at time t, given by f = f[[SUB:0]]$(1-\\frac{t}{T}),$ where f[[SUB:0]] and T are constants. The particle at t = 0 has zero velocity. In the time interval between t = 0 and the instant when f = 0, the particle's velocity (v[[SUB:x]]) is",
@@ -675,16 +675,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The velocity increases uniformly, so the acceleration is constant and the average velocity is $\\frac{u+v}{2}$.\n\n$s=\\frac{u+v}{2}t=\\frac{20+60}{2}\\times 4=160\\ \\mathrm{km}$"
   ],
   [
-    "The displacement-time graph of a moving particle is shown below. The instantaneous velocity of the particle is negative at the point\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1994_q129_1.webp]]",
+    "The displacement–time graph of a moving particle is shown below. The instantaneous velocity of the particle is negative at the point:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-1994_q129_1.svg]]",
     [
-      "$E$",
-      "$F$",
-      "$C$",
-      "$D$"
+      "E",
+      "F",
+      "C",
+      "D"
     ],
     1,
     "AIPMT 1994 · Graphs of Motion in One Dimension",
-    "Instantaneous velocity = slope of the displacement-time graph at that point.\n\nAt $C$ and $F$ the graph is rising (positive slope); at $D$ it is at a maximum (zero slope).\n\nAt $E$ the graph is falling, so the slope and hence the velocity is negative."
+    "Instantaneous velocity v = dx/dt equals the slope of the displacement–time curve, which is negative only at point E. (Matches prototype phys-q13.)"
   ],
   [
     "A body starts from rest, what is the ratio of the distance travelled by the body during the 4[[SUP:th]] and 3[[SUP:rd]] second?",
@@ -699,16 +699,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For uniform acceleration $a$, the distance in the $n$th second is ${s}_{n}=u+\\frac{a}{2}(2n-1)$.\n\nWith $u=0$: ${s}_4=\\frac{7a}{2}$ and ${s}_3=\\frac{5a}{2}$\n\n$\\frac{{s}_4}{{s}_3}=\\frac{7}{5}$"
   ],
   [
-    "Which of the following curve does not represent motion in one dimension?",
+    "Which of the following velocity–time (v–t) curves does NOT represent motion in one dimension?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1992_q121_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1992_q121_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1992_q121_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1992_q121_4.webp]]"
+      "Triangular single-valued v–t graph",
+      "Closed circular v–t graph (two velocities at the same instant)",
+      "Exponentially increasing v–t graph",
+      "Damped oscillating v–t graph"
     ],
     2,
     "AIPMT 1992 · Graphs of Motion in One Dimension",
-    "At any instant a body can have only one velocity, so a real $v$-$t$ graph gives a single value of $v$ for each $t$.\n\nThe circle in option (2) gives two values of $v$ for the same $t$ (and its lower half would run backwards in time), so it cannot represent the motion.\n\nThe triangle, the rising curve and the oscillating curve each give one $v$ for every $t$, so they are possible one-dimensional motions."
+    "A circle on a v–t plot assigns two different velocities to the same particle at the same instant of time, which is physically impossible."
   ],
   [
     "A body dropped from top of a tower fall through 40 m during the last two seconds of its fall. The height of tower is ($g=10\\ \\mathrm{m}/{\\mathrm{s}}^2$)",

@@ -243,16 +243,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The central dogma of molecular genetics is\n\nDNA $\\overset{Transcription}{\\longrightarrow }$ RNA $\\overset{Translation}{\\longrightarrow }$ Proteins"
   ],
   [
-    "The correct corresponding order of names of four aldoses with configuration given below\n\nrespectively, is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2016-phase-2_q101_1.webp]]",
+    "The correct corresponding order of names of four aldoses with configuration given below respectively, is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2016-phase-2_q101_1.svg]]",
     [
       "L-erythrose, L-threose, L-erythrose, D-threose",
       "D-threose, D-erythrose, L-threose, L-erythrose",
       "L-erythrose, L-threose, D-erythrose, D-threose",
-      "D-erythrose, D-threose. L-erythrose, L-threose"
+      "D-erythrose, D-threose, L-erythrose, L-threose"
     ],
     4,
     "NEET 2016 Phase 2 · Carbohydrates",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_e374ac84290f.webp]]"
+    "Same-side –OH groups correspond to erythrose, opposite-side to threose. Bottom chiral –OH on the right gives D-configuration, on the left gives L-configuration."
   ],
   [
     "The correct statement regarding RNA and DNA, respectively is",
@@ -303,16 +303,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Adrenaline is a hormone produced by\nadrenal glands during high stress or exciting\nsituations. This powerful hormone is part of the\nhuman body’s acute stress response system,\nalso called the fight or flight response"
   ],
   [
-    "D(+)-glucose reacts with hydroxyl amine and yields an oxime. The structure of the oxime would be",
+    "D(+)-Glucose reacts with hydroxylamine (NH₂OH) and yields an oxime. The structure of the oxime would be:",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q111_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q111_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q111_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q111_4.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q111_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q111_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q111_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2014_q111_opt4.svg]]"
     ],
     4,
     "AIPMT 2014 · Proteins And Enzymes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a2c1f34534ff.webp]]"
+    "D-Glucose has OH configuration (C2→C5): Right, Left, Right, Right. Forming the oxime converts –CHO to –CH=NOH without altering stereocenters (option D)."
   ],
   [
     "In DNA, the linkages between different nitrogenous bases are",
@@ -339,16 +339,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Deficiency of vitamin B[[SUB:1]] causes Beri-beri."
   ],
   [
-    "Which one of the following sets forms the biodegradable polymer?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q115_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q115_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q115_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q115_4.webp]]",
+    "Which one of the following monomer sets forms a biodegradable polymer?",
     [
-      "Option A",
-      "Option B",
-      "Option C",
-      "Option D"
+      "$\\text{CH}_2=\\text{CHCN}\\ \\text{and}\\ \\text{CH}_2=\\text{CH}-\\text{CH}=\\text{CH}_2$",
+      "$\\text{H}_2\\text{N}-\\text{CH}_2-\\text{COOH}\\ \\text{and}\\ \\text{H}_2\\text{N}-(\\text{CH}_2)_5-\\text{COOH}$",
+      "$\\text{HOCH}_2\\text{CH}_2\\text{OH}\\ \\text{and}\\ p\\text{-HOOC}-\\text{C}_6\\text{H}_4-\\text{COOH}$",
+      "$\\text{C}_6\\text{H}_5\\text{CH}=\\text{CH}_2\\ \\text{and}\\ \\text{CH}_2=\\text{CH}-\\text{CH}=\\text{CH}_2$"
     ],
     2,
     "AIPMT 2012 Prelims · Carbohydrates",
-    ""
+    "Glycine and ε-aminocaproic acid copolymerize to form Nylon-2-nylon-6, a biodegradable polyamide (option B). A is Buna-N, C is Terylene, and D is Buna-S."
   ],
   [
     "Which of the following is not a fat soluble vitamin?",
@@ -507,16 +507,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Glucagon is a single chain peptide of 29\namino acids, synthesised by the $\\alpha$-cells in the islets\nof Langerhans of the pancreas."
   ],
   [
-    "During the process of digestion, the proteins present in food materials are hydrolysed to amino acids. The two enzymes involved in the process-\n\nare respectively\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2006_q112_1.webp]]",
+    "During digestion, proteins are hydrolysed to amino acids. The two enzymes\n(A) and\n(B) involved are respectively:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2006_q112_1.svg]]",
     [
       "invertase and zymase",
       "amylase and maltase",
-      "diastage and lipase",
+      "diastase and lipase",
       "pepsin and trypsin"
     ],
     4,
     "AIPMT 2006 · Proteins And Enzymes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_605d3a2eec27.webp]]"
+    "Pepsin (in the stomach) breaks proteins into polypeptides/peptones, and trypsin (from the pancreas) further hydrolyses polypeptides toward smaller peptides/amino acids."
   ],
   [
     "Which functional group participates in disulphide bond formation in proteins?",
@@ -605,14 +605,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following structures represents the peptide chain?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q114_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q114_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q114_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q114_4.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2004_q114_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2004_q114_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2004_q114_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2004_q114_opt4.svg]]"
     ],
     3,
     "AIPMT 2004 · Proteins And Enzymes",
-    "In peptide linkage i.e., (– CONH) group,\nthe carboxyl group of one amino acid molecule forms\nan amide by combination with the amino group of\nthe next amino acid molecule with the liberation of\nwater molecule.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_3cc25fa0056e.webp]]"
+    "A polypeptide chain consists of repeating α-amino acid units linked by amide (–CO–NH–) bonds: [–NH–CH(R)–CO–]ₙ, matching option C."
   ],
   [
     "Vitamin B[[SUB:12]] contains",

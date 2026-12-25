@@ -75,7 +75,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Escape velocity of object from planet is given by\n\n$$\\begin{aligned}&{({v}_{e})}_{p}=\\sqrt{\\frac{2G{M}_{p}}{{R}_{p}}} \\\\ &\\therefore{({v}_{e})}_{p}\\propto\\sqrt{\\frac{{M}_{p}}{{R}_{p}}}\\end{aligned}$$\n\nNow, ${M}_{p}=9{M}_{e}$ and ${R}_{\\rho}=16{R}_{e}$ (given)\n\n$$\\begin{aligned}&\\frac{{({v}_{e})}_{p}}{{({v}_{e})}_{e}}=\\sqrt{\\frac{{M}_{p}}{{R}_{p}}\\times\\frac{{R}_{e}}{{M}_{e}}}=\\sqrt{\\frac{9{M}_{e}}{16{R}_{e}}\\times\\frac{{R}_{e}}{{M}_{e}}}=\\sqrt{\\frac{9}{16}}=\\frac{3}{4} \\\\ &\\Rightarrow{({v}_{e})}_{p}=\\frac{3}{4}v\\end{aligned}$$"
   ],
   [
-    "An object of mass $100\\ \\mathrm{kg}$ falls from point $A$ to $B$ as shown in figure. The change in its weight, corrected to the nearest integer is (${R}_{E}$ is the radius of the earth)\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q189_1.webp]]",
+    "An object of mass 100 kg falls from point A to B as shown in figure. The change in its weight, corrected to the nearest integer is (R_e is the radius of the earth, g = 10 m s⁻²):\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2024-re-examination_q189_1.svg]]",
     [
       "49 N",
       "89 N",
@@ -84,7 +84,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2024 (Re-Examination) · Acceleration Due to Gravity And Its Variation",
-    "$Mg'=Mg\\frac{{R}^2}{(R+h{)}^2}$\n\nAt $A$ $Mg'=Mg\\frac{{R}^2}{(R+2R{)}^2}=\\frac{Mg}{9}$\n\nAt $BMg'=Mg\\frac{{R}^2}{{(R+\\frac{3R}{2})}^2}=\\frac{Mg\\cdot 4}{25}$\n\nChange in weight $=Mg\\frac{4}{25}-\\frac{Mg}{9}=49\\ \\mathrm{N}$"
+    "At A (h = 2Rₑ), g_A = g/9. At B (h = 1.5Rₑ), g_B = g/(2.5)² = 4g/25. ΔW = m(g_B − g_A) = 100 × 10 × (4/25 − 1/9) = 1000 × 11/225 ≈ 48.9 N ≈ 49 N."
   ],
   [
     "The mass of a planet is $\\frac{1}{10}$th that of the earth and its diameter is half that of the earth. The acceleration due to gravity on that planet is:",
@@ -363,16 +363,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Since two astronauts are floating in gravitational free space. The only force acting on the two astronauts is the gravitational pull of their masses, $F=\\frac{G{m}_1{m}_2}{{r}^2}$\n\nwhich is attractive in nature.\nHence they move towards each other."
   ],
   [
-    "Starting from the centre of the earth having radius R, the variation of g (acceleration due to gravity) is shown by",
+    "Starting from the centre of the Earth of radius R, the variation of acceleration due to gravity g with distance r is shown by:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2016-phase-2_q125_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q125_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q125_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q125_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2016-phase-2_q125_4.webp]]"
+      "Triangular peak at R $\\text{linear both sides}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2016-phase-2_q125_opt1.svg]]",
+      "Linear rise to R, then 1/r² decay $g\\propto r\\to 1/r^2$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2016-phase-2_q125_opt2.svg]]",
+      "Constant inside, drop outside $\\text{const inside}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2016-phase-2_q125_opt3.svg]]",
+      "Curved rise, curved drop $\\text{curved inside}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2016-phase-2_q125_opt4.svg]]"
     ],
     2,
     "NEET 2016 Phase 2 · Acceleration Due to Gravity And Its Variation",
-    "Since, acceleration due to gravity is given as\n\n$g=\\{\\begin{aligned}\\frac{4}{3}\\pi\\rho Gr & r\\le R \\\\ \\frac{4}{3}\\pi\\rho G\\frac{{R}^3}{{r}^2} & r>R\\end{aligned}$"
+    "For a uniform solid sphere, g increases linearly inside (0 to R) and falls off as 1/r² outside."
   ],
   [
     "A satellite of mass m is orbiting the earth (of radius R) at a height h from its surface. The total energy of the satellite in terms of g[[SUB:0]], the value of acceleration due to gravity at the earth's surface, is",
@@ -459,16 +459,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "From question, Escape velocity\n\n$=\\sqrt{\\frac{2GM}{R}}=c$ = speed of light\n\n$\\Rightarrow R=\\frac{2GM}{{c}^2}$\n\n$=\\frac{2\\times 6.6\\times{10}^{-11}\\times 5.98\\times{10}^{24}}{{(3\\times{10}^8)}^2}m$\n\n= 10[[SUP:-2]] m"
   ],
   [
-    "Dependence of intensity of gravitational field (E) of earth with distance (r) from centre of earth is correctly represented by",
+    "Dependence of intensity of gravitational field (E) of Earth with distance (r) from the centre of Earth is correctly represented by:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2014_q131_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q131_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q131_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q131_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2014_q131_4.webp]]"
+      "Negative linear inside, negative 1/r² outside $E(r) < 0$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2014_q131_opt1.svg]]",
+      "Positive linear inside, positive 1/r² outside $E(r) > 0$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2014_q131_opt2.svg]]",
+      "Curved negative both sides $\\text{curved}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2014_q131_opt3.svg]]",
+      "Curved positive both sides $\\text{curved}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2014_q131_opt4.svg]]"
     ],
     1,
     "AIPMT 2014 · Acceleration Due to Gravity And Its Variation",
-    "[[IMG:/assets/pyq-diagrams/physics/diag_c81d54051729.webp]]\n\nFor a point inside the earth i.e. r < R\n\n$E=-\\frac{GM}{{R}^3}r$\n\nwhere M and R be mass and radius of the earth respectively. At the centre, r = 0\n\n$\\therefore$ E = 0\n\nFor a point outside the earth i.e. r > R,\n\n$E=-\\frac{GM}{{r}^2}$\n\nOn the surface of the earth i.e, r = R\n\n$E=-\\frac{GM}{{R}^2}$\n\nThe variation of E with distance r from the centre is as shown in the figure."
+    "Gravitational field is attractive (negative along outward r): E = −(GM/R³)r for r ≤ R and E = −GM/r² for r > R."
   ],
   [
     "The radius of a planet is twice the radius of earth. Both have almost equal average mass densities. V[[SUB:P]] and V[[SUB:E]] are escape velocities of the planet and the earth, respectively, then",
@@ -531,16 +531,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Escape velocity, ${v}_{e}=\\sqrt{\\frac{2GM}{R}}$    ...(i)\n\nwhere M and R be the mass and radius of the earth respectively. The orbital velocity of a satellite close to the earth’s surface is\n\n${v}_0=\\sqrt{\\frac{GM}{R}}$   ...(ii)\n\nFrom (i) and (ii), we get\n\n${v}_{e}=\\sqrt{2}{v}_0$"
   ],
   [
-    "Which one of the following plots represents the variation of gravitiational field on a particle with distance r due to a thin spherical shell of radius R? (r is measured from the centre of the spherical shell)",
+    "Which one of the following plots represents the variation of gravitational field on a particle with distance r due to a thin spherical shell of radius R?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-mains_q087_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q087_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q087_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q087_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q087_4.webp]]"
+      "Linear rise to R, then decay $\\text{solid sphere}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-mains_q087_opt1.svg]]",
+      "Zero for r < R, jump at R, then 1/r² decay $F = 0\\;(r<R)$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-mains_q087_opt2.svg]]",
+      "Constant inside, decay outside $\\text{const inside}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-mains_q087_opt3.svg]]",
+      "Triangular peak at R $\\text{linear decay}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-mains_q087_opt4.svg]]"
     ],
     2,
     "AIPMT 2012 Mains · Gravitational Potential And Gravitational Potential Energy",
-    "Gravitational field due to the thin spherical shell Inside the shell, i.e. (For r < R)\n\nF = 0\n\nOn the surface of the shell, i.e. (For r = R)\n\n$F=\\frac{GM}{{R}^2}$\n\nOutside the shell, i.e. (For r > R)\n\n$F=\\frac{GM}{{r}^2}$\n\nThe variation of F with distance r from the centre is as shown in the adjacent figure."
+    "Inside a thin spherical shell (r < R) the gravitational field is zero; at r = R it jumps to GM/R² and decays as 1/r² for r > R."
   ],
   [
     "The height at which the weight of a body becomes ${(\\frac{1}{16})}^{th}$, its weight on the surface of earth (radius R), is",
@@ -627,16 +627,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Total energy of the orbiting satellite of mass m having orbital radius r is\n\n$E=-\\frac{GMm}{2r}$\n\nwhere M is the mass of the planet.\n\nAdditional kinetic energy required to transfer the satellite from a circular orbit of radius R[[SUB:1]] to another radius R[[SUB:2]] is E[[SUB:2]]−E[[SUB:1]]\n\n$=-\\frac{GMm}{2{R}_2}-(-\\frac{GMm}{2{R}_1})=-\\frac{GMm}{2{R}_2}+\\frac{GMm}{2{R}_1}$\n\n$=\\frac{GMm}{2}(\\frac{1}{{R}_1}-\\frac{1}{{R}_2})$"
   ],
   [
-    "The dependence of acceleration due to gravity g on the distance r from the centre of the earth, assumed to be a sphere of radius R of uniform density is as shown in figures below\n\nThe correct figure is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-mains_q090_1.webp]]",
+    "The dependence of acceleration due to gravity g on distance r from the centre of a uniform solid Earth of radius R is correctly represented by which plot?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2010-mains_q090_1.svg]]",
     [
-      "(4)",
-      "(1)",
-      "(2)",
-      "(3)"
+      "(4) Linear rise to R, then 1/r² decay $g(r)\\text{ plot (4)}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2010-mains_q090_opt1.svg]]",
+      "(1) Constant inside, drop outside $g(r)\\text{ plot (1)}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2010-mains_q090_opt2.svg]]",
+      "(2) Zero inside, jump at R $g(r)\\text{ plot (2)}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2010-mains_q090_opt3.svg]]",
+      "(3) 1/r² from origin $g(r)\\text{ plot (3)}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2010-mains_q090_opt4.svg]]"
     ],
     1,
     "AIPMT 2010 Mains · Acceleration Due to Gravity And Its Variation",
-    "The acceleration due to gravity at a depth d below surface of earth is\n\n$g'=\\frac{GM}{{R}^2}(1-\\frac{d}{R})=g(1-\\frac{d}{R})$\n\ng' = 0 at d = R.\n\ni.e., acceleration due to gravity is zero at the centre of earth.\nThus, the variation in value g with r is\n\nFor, r > R,\n\n$g'=\\frac{g}{{(1+\\frac{h}{R})}^2}=\\frac{g{R}^2}{{r}^2}\\Rightarrow g'\\propto\\frac{1}{{r}^2}$\n\nHere, R + h = r\n\nFor r < R, $g'=g(1-\\frac{d}{R})=\\frac{gr}{R}$\n\nHere, $R-d=r\\Rightarrow g'\\propto r$\n\nTherefore, the variation of g with distance from centre of the earth will be as shown in the figure.\n\n[[IMG:/assets/pyq-diagrams/physics/diag_13f6e01d70fb.webp]]"
+    "Inside a uniform solid sphere g = (GM/R³)r (linear rise from 0 to R), and outside g = GM/r² (inverse-square decay)."
   ],
   [
     "(1) Centre of gravity (C.G) of a body is the point at which the weight of the body acts\n\n(2) Centre of mass coincides with the centre of gravity if the earth is assumed to have infinitely large radius.\n\n(3) To evaluate the gravitational field intensity due to any body at an external point, the entire mass of the body can be considered to be concentrated at its C.G.\n\n(4) The radius of gyration of any body rotating about an axis is the length of the perpendicular dropped from the C.G. of the body to the axis.\n\nWhich one of the following pairs of statements is correct ?",

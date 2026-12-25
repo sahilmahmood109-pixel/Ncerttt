@@ -8,7 +8,7 @@ interface LoadedSolutionPack {
 }
 
 const PACKED_IMG_URL_RE =
-  /^\/assets\/(sahil-chemistry|sahil-chemistry-sol|sahil-physics|pyq-diagrams)\/([a-z0-9_-]+)\/([^/]+)\.webp$/;
+  /^\/assets\/(sahil-chemistry|sahil-chemistry-sol|sahil-physics|pyq-diagrams)\/([a-z0-9_-]+)\/([^/]+)\.(webp|svg)$/;
 const chapterPackCache = new Map<string, Promise<LoadedSolutionPack>>();
 const resolvedPackUrlCache = new Map<string, string>();
 
@@ -41,9 +41,10 @@ function loadChapterAssetPack(folder: string, slug: string): Promise<LoadedSolut
 async function resolvePackedAssetUrl(
   folder: string,
   slug: string,
-  key: string
+  key: string,
+  ext: string = 'webp'
 ): Promise<string | null> {
-  const cacheKey = `${folder}/${slug}/${key}`;
+  const cacheKey = `${folder}/${slug}/${key}.${ext}`;
   const cached = resolvedPackUrlCache.get(cacheKey);
   if (cached) return cached;
 
@@ -53,7 +54,8 @@ async function resolvePackedAssetUrl(
 
   const [offset, length] = entry;
   const slice = new Uint8Array(pack.buffer, pack.dataOffset + offset, length);
-  const blob = new Blob([slice], { type: 'image/webp' });
+  const mimeType = ext === 'svg' ? 'image/svg+xml' : 'image/webp';
+  const blob = new Blob([slice], { type: mimeType });
   const objectUrl = URL.createObjectURL(blob);
   resolvedPackUrlCache.set(cacheKey, objectUrl);
   return objectUrl;
@@ -63,10 +65,11 @@ const PackedSolutionImg: React.FC<{
   folder: string;
   slug: string;
   entryKey: string;
+  ext?: string;
   className: string;
   alt?: string;
-}> = React.memo(({ folder, slug, entryKey, className, alt = 'Question diagram' }) => {
-  const cacheKey = `${folder}/${slug}/${entryKey}`;
+}> = React.memo(({ folder, slug, entryKey, ext = 'webp', className, alt = 'Question diagram' }) => {
+  const cacheKey = `${folder}/${slug}/${entryKey}.${ext}`;
   const [url, setUrl] = useState<string | null>(
     () => resolvedPackUrlCache.get(cacheKey) ?? null
   );
@@ -82,7 +85,7 @@ const PackedSolutionImg: React.FC<{
     let cancelled = false;
     setUrl(null);
     setFailed(false);
-    resolvePackedAssetUrl(folder, slug, entryKey)
+    resolvePackedAssetUrl(folder, slug, entryKey, ext)
       .then((nextUrl) => {
         if (cancelled) return;
         if (nextUrl) setUrl(nextUrl);
@@ -94,7 +97,7 @@ const PackedSolutionImg: React.FC<{
     return () => {
       cancelled = true;
     };
-  }, [folder, slug, entryKey, cacheKey]);
+  }, [folder, slug, entryKey, ext, cacheKey]);
 
   if (failed) {
     return (
@@ -319,6 +322,7 @@ function renderInlineSegments(
               folder={packedMatch[1]}
               slug={packedMatch[2]}
               entryKey={packedMatch[3]}
+              ext={packedMatch[4]}
               alt={packedMatch[1] === 'sahil-chemistry-sol' ? 'Step-by-step solution' : 'Question diagram'}
               className={imgClass}
             />
@@ -467,6 +471,7 @@ export const TextbookText: React.FC<TextbookTextProps> = React.memo(
                 folder={packedMatch[1]}
                 slug={packedMatch[2]}
                 entryKey={packedMatch[3]}
+                ext={packedMatch[4]}
                 alt={isSolutionCard ? 'Step-by-step solution' : 'Question diagram'}
                 className={imgClass}
               />

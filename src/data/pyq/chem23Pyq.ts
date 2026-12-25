@@ -735,16 +735,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For low spin d[[SUP:6]] complex electronic configuration\n\n= $t_{2g}^{6}e_{g}^{0}$\n\n$\\therefore$ x = 6, y = 0, z = 3\n\nC.F.S.E. = (– 0.4 × 6 + 0 × 0.6)$\\Delta$[[SUB:0]] + 3P\n\n= $-\\frac{12}{5}\\Delta _{0}+3P$"
   ],
   [
-    "Red precipitate is obtained when ethanol solution of dimethylglyoxime is added to ammoniacal Ni(II). Which of the following statements is not true?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q078_1.webp]]",
+    "A red precipitate is obtained when an ethanolic solution of dimethylglyoxime is added to ammoniacal Ni(II). Which of the following statements is NOT true?\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2012-mains_q078_1.svg]]",
     [
-      "Red complex has a square planar geometry.",
-      "Complex has symmetrical H-bonding.",
-      "Red complex has a tetrahedral geometry.",
-      "Dimethylglyoxime functions as bidentate ligand."
+      "The red complex has a square planar geometry.",
+      "The complex has symmetrical H-bonding.",
+      "The red complex has a tetrahedral geometry.",
+      "Dimethylglyoxime functions as a bidentate ligand."
     ],
     3,
     "AIPMT 2012 Mains · Crystal Field Theory Cft",
-    "Ni[[SUP:+2]] + 2Dmg– → [Ni(Dmg)[[SUB:2]]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_5181756f3e62.webp]]\n\nDimethyl glyoxime acts as bidentate ligand."
+    "[Ni(DMG)₂] is a diamagnetic, square planar dsp² complex stabilized by two symmetrical intramolecular hydrogen bonds — NOT tetrahedral."
   ],
   [
     "Which one of the following is an outer orbital complex and exhibits paramagnetic behaviour?",
@@ -1109,14 +1109,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following is considered to be an anticancer species?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q128_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q128_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q128_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2004_q128_4.webp]]"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2004_q128_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2004_q128_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2004_q128_opt3.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2004_q128_opt4.svg]]"
     ],
     3,
     "AIPMT 2004 · Application Of Coordination Compound And Organometallic Compounds",
-    "Diaminodichloroplatinum (II) commonly known as cis - platin is found to have anticancer property."
+    "Cisplatin, cis-[Pt(NH₃)₂Cl₂] (option C), is a widely used anticancer drug; its trans isomer\n(D) is biologically inactive."
   ],
   [
     "The number of unpaired electrons in the complex ion [CoF[[SUB:6]]][[SUP:3$-$]] is\n\n(Atomic no. : Co = 27)",
@@ -1251,16 +1251,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[Co(CO)[[SUB:5]]NH[[SUB:3]]][[SUP:2+]] : In this complex, Co-atom is attached with NH[[SUB:3]] through $\\sigma$ bonding and with CO with dative $\\pi$-bond."
   ],
   [
-    "Which statement is incorrect?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q115_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q115_2.webp]]",
+    "Which statement is INCORRECT about the peptide bond (–C(=O)–NH–)?\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2001_q115_1.svg]]",
     [
-      "Ni(CO)[[SUB:4]] $-$ tetrahedral, paramagnetic",
-      "[Ni(CN)[[SUB:4]]][[SUP:2$-$]] - square planar, diamagnetic",
-      "Ni(CO)[[SUB:4]] - tetrahedral, diamagnetic",
-      "[Ni(Cl)[[SUB:4]]][[SUP:2$-$]] - tetrahedral, paramagnetic."
+      "C–N bond length in proteins is longer than the usual C–N bond length",
+      "Spectroscopic analysis shows planar structure of the –CO–NH– group",
+      "C–N bond length in proteins is shorter than the usual C–N bond length",
+      "None of the above"
     ],
     1,
     "AIPMT 2001 · Crystal Field Theory Cft",
-    "In Ni(CO)[[SUB:4]], Ni in zero oxidation state\n\nNi(0) = [Ar] 3d[[SUP:8]]4s[[SUP:2]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_7deccd627cfb.webp]]\n\nIt has no unpaired electron so acts as diamagnetic and has tetrahedral structure."
+    "Due to resonance delocalization of the nitrogen lone pair onto the carbonyl oxygen, the peptide C–N bond has partial double-bond character. It is planar and shorter (≈1.33 Å), not longer, than a typical C–N single bond (≈1.47 Å)."
   ],
   [
     "Which of the following will exhibit maximum ionic conductivity?",

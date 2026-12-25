@@ -99,16 +99,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The potential energy (U) stored in a spring when it is stretched or compressed is given by the formula:\n\n$U=\\frac{1}{2}k{x}^2$\n\nwhere:\n\n•\n$k$ is the spring constant,\n\n• $x$ is the displacement from the spring's equilibrium position (i.e., how much the spring is stretched or compressed).\n\nIf the spring is initially stretched by $2$ cm (or $0.02$ meters, since we generally use SI units for these calculations), the potential energy stored can be represented as:\n\n$U=\\frac{1}{2}k(0.02{)}^2$\n\nWhen the spring is stretched by $8$ cm (or $0.08$ meters), the new potential energy $U'$ becomes:\n\n$U'=\\frac{1}{2}k(0.08{)}^2$\n\nTo find the relation between $U'$ and $U$, we can divide the expression for $U'$ by that of $U$:\n\n$\\frac{U'}{U}=\\frac{\\frac{1}{2}k(0.08{)}^2}{\\frac{1}{2}k(0.02{)}^2}$\n\nSimplifying this quotient gives:\n\n$\\frac{U'}{U}={(\\frac{0.08}{0.02})}^2={(4)}^2=16$\n\nThus, if the spring's displacement is increased from $2$ cm to $8$ cm, the potential energy stored in the spring increases by a factor of $16$, meaning:\n\n$U'=16U$"
   ],
   [
-    "The restoring force of a spring with a block attached to the free end of the spring is represented by",
+    "The restoring force F_x of a spring with a block attached to its free end is represented as a function of displacement x by:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2022-phase-2_q134_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q134_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q134_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q134_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022-phase-2_q134_4.webp]]"
+      "Straight line through origin with negative slope $F_x = -kx$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2022-phase-2_q134_opt1.svg]]",
+      "Straight line with positive slope $F_x = +kx$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2022-phase-2_q134_opt2.svg]]",
+      "Upward parabola $F_x = kx^2$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2022-phase-2_q134_opt3.svg]]",
+      "Semicircle above axis $\\text{semicircle}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2022-phase-2_q134_opt4.svg]]"
     ],
     1,
     "NEET 2022 Phase 2 · Power",
-    "[[IMG:/assets/pyq-diagrams/physics/diag_2f10416e54c4.webp]]\n\n$F\\propto-x$\n\n$F=-kx$\n\nWhere F is restoring force\n\nx is displacement of block from equilibrium position\n\n[[IMG:/assets/pyq-diagrams/physics/diag_9df28b1510c5.webp]]"
+    "By Hooke's law F_x = −kx, a straight line passing through the origin with negative slope."
   ],
   [
     "An electric lift with a maximum load of 2000 kg (lift + passengers) is moving up with a constant speed of 1.5 ms[[SUP:$-$1]]. The frictional force opposing the motion is 3000 N. The minimum power delivered by the motor to the lift in watts is : (g = 10 ms[[SUP:$-$2]])",
@@ -159,16 +159,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "E = mgh\n\nP[[SUB:input]] = $\\frac{mgh}{t}$\n\n$=\\frac{15\\times 10\\times 60}{1}=9000=9$ kW\n\n10% loss = 0.9 $\\times$ 10[[SUP:3]]\n\nP[[SUB:output]] = 9 $\\times$ 10[[SUP:3]] $-$ 0.9 $\\times$ 10[[SUP:3]] = 8.1 kW"
   ],
   [
-    "An object of mass 500 g, initially at rest, is acted upon by a variable force whose X-component varies with X in the manner shown. The velocities of the object at the points X = 8 m and X = 12 m, would have the respective values of (nearly)\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019-odisha_q150_1.webp]]",
+    "An object of mass 500 g initially at rest is acted upon by a variable force F(x): 20 N (0→5 m), 10 N (5→8 m), −20 N (8→10 m), and −10 N (10→12 m). Its velocities at x = 8 m and x = 12 m are:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2019-odisha_q150_1.svg]]",
     [
-      "18 m/s and 20.6 m/s",
-      "18 m/s and 24.4 m/s",
-      "23 m/s and 24.4 m/s",
-      "23 m/s and 20.6 m/s"
+      "18 m/s and 20.6 m/s $18,\\;20.6$",
+      "18 m/s and 24.4 m/s $18,\\;24.4$",
+      "23 m/s and 24.4 m/s $23,\\;24.4$",
+      "23 m/s and 20.6 m/s $23,\\;20.6$"
     ],
     4,
     "NEET 2019 (Odisha) · Work",
-    "Work–energy theorem: $\\Delta K=W$ = area under the $F$–$x$ graph; $m=0.5\\ \\mathrm{kg}$, initial $K=0$.\n\nFrom $x=0$ to $8\\ \\mathrm{m}$: $W=20\\times 5+10\\times 3=130\\ \\mathrm{J}$\n\n$\\frac{1}{2}(0.5){v}_8^2=130\\Rightarrow{v}_8=\\sqrt{520}\\approx 22.8\\approx 23\\ \\mathrm{m}/\\mathrm{s}$\n\nFrom 8 m to 10 m the force is negative, area $\\approx-(20\\times 2+\\frac{1}{2}\\times 2\\times 5)=-45\\ \\mathrm{J}$; from 10 m to 12 m it is $+10\\times 2=+20\\ \\mathrm{J}$.\n\n$\\frac{1}{2}(0.5){v}_{12}^2=130-45+20=105\\Rightarrow{v}_{12}=\\sqrt{420}\\approx 20.5\\ \\mathrm{m}/\\mathrm{s}$, i.e. nearly 20.6 m/s\n\nThe net work from 8 m to 12 m is negative, so ${v}_{12}$ must be less than ${v}_8$; only 23 m/s and about 20.6 m/s fit."
+    "W(0→8) = 100 + 30 = 130 J ⇒ v = √(2×130/0.5) ≈ 22.8 ≈ 23 m/s. W(0→12) = 130 − 40 − 20 + ... gives v ≈ 20.6 m/s."
   ],
   [
     "A force F = 20 + 10y acts on a particle in y-direction where F is in newton and y in meter. Work done by this force to move the particle from y = 0 to y = 1 m is :",
@@ -387,16 +387,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Power, P = $\\overrightarrow{F}.\\overrightarrow{v}=Fv\\cos\\theta$\n\nJust before hitting the earth $\\theta$ = 0°. Hence, the power\nexerted by the gravitational force is greatest at the\ninstant just before the body hits the earth."
   ],
   [
-    "Force F on a particle moving in a straight line varies with distance d as shown in figure.\n\nThe work done on the particle during its displacement of 12 m is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-prelims_q132_1.webp]]",
+    "Force F on a particle moving in a straight line varies with distance d as shown. The work done on the particle during its displacement of 12 m is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2011-prelims_q132_1.svg]]",
     [
-      "18 J",
-      "21 J",
-      "26 J",
-      "13 J"
+      "18 J $18\\,\\text{J}$",
+      "21 J $21\\,\\text{J}$",
+      "26 J $26\\,\\text{J}$",
+      "13 J $13\\,\\text{J}$"
     ],
     4,
     "AIPMT 2011 Prelims · Work",
-    "[[IMG:/assets/pyq-diagrams/physics/diag_56852620e8bb.webp]]\n\nWork done = Area under (F-d) graph\n\n= Area of rectangle ABCD + Area of triangle DCE\n\n= $2\\times(7-3)+\\frac{1}{2}\\times 2\\times(12-7)=8+5=13J$"
+    "Work = area of rectangle (4 × 2 = 8 J) + area of triangle (½ × 5 × 2 = 5 J) = 13 J."
   ],
   [
     "A particle of mass M, starting from rest, undergoes uniform acceleration. If the speed acquired in time T is V, the power delivered to the particle is",
@@ -519,16 +519,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Acceleration = d[[SUP:2]]s/dt[[SUP:2]]\n\n= 2/3 m/s[[SUP:2]]\n\nNow force acting on body = mass × acceleration\n\nF = 3 × (2/3) = 2 Newton\n\nHence displacement in 2 secs\n\n= (1/3) × 2 × 2 = 4/3 m\n\nFinally, work done = 2 × 4/3 = 8/3 J"
   ],
   [
-    "A force F acting\n\non an object varies with distance x as shown here. The force is in N and x in m. The work done by the force in moving the object from x = 0 to x = 6 m is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2005_q139_1.webp]]",
+    "A force F acting on an object varies with distance x as shown. The force is in N and x is in m. The work done by the force in moving the object from x = 0 to x = 6 m is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2005_q139_1.svg]]",
     [
-      "18.0 J",
-      "13.5 J",
-      "9.0 J",
-      "4.5 J"
+      "18.0 J $18.0\\,\\text{J}$",
+      "13.5 J $13.5\\,\\text{J}$",
+      "9.0 J $9.0\\,\\text{J}$",
+      "4.5 J $4.5\\,\\text{J}$"
     ],
     2,
     "AIPMT 2005 · Work",
-    "[[IMG:/assets/pyq-diagrams/physics/diag_ecbca0ce99b6.webp]]\n\nWork done = area under F-x graph\n\n= area of trapezium OABC\n\n= $\\frac{1}{2}(3+6)(3)=13.5J$"
+    "Work done = area under F–x graph = rectangle (3×3 = 9 J) + triangle (½×3×3 = 4.5 J) = 13.5 J."
   ],
   [
     "A particle of mass m[[SUB:1]] is moving with a velocity v[[SUB:1]] and another particle of mass m[[SUB:2]] is moving with a velocity v[[SUB:2]]. Both of them have the same momentum but their different kinetic energies are E[[SUB:1]] and E[[SUB:2]] respectively. If m[[SUB:1]] > m[[SUB:2]] then :",
@@ -555,16 +555,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "From the question, as height is same for both\nballs, so their velocities on reaching the ground will\nbe same.\n\nHence in such case kinetic energy ∝ mass\n\nSo, $\\frac{K.{E}_1}{K.{E}_2}=\\frac{{m}_1}{{m}_2}=\\frac{1}{2}$"
   ],
   [
-    "A mass of 0.5 kg moving with a speed of 1.5 m/s on horizontal smooth surface, collides with a nearly weightless spring of force constant k = 50 N/m. The maximum compression of the spring would be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q137_1.webp]]",
+    "A mass of 0.5 kg moving with a speed of 1.5 m/s on a horizontal smooth surface collides with a nearly weightless spring of force constant k = 50 N/m. The maximum compression of the spring would be:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2004_q137_1.svg]]",
     [
-      "0.15 m",
-      "0.12 m",
-      "1.5 m",
-      "0.5 m"
+      "0.15 m $0.15\\,\\text{m}$",
+      "0.12 m $0.12\\,\\text{m}$",
+      "1.5 m $1.5\\,\\text{m}$",
+      "0.5 m $0.5\\,\\text{m}$"
     ],
     1,
     "AIPMT 2004 · Energy",
-    "It is observed that if mass collides with spring\nin such case, spring will be compressed, so kinetic\nenergy of mass will be equal to that of spring's\npotential energy.\n\nFurther, if y is the compression, then\n\n$\\frac{1}{2}m{v}^2=\\frac{1}{2}k{y}^2$\n\n$\\Rightarrow\\frac{1}{2}(0.5){(1.5)}^2=\\frac{1}{2}(50){y}^2$\n\n$\\therefore$ y = 0.15 m"
+    "½mv² = ½kx² ⇒ x = v√(m/k) = 1.5 × √(0.5/50) = 1.5 × 0.1 = 0.15 m."
   ],
   [
     "A particle moves along a circle of radius $(\\frac{20}{\\pi})$ m with constant tangential acceleration. If the velocity of the particle is 80 m/s at the end of the second revolution after motion has begun, the tangential acceleration is",

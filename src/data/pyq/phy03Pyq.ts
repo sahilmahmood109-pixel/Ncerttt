@@ -39,16 +39,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$$\\begin{aligned}&\\overrightarrow{\\mathrm{V}}=\\frac{\\mathrm{d}\\overrightarrow{\\mathrm{r}}}{\\mathrm{dt}}=4\\hat{\\mathrm{i}}+4\\mathrm{t}\\hat{\\mathrm{j}}+0\\hat{\\mathrm{k}} \\\\ &\\text{at}\\mathrm{t}=1\\sec \\\\ &\\overrightarrow{\\mathrm{V}}=4\\hat{\\mathrm{i}}+4(1)\\hat{\\mathrm{j}} \\\\ &|\\overrightarrow{\\mathrm{V}}|=\\sqrt{{4}^2+{4}^2}=4\\sqrt{2} \\\\ &\\tan\\alpha=\\frac{4}{4}=1 \\\\ &\\alpha={45}^{\\circ}\\end{aligned}$$"
   ],
   [
-    "A ball is projected from point A with velocity $20\\ \\mathrm{m}{\\ \\mathrm{s}}^{-1}$ at an angle ${60}^{\\circ}$ to the horizontal direction. At the highest point $\\mathrm{B}$ of the path (as shown in figure), the velocity $\\mathrm{v}\\mathrm{m}{\\mathrm{s}}^{-1}$ of the ball will be:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2023-manipur_q141_1.webp]]",
+    "A ball is projected from A with speed 20 m/s at 60° to the horizontal. At the highest point B, its speed is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2023-manipur_q141_1.svg]]",
     [
-      "20",
-      "$10\\sqrt{3}$",
-      "Zero",
-      "10"
+      "20 m/s $20\\,\\text{m/s}$",
+      "10√3 m/s $10\\sqrt{3}\\,\\text{m/s}$",
+      "Zero $0$",
+      "10 m/s $10\\,\\text{m/s}$"
     ],
     4,
     "NEET 2023 Manipur · Projectile Motion",
-    "[[IMG:/assets/pyq-diagrams/physics/diag_15998cb1bd00.webp]]\n\nAt the top most point of its trajectory particle will have only horizontal component of velocity\n\n$$\\begin{aligned}&\\mathrm{V}\\text{at top}=v\\cos\\theta \\\\ &=20\\times\\frac{1}{2} \\\\ &=10\\ \\mathrm{m}/\\mathrm{s}\\end{aligned}$$"
+    "At the highest point only the horizontal velocity remains: v = u cos 60° = 20 × 0.5 = 10 m/s."
   ],
   [
     "A particle is executing uniform circular motion with velocity $\\vec{v}$ and acceleration $\\vec{a}$. Which of the following is true?",
@@ -171,16 +171,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Assume initial velocity = u\n\n[[IMG:/assets/pyq-diagrams/physics/diag_0825cb21f65d.webp]]\n\n[[IMG:/assets/pyq-diagrams/physics/diag_be4ed3b6d45a.webp]]\n\nIn first case, Moved distance, (x[[SUB:1]]) = $\\frac{{u}^2}{2g\\sin{60}^{o}}$\n\nIn second case, Moved distance, (x[[SUB:2]]) = $\\frac{{u}^2}{2g\\sin{30}^{o}}$\n\n$\\therefore$ $\\frac{{x}_1}{{x}_2}=\\frac{\\sin{30}^{o}}{\\sin{60}^{o}}$ = $\\frac{1\\times 2}{2\\times\\sqrt{3}}$ = $\\frac{1}{\\sqrt{3}}$"
   ],
   [
-    "A particle moving with velocity\n$\\overrightarrow{V}$ is acted by three forces shown by the vector triangle PQR. The velocity of the particle will :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2019_q154_1.webp]]",
+    "A particle moving with velocity v⃗ is acted upon by three forces represented by the three sides of a closed triangle PQR taken in order. The velocity of the particle will:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2019_q154_1.svg]]",
     [
-      "remain constant",
-      "increase",
-      "decrease",
-      "change according to the smallest force $QR\\rightarrow\\leftarrow$"
+      "remain constant $\\vec{v} = \\text{const}$",
+      "increase $\\text{increases}$",
+      "decrease $\\text{decreases}$",
+      "change according to smallest force $\\text{changes}$"
     ],
     1,
     "NEET 2019 · Vectors",
-    "From the given diagram, the forces are forming\nclosed loop in same order.\n\n$\\therefore$ F[[SUB:net]] = $\\overrightarrow{0}$\n\n$\\Rightarrow$ $m\\frac{dv}{dt}$ = $\\overrightarrow{0}$\n\n$\\Rightarrow$ $\\overrightarrow{v}$ = constant."
+    "Three forces forming a closed triangle in order have zero vector sum (F_net = 0), so velocity remains constant."
   ],
   [
     "The x and y coordinates of the particle at any time are x = 5t $-$ 2t[[SUP:2]] and y = 10t respectively, where x and y are in metres and t in seconds. The acceleration of the particle at t = 2 s is",
@@ -315,16 +315,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Vector triple product of three vectors $\\overrightarrow{A}$, $\\overrightarrow{B}$ and $\\overrightarrow{C}$ is\n\n$\\overrightarrow{A}\\times(\\overrightarrow{B}\\times\\overrightarrow{C})=(\\overrightarrow{A}.\\overrightarrow{C})\\overrightarrow{B}-(\\overrightarrow{A}.\\overrightarrow{B})\\overrightarrow{C}$\n\nGiven: $\\overrightarrow{A}.\\overrightarrow{B}=0,\\overrightarrow{A}.\\overrightarrow{C}=0$\n\n$\\therefore$$\\overrightarrow{A}\\times(\\overrightarrow{B}\\times\\overrightarrow{C})=0$\n\nThus the vector $\\overrightarrow{A}$\nis parallel to vector $\\overrightarrow{B}\\times\\overrightarrow{C}$\n."
   ],
   [
-    "The velocity of a projectile at the initial point A is $(2\\hat{i}+3\\hat{j})$ m/s. Its velocity (in m/s) at point B is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q118_1.webp]]",
+    "The velocity of a projectile at the initial point A is (2î + 3ĵ) m/s. Its velocity (in m/s) at the symmetric landing point B is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2013_q118_1.svg]]",
     [
-      "$2\\hat{i}-3\\hat{j}$",
-      "$2\\hat{i}+3\\hat{j}$",
-      "$-$$2\\hat{i}-3\\hat{j}$",
-      "$-$$2\\hat{i}+3\\hat{j}$"
+      "2î − 3ĵ $2\\hat{i} - 3\\hat{j}$",
+      "2î + 3ĵ $2\\hat{i} + 3\\hat{j}$",
+      "−2î − 3ĵ $-2\\hat{i} - 3\\hat{j}$",
+      "−2î + 3ĵ $-2\\hat{i} + 3\\hat{j}$"
     ],
     1,
     "NEET 2013 · Projectile Motion",
-    "[[IMG:/assets/pyq-diagrams/physics/diag_13a823897513.webp]]\n\nAt point B X component of velocity remains\nunchanged while Y component reverses its\ndirection.\n\n$\\therefore$ The velocity of the projectile at point B is\n$2\\hat{i}-3\\hat{j}$ m/s."
+    "The horizontal component (+2î) remains constant while the vertical component reverses sign (−3ĵ) at the same level."
   ],
   [
     "The horizontal range and the maximum height of a projectile are equal. The angle of projection of the projectile is",
@@ -435,16 +435,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\overrightarrow{u}=3\\hat{i}+4\\hat{j}$,  $\\overrightarrow{a}=0.4\\hat{i}+0.3\\hat{j}$\n\n$\\Rightarrow{u}_{x}=3units,{u}_{y}=4units$\n\n${a}_{x}=0.4units,{a}_{y}=0.3units$\n\n$\\therefore$ v[[SUB:x]]= u[[SUB:x]] + a[[SUB:x]] $\\times$ 10 = 3 + 4 = 7 units\n\nand v[[SUB:y]] = 4 + 0.3 $\\times$ 10 = 4 + 3 = 7 units\n\n$\\therefore v=\\sqrt{{v}_{x}^2+{v}_{y}^2}=7\\sqrt{2}$ units"
   ],
   [
-    "Six vectors, $\\overrightarrow{a}$ through $\\overrightarrow{f}$ have the magnitudes and directions indicated in the figure. Which of the following statements is true ?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2010-prelims_q141_1.webp]]",
+    "Six vectors a⃗ through f⃗ have the magnitudes and directions indicated in the figure. Which of the following statements is true?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2010-prelims_q141_1.svg]]",
     [
-      "$\\overrightarrow{b}+\\overrightarrow{c}=\\overrightarrow{f}$",
-      "$\\overrightarrow{d}+\\overrightarrow{c}=\\overrightarrow{f}$",
-      "$\\overrightarrow{d}+\\overrightarrow{e}=\\overrightarrow{f}$",
-      "$\\overrightarrow{b}+\\overrightarrow{e}=\\overrightarrow{f}$"
+      "b⃗ + c⃗ = f⃗ $\\vec{b} + \\vec{c} = \\vec{f}$",
+      "d⃗ + c⃗ = f⃗ $\\vec{d} + \\vec{c} = \\vec{f}$",
+      "d⃗ + e⃗ = f⃗ $\\vec{d} + \\vec{e} = \\vec{f}$",
+      "b⃗ + e⃗ = f⃗ $\\vec{b} + \\vec{e} = \\vec{f}$"
     ],
     3,
     "AIPMT 2010 Prelims · Vectors",
-    "Using the law of vector addition, ($\\overrightarrow{d}+\\overrightarrow{e}$) is as shown in the fig.\n\n[[IMG:/assets/pyq-diagrams/physics/diag_4730f80befd9.webp]]\n\n$\\therefore\\overrightarrow{d}+\\overrightarrow{e}=\\overrightarrow{f}$"
+    "By the triangle law of vector addition, d⃗ (horizontal) followed head-to-tail by e⃗ (vertical) gives the resultant f⃗."
   ],
   [
     "$\\overrightarrow{A}$ and $\\overrightarrow{B}$ are two vectors and $\\theta$ is the angle between them, if $|\\overrightarrow{A}\\times\\overrightarrow{B}|=\\sqrt{3}(\\overrightarrow{A}.\\overrightarrow{B}),$ the value of $\\theta$ is",
@@ -663,16 +663,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Given: speed of boat in still water ${v}_{b}=5\\ \\mathrm{km}/\\mathrm{h}$, width $d=1.0\\ \\mathrm{km}$, time $t=15\\ \\min=\\frac{1}{4}\\ \\mathrm{h}$.\n\nAlong the shortest path (straight across) the resultant velocity is perpendicular to the bank: $v=\\frac{d}{t}=\\frac{1.0}{1/4}=4\\ \\mathrm{km}/\\mathrm{h}$.\n\nThe boat's velocity relative to water is the hypotenuse: ${v}_{b}^2={v}^2+{v}_{r}^2$.\n\n${v}_{r}=\\sqrt{{5}^2-{4}^2}=\\sqrt{9}=3\\ \\mathrm{km}/\\mathrm{h}$"
   ],
   [
-    "Two particles $A$ and $B$ are connected by a rigid rod $AB$. The rod slides along perpendicular rails as shown here. The velocity of $A$ to the right is $10\\ \\mathrm{m}/\\mathrm{s}$. What is the velocity of $B$ when angle $\\alpha={60}^{\\circ}$?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1998_q121_1.webp]]",
+    "Two particles A and B are connected by a rigid rod sliding along perpendicular rails. If velocity of A to the right is 10 m/s, what is the downward velocity of B when α = 60°?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-1998_q121_1.svg]]",
     [
-      "$9.8\\ \\mathrm{m}/\\mathrm{s}$",
-      "$10\\ \\mathrm{m}/\\mathrm{s}$",
-      "$5.8\\ \\mathrm{m}/\\mathrm{s}$",
-      "$17.3\\ \\mathrm{m}/\\mathrm{s}$"
+      "9.8 m/s",
+      "10 m/s",
+      "5.8 m/s $5.8\\,\\text{m/s}$",
+      "17.3 m/s"
     ],
     3,
     "AIPMT 1998 · Vectors",
-    "Let the rod have length $L$, with $OA=x$ and $OB=y$. In the figure $\\alpha$ is the angle between the rod and the horizontal rail at $A$, so $x=L\\cos\\alpha$, $y=L\\sin\\alpha$.\n\nThe rod is rigid: ${x}^2+{y}^2={L}^2$. Differentiating with respect to time, $x\\frac{dx}{dt}+y\\frac{dy}{dt}=0$.\n\n$|{v}_{B}|={v}_{A}\\frac{x}{y}={v}_{A}\\cot\\alpha=10\\times\\cot{60}^{\\circ}=\\frac{10}{\\sqrt{3}}$\n\n$|{v}_{B}|\\approx 5.77\\ \\mathrm{m}/\\mathrm{s}\\approx 5.8\\ \\mathrm{m}/\\mathrm{s}$ (downwards)"
+    "Since rod length is fixed, v_B sin α = v_A cos α ⇒ v_B = v_A cot 60° = 10/√3 ≈ 5.8 m/s."
   ],
   [
     "Identify the vector quantity among the following",

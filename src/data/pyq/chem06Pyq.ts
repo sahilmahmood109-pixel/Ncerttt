@@ -15,16 +15,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\text{ During free expansion }$\n$\\Delta S_{\\text{system }}=nR\\ln \\frac{V_{2}}{V_{1}}$\n$\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ =2.303\\times 2\\times R\\times \\log \\frac{100}{10}$\n$\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ =4.606R$\n$\\Delta S_{\\text{surroundings }}=0\\text{ as }q=0$"
   ],
   [
-    "$\\text{ Consider the reversible processes for }1.0\\ \\mathrm{mol}\\text{ of an ideal gas as shown in the figure. }$\n\n$w_{1},w_{2},w_{3}$ and $w_{4}$ represent work done (in calories) in the processes $1,2,3$ and 4 , respectively; $\\Delta U_{2}$ and $\\Delta U_{4}$ are changes in the internal energy for the processes 2 and 4, respectively.\n[use $\\mathrm{R}=2\\mathrm{cal}\\mathrm{K}^{-1}\\ \\mathrm{mol}^{-1}$ ]\nThe correct option is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q125_1.webp]]",
+    "For a reversible Carnot cycle of 1 mol ideal gas (processes 1, 3 isothermal at T₁, T₂; processes 2, 4 adiabatic), with R = 2 cal mol⁻¹ K⁻¹, the correct expression for isothermal work w₁ + w₃ is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/re-neet-2026_q125_1.svg]]",
     [
-      "$\\mathrm{w}_{1}+\\mathrm{w}_{2}+\\mathrm{w}_{3}+\\mathrm{w}_{4}=0$",
-      "$\\mathrm{w}_{1}+\\mathrm{w}_{3}=-2\\ \\mathrm{T}_{1}\\ln \\frac{\\ \\mathrm{V}_{2}}{\\ \\mathrm{V}_{1}}-2\\ \\mathrm{T}_{2}\\ln \\frac{\\ \\mathrm{V}_{4}}{\\ \\mathrm{V}_{3}}$",
-      "$\\mathrm{w}_{2}+\\mathrm{w}_{4}=\\Delta \\mathrm{U}_{2}-\\Delta \\mathrm{U}_{4}$",
-      "$\\mathrm{w}_{1}+\\mathrm{w}_{2}=2\\ \\mathrm{T}_{1}\\ln \\frac{\\ \\mathrm{V}_{2}}{\\ \\mathrm{V}_{1}}$"
+      "w₁ + w₂ + w₃ + w₄ = 0 $w_1+w_2+w_3+w_4=0$",
+      "w₁ + w₃ = −2 T₁ ln(V₂/V₁) − 2 T₂ ln(V₄/V₃) $w_1+w_3 = -2T_1\\ln\\frac{V_2}{V_1}-2T_2\\ln\\frac{V_4}{V_3}$",
+      "w₂ + w₄ = ΔU₂ − ΔU₄",
+      "w₁ + w₂ = 2 T₁ ln(V₂/V₁)"
     ],
     2,
     "RE-NEET 2026 · First Law Of Thermodynamics",
-    "$\\mathrm{w}_{1}\\rightarrow \\text{ isothermal reversible process }$\n$w_{1}=-nRT_{1}\\ln \\frac{V_{2}}{V_{1}}$\n$w_{1}=-1\\times R\\times T_{1}\\ln \\frac{V_{2}}{V_{1}}$\n$w_{3}=-n\\times R\\times T_{2}\\ln \\frac{V_{4}}{V_{3}}$\n$w_{3}=-1\\times R\\times T_{2}\\ln \\frac{V_{4}}{V_{3}}$\n$w_{1}+w_{3}=-nRT_{1}\\ln (\\frac{V_{2}}{V_{1}})-nRT_{2}\\ln (\\frac{V_{4}}{V_{3}})$\n$w_{1}+w_{3}=-2T_{1}\\ln (\\frac{V_{2}}{V_{1}})-2T_{2}\\ln (\\frac{V_{4}}{V_{3}})$"
+    "For reversible isothermal expansion/compression of 1 mol ideal gas (R = 2 cal/mol·K), w = −nRT ln(V_f/V_i), giving w₁ + w₃ = −2T₁ ln(V₂/V₁) − 2T₂ ln(V₄/V₃)."
   ],
   [
     "A protein undergoes reversible thermal denaturation from its initial state $\\mathbf{N}$ to denatured state $\\mathbf{D}$ according to $\\mathbf{N}\\rightleftharpoons \\mathbf{D}$. At $60^{\\circ }\\mathrm{C}$, the concentrations of both $\\mathbf{N}$ and $\\mathbf{D}$ are equal at equilibrium, and the standard enthalpy change of denaturation is $666\\ \\mathrm{kJ}\\ \\mathrm{mol}^{-1}$. The standard entropy change $\\Delta \\mathrm{S}^{\\circ }$ in $\\mathrm{kJ}\\mathrm{K}^{-1}\\ \\mathrm{mol}^{-1}$ ) of the protein upon denaturation at $60^{\\circ }\\mathrm{C}$ is closest to",
@@ -75,16 +75,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Let's consider the following equations:\nFormation of $\\mathrm{SO}_{4}^{2-}$:\n$\\mathrm{S}+2\\mathrm{O}_{2}+2\\mathrm{e}^{-}\\longrightarrow \\mathrm{SO}_{4}^{2-}\\ \\Delta \\mathrm{H}_{\\mathrm{f}}=-216\\mathrm{kcal}/\\mathrm{mol}$\nCrystallization of $\\mathrm{BaSO}_{4}(\\mathrm{s})$:\n$\\mathrm{Ba}^{2+}(\\mathrm{g})+\\mathrm{SO}_{4}^{2-}(\\mathrm{g})\\longrightarrow \\mathrm{BaSO}_{4}(\\mathrm{s})\\ \\Delta \\mathrm{H}_{\\text{crystallisation}}=-4.5\\mathrm{kcal}/\\mathrm{mol}$\nFormation of $\\mathrm{BaSO}_{4}(\\mathrm{s})$:\n$\\mathrm{Ba}+\\mathrm{S}+2\\mathrm{O}_{2}\\longrightarrow \\mathrm{BaSO}_{4}(\\mathrm{s})\\ \\Delta \\mathrm{H}_{\\mathrm{f}}(\\mathrm{BaSO}_{4})=-349\\mathrm{kcal}/\\mathrm{mol}$\nWe need to find the standard heat of formation for $\\mathrm{Ba}^{2+}$.\nTo determine this, apply the following relationship derived from the equations:\n$\\mathrm{Ba}(\\mathrm{s})\\longrightarrow \\mathrm{Ba}^{2+}(\\mathrm{g})+2\\mathrm{e}^{-}$\nUsing the data provided:\nStart from equation (3), then subtract equations (1) and (2):\n$-349-(-4.5)-(-216)$\nSimplifying the expression:\n$-349+4.5+216$\n$=-349+220.5$\n$=-128.5\\ \\mathrm{kcal}/\\mathrm{mol}$\nThis calculation shows that the standard heat of formation for $\\mathrm{Ba}^{2+}$ is $-128.5\\ \\mathrm{kcal}/\\mathrm{mol}$."
   ],
   [
-    "$\\mathrm{C}(\\mathrm{s})+2\\mathrm{H}_{2}(\\ \\mathrm{g})\\rightarrow \\mathrm{CH}_{4}(\\ \\mathrm{g});\\Delta \\mathrm{H}=-74.8\\ \\mathrm{kJ}\\ \\mathrm{mol}^{-1}$. Which of the following diagrams gives an accurate representation of the above reaction? [ $\\mathrm{R}\\rightarrow$ reactants; $\\mathrm{P}\\rightarrow$ products]",
+    "Which of the following energy diagrams gives an accurate representation of an exothermic reaction (ΔH = −74.8 kJ mol⁻¹)? [R = reactants; P = products]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q109_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q109_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q109_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q109_4.webp]]"
+      "Activation barrier labeled 74.8 kJ/mol",
+      "Endothermic profile (P > R, ΔH = +74.8)",
+      "Exothermic profile (P below R, energy difference R − P = 74.8 kJ/mol)\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2025_q109_opt3.svg]]",
+      "Endothermic with Ea = 74.8 kJ/mol"
     ],
     3,
     "NEET 2025 · Reactions Related To Enthalpies And Hesss Law",
-    "$\\Delta \\mathrm{H}=-74.8\\mathrm{k}\\mathrm{J}\\mathrm{mol}^{-1}$, it is an exothermic reaction.\nSo, accurate representation is\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_ef47c3d8fa0d.webp]]"
+    "For an exothermic reaction releasing 74.8 kJ mol⁻¹, product P lies 74.8 kJ mol⁻¹ below reactant R."
   ],
   [
     "Choose the correct statement for the work done in the expansion and heat absorbed or released when\n5 litres of an ideal gas at 10 atmospheric pressure isothermally expands into vacuum until volume is\n15 litres :",
@@ -219,16 +219,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "At constant temperature and amount\n$P_{1}V_{1}=P_{2}V_{2}$\n$P_{1}V_{1}=\\frac{P_{1}}{3}V_{2}$ [$\\therefore$ $P_{2}=\\frac{P_{1}}{3}$]\n$V_{2}=3V_{1}$\nmole of $O_{2}(g)=\\frac{3.2}{32}=0.1$ mole\nVolume of $O_{2}(g)=(0.1\\times 22.4)$ L = 2.24 L\nAt STP (V[[SUB:1]])\n$V_{2}=3V_{1}=3\\times 2.24$\n= 6.72 L"
   ],
   [
-    "Which of the following p-V curve represents maximum work done?",
+    "Which of the following p-V curves represents maximum work done?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q085_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q085_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q085_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q085_4.webp]]"
+      "Cyclic loop curve",
+      "Reversible isothermal expansion (largest area under curve)\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2022_q085_opt2.svg]]",
+      "Isochoric vertical line (W = 0)",
+      "Irreversible/steep adiabatic curve (smaller area)"
     ],
     2,
     "NEET 2022 Phase 1 · Fundamentals Of Thermodynamics",
-    "Work done under any thermodynamic process can be determined by area under the 'p-V' graph. As it can be observed maximum area is covered in option '2'.\n1.\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_3fae4a804147.webp]]\n\n2.\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d45f1328260d.webp]]\n\n3.\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_7913160c2efe.webp]]\n\n4.\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_f940fecae080.webp]]"
+    "Work done equals the area under the p–V curve. For the same volume expansion, a reversible isothermal curve encloses the maximum area."
   ],
   [
     "Which one among the following is the correct option for right relationship between C[[SUB:P]] and C[[SUB:V]] for one mole of ideal gas?",
@@ -327,16 +327,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Expansion against a constant external pressure: $w=-p_{ex}(V_{f}-V_{i})$\n$w=-10^{5}\\times (10^{-2}-10^{-3})=-10^{5}\\times 9\\times 10^{-3}\\ \\mathrm{J}$\n$w=-900\\ \\mathrm{J}$ (negative, because the gas does work on the surroundings)"
   ],
   [
-    "Reversible expansion of an ideal gas under isothermal and adiabatic conditions are as shown in the figure.\n\nAB $\\rightarrow$ Isothermal expansion\nAC $\\rightarrow$ Adiabatic expansion\nWhich of the following options is not correct?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019-odisha_q087_1.webp]]",
+    "Reversible expansion of an ideal gas under isothermal (AB) and adiabatic (AC) conditions are as shown in the figure. Which of the following options is not correct?\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019-odisha_q087_1.svg]]",
     [
-      "$T_{C}>T_{A}$",
-      "$\\Delta S_{\\mathrm{isothermal}}>\\Delta S_{\\mathrm{adiabatic}}$",
-      "$T_{A}=T_{B}$",
-      "$w_{\\mathrm{isothermal}}>w_{\\mathrm{adiabatic}}$"
+      "T_C > T_A $T_C > T_A$",
+      "ΔS_isothermal > ΔS_adiabatic $\\Delta S_{\\text{isothermal}} > \\Delta S_{\\text{adiabatic}}$",
+      "T_A = T_B $T_A = T_B$",
+      "w_isothermal > w_adiabatic $w_{\\text{isothermal}} > w_{\\text{adiabatic}}$"
     ],
     1,
     "NEET 2019 (Odisha) · First Law Of Thermodynamics",
-    "AB is isothermal, so $T_{A}=T_{B}$: option (3) is correct.\nIn the reversible adiabatic expansion AC, $q=0$ and the gas does work at the expense of its internal energy, so its temperature falls: $T_{C}<T_{A}$. Option (1) is not correct.\n$\\Delta S_{\\mathrm{adiabatic}}=\\frac{q_{rev}}{T}=0$, while $\\Delta S_{\\mathrm{isothermal}}=nR\\ln \\frac{V_{B}}{V_{A}}>0$: option (2) is correct.\nThe area under the isotherm AB is larger than that under the adiabat AC, so the gas does more work in the isothermal expansion: option (4) is correct."
+    "During reversible adiabatic expansion the gas does work at the expense of its internal energy, so its temperature falls: T_C < T_A (not T_C > T_A)."
   ],
   [
     "In which case change in entropy is negative?",

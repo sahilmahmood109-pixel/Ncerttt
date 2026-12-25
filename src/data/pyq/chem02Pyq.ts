@@ -3,7 +3,7 @@ import { buildChapterPyqs, RawPyqTuple } from './pyqHelper';
 
 const RAW_PYQS: RawPyqTuple[] = [
   [
-    "$\\text{ Consider the following schematic plots of orbital wavefunction }(\\psi _{r})\\text{ against distance }(r)\\text{ from the nucleus. }$\n\nThe figure representing two radial nodes in the orbital is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q109_1.webp]]",
+    "Consider the four schematic plots (A, B, C, D) of radial wavefunction ψ against distance r from the nucleus. The figure representing TWO radial nodes in the orbital is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/re-neet-2026_q109_1.svg]]",
     [
       "D",
       "A",
@@ -12,7 +12,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "RE-NEET 2026 · Electronic Configuration And Nodes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_090bf62a3b05.webp]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b3144aa5e800.webp]]"
+    "A radial node occurs wherever ψ crosses zero (excluding r = 0 and r = ∞). Plot C crosses the r-axis twice, corresponding to 2 radial nodes (e.g., 3s orbital)."
   ],
   [
     "Match List I with List II :\n\n[[TABLE]]\n[[TH]] || List I (Quantum Numbers) || || List II (Orbital)\n|| 'n' || 'l' || ||\nA. || 2 || 1 || I. || 3d\nB. || 4 || 0 || II. || 2p\nC. || 5 || 3 || III. || 4s\nD. || 3 || 2 || IV. || 5f\n[[/TABLE]]\n\nChoose the correct answer from the options given below.",
@@ -291,16 +291,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Balmer series lies in visible region.\n\nPaschen series lies in infra red region.\n\nBrackett series lies in infra red region.\n\nLyman series lies in ultraviolet region."
   ],
   [
-    "Which one is a wrong statement?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2018_q078_1.webp]]",
+    "Which one is a wrong statement?",
     [
-      "Total orbital angular momentum of electron\nin s-orbital is equal to zero.",
-      "An orbital is designated by three quantum\nnumbers while an electron in an atom is\ndesignated by four quantum numbers",
-      "The electronic configuration of N atom is\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_6242ac333929.webp]]",
-      "The value of m for dz[[SUP:2]] is zero."
+      "Total orbital angular momentum of electron in s-orbital is equal to zero.",
+      "An orbital is designated by three quantum numbers while an electron in an atom is designated by four quantum numbers.",
+      "The electronic configuration of N atom is (2p electrons with mismatched spin):\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2018_q078_opt3.svg]]",
+      "The value of m for d_z² is zero."
     ],
     3,
     "NEET 2018 · Quantum Numbers And Orbitals",
-    "In degenerate orbitals all unpaired electrons show same spin. So the correct configuration of N atom is\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_54a4e20c0c4c.webp]]"
+    "By Hund's rule of maximum multiplicity, the three unpaired electrons in the 2p subshell of nitrogen must have parallel (same) spins, not opposite spins."
   ],
   [
     "Which one is the wrong statement ?",

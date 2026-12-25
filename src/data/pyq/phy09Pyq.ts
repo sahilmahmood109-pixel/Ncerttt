@@ -15,16 +15,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$$\\begin{aligned}&\\begin{aligned}&{A}_{P}{V}_{P}={A}_{Q}{V}_{Q} \\\\ &40{V}_{P}=20{V}_{Q},{V}_{Q}=2{V}_{P}\\end{aligned} \\\\ &\\text{Using Bernoulli’s equation:} \\\\ &\\begin{aligned}&{P}_{P}-{P}_{Q}=\\frac{1}{2}\\rho({V}_{Q}^2-{V}_{P}^2) \\\\ &15=\\frac{1}{2}\\times{10}^3(4{V}_{P}^2-{V}_{P}^2) \\\\ &{V}_{P}=\\sqrt{\\frac{15}{1500}}=0.1\\ \\mathrm{m}/\\mathrm{s} \\\\ &{V}_{Q}=0.2\\ \\mathrm{m}/\\mathrm{s} \\\\ &\\text{Rate}={A}_{P}{V}_{P}=40\\times{10}^{-4}\\times{10}^{-1}{\\ \\mathrm{m}}^3/\\mathrm{s} \\\\ &=4\\times{10}^{-4}{\\ \\mathrm{m}}^3/\\mathrm{s} \\\\ &=4\\times{10}^{-4}\\times{10}^6{\\ \\mathrm{cm}}^3/\\mathrm{s} \\\\ &=400{\\ \\mathrm{cm}}^3/\\mathrm{s}\\end{aligned}\\end{aligned}$$"
   ],
   [
-    "In the measurement of viscosity of liquids using terminal velocity experiment, spherical balls of same radius but having different densities are used. The variation of the terminal velocity ( $v$ ) with the ratio of density of spherical ball ( $\\sigma$ ) to density of the liquid ( $\\rho$ ), is best represented by:",
+    "In the measurement of viscosity of liquids using terminal velocity experiment, spherical balls of same radius but different densities σ are used in a liquid of density ρ. The variation of terminal velocity v with σ/ρ is:",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q144_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q144_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q144_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q144_4.webp]]"
+      "Constant positive for σ/ρ > 1\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/re-neet-2026_q144_opt1.svg]]",
+      "Zero at σ/ρ = 1, linear rise for σ/ρ > 1\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/re-neet-2026_q144_opt2.svg]]",
+      "Positive intercept at σ/ρ = 0\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/re-neet-2026_q144_opt3.svg]]",
+      "Intercept between 0 and 1\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/re-neet-2026_q144_opt4.svg]]"
     ],
     2,
     "RE-NEET 2026 · Fluid Flow Bernoullis Principle And Viscosity",
-    "Terminal velocity ${V}_{T}=\\frac{2{r}^2}{9h}(\\sigma-\\rho)$\n\n$$\\begin{aligned}&{V}_{T}=\\frac{2{r}^2}{9h}\\rho(\\frac{\\sigma}{\\rho}-1)...(i) \\\\ &y=mx+c...(ii)\\end{aligned}$$\n\nEquation number (I) is like equation number which is straight line with negative intercept.\n\n[[IMG:/assets/pyq-diagrams/physics/diag_a6af7ca5ba1e.webp]]"
+    "Terminal velocity v = (2r²g/9η)(σ − ρ) = (2r²gρ/9η)(σ/ρ − 1), which is zero at σ/ρ = 1 and increases linearly for σ/ρ > 1."
   ],
   [
     "$\\text{Match List I with List II:}$\n\n[[TABLE]]\n[[TH]]$\\text{List I}$ || $\\text{List I I}$\nA. Young's Modulus || I. $\\frac{\\Delta d}{\\Delta L}(\\frac{L}{d})$\nB. Compressibility || II. $\\frac{FL}{A(\\Delta L)}$\nC. Bulk Modulus || III. $-\\frac{1}{\\Delta P}(\\frac{\\Delta V}{V})$\nD. Poisson's Ratio || IV. $-P(\\frac{V}{\\Delta V})$\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
@@ -63,16 +63,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_ae7f016365d7.webp]]\n\n$$\\begin{aligned}&ROC=\\text{Radius of curvature at point}A \\\\ &\\text{Curvature}=\\frac{1}{ROC}=\\frac{|\\frac{{d}^2y}{d{x}^2}|}{{(1+{(\\frac{dy}{dx})}^2)}^{\\frac{3}{2}}}=\\frac{|\\frac{{d}^2y}{d{x}^2}|}{(1+0{)}^{\\frac{3}{2}}}=\\frac{{d}^2y}{d{x}^2}[\\because\\frac{dy}{dx}=\\tan\\theta=0] \\\\ &\\Delta P=S\\times\\text{curvature} \\\\ &\\Rightarrow\\rho gy=S\\frac{{d}^2y}{d{x}^2} \\\\ &\\therefore\\frac{{d}^2y}{d{x}^2}=\\frac{\\rho gy}{S}\\end{aligned}$$\n\nAlternate Solution :\n\n[[IMG:/assets/pyq-diagrams/physics/diag_2419204414f5.webp]]\n\nFor the given element, (consider length d in Z direction) Net force in upward direction $=$ Weight $(\\mathrm{S}\\sin(\\theta+\\mathrm{d}\\theta)-\\mathrm{S}\\sin\\theta)\\mathrm{d}=\\mathrm{mg}$\n\nAngle is small $\\therefore\\sin\\theta\\approx\\theta$\n\n$$\\begin{aligned}&\\Rightarrow\\frac{d\\theta}{ydx}=\\frac{\\rho g}{S} \\\\ &\\tan\\theta=\\frac{dy}{dx}\\Rightarrow\\text{Differentiating wrt}x \\\\ &{\\sec}^2\\theta\\frac{d\\theta}{dx}=\\frac{{d}^2y}{d{x}^2}\\end{aligned}$$\n\nPut $d\\theta$ from (2) in (1) $d$ take $\\cos\\theta\\approx 1$, we get\n\n$\\frac{{d}^2y}{d{x}^2}=\\frac{\\rho gy}{S}$"
   ],
   [
-    "An ideal fluid is flowing in a non-uniform cross-sectional tube $XY$ (as shown in the figure) from end $X$ to end $Y$. If ${K}_1$ and ${K}_2$ are the kinetic energy per unit volume of the fluid at $X$ and $Y$ respectively, then the correct option is :\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q155_1.webp]]",
+    "An ideal fluid is flowing in a non-uniform cross-sectional tube (as shown in the figure) from end X to end Y. If K₁ and K₂ are the kinetic energy per unit volume of the fluid at X and Y respectively, then:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2024-re-examination_q155_1.svg]]",
     [
-      "${K}_1={K}_2$",
-      "$2{K}_1={K}_2$",
-      "${K}_1>{K}_2$",
-      "${K}_1<{K}_2$"
+      "K₁ = K₂ $K_{1} = K_{2}$",
+      "2K₁ = K₂ $2K_{1} = K_{2}$",
+      "K₁ > K₂ $K_{1} > K_{2}$",
+      "K₁ < K₂ $K_{1} < K_{2}$"
     ],
     3,
     "NEET 2024 (Re-Examination) · Fluid Flow Bernoullis Principle And Viscosity",
-    "According to Bernoulli's principle,\n\nKinetic energy per unit volume + Potential energy per unit volume + Pressure $=$ Constant\n\n$\\frac{1}{2}\\rho{V}^2+\\rho gh+P=\\text{constant}$\n\nApply Bernoulli's principle at point $X$ and $Y$,\n\n$$\\begin{aligned}&P+{K}_1+\\rho g(0)=P+{K}_2+\\rho g(\\ \\mathrm{h}) \\\\ &{K}_1={K}_2+\\rho gh \\\\ &{K}_1>{K}_2\\end{aligned}$$"
+    "By the equation of continuity, A₁v₁ = A₂v₂. Since end X is narrower than end Y (A₁ < A₂), v₁ > v₂. Kinetic energy per unit volume is ½ρv², so K₁ > K₂."
   ],
   [
     "The maximum elongation of a steel wire of $1\\ \\mathrm{m}$ length if the elastic limit of steel and its Young's modulus, respectively, are $8\\times{10}^8\\ \\mathrm{N}{\\ \\mathrm{m}}^{-2}$ and $2\\times{10}^{11}\\ \\mathrm{N}{\\ \\mathrm{m}}^{-2}$, is:",
@@ -207,16 +207,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "F[[SUB:viscous]] = $-$6$\\pi$$\\eta$av\n\nF[[SUB:viscous]] = 6 $\\times$ 3.14 $\\times$ 0.9 $\\times$ 5 $\\times$ 10[[SUP:$-$3]] $\\times$ 10 $\\times$ 10[[SUP:$-$2]]\n\n= 84.78 $\\times$ 10[[SUP:$-$4]]\n\n= 8.478 $\\times$ 10[[SUP:$-$3]] N"
   ],
   [
-    "A spherical ball is dropped in a long column of a highly viscous liquid. The curve in the graph shown, which represents the speed of the ball (v) as a function of time (t) is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2022_q128_1.webp]]",
+    "A spherical ball is dropped into a long column of a highly viscous liquid. Which curve represents its speed v as a function of time t?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2022_q128_1.svg]]",
     [
-      "A",
-      "B",
-      "C",
-      "D"
+      "A $A$",
+      "B $B$",
+      "C $C$",
+      "D $D$"
     ],
     2,
     "NEET 2022 Phase 1 · Fluid Flow Bernoullis Principle And Viscosity",
-    "Initial speed of ball is zero and it finally attains terminal speed\n\n[[IMG:/assets/pyq-diagrams/physics/diag_e245a03f21e6.webp]]"
+    "Speed starts from zero, increases with decreasing acceleration, and asymptotically approaches terminal velocity (curve B)."
   ],
   [
     "If a soap bubble expands, the pressure inside the bubble",
@@ -603,16 +603,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Let the temperature of surroundings be ${\\theta}_0$\nBy Newton's law of cooling\n\n$\\frac{{\\theta}_1-{\\theta}_2}{t}=k[\\frac{{\\theta}_1-{\\theta}_2}{2}-{\\theta}_0]$\n\n$\\Rightarrow\\frac{70-60}{5}=k[\\frac{70+60}{2}-{\\theta}_0]$\n\n$\\Rightarrow 2=k[65-{\\theta}_0]$\n\nSimilarly, $\\frac{60-54}{5}=k[\\frac{60+54}{2}-{\\theta}_0]$\n\n$\\Rightarrow\\frac{6}{5}=k[57-{\\theta}_0]$\n\nBy dividing (i) by (ii) we have\n\n$\\frac{10}{6}=\\frac{65-{\\theta}_0}{57-{\\theta}_0}\\Rightarrow{\\theta}_0={45}^{o}$"
   ],
   [
-    "If the ratio of diameters, lengths and Young's modulus of steel and copper wires shown in the figure are p, q and s respectively, then the corresponding ratio of increase in their lengths would be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013-karnataka_q133_1.webp]]",
+    "Steel and copper wires carry hanging blocks 2m (below steel) and 5m (below copper) as shown. If the ratios of diameters, lengths and Young's moduli of steel to copper are p, q and s respectively, the ratio of increase in their lengths (Δl_steel / Δl_copper) is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2013-karnataka_q133_1.svg]]",
     [
-      "$(\\frac{5q}{7s{p}^2})$",
-      "$(\\frac{7q}{5s{p}^2})$",
-      "$(\\frac{2q}{5sp})$",
-      "$(\\frac{7q}{5sp})$"
+      "5q / (7sp²) $\\frac{5q}{7sp^2}$",
+      "7q / (5sp²) $\\frac{7q}{5sp^2}$",
+      "2q / (5sp) $\\frac{2q}{5sp}$",
+      "7q / (5sp) $\\frac{7q}{5sp}$"
     ],
     2,
     "NEET 2013 (Karnataka) · Mechanical Properties of Solids",
-    "From formula,\n\nIncrease in length $\\Delta L=\\frac{FL}{AY}=\\frac{4FL}{\\pi{D}^2Y}$\n\n$\\frac{\\Delta{L}_{S}}{\\Delta{L}_{C}}=\\frac{{F}_{S}}{{F}_{C}}{(\\frac{{D}_{C}}{{D}_{S}})}^2\\frac{{Y}_{C}}{{Y}_{S}}\\frac{{L}_{S}}{{L}_{C}}$\n\n$=\\frac{7}{5}\\times{(\\frac{1}{p})}^2(\\frac{1}{s})q=\\frac{7q}{(5s{p}^2)}$"
+    "Tension in steel = 7mg, in copper = 5mg. Δl = FL/(AY) ∝ FL/(d²Y) ⇒ Δl_s / Δl_c = (7/5) × q / (p² s) = 7q/(5sp²)."
   ],
   [
     "A fluid is in streamline flow across a horizontal pipe of variable area of cross section. For this which of the following statements is correct?",
@@ -675,16 +675,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Stefan’s law for black body radiation\n\n$Q=\\sigma eA{T}^4$\n\n$\\therefore T={[\\frac{Q}{\\sigma(4\\pi{R}^2)}]}^{1/4}$"
   ],
   [
-    "Liquid oxygen at 50 K is heated to 300 K at constant pressure of 1 atm. The rate of heating is constant. Which one of the following graphs represents the variation of temperature with time ?",
+    "Liquid oxygen at 50 K is heated to 300 K at a constant pressure of 1 atm. The rate of heating is constant. Which graph represents the variation of temperature with time?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-prelims_q142_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q142_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q142_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q142_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q142_4.webp]]"
+      "Linear rise, flat boiling plateau, then linear rise $\\text{plateau at }T_b$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-prelims_q142_opt1.svg]]",
+      "Curved rise with dip $\\text{curved}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-prelims_q142_opt2.svg]]",
+      "Straight line without plateau $\\text{linear only}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-prelims_q142_opt3.svg]]",
+      "Smooth exponential curve $\\text{exponential}$\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-prelims_q142_opt4.svg]]"
     ],
     1,
     "AIPMT 2012 Prelims · Newtons Law of Cooling",
-    "Temperature of liquid oxygen will first increase in the same phase. Then, the liquid oxygen will change to gaseous phase during which temperature will remain constant, After that temperature of oxygen in gaseous state will increase. Hence option (a) represents corresponding temperature-time graph."
+    "Temperature rises linearly in the liquid phase, stays constant during boiling (latent heat absorption), and then rises linearly again in the gas phase."
   ],
   [
     "The total radiant energy per unit area, normal to the direction of incidence, received at a distance R from the centre of a star of radius r, whose outer surface radiates as a black body at a temperature TK is given by",

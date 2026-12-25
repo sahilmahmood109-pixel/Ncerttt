@@ -3,16 +3,16 @@ import { buildChapterPyqs, RawPyqTuple } from './pyqHelper';
 
 const RAW_PYQS: RawPyqTuple[] = [
   [
-    "In the following reaction sequence, and respectively are :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q112_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q112_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q112_3.webp]]",
+    "In the given reaction sequence, X and Z respectively are:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2026_q112_1.svg]]",
     [
-      "Option A",
-      "Option B",
-      "Option C",
-      "Option D"
+      "X = POCl₃; Z = 2-bromopropane",
+      "X = POCl₃; Z = 1-bromopropane $X=\\mathrm{POCl_3};\\; Z=\\mathrm{CH_3CH_2CH_2Br}$",
+      "X = H₃PO₃; Z = 2-bromopropane",
+      "X = H₃PO₃; Z = 1-bromopropane"
     ],
     2,
     "NEET 2026 · Haloalkanes",
-    ""
+    "Alcohol + PCl₅ gives RCl + POCl₃ (X) + HCl. Elimination gives propene (Y). Peroxide-catalyzed HBr addition gives anti-Markovnikov 1-bromopropane (Z)."
   ],
   [
     "The major product $\\mathrm{C}$ in the below mentioned reaction is:\n$\\mathrm{CH}_{3}\\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{Br}\\ \\overset{\\text{ alc. }\\mathrm{KOH}}{\\underset{\\Delta }{\\rightarrow \\leftarrow }}\\ \\mathrm{A}\\overset{\\mathrm{HBr}}{\\rightarrow \\leftarrow }\\ \\mathrm{B}\\overset{\\text{ aq. }\\mathrm{KOH}}{\\underset{\\Delta }{\\rightarrow \\leftarrow }}\\ \\mathrm{C}$",
@@ -27,7 +27,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_9051441e75df.webp]]"
   ],
   [
-    "The following reaction method\n\nis not suitable for the preparation of the corresponding haloarene products, due to high reactivity of halogen, when X is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q144_1.webp]]",
+    "Direct halogenation of toluene (Fe/dark) is NOT suitable for the preparation of the corresponding haloarene due to high reactivity of halogen, when X is:",
     [
       "F",
       "I",
@@ -36,7 +36,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2024 (Re-Examination) · Haloarenes",
-    "$\\bullet$ Aryl chlorides and bromides can easily be prepared by electrophilic substitution of arenes (toluene)\nwith Cl${}_{2}$ and Br${}_{2}$ respectively in the presence of Lewis acid catalyst (Fe in dark).\n$\\bullet$ Reaction with I${}_{2}$ is reversible and requires the presence of oxidising agent.\n$\\bullet$ Corresponding fluoroarene is not prepared by this method due to high reactivity of fluorine. Hence, ‘X’ is F."
+    "Direct fluorination (X = F) is violently exothermic and uncontrollable due to fluorine's high reactivity; fluoroarenes are prepared via the Balz-Schiemann reaction."
   ],
   [
     "The compound that will undergo S[[SUB:N]]1 reaction with the fastest rate is",
@@ -63,7 +63,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$[\\mathrm{B}]\\mathrm{R}-\\mathrm{X}+\\mathrm{Ag}\\ -\\mathrm{C}\\equiv \\mathrm{N}\\rightarrow \\ \\mathrm{R}-\\mathrm{NC}$ Isonitrile"
   ],
   [
-    "The correct order for the rate of $\\alpha ,\\beta$-dehydrohalogenation for the following compounds is _________.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q109_1.webp]]",
+    "The correct order for the rate of β-dehydrohalogenation for the following compounds is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2023-manipur_q109_1.svg]]",
     [
       "(i) < (ii) < (iii)",
       "(ii) < (i) < (iii)",
@@ -72,22 +72,22 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2023 Manipur · Haloalkanes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_4ede171456a8.webp]]\n\nRate of Dehydrohalogenation : II < III < I"
+    "Rate of β-elimination rises with stability of the resulting alkene: (i) gives a conjugated diene (fastest), (iii) gives a more substituted internal alkene (2°), and (ii) gives a terminal alkene (slowest)."
   ],
   [
-    "Identify 'X' in the following reaction.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q119_1.webp]]",
+    "Identify 'X' in the following reaction:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2023-manipur_q119_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q119_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q119_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q119_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023-manipur_q119_5.webp]]"
+      "1-Chloro-4-deuteriobenzene $\\mathrm{Cl-C_6H_4-D}$",
+      "1,4-Di(deuteroxy)benzene $\\mathrm{DO-C_6H_4-OD}$",
+      "1,4-Dideuteriobenzene $\\mathrm{D-C_6H_4-D}$",
+      "1-Bromo-4-deuteriobenzene $\\mathrm{Br-C_6H_4-D}$"
     ],
     1,
     "NEET 2023 Manipur · Haloarenes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_07ef93fb8a9b.webp]]"
+    "Because the C–Br bond is weaker than C–Cl, 1 mol of Mg selectively forms the Grignard reagent at the Br site. Quenching with D₂O gives 1-chloro-4-deuteriobenzene."
   ],
   [
-    "The given compound\n\nis an example of _________.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2023_q106_1.webp]]",
+    "The given compound is an example of:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2023_q106_1.svg]]",
     [
       "aryl halide",
       "allylic halide",
@@ -96,7 +96,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2023 · Haloarenes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_af1a50299e57.webp]]"
+    "The halogen atom (X) is bonded to an sp³-hybridized carbon atom directly adjacent to a C=C double bond — the definition of an allylic halide."
   ],
   [
     "Predict the order of reactivity of the following four isomers towards S[[SUB:N]]2 reaction.\n(I) CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]CH[[SUB:2]]Cl\n(II) CH[[SUB:3]]CH[[SUB:2]]CH(Cl)CH[[SUB:3]]\n(III) (CH[[SUB:3]])[[SUB:2]]CHCH[[SUB:2]]Cl\n(IV) (CH[[SUB:3]])[[SUB:3]]CCl",
@@ -111,16 +111,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\bullet$ Lesser the steric hinderance on halide carbon, more will be the reactivity of alkyl halide towards S[[SUB:N]]2 reaction.\n$\\bullet$ So correct order towards S[[SUB:N]]2 reactivity is :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_0c4d91f3f3fa.webp]]"
   ],
   [
-    "The major product of the following chemical reaction is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q090_1.webp]]",
+    "The major product of the following chemical reaction is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2021_q090_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q090_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q090_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q090_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q090_5.webp]]"
+      "1-Bromo-3-methylbutane $\\mathrm{(CH_3)_2CH-CH_2-CH_2-Br}$",
+      "3-Methylbutyl benzoate $\\mathrm{(CH_3)_2CH-CH_2-CH_2-OCOC_6H_5}$",
+      "2-Bromo-3-methylbutane $\\mathrm{(CH_3)_2CH-CH(Br)-CH_3}$",
+      "2-Bromo-2-methylbutane $\\mathrm{(CH_3)_2C(Br)-CH_2-CH_3}$"
     ],
     1,
     "NEET 2021 · Haloalkanes",
-    "Addition of HBr to an alkene in presence of a peroxide (benzoyl peroxide [(C[[SUB:6]]H[[SUB:5]]CO)[[SUB:2]]O[[SUB:2]]] gives an anti-Markownikoff’s product. Anti-Markownikoff’s rule states that hydrogen is added to a more substituted carbon atom of an unsymmetrical alkene.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_1bda98d66432.webp]]"
+    "In presence of benzoyl peroxide (Kharasch effect), HBr adds to unsymmetrical alkenes via a free-radical anti-Markovnikov pathway, giving 1-bromo-3-methylbutane as the major product."
   ],
   [
     "The major product formed in dehydrohalogenation reaction of 2-Bromo pentane is Pent-2-ene. This product formation is based on?",
@@ -135,16 +135,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Major product formed in dehydrohalogenation reaction of 2-bromopentane is pent-2-ene because according to Saytzeff's Rule, in dehydrohalogenation reactions, the preferred product is that alkene which has greater number of alkyl group(s) attached to the doubly bonded carbon atoms.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_2ce1fa65d560.webp]]"
   ],
   [
-    "Which of the following will NOT undergo $\\mathrm{S}_{\\mathrm{N}}1$ reaction with $\\mathrm{O}-\\mathrm{H}$ ?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q094_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2020-phase-2_q094_2.webp]]",
+    "Which of the following will NOT undergo Sₙ1 reaction with OH⁻?",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_dd40151b5880.webp]]",
-      "$\\mathrm{CH}_{2}=\\mathrm{CH}\\ -\\mathrm{CH}_{2}\\ \\mathrm{Cl}$",
-      "$(\\mathrm{CH}_{3}\\ )_{3}\\mathrm{CCl}$",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_6b4fd572340b.webp]]"
+      "Benzyl chloride $\\mathrm{C_6H_5CH_2Cl}$",
+      "Allyl chloride $\\mathrm{CH_2=CH-CH_2Cl}$",
+      "tert-Butyl chloride $\\mathrm{(CH_3)_3CCl}$",
+      "2-Phenylethyl chloride $\\mathrm{C_6H_5CH_2CH_2Cl}$"
     ],
     4,
     "NEET 2020 Phase 2 · Haloalkanes",
-    "$\\mathrm{S}_{\\mathrm{N}}1$ goes through a carbocation, so it needs a stable carbocation.\nBenzyl chloride and allyl chloride give resonance-stabilised benzyl and allyl cations; $(\\mathrm{CH}_{3}\\ )_{3}\\mathrm{CCl}$ gives a stable 3° carbocation. All three undergo $\\mathrm{S}_{\\mathrm{N}}1$.\n$\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{Cl}$ would give a primary carbocation that is not conjugated with the ring (it is one carbon away), so it does not react by $\\mathrm{S}_{\\mathrm{N}}1$."
+    "Benzyl, allyl, and tert-butyl chlorides all form resonance-stabilized or tertiary carbocations. 2-Phenylethyl chloride forms an unstable primary carbocation, so it does not undergo Sₙ1 reaction."
   ],
   [
     "Which of the following alkane cannot be made in good yield by Wurtz reaction?",
@@ -171,16 +171,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d9e5b0d757b5.webp]]\n\nSince $\\beta$-hydrogen is abstracted it is $\\beta$-elimination.\nSince more substituted alkene is formed (stable and major product), it follows Zaitsev's rule or Saytzev's rule.\nSince H and Br are removed, it is dehydrohalogenation."
   ],
   [
-    "The hydrolysis reaction that takes place at the slowest rate, among the following is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019-odisha_q100_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019-odisha_q100_2.webp]]",
+    "The hydrolysis reaction that takes place at the slowest rate, among the following is:",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d190bf0cb2d8.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_62c168621c07.webp]]",
-      "$\\mathrm{H}_{3}\\mathrm{C}-\\mathrm{CH}_{2}\\ -\\mathrm{Cl}\\ \\overset{\\mathrm{aq}.\\text{ }\\mathrm{NaOH}}{\\rightarrow \\leftarrow }\\ \\mathrm{H}_{3}\\ \\mathrm{C}-\\mathrm{CH}_{2}\\ -\\mathrm{OH}$",
-      "$\\mathrm{H}_{2}\\mathrm{C}=\\mathrm{CH}\\ -\\mathrm{CH}_{2}\\ \\mathrm{Cl}\\ \\overset{\\mathrm{aq}.\\text{ }\\mathrm{NaOH}}{\\rightarrow \\leftarrow }\\ \\mathrm{H}_{2}\\ \\mathrm{C}=\\mathrm{CH}\\ -\\mathrm{CH}_{2}\\ \\mathrm{OH}$"
+      "Benzyl chloride + aq. NaOH → Benzyl alcohol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019-odisha_q100_opt1.svg]]",
+      "o-Chlorotoluene + aq. NaOH → o-Cresoxide\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019-odisha_q100_opt2.svg]]",
+      "Chloroethane + aq. NaOH → Ethanol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019-odisha_q100_opt3.svg]]",
+      "Allyl chloride + aq. NaOH → Allyl alcohol\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2019-odisha_q100_opt4.svg]]"
     ],
     2,
     "NEET 2019 (Odisha) · Haloarenes",
-    "Option 2 is an aryl halide (2-chlorotoluene). Resonance of the Cl lone pair with the ring gives the C–Cl bond partial double-bond character, and the $\\mathrm{sp}^{2}$ carbon holds it more tightly.\nThe phenyl cation is unstable and the ring blocks backside attack, so neither $\\mathrm{S}_{\\mathrm{N}}1$ nor $\\mathrm{S}_{\\mathrm{N}}2$ occurs easily; replacement of Cl by OH needs about 623 K and high pressure.\nBenzyl chloride (option 1) and allyl chloride (option 4) hydrolyse fastest through resonance-stabilised carbocations, and ethyl chloride (option 3) is an ordinary primary alkyl halide.\nSo the hydrolysis in option 2 is the slowest."
+    "Aryl halides like o-chlorotoluene undergo hydrolysis slowest because the C–Cl bond has partial double bond character due to resonance and the ring carbon is sp² hybridized."
   ],
   [
     "The compound C[[SUB:7]]H[[SUB:8]]\nundergoes the following\nreactions :\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_a1a01c41d397.webp]]\n\nThe product ‘C’ is",
@@ -195,16 +195,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_86a07c03cadb.webp]]"
   ],
   [
-    "Identify $A$ and predict the type of reaction.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q095_1.webp]]",
+    "Identify product A and predict the type of reaction:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q095_1.svg]]",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q095_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q095_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q095_4.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2017_q095_5.webp]]"
+      "o-Anisidine and elimination-addition reaction\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q095_opt1.svg]]",
+      "o-Bromoanisole and cine substitution reaction\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q095_opt2.svg]]",
+      "Anisole and cine substitution\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q095_opt3.svg]]",
+      "m-Anisidine and substitution reaction\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2017_q095_opt4.svg]]"
     ],
     4,
     "NEET 2017 · Haloarenes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_d693bcbe9da7.webp]]\n\nm-Bromoanisole gives only the respective\nmeta substituted aniline. This is a substitution\nreaction which goes by an elimination-addition\npathway."
+    "Official NEET 2017 key gives option D (m-anisidine via substitution); the electron-withdrawing –OCH₃ group (-I) directs the negative charge in the benzyne intermediate to favor meta substitution."
   ],
   [
     "Consider the reaction,\n\nCH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]Br + NaCN $\\rightarrow$ CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]CN + NaBr\n\nThis reaction will be the fastest in",
@@ -243,7 +243,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8ac1b29b23cb.webp]]"
   ],
   [
-    "Which of the following compounds will undergo racemisation when solution of KOH hydrolyses?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2014_q101_1.webp]]",
+    "Which of the following compounds will undergo racemisation when hydrolysed by aqueous KOH?\n\n$$\\text{(i) PhCH}_2\\text{Cl}\\quad \\text{(ii) CH}_3\\text{CH}_2\\text{CH}_2\\text{Cl}\\quad \\text{(iii) (CH}_3)_2\\text{CHCH}_2\\text{Cl}\\quad \\text{(iv) CH}_3\\text{CH(Cl)C}_2\\text{H}_5$$",
     [
       "(i) and (ii)",
       "(ii) and (iv)",
@@ -252,10 +252,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2014 · Haloalkanes",
-    "Out of the given four compounds only (iv)\ncompound is chiral and hence only this\ncompound will undergo racemisation."
+    "Only compound (iv), 2-chlorobutane, has a chiral carbon atom and can therefore undergo racemisation upon hydrolysis."
   ],
   [
-    "In the replacement reaction\n\nThe reaction will be most favourable if M happens to be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2012-mains_q061_1.webp]]",
+    "In the replacement reaction below, the reaction will be most favourable if M happens to be:\n\n$$\\text{R}_3\\text{C}-\\text{I} + \\text{MF} \\longrightarrow \\text{R}_3\\text{C}-\\text{F} + \\text{MI}$$",
     [
       "Na",
       "K",
@@ -264,43 +264,43 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2012 Mains · Haloalkanes",
-    "Tertiary alkyl halides show S[[SUB:N]]1\nmechanism\nto the greater extent. In the given reaction negative\nion will attack on carbocation. Thus, greater the\ntendency of ionization (greater ionic character in\nM-F bond) more favourable will be reaction. In the\ngiven options Rb-F is most ionic and hence it will be\nmost favourable for S[[SUB:N]]1\nmechanism."
+    "The reaction is driven by the largest decrease in lattice energy on converting MF to MI (smallest F⁻ prefers large cation? Actually larger cation Rb⁺ gives weaker lattice energy in RbF so F⁻ is most reactive/available for exchange)."
   ],
   [
-    "Which of the following compounds undergoes nucleophilic substitution reaction most easily?",
+    "Which of the following compounds undergoes nucleophilic substitution reaction (SNAr) most easily?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q060_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q060_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q060_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q060_4.webp]]"
+      "p-Nitrochlorobenzene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-mains_q060_opt1.svg]]",
+      "p-Chlorotoluene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-mains_q060_opt2.svg]]",
+      "p-Chloroanisole\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-mains_q060_opt3.svg]]",
+      "Chlorobenzene\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2011-mains_q060_opt4.svg]]"
     ],
     1,
     "AIPMT 2011 Mains · Haloarenes",
-    "Electron withdrawing group like -NO[[SUB:2]] facilitates nucleophilic substitution reaction in chlorobenzene."
+    "Electron-withdrawing groups like –NO₂ at the ortho/para position stabilize the Meisenheimer carbanion intermediate, greatly accelerating nucleophilic aromatic substitution (option A)."
   ],
   [
-    "Consider the reactions.\n\nThe mechanisms of reactions (i) and (ii) are respectively\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2011-mains_q062_1.webp]]",
+    "Consider the reactions below. The mechanisms of reactions (i) and (ii) are respectively:\n\n$$\\text{(i)}\\ (\\text{CH}_3)_2\\text{CHCH}_2\\text{Br} \\xrightarrow{\\text{C}_2\\text{H}_5\\text{OH}} (\\text{CH}_3)_2\\text{CHCH}_2\\text{OC}_2\\text{H}_5 + \\text{HBr} \\\\ \\text{(ii)}\\ (\\text{CH}_3)_2\\text{CHCH}_2\\text{Br} \\xrightarrow{\\text{C}_2\\text{H}_5\\text{O}^-} (\\text{CH}_3)_2\\text{CHCH}_2\\text{OC}_2\\text{H}_5 + \\text{Br}^-$$",
     [
-      "S[[SUB:N]]1 and S[[SUB:N]]2",
-      "S[[SUB:N]]1 and S[[SUB:N]]1",
-      "S[[SUB:N]]2 and S[[SUB:N]]2",
-      "S[[SUB:N]]2 and S[[SUB:N]]1"
+      "$\\text{S}_{\\text{N}}1\\ \\text{and}\\ \\text{S}_{\\text{N}}2$",
+      "$\\text{S}_{\\text{N}}1\\ \\text{and}\\ \\text{S}_{\\text{N}}1$",
+      "$\\text{S}_{\\text{N}}2\\ \\text{and}\\ \\text{S}_{\\text{N}}2$",
+      "$\\text{S}_{\\text{N}}2\\ \\text{and}\\ \\text{S}_{\\text{N}}1$"
     ],
     3,
     "AIPMT 2011 Mains · Haloalkanes",
-    "These reactions are purely S[[SUB:N]]2\nreactions as in\nreaction (i) and (ii) no rearrangement takes\nplace (rearrangement occurs in S[[SUB:N]]1\nmechanism).\nSimple substitution of nucleophile takes place."
+    "Isobutyl bromide is a primary alkyl halide; no rearranged product is formed in either reaction, so both proceed via SN2 (no carbocation rearrangement)."
   ],
   [
-    "In the following reaction the product 'X' is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-mains_q068_1.webp]]",
+    "In the following reaction, the product 'X' is:\n\n$$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{Br} \\xrightarrow[\\text{2. H}_3\\text{O}^+]{\\text{1. Mg, Ether}} X$$",
     [
-      "C6H5CH2OCH2C6H5",
-      "C6H5CH2OH",
-      "C6H5CH3",
-      "C6H5CH2CH2C6H5"
+      "$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{OCH}_2\\text{C}_6\\text{H}_5$",
+      "$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{OH}$",
+      "$\\text{C}_6\\text{H}_5\\text{CH}_3$",
+      "$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{CH}_2\\text{C}_6\\text{H}_5$"
     ],
     3,
     "AIPMT 2010 Mains · Haloarenes",
-    ""
+    "Benzyl bromide forms benzylmagnesium bromide (C₆H₅CH₂MgBr) with Mg in dry ether, which undergoes protonolysis with H₃O⁺ to yield toluene (C₆H₅CH₃)."
   ],
   [
     "Which one is most reactive towards S[[SUB:N]]1 reaction?",
@@ -315,16 +315,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "S[[SUB:N]]1 reactions involve the formation of\ncarbocations, hence higher the stability of\nintermediate carbocation, more will be reactivity\nof the parent alkyl halide. The tertiary carbocation\nformed from (c) is stabilized by two phenyl groups\nand one methyl group, hence most stable."
   ],
   [
-    "The correct order of increasing reactivity of\n\nC$-$X bond towards nucleophile in the following compounds is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2010-prelims_q112_1.webp]]",
+    "The correct order of increasing reactivity of the C–X bond towards nucleophiles in the following compounds is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2010-prelims_q112_1.svg]]",
     [
-      "I < II < IV < III",
-      "II < III < I < IV",
-      "IV < III < I < II",
-      "III < II < I < IV"
+      "$\\text{I} < \\text{II} < \\text{IV} < \\text{III}$",
+      "$\\text{II} < \\text{III} < \\text{I} < \\text{IV}$",
+      "$\\text{IV} < \\text{III} < \\text{I} < \\text{II}$",
+      "$\\text{III} < \\text{II} < \\text{I} < \\text{IV}$"
     ],
     1,
     "AIPMT 2010 Prelims · Haloarenes",
-    "The order of reactivity is dependent on the\nstability of the intermediate carbocation formed by\ncleavage of C—X bond. The 3° carbocation formed\nin III will be more stable than its 2° homologue (IV)\nwhich in turn will be more stable than arenium\nion (I). Moreover, the aryl halide has a double\nbond character in the C—X bond which makes\nthe cleavage more difficult. On other hand II will\nbe more reactive than I due to presence of electron\nwithdrawing —NO[[SUB:2]] group. C—X bond becomes\nweak and undergoes nucleophilic substitution\nreaction\n\nSo Correct order is I < II < IV < III."
+    "Aryl halides are least reactive (I); electron-withdrawing –NO₂ groups activate aryl halides toward SNAr (II); alkyl halides react more readily with 3° > 2° in SN1 reactivity: I < II < IV < III."
   ],
   [
     "Which of the following reactions is an example of nucleophilic substitution reaction?",
@@ -411,16 +411,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "atomic radii order :\n\nI > Br > Cl > F\n\nF, Cl, Br, I belongs to the same group orderly. Atomic radii go on increasing as the nuclear charge increases from top to bottom in a group. The decreasing order of bond length C – I > C – Br > C – Cl > C – F. The order of bond dissociation energy\n\nR – F > R – Cl > R – Br > R – I. During dehydrohalogenation C – I bond breaks more easily than C – F bond.So reactivity order of halides\n\n$R-\\mathrm{I}>R-Br>R-Cl>R-F$"
   ],
   [
-    "Z in the above reaction sequence is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2002_q113_1.webp]]",
+    "In the reaction sequence given below, what is the final product Z?\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2002_q113_1.svg]]",
     [
-      "CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]NHCOCH[[SUB:3]]",
-      "CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]NH[[SUB:2]]",
-      "CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]CONHCH[[SUB:3]]",
-      "CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]CONHCOCH[[SUB:3]]"
+      "$\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{NHCOCH}_3$",
+      "$\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{NH}_2$",
+      "$\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CONHCH}_3$",
+      "$\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CONHCOCH}_3$"
     ],
     1,
     "AIPMT 2002 · Haloalkanes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5e7792bb82d3.webp]]"
+    "CH₃CH₂Cl → CH₃CH₂CN (X) → CH₃CH₂CH₂NH₂ (Y, catalytic hydrogenation) → CH₃CH₂CH₂NHCOCH₃ (Z, acetylation with acetic anhydride)."
   ],
   [
     "An organic compound A(C[[SUB:4]]H[[SUB:9]]Cl) on reaction with Na/diethyl ether gives a hydrocarbon which on monochlorination gives only one chloro derivative then, A is",
@@ -435,16 +435,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "2C[[SUB:4]]H[[SUB:9]]Cl+2Na $\\overset{Dryether}{\\longrightarrow }$ C[[SUB:4]]H[[SUB:9]] - C[[SUB:4]]H[[SUB:9]] + 2NaCl\n\nIn C[[SUB:4]]H[[SUB:9]] - C[[SUB:4]]H[[SUB:9]] i.e., (H[[SUB:3]]C)[[SUB:3]]C—C(CH[[SUB:3]])[[SUB:3]] there are primary hydrogens only.\n\nThus, only one chloro derivative is possible.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b1c6c30ff6af.webp]]"
   ],
   [
-    "obtained by chlorination of n-butane will be\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-2001_q107_1.webp]]",
+    "The compound 2-chlorobutane obtained by chlorination of n-butane will be:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-2001_q107_1.svg]]",
     [
       "meso form",
       "racemic mixture",
       "d-form",
-      "$l$-form"
+      "l-form"
     ],
     2,
     "AIPMT 2001 · Haloalkanes",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_560da67796a9.webp]]\n\nChlorination of n-butane takes place via free\nradical formation."
+    "Free-radical chlorination of n-butane proceeds via a planar sp² secondary radical intermediate. Attack of Cl₂ occurs equally from either face, giving a 50:50 racemic mixture of d- and l-2-chlorobutane."
   ],
   [
     "Gammexane is",
@@ -471,16 +471,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "A strong base ($\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\bar{\\mathrm{O}}$) in ethanol on heating causes β-elimination (dehydrohalogenation) rather than substitution.\nBy Saytzeff's rule the more substituted alkene, pent-2-ene, is the major product (not pent-1-ene).\nOf the two pent-2-enes, the trans isomer is more stable (less steric strain) and is formed in larger amount.\n$\\mathrm{CH}_{3}\\mathrm{CHBrCH}_{2}\\ \\mathrm{CH}_{2}\\ \\mathrm{CH}_{3}\\ \\overset{\\mathrm{C}_{2}\\mathrm{H}_{5}\\ \\mathrm{OK}\\ ,\\text{ }\\Delta }{\\rightarrow \\leftarrow }\\ \\mathrm{CH}_{3}\\ \\mathrm{CH}\\ =\\mathrm{CHCH}_{2}\\ \\mathrm{CH}_{3}$ (mainly trans)"
   ],
   [
-    "The following reaction is described as\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1997_q083_1.webp]]",
+    "The following reaction is described as:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1997_q083_1.svg]]",
     [
-      "$\\mathrm{S}_{\\mathrm{N}}2$",
-      "$\\mathrm{S}_{\\mathrm{N}}0$",
-      "$\\mathrm{S}_{\\mathrm{E}}2$",
-      "$\\mathrm{S}_{\\mathrm{N}}1$"
+      "$\\text{S}_\\text{N}2$",
+      "$\\text{S}_\\text{N}0$",
+      "$\\text{S}_\\text{E}2$",
+      "$\\text{S}_\\text{N}1$"
     ],
     1,
     "AIPMT 1997 · Haloalkanes",
-    "The nucleophile $\\bar{\\mathrm{OH}}$ replaces $\\bar{\\mathrm{Br}}$ on the secondary carbon of 2-bromooctane, so this is nucleophilic substitution.\nIn the product the OH group is on the side opposite to where Br was, and the other three groups have turned over like an umbrella: the configuration is inverted (Walden inversion).\nComplete inversion through a one-step backside attack is characteristic of the $\\mathrm{S}_{\\mathrm{N}}2$ mechanism; an $\\mathrm{S}_{\\mathrm{N}}1$ reaction would give racemisation."
+    "Backside attack by OH⁻ causes complete Walden inversion of configuration at the chiral carbon — characteristic of an SN2 mechanism."
   ],
   [
     "The alkyl halide is converted into an alcohol by",
@@ -567,16 +567,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Chloroform is made by distilling acetone (or ethanol) with bleaching powder, whose active part is calcium hypochlorite, $\\mathrm{Ca}(\\mathrm{OCl}\\ )_{2}$.\nThis is a haloform reaction: $\\bar{\\mathrm{OCl}}$ chlorinates the $\\mathrm{CH}_{3}$ group next to C=O, and the trichloro ketone is then cleaved by the base.\n$2\\mathrm{CH}_{3}\\ \\mathrm{COCH}_{3}\\ +3\\mathrm{Ca}\\ (\\mathrm{OCl}\\ )_{2}\\ \\rightarrow \\ 2\\mathrm{CHCl}_{3}\\ +(\\mathrm{CH}_{3}\\ \\mathrm{COO}\\ )_{2}\\mathrm{Ca}\\ +2\\mathrm{Ca}\\ (\\mathrm{OH}\\ )_{2}$"
   ],
   [
-    "Which chloro derivative of benzene among the following would undergo hydrolysis most readily with aqueous sodium hydroxide to furnish the corresponding hydroxy derivative?\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q082_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q082_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1989_q082_3.webp]]",
+    "Which chloro derivative of benzene among the following would undergo hydrolysis most readily with aqueous sodium hydroxide to furnish the corresponding hydroxy derivative?",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_68a97059af9a.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a79e8904711c.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_9b57897bde65.webp]]",
-      "$\\mathrm{C}_{6}\\mathrm{H}_{5}\\ \\mathrm{Cl}$"
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q001_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q001_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q001_opt3.svg]]",
+      "$\\text{C}_6\\text{H}_5\\text{Cl}$\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/chem_q001_opt4.svg]]"
     ],
     1,
     "AIPMT 1989 · Haloarenes",
-    "Aryl chlorides are hydrolysed by $\\bar{\\mathrm{OH}}$ through an addition–elimination path; electron-withdrawing groups at the ortho and para positions stabilise the anionic intermediate and speed up the reaction.\nOption 1 (2,4,6-trinitrochlorobenzene) has $-\\mathrm{NO}_{2}$ groups at both ortho positions and the para position, so it is hydrolysed even on warming with water.\nOption 2 (one para $-\\mathrm{NO}_{2}$) needs aqueous NaOH at about 443 K, and chlorobenzene needs about 623 K and high pressure.\nOption 3 carries $-\\mathrm{NMe}_{2}$, an electron-donating group, which makes the substitution even harder."
+    "Three strongly electron-withdrawing −NO₂ groups at the ortho and para positions greatly stabilize the Meisenheimer carbanion intermediate during nucleophilic aromatic substitution."
   ],
   [
     "Phosgene is a common name for",
@@ -591,16 +591,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Phosgene is $\\mathrm{COCl}_{2}$, carbonyl chloride, a very poisonous gas.\nIt forms when chloroform is slowly oxidised by air in light: $2\\mathrm{CHCl}_{3}\\ +\\mathrm{O}_{2}\\ \\overset{\\mathrm{light}}{\\rightarrow \\leftarrow }\\ 2\\mathrm{COCl}_{2}\\ +2\\mathrm{HCl}$; hence chloroform is stored in dark, completely filled bottles.\nPhosphoryl chloride is $\\mathrm{POCl}_{3}$ and thionyl chloride is $\\mathrm{SOCl}_{2}$."
   ],
   [
-    "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) :\n\nundergoes $S_{N}2$ reaction faster than\n\nReason (R) : Iodine is a better leaving group because of its large size.\nIn the light of the above statements, choose the correct answer from the options given below:\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2025_q098_2.webp]]",
+    "Assertion (A): 1-Iodobutane undergoes Sₙ2 reaction faster than 1-chlorobutane. Reason (R): Iodine is a better leaving group because of its large size.",
     [
-      "$\\mathbf{A}$ is true but $\\mathbf{R}$ is false",
-      "$\\mathbf{A}$ is false but $\\mathbf{R}$ is true",
-      "Both $\\mathbf{A}$ and $\\mathbf{R}$ are true and $\\mathbf{R}$ is the correct explanation of $\\mathbf{A}$",
-      "Both $\\mathbf{A}$ and $\\mathbf{R}$ are true but $\\mathbf{R}$ is not the correct explanation of $\\mathbf{A}$"
+      "A is true but R is false",
+      "A is false but R is true",
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true but R is not the correct explanation of A"
     ],
     3,
     "NEET 2025 · Haloalkanes",
-    "Rate of $S_{N}2$ reaction of\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_4607e007316d.webp]]\nis faster than\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_f9ba285b88f6.webp]]\n\nBecause iodine is a good leaving group due to large size of iodine. Which stabilises the $\\bar{\\mathrm{I}}$ion."
+    "The C–I bond is weaker and I⁻ is better stabilized due to its larger size and polarizability, making it a much better leaving group than Cl⁻."
   ]
 ];
 

@@ -327,16 +327,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_5e42a57264e1.webp]]\n\nThree equatorial bonds and two axial bonds.\n\nDue to unsymmetry PCl[[SUB:5]] is reactive."
   ],
   [
-    "Match the Xenon compounds in Column-I with its structure in Column-II and assign the correct code :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2019_q104_1.webp]]",
+    "Match the Xenon compounds in Column-I with their structure in Column-II: (a) XeF₄, (b) XeF₆, (c) XeOF₄, (d) XeO₃ · [(i) pyramidal, (ii) square planar, (iii) distorted octahedral, (iv) square pyramidal].",
     [
-      "[[TABLE]]\n[[TH]](a) || (b) || (c) || (d)\n(ii) || (iii) || (i) || (iv)\n[[/TABLE]]",
-      "[[TABLE]]\n[[TH]](a) || (b) || (c) || (d)\n(iii) || (iv) || (i) || (ii)\n[[/TABLE]]",
-      "[[TABLE]]\n[[TH]](a) || (b) || (c) || (d)\n(i) || (ii) || (iii) || (iv)\n[[/TABLE]]",
-      "[[TABLE]]\n[[TH]](a) || (b) || (c) || (d)\n(ii) || (iii) || (iv) || (i)\n[[/TABLE]]"
+      "(a)-(ii), (b)-(iii), (c)-(i), (d)-(iv)",
+      "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)",
+      "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
+      "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)"
     ],
     4,
     "NEET 2019 · Group 18 Elements Inert Or Noble Gases",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_09db0387697b.webp]]"
+    "XeF₄ (sp³d², 2 lp) = square planar (ii); XeF₆ (sp³d³, 1 lp) = distorted octahedral (iii); XeOF₄ (sp³d², 1 lp) = square pyramidal (iv); XeO₃ (sp³, 1 lp) = pyramidal (i)."
   ],
   [
     "Which of the following statements is not true\nfor halogens?",
@@ -831,16 +831,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "All four hydrides are pyramidal, so the dipole moment depends on the polarity of the E–H bonds.\nN is far more electronegative than H, so the N–H bonds are strongly polar; P, As and Sb have electronegativities close to that of H.\nHence $\\mathrm{NH}_{3}$ ($\\mu \\approx 1.47\\ \\mathrm{D}$) has the highest dipole moment; $\\mathrm{PH}_{3}$, $\\mathrm{AsH}_{3}$ and $\\mathrm{SbH}_{3}$ have very small values."
   ],
   [
-    "The structural formula of hypophosphorous acid is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1997_q108_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1997_q108_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/aipmt-1997_q108_3.webp]]",
+    "The structural formula of hypophosphorous acid (H₃PO₂) is:",
     [
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_a98fdad179d9.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_b51cdddf23ec.webp]]",
-      "[[IMG:/assets/pyq-diagrams/chem-legacy/c_8b3763b3a0d3.webp]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1997_q108_opt1.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1997_q108_opt2.svg]]",
+      "[[IMG:/assets/pyq-diagrams/neet-chem-vec/aipmt-1997_q108_opt3.svg]]",
       "None of these"
     ],
     3,
     "AIPMT 1997 · Group 15 Elements Nitrogen Family",
-    "Hypophosphorous acid is $\\mathrm{H}_{3}\\mathrm{PO}_{2}$, in which P is in the $+1$ oxidation state.\nIts tetrahedral P carries one $\\mathrm{P}=\\mathrm{O}$, one $\\mathrm{P}-\\mathrm{OH}$ and two $\\mathrm{P}-\\mathrm{H}$ bonds: $\\mathrm{H}_{2}\\mathrm{P}(\\mathrm{O})\\mathrm{OH}$.\nOption 1 is $\\mathrm{H}_{3}\\mathrm{PO}_{3}$ (phosphorous acid, only one P–H) and option 2 contains a peroxo $-\\mathrm{OOH}$ group ($\\mathrm{H}_{3}\\mathrm{PO}_{5}$); option 3 is the correct structure."
+    "Hypophosphorous acid (H₃PO₂, phosphinic acid) is monobasic with one P=O bond, one P–OH bond, and two P–H bonds."
   ],
   [
     "Which of the following bonds has the highest energy?",

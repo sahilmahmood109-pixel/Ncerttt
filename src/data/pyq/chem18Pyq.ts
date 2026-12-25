@@ -3,7 +3,7 @@ import { buildChapterPyqs, RawPyqTuple } from './pyqHelper';
 
 const RAW_PYQS: RawPyqTuple[] = [
   [
-    "For an elementary chemical reaction, the Arrhenius plot is given below.\n\nIf the energy of activation is $6.64\\ \\mathrm{kJ}\\ \\mathrm{mol}^{-1}$ and $\\mathrm{R}=8.3\\ \\mathrm{J}\\ \\mathrm{K}^{-1}\\ \\mathrm{mol}^{-1}$, the temperature at which the rate constant becomes $\\mathrm{e}^{2}\\ \\min ^{-1}$, is\n\n[[IMG:/assets/pyq-diagrams/neet-chem/re-neet-2026_q094_1.webp]]",
+    "For an elementary reaction, the Arrhenius plot (ln k vs 1/T) has intercept ln A = 6. If E_a and slope are as given, the temperature at which rate constant becomes A/e⁴ (i.e., ln k = 2) is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/re-neet-2026_q094_1.svg]]",
     [
       "250 K",
       "125 K",
@@ -12,7 +12,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "RE-NEET 2026 · Arrhenius Equation",
-    "$\\mathrm{Ink}=\\mathrm{In}A-\\frac{E_{a}}{RT}$\n$\\mathrm{In}(e^{2})=6-\\frac{6.64\\times 10^{3}\\ \\mathrm{J}\\ \\mathrm{mol}^{-1}}{8.3\\ \\mathrm{J}\\ \\mathrm{K}^{-1}\\ \\mathrm{mol}^{-1}\\times T}$\n$2=6-\\frac{6.64\\times 10^{3}}{8.3\\times T}$\n$T=\\frac{6.64\\times 10^{3}}{8.3\\times 4}=200\\ \\mathrm{K}$"
+    "From ln(k/A) = −E_a/(RT) = −4, solving for T yields T = 200 K."
   ],
   [
     "$2A\\rightarrow ^{k}B$ is a zero-order reaction, where $k=1.0\\ \\mathrm{mol}\\ \\mathrm{L}^{-1}\\ \\min ^{-1}$. If the initial concentration of $A$ is 2 M , then the time taken to complete $75\\%$ of the reaction will be",
@@ -39,7 +39,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Unit for rate constant of $n^{\\text{th }}$ order reaction $=(\\frac{mol}{L})^{1-n}s^{-1}$\nFor zero order reaction $\\Rightarrow \\mathrm{n}=0$; unit $\\Rightarrow \\mathrm{mol}\\mathrm{L}^{-1}\\ \\mathrm{s}^{-1}$\nFor first order reaction $\\Rightarrow \\mathrm{n}=1$; unit $\\Rightarrow \\mathrm{s}^{-1}$\nFor second order reaction $\\Rightarrow \\mathrm{n}=2$; unit $\\Rightarrow \\mathrm{mol}^{-1}\\ \\mathrm{L}\\ \\mathrm{s}^{-1}$\nFor third order reaction $\\Rightarrow n=2$; unit $\\Rightarrow \\mathrm{mol}^{-2}L^{2}\\ \\mathrm{s}^{-1}$"
   ],
   [
-    "For a certain reaction $R\\rightarrow$ Product, the plot of concentration $[R]$ vs time has a negative slope as shown. The order of reaction is :\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2026_q120_1.webp]]",
+    "For a certain reaction R → Product, the plot of concentration [R] vs time is a straight line with negative slope (k = −slope). The order of reaction is:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2026_q120_1.svg]]",
     [
       "0",
       "1",
@@ -48,7 +48,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2026 · Different Methods To Determine Order Of Reaction",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_7d4f2a345f42.webp]]\nFor zero order\n$[R]=[R_{0}]-kt$\nSo -ve slope shows zero order reaction"
+    "The integrated rate law [R] = −kt + [R]₀ gives a straight line with slope −k for a zero-order reaction."
   ],
   [
     "Given below is an expression for the rate constant of a first-order reaction occurring at a certain temperature, $\\mathrm{T}(\\mathrm{K})$.\n$\\mathrm{lnk}=14.34-\\frac{1.25\\times 10^{4}}{T}$\nThe energy of activation in $\\mathrm{kcal}\\mathrm{mol}^{-1}$ for the reaction is :\n(Given: $\\mathrm{k}^{-1}\\ \\mathrm{s}\\ \\mathrm{s}^{-1},\\mathrm{R}=1.987\\mathrm{cal}\\mathrm{mol}^{-1}\\ \\mathrm{K}^{-1}$ )",
@@ -99,16 +99,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Let the rate equation is\n$\\text{ Rate }=k[A]\\times [B]^{y}$\nTherefore, we can write\n\n$2\\times 10^{-3}=k[0.1]^{x}[0.1]^{y}\\ \\text{..... (i)}$\n$4\\times 10^{-3}=k[0.2]^{x}[0.1]^{y}\\ \\text{..... (ii)}$\n$1.6\\times 10^{-2}=k[0.2]^{x}[0.2]^{y}\\ \\text{..... (iii)}$\n\n$\\text{ (ii) }\\div \\text{ (i); }$\n$\\frac{4\\times 10^{-3}}{2\\times 10^{-3}}=\\frac{k[0.2]^{x}[0.1]^{y}}{k[0.1]^{x}[0.1]^{y}}$\n$\\Rightarrow \\ \\frac{2}{1}=\\frac{(0.2)^{x}}{(0.1)^{x}}=(\\frac{2}{1})^{x}$\n$\\therefore \\ x=1$\n\n$\\text{ (ii) }\\div \\text{ (iii); }$\n$\\frac{4\\times 10^{-3}}{1.6\\times 10^{-2}}=\\frac{k[0.2]^{x}[0.1]^{y}}{k[0.2]^{x}[0.2]^{y}}$\n$\\Rightarrow \\ \\frac{1}{4}=\\frac{(0.1)^{y}}{(0.2)^{y}}=(\\frac{1}{2})^{y}$\n$\\therefore \\ y=2$\n$\\therefore \\ \\text{ Rate }=k[A]^{1}[B]^{2}$\n\nFirst order with respect to A while second order with respect to B."
   ],
   [
-    "Which of the following plot represents the variation of $\\ln \\mathrm{k}$ versus $\\frac{1}{\\ \\mathrm{T}}$ in accordance with Arrhenius equation?",
+    "Which of the following plots represents the variation of ln K versus 1/T in accordance with the Arrhenius equation?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q131_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q131_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q131_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024-re-examination_q131_4.webp]]"
+      "Positive slope, positive intercept",
+      "Positive slope, steeper line",
+      "Negative slope straight line (−E_a/R)\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2024-re-examination_q131_opt3.svg]]",
+      "Positive slope through origin"
     ],
     3,
     "NEET 2024 (Re-Examination) · Arrhenius Equation",
-    "Using Arrhenius equation,\n\n$k=Ae^{-E_{a}/RT}$\n$\\ln k=\\ln A-\\frac{E_{a}}{RT}$\n$y=c+mx,\\ \\text{ slope }(m)=-\\frac{E_{a}}{R}$\n$\\text{ Intercept }=\\ln A$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_6eb3b5023f01.webp]]"
+    "Arrhenius equation ln k = ln A − (E_a/R)(1/T) gives a straight line with negative slope against 1/T."
   ],
   [
     "Rate constants of a reaction at $500\\ \\mathrm{K}$ and $700\\ \\mathrm{K}$ are $0.04\\ \\mathrm{s}^{-1}$ and $0.14\\ \\mathrm{s}^{-1}$, respectively; then, activation energy of the reaction is :\n(Given: $\\log 3.5=0.5441,\\mathrm{R}=8.31\\ \\mathrm{J}\\ \\mathrm{K}^{-1}\\ \\mathrm{mol}^{-1}$)",
@@ -135,16 +135,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "To calculate value of $\\mathrm{E}_{\\mathrm{a}}$\nEquation used is\n$\\log (\\frac{\\mathrm{k}_{2}}{\\mathrm{k}_{1}})=\\frac{\\mathrm{E}_{\\mathrm{a}}}{2.303\\mathrm{R}}(\\frac{1}{\\mathrm{T}_{1}}-\\frac{1}{\\mathrm{T}_{2}})$\nHence $\\mathrm{E}_{\\mathrm{a}}$ can be calculated if value of rate constant k is known at two different temperatures $\\mathrm{T}_{1}$ and $\\mathrm{T}_{2}$."
   ],
   [
-    "Which plot of $\\ln \\mathrm{k}$ vs $\\frac{1}{\\ \\mathrm{T}}$ is consistent with Arrhenius equation?",
+    "Which plot of ln k vs 1/T is consistent with the Arrhenius equation?",
     [
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q117_1.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q117_2.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q117_3.webp]]",
-      "[[IMG:/assets/pyq-diagrams/neet-chem/neet-2024_q117_4.webp]]"
+      "Positive slope through origin",
+      "Positive slope with positive intercept",
+      "Positive slope steep line",
+      "Straight line with negative slope (−E_a/R) and positive intercept (ln A)\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2024_q117_opt4.svg]]"
     ],
     4,
     "NEET 2024 · Arrhenius Equation",
-    "The Arrhenius equation is given as\n\n$\\mathrm{k}=\\mathrm{Ae}-\\frac{\\mathrm{E}_{\\mathrm{a}}}{RT}$\n$\\therefore \\ \\ln \\mathrm{k}=\\ln \\mathrm{A}-\\frac{\\mathrm{E}_{\\mathrm{a}}}{\\mathrm{RT}}$\n\n$\\ln \\mathrm{k}\\ \\text{v/s}\\ \\frac{1}{\\ \\mathrm{T}}\\text{ gives a straight line graph with slope }=-\\frac{E_{a}}{R}\\text{ and intercept }=\\ln A$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_94986ee4f77e.webp]]"
+    "From ln k = ln A − (E_a/R)(1/T), plotting ln k against 1/T gives a straight line with negative slope (−E_a/R) and y-intercept ln A."
   ],
   [
     "The rate of a reaction quadruples when temperature changes from $27^{\\circ }\\mathrm{C}$ to $57^{\\circ }\\mathrm{C}$. Calculate the energy of activation.\nGiven $\\mathrm{R}=8.314\\ \\mathrm{J}\\ \\mathrm{K}^{-1}\\ \\mathrm{mol}^{-1},\\log 4=0.6021$",
@@ -231,16 +231,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "4A + 3B $\\rightarrow$ 6C + 9D\nRate of reaction = $\\frac{-d[A]}{dt}\\times \\frac{1}{4}=\\frac{-d[B]}{dt}\\times \\frac{1}{3}=\\frac{+d[C]}{dt}\\times \\frac{1}{6}=\\frac{+d[D]}{dt}\\times \\frac{1}{9}$\nRate of reaction $=\\frac{+d[C]}{dt}\\times \\frac{1}{6}=\\frac{6\\times 10^{-2}}{6}=10^{-2}$ mol L[[SUP:$-$1]] s[[SUP:$-$1]]\nRate of reaction $=\\frac{-1}{3}\\frac{d[B]}{dt}$\n$\\frac{-d[B]}{dt}=3\\times$ rate of reaction $=3\\times 10^{-2}$ mol L[[SUP:$-$1]] s[[SUP:$-$1]]\nAfter interval of 10 sec. $=3\\times 10^{-2}\\times 10$\n$=30\\times 10^{-2}$ mol L[[SUP:$-$1]]"
   ],
   [
-    "The given graph is a representation of kinetics of a reaction\n\nThe y and x axes for zero and first order reactions, respectively are\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2022_q097_1.webp]]",
+    "The given graph is a representation of kinetics of a reaction (horizontal line at constant T). The y and x axes for zero and first order reactions, respectively, are:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2022_q097_1.svg]]",
     [
-      "zero order (y = concentration and x = time), first order (y = t[[SUB:1/2]] and x = concentration)",
-      "zero order (y = concentration and x = time), first order (y = rate constant and x = concentration)",
-      "zero order (y = rate and x = concentration), first order (y = t[[SUB:1/2]] and x = concentration)",
-      "zero order (y = rate and x = concentration), first order (y = rate and x = t[[SUB:1/2]])"
+      "zero order (y = concentration, x = time), first order (y = t₁/₂, x = concentration)",
+      "zero order (y = concentration, x = time), first order (y = rate constant, x = concentration)",
+      "zero order (y = rate, x = concentration), first order (y = t₁/₂, x = concentration)",
+      "zero order (y = rate, x = concentration), first order (y = rate, x = t₁/₂)"
     ],
     3,
     "NEET 2022 Phase 1 · Integrated Rate Law Equations",
-    "$\\cdot$ For zero order reaction\nr = k[A][[SUP:0]]\nr = k (constant)\nhence, 'y' as 'rate' and 'x' as concentration will give desired graph.\n$\\cdot$ For first order reaction\n$t_{1/2}=\\frac{0.693}{k}$ (constant)\nhence, 'y' as 't[[SUB:1/2]]' and 'x' as concentration will give desired graph."
+    "For a zero-order reaction, rate = k (independent of concentration). For a first-order reaction, t₁/₂ = 0.693/k (independent of initial concentration)."
   ],
   [
     "For a first order reaction A $\\rightarrow$ Products, initial concentration of A is 0.1 M, which becomes 0.001 M after 5 minutes. Rate constant for the reaction in min[[SUP:$-$1]] is",
@@ -255,16 +255,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For first order reaction,\n$K=\\frac{2.303}{t}\\log \\frac{[A_{0}]}{[A]}$; where A[[SUB:0]] is the initial concentration of reactant A.\nA[[SUB:0]] = 0.1 M\nA = 0.001 M\nt = 5 minute\n$K=\\frac{2.303}{5}\\log \\frac{0.1}{0.001}=\\frac{2.303}{5}\\log 10^{2}$\n$=\\frac{2.303}{5}\\times 2$\nK = 0.9212 min[[SUP:$-$1]]"
   ],
   [
-    "For a reaction, A B, enthalpy of reaction is 4.2 kJ mol 1 and enthalpy of activation is 9.6 kJ mol . The correct potential energy profile for the reaction is shown in option.\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_1.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_2.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_3.webp]]\n\n[[IMG:/assets/pyq-diagrams/neet-chem/neet-2021_q108_4.webp]]",
+    "For a reaction A → B, enthalpy of reaction is −4.2 kJ mol⁻¹ and enthalpy of activation is 9.6 kJ mol⁻¹. The correct potential energy profile for the reaction is shown in option:",
     [
-      "Option A",
-      "Option B",
-      "Option C",
-      "Option D"
+      "Endothermic profile (B slightly above A)\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2021_q108_opt1.svg]]",
+      "Exothermic profile (B below A, ΔH = −4.2 kJ/mol)\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2021_q108_opt2.svg]]",
+      "Thermoneutral profile (E(A) = E(B))",
+      "Strongly endothermic profile (E(B) >> E(A))"
     ],
     2,
     "NEET 2021 · Rate Of Reaction",
-    ""
+    "Since ΔH = −4.2 kJ mol⁻¹ (negative), the reaction is exothermic, meaning product B lies at a lower potential energy than reactant A."
   ],
   [
     "The slope of Arrhenius plot $(\\ln \\ k\\ v/s\\frac{1}{T})$ of first order reaction is $-$5 $\\times$ 10[[SUP:3]]K. The value of E[[SUB:a]] of the reaction is. Choose the correct option for your answer.\n\n[Given R = 8.314 JK[[SUP:$-$1]]mol[[SUP:$-$1]]]",

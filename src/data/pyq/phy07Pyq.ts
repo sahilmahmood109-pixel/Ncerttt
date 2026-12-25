@@ -3,16 +3,16 @@ import { buildChapterPyqs, RawPyqTuple } from './pyqHelper';
 
 const RAW_PYQS: RawPyqTuple[] = [
   [
-    "A thin horizontal disc is rotating about a vertical axis passing through its fixed centre $O$. Its angular momentum is ${L}_{A}$ and ${L}_{B}$ computed about points $A$ and $B$, respectively, with $OB=2\\times OA$. The value of $\\frac{{L}_{A}}{{L}_{B}}$ is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/re-neet-2026_q138_1.webp]]",
+    "A thin horizontal disc is rotating about a vertical axis passing through its fixed centre O. Its angular momentum is L_A and L_B computed about points A and B respectively, with OB > OA. The ratio L_A / L_B is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/re-neet-2026_q138_1.svg]]",
     [
-      "2",
-      "$\\frac{1}{4}$",
-      "$\\frac{1}{2}$",
-      "1"
+      "2 $2$",
+      "1/4 $\\frac{1}{4}$",
+      "1/2 $\\frac{1}{2}$",
+      "1 $1$"
     ],
     4,
     "RE-NEET 2026 · Angular Momentum",
-    "$\\vec{L}=\\vec{r}\\times\\vec{P}+{I}_{\\mathrm{cm}}\\vec{\\omega}$\n\n$\\vec{P}=0$ for both axis\n\nSo ${\\vec{L}}_{A}={\\vec{L}}_{B}={I}_{\\mathrm{cm}}\\vec{\\omega}$\n\n$\\frac{{\\vec{L}}_{A}}{{\\vec{L}}_{B}}=1$"
+    "For a rigid body in pure rotation about a fixed centre of mass O, its total linear momentum is zero. Thus its angular momentum is independent of the reference point: L_A = L_B = Iω, so L_A / L_B = 1."
   ],
   [
     "A solid sphere $A$ of radius $R$ and mass $M$ is attached at a point to a smaller solid sphere $B$ of radius $r<R$ and mass $m<M$. Assume that the line joining their centres lies along the horizontal. The moment of inertia of the system calculated about a vertical axis passing through the centre of $A$ is ${I}_{A}$ and that about a vertical axis passing through the centre of $B$ is ${I}_{B}$. The difference ${I}_{A}-{I}_{B}$ is:\n\n[[IMG:/assets/pyq-diagrams/physics/diag_936d9d29c1b2.webp]]",
@@ -39,16 +39,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$$\\begin{aligned}&\\ \\alpha=\\frac{{\\omega}_2-{\\omega}_1}{\\Delta t}=(\\frac{1200-600}{10})\\frac{2\\pi}{60}=2\\pi\\mathrm{rad}/{\\mathrm{s}}^2 \\\\ &\\begin{aligned}\\Rightarrow & \\text{Use equation of motion,}{\\omega}_2^2={\\omega}_1^2+2\\alpha\\theta \\\\ \\Rightarrow & {\\omega}_2=1200\\times\\frac{2\\pi}{60}=40\\pi \\\\ &{\\omega}_1=600\\times\\frac{2\\pi}{60}=20\\pi \\\\ &(40\\pi{)}^2=(20\\pi{)}^2+2\\times 2\\pi\\theta \\\\ \\Rightarrow & 1200{\\pi}^2=4\\pi\\theta \\\\ \\Rightarrow & \\theta=300\\pi\\text{radian} \\\\ \\Rightarrow & \\text{Number of revolution}=\\frac{\\theta}{2\\pi}=150\\end{aligned}\\end{aligned}$$"
   ],
   [
-    "A thin wire of length ' $L$ ' and linear mass density ' $m$ ' is bent into a circular ring (in $x-y$ plane) with centre ' $C$ ' as shown in figure. The moment of inertia of the ring about an axis $yy'$ will be:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2026_q170_1.webp]]",
+    "A thin wire of length L and linear mass density m is bent into a circular ring (in the XY-plane) with centre C as shown in figure. The moment of inertia of the ring about the tangent axis yy will be:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2026_q170_1.svg]]",
     [
-      "$\\frac{3m{L}^3}{8\\pi}$",
-      "$\\frac{3m{L}^3}{8{\\pi}^2}$",
-      "$\\frac{3m{L}^2}{8\\pi}$",
-      "$\\frac{3m{L}^2}{8{\\pi}^2}$"
+      "3mL³ / 8π $\\frac{3mL^{3}}{8\\pi}$",
+      "3mL³ / 8π² $\\frac{3mL^{3}}{8\\pi^{2}}$",
+      "3mL² / 8π $\\frac{3mL^{2}}{8\\pi}$",
+      "3mL² / 8π² $\\frac{3mL^{2}}{8\\pi^{2}}$"
     ],
     2,
     "NEET 2026 · Moment of Inertia",
-    "Mass of thin wire $=($ Linear mass density $)\\times($ Length $)$\n\n$\\Rightarrow M=mL$\n\n$L=2\\pi r$, where $r=$ radius of circular ring $=\\frac{L}{2\\pi}$\n\nUsing parallel axis theorem,\n\n$$\\begin{aligned}&{I}_{yy'}={I}_{CM}+M{r}^2=\\frac{M{r}^2}{2}+M{r}^2=\\frac{3}{2}M{r}^2 \\\\ &\\Rightarrow{I}_{yy'}=\\frac{3}{2}\\times(mL)\\times{(\\frac{L}{2\\pi})}^2=\\frac{3m{L}^3}{8{\\pi}^2}\\end{aligned}$$"
+    "Ring mass M = mL and radius R = L/(2π). About a tangent in its plane, I = (3/2)MR² = (3/2)(mL)(L²/4π²) = 3mL³ / (8π²)."
   ],
   [
     "A uniform rod of mass 20 kg and length 5 m leans against a smooth vertical wall making an angle of ${60}^{\\circ}$ with it. The other end rests on a rough horizontal floor. The friction force that the floor exerts on the rod is (Take $g=10\\ \\mathrm{m}/{\\mathrm{s}}^2$)",
@@ -75,28 +75,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "When considering the Sun as a solid sphere, the formula for the moment of inertia is given by:\n\n$I=\\frac{2}{5}m{R}^2$\n\nHere, $m$ is the mass and $R$ is the radius of the Sun.\n\nTo find the new period of revolution if the Sun expands to twice its current radius, we apply the conservation of angular momentum. The principle states that angular momentum before and after the expansion must be equal:\n\n$l'\\omega'=l\\omega$\n\nSubstituting the expression for angular momentum $(I\\times\\omega)$ for both initial and expanded states, we get:\n\n$\\frac{2}{5}m(2R{)}^2\\times\\frac{2\\pi}{T'}=\\frac{2}{5}m{R}^2\\times\\frac{2\\pi}{T}$\n\nThis simplifies to:\n\n$\\Rightarrow 4m{R}^2\\times\\frac{2\\pi}{T'}=m{R}^2\\times\\frac{2\\pi}{T}$\n\nCancelling out common terms, we find:\n\n$\\Rightarrow 4\\times\\frac{1}{T'}=\\frac{1}{T}$\n\nThus:\n\n$\\Rightarrow T'=4T=4\\times 27=108\\text{days}$\n\nTherefore, the new period of revolution would be 108 days if the Sun were to expand to twice its present radius, assuming it remains a sphere of uniform density and there are no external influences."
   ],
   [
-    "A sphere of radius $R$ is cut from a larger solid sphere of radius $2R$ as shown in the figure. The ratio of the moment of inertia of the smaller sphere to that of the rest part of the sphere about the $Y$-axis is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2025_q171_1.webp]]",
+    "A sphere of radius R is cut from a larger solid sphere of radius 2R as shown in the figure. The ratio of the moment of inertia of the smaller sphere to that of the rest part of the sphere about the Y-axis is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2025_q171_1.svg]]",
     [
-      "$\\frac{7}{57}$",
-      "$\\frac{7}{64}$",
-      "$\\frac{7}{8}$",
-      "$\\frac{7}{40}$"
+      "7/57 $\\frac{7}{57}$",
+      "7/64 $\\frac{7}{64}$",
+      "7/8 $\\frac{7}{8}$",
+      "7/40 $\\frac{7}{40}$"
     ],
     1,
     "NEET 2025 · Moment of Inertia",
-    "For larger solid sphere about diameter $Y$-axis,\n\n${I}_{\\text{whole}}=\\frac{2}{5}M(2R{)}^2=\\frac{8}{5}M{R}^2$\n\n[[IMG:/assets/pyq-diagrams/physics/diag_f54b78e00f3a.webp]]\n\nDensity of sphere is uniform\n\n$$\\begin{aligned}&\\Rightarrow\\frac{M}{{V}_{\\text{whole}}}=\\frac{{M}_{\\text{smaller}}}{{V}_{\\text{smaller}}}\\Rightarrow\\frac{M}{\\frac{4}{3}\\pi(2R{)}^3}=\\frac{M'}{\\frac{4}{3}\\pi{R}^3} \\\\ &\\Rightarrow M'=\\frac{M}{8}\\end{aligned}$$\n\nUsing parallel axis theorem for smaller sphere,\n\n$$\\begin{aligned}&I'={I}_{\\mathrm{cm}}+M'{R}^2=\\frac{2}{5}\\frac{M{R}^2}{8}+\\frac{M{R}^2}{8}=\\frac{7}{40}M{R}^2 \\\\ &\\therefore\\text{Ratio}=\\frac{{I}_{\\text{smaller}}}{{I}_{\\text{remaining}}}=\\frac{I'}{{I}_{\\text{whole}}-I'}=\\frac{\\frac{7}{40}M{R}^2}{(\\frac{8}{5}-\\frac{7}{40})M{R}^2}=\\frac{7}{64-7}=\\frac{7}{57}\\end{aligned}$$"
+    "I_big = ⅖M(2R)² = (8/5)MR². The small sphere has mass M/8 and centre at distance R from the Y-axis: I_small = ⅖(M/8)R² + (M/8)R² = (7/40)MR². Thus I_rest = (8/5 − 7/40)MR² = (57/40)MR², giving I_small / I_rest = 7/57."
   ],
   [
-    "The radius of gyration of a solid sphere of mass $5\\ \\mathrm{kg}$ about $XY$ is $5\\ \\mathrm{m}$ as shown in figure. The radius of the sphere is $\\frac{5x}{\\sqrt{7}}\\ \\mathrm{m}$, then the value of $x$ is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024-re-examination_q166_1.webp]]",
+    "The radius of gyration of a solid sphere of mass M about axis XY (tangent to the sphere) is as shown in figure. The radius of the sphere is R, and the radius of gyration is √7 R / x; then the value of x is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2024-re-examination_q166_1.svg]]",
     [
-      "5",
-      "$\\sqrt{2}$",
-      "$\\sqrt{3}$",
-      "$\\sqrt{5}$"
+      "5 $5$",
+      "√2 $\\sqrt{2}$",
+      "√3 $\\sqrt{3}$",
+      "√5 $\\sqrt{5}$"
     ],
     4,
     "NEET 2024 (Re-Examination) · Moment of Inertia",
-    "${I}_{XY}={I}_{CM}+M{R}^2=\\frac{2}{5}M{R}^2+M{R}^2=\\frac{7}{5}M{R}^2=\\frac{7}{5}\\times 5{R}^2=7{R}^2\\text{.... (1)}$\n\n$$\\begin{aligned}&{I}_{XY}=M{K}^2=5\\times{5}^2\\ldots(2) \\\\ &\\therefore 5\\times{5}^2=7\\times{R}^2\\text{[From (1) and (2)]} \\\\ &\\Rightarrow R=\\sqrt{\\frac{5}{7}}\\times 5=\\frac{5x}{\\sqrt{7}}\\text{(Given)} \\\\ &\\therefore x=\\sqrt{5}\\end{aligned}$$"
+    "By the parallel axis theorem, I = ⅖MR² + MR² = ⁷⁄₅MR² = Mk², so k = √(7/5) R = √7 R / √5. Therefore x = √5."
   ],
   [
     "The moment of inertia of a thin rod about an axis passing through its mid point and perpendicular to the rod is $2400\\ \\mathrm{g}{\\ \\mathrm{cm}}^2$. The length of the $400\\ \\mathrm{g}$ rod is nearly:",
@@ -111,16 +111,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$$\\begin{aligned}&\\text{Moment of inertia of rod}=I=\\frac{m{\\ell}^2}{12} \\\\ &\\Rightarrow 2400=400\\frac{{\\ell}^2}{12} \\\\ &\\Rightarrow 72={\\ell}^2 \\\\ &\\Rightarrow\\ell=\\sqrt{72}=8.48\\ \\mathrm{cm}\\simeq 8.5\\ \\mathrm{cm}\\end{aligned}$$"
   ],
   [
-    "A wheel of a bullock cart is rolling on a level road as shown in the figure below. If its linear speed is $v$ in the direction shown, which one of the following options is correct ($P$ and $Q$ are any highest and lowest points on the wheel, respectively)?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2024_q185_1.webp]]",
+    "A wheel of a bullock cart is rolling on a level road as shown in the figure below. If its linear speed is v in the direction shown, which one of the following options is correct (P and Q are any highest and lowest points on the wheel, respectively)?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2024_q185_1.svg]]",
     [
-      "Point $P$ moves slower than point $Q$",
-      "Point $P$ moves faster than point $Q$",
-      "Both the points $P$ and $Q$ move with equal speed",
-      "Point $P$ has zero speed"
+      "Point P moves slower than point Q",
+      "Point P moves faster than point Q",
+      "Both the points P and Q move with equal speed",
+      "Point P has zero speed"
     ],
     2,
     "NEET 2024 · Combined Translational And Rotational Motion",
-    "In the case of pure rolling,\n\n[[IMG:/assets/pyq-diagrams/physics/diag_5076f536f4c8.webp]]\n\nThe topmost point will have velocity $2v$ while point $Q$ i.e. lowest point will have zero velocity. Hence point $P$ moves faster than point $Q$."
+    "For pure rolling without slipping, the instantaneous speed of the lowest point Q is v − ωR = 0, while the highest point P moves at v + ωR = 2v. Therefore, P moves faster than Q."
   ],
   [
     "A constant torque of $100\\ \\mathrm{N}\\ \\mathrm{m}$ turns a wheel of moment of inertia $300\\ \\mathrm{kg}{\\ \\mathrm{m}}^2$ about an axis passing through its centre. Starting from rest, its angular velocity after $3\\ \\mathrm{s}$ is :-",
@@ -495,16 +495,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "According to law of conservation of\nangular momentum\n\nmvr = mv'r'\n\n${v}_0{R}_0=v(\\frac{{R}_0}{2});v=2{v}_0$   …(i)\n\n$\\therefore$ $\\frac{{K}_0}{K}=\\frac{\\frac{1}{2}m{v}_0^2}{\\frac{1}{2}m{v}^2}={(\\frac{{v}_0}{v})}^2$\n\n$\\Rightarrow$ $\\frac{K}{{K}_0}={(\\frac{v}{{v}_0})}^2={(2)}^2$    (Using (i))\n\nK = 4K[[SUB:0]] = 2$m{v}_0^2$"
   ],
   [
-    "Three identical spherical shells, each of mass m and radius r are placed as shown in figure. Consider an axis XX' which is touching to two shells and passing through diameter of third shell. Moment of inertia of the system consisting of these three spherical shells about XX' axis is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2015-cancelled-paper_q125_1.webp]]",
+    "Three identical spherical shells, each of mass m and radius r, are placed touching each other as shown. The moment of inertia of the system about axis XX′ touching two shells and passing through the diameter of the third is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2015-cancelled-paper_q125_1.svg]]",
     [
-      "$\\frac{16}{5}m{r}^2$",
-      "4mr[[SUP:2]]",
-      "$\\frac{11}{5}m{r}^2$",
-      "3mr[[SUP:2]]"
+      "(16/5) mr² $\\frac{16}{5}mr^2$",
+      "4 mr² $4mr^2$",
+      "(11/5) mr² $\\frac{11}{5}mr^2$",
+      "3 mr² $3mr^2$"
     ],
     2,
     "AIPMT 2015 Cancelled Paper · Moment of Inertia",
-    "Net moment of inertia of the system,\n\nI = I[[SUB:1]] + I[[SUB:2]] + I[[SUB:3]]\n\nThe moment of inertia of a shell about its diameter,\n\nI[[SUB:1]] = $\\frac{2}{3}$mr[[SUP:2]]\n\nThe moment of inertia of a shell about its tangent is\ngiven by\n\n${I}_2={I}_3={I}_1+m{r}^2=\\frac{2}{3}m{r}^2+m{r}^2=\\frac{5}{3}m{r}^2$\n\n$\\therefore$ $I=2\\times\\frac{5}{3}m{r}^2+\\frac{2}{3}m{r}^2=\\frac{12m{r}^2}{3}=4m{r}^2$"
+    "For top shell (diameter): I₁ = (2/3)mr². For each tangent shell: I₂ = I₃ = (2/3)mr² + mr² = (5/3)mr². Total I = (2 + 5 + 5)/3 mr² = 4mr²."
   ],
   [
     "A solid cylinder of mass 50 kg and radius 0.5 m is free to rotate about the horizontal axis. A massless string is wound round the cylinder with one end attached to it and other hanging freely. Tension in the string required to produce an angular acceleration of 2 revolutions s[[SUP:$-$2]] is",
@@ -555,16 +555,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Given:m[[SUB:1]] = 2 kg m[[SUB:2]] = 4 kg\n\nr[[SUB:1]] = 0.2 m r[[SUB:2]] = 0.1 m\n\nw[[SUB:1]] = 50 rad s[[SUP:–1]] w[[SUB:2]] = 200 rad s[[SUP:–1]]\n\nAs, angular momentum, I[[SUB:1]]W[[SUB:1]] = I[[SUB:2]]W[[SUB:2]] = Constant\n\n${W}_{f}=\\frac{{I}_1{W}_1+{I}_2{W}_2}{{I}_1+{I}_2}=\\frac{\\frac{1}{2}{m}_1{r}_1^2{w}_1+\\frac{1}{2}{m}_2{r}_2^2{w}_2}{\\frac{1}{2}{m}_1{r}_1^2+\\frac{1}{2}{m}_2{r}_2^2}$\n\nBy putting the value of m[[SUB:1]], m[[SUB:2]], r[[SUB:1]], r[[SUB:2]] and solving\nwe get = 100 rad s[[SUP:–1]]"
   ],
   [
-    "A rod PQ of mass M and length L is hinged at end P. The rod is kept horizontal by a massless string tied to point Q as shown in figure. When string is cut, the initial angular acceleration of the rod is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/neet-2013_q123_1.webp]]",
+    "A rod PQ of mass M and length L is hinged at end P. The rod is kept horizontal by a massless string tied to point Q as shown. When the string is cut, the initial angular acceleration of the rod is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2013_q123_1.svg]]",
     [
-      "$\\frac{2g}{L}$",
-      "$\\frac{2g}{2L}$",
-      "$\\frac{3g}{2L}$",
-      "$\\frac{g}{L}$"
+      "2g / L $\\frac{2g}{L}$",
+      "2g / (2L) $\\frac{2g}{2L}$",
+      "3g / (2L) $\\frac{3g}{2L}$",
+      "g / L $\\frac{g}{L}$"
     ],
     3,
     "NEET 2013 · Torque",
-    "[[IMG:/assets/pyq-diagrams/physics/diag_b9b10f15a837.webp]]\n\nWhen the string is cut, the rod will rotate about P. Let\n$\\alpha$ be initial angular acceleration of the rod.Then\n\nTorque, $\\tau=I\\alpha=\\frac{M{L}^2}{3}\\alpha$      ...(i)\n\n(Moment of inertia of the rod about one end = $\\frac{M{L}^2}{3}$)\n\nAlso, $\\tau=Mg\\frac{L}{2}$ ...(ii)\n\nEquating (i) and (ii), we get\n\n$Mg\\frac{L}{2}=\\frac{M{L}^2}{3}\\alpha\\Rightarrow\\alpha=\\frac{3g}{2L}$"
+    "Torque τ = Mg(L/2) and I_P = ML²/3 ⇒ α = τ/I = 3g/(2L)."
   ],
   [
     "A small object of uniform density rolls up a curved surface with an initial velocity 'v'. It reaches upto a maximum height of $\\frac{3{v}^2}{4g}$ with respect to the initial position. The object is",
@@ -591,16 +591,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Using conservation\n\nL[[SUB:i]] = 0 (Initial moment)\n\nL[[SUB:f]] = mvR – I$\\omega$ (Final moment)\n\nAccording to the conservation of momentum\n\nL[[SUB:i]] = L[[SUB:f]]\n\n$\\Rightarrow$ mvR – I.$\\omega$ = 0\n\nmvR = I.$\\omega$\n\n$\\omega=(\\frac{1}{2})$\n\n$(v+\\omega R)t=2\\pi R$\n\n$t(1+\\frac{1}{2}\\times 2)=2\\pi\\times 2$\n\nt = 2$\\pi$ sec."
   ],
   [
-    "The moment of inertia of a uniform circular disc is maximum about an axis perpendicular to the disc and passing through\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-mains_q084_1.webp]]",
+    "The moment of inertia of a uniform circular disc is maximum about an axis perpendicular to the disc and passing through:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-mains_q084_1.svg]]",
     [
-      "B",
-      "C",
-      "D",
-      "A"
+      "B $B$",
+      "C $C$",
+      "D $D$",
+      "A $A$"
     ],
     1,
     "AIPMT 2012 Mains · Moment of Inertia",
-    "According to the theorem of parallel axes,\n\nI = I[[SUB:CM]] + Ma[[SUP:2]]\n\nAs a is maximum for point B.\n\nTherefore I is maximum about B."
+    "By the parallel axis theorem I = I_CM + Md², I is maximum for point B on the rim, which is farthest from the centre A."
   ],
   [
     "A solid cylinder of mass 3 kg is rolling on a horizontal surface with velocity 4 m s[[SUP:$-$1]]. It collides with a horizontal spring of force constant 200 N m[[SUP:$-$1]]. The maximum compression produced in the spring will be",
@@ -627,28 +627,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_f7b172c52586.webp]]\n\nWhen a mass is rotating in a plane about a\nfixed point its angular\nmomentum is directed along\na line perpendicular to the\nplane of rotation."
   ],
   [
-    "ABC is an equilateral triangle with O as its centre. ${\\overrightarrow{F}}_1,{\\overrightarrow{F}}_2$ and ${\\overrightarrow{F}}_3$ represent three forces acting along the sides AB, BC and AC respectively. If the total torque about O is zero then magnitude of ${\\overrightarrow{F}}_3$ is\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2012-prelims_q137_1.webp]]",
+    "ABC is an equilateral triangle with O as its centre. F⃗₁, F⃗₂ and F⃗₃ represent three forces acting along the sides AB, BC and AC respectively. If the total torque about O is zero, then the magnitude of F⃗₃ is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2012-prelims_q137_1.svg]]",
     [
-      "F[[SUB:1]] + F[[SUB:2]]",
-      "F[[SUB:1]] $-$ F[[SUB:2]]",
-      "$\\frac{{F}_1+{F}_2}{2}$",
-      "2(F[[SUB:1]] + F[[SUB:2]])"
+      "F₁ + F₂ $F_1 + F_2$",
+      "F₁ − F₂ $F_1 - F_2$",
+      "(F₁ + F₂) / 2 $\\frac{F_1 + F_2}{2}$",
+      "2(F₁ + F₂) $2(F_1 + F_2)$"
     ],
     1,
     "AIPMT 2012 Prelims · Torque",
-    "Let x be the distance of centre O of\nequilateral triangle from each side.\nTotal torque about O = 0\n\n$\\Rightarrow$ F[[SUB:1]]x + F[[SUB:2]]x – F[[SUB:3]]x = 0\n\nor F[[SUB:3]]\n= F[[SUB:1]]\n+ F[[SUB:2]]"
+    "All three sides are equidistant (r) from O. F₁ and F₂ produce torque in the same sense while F₃ opposes them, so (F₁ + F₂)r = F₃r ⇒ F₃ = F₁ + F₂."
   ],
   [
-    "A small mass attached to a string rotates on a frictionless table top as shown. If the tension in the string is increased by pulling the string causing the radius of the circular motion to decrease by a factor of 2, the kinetic energy of the mass will\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2011-mains_q085_1.webp]]",
+    "A small mass attached to a string rotates on a frictionless table top as shown. If the radius of the circular motion is halved by pulling the string down, the kinetic energy of the mass will:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2011-mains_q085_1.svg]]",
     [
-      "decrease by a factor of 2",
-      "remain constant",
-      "increase by a factor of 2",
-      "increase by a factor of 4"
+      "decrease by a factor of 2 $\\div 2$",
+      "remain constant $\\text{const}$",
+      "increase by a factor of 2 $\\times 2$",
+      "increase by a factor of 4 $\\times 4$"
     ],
     4,
     "AIPMT 2011 Mains · Combined Translational And Rotational Motion",
-    "According to law of conservation of\nangular momentum\n\nmvr = mv'r'\n\n$vr=v'(\\frac{r}{2})$\n\n$v'=2v$    ...(i)\n\n$\\therefore$ $\\frac{K}{K'}=\\frac{\\frac{1}{2}m{v}^2}{\\frac{1}{2}mv{}^{'2}}={(\\frac{v}{v'})}^2$\n\n$\\Rightarrow\\frac{K'}{K}={(\\frac{v'}{v})}^2={(2)}^2$    (Using (i))\n\n$\\Rightarrow K'=4K$"
+    "Angular momentum L is conserved. Since KE = L²/(2mr²), halving r increases KE by a factor of 4."
   ],
   [
     "The instantaneous angular position of a point on a rotating wheel is given by the equation $\\theta(t)=2{t}^3-6{t}^2$\n\nThe torque on the wheel becomes zero at",
@@ -891,16 +891,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$K.E.=\\frac{1}{2}I{\\omega}^2$\n\n$\\therefore\\frac{1}{2}{I}_1{\\omega}_1^2=\\frac{1}{2}.2{I}_1{\\omega}_2^2$\n\n$\\frac{{\\omega}_1^2}{{\\omega}_2^2}=\\frac{2}{1}\\Rightarrow\\frac{{\\omega}_1}{{\\omega}_2}=\\frac{\\sqrt{2}}{1}$"
   ],
   [
-    "Three particles, each of mass m gram, are situated at the vertices of an equilateral triangle ABC of side $l$ cm (as shown in the figure). The moment of inertia of the system about a line AX perpendicular to AB and in the plane of ABC, in gram-cm[[SUP:2]] units will be\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-2004_q138_1.webp]]",
+    "Three particles, each of mass m, are situated at the vertices of an equilateral triangle ABC of side l as shown. The moment of inertia of the system about a line AX perpendicular to AB and in the plane of ABC will be:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2004_q138_1.svg]]",
     [
-      "$\\frac{3}{4}$m$l$[[SUP:2]]",
-      "2m$l$[[SUP:2]]",
-      "$\\frac{5}{4}$m$l$[[SUP:2]]",
-      "$\\frac{3}{2}$m$l$[[SUP:2]]"
+      "(3/4) ml² $\\frac{3}{4}ml^2$",
+      "2 ml² $2ml^2$",
+      "(5/4) ml² $\\frac{5}{4}ml^2$",
+      "(3/2) ml² $\\frac{3}{2}ml^2$"
     ],
     3,
     "AIPMT 2004 · Moment of Inertia",
-    "[[IMG:/assets/pyq-diagrams/physics/diag_3858b811d93d.webp]]\n\nI[[SUB:AX]] = m(AB)[[SUP:2]] + m(OC)[[SUP:2]]\n\n= m$l$[[SUP:2]] + m ($l$ cos 60º)[[SUP:2]]\n\n= m$l$[[SUP:2]] + m$l$[[SUP:2]]/4 = 5/4 m$l$[[SUP:2]]"
+    "Distances from AX: r_A = 0, r_B = l, r_C = l/2. So I = m(0)² + ml² + m(l/2)² = (5/4) ml²."
   ],
   [
     "A wheel having moment of inertia 2 kg m[[SUP:2]] about its vertical axis, rotates at the rate of 60 rpm about this axis. The torque which can stop the wheel's rotation in one minute would be",
@@ -1071,16 +1071,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Moment of inertia of a disc about a diameter: ${I}_{d}=\\frac{1}{4}M{R}^2$.\n\nThe tangent in the plane is parallel to a diameter at distance $R$. By the parallel axis theorem:\n\n$I={I}_{d}+M{R}^2=\\frac{1}{4}M{R}^2+M{R}^2=\\frac{5}{4}M{R}^2$"
   ],
   [
-    "$O$ is the centre of an equilateral triangle $ABC$. ${F}_1$, ${F}_2$ and ${F}_3$ are three forces acting along the sides $AB$, $BC$ and $AC$ as shown in figure. What should be the magnitude of ${F}_3$ so that the total torque about $O$ is zero?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1998_q129_1.webp]]",
+    "O is the center of an equilateral triangle ABC. Forces F₁, F₂, and F₃ act along sides BC, CA, and AB respectively (with F₁, F₂ clockwise and F₃ anticlockwise). What should F₃ be for zero total torque about O?",
     [
-      "$({F}_1+{F}_2)/2$",
-      "$({F}_1-{F}_2)$",
-      "$({F}_1+{F}_2)$",
-      "$2({F}_1+{F}_2)$"
+      "(F₁ + F₂)/2 $\\frac{F_1+F_2}{2}$",
+      "(F₁ − F₂) $F_1-F_2$",
+      "(F₁ + F₂) $F_1+F_2$",
+      "2(F₁ + F₂) $2(F_1+F_2)$"
     ],
     3,
     "AIPMT 1998 · Torque",
-    "$O$ is equidistant from the three sides; let the perpendicular distance of each side from $O$ be $r$.\n\n${F}_1$ (along $A\\rightarrow B$) and ${F}_2$ (along $B\\rightarrow C$) both turn the same way about $O$ (anticlockwise in the figure), while ${F}_3$ (along $A\\rightarrow C$) turns the opposite way (clockwise).\n\nTotal torque zero: ${F}_1r+{F}_2r-{F}_3r=0$\n\n${F}_3={F}_1+{F}_2$"
+    "All three sides lie at the same perpendicular distance d from center O. For zero net torque: F₃d = (F₁ + F₂)d ⇒ F₃ = F₁ + F₂."
   ],
   [
     "A weightless ladder $20\\ \\mathrm{ft}$ long rests against a frictionless wall at an angle of ${60}^{\\circ}$ from the horizontal. A $150$ pound man is $4\\ \\mathrm{ft}$ from the top of the ladder. A horizontal force is needed to keep it from slipping. Choose the correct magnitude of force from the following:",
@@ -1131,16 +1131,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "A couple is a pair of equal and opposite forces with different lines of action.\n\nThe net force is zero, so the centre of mass gets no linear acceleration.\n\nThe net torque is not zero, so the body rotates: the motion is purely rotational."
   ],
   [
-    "The $ABC$ is a triangular plate of uniform thickness. The sides are in the ratio shown in the figure. ${I}_{AB}$, ${I}_{BC}$ and ${I}_{CA}$ are the moments of inertia of the plate about $AB$, $BC$ and $CA$ respectively. Which one of the following relations is correct?\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1995_q121_1.webp]]",
+    "ABC is a right-angled triangular plate of uniform thickness with sides in ratio 3:4:5 (BC = 3, AB = 4, AC = 5). I_AB, I_BC, and I_CA are moments of inertia about AB, BC, and CA. Which relation holds?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-1995_q121_1.svg]]",
     [
-      "${I}_{AB}+{I}_{BC}={I}_{CA}$",
-      "${I}_{CA}$ is maximum",
-      "${I}_{AB}>{I}_{BC}$",
-      "${I}_{BC}>{I}_{AB}$"
+      "I_AB + I_BC = I_CA",
+      "I_CA is maximum",
+      "I_AB > I_BC",
+      "I_BC > I_AB"
     ],
     4,
     "AIPMT 1995 · Moment of Inertia",
-    "For a triangular plate about one of its sides, $I=\\frac{1}{6}M{h}^2$, where $h$ is the distance of the opposite vertex from that side.\n\nSince ${3}^2+{4}^2={5}^2$, angle $B={90}^{\\circ}$. About $AB$: $h=BC=3$; about $BC$: $h=AB=4$; about $CA$: $h=\\frac{3\\times 4}{5}=2.4$.\n\n${I}_{BC}=\\frac{16M}{6}>{I}_{AB}=\\frac{9M}{6}>{I}_{CA}=\\frac{5.76M}{6}$ (lengths in units of the ratio).\n\nSo ${I}_{BC}>{I}_{AB}$; ${I}_{CA}$ is the least, and ${I}_{AB}+{I}_{BC}$ is the moment of inertia about the normal axis through $B$, not ${I}_{CA}$."
+    "Moment of inertia about a side of a uniform triangle is I = M h²/6. Since the altitude to BC (4) exceeds the altitude to AB (3), I_BC > I_AB."
   ],
   [
     "What is the torque of the force $\\vec{F}=2\\hat{i}-3\\hat{j}+4\\hat{k}\\ \\mathrm{N}$ acting at the point $\\vec{r}=3\\hat{i}+2\\hat{j}+3\\hat{k}\\ \\mathrm{m}$ about origin?",
@@ -1167,16 +1167,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For rolling, $v=\\omega R$ and for a solid sphere $I=\\frac{2}{5}M{R}^2$.\n\n${K}_{rot}=\\frac{1}{2}I{\\omega}^2=\\frac{1}{5}M{v}^2$; ${K}_{total}=\\frac{1}{2}M{v}^2+\\frac{1}{5}M{v}^2=\\frac{7}{10}M{v}^2$.\n\n$\\frac{{K}_{rot}}{{K}_{total}}=\\frac{1/5}{7/10}=\\frac{2}{7}$."
   ],
   [
-    "In a rectangle $ABCD$ ($BC=2AB$). The moment of inertia is minimum along axis through\n\n[[IMG:/assets/pyq-diagrams/neet-phy/aipmt-1993_q147_1.webp]]",
+    "In a rectangle ABCD (BC > AB), the moment of inertia is minimum along the axis through:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-1993_q147_1.svg]]",
     [
-      "$BC$",
-      "$BD$",
-      "$HF$",
-      "$EG$"
+      "BC",
+      "BD",
+      "HF",
+      "EG"
     ],
     4,
     "AIPMT 1993 · Moment of Inertia",
-    "Let $AB=a$, $BC=2a$ and mass $M$ (a uniform rectangular sheet).\n\n$EG$ (through the centre, parallel to $BC$): $I=\\frac{M{a}^2}{12}$; $HF$ (through the centre, parallel to $AB$): $I=\\frac{M(2a{)}^2}{12}=\\frac{M{a}^2}{3}$.\n\nSide $BC$: $I=\\frac{M{a}^2}{3}$; diagonal $BD$: $I=\\frac{M{a}^2(2a{)}^2}{6({a}^2+4{a}^2)}=\\frac{2M{a}^2}{15}$.\n\nThe least value is $\\frac{M{a}^2}{12}$, about $EG$, the central axis parallel to the longer side (the mass lies closest to it)."
+    "Axis EG passes through the center of mass and runs parallel to the longer side BC, placing mass as close to the axis as possible and minimizing moment of inertia. (Matches prototype phys-q11.)"
   ],
   [
     "A solid sphere, disc and solid cylinder all of the same mass and made of the same material are allowed to roll down (from rest) on the inclined plane, then",
