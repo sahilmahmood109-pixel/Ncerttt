@@ -1,3 +1,9 @@
+import {
+  getAllCircuitStatuses,
+  getLatencyStats,
+  startSpan,
+} from './_lib/resilience.ts';
+
 interface VercelLikeRequest {
   method?: string;
   headers?: Record<string, string | string[] | undefined>;
@@ -51,6 +57,7 @@ function isTrustedApiOrigin(
 }
 
 export default function handler(req: VercelLikeRequest, res: VercelLikeResponse): void {
+  const span = startSpan('/api/health', req.headers?.traceparent);
   const originHeader = Array.isArray(req.headers?.origin)
     ? req.headers?.origin[0]
     : req.headers?.origin;
@@ -61,12 +68,20 @@ export default function handler(req: VercelLikeRequest, res: VercelLikeResponse)
     res.setHeader('Access-Control-Allow-Origin', '*');
   }
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, traceparent, Idempotency-Key');
   res.setHeader('Vary', 'Origin');
+  res.setHeader('X-Trace-Id', span.traceId);
+  res.setHeader('traceparent', span.traceparent);
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
   if (req.method === 'OPTIONS') {
     res.status(204).end();
     return;
   }
-  res.status(200).json({ ok: true });
+  res.status(200).json({
+    ok: true,
+    traceId: span.traceId,
+    uptimeSec: Math.floor(process.uptime()),
+    latency: getLatencyStats(),
+    circuits: getAllCircuitStatuses(),
+  });
 }

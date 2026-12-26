@@ -811,6 +811,28 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
                 </p>
               </>
             )}
+            {(subjectFilter !== 'all' ||
+              classFilter !== 'all' ||
+              yearFilter !== 'all' ||
+              imageOnly ||
+              query.trim().length > 0) && (
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic(10);
+                    setSubjectFilter('all');
+                    setClassFilter('all');
+                    setYearFilter('all');
+                    setImageOnly(false);
+                    setQuery('');
+                  }}
+                  className="h-9 px-4 rounded-xl border-2 border-b-[3px] border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#191B24] text-xs font-extrabold text-zinc-700 dark:text-zinc-200 hover:border-indigo-400 cursor-pointer"
+                >
+                  Reset filters
+                </button>
+              </div>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">

@@ -932,16 +932,22 @@ async function startServer() {
   const app = express();
   app.disable('x-powered-by');
 
-  // Lightweight streaming gzip compression for JS/CSS/HTML/JSON/SVG/text assets
+  // Security headers + streaming Brotli / gzip compression for JS/CSS/HTML/JSON/SVG/text assets
   const COMPRESSIBLE_MIME_RE = /^(?:text\/|application\/(?:javascript|x-javascript|json|xml|wasm)|image\/svg\+xml)/i;
   const SKIP_COMPRESS_PATH_RE = /\.(?:mp3|wav|ogg|m4a|png|jpe?g|webp|gif|avif|ico|woff2?|ttf|pdf|bin|zip)$/i;
   app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+
     if (req.method !== 'GET' && req.method !== 'POST') {
       next();
       return;
     }
     const acceptEncoding = String(req.headers['accept-encoding'] || '');
-    if (!/\bgzip\b/i.test(acceptEncoding)) {
+    const supportsBrotli = /\bbr\b/i.test(acceptEncoding);
+    const supportsGzip = /\bgzip\b/i.test(acceptEncoding);
+    if (!supportsBrotli && !supportsGzip) {
       next();
       return;
     }
@@ -957,7 +963,7 @@ async function startServer() {
 
     const origWrite = res.write.bind(res);
     const origEnd = res.end.bind(res);
-    let gzipStream: zlib.Gzip | null = null;
+    let compStream: zlib.BrotliCompress | zlib.Gzip | null = null;
     let decided = false;
 
     const shouldCompress = () => {
@@ -972,20 +978,27 @@ async function startServer() {
     };
 
     const ensureStream = () => {
-      if (decided) return gzipStream;
+      if (decided) return compStream;
       decided = true;
       if (!shouldCompress()) return null;
-      res.setHeader('Content-Encoding', 'gzip');
+      if (supportsBrotli) {
+        res.setHeader('Content-Encoding', 'br');
+        compStream = zlib.createBrotliCompress({
+          params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 },
+        });
+      } else {
+        res.setHeader('Content-Encoding', 'gzip');
+        compStream = zlib.createGzip({ level: 6 });
+      }
       res.removeHeader('Content-Length');
       res.append('Vary', 'Accept-Encoding');
-      gzipStream = zlib.createGzip({ level: 6 });
-      gzipStream.on('data', (chunk: Buffer) => {
+      compStream.on('data', (chunk: Buffer) => {
         origWrite(chunk);
       });
-      gzipStream.on('end', () => {
+      compStream.on('end', () => {
         origEnd();
       });
-      gzipStream.on('error', () => {
+      compStream.on('error', () => {
         try {
           res.destroy();
         } catch {
@@ -993,11 +1006,11 @@ async function startServer() {
         }
       });
       res.on('close', () => {
-        if (gzipStream && !gzipStream.destroyed) {
-          gzipStream.destroy();
+        if (compStream && !compStream.destroyed) {
+          compStream.destroy();
         }
       });
-      return gzipStream;
+      return compStream;
     };
 
     // Intercept writes/ends cleanly for both buffered and streamed responses

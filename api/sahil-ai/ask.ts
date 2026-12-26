@@ -1,5 +1,16 @@
 import crypto from 'node:crypto';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
+import {
+  cacheGet,
+  cacheSet,
+  extractIdempotencyKey,
+  getCircuitBreaker,
+  getIdempotentResponse,
+  logStructured,
+  recordApiLatency,
+  saveIdempotentResponse,
+  startSpan,
+} from '../_lib/resilience.ts';
 
 const FIREBASE_PROJECT_ID = (process.env.FIREBASE_PROJECT_ID || 'know-your-ncert-prod').trim();
 const FIREBASE_CERTS_URL =
@@ -195,6 +206,7 @@ export default async function handler(
   req: VercelLikeRequest,
   res: VercelLikeResponse
 ): Promise<void> {
+  const span = startSpan('/api/sahil-ai/ask', req.headers?.traceparent);
   const originHeader = Array.isArray(req.headers?.origin)
     ? req.headers?.origin[0]
     : req.headers?.origin;
@@ -205,9 +217,11 @@ export default async function handler(
     res.setHeader('Access-Control-Allow-Origin', '*');
   }
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, Idempotency-Key, traceparent');
   res.setHeader('Access-Control-Max-Age', '86400');
   res.setHeader('Vary', 'Origin');
+  res.setHeader('X-Trace-Id', span.traceId);
+  res.setHeader('traceparent', span.traceparent);
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
 
   if (req.method === 'OPTIONS') {
@@ -230,6 +244,36 @@ export default async function handler(
     res.setHeader('Retry-After', String(rateCheck.retryAfterSec));
     res.status(429).json({
       error: `Too many AI requests. Please wait ${rateCheck.retryAfterSec}s before trying again.`,
+    });
+    return;
+  }
+
+  const idemKey = extractIdempotencyKey(req.headers);
+  if (idemKey) {
+    const cachedIdem = await getIdempotentResponse<Record<string, unknown>>(
+      `sahil-ai:${authCheck.uid}`,
+      idemKey
+    );
+    if (cachedIdem) {
+      recordApiLatency('/api/sahil-ai/ask', Date.now() - span.startedAtMs);
+      res.status(cachedIdem.status).json(cachedIdem.body);
+      return;
+    }
+  }
+
+  const geminiCircuit = getCircuitBreaker('gemini', {
+    failureThreshold: 5,
+    cooldownMs: 30_000,
+  });
+  if (!geminiCircuit.canExecute()) {
+    recordApiLatency('/api/sahil-ai/ask', Date.now() - span.startedAtMs);
+    logStructured('warn', 'circuit_open', {
+      traceId: span.traceId,
+      route: '/api/sahil-ai/ask',
+      service: 'gemini',
+    });
+    res.status(503).json({
+      error: 'Sahil AI is temporarily cooling down after upstream errors. Please retry in 30 seconds.',
     });
     return;
   }
@@ -431,9 +475,12 @@ export default async function handler(
       const promptTokens = Number(meta?.promptTokenCount ?? 0) || 0;
       const outputTokens = Number(meta?.candidatesTokenCount ?? 0) || 0;
       const totalTokens = Number(meta?.totalTokenCount ?? 0) || promptTokens + outputTokens;
-
-      res.status(200).json({
+      geminiCircuit.recordSuccess();
+      const latencyMs = Date.now() - startedMs;
+      recordApiLatency('/api/sahil-ai/ask', latencyMs);
+      const responsePayload = {
         answer,
+        traceId: span.traceId,
         usage: {
           requestId,
           model: c.model,
@@ -441,32 +488,63 @@ export default async function handler(
           promptTokens,
           outputTokens,
           totalTokens,
-          latencyMs: Date.now() - startedMs,
+          latencyMs,
           pacificDateKey: getPacificDateKey(),
           status: 'success',
           httpStatus: 200,
         },
+      };
+      if (sanitizedHistory.length === 0) {
+        const qHash = crypto
+          .createHash('sha256')
+          .update(`${subjectScope}:${qPrompt}:${studentMessage}`)
+          .digest('hex')
+          .slice(0, 24);
+        void cacheSet(`sahil-ai:v1:${qHash}`, { answer }, 1800);
+      }
+      if (idemKey) {
+        void saveIdempotentResponse(`sahil-ai:${authCheck.uid}`, idemKey, 200, responsePayload, 300);
+      }
+      logStructured('info', 'sahil_ai_success', {
+        traceId: span.traceId,
+        model: c.model,
+        latencyMs,
+        totalTokens,
       });
+      res.status(200).json(responsePayload);
       return;
     } catch (err) {
       lastErr = timedOut
         ? new Error(`Sahil AI (${c.model}) timed out after ${Math.round(c.timeoutMs / 1000)}s`)
         : err;
       if (i < candidates.length - 1) {
-        console.warn(
-          `Sahil AI candidate ${c.model} failed, falling back to ${candidates[i + 1].model}:`,
-          lastErr instanceof Error ? lastErr.message : lastErr
-        );
+        logStructured('warn', 'sahil_ai_fallback', {
+          traceId: span.traceId,
+          failedModel: c.model,
+          nextModel: candidates[i + 1].model,
+          error: lastErr instanceof Error ? lastErr.message : String(lastErr),
+        });
       }
     } finally {
       clearTimeout(timer);
     }
   }
 
+  geminiCircuit.recordFailure();
   const errMsg = lastErr instanceof Error ? lastErr.message : 'Sahil AI request failed.';
   const isRateLimit = /429|quota|rate.?limit|resource_exhausted/i.test(errMsg);
   const isTimeout = /timed out|timeout|deadline exceeded|etimedout/i.test(errMsg);
-  res.status(isRateLimit ? 429 : isTimeout ? 504 : 502).json({
+  const errStatus = isRateLimit ? 429 : isTimeout ? 504 : 502;
+  const totalLatencyMs = Date.now() - startedMs;
+  recordApiLatency('/api/sahil-ai/ask', totalLatencyMs);
+  logStructured('error', 'sahil_ai_failed', {
+    traceId: span.traceId,
+    status: errStatus,
+    latencyMs: totalLatencyMs,
+    error: errMsg,
+  });
+  res.status(errStatus).json({
+    traceId: span.traceId,
     error: isRateLimit
       ? 'Sahil AI is temporarily busy (rate limit reached). Please wait a few seconds and retry.'
       : isTimeout
