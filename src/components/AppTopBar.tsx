@@ -10,7 +10,7 @@ export const TOP_BAR_TITLES: Record<AppView, string> = {
   analysis: 'Performance Analysis',
   chapters: 'Chapters',
   'study-path': 'Study Path',
-  linewise: 'NCERT LineWise',
+  pagewise: 'NCERT PageWise',
   'organic-lab': 'Organic Lab',
   'bio-lab': 'Bio Lab',
   'bio-vault': 'Bio Master Vault',

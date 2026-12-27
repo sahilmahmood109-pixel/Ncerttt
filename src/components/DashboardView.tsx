@@ -77,7 +77,7 @@ interface DashboardViewProps {
     view:
       | 'chapters'
       | 'study-path'
-      | 'linewise'
+      | 'pagewise'
       | 'organic-lab'
       | 'bio-lab'
       | 'bio-vault'
@@ -946,7 +946,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
 
             <div className="flex flex-wrap items-center gap-2">
               {[
-                { label: 'NCERT LineWise', onClick: () => onOpenView('linewise') },
+                { label: 'NCERT PageWise', onClick: () => onOpenView('pagewise') },
                 { label: 'Animal Kingdom', onClick: () => onStartChapter('ch1', 'study', 'all') },
                 { label: '37-Year NEET PYQs', onClick: () => onOpenView('pyq') },
                 { label: 'Short Notes', onClick: () => onOpenView('notes') },

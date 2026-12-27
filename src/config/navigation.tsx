@@ -140,9 +140,10 @@ export function getNavGroups({
           count: CATALOG_COUNTS.inorganicVaultEntries,
         },
         {
-          id: 'linewise',
-          label: 'NCERT LineWise',
+          id: 'pagewise',
+          label: 'NCERT PageWise',
           icon: <BookOpenText className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
+          count: 32,
         },
         {
           id: 'revision',

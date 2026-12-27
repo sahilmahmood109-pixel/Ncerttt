@@ -3,7 +3,7 @@ export type AppView =
   | 'analysis'
   | 'chapters'
   | 'study-path'
-  | 'linewise'
+  | 'pagewise'
   | 'organic-lab'
   | 'bio-lab'
   | 'bio-vault'

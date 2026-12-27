@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import sahilAiHandler from '../api/sahil-ai/ask.ts';
 import mistakeNotesHandler from '../api/mistake-notes/generate.ts';
-import ttsHandler from '../api/linewise/tts.ts';
 
 function createMockRes() {
   const headers = new Map<string, string>();
@@ -30,8 +29,8 @@ function createMockRes() {
   };
 }
 
-test('AI and TTS Vercel handlers reject unauthenticated POST requests with 401', async () => {
-  for (const handler of [sahilAiHandler, mistakeNotesHandler, ttsHandler]) {
+test('AI Vercel handlers reject unauthenticated POST requests with 401', async () => {
+  for (const handler of [sahilAiHandler, mistakeNotesHandler]) {
     const res = createMockRes();
     await handler(
       { method: 'POST', headers: {}, body: {} },

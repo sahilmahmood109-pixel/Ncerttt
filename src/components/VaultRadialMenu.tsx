@@ -12,7 +12,7 @@ export const VAULT_MENU_VIEW_IDS: ReadonlySet<AppView> = new Set<AppView>([
   'bio-lab',
   'bio-vault',
   'inorganic-vault',
-  'linewise',
+  'pagewise',
 ]);
 
 /* ============================================================================
@@ -273,8 +273,8 @@ const ARC_ITEMS: ArcItem[] = [
     activeRingClass: 'border-sky-500 border-b-sky-700 ring-2 ring-sky-400/50',
   },
   {
-    id: 'linewise',
-    label: 'LineWise',
+    id: 'pagewise',
+    label: 'PageWise',
     icon: <VaultLineWiseIcon className="w-8 h-8" />,
     x: 134,
     y: -44,

@@ -147,8 +147,8 @@ const PyqView = lazy(() =>
 const ShortNotesView = lazy(() =>
   import('./components/ShortNotesView').then((m) => ({ default: m.ShortNotesView })),
 );
-const LineWiseView = lazy(() =>
-  import('./components/LineWiseView').then((m) => ({ default: m.LineWiseView })),
+const PageWiseView = lazy(() =>
+  import('./components/PageWiseView').then((m) => ({ default: m.PageWiseView })),
 );
 const OrganicLabView = lazy(() =>
   import('./components/OrganicLabView').then((m) => ({ default: m.OrganicLabView })),
@@ -241,7 +241,7 @@ const VIEW_PATHS: Record<AppView, string> = {
   pyq: '/pyq',
   builder: '/builder',
   'my-tests': '/my-tests',
-  linewise: '/linewise',
+  pagewise: '/pagewise',
   'organic-lab': '/organic-lab',
   'bio-lab': '/bio-lab',
   'bio-vault': '/bio-vault',
@@ -2125,32 +2125,17 @@ export default function App() {
                     }
                   />
                   <Route
-                    path="/linewise"
+                    path="/pagewise"
                     element={
-                      <ViewErrorBoundary viewName="LineWise" resetKey={location.pathname}>
-                        <LineWiseView
-                          authUser={authUser}
-                          isAdmin={isAdmin}
+                      <ViewErrorBoundary viewName="PageWise" resetKey={location.pathname}>
+                        <PageWiseView
+                          userUid={authUser?.uid ?? null}
                           onNotify={(msg) => setToastMessage(msg)}
-                          onRecordApiUsage={(u) =>
-                            handleRecordAiApiUsage({
-                              id: u.requestId,
-                              model: u.model,
-                              subjectScope: 'all',
-                              mistakesCount: 0,
-                              promptTokens: u.promptTokens,
-                              outputTokens: u.outputTokens,
-                              totalTokens: u.totalTokens,
-                              latencyMs: u.latencyMs,
-                              status: u.status,
-                              httpStatus: u.httpStatus,
-                              pacificDateKey: u.pacificDateKey,
-                            })
-                          }
                         />
                       </ViewErrorBoundary>
                     }
                   />
+                  <Route path="/linewise" element={<Navigate to="/pagewise" replace />} />
                   <Route
                     path="/organic-lab"
                     element={
