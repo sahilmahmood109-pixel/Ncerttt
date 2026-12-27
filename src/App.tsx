@@ -150,6 +150,9 @@ const ShortNotesView = lazy(() =>
 const PageWiseView = lazy(() =>
   import('./components/PageWiseView').then((m) => ({ default: m.PageWiseView })),
 );
+const CruxView = lazy(() =>
+  import('./components/CruxView').then((m) => ({ default: m.CruxView })),
+);
 const OrganicLabView = lazy(() =>
   import('./components/OrganicLabView').then((m) => ({ default: m.OrganicLabView })),
 );
@@ -242,6 +245,7 @@ const VIEW_PATHS: Record<AppView, string> = {
   builder: '/builder',
   'my-tests': '/my-tests',
   pagewise: '/pagewise',
+  crux: '/crux',
   'organic-lab': '/organic-lab',
   'bio-lab': '/bio-lab',
   'bio-vault': '/bio-vault',
@@ -2136,6 +2140,17 @@ export default function App() {
                     }
                   />
                   <Route path="/linewise" element={<Navigate to="/pagewise" replace />} />
+                  <Route
+                    path="/crux"
+                    element={
+                      <ViewErrorBoundary viewName="NCERT Crux" resetKey={location.pathname}>
+                        <CruxView
+                          userUid={authUser?.uid ?? null}
+                          onNotify={(msg) => setToastMessage(msg)}
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
                   <Route
                     path="/organic-lab"
                     element={

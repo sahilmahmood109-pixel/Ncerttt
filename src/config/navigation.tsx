@@ -146,6 +146,12 @@ export function getNavGroups({
           count: 32,
         },
         {
+          id: 'crux',
+          label: 'NCERT Crux',
+          icon: <Sparkles className="w-4 h-4 text-violet-600 dark:text-violet-400" />,
+          count: 7,
+        },
+        {
           id: 'revision',
           label: 'Flashcards',
           icon: <Layers className="w-4 h-4" />,

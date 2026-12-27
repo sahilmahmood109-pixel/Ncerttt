@@ -4,6 +4,7 @@ export type AppView =
   | 'chapters'
   | 'study-path'
   | 'pagewise'
+  | 'crux'
   | 'organic-lab'
   | 'bio-lab'
   | 'bio-vault'
