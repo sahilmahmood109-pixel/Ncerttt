@@ -20,6 +20,7 @@ import { PAGEWISE_CHAPTERS_META } from '../data/pagewiseChaptersMeta';
 import type {
   PageWiseChapter,
   PageWiseChapterMeta,
+  PageWiseHighlightSpan,
   PageWiseProgress,
 } from '../types/pagewise';
 
@@ -650,6 +651,18 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
           </div>
 
           <div className="space-y-2">
+            {showHighlights && (
+              <div className="flex flex-wrap items-center gap-3 pb-2 text-[11px] font-extrabold text-zinc-600 dark:text-zinc-300">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-3 h-3 rounded bg-emerald-300 dark:bg-emerald-700 inline-block" />
+                  <span>PYQ Line</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-3 h-3 rounded bg-yellow-300 dark:bg-yellow-600 inline-block" />
+                  <span>Important Line</span>
+                </span>
+              </div>
+            )}
             {activePage.blocks.map((block, bIdx) => {
               if (block.type === 'chapter-heading') {
                 return (
@@ -681,9 +694,52 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                   </div>
                 );
               }
-              const isAutoHighlighted = showHighlights && Boolean(block.highlight);
+
+              const spans: PageWiseHighlightSpan[] =
+                showHighlights && block.highlights ? block.highlights : [];
+              let renderedContent: React.ReactNode = block.text;
+              if (spans.length > 0) {
+                const segments: { text: string; kind?: 'pyq' | 'imp' }[] = [];
+                let cursor = 0;
+                const matched = spans
+                  .map((sp) => ({
+                    ...sp,
+                    idx: block.text.indexOf(sp.text),
+                  }))
+                  .filter((sp) => sp.idx >= 0)
+                  .sort((a, b) => a.idx - b.idx);
+
+                for (const m of matched) {
+                  if (m.idx < cursor) continue;
+                  if (m.idx > cursor) {
+                    segments.push({ text: block.text.slice(cursor, m.idx) });
+                  }
+                  segments.push({ text: m.text, kind: m.kind });
+                  cursor = m.idx + m.text.length;
+                }
+                if (cursor < block.text.length) {
+                  segments.push({ text: block.text.slice(cursor) });
+                }
+                if (segments.length > 0) {
+                  renderedContent = segments.map((seg, sIdx) => {
+                    if (!seg.kind) return <React.Fragment key={sIdx}>{seg.text}</React.Fragment>;
+                    return (
+                      <mark
+                        key={sIdx}
+                        className={
+                          seg.kind === 'pyq'
+                            ? 'bg-emerald-200/90 dark:bg-emerald-800/60 text-emerald-950 dark:text-emerald-50 rounded px-1 py-0.5 font-medium'
+                            : 'bg-yellow-200/90 dark:bg-yellow-600/45 text-zinc-950 dark:text-yellow-50 rounded px-1 py-0.5 font-medium'
+                        }
+                      >
+                        {seg.text}
+                      </mark>
+                    );
+                  });
+                }
+              }
+
               const isUserHighlighted = Boolean(highlightedBlocks[bIdx]);
-              const isHighlighted = isAutoHighlighted || isUserHighlighted;
               return (
                 <p
                   key={bIdx}
@@ -695,18 +751,12 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                   }
                   style={{ fontSize: `${fontSizePx}px` }}
                   className={`leading-snug sm:leading-relaxed rounded-xl px-2.5 py-1 -mx-2.5 transition-colors cursor-pointer ${
-                    isHighlighted
-                      ? 'bg-amber-100/90 dark:bg-amber-900/40 text-zinc-950 dark:text-zinc-50 font-medium border-l-4 border-amber-400'
+                    isUserHighlighted
+                      ? 'bg-sky-50 dark:bg-sky-950/30 text-zinc-950 dark:text-zinc-50'
                       : 'text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-900/60'
                   }`}
-                  title="Tap to highlight NCERT line"
                 >
-                  {isAutoHighlighted && (
-                    <span className="inline-block mr-1.5 px-1.5 py-0.5 rounded bg-amber-400/90 text-amber-950 text-[10px] font-black uppercase tracking-wider align-middle">
-                      {block.highlight === 'pyq' ? 'PYQ' : 'IMP'}
-                    </span>
-                  )}
-                  {block.text}
+                  {renderedContent}
                 </p>
               );
             })}

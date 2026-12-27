@@ -283,7 +283,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Human Health and Disease",
     "unit": "Biology and Human Welfare",
     "pageCount": 22,
-    "totalMcqs": 124,
+    "totalMcqs": 125,
     "startPage": 127,
     "endPage": 148
   },

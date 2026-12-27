@@ -7,10 +7,15 @@ export type PageWiseBlockType =
   | 'summary'
   | 'note';
 
+export interface PageWiseHighlightSpan {
+  text: string;
+  kind: 'pyq' | 'imp';
+}
+
 export interface PageWiseBlock {
   type: PageWiseBlockType;
   text: string;
-  highlight?: 'pyq' | 'imp';
+  highlights?: PageWiseHighlightSpan[];
 }
 
 export interface PageWiseMcq {

@@ -576,32 +576,52 @@ def match_curated_to_pages(
 
         p["mcqs"] = chosen
 
-        # Selectively highlight at most 2 key PYQ / high-yield paragraphs on this page
+        # Selectively highlight only specific PYQ (green) & important (yellow) sentences, never whole paragraphs
         pyq_sets = page_pyq_tokens[idx]
         para_indices = [
             bi for bi, b in enumerate(p["blocks"])
-            if b["type"] == "paragraph" and len(b["text"]) >= 70
+            if b["type"] == "paragraph" and len(b["text"]) >= 50
         ]
-        highlighted_count = 0
-        if pyq_sets and para_indices:
-            scored_paras: list[tuple[int, int]] = []
-            for bi in para_indices:
-                b_toks = set(tokenize(p["blocks"][bi]["text"]))
-                best_overlap = max((len(b_toks & ps) for ps in pyq_sets), default=0)
-                if best_overlap >= 3:
-                    scored_paras.append((best_overlap, bi))
-            scored_paras.sort(key=lambda x: -x[0])
-            for _, bi in scored_paras[:2]:
-                p["blocks"][bi]["highlight"] = "pyq"
-                highlighted_count += 1
+        pyq_candidates: list[tuple[int, int, str]] = []
+        imp_candidates: list[tuple[int, str]] = []
 
-        if highlighted_count == 0 and para_indices:
-            # Pick at most 1 key factual paragraph (definition/scientist/numerical/exception)
-            for bi in para_indices:
-                txt = p["blocks"][bi]["text"]
-                if re.search(r"\b(called|known as|discovered|proposed|exception|only|million|billion|\d+\s*(?:nm|%|bp|years))\b", txt, re.IGNORECASE):
-                    p["blocks"][bi]["highlight"] = "imp"
-                    break
+        for bi in para_indices:
+            b_text = p["blocks"][bi]["text"]
+            safe = re.sub(r"\b(e\.g|i\.e|etc|Fig|Dr|Prof|Sp|spp|approx)\.", r"\1<DOT>", b_text)
+            sents = [s.replace("<DOT>", ".").strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", safe)]
+            for s in sents:
+                if len(s) < 28 or len(s) > 210:
+                    continue
+                if pyq_sets:
+                    s_toks = set(tokenize(s))
+                    best_ov = max((len(s_toks & ps) for ps in pyq_sets), default=0)
+                    if best_ov >= 3:
+                        pyq_candidates.append((best_ov, bi, s))
+                        continue
+                if re.search(r"\b(called|known as|discovered|proposed|coined|exception|only|million|billion|\d+\s*(?:nm|%|bp|years|mm|cm))\b", s, re.IGNORECASE):
+                    imp_candidates.append((bi, s))
+
+        pyq_candidates.sort(key=lambda x: -x[0])
+        chosen_by_block: dict[int, list[dict[str, str]]] = {}
+        pyq_picked = 0
+        for _, bi, s in pyq_candidates[:2]:
+            chosen_by_block.setdefault(bi, []).append({"text": s, "kind": "pyq"})
+            pyq_picked += 1
+
+        # Pick up to 2 important yellow lines (max 3 total highlighted lines per page)
+        max_imp = 2 if pyq_picked <= 1 else 1
+        imp_picked = 0
+        for bi, s in imp_candidates:
+            if imp_picked >= max_imp:
+                break
+            existing_texts = {x["text"] for x in chosen_by_block.get(bi, [])}
+            if s in existing_texts:
+                continue
+            chosen_by_block.setdefault(bi, []).append({"text": s, "kind": "imp"})
+            imp_picked += 1
+
+        for bi, spans in chosen_by_block.items():
+            p["blocks"][bi]["highlights"] = spans
 
 
 def process_chapter(
