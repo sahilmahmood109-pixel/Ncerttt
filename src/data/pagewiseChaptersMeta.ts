@@ -8,7 +8,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "The Living World",
     "unit": "Diversity in the Living World",
     "pageCount": 9,
-    "totalMcqs": 50,
+    "totalMcqs": 59,
     "startPage": 1,
     "endPage": 9
   },
@@ -19,7 +19,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Biological Classification",
     "unit": "Diversity in the Living World",
     "pageCount": 13,
-    "totalMcqs": 76,
+    "totalMcqs": 81,
     "startPage": 10,
     "endPage": 22
   },
@@ -30,7 +30,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Plant Kingdom",
     "unit": "Diversity in the Living World",
     "pageCount": 14,
-    "totalMcqs": 66,
+    "totalMcqs": 71,
     "startPage": 23,
     "endPage": 36
   },
@@ -41,7 +41,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Animal Kingdom",
     "unit": "Diversity in the Living World",
     "pageCount": 18,
-    "totalMcqs": 91,
+    "totalMcqs": 121,
     "startPage": 73,
     "endPage": 90
   },
@@ -52,7 +52,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Morphology of Flowering Plants",
     "unit": "Structural Organisation in Plants and Animals",
     "pageCount": 16,
-    "totalMcqs": 81,
+    "totalMcqs": 93,
     "startPage": 55,
     "endPage": 70
   },
@@ -63,7 +63,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Anatomy of Flowering Plants",
     "unit": "Structural Organisation in Plants and Animals",
     "pageCount": 8,
-    "totalMcqs": 41,
+    "totalMcqs": 46,
     "startPage": 71,
     "endPage": 78
   },
@@ -74,7 +74,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Structural Organisation in Animals",
     "unit": "Structural Organisation in Plants and Animals",
     "pageCount": 6,
-    "totalMcqs": 37,
+    "totalMcqs": 18,
     "startPage": 79,
     "endPage": 84
   },
@@ -85,7 +85,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Cell: The Unit of Life",
     "unit": "Cell: Structure and Functions",
     "pageCount": 19,
-    "totalMcqs": 102,
+    "totalMcqs": 108,
     "startPage": 85,
     "endPage": 103
   },
@@ -96,7 +96,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Biomolecules",
     "unit": "Cell: Structure and Functions",
     "pageCount": 16,
-    "totalMcqs": 88,
+    "totalMcqs": 104,
     "startPage": 104,
     "endPage": 119
   },
@@ -107,7 +107,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Cell Cycle and Cell Division",
     "unit": "Cell: Structure and Functions",
     "pageCount": 11,
-    "totalMcqs": 56,
+    "totalMcqs": 61,
     "startPage": 120,
     "endPage": 130
   },
@@ -118,7 +118,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Photosynthesis in Higher Plants",
     "unit": "Plant Physiology",
     "pageCount": 22,
-    "totalMcqs": 108,
+    "totalMcqs": 124,
     "startPage": 131,
     "endPage": 152
   },
@@ -129,7 +129,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Respiration in Plants",
     "unit": "Plant Physiology",
     "pageCount": 13,
-    "totalMcqs": 69,
+    "totalMcqs": 77,
     "startPage": 153,
     "endPage": 165
   },
@@ -140,7 +140,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Plant Growth and Development",
     "unit": "Plant Physiology",
     "pageCount": 15,
-    "totalMcqs": 73,
+    "totalMcqs": 77,
     "startPage": 166,
     "endPage": 180
   },
@@ -151,7 +151,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Breathing and Exchange of Gases",
     "unit": "Human Physiology",
     "pageCount": 12,
-    "totalMcqs": 57,
+    "totalMcqs": 65,
     "startPage": 181,
     "endPage": 192
   },
@@ -162,7 +162,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Body Fluids and Circulation",
     "unit": "Human Physiology",
     "pageCount": 12,
-    "totalMcqs": 66,
+    "totalMcqs": 75,
     "startPage": 193,
     "endPage": 204
   },
@@ -173,7 +173,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Excretory Products and their Elimination",
     "unit": "Human Physiology",
     "pageCount": 12,
-    "totalMcqs": 61,
+    "totalMcqs": 66,
     "startPage": 205,
     "endPage": 216
   },
@@ -184,7 +184,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Locomotion and Movement",
     "unit": "Human Physiology",
     "pageCount": 13,
-    "totalMcqs": 68,
+    "totalMcqs": 70,
     "startPage": 217,
     "endPage": 229
   },
@@ -195,7 +195,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Neural Control and Coordination",
     "unit": "Human Physiology",
     "pageCount": 9,
-    "totalMcqs": 44,
+    "totalMcqs": 58,
     "startPage": 230,
     "endPage": 238
   },
@@ -206,7 +206,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Chemical Coordination and Integration",
     "unit": "Human Physiology",
     "pageCount": 14,
-    "totalMcqs": 68,
+    "totalMcqs": 85,
     "startPage": 239,
     "endPage": 252
   },
@@ -217,7 +217,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Sexual Reproduction in Flowering Plants",
     "unit": "Reproduction",
     "pageCount": 25,
-    "totalMcqs": 125,
+    "totalMcqs": 147,
     "startPage": 1,
     "endPage": 25
   },
@@ -228,7 +228,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Human Reproduction",
     "unit": "Reproduction",
     "pageCount": 15,
-    "totalMcqs": 79,
+    "totalMcqs": 86,
     "startPage": 26,
     "endPage": 40
   },
@@ -239,7 +239,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Reproductive Health",
     "unit": "Reproduction",
     "pageCount": 10,
-    "totalMcqs": 53,
+    "totalMcqs": 61,
     "startPage": 41,
     "endPage": 50
   },
@@ -250,7 +250,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Principles of Inheritance and Variation",
     "unit": "Genetics and Evolution",
     "pageCount": 28,
-    "totalMcqs": 133,
+    "totalMcqs": 149,
     "startPage": 51,
     "endPage": 78
   },
@@ -261,7 +261,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Molecular Basis of Inheritance",
     "unit": "Genetics and Evolution",
     "pageCount": 31,
-    "totalMcqs": 146,
+    "totalMcqs": 186,
     "startPage": 79,
     "endPage": 109
   },
@@ -272,7 +272,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Evolution",
     "unit": "Genetics and Evolution",
     "pageCount": 17,
-    "totalMcqs": 82,
+    "totalMcqs": 98,
     "startPage": 110,
     "endPage": 126
   },
@@ -283,7 +283,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Human Health and Disease",
     "unit": "Biology and Human Welfare",
     "pageCount": 22,
-    "totalMcqs": 112,
+    "totalMcqs": 125,
     "startPage": 127,
     "endPage": 148
   },
@@ -294,7 +294,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Microbes in Human Welfare",
     "unit": "Biology and Human Welfare",
     "pageCount": 12,
-    "totalMcqs": 60,
+    "totalMcqs": 63,
     "startPage": 149,
     "endPage": 160
   },
@@ -305,7 +305,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Biotechnology: Principles and Processes",
     "unit": "Biotechnology and Its Applications",
     "pageCount": 16,
-    "totalMcqs": 71,
+    "totalMcqs": 108,
     "startPage": 161,
     "endPage": 176
   },
@@ -316,7 +316,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Biotechnology and Its Applications",
     "unit": "Biotechnology and Its Applications",
     "pageCount": 11,
-    "totalMcqs": 51,
+    "totalMcqs": 61,
     "startPage": 177,
     "endPage": 187
   },
@@ -327,7 +327,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Organisms and Populations",
     "unit": "Ecology and Environment",
     "pageCount": 17,
-    "totalMcqs": 74,
+    "totalMcqs": 96,
     "startPage": 188,
     "endPage": 204
   },
@@ -338,7 +338,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Ecosystem",
     "unit": "Ecology and Environment",
     "pageCount": 11,
-    "totalMcqs": 50,
+    "totalMcqs": 71,
     "startPage": 205,
     "endPage": 215
   },
@@ -349,7 +349,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Biodiversity and Conservation",
     "unit": "Ecology and Environment",
     "pageCount": 13,
-    "totalMcqs": 56,
+    "totalMcqs": 64,
     "startPage": 216,
     "endPage": 228
   }

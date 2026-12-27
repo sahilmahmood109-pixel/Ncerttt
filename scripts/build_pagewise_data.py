@@ -1,20 +1,28 @@
 #!/usr/bin/env python3
 """
-Extract page-by-page digital text and generate page-specific NEET MCQs
+Extract page-by-page digital text and attach high-quality, NEET-relevant MCQs
 for all 32 rationalized NCERT Biology chapters (Class 11 & Class 12).
+
+Primary MCQ source: 5,584 curated NEET Biology MCQs, Assertion-Reasons, and PYQs
+from the app's Biology bank, matched to the exact NCERT page by page reference
+and biological keyword overlap.
+Secondary fallback (only for pages with < 3 matched curated MCQs): clean,
+zero-boilerplate NEET Statement I/II and factual MCQs from the page's lines.
 """
 
 import hashlib
 import json
-import os
+import math
 import re
 import subprocess
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 CLASS11_DIR = ROOT / "public" / "assets" / "biology-pdfs"
 CLASS12_DIR = Path("/tmp/ncert-class12-pdfs")
+CURATED_BIO_JSON = Path("/tmp/curated_bio_qs.json")
 OUT_JSON = ROOT / "public" / "data" / "pagewise-bio.json"
 OUT_META_TS = ROOT / "src" / "data" / "pagewiseChaptersMeta.ts"
 
@@ -63,9 +71,32 @@ NOISE_LINE_RE = re.compile(
 SECTION_HEADING_RE = re.compile(r"^\d+\.\d+(?:\.\d+)?\s+[A-Z].{2,85}$")
 CHAPTER_HEADING_RE = re.compile(r"^(?:CHAPTER\s+\d+|UNIT\s+[IVX0-9]+|[A-Z][A-Z\s:,&-]{6,70})$")
 
+STOPWORDS = {
+    "the", "and", "that", "this", "with", "from", "which", "these", "those",
+    "have", "has", "had", "are", "was", "were", "been", "being", "their",
+    "there", "they", "them", "about", "into", "through", "during", "between",
+    "following", "statement", "statements", "correct", "incorrect", "true",
+    "false", "not", "both", "only", "all", "one", "two", "three", "four",
+    "found", "called", "known", "such", "more", "most", "some", "many",
+    "other", "also", "each", "very", "when", "where", "while", "because",
+    "process", "system", "living", "organisms", "organism", "cells", "cell",
+    "biology", "ncert", "page", "chapter", "select", "choose", "option",
+}
+
 
 def stable_seed(text: str) -> int:
     return int(hashlib.md5(text.encode("utf-8")).hexdigest()[:8], 16)
+
+
+def normalize_title(t: str) -> str:
+    t = t.lower().replace("&", "and")
+    t = re.sub(r"[^a-z0-9\s]", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def tokenize(text: str) -> list[str]:
+    words = re.findall(r"[a-z]{3,}", text.lower())
+    return [w for w in words if w not in STOPWORDS]
 
 
 def extract_pdf_pages(pdf_path: Path) -> list[str]:
@@ -95,7 +126,6 @@ def detect_printed_page_num(raw_page: str) -> int | None:
 
 def infer_page_numbers(raw_pages: list[str]) -> list[int]:
     detected = [detect_printed_page_num(p) for p in raw_pages]
-    # Find first reliable anchor
     anchor_idx = None
     anchor_val = None
     for i, val in enumerate(detected):
@@ -125,10 +155,6 @@ def clean_page_to_blocks(raw_page: str, chapter_num: int, chapter_title: str) ->
             continue
         if NOISE_LINE_RE.match(s):
             continue
-        if s.upper() == chapter_title.upper() and len(cleaned_lines) < 3:
-            cleaned_lines.append(s)
-            continue
-        # Remove isolated chapter title running header on later pages
         if re.sub(r"[^A-Z]", "", s) == re.sub(r"[^A-Z]", "", chapter_title.upper()) and len(s) > 8:
             if any(x.isdigit() for x in raw_lines[:3]):
                 continue
@@ -142,7 +168,6 @@ def clean_page_to_blocks(raw_page: str, chapter_num: int, chapter_title: str) ->
         nonlocal buf
         if not buf:
             return
-        # Join wrapped PDF lines cleanly, fixing hyphenation
         joined = ""
         for part in buf:
             if not joined:
@@ -182,7 +207,6 @@ def clean_page_to_blocks(raw_page: str, chapter_num: int, chapter_title: str) ->
             flush_buf()
             blocks.append({"type": "chapter-heading", "text": s})
             continue
-        # Otherwise accumulate paragraph line
         buf.append(s)
     flush_buf()
 
@@ -200,52 +224,62 @@ def clean_page_to_blocks(raw_page: str, chapter_num: int, chapter_title: str) ->
     return topic_title, blocks
 
 
-def split_sentences(blocks: list[dict[str, str]]) -> list[str]:
+def format_curated_question(q: dict[str, Any], page_num: int) -> dict[str, Any] | None:
+    prompt = (q.get("prompt") or "").strip()
+    assertion = (q.get("assertion") or "").strip()
+    reason = (q.get("reason") or "").strip()
+    options = q.get("options") or []
+    if len(options) != 4 or any(not isinstance(o, str) or not o.strip() for o in options):
+        return None
+    # Skip diagram/image-only questions without diagrams in PageWise
+    combined = f"{prompt} {assertion} {reason}".lower()
+    if "[[img:" in combined or any(bad in combined for bad in ("given diagram", "given figure", "above figure", "below figure", "identify a, b, c", "labelled a, b")):
+        return None
+
+    if q.get("section") == "ar" and assertion and reason:
+        q_text = f"Assertion (A): {assertion}\nReason (R): {reason}"
+    else:
+        if not prompt:
+            return None
+        q_text = prompt
+
+    expl = (q.get("explanation") or "").strip()
+    if not expl:
+        expl = f"Correct answer: ({'abcd'[int(q['correctIndex'])]}) {options[int(q['correctIndex'])]}."
+
+    return {
+        "id": str(q["id"]),
+        "question": q_text,
+        "options": [o.strip() for o in options],
+        "correctIndex": int(q["correctIndex"]),
+        "explanation": expl,
+        "ncertLineRef": q.get("ncertRef") or f"Page {page_num}",
+    }
+
+
+def split_clean_sentences(blocks: list[dict[str, str]]) -> list[str]:
     sentences: list[str] = []
     for b in blocks:
         if b["type"] not in ("paragraph", "summary"):
             continue
         text = b["text"]
-        # Avoid splitting on common abbreviations
         safe = re.sub(r"\b(e\.g|i\.e|etc|Fig|Dr|Prof|Sp|spp|approx)\.", r"\1<DOT>", text)
-        parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", safe)
+        parts = re.split(r"(?<=[.!?])\s+(?=[A-Z])", safe)
         for p in parts:
             s = p.replace("<DOT>", ".").strip()
-            if 35 <= len(s) <= 240 and not s.endswith("?"):
-                # Skip exercise questions or figure captions
-                if re.match(r"^(?:Figure|Fig\.|Table|\d+\.\s)", s):
+            # Only keep complete, clean declarative sentences without PDF spacing glitches
+            if 40 <= len(s) <= 200 and not s.endswith("?") and s[0].isupper():
+                if re.search(r"(?:\b[a-zA-Z]\s+){3,}[a-zA-Z]\b", s):
+                    continue
+                if re.match(r"^(?:Figure|Fig\.|Table|\d+\.\s|In the previous|In previous|In class|In the next|Let us|You have|We shall|As scientists|In this chapter)", s, re.IGNORECASE):
                     continue
                 sentences.append(s)
     return sentences
 
 
-def extract_chapter_terms(all_blocks: list[dict[str, str]]) -> list[str]:
-    terms: list[str] = []
-    seen = set()
-    for b in all_blocks:
-        for m in re.finditer(r"\b([A-Za-z][a-z]{4,}(?:\s+[a-z]{4,}){0,1})\b", b["text"]):
-            t = m.group(1)
-            tl = t.lower()
-            if tl in {
-                "which", "these", "those", "there", "their", "about", "between",
-                "through", "because", "during", "however", "another", "other",
-                "following", "organisms", "living", "process", "system", "present",
-                "called", "known", "found", "different", "several", "various",
-                "chapter", "figure", "table", "biology", "ncert", "class",
-            }:
-                continue
-            if tl not in seen:
-                seen.add(tl)
-                terms.append(t)
-    return terms
-
-
-def mutate_statement_false(sentence: str) -> str | None:
+def flip_biological_fact(sentence: str) -> str | None:
+    # Only clean, unambiguous biological antonyms (never mechanical "is not")
     swaps = [
-        (r"\bis\b", "is not"),
-        (r"\bare\b", "are not"),
-        (r"\bcan\b", "cannot"),
-        (r"\balways\b", "never"),
         (r"\bincreases\b", "decreases"),
         (r"\bdecreases\b", "increases"),
         (r"\bhigher\b", "lower"),
@@ -258,213 +292,176 @@ def mutate_statement_false(sentence: str) -> str | None:
         (r"\bdiploid\b", "haploid"),
         (r"\bdominant\b", "recessive"),
         (r"\brecessive\b", "dominant"),
-        (r"\bDNA\b", "RNA"),
-        (r"\bRNA\b", "DNA"),
         (r"\bmitosis\b", "meiosis"),
         (r"\bmeiosis\b", "mitosis"),
         (r"\bxylem\b", "phloem"),
         (r"\bphloem\b", "xylem"),
+        (r"\bautotrophic\b", "heterotrophic"),
+        (r"\bheterotrophic\b", "autotrophic"),
+        (r"\bunicellular\b", "multicellular"),
+        (r"\bmulticellular\b", "unicellular"),
+        (r"\bmost\b", "least"),
+        (r"\babsent\b", "present"),
+        (r"\bpresent\b", "absent"),
+        (r"\binternal\b", "external"),
+        (r"\bexternal\b", "internal"),
     ]
     for pat, repl in swaps:
         if re.search(pat, sentence):
-            mutated = re.sub(pat, repl, sentence, count=1)
-            if mutated != sentence:
-                return mutated
+            mut = re.sub(pat, repl, sentence, count=1)
+            if mut != sentence:
+                return mut
     return None
 
 
-def make_numeric_distractors(num_str: str, seed: int) -> list[str] | None:
-    m = re.match(r"^(\d+(?:\.\d+)?)(.*)$", num_str.strip())
-    if not m:
-        return None
-    val = float(m.group(1))
-    suffix = m.group(2)
-    is_int = "." not in m.group(1) and val >= 2
-    if val <= 0:
-        return None
-    candidates = []
-    factors = [0.5, 1.5, 2.0, 0.25, 3.0] if val < 20 else [0.5, 0.8, 1.25, 1.5, 2.0]
-    for idx, f in enumerate(factors):
-        nv = val * f
-        if is_int:
-            iv = max(1, int(round(nv)))
-            if iv == int(val):
-                iv += idx + 1
-            s = f"{iv}{suffix}"
-        else:
-            s = f"{nv:.1f}{suffix}"
-        if s != num_str.strip() and s not in candidates:
-            candidates.append(s)
-    return candidates[:3] if len(candidates) >= 3 else None
-
-
-def generate_mcqs_for_page(
+def generate_clean_fallback_mcqs(
     chapter_id: str,
-    chapter_title: str,
     page_num: int,
     blocks: list[dict[str, str]],
-    chapter_terms: list[str],
+    needed: int,
 ) -> list[dict[str, Any]]:
-    sentences = split_sentences(blocks)
-    if not sentences:
+    if needed <= 0:
+        return []
+    sentences = split_clean_sentences(blocks)
+    if len(sentences) < 2:
         return []
 
     mcqs: list[dict[str, Any]] = []
-    used_sentences: set[str] = set()
-    seed_base = stable_seed(f"{chapter_id}:{page_num}")
+    seed = stable_seed(f"{chapter_id}:{page_num}")
+    used: set[int] = set()
 
-    # 1. Definition / "is called" / "refers to" / "discovered by" / "composed of" MCQs
-    def_patterns = [
-        (r"^(.{8,65}?)\s+(?:is|are)\s+(?:defined as|called|known as|termed as)\s+(.{8,95}?)\.?$", "term_right"),
-        (r"^(.{8,65}?)\s+refers to\s+(.{8,95}?)\.?$", "def_right"),
-        (r"^(.{8,65}?)\s+(?:was|were)\s+(?:discovered|proposed|coined|described|introduced)\s+by\s+([A-Z][A-Za-z.\s]{3,40}?)(?:\s+in\s+\d{4})?\.?$", "scientist"),
-        (r"^(.{8,65}?)\s+(?:consists? of|comprises?|is composed of)\s+(.{8,95}?)\.?$", "def_right"),
-    ]
-
-    for s in sentences:
-        if len(mcqs) >= 8:
-            break
-        for pat, kind in def_patterns:
-            m = re.match(pat, s)
-            if not m:
-                continue
-            subj, pred = m.group(1).strip(), m.group(2).strip()
-            if len(subj) < 4 or len(pred) < 4:
-                continue
-            if kind == "scientist":
-                q_text = f"According to NCERT Page {page_num}, who discovered/proposed {subj.lower() if subj[0].islower() else subj}?"
-                correct = pred
-                pool = ["Ernst Mayr", "Gregor Mendel", "Charles Darwin", "Robert Hooke", "Watson and Crick", "R.H. Whittaker", "Carolus Linnaeus", "M.J. Schleiden"]
-                distractors = [p for p in pool if p.lower() != correct.lower()][:3]
-            elif kind == "term_right":
-                q_text = f"In NCERT Page {page_num}, what is {subj}?"
-                correct = pred
-                distractors = [t for t in chapter_terms if t.lower() not in correct.lower() and len(t) > 5][:3]
-            else:
-                q_text = f"According to NCERT ({chapter_title}, p.{page_num}), {subj}:"
-                correct = pred[0].upper() + pred[1:]
-                distractors = []
-                for other in sentences:
-                    if other != s and len(other) < 110:
-                        frag = other.rstrip(".")
-                        if frag.lower() != correct.lower():
-                            distractors.append(frag)
-                        if len(distractors) == 3:
-                            break
-            if len(distractors) < 3:
-                continue
-            options = [correct] + distractors[:3]
-            idx = (seed_base + len(mcqs)) % 4
-            options[0], options[idx] = options[idx], options[0]
-            mcqs.append({
-                "id": f"{chapter_id}-p{page_num}-q{len(mcqs)+1}",
-                "question": q_text,
-                "options": options,
-                "correctIndex": idx,
-                "explanation": f"NCERT Page {page_num}: \"{s}\"",
-                "ncertLineRef": f"Page {page_num}",
-            })
-            used_sentences.add(s)
-            break
-
-    # 2. Numerical fact MCQs
-    for s in sentences:
-        if len(mcqs) >= 8:
-            break
-        if s in used_sentences:
-            continue
-        m = re.search(r"\b(\d+(?:\.\d+)?\s*(?:%|million|billion|nm|mm|cm|m|kg|g|ml|L|kPa|mmHg|days|weeks|months|years|hours|S))\b", s)
-        if not m:
-            continue
-        target = m.group(1)
-        distractors = make_numeric_distractors(target, seed_base + len(mcqs))
-        if not distractors:
-            continue
-        cloze = s.replace(target, "______", 1)
-        options = [target] + distractors
-        idx = (seed_base + len(mcqs) + 1) % 4
-        options[0], options[idx] = options[idx], options[0]
-        mcqs.append({
-            "id": f"{chapter_id}-p{page_num}-q{len(mcqs)+1}",
-            "question": f"Fill in the exact NCERT value (Page {page_num}): \"{cloze}\"",
-            "options": options,
-            "correctIndex": idx,
-            "explanation": f"NCERT Page {page_num} states: \"{s}\"",
-            "ncertLineRef": f"Page {page_num}",
-        })
-        used_sentences.add(s)
-
-    # 3. NEET "Which of the following statements is INCORRECT / CORRECT?" MCQs
-    remaining = [s for s in sentences if s not in used_sentences]
+    # Clean NEET Statement I / Statement II questions (no page boilerplate in stem)
     i = 0
-    while len(mcqs) < 7 and i + 2 < len(remaining):
-        group = remaining[i : i + 4]
-        if len(group) < 4:
-            break
-        mutated = None
-        mut_idx = -1
-        for gi, cand in enumerate(group):
-            mutated = mutate_statement_false(cand)
-            if mutated:
-                mut_idx = gi
-                break
-        if mutated and mut_idx >= 0:
-            options = [g.rstrip(".") for g in group]
-            options[mut_idx] = mutated.rstrip(".")
-            mcqs.append({
-                "id": f"{chapter_id}-p{page_num}-q{len(mcqs)+1}",
-                "question": f"With reference to NCERT Page {page_num} ({chapter_title}), which of the following statements is INCORRECT?",
-                "options": options,
-                "correctIndex": mut_idx,
-                "explanation": f"Incorrect statement. NCERT Page {page_num} actually states: \"{group[mut_idx]}\"",
-                "ncertLineRef": f"Page {page_num}",
-            })
-            for g in group:
-                used_sentences.add(g)
-            i += 4
-        else:
+    while len(mcqs) < needed and i + 1 < len(sentences):
+        if i in used or (i + 1) in used:
             i += 1
+            continue
+        s1 = sentences[i].rstrip(".")
+        s2 = sentences[i + 1].rstrip(".")
 
-    # 4. Key-term Cloze Recall MCQs to ensure every content page has 4-6 solid MCQs
-    for s in sentences:
-        if len(mcqs) >= 6:
-            break
-        if s in used_sentences:
-            continue
-        # Pick a strong biological term (len >= 7) inside the sentence
-        candidates = [
-            w for w in re.findall(r"\b[a-z]{7,18}\b", s)
-            if w in [t.lower() for t in chapter_terms]
-        ]
-        if not candidates:
-            continue
-        target = candidates[0]
-        distractors = [
-            t.lower() for t in chapter_terms
-            if t.lower() != target and " " not in t and len(t) >= 6
-        ]
-        if len(distractors) < 3:
-            continue
-        # Deterministic pick of 3 distractors
-        start = (seed_base + len(mcqs)) % max(1, len(distractors) - 3)
-        picked_dist = distractors[start : start + 3]
-        if len(picked_dist) < 3:
-            picked_dist = distractors[:3]
-        cloze = re.sub(rf"\b{re.escape(target)}\b", "______", s, count=1)
-        options = [target] + picked_dist
-        idx = (seed_base + len(mcqs) + 2) % 4
-        options[0], options[idx] = options[idx], options[0]
+        mode = (seed + len(mcqs)) % 3
+        s1_true, s2_true = True, True
+        if mode == 1:
+            flipped = flip_biological_fact(s1)
+            if flipped:
+                s1 = flipped
+                s1_true = False
+        elif mode == 2:
+            flipped = flip_biological_fact(s2)
+            if flipped:
+                s2 = flipped
+                s2_true = False
+
+        if s1_true and s2_true:
+            correct_idx = 0
+            expl = f"Both statements are accurate NCERT facts (Page {page_num})."
+        elif not s1_true and s2_true:
+            correct_idx = 3
+            expl = f"Statement I is incorrect (NCERT Page {page_num}: \"{sentences[i]}\"); Statement II is correct."
+        else:
+            correct_idx = 2
+            expl = f"Statement I is correct; Statement II is incorrect (NCERT Page {page_num}: \"{sentences[i + 1]}\")."
+
         mcqs.append({
-            "id": f"{chapter_id}-p{page_num}-q{len(mcqs)+1}",
-            "question": f"Complete the NCERT statement (Page {page_num}): \"{cloze}\"",
-            "options": options,
-            "correctIndex": idx,
-            "explanation": f"NCERT Page {page_num}: \"{s}\"",
+            "id": f"{chapter_id}-p{page_num}-s{len(mcqs)+1}",
+            "question": f"Consider the following statements:\nStatement I: {s1}.\nStatement II: {s2}.\n\nChoose the correct option:",
+            "options": [
+                "Both Statement I and Statement II are correct",
+                "Both Statement I and Statement II are incorrect",
+                "Statement I is correct but Statement II is incorrect",
+                "Statement I is incorrect but Statement II is correct",
+            ],
+            "correctIndex": correct_idx,
+            "explanation": expl,
             "ncertLineRef": f"Page {page_num}",
         })
-        used_sentences.add(s)
+        used.add(i)
+        used.add(i + 1)
+        i += 2
 
     return mcqs
+
+
+def load_curated_by_chapter() -> dict[str, list[dict[str, Any]]]:
+    raw = json.loads(CURATED_BIO_JSON.read_text(encoding="utf-8"))
+    by_norm_title: dict[str, list[dict[str, Any]]] = {}
+    for q in raw:
+        nt = normalize_title(q["chapterTitle"])
+        by_norm_title.setdefault(nt, []).append(q)
+    return by_norm_title
+
+
+def match_curated_to_pages(
+    chapter_id: str,
+    chapter_title: str,
+    pages: list[dict[str, Any]],
+    curated_pool: list[dict[str, Any]],
+) -> None:
+    # Build TF-IDF-like token counters per page
+    page_tokens: list[Counter[str]] = []
+    doc_freq: Counter[str] = Counter()
+    for p in pages:
+        text = " ".join(b["text"] for b in p["blocks"])
+        toks = Counter(tokenize(text))
+        page_tokens.append(toks)
+        for t in toks:
+            doc_freq[t] += 1
+
+    num_pages = max(1, len(pages))
+    page_buckets: list[list[tuple[float, dict[str, Any]]]] = [[] for _ in pages]
+
+    # Prefer curated NCERT MCQs & ARs first, then PYQs
+    section_priority = {"mcq": 3, "ar": 2, "pyq": 1}
+
+    for q in curated_pool:
+        formatted = format_curated_question(q, pages[0]["pageNumber"] if pages else 1)
+        if not formatted:
+            continue
+
+        # Check explicit NCERT page number match first
+        ref_page = None
+        m_pg = re.search(r"Pg\.?\s*(\d{1,3})", q.get("ncertRef") or "", re.IGNORECASE)
+        if m_pg:
+            ref_page = int(m_pg.group(1))
+
+        q_toks = set(tokenize(f"{formatted['question']} {' '.join(formatted['options'])} {formatted['explanation']}"))
+        best_idx = -1
+        best_score = 0.0
+
+        for idx, p in enumerate(pages):
+            if ref_page is not None and p["pageNumber"] == ref_page:
+                best_idx = idx
+                best_score = 100.0
+                break
+            score = 0.0
+            for t in q_toks:
+                if t in page_tokens[idx]:
+                    idf = math.log((num_pages + 1) / (doc_freq[t] + 0.5)) + 0.5
+                    score += idf
+            if score > best_score:
+                best_score = score
+                best_idx = idx
+
+        if best_idx >= 0 and best_score >= 3.5:
+            # Update ncertLineRef cleanly if needed
+            formatted["ncertLineRef"] = f"Page {pages[best_idx]['pageNumber']}"
+            prio = section_priority.get(q.get("section", ""), 1) * 100 + best_score
+            page_buckets[best_idx].append((prio, formatted))
+
+    for idx, p in enumerate(pages):
+        is_non_content = p["topicTitle"] in ("NCERT Exercises", "Unit Overview")
+        if is_non_content:
+            p["mcqs"] = []
+            continue
+        bucket = page_buckets[idx]
+        bucket.sort(key=lambda x: -x[0])
+        chosen = [item[1] for item in bucket[:8]]
+
+        if len(chosen) < 3:
+            needed = 3 - len(chosen)
+            chosen.extend(generate_clean_fallback_mcqs(chapter_id, p["pageNumber"], p["blocks"], needed))
+
+        p["mcqs"] = chosen
 
 
 def process_chapter(
@@ -473,36 +470,34 @@ def process_chapter(
     pdf_path: Path,
     title: str,
     unit: str,
+    curated_by_title: dict[str, list[dict[str, Any]]],
 ) -> dict[str, Any]:
     raw_pages = extract_pdf_pages(pdf_path)
     page_numbers = infer_page_numbers(raw_pages)
     parsed_pages = []
-    all_blocks: list[dict[str, str]] = []
 
     for idx, (raw, pnum) in enumerate(zip(raw_pages, page_numbers), start=1):
         topic_title, blocks = clean_page_to_blocks(raw, ch_num, title)
-        all_blocks.extend(blocks)
         parsed_pages.append({
             "pdfPage": idx,
             "pageNumber": pnum,
             "topicTitle": topic_title,
             "blocks": blocks,
+            "mcqs": [],
         })
 
     chapter_id = f"bio-{class_level}-ch{ch_num:02d}"
-    chapter_terms = extract_chapter_terms(all_blocks)
+    norm = normalize_title(title)
+    curated_pool = curated_by_title.get(norm, [])
+    if not curated_pool:
+        # Fuzzy title match for minor wording differences
+        for k, v in curated_by_title.items():
+            if norm in k or k in norm:
+                curated_pool = v
+                break
 
-    total_mcqs = 0
-    for p in parsed_pages:
-        mcqs = generate_mcqs_for_page(
-            chapter_id,
-            title,
-            p["pageNumber"],
-            p["blocks"],
-            chapter_terms,
-        )
-        p["mcqs"] = mcqs
-        total_mcqs += len(mcqs)
+    match_curated_to_pages(chapter_id, title, parsed_pages, curated_pool)
+    total_mcqs = sum(len(p["mcqs"]) for p in parsed_pages)
 
     return {
         "id": chapter_id,
@@ -519,11 +514,12 @@ def process_chapter(
 
 
 def main() -> None:
+    curated_by_title = load_curated_by_chapter()
     chapters = []
     for ch_num, fname, title, unit in CLASS11_CHAPTERS:
-        chapters.append(process_chapter(11, ch_num, CLASS11_DIR / fname, title, unit))
+        chapters.append(process_chapter(11, ch_num, CLASS11_DIR / fname, title, unit, curated_by_title))
     for ch_num, fname, title, unit in CLASS12_CHAPTERS:
-        chapters.append(process_chapter(12, ch_num, CLASS12_DIR / fname, title, unit))
+        chapters.append(process_chapter(12, ch_num, CLASS12_DIR / fname, title, unit, curated_by_title))
 
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_JSON, "w", encoding="utf-8") as f:
@@ -542,7 +538,7 @@ def main() -> None:
     total_pages = sum(c["pageCount"] for c in chapters)
     total_mcqs = sum(c["totalMcqs"] for c in chapters)
     size_mb = OUT_JSON.stat().st_size / (1024 * 1024)
-    print(f"Done! {len(chapters)} chapters, {total_pages} pages, {total_mcqs} MCQs -> {OUT_JSON} ({size_mb:.2f} MB)")
+    print(f"Done! {len(chapters)} chapters, {total_pages} pages, {total_mcqs} NEET MCQs -> {OUT_JSON} ({size_mb:.2f} MB)")
 
 
 if __name__ == "__main__":
