@@ -716,7 +716,13 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                 if (segments.length > 0) {
                   renderedContent = segments.map((seg, sIdx) => (
                     <React.Fragment key={sIdx}>
-                      {seg.text}
+                      {seg.years && seg.years.length > 0 ? (
+                        <mark className="bg-emerald-200/85 dark:bg-emerald-800/55 text-emerald-950 dark:text-emerald-50 rounded px-1 py-0.5 font-medium">
+                          {seg.text}
+                        </mark>
+                      ) : (
+                        seg.text
+                      )}
                       {seg.years && seg.years.length > 0 && (
                         <span className="inline-flex items-center ml-1.5 px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 border border-emerald-400 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300 text-[10.5px] font-black tracking-wide align-baseline whitespace-nowrap">
                           PYQ {seg.years.join(', ')}
