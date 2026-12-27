@@ -228,7 +228,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Human Reproduction",
     "unit": "Reproduction",
     "pageCount": 15,
-    "totalMcqs": 86,
+    "totalMcqs": 87,
     "startPage": 26,
     "endPage": 40
   },
@@ -283,7 +283,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Human Health and Disease",
     "unit": "Biology and Human Welfare",
     "pageCount": 22,
-    "totalMcqs": 125,
+    "totalMcqs": 124,
     "startPage": 127,
     "endPage": 148
   },
@@ -294,7 +294,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Microbes in Human Welfare",
     "unit": "Biology and Human Welfare",
     "pageCount": 12,
-    "totalMcqs": 63,
+    "totalMcqs": 64,
     "startPage": 149,
     "endPage": 160
   },

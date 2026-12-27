@@ -520,7 +520,7 @@ def match_curated_to_pages(
     num_pages = max(1, len(pages))
     page_buckets: list[list[tuple[float, dict[str, Any]]]] = [[] for _ in pages]
 
-    page_pyq_tokens: list[list[set[str]]] = [[] for _ in pages]
+    page_pyq_items: list[list[tuple[str, set[str]]]] = [[] for _ in pages]
 
     # Prefer curated NCERT MCQs & ARs first, then PYQs
     section_priority = {"mcq": 3, "ar": 2, "pyq": 1}
@@ -558,8 +558,15 @@ def match_curated_to_pages(
             formatted["ncertLineRef"] = f"Page {pages[best_idx]['pageNumber']}"
             prio = section_priority.get(q.get("section", ""), 1) * 100 + best_score
             page_buckets[best_idx].append((prio, formatted))
+
             if q.get("section") == "pyq":
-                page_pyq_tokens[best_idx].append(q_toks)
+                ref_str = f"{q.get('ncertRef', '')} {q.get('explanation', '')}"
+                found_years = [
+                    y for y in re.findall(r"\b(198[89]|199\d|20[0-2]\d)\b", ref_str)
+                    if 1988 <= int(y) <= 2026
+                ]
+                if found_years:
+                    page_pyq_items[best_idx].append((found_years[0], q_toks))
 
     for idx, p in enumerate(pages):
         is_non_content = p["topicTitle"] in ("NCERT Exercises", "Unit Overview")
@@ -576,52 +583,52 @@ def match_curated_to_pages(
 
         p["mcqs"] = chosen
 
-        # Selectively highlight only specific PYQ (green) & important (yellow) sentences, never whole paragraphs
-        pyq_sets = page_pyq_tokens[idx]
-        para_indices = [
-            bi for bi, b in enumerate(p["blocks"])
-            if b["type"] == "paragraph" and len(b["text"]) >= 50
-        ]
-        pyq_candidates: list[tuple[int, int, str]] = []
-        imp_candidates: list[tuple[int, str]] = []
+        # Map 1988-2026 Bio PYQs to the exact NCERT sentence on this page -> pyqTags
+        pyq_list = page_pyq_items[idx]
+        if not pyq_list:
+            continue
 
-        for bi in para_indices:
-            b_text = p["blocks"][bi]["text"]
-            safe = re.sub(r"\b(e\.g|i\.e|etc|Fig|Dr|Prof|Sp|spp|approx)\.", r"\1<DOT>", b_text)
+        para_sents: list[tuple[int, str, set[str]]] = []
+        for bi, b in enumerate(p["blocks"]):
+            if b["type"] != "paragraph" or len(b["text"]) < 35:
+                continue
+            safe = re.sub(r"\b(e\.g|i\.e|etc|Fig|Dr|Prof|Sp|spp|approx)\.", r"\1<DOT>", b["text"])
             sents = [s.replace("<DOT>", ".").strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", safe)]
             for s in sents:
-                if len(s) < 28 or len(s) > 210:
+                if 24 <= len(s) <= 240:
+                    para_sents.append((bi, s, set(tokenize(s))))
+
+        if not para_sents:
+            continue
+
+        # For each PYQ on this page, find its single best matching sentence
+        tags_by_sent: dict[tuple[int, str], set[str]] = {}
+        for yr, q_toks in pyq_list:
+            best_sent: tuple[int, str] | None = None
+            best_ov = 0
+            best_idf = 0.0
+            for bi, s, s_toks in para_sents:
+                shared = s_toks & q_toks
+                if len(shared) < 3:
                     continue
-                if pyq_sets:
-                    s_toks = set(tokenize(s))
-                    best_ov = max((len(s_toks & ps) for ps in pyq_sets), default=0)
-                    if best_ov >= 3:
-                        pyq_candidates.append((best_ov, bi, s))
-                        continue
-                if re.search(r"\b(called|known as|discovered|proposed|coined|exception|only|million|billion|\d+\s*(?:nm|%|bp|years|mm|cm))\b", s, re.IGNORECASE):
-                    imp_candidates.append((bi, s))
+                idf_sum = sum(math.log((num_pages + 1) / (doc_freq[t] + 0.5)) + 0.5 for t in shared)
+                if len(shared) > best_ov or (len(shared) == best_ov and idf_sum > best_idf):
+                    best_ov = len(shared)
+                    best_idf = idf_sum
+                    best_sent = (bi, s)
+            if best_sent and best_idf >= 3.0:
+                tags_by_sent.setdefault(best_sent, set()).add(yr)
 
-        pyq_candidates.sort(key=lambda x: -x[0])
-        chosen_by_block: dict[int, list[dict[str, str]]] = {}
-        pyq_picked = 0
-        for _, bi, s in pyq_candidates[:2]:
-            chosen_by_block.setdefault(bi, []).append({"text": s, "kind": "pyq"})
-            pyq_picked += 1
+        tags_by_block: dict[int, list[dict[str, Any]]] = {}
+        for (bi, s), yr_set in tags_by_sent.items():
+            sorted_yrs = sorted(yr_set, key=lambda y: int(y), reverse=True)[:3]
+            tags_by_block.setdefault(bi, []).append({
+                "lineText": s,
+                "years": sorted_yrs,
+            })
 
-        # Pick up to 2 important yellow lines (max 3 total highlighted lines per page)
-        max_imp = 2 if pyq_picked <= 1 else 1
-        imp_picked = 0
-        for bi, s in imp_candidates:
-            if imp_picked >= max_imp:
-                break
-            existing_texts = {x["text"] for x in chosen_by_block.get(bi, [])}
-            if s in existing_texts:
-                continue
-            chosen_by_block.setdefault(bi, []).append({"text": s, "kind": "imp"})
-            imp_picked += 1
-
-        for bi, spans in chosen_by_block.items():
-            p["blocks"][bi]["highlights"] = spans
+        for bi, tlist in tags_by_block.items():
+            p["blocks"][bi]["pyqTags"] = tlist
 
 
 def process_chapter(

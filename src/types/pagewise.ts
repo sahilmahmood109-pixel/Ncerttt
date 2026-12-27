@@ -7,15 +7,15 @@ export type PageWiseBlockType =
   | 'summary'
   | 'note';
 
-export interface PageWiseHighlightSpan {
-  text: string;
-  kind: 'pyq' | 'imp';
+export interface PageWisePyqTag {
+  lineText: string;
+  years: string[];
 }
 
 export interface PageWiseBlock {
   type: PageWiseBlockType;
   text: string;
-  highlights?: PageWiseHighlightSpan[];
+  pyqTags?: PageWisePyqTag[];
 }
 
 export interface PageWiseMcq {
@@ -56,6 +56,8 @@ export interface PageWiseProgress {
   answers: Record<string, number>;
   /** Map of chapterId:pageNumber -> true when user has read the page */
   readPages: Record<string, boolean>;
+  /** Map of chapterId:pageNumber:blockIndex -> true for user-tapped yellow paragraph highlights */
+  highlightedParagraphs?: Record<string, boolean>;
   /** Last visited chapter & page */
   lastChapterId?: string;
   lastPageNumber?: number;
