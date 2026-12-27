@@ -30,7 +30,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Plant Kingdom",
     "unit": "Diversity in the Living World",
     "pageCount": 14,
-    "totalMcqs": 71,
+    "totalMcqs": 69,
     "startPage": 23,
     "endPage": 36
   },
@@ -41,7 +41,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Animal Kingdom",
     "unit": "Diversity in the Living World",
     "pageCount": 18,
-    "totalMcqs": 121,
+    "totalMcqs": 116,
     "startPage": 73,
     "endPage": 90
   },
@@ -85,7 +85,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Cell: The Unit of Life",
     "unit": "Cell: Structure and Functions",
     "pageCount": 19,
-    "totalMcqs": 108,
+    "totalMcqs": 104,
     "startPage": 85,
     "endPage": 103
   },
@@ -96,7 +96,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Biomolecules",
     "unit": "Cell: Structure and Functions",
     "pageCount": 16,
-    "totalMcqs": 104,
+    "totalMcqs": 101,
     "startPage": 104,
     "endPage": 119
   },
@@ -118,7 +118,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Photosynthesis in Higher Plants",
     "unit": "Plant Physiology",
     "pageCount": 22,
-    "totalMcqs": 124,
+    "totalMcqs": 122,
     "startPage": 131,
     "endPage": 152
   },
@@ -129,7 +129,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Respiration in Plants",
     "unit": "Plant Physiology",
     "pageCount": 13,
-    "totalMcqs": 77,
+    "totalMcqs": 78,
     "startPage": 153,
     "endPage": 165
   },
@@ -151,7 +151,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Breathing and Exchange of Gases",
     "unit": "Human Physiology",
     "pageCount": 12,
-    "totalMcqs": 65,
+    "totalMcqs": 64,
     "startPage": 181,
     "endPage": 192
   },
@@ -184,7 +184,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Locomotion and Movement",
     "unit": "Human Physiology",
     "pageCount": 13,
-    "totalMcqs": 70,
+    "totalMcqs": 69,
     "startPage": 217,
     "endPage": 229
   },
@@ -195,7 +195,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Neural Control and Coordination",
     "unit": "Human Physiology",
     "pageCount": 9,
-    "totalMcqs": 58,
+    "totalMcqs": 57,
     "startPage": 230,
     "endPage": 238
   },
@@ -206,7 +206,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Chemical Coordination and Integration",
     "unit": "Human Physiology",
     "pageCount": 14,
-    "totalMcqs": 85,
+    "totalMcqs": 84,
     "startPage": 239,
     "endPage": 252
   },
@@ -217,7 +217,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Sexual Reproduction in Flowering Plants",
     "unit": "Reproduction",
     "pageCount": 25,
-    "totalMcqs": 147,
+    "totalMcqs": 146,
     "startPage": 1,
     "endPage": 25
   },
@@ -250,7 +250,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Principles of Inheritance and Variation",
     "unit": "Genetics and Evolution",
     "pageCount": 28,
-    "totalMcqs": 149,
+    "totalMcqs": 144,
     "startPage": 51,
     "endPage": 78
   },
@@ -261,7 +261,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Molecular Basis of Inheritance",
     "unit": "Genetics and Evolution",
     "pageCount": 31,
-    "totalMcqs": 186,
+    "totalMcqs": 185,
     "startPage": 79,
     "endPage": 109
   },
@@ -283,7 +283,7 @@ export const PAGEWISE_CHAPTERS_META: PageWiseChapterMeta[] = [
     "title": "Human Health and Disease",
     "unit": "Biology and Human Welfare",
     "pageCount": 22,
-    "totalMcqs": 125,
+    "totalMcqs": 124,
     "startPage": 127,
     "endPage": 148
   },

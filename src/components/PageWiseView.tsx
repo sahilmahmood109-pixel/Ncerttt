@@ -91,6 +91,7 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
   const [activePageIndex, setActivePageIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<'page' | 'mcq'>('page');
   const [fontSizePx, setFontSizePx] = useState(16);
+  const [showHighlights, setShowHighlights] = useState(false);
   const [highlightedBlocks, setHighlightedBlocks] = useState<Record<number, boolean>>({});
   const [progress, setProgress] = useState<PageWiseProgress>(() =>
     loadPageWiseProgress(userUid)
@@ -548,7 +549,20 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
           </div>
 
           {activeTab === 'page' ? (
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowHighlights((v) => !v)}
+                className={`px-2.5 py-1 rounded-xl border-2 text-xs font-black inline-flex items-center gap-1 cursor-pointer transition-all ${
+                  showHighlights
+                    ? 'border-amber-400 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200'
+                    : 'border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-amber-400'
+                }`}
+                title="Toggle PYQ & important NCERT line highlights"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Highlights</span>
+              </button>
               <button
                 type="button"
                 onClick={() => setFontSizePx((s) => Math.max(13, s - 1))}
@@ -621,39 +635,27 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.16 }}
-          className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-5 sm:p-7 space-y-5"
+          className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-4 sm:p-6 space-y-3.5"
         >
-          <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b-2 border-zinc-100 dark:border-zinc-800">
+          <div className="flex flex-wrap items-start justify-between gap-2 pb-3 border-b-2 border-zinc-100 dark:border-zinc-800">
             <div>
               <p className="text-xs font-extrabold text-zinc-400 dark:text-zinc-500">
                 NCERT Textbook Page {activePage.pageNumber} · PDF Page {activePage.pdfPage} of{' '}
                 {activeChapter.pageCount}
               </p>
-              <h2 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-zinc-50 mt-0.5">
+              <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-50 mt-0.5">
                 {activePage.topicTitle}
               </h2>
             </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('mcq');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="px-4 py-2 rounded-2xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 text-xs font-black text-white inline-flex items-center gap-1.5 cursor-pointer transition-all"
-            >
-              <span>Practice MCQs of this page</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-2">
             {activePage.blocks.map((block, bIdx) => {
               if (block.type === 'chapter-heading') {
                 return (
                   <div
                     key={bIdx}
-                    className="text-base sm:text-lg font-black tracking-wide text-sky-600 dark:text-sky-400 uppercase"
+                    className="text-sm sm:text-base font-black tracking-wide text-sky-600 dark:text-sky-400 uppercase"
                   >
                     {block.text}
                   </div>
@@ -663,13 +665,25 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                 return (
                   <h3
                     key={bIdx}
-                    className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-50 pt-2 border-t border-zinc-100 dark:border-zinc-800/80"
+                    className="text-sm sm:text-base font-black text-zinc-900 dark:text-zinc-50 pt-2 border-t border-zinc-100 dark:border-zinc-800/80"
                   >
                     {block.text}
                   </h3>
                 );
               }
-              const isHighlighted = Boolean(highlightedBlocks[bIdx]);
+              if (block.type === 'figure-badge' || block.type === 'table-badge') {
+                return (
+                  <div key={bIdx} className="py-1">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border-2 border-emerald-400 dark:border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-black">
+                      <BookOpen className="w-3.5 h-3.5" />
+                      <span>{block.text}</span>
+                    </span>
+                  </div>
+                );
+              }
+              const isAutoHighlighted = showHighlights && Boolean(block.highlight);
+              const isUserHighlighted = Boolean(highlightedBlocks[bIdx]);
+              const isHighlighted = isAutoHighlighted || isUserHighlighted;
               return (
                 <p
                   key={bIdx}
@@ -680,33 +694,43 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                     }))
                   }
                   style={{ fontSize: `${fontSizePx}px` }}
-                  className={`leading-relaxed rounded-xl px-2.5 py-1.5 -mx-2.5 transition-colors cursor-pointer ${
+                  className={`leading-snug sm:leading-relaxed rounded-xl px-2.5 py-1 -mx-2.5 transition-colors cursor-pointer ${
                     isHighlighted
-                      ? 'bg-amber-100/80 dark:bg-amber-900/35 text-zinc-950 dark:text-zinc-50 font-medium'
+                      ? 'bg-amber-100/90 dark:bg-amber-900/40 text-zinc-950 dark:text-zinc-50 font-medium border-l-4 border-amber-400'
                       : 'text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-900/60'
                   }`}
                   title="Tap to highlight NCERT line"
                 >
+                  {isAutoHighlighted && (
+                    <span className="inline-block mr-1.5 px-1.5 py-0.5 rounded bg-amber-400/90 text-amber-950 text-[10px] font-black uppercase tracking-wider align-middle">
+                      {block.highlight === 'pyq' ? 'PYQ' : 'IMP'}
+                    </span>
+                  )}
                   {block.text}
                 </p>
               );
             })}
           </div>
 
-          <div className="pt-4 border-t-2 border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-bold text-zinc-400">
-              Tip: Kisi bhi paragraph par tap karke highlight kar sakte hain.
-            </span>
+          <div className="pt-3 border-t-2 border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3">
             <button
               type="button"
-              onClick={() => {
-                setActiveTab('mcq');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="px-4 py-2.5 rounded-2xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 text-xs font-black text-white inline-flex items-center gap-2 cursor-pointer"
+              onClick={() => goToPageIndex(activePageIndex - 1)}
+              disabled={activePageIndex === 0}
+              className="px-4 py-2 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-black text-zinc-700 dark:text-zinc-200 hover:border-sky-400 active:translate-y-[2px] active:border-b-2 disabled:opacity-40 inline-flex items-center gap-1.5 cursor-pointer transition-all"
             >
-              <Sparkles className="w-4 h-4" />
-              <span>Solve {activePage.mcqs.length} MCQs from Page {activePage.pageNumber}</span>
+              <ChevronLeft className="w-4 h-4" />
+              <span>Previous Page</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => goToPageIndex(activePageIndex + 1)}
+              disabled={activePageIndex >= activeChapter.pages.length - 1}
+              className="px-4 py-2 rounded-2xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 disabled:opacity-40 text-xs font-black text-white inline-flex items-center gap-1.5 cursor-pointer transition-all"
+            >
+              <span>Next Page</span>
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </motion.div>

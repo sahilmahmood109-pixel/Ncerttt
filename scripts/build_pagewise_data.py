@@ -145,6 +145,27 @@ def infer_page_numbers(raw_pages: list[str]) -> list[int]:
     return result
 
 
+FIGURE_LINE_RE = re.compile(r"^(?:Figure|Fig\.?)\s+(\d+\.\d+[a-z]?)\b(.*)$", re.IGNORECASE)
+TABLE_LINE_RE = re.compile(r"^(?:TABLE|Table)\s+(\d+\.\d+[a-z]?)\b(.*)$")
+BARE_SECTION_NUM_RE = re.compile(r"^(\d+\.\d+(?:\.\d+)?)$")
+NUM_LIST_MARKER_RE = re.compile(r"^(\d+)\.$")
+
+
+def is_diagram_or_table_fragment(text: str) -> bool:
+    """Detect short, non-sentence diagram labels or table cells (e.g. 'Fruit Stem Leaf', 'Mammalia')."""
+    if len(text) > 75:
+        return False
+    # Real prose sentences usually end with . ? ! or have >= 10 words
+    words = text.split()
+    if len(words) >= 10:
+        return False
+    if text.endswith((".", "?", "!")) and len(words) >= 5:
+        return False
+    if SECTION_HEADING_RE.match(text) or CHAPTER_HEADING_RE.match(text):
+        return False
+    return True
+
+
 def clean_page_to_blocks(raw_page: str, chapter_num: int, chapter_title: str) -> tuple[str, list[dict[str, str]]]:
     raw_lines = [ln.rstrip() for ln in raw_page.splitlines()]
     cleaned_lines: list[str] = []
@@ -160,9 +181,46 @@ def clean_page_to_blocks(raw_page: str, chapter_num: int, chapter_title: str) ->
                 continue
         cleaned_lines.append(s)
 
+    # Pre-merge bare section numbers ('1.2.2' + 'Genus'), split headings ('1.1 Diversity in the' + 'Living World'),
+    # and bare numbered list markers ('1.' + 'Biological names...')
+    merged_lines: list[str] = []
+    i = 0
+    while i < len(cleaned_lines):
+        s = cleaned_lines[i]
+        if not s:
+            merged_lines.append("")
+            i += 1
+            continue
+
+        # Look ahead past blank lines for bare section num or numbered marker
+        if BARE_SECTION_NUM_RE.match(s) or NUM_LIST_MARKER_RE.match(s):
+            j = i + 1
+            while j < len(cleaned_lines) and not cleaned_lines[j]:
+                j += 1
+            if j < len(cleaned_lines):
+                merged_lines.append(f"{s} {cleaned_lines[j]}")
+                i = j + 1
+                continue
+
+        # Merge wrapped section heading line if next non-empty line is a short title continuation
+        if re.match(r"^\d+\.\d+(?:\.\d+)?\s+[A-Z]", s) and len(s) < 42:
+            j = i + 1
+            while j < len(cleaned_lines) and not cleaned_lines[j]:
+                j += 1
+            if j < len(cleaned_lines) and len(cleaned_lines[j]) <= 40 and not cleaned_lines[j].endswith(".") and not re.match(r"^\d+\.", cleaned_lines[j]):
+                # Check that the next line isn't a brand new paragraph
+                if len(cleaned_lines[j].split()) <= 5:
+                    merged_lines.append(f"{s} {cleaned_lines[j]}")
+                    i = j + 1
+                    continue
+
+        merged_lines.append(s)
+        i += 1
+
     blocks: list[dict[str, str]] = []
     buf: list[str] = []
     topic_title = ""
+    in_table_zone = False
 
     def flush_buf():
         nonlocal buf
@@ -181,10 +239,38 @@ def clean_page_to_blocks(raw_page: str, chapter_num: int, chapter_title: str) ->
             blocks.append({"type": "paragraph", "text": joined})
         buf = []
 
-    for s in cleaned_lines:
+    for s in merged_lines:
         if not s:
             flush_buf()
             continue
+
+        # Detect Table heading -> collapse into compact table-badge and skip vertical cell fragments
+        m_tbl = TABLE_LINE_RE.match(s)
+        if m_tbl:
+            flush_buf()
+            tbl_num = m_tbl.group(1)
+            blocks.append({"type": "table-badge", "text": f"Table {tbl_num}"})
+            in_table_zone = True
+            continue
+
+        # Detect Figure caption -> collapse into compact figure-badge and strip preceding diagram labels
+        m_fig = FIGURE_LINE_RE.match(s)
+        if m_fig:
+            flush_buf()
+            fig_num = m_fig.group(1)
+            # Remove immediately preceding short diagram label fragments
+            while blocks and blocks[-1]["type"] == "paragraph" and is_diagram_or_table_fragment(blocks[-1]["text"]):
+                blocks.pop()
+            blocks.append({"type": "figure-badge", "text": f"Figure {fig_num}"})
+            in_table_zone = False
+            continue
+
+        if in_table_zone:
+            if is_diagram_or_table_fragment(s):
+                continue
+            else:
+                in_table_zone = False
+
         if s.upper() == "SUMMARY":
             flush_buf()
             blocks.append({"type": "section-heading", "text": "Summary"})
@@ -205,21 +291,45 @@ def clean_page_to_blocks(raw_page: str, chapter_num: int, chapter_title: str) ->
             continue
         if CHAPTER_HEADING_RE.match(s) and len(s) <= 70:
             flush_buf()
-            blocks.append({"type": "chapter-heading", "text": s})
+            if blocks and blocks[-1]["type"] == "chapter-heading" and "CHAPTER" not in blocks[-1]["text"].upper() and "UNIT" not in blocks[-1]["text"].upper():
+                blocks[-1]["text"] = f"{blocks[-1]['text']} {s}"
+            else:
+                blocks.append({"type": "chapter-heading", "text": s})
             continue
         buf.append(s)
     flush_buf()
+
+    # Remove leading orphaned diagram label fragments if the page started with a figure's labels
+    # (e.g. 'Flower', 'Fruit Stem Leaf', 'Node Internode' before prose)
+    cleaned_blocks: list[dict[str, str]] = []
+    for idx_b, b in enumerate(blocks):
+        if b["type"] == "paragraph" and is_diagram_or_table_fragment(b["text"]):
+            # Keep numbered list items like '1. ...' or '2. ...'
+            if re.match(r"^\d+\.\s+[A-Z]", b["text"]):
+                cleaned_blocks.append(b)
+                continue
+            # If surrounded by other fragments or before a figure-badge, drop it
+            prev_frag = idx_b > 0 and blocks[idx_b - 1]["type"] == "paragraph" and is_diagram_or_table_fragment(blocks[idx_b - 1]["text"])
+            next_frag = idx_b + 1 < len(blocks) and (
+                blocks[idx_b + 1]["type"] == "figure-badge"
+                or (blocks[idx_b + 1]["type"] == "paragraph" and is_diagram_or_table_fragment(blocks[idx_b + 1]["text"]))
+            )
+            if prev_frag or next_frag:
+                continue
+        cleaned_blocks.append(b)
+    blocks = cleaned_blocks
 
     if not topic_title:
         if any(b["type"] == "chapter-heading" and "CHAPTER" in b["text"].upper() for b in blocks):
             topic_title = "Chapter Intro & Contents"
         elif any(b["type"] == "chapter-heading" and "UNIT" in b["text"].upper() for b in blocks):
             topic_title = "Unit Overview"
-        elif blocks:
-            first_text = blocks[0]["text"]
-            topic_title = (first_text[:52].rsplit(" ", 1)[0] + "...") if len(first_text) > 55 else first_text
         else:
-            topic_title = f"Chapter {chapter_num} Notes"
+            para = next((b["text"] for b in blocks if b["type"] == "paragraph" and len(b["text"]) > 25), None)
+            if para:
+                topic_title = (para[:52].rsplit(" ", 1)[0] + "...") if len(para) > 55 else para
+            else:
+                topic_title = f"Chapter {chapter_num} Notes"
 
     return topic_title, blocks
 
@@ -410,6 +520,8 @@ def match_curated_to_pages(
     num_pages = max(1, len(pages))
     page_buckets: list[list[tuple[float, dict[str, Any]]]] = [[] for _ in pages]
 
+    page_pyq_tokens: list[list[set[str]]] = [[] for _ in pages]
+
     # Prefer curated NCERT MCQs & ARs first, then PYQs
     section_priority = {"mcq": 3, "ar": 2, "pyq": 1}
 
@@ -443,10 +555,11 @@ def match_curated_to_pages(
                 best_idx = idx
 
         if best_idx >= 0 and best_score >= 3.5:
-            # Update ncertLineRef cleanly if needed
             formatted["ncertLineRef"] = f"Page {pages[best_idx]['pageNumber']}"
             prio = section_priority.get(q.get("section", ""), 1) * 100 + best_score
             page_buckets[best_idx].append((prio, formatted))
+            if q.get("section") == "pyq":
+                page_pyq_tokens[best_idx].append(q_toks)
 
     for idx, p in enumerate(pages):
         is_non_content = p["topicTitle"] in ("NCERT Exercises", "Unit Overview")
@@ -462,6 +575,33 @@ def match_curated_to_pages(
             chosen.extend(generate_clean_fallback_mcqs(chapter_id, p["pageNumber"], p["blocks"], needed))
 
         p["mcqs"] = chosen
+
+        # Selectively highlight at most 2 key PYQ / high-yield paragraphs on this page
+        pyq_sets = page_pyq_tokens[idx]
+        para_indices = [
+            bi for bi, b in enumerate(p["blocks"])
+            if b["type"] == "paragraph" and len(b["text"]) >= 70
+        ]
+        highlighted_count = 0
+        if pyq_sets and para_indices:
+            scored_paras: list[tuple[int, int]] = []
+            for bi in para_indices:
+                b_toks = set(tokenize(p["blocks"][bi]["text"]))
+                best_overlap = max((len(b_toks & ps) for ps in pyq_sets), default=0)
+                if best_overlap >= 3:
+                    scored_paras.append((best_overlap, bi))
+            scored_paras.sort(key=lambda x: -x[0])
+            for _, bi in scored_paras[:2]:
+                p["blocks"][bi]["highlight"] = "pyq"
+                highlighted_count += 1
+
+        if highlighted_count == 0 and para_indices:
+            # Pick at most 1 key factual paragraph (definition/scientist/numerical/exception)
+            for bi in para_indices:
+                txt = p["blocks"][bi]["text"]
+                if re.search(r"\b(called|known as|discovered|proposed|exception|only|million|billion|\d+\s*(?:nm|%|bp|years))\b", txt, re.IGNORECASE):
+                    p["blocks"][bi]["highlight"] = "imp"
+                    break
 
 
 def process_chapter(

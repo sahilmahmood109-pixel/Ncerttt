@@ -2,12 +2,15 @@ export type PageWiseBlockType =
   | 'chapter-heading'
   | 'section-heading'
   | 'paragraph'
+  | 'figure-badge'
+  | 'table-badge'
   | 'summary'
   | 'note';
 
 export interface PageWiseBlock {
   type: PageWiseBlockType;
   text: string;
+  highlight?: 'pyq' | 'imp';
 }
 
 export interface PageWiseMcq {
