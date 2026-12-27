@@ -47,25 +47,10 @@ import { triggerHaptic } from '../utils/haptics';
 
 const NEET_YEARS: (2026 | 2027 | 2028)[] = [2026, 2027, 2028];
 
-function getNeetCountdownForYear(year: number) {
-  const now = new Date();
-  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  // NEET UG is traditionally the first Sunday of May
-  const mayFirst = new Date(year, 4, 1);
-  const firstSundayOffset = (7 - mayFirst.getDay()) % 7;
-  const targetDate = new Date(year, 4, 1 + firstSundayOffset);
-  const diffDays = Math.max(
-    0,
-    Math.round((targetDate.getTime() - todayMidnight.getTime()) / (24 * 60 * 60 * 1000))
-  );
-  const dateLabel = targetDate.toLocaleDateString('en-IN', {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-  return { daysLeft: diffDays, dateLabel };
-}
+import {
+  getDefaultUpcomingNeetYear,
+  getNeetCountdownForYear,
+} from '../config/neetExamDates';
 
 interface DashboardViewProps {
   progress: UserProgressState;
@@ -130,14 +115,10 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
     const [streakIgnited, setStreakIgnited] = useState(false);
     const shouldReduceMotion = useReducedMotion();
 
-    const defaultUpcomingYear = useMemo<2026 | 2027 | 2028>(() => {
-      const now = new Date();
-      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const thisMay = new Date(now.getFullYear(), 4, 3);
-      const yr = todayMidnight.getTime() > thisMay.getTime() ? now.getFullYear() + 1 : now.getFullYear();
-      if (yr === 2026 || yr === 2027 || yr === 2028) return yr;
-      return 2027;
-    }, []);
+    const defaultUpcomingYear = useMemo<2026 | 2027 | 2028>(
+      () => getDefaultUpcomingNeetYear(),
+      []
+    );
 
     const [selectedYear, setSelectedYear] = useState<2026 | 2027 | 2028>(() => {
       if (
@@ -481,7 +462,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                   triggerHaptic(10);
                   handleCycleYear();
                 }}
-                title={`Target: ${countdown.dateLabel} (expected) — tap to switch year`}
+                title={`Target: ${countdown.dateLabel} — tap to switch year`}
                 className="px-2.5 py-0.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#181A24] hover:border-emerald-400 dark:hover:border-emerald-500 text-[11px] font-extrabold uppercase tracking-[0.06em] text-zinc-600 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-emerald-300 transition-all active:translate-y-[1px] active:border-b-2 cursor-pointer tabular-nums whitespace-nowrap"
               >
                 NEET <span className="tabular-nums">{selectedYear}</span>
@@ -494,7 +475,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                 triggerHaptic(10);
                 handleCycleYear();
               }}
-              title={`NEET ${selectedYear}: ${countdown.dateLabel} (expected) — tap to switch year`}
+              title={`NEET ${selectedYear}: ${countdown.dateLabel} — tap to switch year`}
               className="shrink-0 px-3.5 py-1.5 rounded-2xl bg-indigo-500 hover:bg-indigo-400 dark:bg-indigo-600 dark:hover:bg-indigo-500 border-2 border-indigo-600 dark:border-indigo-500 border-b-[4px] border-b-indigo-800 dark:border-b-indigo-900 text-white transition-all active:translate-y-[2px] active:border-b-2 cursor-pointer inline-flex items-baseline gap-1.5"
             >
               <span className="text-[16px] font-black leading-[1.1] tracking-tight tabular-nums">

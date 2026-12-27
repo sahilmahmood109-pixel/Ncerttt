@@ -1,4 +1,4 @@
-import {
+import type {
   AiMistakeNote,
   ChapterMeta,
   MistakeEntry,
@@ -12,7 +12,7 @@ import {
   WhiteboardStroke,
   WhiteboardTool,
 } from '../types/ncert';
-import { hasWhiteboardContent } from './whiteboardPages';
+import { hasWhiteboardContent } from './whiteboardPages.ts';
 
 const STORAGE_KEY = 'know-your-ncert-progress-v1';
 const THEME_KEY = 'know-your-ncert-theme';

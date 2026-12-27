@@ -37,6 +37,7 @@ export interface UseAuthOptions {
   onSyncRetry: () => void;
   onSignedOut: () => void;
   onSignedInDetected: (user: User) => void;
+  onBeforeSignOut?: () => Promise<void> | void;
 }
 
 export function useAuth({
@@ -45,6 +46,7 @@ export function useAuth({
   onSyncRetry,
   onSignedOut,
   onSignedInDetected,
+  onBeforeSignOut,
 }: UseAuthOptions) {
   const [authUser, setAuthUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
@@ -63,6 +65,8 @@ export function useAuth({
   const onSignedOutRef = useRef(onSignedOut);
   onSignedOutRef.current = onSignedOut;
   const onSignedInDetectedRef = useRef(onSignedInDetected);
+  const onBeforeSignOutRef = useRef(onBeforeSignOut);
+  onBeforeSignOutRef.current = onBeforeSignOut;
   onSignedInDetectedRef.current = onSignedInDetected;
   const setToastMessageRef = useRef(setToastMessage);
   setToastMessageRef.current = setToastMessage;
@@ -523,6 +527,7 @@ export function useAuth({
     setAuthBusy(true);
     try {
       await Promise.all([
+        Promise.resolve(onBeforeSignOutRef.current?.()),
         flushPendingCloudBuffers(),
         waitForPendingSignupRegistrations(),
       ]);

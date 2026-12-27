@@ -129,6 +129,7 @@ export interface StudySession {
   maxScore: number;
   accuracy: number;
   durationSec: number;
+  isDailyChallenge?: boolean;
 }
 
 export interface DailyActivity {

@@ -100,6 +100,7 @@ export interface PracticeSessionConfig {
   resumeQuestionId?: string;
   resumeFromLast?: boolean;
   exactQuestionJump?: boolean;
+  isDailyChallenge?: boolean;
 }
 
 interface PracticeSessionViewProps {
