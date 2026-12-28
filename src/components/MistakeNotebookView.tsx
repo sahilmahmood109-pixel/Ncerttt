@@ -24,6 +24,8 @@ import {
   QUESTION_BY_ID,
   ZOOLOGY_CHAPTERS,
 } from '../data';
+import { useStudyMedium } from '../context/MediumContext';
+import { getLocalizedQuestion } from '../utils/hindiContent';
 import {
   MistakeStatus,
   Question,
@@ -128,14 +130,18 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
     onUpdateMistakeStatus(questionId, nextStatus);
   };
 
+  const { medium, hindiPackVersion } = useStudyMedium();
+
   const allEntries = useMemo(() => {
     void overrideVersion;
+    void hindiPackVersion;
     return Object.values(progress.mistakes)
       .map((entry) => {
         const rawQ = QUESTION_BY_ID[entry.questionId];
+        const localized = rawQ ? getLocalizedQuestion(rawQ, medium) : undefined;
         return {
           entry,
-          question: rawQ ? { ...rawQ, options: [...rawQ.options] } : undefined,
+          question: localized ? { ...localized, options: [...localized.options] } : undefined,
           chapter: CHAPTER_BY_ID[entry.chapterId],
           attempt: progress.attempts[entry.questionId],
         };
@@ -147,7 +153,7 @@ export const MistakeNotebookView: React.FC<MistakeNotebookViewProps> = ({
         attempt: typeof item.attempt;
       } => Boolean(item.question && item.chapter))
       .sort((a, b) => b.entry.addedAt.localeCompare(a.entry.addedAt));
-  }, [progress.mistakes, progress.attempts, overrideVersion]);
+  }, [progress.mistakes, progress.attempts, overrideVersion, medium, hindiPackVersion]);
 
   const dueMistakes = useMemo(() => getDueMistakes(progress), [progress]);
   const dueMistakeIdSet = useMemo(

@@ -23,6 +23,8 @@ import type {
   PageWiseProgress,
   PageWisePyqTag,
 } from '../types/pagewise';
+import { useStudyMedium } from '../context/MediumContext';
+import { getCachedHindiPageWisePack } from '../utils/hindiContent';
 
 interface PageWiseViewProps {
   userUid: string | null;
@@ -155,10 +157,57 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
     [ensureChaptersLoaded, progress.lastChapterId, progress.lastPageNumber]
   );
 
+  const { isHindi, hindiPackVersion } = useStudyMedium();
+
   const activeChapter = useMemo(() => {
+    void hindiPackVersion;
     if (!selectedChapterId || !chaptersData) return null;
-    return chaptersData.find((c) => c.id === selectedChapterId) ?? null;
-  }, [chaptersData, selectedChapterId]);
+    const ch = chaptersData.find((c) => c.id === selectedChapterId) ?? null;
+    if (!ch || !isHindi) return ch;
+    const hi = getCachedHindiPageWisePack();
+    if (!hi) return ch;
+    return {
+      ...ch,
+      pages: ch.pages.map((p) => {
+        const pid = `${ch.id}::p${p.pageNumber}`;
+        const pageTr = hi[`page:${pid}`];
+        let textIdx = 0;
+        const localizedBlocks = p.blocks.map((b) => {
+          if (
+            b &&
+            typeof b.text === 'string' &&
+            b.type !== 'figure-badge' &&
+            b.type !== 'table-badge'
+          ) {
+            const trText = pageTr?.blocks?.[textIdx];
+            textIdx++;
+            if (typeof trText === 'string' && trText.trim()) {
+              return { ...b, text: trText };
+            }
+          }
+          return b;
+        });
+        const localizedMcqs = p.mcqs.map((m, mi) => {
+          const mTr = hi[`mcq:${pid}::${m.id || mi}`];
+          if (!mTr) return m;
+          return {
+            ...m,
+            question: mTr.question || m.question,
+            options:
+              Array.isArray(mTr.options) && mTr.options.length === m.options.length
+                ? (mTr.options as [string, string, string, string])
+                : m.options,
+            explanation: mTr.explanation || m.explanation,
+          };
+        });
+        return {
+          ...p,
+          blocks: localizedBlocks,
+          mcqs: localizedMcqs,
+        };
+      }),
+    };
+  }, [chaptersData, selectedChapterId, isHindi, hindiPackVersion]);
 
   const activePage = activeChapter?.pages[activePageIndex] ?? null;
 

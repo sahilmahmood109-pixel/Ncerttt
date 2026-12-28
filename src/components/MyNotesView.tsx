@@ -23,6 +23,8 @@ import {
   QUESTION_BY_ID,
   ZOOLOGY_CHAPTERS,
 } from '../data';
+import { useStudyMedium } from '../context/MediumContext';
+import { getLocalizedQuestion } from '../utils/hindiContent';
 import {
   Question,
   QuestionWhiteboard,
@@ -93,9 +95,11 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
   const [revealAll, setRevealAll] = useState(false);
   const [openStudios, setOpenStudios] = useState<Record<string, NoteStudioTab | null>>({});
   const [confirmClearBoardId, setConfirmClearBoardId] = useState<string | null>(null);
+  const { medium, hindiPackVersion } = useStudyMedium();
 
   const notedItems = useMemo(() => {
     void overrideVersion;
+    void hindiPackVersion;
     const idSet = new Set<string>();
 
     for (const [id, text] of Object.entries(progress.notes)) {
@@ -129,7 +133,8 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
     for (const id of idSet) {
       const rawQ = QUESTION_BY_ID[id];
       if (!rawQ) continue;
-      const chapter = CHAPTER_BY_ID[rawQ.chapterId];
+      const localized = getLocalizedQuestion(rawQ, medium);
+      const chapter = CHAPTER_BY_ID[localized.chapterId];
       if (!chapter) continue;
 
       const noteText = progress.notes[id] || progress.mistakes[id]?.note || '';
@@ -144,7 +149,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
         : 0;
 
       list.push({
-        question: { ...rawQ, options: [...rawQ.options] },
+        question: { ...localized, options: [...localized.options] },
         chapter,
         noteText,
         whiteboard: hasBoard ? wb : null,
@@ -161,7 +166,7 @@ export const MyNotesView: React.FC<MyNotesViewProps> = ({
     });
 
     return list;
-  }, [progress.notes, progress.mistakes, progress.whiteboards, progress.attempts, overrideVersion]);
+  }, [progress.notes, progress.mistakes, progress.whiteboards, progress.attempts, overrideVersion, medium, hindiPackVersion]);
 
   const counts = useMemo(() => {
     let textCount = 0;

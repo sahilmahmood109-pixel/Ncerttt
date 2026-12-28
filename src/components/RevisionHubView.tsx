@@ -22,6 +22,8 @@ import {
   FlashcardItem,
   buildPersonalFlashcards,
 } from '../data/flashcards';
+import { useStudyMedium } from '../context/MediumContext';
+import { getCachedHindiRevisionPack } from '../utils/hindiContent';
 import {
   ClassLevel,
   FlashcardStatus,
@@ -508,6 +510,24 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
     onUpdateFlashcardStatus,
   }) => {
     const prefersReduced = useReducedMotion();
+    const { isHindi, hindiPackVersion } = useStudyMedium();
+
+    const localizedCuratedCards = useMemo(() => {
+      void hindiPackVersion;
+      if (!isHindi) return CURATED_NCERT_FLASHCARDS;
+      const hi = getCachedHindiRevisionPack();
+      if (!hi) return CURATED_NCERT_FLASHCARDS;
+      return CURATED_NCERT_FLASHCARDS.map((c) => {
+        const tr = hi[`fc:${c.id}`];
+        if (!tr) return c;
+        return {
+          ...c,
+          frontPrompt: tr.frontPrompt || c.frontPrompt,
+          backAnswer: tr.backAnswer || c.backAnswer,
+          memoryTip: tr.memoryTip || c.memoryTip,
+        };
+      });
+    }, [isHindi, hindiPackVersion]);
 
     const { mistakeCards, bookmarkCards } = useMemo(
       () => buildPersonalFlashcards(progress),
@@ -515,8 +535,8 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
     );
 
     const allFlashcards = useMemo(() => {
-      return [...CURATED_NCERT_FLASHCARDS, ...mistakeCards, ...bookmarkCards];
-    }, [mistakeCards, bookmarkCards]);
+      return [...localizedCuratedCards, ...mistakeCards, ...bookmarkCards];
+    }, [localizedCuratedCards, mistakeCards, bookmarkCards]);
 
     const validFlashcardIdSet = useMemo(
       () => new Set(allFlashcards.map((c) => c.id)),
@@ -569,7 +589,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
       } else if (deckSubject === 'all') {
         base = allFlashcards;
       } else {
-        base = CURATED_NCERT_FLASHCARDS.filter((c) => c.subject === deckSubject);
+        base = localizedCuratedCards.filter((c) => c.subject === deckSubject);
       }
 
       const byClassAndStatus = base.filter((card) => {

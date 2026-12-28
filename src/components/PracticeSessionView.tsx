@@ -31,6 +31,8 @@ import {
   ZoologyDnaIllustration,
 } from './EdTechIllustrations';
 import { ALL_QUESTIONS, CHAPTER_BY_ID, QUESTION_BY_ID } from '../data';
+import { useStudyMedium } from '../context/MediumContext';
+import { getLocalizedQuestion } from '../utils/hindiContent';
 import {
   Question,
   QuestionWhiteboard,
@@ -247,12 +249,16 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
   onStartFocusedDrill,
   onOpenChapterStudy,
 }) => {
+  const { medium, hindiPackVersion, requestOnDemandHindiQuestions } = useStudyMedium();
+
   // Snapshot initial question list for mistake/bookmark drills so items don't vanish mid-session
   const baseQuestions = useMemo(() => {
     void overrideVersion;
+    void hindiPackVersion;
     const resolveFresh = (q: Question): Question => {
       const live = QUESTION_BY_ID[q.id] ?? q;
-      return { ...live, options: [...live.options] };
+      const localized = getLocalizedQuestion(live, medium);
+      return { ...localized, options: [...localized.options] };
     };
     if (config.source === 'custom') {
       return (config.customQuestions ?? []).map(resolveFresh);
@@ -284,9 +290,9 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
         .map(resolveFresh);
     }
     return ALL_QUESTIONS.map(resolveFresh);
-    // Intentionally scoped to config.id and overrideVersion so active drills stay stable while immediately reflecting live question fixes
+    // Intentionally scoped to config.id, overrideVersion, medium, and hindiPackVersion so active drills stay stable while immediately reflecting live question fixes & medium switches
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [config.id, overrideVersion]);
+  }, [config.id, overrideVersion, medium, hindiPackVersion]);
 
   const initialSectionValue: SectionType | 'all' = config.initialSection ?? 'all';
 
@@ -535,6 +541,11 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
   useEffect(() => {
     questionStartMsRef.current = Date.now();
   }, [currentQuestion?.id]);
+
+  useEffect(() => {
+    if (medium !== 'hi' || filteredQuestions.length === 0) return;
+    requestOnDemandHindiQuestions(filteredQuestions.slice(safeIndex, safeIndex + 6));
+  }, [medium, safeIndex, filteredQuestions, requestOnDemandHindiQuestions]);
 
   const flushCurrentQuestionElapsed = () => {
     if (config.mode !== 'test' || !currentQuestion) return;

@@ -13,6 +13,7 @@ const REMOTE_ONLY_IN_APK_PREFIXES = [
   '/assets/sahil-chemistry/',
   '/assets/sahil-chemistry-sol/',
   '/assets/pyq-diagrams/',
+  '/data/hi/',
 ];
 
 function isCapacitorNative(): boolean {

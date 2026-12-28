@@ -22,6 +22,8 @@ import {
   QUESTION_BY_ID,
   ZOOLOGY_CHAPTERS,
 } from '../data';
+import { useStudyMedium } from '../context/MediumContext';
+import { getLocalizedQuestion } from '../utils/hindiContent';
 import {
   Question,
   QuestionWhiteboard,
@@ -86,23 +88,27 @@ export const BookmarksView: React.FC<BookmarksViewProps> = ({
   const [revealAll, setRevealAll] = useState(false);
   const [openBoardIds, setOpenBoardIds] = useState<Record<string, boolean>>({});
 
+  const { medium, hindiPackVersion } = useStudyMedium();
+
   const bookmarkedItems = useMemo(() => {
     void overrideVersion;
+    void hindiPackVersion;
     return progress.bookmarks
       .map((id) => {
         const rawQ = QUESTION_BY_ID[id];
         if (!rawQ) return null;
-        const chapter = CHAPTER_BY_ID[rawQ.chapterId];
+        const localized = getLocalizedQuestion(rawQ, medium);
+        const chapter = CHAPTER_BY_ID[localized.chapterId];
         if (!chapter) return null;
         return {
-          question: { ...rawQ, options: [...rawQ.options] },
+          question: { ...localized, options: [...localized.options] },
           chapter,
         };
       })
       .filter((item): item is { question: Question; chapter: NonNullable<typeof CHAPTER_BY_ID[string]> } =>
         Boolean(item)
       );
-  }, [progress.bookmarks, overrideVersion]);
+  }, [progress.bookmarks, overrideVersion, medium, hindiPackVersion]);
 
   const filteredItems = useMemo(() => {
     const qLower = query.trim().toLowerCase();

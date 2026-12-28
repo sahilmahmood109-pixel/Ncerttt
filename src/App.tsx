@@ -11,6 +11,8 @@ import {
 } from 'lucide-react';
 import { AppSidebar } from './components/AppSidebar';
 import { AppTopBar } from './components/AppTopBar';
+import { MediumSelectorBannerSlot } from './components/MediumSelectorBanner';
+import { MediumProvider } from './context/MediumContext';
 import { useEditorCloudSync } from './hooks/useEditorCloudSync';
 import {
   CATALOG_TOTAL_CHAPTERS,
@@ -1909,7 +1911,8 @@ export default function App() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MediumProvider userUid={authUser?.uid ?? null}>
+      <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#F6F7FB] dark:bg-[#0B0C11] text-zinc-900 dark:text-zinc-100 flex">
         {/* Desktop Sidebar */}
         <aside className="kyn-app-chrome hidden lg:flex lg:flex-col w-60 fixed inset-y-0 left-0 border-r-2 border-zinc-200/90 dark:border-zinc-800/90 bg-white dark:bg-[#111218] z-30">
@@ -2014,6 +2017,7 @@ export default function App() {
                 </button>
               </div>
             )}
+            <MediumSelectorBannerSlot isSignedIn={Boolean(authUser)} />
             <div key={activeView} className="kyn-tab-enter">
               <Suspense
                 fallback={
@@ -2909,6 +2913,7 @@ export default function App() {
           </Suspense>
         )}
       </div>
-    </MotionConfig>
+      </MotionConfig>
+    </MediumProvider>
   );
 }

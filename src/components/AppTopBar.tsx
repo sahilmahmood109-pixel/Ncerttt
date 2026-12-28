@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Menu, Loader2, CloudOff, Search, Sun, Moon } from 'lucide-react';
+import { Menu, Loader2, CloudOff, Search, Sun, Moon, BookOpen } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import type { AppView } from '../types/app';
 import { MOTION_EASE, SyncCheckIcon } from './MotionPrimitives';
+import { useStudyMedium } from '../context/MediumContext';
 
 export const TOP_BAR_TITLES: Record<AppView, string> = {
   dashboard: 'Dashboard',
@@ -58,6 +59,7 @@ export const AppTopBar: React.FC<AppTopBarProps> = ({
   onToggleTheme,
 }) => {
   const topBarTitle = TOP_BAR_TITLES[activeView] ?? 'Practice Session';
+  const { medium, hindiLoading, toggleMedium } = useStudyMedium();
 
   return (
     <header className="kyn-app-chrome sticky top-0 z-20 h-[calc(3.75rem+env(safe-area-inset-top,0px))] pt-safe px-3 sm:px-6 lg:px-8 border-b-2 border-zinc-200/90 dark:border-zinc-800/90 bg-[#F6F7FB]/98 dark:bg-[#0B0C11]/98 lg:bg-[#F6F7FB]/92 lg:dark:bg-[#0B0C11]/92 flex items-center justify-between gap-2 sm:gap-3">
@@ -82,6 +84,31 @@ export const AppTopBar: React.FC<AppTopBarProps> = ({
       </div>
 
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        {authUser && (
+          <button
+            type="button"
+            onClick={toggleMedium}
+            title={
+              medium === 'hi'
+                ? 'Hindi Medium active · Tap to switch to English Medium'
+                : 'English Medium active · Tap to switch to Hindi Medium'
+            }
+            aria-label="Switch Study Medium"
+            className={`h-9 px-2 sm:px-2.5 rounded-xl border-2 border-b-[3px] text-[11px] font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer active:translate-y-[1px] active:border-b-2 transition-all ${
+              medium === 'hi'
+                ? 'border-sky-400 dark:border-sky-700 bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300'
+                : 'border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#15161F] text-zinc-700 dark:text-zinc-200 hover:border-sky-400'
+            }`}
+          >
+            {hindiLoading ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
+            ) : (
+              <BookOpen className="w-3.5 h-3.5 shrink-0" />
+            )}
+            <span>{medium === 'hi' ? 'हिंदी' : 'EN'}</span>
+          </button>
+        )}
+
         {syncState === 'syncing' || syncState === 'connecting' ? (
           <span
             role="status"

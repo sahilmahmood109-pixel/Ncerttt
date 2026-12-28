@@ -18,6 +18,8 @@ import {
   type CruxCategory,
   type CruxCategoryId,
 } from '../utils/cruxBuilder';
+import { useStudyMedium } from '../context/MediumContext';
+import { getCachedHindiCruxPack } from '../utils/hindiContent';
 
 interface CruxViewProps {
   userUid: string | null;
