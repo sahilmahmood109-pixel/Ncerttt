@@ -22,8 +22,11 @@ export interface CruxNoteItem {
   isException?: boolean;
 }
 
+export type CruxQuestionType = 'Recall' | 'Statement I/II' | 'Match Column' | 'Trap';
+
 export interface CruxQuizItem {
   id: string;
+  questionType: CruxQuestionType;
   question: string;
   options: [string, string, string, string];
   correctIndex: 0 | 1 | 2 | 3;
@@ -34,6 +37,8 @@ export interface CruxQuizItem {
 export interface CruxCategory {
   id: CruxCategoryId;
   subject: 'biology' | 'chemistry';
+  displayMode: 'table' | 'cards';
+  tableHeaders?: [string, string, string];
   title: string;
   shortTitle: string;
   description: string;
@@ -76,6 +81,7 @@ function pickDistractors(
 
 function buildQuizItem(
   id: string,
+  questionType: CruxQuestionType,
   question: string,
   correct: string,
   distractors: string[],
@@ -95,6 +101,7 @@ function buildQuizItem(
   options[slot] = tmp;
   return {
     id,
+    questionType,
     question,
     options,
     correctIndex: slot,
@@ -114,29 +121,190 @@ function bioEntryToNote(e: BioVaultEntry): CruxNoteItem {
   };
 }
 
+function buildMatchColumnQuizzes(
+  pairs: { id: string; left: string; right: string; ref: string }[],
+  prefix: string,
+  col1Title: string,
+  col2Title: string
+): CruxQuizItem[] {
+  const clean = pairs.filter(
+    (p) => p.left.length <= 65 && p.right.length <= 85 && p.left !== p.right
+  );
+  const quizzes: CruxQuizItem[] = [];
+  for (let i = 0; i + 3 < clean.length; i += 4) {
+    const g = clean.slice(i, i + 4);
+    const uniqueRights = new Set(g.map((x) => x.right.toLowerCase()));
+    if (uniqueRights.size < 4) continue;
+
+    // Shuffle Column II display order deterministically (1->2, 2->0, 3->3, 4->1)
+    const perm = [2, 0, 3, 1];
+    const col2 = perm.map((pIdx) => g[pIdx].right);
+    const ansFor = (rowIdx: number) => perm.indexOf(rowIdx) + 1;
+
+    const correctCode = `A-(${ansFor(0)}), B-(${ansFor(1)}), C-(${ansFor(2)}), D-(${ansFor(3)})`;
+    const d1 = `A-(${ansFor(1)}), B-(${ansFor(0)}), C-(${ansFor(2)}), D-(${ansFor(3)})`;
+    const d2 = `A-(${ansFor(0)}), B-(${ansFor(2)}), C-(${ansFor(1)}), D-(${ansFor(3)})`;
+    const d3 = `A-(${ansFor(3)}), B-(${ansFor(1)}), C-(${ansFor(0)}), D-(${ansFor(2)})`;
+
+    const qText =
+      `Match ${col1Title} (Column I) with ${col2Title} (Column II):\n` +
+      `A. ${g[0].left}   |   (1) ${col2[0]}\n` +
+      `B. ${g[1].left}   |   (2) ${col2[1]}\n` +
+      `C. ${g[2].left}   |   (3) ${col2[2]}\n` +
+      `D. ${g[3].left}   |   (4) ${col2[3]}`;
+
+    const expl = g.map((x) => `${x.left} → ${x.right}`).join(' | ');
+    const item = buildQuizItem(
+      `${prefix}-match-${i}`,
+      'Match Column',
+      qText,
+      correctCode,
+      [d1, d2, d3],
+      expl,
+      g[0].ref
+    );
+    if (item) quizzes.push(item);
+  }
+  return quizzes;
+}
+
+function buildStatementQuizzes(
+  pairs: { id: string; subject: string; fact: string; ref: string }[],
+  prefix: string,
+  joiner: string
+): CruxQuizItem[] {
+  const clean = pairs.filter((p) => p.fact.length <= 125);
+  const quizzes: CruxQuizItem[] = [];
+  for (let i = 0; i + 2 < clean.length; i += 3) {
+    const a = clean[i];
+    const b = clean[i + 1];
+    const swap = clean[i + 2];
+    if (a.fact === b.fact || b.fact === swap.fact || a.fact === swap.fact) continue;
+
+    const mode = hashSeed(a.id) % 3;
+    let s1 = `${a.subject} ${joiner} ${a.fact}`;
+    let s2 = `${b.subject} ${joiner} ${b.fact}`;
+    let correctIdx: 0 | 1 | 2 | 3 = 0;
+    let expl = `Both Statement I and Statement II are accurate NCERT facts (${a.ref}).`;
+
+    if (mode === 1) {
+      s1 = `${a.subject} ${joiner} ${swap.fact}`;
+      correctIdx = 3;
+      expl = `Statement I is incorrect (${a.subject} → ${a.fact}); Statement II is correct.`;
+    } else if (mode === 2) {
+      s2 = `${b.subject} ${joiner} ${swap.fact}`;
+      correctIdx = 2;
+      expl = `Statement I is correct; Statement II is incorrect (${b.subject} → ${b.fact}).`;
+    }
+
+    quizzes.push({
+      id: `${prefix}-stmt-${i}`,
+      questionType: 'Statement I/II',
+      question: `Consider the following NCERT statements:\nStatement I: ${s1}.\nStatement II: ${s2}.\n\nChoose the correct option:`,
+      options: [
+        'Both Statement I and Statement II are correct',
+        'Both Statement I and Statement II are incorrect',
+        'Statement I is correct but Statement II is incorrect',
+        'Statement I is incorrect but Statement II is correct',
+      ],
+      correctIndex: correctIdx,
+      explanation: expl,
+      chapterRef: a.ref,
+    });
+  }
+  return quizzes;
+}
+
+function buildIncorrectPairQuizzes(
+  pairs: { id: string; left: string; right: string; ref: string }[],
+  prefix: string,
+  title: string
+): CruxQuizItem[] {
+  const clean = pairs.filter((p) => p.left.length <= 55 && p.right.length <= 75);
+  const quizzes: CruxQuizItem[] = [];
+  for (let i = 0; i + 4 < clean.length; i += 5) {
+    const g = clean.slice(i, i + 4);
+    const alt = clean[i + 4];
+    if (g.some((x) => x.right === alt.right)) continue;
+    const trapPos = hashSeed(g[0].id) % 4;
+    const target = g[trapPos];
+    const wrongLine = `${target.left} — ${alt.right}`;
+    const validLines = g
+      .filter((_, idx) => idx !== trapPos)
+      .map((x) => `${x.left} — ${x.right}`);
+
+    const item = buildQuizItem(
+      `${prefix}-trap-${i}`,
+      'Trap',
+      `Which of the following ${title} pairs is INCORRECTLY matched?`,
+      wrongLine,
+      validLines,
+      `Incorrect match: ${target.left} actually corresponds to "${target.right}" (${target.ref}).`,
+      target.ref
+    );
+    if (item) quizzes.push(item);
+  }
+  return quizzes;
+}
+
+function interleaveHighAndRecall(
+  highLevel: CruxQuizItem[],
+  recall: CruxQuizItem[]
+): CruxQuizItem[] {
+  const result: CruxQuizItem[] = [];
+  let hi = 0;
+  let ri = 0;
+  while (hi < highLevel.length || ri < recall.length) {
+    if (hi < highLevel.length) result.push(highLevel[hi++]);
+    if (hi < highLevel.length) result.push(highLevel[hi++]);
+    if (ri < recall.length) result.push(recall[ri++]);
+  }
+  return result;
+}
+
 function buildBioQuizzes(
   entries: BioVaultEntry[],
   prefix: string,
   makeQuestion: (e: BioVaultEntry) => string,
-  getAnswer: (e: BioVaultEntry) => string
+  getAnswer: (e: BioVaultEntry) => string,
+  matchCfg: { col1: string; col2: string; joiner: string; pairTitle: string; invertPairs?: boolean }
 ): CruxQuizItem[] {
   const pool = entries.map(getAnswer);
-  const quizzes: CruxQuizItem[] = [];
+  const recall: CruxQuizItem[] = [];
   for (const e of entries) {
     const correct = getAnswer(e);
     if (!correct || correct.length > 150) continue;
     const dist = pickDistractors(pool, correct, hashSeed(e.id));
     const item = buildQuizItem(
       `${prefix}-${e.id}`,
+      'Recall',
       makeQuestion(e),
       correct,
       dist,
       `${e.prompt}: ${e.answer} (${e.chapterRef})`,
       e.chapterRef
     );
-    if (item) quizzes.push(item);
+    if (item) recall.push(item);
   }
-  return quizzes;
+
+  const pairs = entries.map((e) => ({
+    id: e.id,
+    left: matchCfg.invertPairs ? e.answer : e.prompt,
+    right: matchCfg.invertPairs ? e.prompt : e.answer,
+    ref: e.chapterRef,
+  }));
+
+  const highLevel = [
+    ...buildMatchColumnQuizzes(pairs, prefix, matchCfg.col1, matchCfg.col2),
+    ...buildStatementQuizzes(
+      entries.map((e) => ({ id: e.id, subject: e.prompt, fact: e.answer, ref: e.chapterRef })),
+      prefix,
+      matchCfg.joiner
+    ),
+    ...buildIncorrectPairQuizzes(pairs, prefix, matchCfg.pairTitle),
+  ];
+
+  return interleaveHighAndRecall(highLevel, recall);
 }
 
 function formatInorgChapterRef(e: InorganicVaultEntry): string {
@@ -158,25 +326,45 @@ function inorgEntryToNote(e: InorganicVaultEntry): CruxNoteItem {
 
 function buildInorgQuizzes(
   entries: InorganicVaultEntry[],
-  prefix: string
+  prefix: string,
+  pairTitle: string
 ): CruxQuizItem[] {
   const trendPool = entries.map((e) => e.trend).filter((t) => t.length <= 130);
-  const quizzes: CruxQuizItem[] = [];
+  const recall: CruxQuizItem[] = [];
   for (const e of entries) {
     if (e.trend.length > 130) continue;
     const dist = pickDistractors(trendPool, e.trend, hashSeed(e.id));
     const ref = formatInorgChapterRef(e);
     const item = buildQuizItem(
       `${prefix}-${e.id}`,
+      e.isException ? 'Trap' : 'Recall',
       `Which of the following correctly represents "${e.property}"?`,
       e.trend,
       dist,
       `${e.trend} — ${e.reason} (${ref})`,
       ref
     );
-    if (item) quizzes.push(item);
+    if (item) recall.push(item);
   }
-  return quizzes;
+
+  const pairs = entries.map((e) => ({
+    id: e.id,
+    left: e.property,
+    right: e.trend,
+    ref: formatInorgChapterRef(e),
+  }));
+
+  const highLevel = [
+    ...buildMatchColumnQuizzes(pairs, prefix, 'Property', 'NCERT Order / Trend'),
+    ...buildStatementQuizzes(
+      entries.map((e) => ({ id: e.id, subject: e.property, fact: e.trend, ref: formatInorgChapterRef(e) })),
+      prefix,
+      'follows the order'
+    ),
+    ...buildIncorrectPairQuizzes(pairs, prefix, pairTitle),
+  ];
+
+  return interleaveHighAndRecall(highLevel, recall);
 }
 
 let cachedCategories: CruxCategory[] | null = null;
@@ -192,36 +380,60 @@ export function getCruxCategories(): CruxCategory[] {
   const inorgTrends = INORGANIC_VAULT_ENTRIES.filter((e) => !e.isException);
   const inorgExceptions = INORGANIC_VAULT_ENTRIES.filter((e) => Boolean(e.isException));
 
-  // Named reactions quizzes (test both Reagents -> Reaction Name and Reaction Name -> Product/KeyNote)
   const rxnNamesPool = CRUX_NAMED_REACTIONS.map((r) => r.name);
   const rxnReagentsPool = CRUX_NAMED_REACTIONS.map((r) => r.reagents);
-  const namedReactionQuizzes: CruxQuizItem[] = [];
+  const rxnRecall: CruxQuizItem[] = [];
   for (const r of CRUX_NAMED_REACTIONS) {
     const q1 = buildQuizItem(
       `crux-nr-name-${r.id}`,
+      'Recall',
       `Which named reaction uses "${r.reagents}" for: ${r.conversion}?`,
       r.name,
       pickDistractors(rxnNamesPool, r.name, hashSeed(r.id)),
       `${r.name}: ${r.conversion}. ${r.keyNote}`,
       r.chapterRef
     );
-    if (q1) namedReactionQuizzes.push(q1);
+    if (q1) rxnRecall.push(q1);
 
     const q2 = buildQuizItem(
       `crux-nr-reag-${r.id}`,
+      'Recall',
       `Select the correct reagent(s) for ${r.name}:`,
       r.reagents,
       pickDistractors(rxnReagentsPool, r.reagents, hashSeed(r.id + 'r')),
       `${r.name} uses ${r.reagents}. ${r.keyNote}`,
       r.chapterRef
     );
-    if (q2) namedReactionQuizzes.push(q2);
+    if (q2) rxnRecall.push(q2);
   }
+
+  const rxnPairs = CRUX_NAMED_REACTIONS.map((r) => ({
+    id: r.id,
+    left: r.name,
+    right: r.reagents,
+    ref: r.chapterRef,
+  }));
+  const rxnHighLevel = [
+    ...buildMatchColumnQuizzes(rxnPairs, 'crux-nr', 'Named Reaction', 'Reagents'),
+    ...buildStatementQuizzes(
+      CRUX_NAMED_REACTIONS.map((r) => ({
+        id: r.id,
+        subject: r.name,
+        fact: `${r.reagents} (${r.conversion})`,
+        ref: r.chapterRef,
+      })),
+      'crux-nr',
+      'uses'
+    ),
+    ...buildIncorrectPairQuizzes(rxnPairs, 'crux-nr', 'Named Reaction & Reagent'),
+  ];
 
   cachedCategories = [
     {
       id: 'shapes-sizes',
       subject: 'biology',
+      displayMode: 'table',
+      tableHeaders: ['Structure / Organism', 'Shape / Size', 'NCERT Ref'],
       title: 'Shapes & Sizes in Biology',
       shortTitle: 'Shapes & Sizes',
       description: 'Every cell, organelle, microbe & DNA dimension/shape in Class 11 & 12 Biology NCERT.',
@@ -231,12 +443,15 @@ export function getCruxCategories(): CruxCategory[] {
         shapesSizesEntries,
         'crux-ss',
         (e) => `What is the NCERT shape/size of "${e.prompt}"?`,
-        (e) => e.answer
+        (e) => e.answer,
+        { col1: 'Structure', col2: 'Shape / Size', joiner: 'has NCERT dimension/shape:', pairTitle: 'Structure & Size' }
       ),
     },
     {
       id: 'scientists',
       subject: 'biology',
+      displayMode: 'table',
+      tableHeaders: ['Scientist', 'Discovery / Contribution', 'NCERT Ref'],
       title: 'Scientists & Discoveries',
       shortTitle: 'Scientists',
       description: 'All NCERT biologists, contributions, laws, and landmark experiments.',
@@ -246,12 +461,15 @@ export function getCruxCategories(): CruxCategory[] {
         scientistEntries,
         'crux-sci',
         (e) => `Which scientist is associated with: "${e.answer}"?`,
-        (e) => e.prompt
+        (e) => e.prompt,
+        { col1: 'Scientist', col2: 'Discovery', joiner: 'is credited with:', pairTitle: 'Scientist & Discovery' }
       ),
     },
     {
       id: 'years',
       subject: 'biology',
+      displayMode: 'table',
+      tableHeaders: ['Year', 'Milestone / Discovery', 'NCERT Ref'],
       title: 'All Years in Biology NCERT',
       shortTitle: 'NCERT Years',
       description: 'Every discovery year, environmental act, protocol & milestone in NCERT.',
@@ -261,12 +479,14 @@ export function getCruxCategories(): CruxCategory[] {
         yearEntries,
         'crux-yr',
         (e) => `In which year did this NCERT milestone occur: "${e.answer}"?`,
-        (e) => e.prompt
+        (e) => e.prompt,
+        { col1: 'Year', col2: 'Milestone', joiner: 'corresponds to:', pairTitle: 'Year & Milestone' }
       ),
     },
     {
       id: 'examples',
       subject: 'biology',
+      displayMode: 'cards',
       title: 'All Biology NCERT Examples',
       shortTitle: 'Bio Examples',
       description: 'Complete Kingdom, Morphology, Reproduction, Microbes & Ecology examples.',
@@ -276,32 +496,37 @@ export function getCruxCategories(): CruxCategory[] {
         exampleEntries,
         'crux-ex',
         (e) => `Which of the following represents NCERT examples for "${e.prompt}"?`,
-        (e) => e.answer
+        (e) => e.answer,
+        { col1: 'Category / Topic', col2: 'NCERT Examples', joiner: 'includes:', pairTitle: 'Category & Examples' }
       ),
     },
     {
       id: 'inorganic-trends',
       subject: 'chemistry',
+      displayMode: 'cards',
       title: 'Inorganic Chemistry Trends',
       shortTitle: 'Inorganic Trends',
       description: 'Periodicity, s/p/d/f-block orders, thermal stability, acidic/basic trends.',
       accent: 'sky',
       notes: inorgTrends.map(inorgEntryToNote),
-      quizzes: buildInorgQuizzes(inorgTrends, 'crux-it'),
+      quizzes: buildInorgQuizzes(inorgTrends, 'crux-it', 'Inorganic Property & Trend'),
     },
     {
       id: 'inorganic-exceptions',
       subject: 'chemistry',
+      displayMode: 'cards',
       title: 'Inorganic Chemistry Exceptions',
       shortTitle: 'Inorganic Exceptions',
       description: 'Every anomalous order, inert pair, IE/EGE swap & bond-energy exception in NCERT.',
       accent: 'rose',
       notes: inorgExceptions.map(inorgEntryToNote),
-      quizzes: buildInorgQuizzes(inorgExceptions, 'crux-ie'),
+      quizzes: buildInorgQuizzes(inorgExceptions, 'crux-ie', 'Inorganic Exception & Order'),
     },
     {
       id: 'named-reactions',
       subject: 'chemistry',
+      displayMode: 'table',
+      tableHeaders: ['Reaction & Reagents', 'Conversion & Key Trap', 'Chapter'],
       title: 'Named Organic Reactions',
       shortTitle: 'Named Reactions',
       description: 'All Class 11 & 12 NCERT Organic named reactions, reagents & traps.',
@@ -315,7 +540,7 @@ export function getCruxCategories(): CruxCategory[] {
         chapterRef: r.chapterRef,
         classLevel: r.classLevel,
       })),
-      quizzes: namedReactionQuizzes,
+      quizzes: interleaveHighAndRecall(rxnHighLevel, rxnRecall),
     },
   ];
 

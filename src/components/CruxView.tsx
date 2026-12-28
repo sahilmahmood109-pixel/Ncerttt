@@ -422,44 +422,104 @@ export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
             </div>
           </div>
 
-          <div className="space-y-2.5">
-            {filteredNotes.map((item) => (
-              <div
-                key={item.id}
-                className={`rounded-2xl border-2 border-b-[4px] p-4 bg-white dark:bg-[#15161F] space-y-1.5 ${
-                  item.isException
-                    ? 'border-rose-200 dark:border-rose-900/70'
-                    : 'border-zinc-200 dark:border-zinc-800'
-                }`}
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <h3 className="text-sm sm:text-base font-black text-zinc-900 dark:text-zinc-50">
-                      {item.title}
-                    </h3>
-                    {item.subtitle && (
-                      <p className="text-xs font-bold text-sky-600 dark:text-sky-400 mt-0.5">
-                        {item.subtitle}
-                      </p>
-                    )}
-                  </div>
-                  <span className="px-2.5 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[10.5px] font-extrabold text-zinc-500 dark:text-zinc-400 shrink-0">
-                    {item.chapterRef}
-                  </span>
-                </div>
-
-                <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-100 leading-relaxed">
-                  {item.detail}
-                </p>
-
-                {item.extra && (
-                  <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-900/60 rounded-xl px-3 py-2 border border-zinc-200/70 dark:border-zinc-800">
-                    {item.extra}
-                  </p>
-                )}
+          {activeCategory.displayMode === 'table' ? (
+            <div className="rounded-2xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b-2 border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70">
+                      <th className="px-4 py-3 text-[11px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                        {activeCategory.tableHeaders?.[0] ?? 'Item'}
+                      </th>
+                      <th className="px-4 py-3 text-[11px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                        {activeCategory.tableHeaders?.[1] ?? 'Detail'}
+                      </th>
+                      <th className="px-4 py-3 text-[11px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
+                        {activeCategory.tableHeaders?.[2] ?? 'NCERT Ref'}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
+                    {filteredNotes.map((item, idx) => (
+                      <tr
+                        key={item.id}
+                        className={
+                          idx % 2 === 1
+                            ? 'bg-zinc-50/50 dark:bg-zinc-900/25'
+                            : 'bg-white dark:bg-transparent'
+                        }
+                      >
+                        <td className="px-4 py-3 align-top min-w-[160px]">
+                          <div className="text-sm font-black text-zinc-900 dark:text-zinc-50">
+                            {item.title}
+                          </div>
+                          {item.subtitle && (
+                            <div className="text-xs font-bold text-sky-600 dark:text-sky-400 mt-0.5">
+                              {item.subtitle}
+                            </div>
+                          )}
+                        </td>
+                        <td className="px-4 py-3 align-top min-w-[220px]">
+                          <div className="text-sm font-semibold text-zinc-800 dark:text-zinc-100 leading-snug">
+                            {item.detail}
+                          </div>
+                          {item.extra && (
+                            <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-1">
+                              {item.extra}
+                            </div>
+                          )}
+                        </td>
+                        <td className="px-4 py-3 align-top whitespace-nowrap">
+                          <span className="px-2 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[10.5px] font-extrabold text-zinc-500 dark:text-zinc-400">
+                            {item.chapterRef}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-            ))}
-          </div>
+            </div>
+          ) : (
+            <div className="space-y-2.5">
+              {filteredNotes.map((item) => (
+                <div
+                  key={item.id}
+                  className={`rounded-2xl border-2 border-b-[4px] p-4 bg-white dark:bg-[#15161F] space-y-1.5 ${
+                    item.isException
+                      ? 'border-rose-200 dark:border-rose-900/70'
+                      : 'border-zinc-200 dark:border-zinc-800'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <h3 className="text-sm sm:text-base font-black text-zinc-900 dark:text-zinc-50">
+                        {item.title}
+                      </h3>
+                      {item.subtitle && (
+                        <p className="text-xs font-bold text-sky-600 dark:text-sky-400 mt-0.5">
+                          {item.subtitle}
+                        </p>
+                      )}
+                    </div>
+                    <span className="px-2.5 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[10.5px] font-extrabold text-zinc-500 dark:text-zinc-400 shrink-0">
+                      {item.chapterRef}
+                    </span>
+                  </div>
+
+                  <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-100 leading-relaxed">
+                    {item.detail}
+                  </p>
+
+                  {item.extra && (
+                    <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-900/60 rounded-xl px-3 py-2 border border-zinc-200/70 dark:border-zinc-800">
+                      {item.extra}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </motion.div>
       ) : (
         <motion.div
@@ -496,16 +556,30 @@ export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
             const selected = progress.answers[q.id];
             const isAnswered = selected !== undefined;
             const isCorrect = isAnswered && selected === q.correctIndex;
+            const typeBadgeClass =
+              q.questionType === 'Match Column'
+                ? 'bg-violet-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300'
+                : q.questionType === 'Statement I/II'
+                ? 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
+                : q.questionType === 'Trap'
+                ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
+                : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300';
 
             return (
               <div
                 key={q.id}
                 className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-4 sm:p-6 space-y-3.5"
               >
-                <p className="text-[15px] sm:text-base font-bold text-zinc-900 dark:text-zinc-50 leading-snug">
-                  <span className="text-violet-600 dark:text-violet-400 font-black mr-2">
-                    Q.{qIdx + 1}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-violet-600 dark:text-violet-400 text-xs font-black uppercase tracking-wider">
+                    Question {qIdx + 1}
                   </span>
+                  <span className={`px-2.5 py-0.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider ${typeBadgeClass}`}>
+                    {q.questionType}
+                  </span>
+                </div>
+
+                <p className="text-[14.5px] sm:text-base font-bold text-zinc-900 dark:text-zinc-50 leading-relaxed whitespace-pre-line">
                   {q.question}
                 </p>
 
