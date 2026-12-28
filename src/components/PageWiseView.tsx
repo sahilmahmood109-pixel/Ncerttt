@@ -171,22 +171,33 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
       pages: ch.pages.map((p) => {
         const pid = `${ch.id}::p${p.pageNumber}`;
         const pageTr = hi[`page:${pid}`];
-        let textIdx = 0;
-        const localizedBlocks = p.blocks.map((b) => {
+        let localizedBlocks = p.blocks;
+        if (Array.isArray(pageTr?.blocks) && pageTr.blocks.length > 0) {
           if (
-            b &&
-            typeof b.text === 'string' &&
-            b.type !== 'figure-badge' &&
-            b.type !== 'table-badge'
+            typeof pageTr.blocks[0] === 'object' &&
+            pageTr.blocks[0] !== null &&
+            'text' in pageTr.blocks[0]
           ) {
-            const trText = pageTr?.blocks?.[textIdx];
-            textIdx++;
-            if (typeof trText === 'string' && trText.trim()) {
-              return { ...b, text: trText };
-            }
+            localizedBlocks = pageTr.blocks;
+          } else {
+            let textIdx = 0;
+            localizedBlocks = p.blocks.map((b) => {
+              if (
+                b &&
+                typeof b.text === 'string' &&
+                b.type !== 'figure-badge' &&
+                b.type !== 'table-badge'
+              ) {
+                const trText = pageTr.blocks[textIdx];
+                textIdx++;
+                if (typeof trText === 'string' && trText.trim()) {
+                  return { ...b, text: trText };
+                }
+              }
+              return b;
+            });
           }
-          return b;
-        });
+        }
         const localizedMcqs = p.mcqs.map((m, mi) => {
           const mTr = hi[`mcq:${pid}::${m.id || mi}`];
           if (!mTr) return m;
@@ -202,6 +213,10 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
         });
         return {
           ...p,
+          topicTitle:
+            typeof pageTr?.topicTitle === 'string' && pageTr.topicTitle.trim()
+              ? pageTr.topicTitle
+              : p.topicTitle,
           blocks: localizedBlocks,
           mcqs: localizedMcqs,
         };

@@ -13,9 +13,15 @@ if (!API_KEY) {
 
 const API_URL = 'https://api.xkiro.com/v1/chat/completions';
 const MODELS = [
-  'qwen/qwen3.7-flash:free',
+  'sensenova/sensenova-6.8-flash-lite',
+  'stealth/crux-alpha:free',
   'cohere/command-a',
-  'cohere/command-a-translate',
+  'sensenova/sensenova-6.8-flash-lite',
+  'qwen/qwen3.7-flash:free',
+  'sensenova/sensenova-6.8-flash-lite',
+  'stealth/crux-alpha:free',
+  'cohere/command-a',
+  'sensenova/sensenova-6.8-flash-lite',
   'qwen/qwen3.8-omni-flash:free',
 ];
 
@@ -48,7 +54,7 @@ function extractJsonArray(raw: string): any[] {
 async function callXkiro(items: any[], attempt = 0): Promise<any[]> {
   const model = MODELS[attempt % MODELS.length];
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 55_000);
+  const timer = setTimeout(() => controller.abort(), 60_000);
   try {
     const res = await fetch(API_URL, {
       method: 'POST',
@@ -70,8 +76,8 @@ async function callXkiro(items: any[], attempt = 0): Promise<any[]> {
       const txt = await res.text().catch(() => '');
       if (res.status === 429) {
         const m = txt.match(/Retry after\s+(\d+)s/i);
-        const waitSec = m ? Number(m[1]) + 1 : Math.min(60, 5 * (attempt + 1));
-        if (attempt < 10) {
+        const waitSec = m ? Math.min(20, Number(m[1]) + 1) : 5;
+        if (attempt < 5) {
           await new Promise((r) => setTimeout(r, waitSec * 1000));
           return callXkiro(items, attempt + 1);
         }
@@ -85,8 +91,8 @@ async function callXkiro(items: any[], attempt = 0): Promise<any[]> {
     if (!Array.isArray(parsed)) throw new Error('Parsed result is not an array');
     return parsed;
   } catch (err: any) {
-    if (attempt < 6) {
-      const delay = 2000 * (attempt + 1);
+    if (attempt < 3) {
+      const delay = 1500 * (attempt + 1);
       await new Promise((r) => setTimeout(r, delay));
       return callXkiro(items, attempt + 1);
     }
@@ -130,13 +136,13 @@ async function translateInBatches<T extends { id: string }>(
     fs.writeFileSync(outFile, JSON.stringify(existing));
   };
 
-  async function worker() {
+  async function worker(workerIdx: number) {
     while (true) {
       const idx = nextIdx++;
       if (idx >= batches.length) break;
       const batch = batches[idx];
       try {
-        const translated = await callXkiro(batch);
+        const translated = await callXkiro(batch, workerIdx);
         const byId = new Map<string, any>();
         for (const t of translated) {
           if (t && typeof t.id === 'string') byId.set(t.id, t);
@@ -162,32 +168,43 @@ async function translateInBatches<T extends { id: string }>(
     }
   }
 
-  await Promise.all(Array.from({ length: Math.min(concurrency, batches.length) }, () => worker()));
+  await Promise.all(Array.from({ length: Math.min(concurrency, batches.length) }, (_, wi) => worker(wi)));
   save();
 
-  // Retry any missed/failed items in smaller batches of 5
+  // Retry any missed/failed items in smaller batches of 5 in parallel
   const stillMissing = items.filter((item) => !existing[item.id]);
   if (stillMissing.length > 0 && stillMissing.length < items.length) {
     console.log(`[${label}] Retrying ${stillMissing.length} missing items in batches of 5...`);
+    const retryBatches: T[][] = [];
     for (let i = 0; i < stillMissing.length; i += 5) {
-      const sub = stillMissing.slice(i, i + 5);
-      try {
-        const translated = await callXkiro(sub);
-        const byId = new Map<string, any>();
-        for (const t of translated) {
-          if (t && typeof t.id === 'string') byId.set(t.id, t);
-        }
-        for (const orig of sub) {
-          const t = byId.get(orig.id);
-          if (t && (!validateItem || validateItem(orig, t))) {
-            const { id: _id, ...rest } = t;
-            existing[orig.id] = rest;
+      retryBatches.push(stillMissing.slice(i, i + 5));
+    }
+    let retryIdx = 0;
+    await Promise.all(
+      Array.from({ length: Math.min(6, retryBatches.length) }, async (_, wi) => {
+        while (true) {
+          const idx = retryIdx++;
+          if (idx >= retryBatches.length) break;
+          const sub = retryBatches[idx];
+          try {
+            const translated = await callXkiro(sub, wi);
+            const byId = new Map<string, any>();
+            for (const t of translated) {
+              if (t && typeof t.id === 'string') byId.set(t.id, t);
+            }
+            for (const orig of sub) {
+              const t = byId.get(orig.id);
+              if (t && (!validateItem || validateItem(orig, t))) {
+                const { id: _id, ...rest } = t;
+                existing[orig.id] = rest;
+              }
+            }
+          } catch {
+            // skip
           }
         }
-      } catch {
-        // skip
-      }
-    }
+      })
+    );
     save();
   }
 
@@ -222,23 +239,15 @@ async function main() {
         });
       }
     }
-    await translateInBatches('Crux', cruxItems, path.join(OUT_DIR, 'crux.json'), 10, 3, (orig, t) => {
+    await translateInBatches('Crux', cruxItems, path.join(OUT_DIR, 'crux.json'), 5, 6, (orig, t) => {
       if (orig.options && (!Array.isArray(t.options) || t.options.length !== orig.options.length)) return false;
       return true;
     });
   }
 
   if (mode === 'all' || mode === 'revision') {
-    const { SHORT_NOTE_CHAPTERS } = jiti('./src/data/shortNotes.ts');
     const { CURATED_NCERT_FLASHCARDS } = jiti('./src/data/flashcards.ts');
     const revItems: any[] = [];
-    for (const ch of SHORT_NOTE_CHAPTERS) {
-      revItems.push({
-        id: `sn:${ch.chapterId}`,
-        highYieldSummary: ch.highYieldSummary,
-        sections: ch.sections,
-      });
-    }
     for (const fc of CURATED_NCERT_FLASHCARDS) {
       const item: any = {
         id: `fc:${fc.id}`,
@@ -248,7 +257,7 @@ async function main() {
       if (fc.memoryTip) item.memoryTip = fc.memoryTip;
       revItems.push(item);
     }
-    await translateInBatches('Revision', revItems, path.join(OUT_DIR, 'revision.json'), 8, 3);
+    await translateInBatches('Revision', revItems, path.join(OUT_DIR, 'revision.json'), 5, 6);
   }
 
   if (mode === 'all' || mode === 'pagewise') {
@@ -278,7 +287,7 @@ async function main() {
         }
       }
     }
-    await translateInBatches('PageWise', pwItems, path.join(OUT_DIR, 'pagewise-bio.json'), 8, 3, (orig, t) => {
+    await translateInBatches('PageWise', pwItems, path.join(OUT_DIR, 'pagewise-bio.json'), 5, 6, (orig, t) => {
       if (orig.options && (!Array.isArray(t.options) || t.options.length !== orig.options.length)) return false;
       if (orig.blocks && (!Array.isArray(t.blocks) || t.blocks.length !== orig.blocks.length)) return false;
       return true;
@@ -316,8 +325,8 @@ async function main() {
         `Questions-${g}`,
         groups[g],
         path.join(Q_DIR, `${g}.json`),
-        15,
-        3,
+        8,
+        10,
         (orig, t) => Array.isArray(t.options) && t.options.length === orig.options.length && typeof t.prompt === 'string'
       );
     }
