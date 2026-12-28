@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import katex from 'katex';
+import { resolvePublicAssetUrl } from '../utils/assetUrl';
 
 interface LoadedSolutionPack {
   buffer: ArrayBuffer;
@@ -17,7 +18,7 @@ function loadChapterAssetPack(folder: string, slug: string): Promise<LoadedSolut
   const existing = chapterPackCache.get(packKey);
   if (existing) return existing;
 
-  const promise = fetch(`/assets/${folder}/${slug}.bin`)
+  const promise = fetch(resolvePublicAssetUrl(`/assets/${folder}/${slug}.bin`))
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.arrayBuffer();
@@ -477,7 +478,7 @@ export const TextbookText: React.FC<TextbookTextProps> = React.memo(
               />
             ) : (
               <img
-                src={imgMatch[1]}
+                src={resolvePublicAssetUrl(imgMatch[1])}
                 alt="Question diagram"
                 loading="lazy"
                 decoding="async"

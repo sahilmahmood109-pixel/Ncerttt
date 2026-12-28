@@ -493,7 +493,10 @@ export const BiologyPdfTapReveal: React.FC<BiologyPdfTapRevealProps> = ({
         if (activeCustomChapter) {
           dataBytes = new Uint8Array(activeCustomChapter.buffer.slice(0));
         } else if (activeBuiltInChapter) {
-          const resp = await fetch(activeBuiltInChapter.pdfUrl, { cache: 'no-cache' });
+          const { resolvePublicAssetUrl } = await import('../utils/assetUrl');
+          const resp = await fetch(resolvePublicAssetUrl(activeBuiltInChapter.pdfUrl), {
+            cache: 'no-cache',
+          });
           if (!resp.ok) {
             throw new Error(`Could not load chapter PDF (HTTP ${resp.status}).`);
           }
