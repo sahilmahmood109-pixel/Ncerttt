@@ -71,15 +71,30 @@ export const AppTopBar: React.FC<AppTopBarProps> = ({
         >
           <Menu className="w-5 h-5 stroke-[2.4]" />
         </button>
-        <span className="text-[14px] sm:text-[15px] font-black tracking-tight text-zinc-800 dark:text-zinc-50 truncate">
-          {topBarTitle}
-        </span>
+        <div className="flex items-center gap-2 shrink-0">
+          <img
+            src="/neo-prep-logo.png"
+            alt="Neo Prep logo"
+            className="h-6 sm:h-7 w-auto object-contain shrink-0 select-none"
+          />
+          <span className="text-[16px] sm:text-[18px] font-black tracking-tight bg-gradient-to-r from-[#1B3A8A] via-[#0B6CD9] to-[#06B6D4] dark:from-[#60A5FA] dark:via-[#38BDF8] dark:to-[#22D3EE] bg-clip-text text-transparent whitespace-nowrap">
+            Neo Prep
+          </span>
+        </div>
+        {activeView !== 'dashboard' && (
+          <>
+            <span className="hidden md:inline-block w-px h-4 bg-zinc-300 dark:bg-zinc-700 shrink-0" />
+            <span className="hidden md:inline text-[13.5px] font-extrabold tracking-tight text-zinc-600 dark:text-zinc-300 truncate">
+              {topBarTitle}
+            </span>
+          </>
+        )}
         <span
           title="Days remaining to NEET UG"
-          className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-xl text-[11px] sm:text-[11.5px] font-extrabold border-2 border-b-[3px] border-emerald-300 dark:border-emerald-700/80 border-b-emerald-400 dark:border-b-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 whitespace-nowrap shrink-0"
+          className="hidden sm:inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-xl text-[11px] sm:text-[11.5px] font-extrabold border-2 border-b-[3px] border-emerald-300 dark:border-emerald-700/80 border-b-emerald-400 dark:border-b-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 whitespace-nowrap shrink-0"
         >
           <span className="font-mono font-black tabular-nums">{neetDaysLeft}d</span>
-          <span className="hidden sm:inline font-sans opacity-90">to NEET</span>
+          <span className="hidden md:inline font-sans opacity-90">to NEET</span>
         </span>
       </div>
 

@@ -1,6 +1,6 @@
 {
   "appId": "com.sahil.knowyourncert",
-  "appName": "Know Your NCERT",
+  "appName": "Neo Prep",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"

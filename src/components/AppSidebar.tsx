@@ -79,14 +79,16 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
         onClick={() => onNavigate('dashboard')}
         className="flex items-center gap-2.5 text-left cursor-pointer group"
       >
-        <span className="w-9 h-9 rounded-2xl bg-emerald-500 border-2 border-emerald-600 border-b-[4px] border-b-emerald-700 text-white flex items-center justify-center text-xs font-black tracking-tight shrink-0 transition-transform group-active:translate-y-[2px]">
-          KN
-        </span>
+        <img
+          src="/neo-prep-logo.png"
+          alt="Neo Prep logo"
+          className="h-7 w-auto object-contain shrink-0 transition-transform group-active:scale-95 select-none"
+        />
         <div className="leading-tight">
-          <div className="text-[14.5px] font-black tracking-tight text-zinc-800 dark:text-zinc-50 whitespace-nowrap">
-            Know Your NCERT
+          <div className="text-[17px] font-black tracking-tight bg-gradient-to-r from-[#1B3A8A] via-[#0B6CD9] to-[#06B6D4] dark:from-[#60A5FA] dark:via-[#38BDF8] dark:to-[#22D3EE] bg-clip-text text-transparent whitespace-nowrap">
+            Neo Prep
           </div>
-          <div className="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400">
+          <div className="text-[10.5px] font-extrabold text-sky-600 dark:text-sky-400">
             NEET PCB · {CATALOG_TOTAL_CHAPTERS} Ch.
           </div>
         </div>
