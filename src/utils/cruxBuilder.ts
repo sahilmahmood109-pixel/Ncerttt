@@ -450,8 +450,7 @@ export function getCruxCategories(): CruxCategory[] {
     {
       id: 'scientists',
       subject: 'biology',
-      displayMode: 'table',
-      tableHeaders: ['Scientist', 'Discovery / Contribution', 'NCERT Ref'],
+      displayMode: 'cards',
       title: 'Scientists & Discoveries',
       shortTitle: 'Scientists',
       description: 'All NCERT biologists, contributions, laws, and landmark experiments.',
@@ -468,8 +467,7 @@ export function getCruxCategories(): CruxCategory[] {
     {
       id: 'years',
       subject: 'biology',
-      displayMode: 'table',
-      tableHeaders: ['Year', 'Milestone / Discovery', 'NCERT Ref'],
+      displayMode: 'cards',
       title: 'All Years in Biology NCERT',
       shortTitle: 'NCERT Years',
       description: 'Every discovery year, environmental act, protocol & milestone in NCERT.',
@@ -486,7 +484,8 @@ export function getCruxCategories(): CruxCategory[] {
     {
       id: 'examples',
       subject: 'biology',
-      displayMode: 'cards',
+      displayMode: 'table',
+      tableHeaders: ['Topic / Category', 'Structured Examples', 'NCERT Ref'],
       title: 'All Biology NCERT Examples',
       shortTitle: 'Bio Examples',
       description: 'Complete Kingdom, Morphology, Reproduction, Microbes & Ecology examples.',
@@ -503,7 +502,8 @@ export function getCruxCategories(): CruxCategory[] {
     {
       id: 'inorganic-trends',
       subject: 'chemistry',
-      displayMode: 'cards',
+      displayMode: 'table',
+      tableHeaders: ['Property', 'Order / Trend & Reason', 'Section'],
       title: 'Inorganic Chemistry Trends',
       shortTitle: 'Inorganic Trends',
       description: 'Periodicity, s/p/d/f-block orders, thermal stability, acidic/basic trends.',
@@ -514,7 +514,8 @@ export function getCruxCategories(): CruxCategory[] {
     {
       id: 'inorganic-exceptions',
       subject: 'chemistry',
-      displayMode: 'cards',
+      displayMode: 'table',
+      tableHeaders: ['Exception', 'Anomalous Order & Reason', 'Section'],
       title: 'Inorganic Chemistry Exceptions',
       shortTitle: 'Inorganic Exceptions',
       description: 'Every anomalous order, inert pair, IE/EGE swap & bond-energy exception in NCERT.',
