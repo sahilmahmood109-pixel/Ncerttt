@@ -105,7 +105,7 @@ function parseSemicolonFacts(text: string): BioVaultFactPair[] | undefined {
 }
 
 // ============================================================================
-// PART 1: COMPLETE CHAPTER-WISE BIOLOGICAL EXAMPLES (75 entries, Pages 2–11)
+// PART 1: COMPLETE CHAPTER-WISE BIOLOGICAL EXAMPLES (140 entries)
 // ============================================================================
 const RAW_EXAMPLES: RawExample[] = [
   // Class XI — Ch 1: The Living World
@@ -745,10 +745,375 @@ const RAW_EXAMPLES: RawExample[] = [
     examples:
       "Genetic diversity: Rauwolfia vomitoria (reserpine), >50,000 rice strains, 1,000 mango varieties; Recent extinctions: Dodo (Mauritius), Quagga (Africa), Thylacine (Australia), Steller's Sea Cow (Russia), Bali/Javan/Caspian tigers; Alien invasions: Nile perch (Lake Victoria cichlids), Carrot grass (Parthenium), Lantana, Water hyacinth (Eichhornia), African catfish (Clarias gariepinus); In-situ: 14 biosphere reserves, 90 national parks, 448 wildlife sanctuaries, 34 global hotspots (Western Ghats & Sri Lanka, Indo-Burma, Himalaya), Sacred groves (Khasi & Jaintia Hills, Aravalli, Western Ghats, Sarguja/Chanda/Bastar); Ex-situ: Zoological parks, botanical gardens, wildlife safari parks, cryopreservation",
   },
+  // ---- Audited NCERT Additions (Class XI — 27 entries) ----
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch1: The Living World',
+    topic: 'Class Mammalia Orders',
+    examples: 'Primata: monkey, gorilla, gibbon; Carnivora: tiger, cat, dog',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch2: Biological Classification',
+    topic: 'Bacteria — Shapes & Roles',
+    examples:
+      'Shapes: Coccus (spherical), Bacillus (rod), Vibrium (comma), Spirillum (spiral); Chemosynthetic autotrophs: oxidise nitrates, nitrites, ammonia (recycle N, P, Fe, S); Heterotrophic uses: curd from milk, antibiotics, N2 fixation in legume roots',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch2: Biological Classification',
+    topic: 'Lichens (Symbiosis)',
+    examples:
+      'Algal component (phycobiont, autotrophic) + fungal component (mycobiont, heterotrophic); pollution indicators (do not grow in polluted areas)',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch3: Plant Kingdom',
+    topic: 'Classification Systems',
+    examples:
+      'Artificial: Linnaeus (vegetative/androecium); Natural: George Bentham & Joseph Dalton Hooker (external + anatomy, embryology, phytochemistry); Modern: Numerical taxonomy, Cytotaxonomy (chromosomes), Chemotaxonomy (chemical constituents)',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch3: Plant Kingdom',
+    topic: 'Algae — Stored Food & Habitats',
+    examples:
+      'Chlorophyceae: starch (pyrenoids), oil droplets; Phaeophyceae: laminarin, mannitol; Rhodophyceae: floridean starch (like amylopectin & glycogen); Association with animals: sloth bear',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch4: Animal Kingdom',
+    topic: 'Basis — Organisation, Symmetry & Segmentation',
+    examples:
+      'Cellular: sponges; Tissue: coelenterates, ctenophores; Organ system: annelids, arthropods, molluscs, echinoderms, chordates; Incomplete digestive system: Platyhelminthes; Metamerism: earthworm',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch4: Animal Kingdom',
+    topic: 'Basis — Germ Layers & Coelom',
+    examples:
+      'Diploblastic: coelenterates; Triploblastic: platyhelminthes to chordates; Acoelomates: platyhelminthes; Pseudocoelomates: aschelminthes; Coelomates: annelids, molluscs, arthropods, echinoderms, hemichordates, chordates; Non-chordates: porifera to echinoderms',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch4: Animal Kingdom',
+    topic: 'Cnidaria Body Forms & Skeleton',
+    examples:
+      'Polyp (sessile, cylindrical): Hydra, Adamsia; Medusa (free-swimming, umbrella): Aurelia (jelly fish); CaCO3 skeleton: corals',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch5: Morphology of Flowering Plants',
+    topic: 'Leaf Base, Inflorescence & Perianth',
+    examples:
+      'Pulvinus (swollen leaf base): leguminous plants; Cymose inflorescence: Solanum; Perianth (undifferentiated calyx/corolla): lily',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch5: Morphology of Flowering Plants',
+    topic: 'Monocot Seed Anatomy (Maize)',
+    examples:
+      'Cereals (e.g., maize): aleurone layer (proteinous), scutellum (shield-shaped cotyledon), coleoptile (plumule sheath), coleorhiza (radicle sheath)',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch6: Anatomy of Flowering Plants',
+    topic: 'Tissues, Stele & Epidermal Hairs',
+    examples:
+      'Simple tissues: parenchyma, collenchyma, sclerenchyma; Leaf ground tissue: mesophyll; Stele: pericycle, vascular bundles, pith; Stem epidermal hairs: trichomes',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch7: Structural Organisation in Animals',
+    topic: 'Tissues in Heart & Frog Sense Organs',
+    examples:
+      'Human heart (all 4 tissues): epithelial, connective, muscular, neural; Frog sense organs: touch (sensory papillae), taste (taste buds), smell (nasal epithelium), vision (eyes), hearing (tympanum with internal ears)',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch8: Cell: The Unit of Life',
+    topic: 'Cell Wall & Inclusion Bodies',
+    examples:
+      'Algae cell wall: cellulose, galactans, mannans, CaCO3; Other plant walls: cellulose, hemicellulose, pectins, proteins; Inclusion bodies: phosphate granules, cyanophycean granules, glycogen granules',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch8: Cell: The Unit of Life',
+    topic: 'Endomembrane System, Transport & Anucleate Cells',
+    examples:
+      'Endomembrane system: ER, Golgi complex, lysosomes, vacuoles; Active transport: Na+/K+ pump; Anucleate mature cells: mammalian erythrocytes, sieve tube cells of vascular plants; Chromoplast pigments: carotene, xanthophylls; Prokaryote chromatophores: cyanobacteria',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch9: Biomolecules',
+    topic: 'Oils, Amino-Sugars & Special Enzymes',
+    examples:
+      'Low melting point oil: gingelly oil; Amino-sugars: glucosamine, N-acetyl galactosamine; Nucleic acid enzyme: ribozymes; Thermophilic enzymes: hot vents & sulphur springs (stable up to 80–90°C)',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch9: Biomolecules',
+    topic: 'Six Classes of Enzymes',
+    examples:
+      'Oxidoreductases/dehydrogenases; Transferases; Hydrolases (ester, ether, peptide, glycosidic, C–C, C–halide, P–N bonds); Lyases; Isomerases; Ligases (C–O, C–S, C–N, P–O bonds)',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch10: Cell Cycle & Cell Division',
+    topic: 'Haploid Mitosis & Recombination',
+    examples:
+      'Mitosis in haploid cells: male honey bees; Crossing-over enzyme: recombinase; Cytokinesis cell-plate precursor: middle lamella',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch11: Photosynthesis in Higher Plants',
+    topic: 'Accessory Pigments, C4 Acids & Greenhouse Crops',
+    examples:
+      'Accessory pigments: chlorophyll b, xanthophylls, carotenoids; 4C acids in C4 mesophyll: malic acid, aspartic acid; C3 greenhouse crops (higher CO2 yield): tomatoes, bell pepper',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch12: Respiration in Plants',
+    topic: 'Substrates, Gas Exchange & Coenzymes',
+    examples:
+      'Carbohydrate substrates: glucose, sucrose, starch; Plant gaseous exchange: stomata, lenticels; Pyruvate dehydrogenase coenzymes: NAD+, Coenzyme A; Muscle lactic acid enzyme: lactate dehydrogenase',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch13: Plant Growth & Development',
+    topic: 'Differentiation & Additional PGR Examples',
+    examples:
+      'Differentiation: tracheary element (loses protoplasm); Dedifferentiation: interfascicular cambium & cork cambium (from parenchyma); Auxin parthenocarpy: tomatoes; Auxin flowering: pineapples; Ethylene dicot seedlings: horizontal growth, axis swelling, apical hook; respiratory climactic',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch14: Breathing & Exchange of Gases',
+    topic: 'Simple Diffusion, Membrane & Brain Centres',
+    examples:
+      'Simple body-surface diffusion: sponges, coelenterates, flatworms; Diffusion membrane: alveolar squamous epithelium, capillary endothelium, basement substance; Brain regulation: respiratory rhythm centre (medulla), pneumotaxic centre (pons)',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch15: Body Fluids & Circulation',
+    topic: 'WBC Types, Clotting & Nodal Tissue',
+    examples:
+      'Granulocytes: neutrophils (60–65%), eosinophils, basophils (0.5–1%); Agranulocytes: lymphocytes, monocytes (6–8%); Phagocytic: neutrophils, monocytes; Clotting: prothrombin → thrombin, fibrinogen → fibrin; Nodal tissue: SAN (pacemaker), AVN, Purkinje fibres; Rh mismatch: erythroblastosis foetalis',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch16: Excretory Products & Elimination',
+    topic: 'Accessory Excretion, Urine Markers & Nephron Transport',
+    examples:
+      'Liver (bile): bilirubin, biliverdin, cholesterol, degraded steroid hormones, vitamins, drugs; Sebaceous glands (sebum): sterols, hydrocarbons, waxes; Diabetes mellitus urine markers: glycosuria, ketonuria; Haemodialysis anticoagulant: heparin; Active reabsorption: glucose, amino acids, Na+; Tubular secretion: H+, K+, ammonia',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch17: Locomotion & Movement',
+    topic: 'Movement Types, Muscle Classes & Axial Bones',
+    examples:
+      'Flagellar movement: spermatozoa, canal system of sponges, Euglena; Muscle classes: skeletal (striated, voluntary), visceral (smooth, nonstriated, involuntary), cardiac; Ear ossicles: malleus, incus, stapes; Hyoid: single U-shaped bone; Ribs: true (1–7), false/vertebrochondral (8–10), floating (11–12); Knee cap: patella; Collar bone: clavicle',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch18–19: Neural & Chemical Coordination',
+    topic: 'Brain Meninges, Regions & Synapses',
+    examples:
+      'Cranial meninges: dura mater (outer), arachnoid (middle), pia mater (inner); Limbic system: amygdala, hippocampus; Midbrain: cerebral aqueduct, corpora quadrigemina; Hindbrain: pons, cerebellum, medulla oblongata; Synapses: electrical, chemical',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch18–19: Neural & Chemical Coordination',
+    topic: 'Endocrine Glands & Their Hormones',
+    examples:
+      'Anterior pituitary (pars distalis): GH, PRL, TSH, ACTH, LH, FSH; Pars intermedia: MSH; Posterior pituitary (pars nervosa): oxytocin, vasopressin (ADH); Pineal: melatonin; Thyroid: T3/T4, thyrocalcitonin (TCT); Parathyroid: PTH; Thymus: thymosins; Pancreas Islets: α-cells (glucagon), β-cells (insulin)',
+  },
+  {
+    classLevel: 11,
+    chapterRef: 'XI-Ch18–19: Neural & Chemical Coordination',
+    topic: 'Adrenal, Non-Endocrine Hormones & Signalling',
+    examples:
+      'Adrenal cortex layers: zona reticularis (inner), zona fasciculata (middle), zona glomerulosa (outer), cortisol (main glucocorticoid); Adrenal medulla (catecholamines): adrenaline/epinephrine, noradrenaline/norepinephrine; Heart: ANF; Kidney JG cells: erythropoietin; GI tract: gastrin, secretin, CCK, GIP; Second messengers: cyclic AMP, IP3, Ca++; Intracellular receptor hormones: steroids, iodothyronines',
+  },
+  // ---- Audited NCERT Additions (Class XII — 25 entries) ----
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch1: Sexual Reproduction in Flowering Plants',
+    topic: 'Animal Pollinators',
+    examples:
+      'Common: bees (dominant), butterflies, flies, beetles, wasps, ants, moths, birds (sunbirds, humming birds), bats; Larger animals: primates (lemurs), arboreal rodents, reptiles (gecko lizard, garden lizard); Foul-odour flowers: attract flies & beetles',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch1: Sexual Reproduction in Flowering Plants',
+    topic: 'Outbreeding Devices (Monoecy & Dioecy)',
+    examples:
+      'Monoecious (prevents autogamy, not geitonogamy): castor, maize; Dioecious (prevents both autogamy & geitonogamy): papaya',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch1: Sexual Reproduction in Flowering Plants',
+    topic: 'Pollen Germination Study & Parasitic Tiny Seeds',
+    examples:
+      'Pollen germination slide study: pea, chickpea, Crotalaria, balsam, Vinca; Parasitic plants with tiny seeds in large numbers: Orobanche, Striga',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch2: Human Reproduction',
+    topic: 'Male Accessory Ducts & Glands',
+    examples:
+      'Ducts: rete testis, vasa efferentia, epididymis, vas deferens; Glands: paired seminal vesicles, prostate, paired bulbourethral glands',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch2: Human Reproduction',
+    topic: 'Female External Genitalia & Uterine Layers',
+    examples:
+      'External genitalia: mons pubis, labia majora, labia minora, hymen, clitoris; Uterus layers: perimetrium, myometrium, endometrium',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch2: Human Reproduction',
+    topic: 'Placental Hormones & Embryonic Milestones',
+    examples:
+      'Placenta hormones: hCG, hPL, estrogens, progestogens; Embryo milestones: 1 month (heart formed), 2 months (limbs & digits), 12 weeks/1st trimester (major organ systems, limbs & external genital organs), 5th month (first movements & hair on head), 24 weeks/2nd trimester (fine hair, eyelids separate, eyelashes), 9 months (fully developed)',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch3: Reproductive Health',
+    topic: 'Amniocentesis & STI Complications',
+    examples:
+      'Genetic disorders tested via amniocentesis: Down syndrome, haemophilia, sickle-cell anaemia; STI complications: pelvic inflammatory diseases (PID), abortions, still births, ectopic pregnancies, infertility, cancer of reproductive tract',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch4: Principles of Inheritance & Variation',
+    topic: 'Incomplete Dominance, Co-dominance & Multiple Alleles',
+    examples:
+      'Incomplete dominance: dog flower (snapdragon / Antirrhinum sp., 1 RR red : 2 Rr pink : 1 rr white); Co-dominance & multiple alleles: human ABO blood grouping (gene I with 3 alleles, 6 genotypes)',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch4: Principles of Inheritance & Variation',
+    topic: 'Polygenic Inheritance, Pleiotropy & Linkage',
+    examples:
+      'Polygenic: human height, human skin colour (3 genes A, B, C); Pleiotropy: starch synthesis in pea seeds, phenylketonuria (PKU); Linkage (Drosophila): yellow-bodied/white-eyed (1.3% recombination), white/miniature wing (37.2%)',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch4: Principles of Inheritance & Variation',
+    topic: 'Sex Determination Mechanisms',
+    examples:
+      'XO (male heterogamety): grasshopper; XY (male heterogamety): Drosophila, humans & mammals; ZW (female heterogamety): birds; Haplodiploidy: honey bees',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch4: Principles of Inheritance & Variation',
+    topic: 'Mendelian Disorders',
+    examples:
+      'Haemophilia (X-linked recessive), Colour blindness (X-linked recessive), Cystic fibrosis, Sickle-cell anaemia (autosomal recessive), Phenylketonuria, Thalassemia (autosomal recessive); Autosomal dominant pedigree example: Myotonic dystrophy',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch4: Principles of Inheritance & Variation',
+    topic: 'Chromosomal Disorders',
+    examples:
+      "Down's syndrome (trisomy 21; 47 chromosomes), Klinefelter's syndrome (47, XXY), Turner's syndrome (45, X0; sterile female)",
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch5: Molecular Basis of Inheritance',
+    topic: 'Operons, Ribozyme & DNA Fingerprinting',
+    examples:
+      'Operons: lac, trp, ara, his, val; lac operon inducer: lactose / allolactose; Ribozyme: rRNA catalysing peptide bond formation; Satellite DNA: micro-satellites, mini-satellites; Blotting membranes: nitrocellulose, nylon',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch6: Evolution',
+    topic: 'Homologous Organs (Divergent Evolution)',
+    examples:
+      'Forelimbs of whales, bats, cheetah & human (humerus, radius, ulna, carpals, metacarpals, phalanges); vertebrate hearts & brains; thorn of Bougainvillea & tendril of Cucurbita',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch6: Evolution',
+    topic: 'Analogous Organs (Convergent Evolution)',
+    examples:
+      'Wings of butterfly & birds; eye of octopus & mammals; flippers of penguins & dolphins; sweet potato (root modification) & potato (stem modification)',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch6: Evolution',
+    topic: 'Industrial Melanism & Anthropogenic Evolution',
+    examples:
+      'White-winged vs dark-winged (melanised) moths; lichens as industrial pollution indicators; herbicide/pesticide-resistant varieties & antibiotic-resistant microbes',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch6: Evolution',
+    topic: 'Adaptive Radiation & Convergent Evolution',
+    examples:
+      "Darwin's finches (Galapagos); Australian marsupials; Placental mammals vs marsupials convergent pair: placental wolf & Tasmanian wolf-marsupial",
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch6: Evolution',
+    topic: 'Fossil, Lamarckism & Human Evolution Examples',
+    examples:
+      'Lamarck example: giraffe neck elongation; Fish-like land reptile (200 mya): Ichthyosaurs; Largest dinosaur: Tyrannosaurus rex (20 ft); First mammals: shrew-like; South American mammals resembling horse, hippopotamus, bear, rabbit; Cave art: Bhimbetka rock shelter (Raisen district, MP)',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch7: Human Health & Disease',
+    topic: 'Immunity Barriers, Vector Control & Allergens',
+    examples:
+      'Larvivorous fish (vector control): Gambusia; Eradicated disease: smallpox; Antibody classes: IgA, IgM, IgE, IgG; Cytokine barrier: interferons; Allergens: mites in dust, pollens, animal dander; Mast cell mediators: histamine, serotonin; Carcinogen example: tobacco smoke (lung cancer)',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch8: Microbes in Human Welfare',
+    topic: 'Fermented Beverages, Foods & Antibiotic-Treated Diseases',
+    examples:
+      "Undistilled beverages: wine, beer; Distilled: whisky, brandy, rum (brewer's yeast: Saccharomyces cerevisiae); Fermented dough: dosa, idli; Biogas mixture: methane, H2S, CO2; Deadly diseases treated by antibiotics: plague, whooping cough (kali khansi), diphtheria (gal ghotu), leprosy (kusht rog)",
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch9: Biotechnology: Principles & Processes',
+    topic: 'Selectable Markers & Cell-Lysis Enzymes',
+    examples:
+      'Selectable markers (E. coli): resistance to ampicillin, chloramphenicol, tetracycline, kanamycin; Lysis enzymes: lysozyme (bacteria), cellulase (plant cells), chitinase (fungus)',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch10: Biotechnology & its Applications',
+    topic: 'Bt Insect Groups & Transgenic Disease Models',
+    examples:
+      "Bt toxin insect targets: lepidopterans (tobacco budworm, armyworm), coleopterans (beetles), dipterans (flies, mosquitoes); Transgenic disease models: cancer, cystic fibrosis, rheumatoid arthritis, Alzheimer's",
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch11: Organisms & Populations',
+    topic: 'Life History Variation & Ectoparasites',
+    examples:
+      'Breed once in lifetime: Pacific salmon fish, bamboo; Breed many times: most birds & mammals; Many small offspring: oysters, pelagic fishes; Few large offspring: birds, mammals; Ectoparasites: lice on humans, ticks on dogs; Population examples: cormorants in wetland, rats in abandoned dwelling, teakwood trees, bacteria in culture plate, lotus in pond',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch12: Ecosystem',
+    topic: 'Trophic Level Exceptions & Omnivores',
+    examples:
+      'Same species at >1 trophic level: sparrow (primary consumer eating seeds/fruits/peas, secondary consumer eating insects/worms); Omnivores linking DFC & GFC: cockroaches, crows',
+  },
+  {
+    classLevel: 12,
+    chapterRef: 'XII-Ch13: Biodiversity & Conservation',
+    topic: 'Species/Ecological Diversity, Over-Exploitation & Co-Extinction',
+    examples:
+      "Species diversity: Western Ghats > Eastern Ghats amphibian diversity; Ecological diversity (India): deserts, rain forests, mangroves, coral reefs, wetlands, estuaries, alpine meadows; Over-exploitation extinctions: Steller's sea cow, passenger pigeon; Co-extinction: coevolved plant-pollinator mutualism",
+  },
 ];
 
 // ============================================================================
-// PART 2: ALL YEARS MENTIONED & WHY THEY ARE IMPORTANT (55 entries, Pages 11–15)
+// PART 2: ALL YEARS MENTIONED & WHY THEY ARE IMPORTANT (67 entries)
 // ============================================================================
 const RAW_YEARS: RawYear[] = [
   {
@@ -835,8 +1200,9 @@ const RAW_YEARS: RawYear[] = [
   },
   {
     year: '1900',
-    chapterRef: 'XII-Ch3',
-    significance: 'World population was approximately 2 billion (2,000 million).',
+    chapterRef: 'XII-Ch3 & Ch4',
+    significance:
+      "World population was approximately 2 billion (2,000 million); de Vries, Correns & von Tschermak independently rediscovered Mendel's results on inheritance of characters.",
   },
   {
     year: '1905',
@@ -912,9 +1278,9 @@ const RAW_YEARS: RawYear[] = [
   },
   {
     year: '1953',
-    chapterRef: 'XI-Ch8 & XII-Ch5',
+    chapterRef: 'XI-Ch8, XII-Ch5 & Ch6',
     significance:
-      'James Watson & Francis Crick proposed the Double Helix model of DNA; George Palade observed ribosomes under the electron microscope.',
+      'James Watson & Francis Crick proposed the Double Helix model of DNA; George Palade observed ribosomes under the electron microscope; S.L. Miller created similar reducing-atmosphere conditions (CH₄, H₂, NH₃, water vapour at 800°C) in a laboratory spark-discharge experiment and observed amino acid formation.',
   },
   {
     year: '1954',
@@ -1077,10 +1443,83 @@ const RAW_YEARS: RawYear[] = [
     significance:
       'Medical Termination of Pregnancy (Amendment) Act, 2017 enacted by Government of India.',
   },
+  // ---- Audited NCERT Additions (12 entries) ----
+  {
+    year: '8000–1000 B.C.',
+    chapterRef: 'XII-Ch4',
+    significance:
+      'Humans knew that one of the causes of variation was hidden in sexual reproduction.',
+  },
+  {
+    year: '1850s',
+    chapterRef: 'XII-Ch6',
+    significance:
+      'Before industrialisation in England, moth collections showed more white-winged moths than dark-winged (melanised) moths on trees (industrial melanism).',
+  },
+  {
+    year: '1856–1863',
+    chapterRef: 'XII-Ch4',
+    significance:
+      'Gregor Mendel conducted hybridisation experiments on garden peas for seven years and proposed the laws of inheritance.',
+  },
+  {
+    year: '1865',
+    chapterRef: 'XII-Ch4',
+    significance:
+      'Gregor Mendel published his work on inheritance of characters; it remained unrecognised till 1900.',
+  },
+  {
+    year: '1866',
+    chapterRef: 'XII-Ch4',
+    significance:
+      "Langdon Down first described Down's syndrome (trisomy of chromosome 21).",
+  },
+  {
+    year: '1891',
+    chapterRef: 'XII-Ch4 & Ch6',
+    significance:
+      'Henking traced a specific nuclear structure (X body) through spermatogenesis in a few insects (initial clue to sex determination); fossils discovered in Java revealed Homo erectus (~1.5 mya).',
+  },
+  {
+    year: '1902',
+    chapterRef: 'XII-Ch4',
+    significance:
+      'Chromosome movement during meiosis was worked out; Walter Sutton and Theodore Boveri proposed the Chromosomal Theory of Inheritance.',
+  },
+  {
+    year: '1920',
+    chapterRef: 'XII-Ch6',
+    significance:
+      'After industrialisation in England, moth collections from the same area showed more dark-winged moths than white-winged moths (proportion reversed).',
+  },
+  {
+    year: '1938',
+    chapterRef: 'XII-Ch6',
+    significance:
+      'A fish caught in South Africa happened to be a Coelacanth, previously thought to be extinct.',
+  },
+  {
+    year: '1962',
+    chapterRef: 'XII-Ch5',
+    significance:
+      'James Watson and Francis Crick awarded the Nobel Prize for the double-helical structure of DNA.',
+  },
+  {
+    year: '1966',
+    chapterRef: 'XII-Ch9',
+    significance:
+      'Herbert Boyer became assistant professor at the University of California, San Francisco (later studied E. coli restriction enzymes by 1969).',
+  },
+  {
+    year: '2010',
+    chapterRef: 'XII-Ch13',
+    significance:
+      'Target year pledged by 190 countries at the 2002 World Summit on Sustainable Development (Johannesburg) for a significant reduction in the rate of biodiversity loss.',
+  },
 ];
 
 // ============================================================================
-// PART 3: ALL SCIENTISTS & THEIR CONTRIBUTIONS (68 entries, Pages 15–19)
+// PART 3: ALL SCIENTISTS & THEIR CONTRIBUTIONS (88 entries)
 // ============================================================================
 const RAW_SCIENTISTS: RawScientist[] = [
   {
@@ -1486,10 +1925,131 @@ const RAW_SCIENTISTS: RawScientist[] = [
     contribution:
       "Stanford ecologist who proposed the 'Rivet Popper Hypothesis' comparing ecosystem species to airplane rivets.",
   },
+  // ---- Audited NCERT Additions (20 core entries) ----
+  {
+    scientist: 'Gregor Mendel',
+    chapterRef: 'XII-Ch4',
+    contribution:
+      'Conducted hybridisation experiments on garden peas for seven years (1856–1863) and proposed the laws of inheritance; published in 1865 (first application of statistical analysis and mathematical logic to biology).',
+  },
+  {
+    scientist: 'Reginald C. Punnett',
+    chapterRef: 'XII-Ch4',
+    contribution:
+      'British geneticist who developed the Punnett Square, a graphical representation to calculate the probability of all possible genotypes of offspring in a genetic cross.',
+  },
+  {
+    scientist: 'de Vries, Correns & von Tschermak',
+    chapterRef: 'XII-Ch4',
+    contribution:
+      "Three scientists who independently rediscovered Mendel's results on the inheritance of characters in 1900.",
+  },
+  {
+    scientist: 'Walter Sutton & Theodore Boveri',
+    chapterRef: 'XII-Ch4',
+    contribution:
+      'Noted (1902) that chromosome behaviour during meiosis is parallel to gene behaviour; argued pairing and separation of chromosomes leads to segregation of factors they carried.',
+  },
+  {
+    scientist: 'Thomas Hunt Morgan',
+    chapterRef: 'XII-Ch4',
+    contribution:
+      'Provided experimental verification of the chromosomal theory of inheritance using fruit flies (Drosophila melanogaster) to study sex-linked genes, linkage, and recombination.',
+  },
+  {
+    scientist: 'Alfred Sturtevant',
+    chapterRef: 'XII-Ch4',
+    contribution:
+      "Morgan's student who used recombination frequency between gene pairs on the same chromosome as a measure of distance between genes and mapped their positions on the chromosome.",
+  },
+  {
+    scientist: 'Henking',
+    chapterRef: 'XII-Ch4',
+    contribution:
+      'Traced a specific nuclear structure (X body) through spermatogenesis in a few insects (1891), observing that 50% of sperm received it while 50% did not.',
+  },
+  {
+    scientist: 'Langdon Down',
+    chapterRef: 'XII-Ch4',
+    contribution:
+      "First described Down's syndrome (1866), caused by an additional copy of chromosome 21 (trisomy of 21).",
+  },
+  {
+    scientist: 'Louis Pasteur',
+    chapterRef: 'XII-Ch6',
+    contribution:
+      'Demonstrated using pre-sterilised flasks and killed yeast that life comes only from pre-existing life, dismissing the theory of spontaneous generation.',
+  },
+  {
+    scientist: 'Oparin & Haldane',
+    chapterRef: 'XII-Ch6',
+    contribution:
+      'Oparin (Russia) and Haldane (England) proposed that the first form of life came from pre-existing non-living organic molecules (e.g., RNA, protein) and was preceded by chemical evolution.',
+  },
+  {
+    scientist: 'S.L. Miller',
+    chapterRef: 'XII-Ch6',
+    contribution:
+      'American scientist who (1953) created electric discharge in a closed flask containing CH₄, H₂, NH₃ and water vapour at 800°C and observed formation of amino acids.',
+  },
+  {
+    scientist: 'Charles Darwin',
+    chapterRef: 'XII-Ch6',
+    contribution:
+      'From observations on the voyage of H.M.S. Beagle, proposed natural selection as a mechanism of evolution; branching descent and natural selection are the two key concepts of Darwinian Theory.',
+  },
+  {
+    scientist: 'Alfred Wallace',
+    chapterRef: 'XII-Ch6',
+    contribution:
+      'Naturalist who worked in the Malay Archipelago and independently arrived at conclusions similar to Charles Darwin around the same time.',
+  },
+  {
+    scientist: 'Ernst Heckel',
+    chapterRef: 'XII-Ch6',
+    contribution:
+      'Proposed embryological support for evolution based on embryonic features common to all vertebrates that are absent in adults.',
+  },
+  {
+    scientist: 'Karl Ernst von Baer',
+    chapterRef: 'XII-Ch6',
+    contribution:
+      "Disapproved Ernst Heckel's proposal by noting that embryos never pass through the adult stages of other animals.",
+  },
+  {
+    scientist: 'Lamarck',
+    chapterRef: 'XII-Ch6',
+    contribution:
+      'French naturalist who, before Darwin, stated that evolution of life forms occurred driven by use and disuse of organs.',
+  },
+  {
+    scientist: 'Thomas Malthus',
+    chapterRef: 'XII-Ch6',
+    contribution:
+      "Author of work on populations that possibly influenced Darwin's observations on natural selection and limited natural resources.",
+  },
+  {
+    scientist: 'Hugo deVries',
+    chapterRef: 'XII-Ch6',
+    contribution:
+      'From work on evening primrose (early 20th century), brought forth the idea of mutations (random, directionless large differences) causing speciation — saltation (single-step large mutation).',
+  },
+  {
+    scientist: 'Hardy–Weinberg',
+    chapterRef: 'XII-Ch6',
+    contribution:
+      'Hardy–Weinberg principle: allele frequencies in a population are stable and constant from generation to generation (genetic equilibrium; sum of allelic frequencies is 1).',
+  },
+  {
+    scientist: 'Verhulst–Pearl',
+    chapterRef: 'XII-Ch11',
+    contribution:
+      'Named the logistic population growth model (sigmoid curve) described by dN/dt = rN((K − N)/K).',
+  },
 ];
 
 // ============================================================================
-// PART 4: ALL SHAPES & SIZES MENTIONED (45 entries: 29 Sizes + 16 Shapes, Pages 20–22)
+// PART 4: ALL SHAPES & SIZES MENTIONED (87 entries: 60 Sizes + 27 Shapes)
 // ============================================================================
 const RAW_SHAPES_SIZES: RawShapeSize[] = [
   // 4A. Quantitative Sizes & Measurements (29 entries)
@@ -1780,6 +2340,289 @@ const RAW_SHAPES_SIZES: RawShapeSize[] = [
     chapterRef: 'XII-Ch11 & Ch12',
     detail:
       'Exponential growth curve: J-shaped; Logistic growth curve: Sigmoid (S-shaped); Age pyramids: triangular (expanding), bell-shaped (stable), urn-shaped (declining); Ecological pyramids: upright or inverted pyramid shape',
+  },
+  // ---- Audited NCERT Additions: Sizes & Measurements (31 entries) ----
+  {
+    subpart: 'sizes',
+    structure: 'Plant Cell Vacuole Volume',
+    chapterRef: 'XI-Ch8',
+    detail: 'Occupies up to 90% of the volume of a plant cell',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Human Erythrocyte (RBC) Membrane Composition',
+    chapterRef: 'XI-Ch8',
+    detail: 'Approximately 52% protein and 40% lipids',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Living Tissue Chemical Mass (Water & Proteins)',
+    chapterRef: 'XI-Ch9',
+    detail:
+      'Water: 70–90% of total cellular mass; Proteins: 10–15%; Small biomolecules: < 1000 Da (lipids <= 800 Da)',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Enzyme Temperature Stability & Rule of Thumb',
+    chapterRef: 'XI-Ch9',
+    detail:
+      'Normal enzymes damaged above 40°C; thermophilic enzymes stable up to 80°–90°C; reaction rate doubles or halves per 10°C change',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Carbonic Anhydrase Rate Acceleration',
+    chapterRef: 'XI-Ch9',
+    detail: 'Accelerates the reaction rate by about 10 million times',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Interphase Duration',
+    chapterRef: 'XI-Ch10',
+    detail: 'Lasts more than 95% of the duration of the cell cycle',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Photosynthesis Light Saturation & CO₂ Levels',
+    chapterRef: 'XI-Ch11',
+    detail:
+      'Light saturation: 10% of full sunlight; Atmospheric CO₂: 0.03–0.04% (up to 0.05% increases fixation)',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Yeast Alcohol Toxicity Limit',
+    chapterRef: 'XI-Ch12',
+    detail: 'Yeasts poison themselves to death at about 13% alcohol concentration',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Maize Root Apical Meristem Growth Rate',
+    chapterRef: 'XI-Ch13',
+    detail: 'Gives rise to more than 17,500 new cells per hour',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Human Breathing Rate & Respiratory Volumes',
+    chapterRef: 'XI-Ch14',
+    detail:
+      'Breathing rate: 12–16/min; Tidal volume (TV): ~500 mL (6000–8000 mL/min); IRV: 2500–3000 mL; ERV: 1000–1100 mL; RV: 1100–1200 mL',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'O₂ & CO₂ Transport & Delivery',
+    chapterRef: 'XI-Ch14',
+    detail:
+      'O₂: 97% by RBCs, 3% in plasma (5 mL/100 mL oxygenated blood); CO₂: 70% as bicarbonate, 20–25% by RBCs, 7% in plasma (4 mL/100 mL deoxygenated blood); CO₂ solubility 20–25× higher than O₂',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Human Blood Composition & Cell Counts',
+    chapterRef: 'XI-Ch15',
+    detail:
+      'Plasma: ~55% (90–92% water, 6–8% proteins); Formed elements: ~45%; Hb: 12–16 g/100 mL; RBCs: 5–5.5 million mm⁻³ (lifespan 120 days); WBCs: 6000–8000 mm⁻³; Platelets: 1,50,000–3,50,000 mm⁻³',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Human WBC Differential Counts',
+    chapterRef: 'XI-Ch15',
+    detail:
+      'Neutrophils: 60–65% (most abundant); Lymphocytes: 20–25%; Monocytes: 6–8%; Eosinophils: 2–3%; Basophils: 0.5–1% (least abundant)',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Human Cardiac Parameters & Blood Pressure',
+    chapterRef: 'XI-Ch15',
+    detail:
+      'Heart rate / SAN: 70–75 beats/min (avg 72); Stroke volume: ~70 mL; Cardiac output: ~5000 mL (5 L/min); Normal BP: 120/80 mm Hg (systolic/diastolic)',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Kidney Filtration, GFR & Excretion',
+    chapterRef: 'XI-Ch16',
+    detail:
+      'Nephrons: ~1 million/kidney; Blood filtered: 1100–1200 mL/min (1/5th cardiac output); GFR: ~125 mL/min (180 L/day); Reabsorbed: ~99% (PCT: 70–80% electrolytes & water); Urine: 1–1.5 L/day; Urea: 25–30 g/day; Lungs CO₂ removal: ~200 mL/min',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Human Skeletal & Muscle Counts',
+    chapterRef: 'XI-Ch17',
+    detail:
+      'Total bones: 206 (axial: 80; skull: 22 incl. 8 cranial; vertebral column: 26; ribs: 12 pairs; each limb: 30 bones); Longest bone: Femur; Muscles: 40–50% of adult body weight',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Pancreatic Islets of Langerhans',
+    chapterRef: 'XI-Ch19',
+    detail: 'About 1 to 2 million islets per human pancreas (1–2% of pancreatic tissue)',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Known & Estimated Global Species',
+    chapterRef: 'XI-Ch1 & XII-Ch13',
+    detail:
+      'Known species: 1.7–1.8 million (XI-Ch1) / slightly >1.5 million (IUCN 2004, XII-Ch13); Robert May estimate: ~7 million',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Mature Seed Moisture Content',
+    chapterRef: 'XII-Ch1',
+    detail: '10–15% moisture by mass',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Human Testis, Lobules & Scrotum Temp',
+    chapterRef: 'XII-Ch2',
+    detail:
+      'Length: 4–5 cm; Width: 2–3 cm; ~250 testicular lobules/testis (1–3 seminiferous tubules each); Scrotum temp: 2–2.5°C lower than internal body temp',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Human Ovary, Fallopian Tube & Mammary Lobes',
+    chapterRef: 'XII-Ch2',
+    detail: 'Ovary length: 2–4 cm; Fallopian tube length: 10–12 cm; Mammary lobes: 15–20 per breast',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Human Sperm Ejaculate & Primary Follicles',
+    chapterRef: 'XII-Ch2',
+    detail:
+      'Ejaculate: 200–300 million sperms (≥60% normal shape & size, ≥40% vigorous motility); Primary follicles at puberty: 60,000–80,000 per ovary',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Bacteriophage, Bacterial & Human Genome Sizes',
+    chapterRef: 'XII-Ch5',
+    detail:
+      'φ×174: 5386 nucleotides; Bacteriophage λ: 48,502 bp; E. coli: 4.6 × 10⁶ bp; Human haploid: 3.3 × 10⁹ bp (3164.7 million bp per HGP); Human diploid: 6.6 × 10⁹ bp',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Nucleosome DNA & E. coli Replication Rate',
+    chapterRef: 'XII-Ch5',
+    detail:
+      'Typical nucleosome: 200 bp of DNA helix; E. coli replication: 18 min (~2000 bp/sec; cell divides in 20 min)',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Human Genome Project (HGP) Gene & SNP Stats',
+    chapterRef: 'XII-Ch5',
+    detail:
+      'Avg gene: 3000 bases; Largest human gene (Dystrophin): 2.4 million bases; Total genes: ~30,000 (<2% code for proteins); Chr 1: 2968 genes (most); Chr Y: 231 genes (fewest); SNPs: ~1.4 million; Human identity: 99.9%',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Tyrannosaurus rex & Early Hominid Heights',
+    chapterRef: 'XII-Ch6',
+    detail:
+      'Tyrannosaurus rex (biggest dinosaur): ~20 feet in height; Man-like primates (3–4 mya): not taller than 4 feet',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Human Evolution Brain Capacities',
+    chapterRef: 'XII-Ch6',
+    detail: 'Homo habilis: 650–800 cc; Homo erectus: ~900 cc; Neanderthal man: 1400 cc',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Miller Flask & Thermal Vent Temperatures',
+    chapterRef: 'XII-Ch6 & Ch8',
+    detail:
+      'Miller’s electric discharge flask: 800°C; Thermal vents/geysers supporting microbes: up to 100°C',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Plasmid Copy Number',
+    chapterRef: 'XII-Ch9',
+    detail: '1–2 copies per cell (low) to 15–100 copies per cell (high)',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Transgenic Cow Rosie & Mice Share',
+    chapterRef: 'XII-Ch10',
+    detail: 'Rosie’s human protein-enriched milk: 2.4 g/L; Mice: >95% of all existing transgenic animals',
+  },
+  {
+    subpart: 'sizes',
+    structure: 'Global Primary Productivity & PAR',
+    chapterRef: 'XII-Ch12',
+    detail:
+      'Biosphere annual NPP: ~170 billion tons (dry weight); Oceans (~70% surface): only 55 billion tons; PAR: <50% of incident solar radiation (plants capture 2–10% of PAR); 10% law',
+  },
+  // ---- Audited NCERT Additions: Shapes (11 entries) ----
+  {
+    subpart: 'shapes',
+    structure: 'Conifer Leaves & Gymnosperm Cones',
+    chapterRef: 'XI-Ch3',
+    detail:
+      'Conifer leaves: needle-like (reduce surface area); Sporophylls: spirally arranged into lax or compact cones/strobili',
+  },
+  {
+    subpart: 'shapes',
+    structure: 'Platyhelminthes & Notochord',
+    chapterRef: 'XI-Ch4',
+    detail:
+      'Platyhelminthes: dorso-ventrally flattened body (flatworms); Notochord: mesodermally derived rod-like structure on dorsal side',
+  },
+  {
+    subpart: 'shapes',
+    structure: 'Frog Internal Organ Shapes',
+    chapterRef: 'XI-Ch7',
+    detail:
+      'Tongue: bilobed; Lungs: elongated sac-like; Sinus venosus: triangular; Kidneys: bean-like; Testes: yellowish ovoid; Intestine: finger-like villi',
+  },
+  {
+    subpart: 'shapes',
+    structure: 'Chromosome Types (Centromere Position)',
+    chapterRef: 'XI-Ch8',
+    detail:
+      'Metacentric: middle centromere (2 equal arms); Sub-metacentric: slightly off-centre (1 shorter, 1 longer arm); Acrocentric: close to end (1 extremely short, 1 very long arm); Telocentric: terminal centromere',
+  },
+  {
+    subpart: 'shapes',
+    structure: 'Collagen, Pili & Cilia/Flagella',
+    chapterRef: 'XI-Ch8',
+    detail:
+      'Collagen: triple helical structure; Pili: elongated tubular structures; Cilia: small oar-like outgrowths; Flagella: thin filamentous extensions',
+  },
+  {
+    subpart: 'shapes',
+    structure: 'Alveoli, Bowman’s Capsule & Medullary Pyramids',
+    chapterRef: 'XI-Ch14 & Ch16',
+    detail:
+      'Alveoli: thin irregular-walled bag-like structures; Bowman’s capsule: double-walled cup-like; Medullary pyramids: conical masses',
+  },
+  {
+    subpart: 'shapes',
+    structure: 'Scapula & Actin/Myosin Filaments',
+    chapterRef: 'XI-Ch17',
+    detail:
+      'Scapula: large triangular flat bone; Actin & myosin proteins: rod-like; F-actin: two helically wound strands; G-actin: globular monomer',
+  },
+  {
+    subpart: 'shapes',
+    structure: 'Water-Pollinated Pollen Grains',
+    chapterRef: 'XII-Ch1',
+    detail: 'Long, ribbon-like (carried passively inside water)',
+  },
+  {
+    subpart: 'shapes',
+    structure: 'Female Reproductive Tract Shapes',
+    chapterRef: 'XII-Ch2',
+    detail:
+      'Infundibulum: funnel-shaped with finger-like fimbriae; Uterus: inverted pear shape; Clitoris: tiny finger-like structure',
+  },
+  {
+    subpart: 'shapes',
+    structure: 'Testis, Sperm Head & Chorionic Villi',
+    chapterRef: 'XII-Ch2',
+    detail:
+      'Testis: oval; Sperm head: elongated haploid nucleus with cap-like acrosome; Chorionic villi: finger-like projections on trophoblast',
+  },
+  {
+    subpart: 'shapes',
+    structure: 'Sickle-Cell RBC Shape Change',
+    chapterRef: 'XII-Ch4',
+    detail:
+      'Normal biconcave disc → elongated sickle-like structure under low oxygen tension',
   },
 ];
 
