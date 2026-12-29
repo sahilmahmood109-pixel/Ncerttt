@@ -12,6 +12,7 @@ import {
 import { AppSidebar } from './components/AppSidebar';
 import { AppTopBar } from './components/AppTopBar';
 import { MediumSelectorBannerSlot } from './components/MediumSelectorBanner';
+import { AppUpdateBanner } from './components/AppUpdateBanner';
 import { MediumProvider } from './context/MediumContext';
 import { useEditorCloudSync } from './hooks/useEditorCloudSync';
 import {
@@ -2017,6 +2018,7 @@ export default function App() {
                 </button>
               </div>
             )}
+            <AppUpdateBanner />
             <MediumSelectorBannerSlot isSignedIn={Boolean(authUser)} />
             <div key={activeView} className="kyn-tab-enter">
               <Suspense

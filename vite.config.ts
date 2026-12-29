@@ -60,7 +60,13 @@ function linkDirectoryFiles(srcDir: string, destDir: string, skipSubpaths: strin
 }
 
 export default defineConfig(() => {
+  const parsedRunNumber = Number.parseInt(process.env.GITHUB_RUN_NUMBER || '', 10);
+  const appBuildNumber = Number.isFinite(parsedRunNumber) && parsedRunNumber > 0 ? parsedRunNumber : 0;
+
   return {
+    define: {
+      __APP_BUILD_NUMBER__: JSON.stringify(appBuildNumber),
+    },
     plugins: [
       firebaseCdnPlugin(),
       react(),

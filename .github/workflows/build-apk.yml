@@ -55,6 +55,7 @@ jobs:
           VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN || secrets.VITE_SENTRY_DSN }}
           VITE_LITE_APK: ${{ vars.VITE_LITE_APK || '' }}
           GITHUB_ACTIONS: 'true'
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
         run: npm run build
 
       - name: Add Android platform and sync Capacitor
