@@ -239,7 +239,7 @@ export default async function handler(
     res.status(authCheck.status).json({ error: authCheck.error });
     return;
   }
-  const rateCheck = checkUserRateLimit('sahil-ai', authCheck.uid, 25, 10 * 60 * 1000);
+  const rateCheck = checkUserRateLimit('sahil-ai', authCheck.uid, 60, 10 * 60 * 1000);
   if (!rateCheck.allowed) {
     res.setHeader('Retry-After', String(rateCheck.retryAfterSec));
     res.status(429).json({
@@ -261,16 +261,16 @@ export default async function handler(
     }
   }
 
-  const geminiCircuit = getCircuitBreaker('gemini', {
-    failureThreshold: 5,
+  const aiCircuit = getCircuitBreaker('sahil-ai', {
+    failureThreshold: 6,
     cooldownMs: 30_000,
   });
-  if (!geminiCircuit.canExecute()) {
+  if (!aiCircuit.canExecute()) {
     recordApiLatency('/api/sahil-ai/ask', Date.now() - span.startedAtMs);
     logStructured('warn', 'circuit_open', {
       traceId: span.traceId,
       route: '/api/sahil-ai/ask',
-      service: 'gemini',
+      service: 'sahil-ai',
     });
     res.status(503).json({
       error: 'Sahil AI is temporarily cooling down after upstream errors. Please retry in 30 seconds.',
@@ -299,11 +299,13 @@ export default async function handler(
   const subjectScope = VALID_SUBJECT_SCOPES.has(rawSubject) ? rawSubject : 'all';
   const studentMessage = cleanInputStr(body.studentMessage, 800);
 
-  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
-  if (!apiKey) {
+  const xkiroApiKey = (process.env.XKIRO_API_KEY || '').trim();
+  const freeaiApiKey = (process.env.FREEAI_API_KEY || '').trim();
+  const geminiApiKey = (process.env.GEMINI_API_KEY || '').trim();
+  if (!xkiroApiKey && !freeaiApiKey && !geminiApiKey) {
     res.status(503).json({
       error:
-        'GEMINI_API_KEY is not configured on the backend server. Add GEMINI_API_KEY in your server environment variables.',
+        'No AI API key is configured on the backend server. Add XKIRO_API_KEY, FREEAI_API_KEY, or GEMINI_API_KEY in your server environment variables.',
     });
     return;
   }
@@ -434,19 +436,101 @@ export default async function handler(
           },
         ];
 
-  const ai = new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
-  const candidates: { model: string; thinkingLevel?: ThinkingLevel; timeoutMs: number }[] = [
-    { model: 'gemini-3.5-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL, timeoutMs: 14000 },
-    { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW, timeoutMs: 25000 },
+  const openAiMessages: { role: 'system' | 'user' | 'assistant'; content: string }[] =
+    sanitizedHistory.length === 0
+      ? [
+          { role: 'system', content: SAHIL_AI_SYSTEM_INSTRUCTION },
+          { role: 'user', content: `${questionContextBlock}\n\nStudent Doubt: ${studentMessage}` },
+        ]
+      : [
+          { role: 'system', content: SAHIL_AI_SYSTEM_INSTRUCTION },
+          {
+            role: 'user',
+            content: `${questionContextBlock}\n\nPlease use this exact NCERT question context for our conversation below.`,
+          },
+          {
+            role: 'assistant',
+            content:
+              'Got it! I am Sahil AI. Ask me anything about this NCERT question and I will explain it clearly.',
+          },
+          ...sanitizedHistory.map((h) => ({
+            role: h.role === 'model' ? ('assistant' as const) : ('user' as const),
+            content: h.text,
+          })),
+          { role: 'user', content: studentMessage },
+        ];
+
+  type CandidateSpec =
+    | {
+        provider: 'xkiro' | 'freeai';
+        url: string;
+        apiKey: string;
+        model: string;
+        timeoutMs: number;
+      }
+    | {
+        provider: 'gemini';
+        model: string;
+        thinkingLevel?: ThinkingLevel;
+        timeoutMs: number;
+      };
+
+  const candidates: CandidateSpec[] = [
+    ...(xkiroApiKey
+      ? ([
+          {
+            provider: 'xkiro',
+            url: 'https://api.xkiro.com/v1/chat/completions',
+            apiKey: xkiroApiKey,
+            model: 'stealth/crux-alpha:free',
+            timeoutMs: 15000,
+          },
+          {
+            provider: 'xkiro',
+            url: 'https://api.xkiro.com/v1/chat/completions',
+            apiKey: xkiroApiKey,
+            model: 'reflection/beam-contributor:free',
+            timeoutMs: 18000,
+          },
+        ] as CandidateSpec[])
+      : []),
+    ...(freeaiApiKey
+      ? ([
+          {
+            provider: 'freeai',
+            url: 'https://www.freeai.com/api/v1/chat/completions',
+            apiKey: freeaiApiKey,
+            model: 'cheaperinference/beam-contributor',
+            timeoutMs: 16000,
+          },
+          {
+            provider: 'freeai',
+            url: 'https://www.freeai.com/api/v1/chat/completions',
+            apiKey: freeaiApiKey,
+            model: 'cheaperinference/nemotron-3.5-lightning-free',
+            timeoutMs: 16000,
+          },
+        ] as CandidateSpec[])
+      : []),
+    ...(geminiApiKey
+      ? ([
+          {
+            provider: 'gemini',
+            model: 'gemini-3.5-flash-lite',
+            thinkingLevel: ThinkingLevel.MINIMAL,
+            timeoutMs: 14000,
+          },
+          {
+            provider: 'gemini',
+            model: 'gemini-4-hydrogen',
+            thinkingLevel: ThinkingLevel.LOW,
+            timeoutMs: 25000,
+          },
+        ] as CandidateSpec[])
+      : []),
   ];
 
+  let geminiClient: GoogleGenAI | null = null;
   let lastErr: unknown = null;
   for (let i = 0; i < candidates.length; i++) {
     const c = candidates[i];
@@ -458,32 +542,79 @@ export default async function handler(
     }, c.timeoutMs);
 
     try {
-      const response = await ai.models.generateContent({
-        model: c.model,
-        contents,
-        config: {
-          systemInstruction: SAHIL_AI_SYSTEM_INSTRUCTION,
-          abortSignal: controller.signal,
-          ...(c.thinkingLevel
-            ? { thinkingConfig: { thinkingLevel: c.thinkingLevel } }
-            : {}),
-        },
-      });
-      const answer = (response.text ?? '').trim();
-      if (!answer) throw new Error('Empty response received from Sahil AI.');
-      const meta = response.usageMetadata;
-      const promptTokens = Number(meta?.promptTokenCount ?? 0) || 0;
-      const outputTokens = Number(meta?.candidatesTokenCount ?? 0) || 0;
-      const totalTokens = Number(meta?.totalTokenCount ?? 0) || promptTokens + outputTokens;
-      geminiCircuit.recordSuccess();
+      let answer = '';
+      let promptTokens = 0;
+      let outputTokens = 0;
+      let totalTokens = 0;
+
+      if (c.provider === 'gemini') {
+        if (!geminiClient) {
+          geminiClient = new GoogleGenAI({
+            apiKey: geminiApiKey,
+            httpOptions: {
+              headers: {
+                'User-Agent': 'aistudio-build',
+              },
+            },
+          });
+        }
+        const response = await geminiClient.models.generateContent({
+          model: c.model,
+          contents,
+          config: {
+            systemInstruction: SAHIL_AI_SYSTEM_INSTRUCTION,
+            abortSignal: controller.signal,
+            ...(c.thinkingLevel
+              ? { thinkingConfig: { thinkingLevel: c.thinkingLevel } }
+              : {}),
+          },
+        });
+        answer = (response.text ?? '').trim();
+        const meta = response.usageMetadata;
+        promptTokens = Number(meta?.promptTokenCount ?? 0) || 0;
+        outputTokens = Number(meta?.candidatesTokenCount ?? 0) || 0;
+        totalTokens = Number(meta?.totalTokenCount ?? 0) || promptTokens + outputTokens;
+      } else {
+        const resUpstream = await fetch(c.url, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${c.apiKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            model: c.model,
+            temperature: 0.3,
+            messages: openAiMessages,
+          }),
+          signal: controller.signal,
+        });
+        if (!resUpstream.ok) {
+          const errText = await resUpstream.text().catch(() => '');
+          throw new Error(
+            `Sahil AI (${c.provider}:${c.model}) HTTP ${resUpstream.status}: ${errText.slice(0, 140)}`
+          );
+        }
+        const data = (await resUpstream.json()) as {
+          choices?: { message?: { content?: string } }[];
+          usage?: { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number };
+        };
+        answer = (data?.choices?.[0]?.message?.content ?? '').trim();
+        promptTokens = Number(data?.usage?.prompt_tokens ?? 0) || 0;
+        outputTokens = Number(data?.usage?.completion_tokens ?? 0) || 0;
+        totalTokens = Number(data?.usage?.total_tokens ?? 0) || promptTokens + outputTokens;
+      }
+
+      if (!answer) throw new Error(`Empty response received from Sahil AI (${c.provider}:${c.model}).`);
+      aiCircuit.recordSuccess();
       const latencyMs = Date.now() - startedMs;
       recordApiLatency('/api/sahil-ai/ask', latencyMs);
+      const modelLabel = c.provider === 'gemini' ? c.model : `${c.provider}:${c.model}`;
       const responsePayload = {
         answer,
         traceId: span.traceId,
         usage: {
           requestId,
-          model: c.model,
+          model: modelLabel,
           subjectScope,
           promptTokens,
           outputTokens,
@@ -507,6 +638,7 @@ export default async function handler(
       }
       logStructured('info', 'sahil_ai_success', {
         traceId: span.traceId,
+        provider: c.provider,
         model: c.model,
         latencyMs,
         totalTokens,
@@ -515,12 +647,14 @@ export default async function handler(
       return;
     } catch (err) {
       lastErr = timedOut
-        ? new Error(`Sahil AI (${c.model}) timed out after ${Math.round(c.timeoutMs / 1000)}s`)
+        ? new Error(`Sahil AI (${c.provider}:${c.model}) timed out after ${Math.round(c.timeoutMs / 1000)}s`)
         : err;
       if (i < candidates.length - 1) {
         logStructured('warn', 'sahil_ai_fallback', {
           traceId: span.traceId,
+          failedProvider: c.provider,
           failedModel: c.model,
+          nextProvider: candidates[i + 1].provider,
           nextModel: candidates[i + 1].model,
           error: lastErr instanceof Error ? lastErr.message : String(lastErr),
         });
@@ -530,7 +664,7 @@ export default async function handler(
     }
   }
 
-  geminiCircuit.recordFailure();
+  aiCircuit.recordFailure();
   const errMsg = lastErr instanceof Error ? lastErr.message : 'Sahil AI request failed.';
   const isRateLimit = /429|quota|rate.?limit|resource_exhausted/i.test(errMsg);
   const isTimeout = /timed out|timeout|deadline exceeded|etimedout/i.test(errMsg);

@@ -6,6 +6,7 @@ import {
 } from '../utils/mediumStorage';
 import {
   loadAllHindiQuestionPacks,
+  loadDetailedBioExplanations,
   loadHindiCruxPack,
   loadHindiPageWisePack,
   loadHindiRevisionPack,
@@ -54,6 +55,19 @@ export const MediumProvider: React.FC<{
     setPref(loadStudyMedium(userUid));
   }, [userUid]);
 
+  // Preload detailed option-by-option English Biology explanations in the background
+  useEffect(() => {
+    let cancelled = false;
+    void loadDetailedBioExplanations('en').then((data) => {
+      if (!cancelled && data) {
+        setHindiPackVersion((v) => v + 1);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   // Lazy-load Hindi content packs whenever Hindi medium is active
   useEffect(() => {
     if (pref.medium !== 'hi') return;
@@ -64,6 +78,7 @@ export const MediumProvider: React.FC<{
       loadHindiCruxPack(),
       loadHindiPageWisePack(),
       loadHindiRevisionPack(),
+      loadDetailedBioExplanations('hi'),
     ])
       .catch(() => {})
       .finally(() => {

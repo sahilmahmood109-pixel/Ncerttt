@@ -20,6 +20,8 @@ const pendingPacks = new Map<string, Promise<void>>();
 let cruxTranslations: Record<string, any> | null = null;
 let pagewiseTranslations: Record<string, any> | null = null;
 let revisionTranslations: Record<string, any> | null = null;
+let detailedBioExplanationsEn: Record<string, string> | null = null;
+let detailedBioExplanationsHi: Record<string, string> | null = null;
 
 async function fetchJsonPack(relativePath: string): Promise<Record<string, any> | null> {
   try {
@@ -119,6 +121,33 @@ export function getCachedHindiRevisionPack(): Record<string, any> | null {
   return revisionTranslations;
 }
 
+export async function loadDetailedBioExplanations(
+  lang: 'en' | 'hi'
+): Promise<Record<string, string> | null> {
+  if (lang === 'en' && detailedBioExplanationsEn) return detailedBioExplanationsEn;
+  if (lang === 'hi' && detailedBioExplanationsHi) return detailedBioExplanationsHi;
+  const key = lang === 'en' ? 'bio-exp-en' : 'bio-exp-hi';
+  if (!pendingPacks.has(key)) {
+    pendingPacks.set(
+      key,
+      (async () => {
+        const path =
+          lang === 'en'
+            ? '/data/bio-detailed-explanations.json'
+            : '/data/hi/bio-detailed-explanations.json';
+        const data = await fetchJsonPack(path);
+        if (data) {
+          if (lang === 'en') detailedBioExplanationsEn = data as Record<string, string>;
+          else detailedBioExplanationsHi = data as Record<string, string>;
+        }
+        pendingPacks.delete(key);
+      })()
+    );
+  }
+  await pendingPacks.get(key);
+  return lang === 'en' ? detailedBioExplanationsEn : detailedBioExplanationsHi;
+}
+
 const ON_DEMAND_CACHE_KEY = 'kyn-hi-q-cache-v1';
 let onDemandHydrated = false;
 const inFlightOnDemandIds = new Set<string>();
@@ -193,10 +222,19 @@ export async function translateMissingQuestionsOnDemand(
 }
 
 export function getLocalizedQuestion(q: Question, medium: StudyMedium): Question {
-  if (medium !== 'hi') return q;
+  if (medium !== 'hi') {
+    const detailedEn = detailedBioExplanationsEn?.[q.id];
+    if (detailedEn) {
+      return { ...q, explanation: detailedEn };
+    }
+    return q;
+  }
   hydrateOnDemandCache();
+  const detailedHi = detailedBioExplanationsHi?.[q.id];
   const tr = questionTranslations.get(q.id);
-  if (!tr) return q;
+  if (!tr) {
+    return detailedHi ? { ...q, explanation: detailedHi } : q;
+  }
   return {
     ...q,
     prompt: tr.prompt || q.prompt,
@@ -206,7 +244,7 @@ export function getLocalizedQuestion(q: Question, medium: StudyMedium): Question
       Array.isArray(tr.options) && tr.options.length === q.options.length
         ? tr.options
         : q.options,
-    explanation: tr.explanation || q.explanation,
+    explanation: detailedHi || tr.explanation || q.explanation,
     ncertRef: tr.ncertRef || q.ncertRef,
   };
 }
