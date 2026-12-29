@@ -10,10 +10,12 @@ import {
   ChevronLeft,
   ChevronRight,
   HelpCircle,
+  Highlighter,
   Loader2,
   RotateCcw,
   Search,
   Sparkles,
+  Trophy,
   XCircle,
 } from 'lucide-react';
 import { PAGEWISE_CHAPTERS_META } from '../data/pagewiseChaptersMeta';
@@ -343,47 +345,69 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
   // CHAPTER PICKER VIEW
   // ============================================================================
   if (!activeChapter || !activePage) {
+    const overallPct =
+      totalOverview.totalMcqs > 0
+        ? Math.min(100, Math.round((totalOverview.solvedTotal / totalOverview.totalMcqs) * 100))
+        : 0;
+
     return (
       <div className="space-y-6">
         {/* Duolingo-style Hero Card */}
-        <div className="rounded-3xl border-2 border-b-[5px] border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-br from-emerald-50 via-white to-sky-50 dark:from-emerald-950/40 dark:via-[#15161F] dark:to-sky-950/30 p-5 sm:p-6">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500 text-white text-[11px] font-black uppercase tracking-wider shadow-sm">
-                <BookOpenText className="w-3.5 h-3.5" />
+        <div className="rounded-3xl border-2 border-b-[5px] border-emerald-300 dark:border-emerald-700/80 bg-gradient-to-br from-emerald-50 via-white to-violet-50/80 dark:from-emerald-950/40 dark:via-[#15161F] dark:to-violet-950/35 p-5 sm:p-6">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+            <div className="space-y-2.5 flex-1 min-w-0">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500 border-b-[3px] border-emerald-600 text-white text-[11px] font-black uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5" />
                 <span>NCERT Biology · Class 11 & 12</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50">
-                NCERT PageWise
+              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2.5">
+                <BookOpenText className="w-7 h-7 text-emerald-500 shrink-0" />
+                <span>NCERT PageWise</span>
               </h1>
-              <p className="text-sm font-medium text-zinc-600 dark:text-zinc-300 max-w-2xl">
+              <p className="text-sm font-semibold text-zinc-600 dark:text-zinc-300 max-w-2xl leading-relaxed">
                 Har NCERT page ki clean digital copy aur usi page ke NEET MCQs — ek tab par line-by-line padho, doosre tab par turant practice karo.
               </p>
+
+              {/* Overall Mastery Progress Bar */}
+              <div className="pt-1.5 max-w-md space-y-1.5">
+                <div className="flex items-center justify-between text-[11px] font-black uppercase tracking-wider tabular-nums">
+                  <span className="text-zinc-500 dark:text-zinc-400">Overall Mastery</span>
+                  <span className="text-emerald-600 dark:text-emerald-400">{overallPct}%</span>
+                </div>
+                <div className="h-3.5 w-full rounded-full bg-zinc-200/80 dark:bg-zinc-800 border border-zinc-300/60 dark:border-zinc-700 overflow-hidden p-0.5">
+                  <div
+                    className="h-full w-full rounded-full bg-emerald-500 origin-left transition-transform duration-300 relative overflow-hidden"
+                    style={{ transform: `scaleX(${overallPct > 0 ? Math.max(0.03, overallPct / 100) : 0})` }}
+                  >
+                    <div className="h-1 w-full bg-white/30 rounded-full mt-0.5" />
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
-              <div className="px-3.5 py-2 rounded-2xl border-2 border-b-[4px] border-emerald-200 dark:border-emerald-800 bg-white dark:bg-[#191B26] text-center">
-                <div className="text-lg font-black tabular-nums text-emerald-600 dark:text-emerald-400">
+            <div className="grid grid-cols-3 sm:flex sm:flex-nowrap items-center gap-2.5 shrink-0">
+              <div className="px-3.5 py-2.5 rounded-2xl border-2 border-b-[4px] border-violet-200 dark:border-violet-800 bg-white dark:bg-[#191B26] text-center">
+                <div className="text-lg font-black tabular-nums text-violet-600 dark:text-violet-400">
                   32
                 </div>
-                <div className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">
+                <div className="text-[10px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   Chapters
                 </div>
               </div>
-              <div className="px-3.5 py-2 rounded-2xl border-2 border-b-[4px] border-sky-200 dark:border-sky-800 bg-white dark:bg-[#191B26] text-center">
+              <div className="px-3.5 py-2.5 rounded-2xl border-2 border-b-[4px] border-sky-200 dark:border-sky-800 bg-white dark:bg-[#191B26] text-center">
                 <div className="text-lg font-black tabular-nums text-sky-600 dark:text-sky-400">
                   {totalOverview.totalPages}
                 </div>
-                <div className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">
+                <div className="text-[10px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   Pages
                 </div>
               </div>
-              <div className="px-3.5 py-2 rounded-2xl border-2 border-b-[4px] border-amber-200 dark:border-amber-800 bg-white dark:bg-[#191B26] text-center">
+              <div className="px-3.5 py-2.5 rounded-2xl border-2 border-b-[4px] border-amber-200 dark:border-amber-800 bg-white dark:bg-[#191B26] text-center">
                 <div className="text-lg font-black tabular-nums text-amber-600 dark:text-amber-400">
                   {totalOverview.solvedTotal}/{totalOverview.totalMcqs}
                 </div>
-                <div className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">
-                  MCQs Solved
+                <div className="text-[10px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  MCQs Done
                 </div>
               </div>
             </div>
@@ -392,12 +416,12 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
 
         {/* Filter & Search Toolbar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="inline-flex p-1 rounded-2xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] self-start">
+          <div className="inline-flex p-1.5 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] self-start gap-1">
             {(
               [
-                { id: 'all', label: 'All (32)' },
-                { id: 11, label: 'Class 11 (19)' },
-                { id: 12, label: 'Class 12 (13)' },
+                { id: 'all', label: 'All (32)', activeClass: 'bg-emerald-500 border-emerald-600 text-white' },
+                { id: 11, label: 'Class 11 (19)', activeClass: 'bg-sky-500 border-sky-600 text-white' },
+                { id: 12, label: 'Class 12 (13)', activeClass: 'bg-violet-500 border-violet-600 text-white' },
               ] as const
             ).map((tab) => {
               const active = classFilter === tab.id;
@@ -406,10 +430,10 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                   key={String(tab.id)}
                   type="button"
                   onClick={() => setClassFilter(tab.id)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-black border-2 transition-transform duration-100 cursor-pointer active:translate-y-[1px] ${
                     active
-                      ? 'bg-emerald-500 text-white shadow-sm'
-                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
+                      ? `${tab.activeClass} border-b-[3px]`
+                      : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 hover:text-zinc-900 dark:hover:text-zinc-100'
                   }`}
                 >
                   {tab.label}
@@ -418,14 +442,14 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
             })}
           </div>
 
-          <div className="relative w-full sm:w-72">
-            <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <div className="relative w-full sm:w-80">
+            <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Biology chapter or unit..."
-              className="w-full pl-9 pr-3.5 py-2 rounded-2xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] text-sm font-semibold text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-emerald-500"
+              className="w-full pl-10 pr-4 py-2.5 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] text-sm font-bold text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-500 transition-colors"
             />
           </div>
         </div>
@@ -433,14 +457,15 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
         {loadError && (
           <div
             role="alert"
-            className="p-4 rounded-2xl border-2 border-rose-300 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 text-sm font-bold"
+            className="p-4 rounded-2xl border-2 border-b-[4px] border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 text-sm font-bold flex items-center gap-2.5"
           >
-            {loadError}
+            <XCircle className="w-5 h-5 text-rose-500 shrink-0" />
+            <span>{loadError}</span>
           </div>
         )}
 
         {loadingChapters && (
-          <div className="flex items-center justify-center py-12 gap-2.5 text-sm font-bold text-emerald-600 dark:text-emerald-400">
+          <div className="flex items-center justify-center py-12 gap-2.5 text-sm font-black text-emerald-600 dark:text-emerald-400">
             <Loader2 className="w-5 h-5 animate-spin" />
             <span>Loading NCERT Biology digital pages...</span>
           </div>
@@ -456,52 +481,89 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
             const pct =
               ch.totalMcqs > 0 ? Math.min(100, Math.round((solvedCount / ch.totalMcqs) * 100)) : 0;
             const isClass12 = ch.classLevel === 12;
+            const isComplete = ch.totalMcqs > 0 && pct === 100;
 
             return (
               <button
                 key={ch.id}
                 type="button"
                 onClick={() => void openChapter(ch)}
-                className="group text-left rounded-2xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 hover:border-emerald-400 dark:hover:border-emerald-500 bg-white dark:bg-[#15161F] p-4 transition-all active:translate-y-[2px] active:border-b-[3px] cursor-pointer flex flex-col justify-between gap-3"
+                className={`group text-left rounded-3xl border-2 border-b-[5px] bg-white dark:bg-[#15161F] p-4 sm:p-5 transition-transform duration-100 active:translate-y-[2px] active:border-b-[3px] cursor-pointer flex flex-col justify-between gap-3.5 ${
+                  isComplete
+                    ? 'border-amber-300 dark:border-amber-600/80 hover:border-amber-400'
+                    : isClass12
+                    ? 'border-zinc-200 dark:border-zinc-800 hover:border-violet-400 dark:hover:border-violet-500'
+                    : 'border-zinc-200 dark:border-zinc-800 hover:border-emerald-400 dark:hover:border-emerald-500'
+                }`}
               >
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`px-2.5 py-0.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-black uppercase tracking-wider border ${
                         isClass12
-                          ? 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
-                          : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                          ? 'bg-violet-100 border-violet-200 text-violet-700 dark:bg-violet-950/60 dark:border-violet-800/70 dark:text-violet-300'
+                          : 'bg-emerald-100 border-emerald-200 text-emerald-700 dark:bg-emerald-950/60 dark:border-emerald-800/70 dark:text-emerald-300'
                       }`}
                     >
                       Class {ch.classLevel} · Ch. {ch.chapterNumber}
                     </span>
-                    <span className="text-[11px] font-extrabold text-zinc-400 dark:text-zinc-500 tabular-nums">
-                      p.{ch.startPage}–{ch.endPage} ({ch.pageCount}p)
+
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800/80 text-[11px] font-extrabold text-zinc-500 dark:text-zinc-400 tabular-nums">
+                      p.{ch.startPage}–{ch.endPage} · {ch.pageCount}p
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-base font-black text-zinc-900 dark:text-zinc-50 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors leading-snug">
+                    <h3
+                      className={`text-base font-black text-zinc-900 dark:text-zinc-50 transition-colors leading-snug ${
+                        isClass12
+                          ? 'group-hover:text-violet-600 dark:group-hover:text-violet-400'
+                          : 'group-hover:text-emerald-600 dark:group-hover:text-emerald-400'
+                      }`}
+                    >
                       {ch.title}
                     </h3>
-                    <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400 mt-0.5">
                       {ch.unit}
                     </p>
                   </div>
                 </div>
 
                 <div className="space-y-2 pt-1">
-                  <div className="flex items-center justify-between text-[11px] font-extrabold tabular-nums">
+                  <div className="flex items-center justify-between text-[11px] font-black tabular-nums">
                     <span className="text-zinc-500 dark:text-zinc-400">
                       {solvedCount}/{ch.totalMcqs} MCQs
                     </span>
-                    <span className="text-emerald-600 dark:text-emerald-400">{pct}%</span>
+                    {isComplete ? (
+                      <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
+                        <Trophy className="w-3.5 h-3.5" />
+                        <span>Done!</span>
+                      </span>
+                    ) : (
+                      <span
+                        className={
+                          isClass12
+                            ? 'text-violet-600 dark:text-violet-400'
+                            : 'text-emerald-600 dark:text-emerald-400'
+                        }
+                      >
+                        {pct}%
+                      </span>
+                    )}
                   </div>
-                  <div className="h-2.5 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                  <div className="h-3 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/70 dark:border-zinc-700/70 overflow-hidden p-0.5">
                     <div
-                      className="h-full rounded-full bg-emerald-500 transition-all duration-300"
-                      style={{ width: `${pct}%` }}
-                    />
+                      className={`h-full w-full rounded-full origin-left transition-transform duration-300 relative overflow-hidden ${
+                        isComplete
+                          ? 'bg-amber-400'
+                          : isClass12
+                          ? 'bg-violet-500'
+                          : 'bg-emerald-500'
+                      }`}
+                      style={{ transform: `scaleX(${pct > 0 ? Math.max(0.05, pct / 100) : 0})` }}
+                    >
+                      <div className="h-0.5 w-full bg-white/35 rounded-full mt-0.5" />
+                    </div>
                   </div>
                 </div>
               </button>
@@ -515,23 +577,32 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
   // ============================================================================
   // ACTIVE CHAPTER: [ Page | MCQ ] TWO-TAB VIEW
   // ============================================================================
+  const pageProgressPct =
+    activeChapter.pages.length > 0
+      ? Math.round(((activePageIndex + 1) / activeChapter.pages.length) * 100)
+      : 0;
+  const chapterProgressPct =
+    activeChapter.totalMcqs > 0
+      ? Math.min(100, Math.round((chapterSolvedCount / activeChapter.totalMcqs) * 100))
+      : 0;
+
   return (
     <div className="space-y-4 max-w-4xl mx-auto">
       {/* Chapter Header Card */}
-      <div className="rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-4 sm:p-5">
+      <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-1 min-w-0">
+          <div className="space-y-1.5 min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setSelectedChapterId(null)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-extrabold text-zinc-700 dark:text-zinc-200 hover:border-emerald-400 active:translate-y-[1px] active:border-b-2 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-black text-zinc-700 dark:text-zinc-200 hover:border-emerald-400 dark:hover:border-emerald-500 active:translate-y-[1px] active:border-b-2 cursor-pointer transition-transform duration-100"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft className="w-3.5 h-3.5 stroke-[2.5]" />
                 <span>Chapters</span>
               </button>
-              <span className="text-[11px] font-black uppercase tracking-wider text-sky-600 dark:text-sky-400">
-                CLASS {activeChapter.classLevel} BIOLOGY · NCERT CH. {activeChapter.chapterNumber} · PAGE {activePage.pageNumber}
+              <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-violet-100 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800/70 text-[10.5px] font-black uppercase tracking-wider text-violet-700 dark:text-violet-300">
+                Class {activeChapter.classLevel} · Ch. {activeChapter.chapterNumber} · p.{activePage.pageNumber}
               </span>
             </div>
             <h1 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-zinc-50 truncate">
@@ -540,68 +611,96 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <span className="px-3 py-1.5 rounded-full border-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-extrabold tabular-nums text-zinc-700 dark:text-zinc-200">
-              {chapterSolvedCount} / {activeChapter.totalMcqs} solved
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border-2 border-b-[3px] border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-xs font-black tabular-nums text-amber-700 dark:text-amber-300">
+              <Trophy className="w-3.5 h-3.5" />
+              <span>
+                {chapterSolvedCount} / {activeChapter.totalMcqs} solved
+              </span>
             </span>
           </div>
+        </div>
+
+        {/* Compact Chapter MCQ Progress Bar */}
+        <div className="flex items-center gap-2.5">
+          <div className="h-2.5 flex-1 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/70 dark:border-zinc-700/70 overflow-hidden p-0.5">
+            <div
+              className="h-full w-full rounded-full bg-emerald-500 origin-left transition-transform duration-300 relative overflow-hidden"
+              style={{
+                transform: `scaleX(${chapterProgressPct > 0 ? Math.max(0.03, chapterProgressPct / 100) : 0})`,
+              }}
+            >
+              <div className="h-0.5 w-full bg-white/30 rounded-full mt-px" />
+            </div>
+          </div>
+          <span className="text-[11px] font-black tabular-nums text-emerald-600 dark:text-emerald-400 shrink-0">
+            {chapterProgressPct}%
+          </span>
         </div>
       </div>
 
       {/* Primary Two-Tab Switcher: [ Page | MCQ ] */}
-      <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F]">
+      <div className="grid grid-cols-2 gap-2 p-1.5 rounded-3xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F]">
         <button
           type="button"
           onClick={() => setActiveTab('page')}
-          className={`relative py-2.5 px-4 rounded-xl text-sm font-black flex items-center justify-center gap-2 transition-all cursor-pointer border-2 ${
+          className={`relative py-2.5 px-4 rounded-2xl text-sm font-black flex items-center justify-center gap-2 transition-transform duration-100 cursor-pointer border-2 active:translate-y-[2px] active:border-b-2 ${
             activeTab === 'page'
-              ? 'border-sky-500 border-b-[3px] bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300'
-              : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900'
+              ? 'border-sky-600 border-b-[4px] bg-sky-500 text-white'
+              : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 hover:text-zinc-800 dark:hover:text-zinc-200'
           }`}
         >
-          <BookOpen className="w-4 h-4 stroke-[2.4]" />
+          <BookOpen className="w-4 h-4 stroke-[2.5]" />
           <span>Page</span>
           {progress.readPages[`${activeChapter.id}:${activePage.pageNumber}`] && (
-            <Check className="w-3.5 h-3.5 text-emerald-500 stroke-[3]" />
+            <Check
+              className={`w-3.5 h-3.5 stroke-[3] ${
+                activeTab === 'page' ? 'text-sky-100' : 'text-emerald-500'
+              }`}
+            />
           )}
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('mcq')}
-          className={`relative py-2.5 px-4 rounded-xl text-sm font-black flex items-center justify-center gap-2 transition-all cursor-pointer border-2 ${
+          className={`relative py-2.5 px-4 rounded-2xl text-sm font-black flex items-center justify-center gap-2 transition-transform duration-100 cursor-pointer border-2 active:translate-y-[2px] active:border-b-2 ${
             activeTab === 'mcq'
-              ? 'border-emerald-500 border-b-[3px] bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
-              : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900'
+              ? 'border-emerald-600 border-b-[4px] bg-emerald-500 text-white'
+              : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 hover:text-zinc-800 dark:hover:text-zinc-200'
           }`}
         >
-          <HelpCircle className="w-4 h-4 stroke-[2.4]" />
+          <HelpCircle className="w-4 h-4 stroke-[2.5]" />
           <span>MCQ</span>
           <span
             className={`px-2 py-0.5 rounded-full text-[11px] font-black tabular-nums ${
               activeTab === 'mcq'
-                ? 'bg-emerald-500 text-white'
+                ? 'bg-white/25 text-white'
                 : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
             }`}
           >
             {activePage.mcqs.length}
           </span>
           {pageStats.allDone && (
-            <Check className="w-3.5 h-3.5 text-emerald-500 stroke-[3]" />
+            <Check
+              className={`w-3.5 h-3.5 stroke-[3] ${
+                activeTab === 'mcq' ? 'text-emerald-100' : 'text-emerald-500'
+              }`}
+            />
           )}
         </button>
       </div>
 
       {/* Page Navigation & Page Number Strip */}
-      <div className="rounded-2xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-3 space-y-3">
+      <div className="rounded-3xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-3.5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 flex-1 min-w-0">
             <button
               type="button"
               onClick={() => goToPageIndex(activePageIndex - 1)}
               disabled={activePageIndex === 0}
-              className="px-2.5 py-1.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-extrabold text-zinc-700 dark:text-zinc-200 disabled:opacity-40 cursor-pointer inline-flex items-center gap-1 shrink-0"
+              className="px-3 py-1.5 rounded-2xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-black text-zinc-700 dark:text-zinc-200 hover:border-sky-400 active:translate-y-[1px] active:border-b-2 disabled:opacity-40 cursor-pointer inline-flex items-center gap-1 shrink-0 transition-transform duration-100"
             >
-              <ChevronLeft className="w-3.5 h-3.5" />
+              <ChevronLeft className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>Prev</span>
             </button>
 
@@ -609,7 +708,7 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
               value={activePageIndex}
               onChange={(e) => goToPageIndex(Number(e.target.value))}
               aria-label="Select NCERT Page"
-              className="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border-2 border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-bold text-zinc-800 dark:text-zinc-100 truncate"
+              className="flex-1 min-w-0 px-3 py-1.5 rounded-2xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-bold text-zinc-800 dark:text-zinc-100 truncate focus:outline-none focus:border-sky-500"
             >
               {activeChapter.pages.map((p, idx) => (
                 <option key={p.pdfPage} value={idx}>
@@ -622,19 +721,19 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
               type="button"
               onClick={() => goToPageIndex(activePageIndex + 1)}
               disabled={activePageIndex >= activeChapter.pages.length - 1}
-              className="px-2.5 py-1.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-extrabold text-zinc-700 dark:text-zinc-200 disabled:opacity-40 cursor-pointer inline-flex items-center gap-1 shrink-0"
+              className="px-3 py-1.5 rounded-2xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-black text-zinc-700 dark:text-zinc-200 hover:border-sky-400 active:translate-y-[1px] active:border-b-2 disabled:opacity-40 cursor-pointer inline-flex items-center gap-1 shrink-0 transition-transform duration-100"
             >
               <span>Next</span>
-              <ChevronRight className="w-3.5 h-3.5" />
+              <ChevronRight className="w-3.5 h-3.5 stroke-[2.5]" />
             </button>
           </div>
 
           {activeTab === 'page' ? (
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setFontSizePx((s) => Math.max(13, s - 1))}
-                className="px-2.5 py-1 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-black text-zinc-600 dark:text-zinc-300 hover:border-sky-400 active:translate-y-[1px] active:border-b-2 cursor-pointer"
+                className="px-2.5 py-1.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-black text-zinc-700 dark:text-zinc-200 hover:border-sky-400 active:translate-y-[1px] active:border-b-2 cursor-pointer transition-transform duration-100"
                 title="Decrease text size"
               >
                 A-
@@ -642,22 +741,22 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
               <button
                 type="button"
                 onClick={() => setFontSizePx((s) => Math.min(22, s + 1))}
-                className="px-2.5 py-1 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-black text-zinc-600 dark:text-zinc-300 hover:border-sky-400 active:translate-y-[1px] active:border-b-2 cursor-pointer"
+                className="px-2.5 py-1.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-black text-zinc-700 dark:text-zinc-200 hover:border-sky-400 active:translate-y-[1px] active:border-b-2 cursor-pointer transition-transform duration-100"
                 title="Increase text size"
               >
                 A+
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-2 shrink-0 text-xs font-extrabold">
-              <span className="text-zinc-500 dark:text-zinc-400 tabular-nums">
+            <div className="flex items-center gap-2 shrink-0 text-xs font-black">
+              <span className="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 tabular-nums">
                 {pageStats.correct}/{pageStats.total} correct
               </span>
               {pageStats.solved > 0 && (
                 <button
                   type="button"
                   onClick={handleResetPageMcqs}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-zinc-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:text-rose-600 hover:border-rose-300 dark:hover:text-rose-400 active:translate-y-[1px] active:border-b-2 cursor-pointer transition-transform duration-100"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Reset</span>
@@ -667,6 +766,23 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
           )}
         </div>
 
+        {/* Reading Page Progress Pill/Bar */}
+        <div className="flex items-center gap-2.5">
+          <span className="px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 text-[10.5px] font-black tabular-nums shrink-0">
+            Page {activePageIndex + 1} / {activeChapter.pages.length}
+          </span>
+          <div className="h-2.5 flex-1 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/70 dark:border-zinc-700/70 overflow-hidden p-0.5">
+            <div
+              className="h-full w-full rounded-full bg-sky-500 origin-left transition-transform duration-300 relative overflow-hidden"
+              style={{
+                transform: `scaleX(${pageProgressPct > 0 ? Math.max(0.04, pageProgressPct / 100) : 0})`,
+              }}
+            >
+              <div className="h-0.5 w-full bg-white/30 rounded-full mt-px" />
+            </div>
+          </div>
+        </div>
+
         {/* Scrollable Page Number Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
           {activeChapter.pages.map((p, idx) => {
@@ -674,17 +790,20 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
             const pageDone =
               p.mcqs.length > 0 &&
               p.mcqs.every((q) => progress.answers[q.id] !== undefined);
+            const pageRead = Boolean(progress.readPages[`${activeChapter.id}:${p.pageNumber}`]);
             return (
               <button
                 key={p.pdfPage}
                 type="button"
                 onClick={() => goToPageIndex(idx)}
-                className={`h-8 min-w-[2.1rem] px-2 rounded-full text-xs font-black tabular-nums transition-all cursor-pointer shrink-0 flex items-center justify-center gap-1 border-2 ${
+                className={`h-8 min-w-[2.2rem] px-2.5 rounded-full text-xs font-black tabular-nums transition-transform duration-100 active:translate-y-[1px] cursor-pointer shrink-0 flex items-center justify-center gap-1 border-2 ${
                   isCurrent
-                    ? 'bg-sky-600 border-sky-700 text-white shadow-sm'
+                    ? 'bg-sky-500 border-sky-600 border-b-[3px] text-white'
                     : pageDone
-                    ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300'
-                    : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:border-sky-300'
+                    ? 'bg-emerald-100 dark:bg-emerald-950/50 border-emerald-400 dark:border-emerald-700 border-b-[3px] text-emerald-800 dark:text-emerald-300'
+                    : pageRead
+                    ? 'bg-sky-50 dark:bg-sky-950/30 border-sky-200 dark:border-sky-800 border-b-[3px] text-sky-700 dark:text-sky-300 hover:border-sky-400'
+                    : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 border-b-[3px] text-zinc-600 dark:text-zinc-400 hover:border-sky-300'
                 }`}
               >
                 <span>{p.pageNumber}</span>
@@ -703,9 +822,9 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.16 }}
-          className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-4 sm:p-6 space-y-4 shadow-sm"
+          className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-4 sm:p-6 space-y-4"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-zinc-100 dark:border-zinc-800">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3.5 border-b-2 border-zinc-100 dark:border-zinc-800">
             <div>
               <p className="text-[11px] font-black uppercase tracking-wider text-sky-600 dark:text-sky-400">
                 NCERT Page {activePage.pageNumber} · {activePage.pdfPage} / {activeChapter.pageCount}
@@ -715,8 +834,9 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
               </h2>
             </div>
 
-            <span className="px-2.5 py-1 rounded-xl bg-yellow-100/80 dark:bg-yellow-900/30 border border-yellow-300 dark:border-yellow-700/70 text-[11px] font-extrabold text-yellow-900 dark:text-yellow-200">
-              Tap paragraph to highlight yellow
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-amber-100/90 dark:bg-amber-900/35 border-2 border-amber-300 dark:border-amber-700/70 text-[11px] font-black text-amber-900 dark:text-amber-200">
+              <Highlighter className="w-3.5 h-3.5 text-amber-600 dark:text-amber-300 shrink-0" />
+              <span>Tap paragraph to highlight yellow</span>
             </span>
           </div>
 
@@ -726,7 +846,7 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                 return (
                   <div
                     key={bIdx}
-                    className="text-sm sm:text-base font-black tracking-wide text-sky-600 dark:text-sky-400 uppercase"
+                    className="text-sm sm:text-base font-black tracking-wide text-violet-600 dark:text-violet-400 uppercase"
                   >
                     {block.text}
                   </div>
@@ -736,7 +856,7 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                 return (
                   <h3
                     key={bIdx}
-                    className="text-sm sm:text-base font-black text-zinc-900 dark:text-zinc-50 pt-2.5 mt-1 border-t border-zinc-100 dark:border-zinc-800/80"
+                    className="text-sm sm:text-base font-black text-zinc-900 dark:text-zinc-50 pt-3 mt-1.5 border-t-2 border-zinc-100 dark:border-zinc-800/80"
                   >
                     {block.text}
                   </h3>
@@ -745,8 +865,8 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
               if (block.type === 'figure-badge' || block.type === 'table-badge') {
                 return (
                   <div key={bIdx} className="py-1">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border-2 border-b-[3px] border-emerald-400 dark:border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-black">
-                      <BookOpen className="w-3.5 h-3.5" />
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl border-2 border-b-[3px] border-emerald-400 dark:border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-black">
+                      <BookOpen className="w-3.5 h-3.5 stroke-[2.5]" />
                       <span>{block.text}</span>
                     </span>
                   </div>
@@ -781,14 +901,14 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                   renderedContent = segments.map((seg, sIdx) => (
                     <React.Fragment key={sIdx}>
                       {seg.years && seg.years.length > 0 ? (
-                        <mark className="bg-emerald-200/85 dark:bg-emerald-800/55 text-emerald-950 dark:text-emerald-50 rounded px-1 py-0.5 font-medium">
+                        <mark className="bg-emerald-200/90 dark:bg-emerald-800/55 text-emerald-950 dark:text-emerald-50 rounded-md px-1 py-0.5 font-semibold">
                           {seg.text}
                         </mark>
                       ) : (
                         seg.text
                       )}
                       {seg.years && seg.years.length > 0 && (
-                        <span className="inline-flex items-center ml-1.5 px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 border border-emerald-400 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300 text-[10.5px] font-black tracking-wide align-baseline whitespace-nowrap">
+                        <span className="inline-flex items-center ml-1.5 px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/75 border-2 border-emerald-400 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300 text-[10px] font-black tracking-wide align-baseline whitespace-nowrap">
                           PYQ {seg.years.join(', ')}
                         </span>
                       )}
@@ -805,9 +925,9 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                   key={bIdx}
                   onClick={() => toggleParagraphHighlight(bIdx)}
                   style={{ fontSize: `${fontSizePx}px` }}
-                  className={`leading-snug sm:leading-relaxed rounded-2xl px-3 py-1.5 -mx-2 transition-colors cursor-pointer ${
+                  className={`leading-snug sm:leading-relaxed rounded-2xl px-3.5 py-2 -mx-2 transition-colors cursor-pointer ${
                     isUserHighlighted
-                      ? 'bg-yellow-200/85 dark:bg-yellow-500/25 border-l-4 border-yellow-400 text-zinc-950 dark:text-yellow-50'
+                      ? 'bg-yellow-200/90 dark:bg-yellow-500/25 border-l-4 border-amber-400 text-zinc-950 dark:text-yellow-50 font-medium'
                       : 'text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-900/60'
                   }`}
                 >
@@ -817,25 +937,29 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
             })}
           </div>
 
-          <div className="pt-3 border-t-2 border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3">
+          <div className="pt-4 border-t-2 border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => goToPageIndex(activePageIndex - 1)}
               disabled={activePageIndex === 0}
-              className="px-4 py-2 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-black text-zinc-700 dark:text-zinc-200 hover:border-sky-400 active:translate-y-[2px] active:border-b-2 disabled:opacity-40 inline-flex items-center gap-1.5 cursor-pointer transition-all"
+              className="px-4 py-2.5 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs sm:text-sm font-black text-zinc-700 dark:text-zinc-200 hover:border-sky-400 active:translate-y-[2px] active:border-b-2 disabled:opacity-40 inline-flex items-center gap-1.5 cursor-pointer transition-transform duration-100"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
               <span>Previous Page</span>
             </button>
+
+            <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-xs font-black text-zinc-500 dark:text-zinc-400 tabular-nums">
+              p.{activePage.pageNumber}
+            </span>
 
             <button
               type="button"
               onClick={() => goToPageIndex(activePageIndex + 1)}
               disabled={activePageIndex >= activeChapter.pages.length - 1}
-              className="px-4 py-2 rounded-2xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 disabled:opacity-40 text-xs font-black text-white inline-flex items-center gap-1.5 cursor-pointer transition-all"
+              className="px-4 py-2.5 rounded-2xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 disabled:opacity-40 text-xs sm:text-sm font-black text-white inline-flex items-center gap-1.5 cursor-pointer transition-transform duration-100"
             >
               <span>Next Page</span>
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4 stroke-[2.5]" />
             </button>
           </div>
         </motion.div>
@@ -848,12 +972,12 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
           className="space-y-4"
         >
           {/* MCQ Header Card */}
-          <div className="rounded-2xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-3xl border-2 border-b-[5px] border-emerald-200 dark:border-emerald-900/70 bg-gradient-to-br from-emerald-50/80 via-white to-sky-50/60 dark:from-emerald-950/30 dark:via-[#15161F] dark:to-sky-950/20 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-extrabold text-zinc-400 dark:text-zinc-500">
-                NCERT Line-by-Line MCQs · Textbook Page {activePage.pageNumber}
+              <p className="text-[11px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                NCERT Line-by-Line MCQs · Page {activePage.pageNumber}
               </p>
-              <h2 className="text-lg font-black text-zinc-900 dark:text-zinc-50 mt-0.5">
+              <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-50 mt-0.5">
                 {activePage.topicTitle} ({activePage.mcqs.length} Questions)
               </h2>
             </div>
@@ -864,15 +988,15 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                 setActiveTab('page');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="px-3.5 py-2 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-extrabold text-zinc-700 dark:text-zinc-200 hover:border-sky-400 active:translate-y-[1px] active:border-b-2 inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-black text-zinc-700 dark:text-zinc-200 hover:border-sky-400 active:translate-y-[2px] active:border-b-2 inline-flex items-center gap-1.5 cursor-pointer transition-transform duration-100"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>Read Page Text</span>
             </button>
           </div>
 
           {activePage.mcqs.length === 0 ? (
-            <div className="rounded-2xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-6 text-center space-y-2">
+            <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-8 text-center space-y-3">
               <p className="text-sm font-bold text-zinc-600 dark:text-zinc-300">
                 Is page par koi MCQ-worthy statement nahi mila (e.g. Exercises / blank page).
               </p>
@@ -883,9 +1007,10 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                     goToPageIndex(activePageIndex + 1);
                     setActiveTab('page');
                   }}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 text-white text-xs font-black cursor-pointer"
+                  className="px-5 py-2.5 rounded-2xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 text-white text-xs sm:text-sm font-black cursor-pointer inline-flex items-center gap-1.5 transition-transform duration-100"
                 >
-                  Next Page →
+                  <span>Next Page</span>
+                  <ArrowRight className="w-4 h-4 stroke-[2.5]" />
                 </button>
               )}
             </div>
@@ -898,14 +1023,22 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
               return (
                 <div
                   key={mcq.id}
-                  className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-4 sm:p-6 space-y-3.5"
+                  className={`rounded-3xl border-2 border-b-[5px] bg-white dark:bg-[#15161F] p-4 sm:p-6 space-y-4 ${
+                    isAnswered
+                      ? isCorrect
+                        ? 'border-emerald-300 dark:border-emerald-800/80'
+                        : 'border-rose-300 dark:border-rose-800/80'
+                      : 'border-zinc-200 dark:border-zinc-800'
+                  }`}
                 >
-                  <p className="text-[15px] sm:text-base font-bold text-zinc-900 dark:text-zinc-50 leading-snug">
-                    <span className="text-sky-600 dark:text-sky-400 font-black mr-2">
+                  <div className="flex items-start gap-2.5">
+                    <span className="px-2.5 py-1 rounded-xl bg-violet-100 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800/70 text-violet-700 dark:text-violet-300 text-xs font-black tabular-nums shrink-0 mt-0.5">
                       Q.{qIdx + 1}
                     </span>
-                    {mcq.question}
-                  </p>
+                    <p className="text-[15px] sm:text-base font-bold text-zinc-900 dark:text-zinc-50 leading-snug">
+                      {mcq.question}
+                    </p>
+                  </div>
 
                   <div className="space-y-2.5">
                     {mcq.options.map((opt, oIdx) => {
@@ -913,18 +1046,26 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                       const isThisCorrect = oIdx === mcq.correctIndex;
 
                       let btnStyle =
-                        'border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#191B26] text-zinc-800 dark:text-zinc-100 hover:border-sky-400 hover:bg-sky-50/40 dark:hover:bg-sky-950/20';
+                        'border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#191B26] text-zinc-800 dark:text-zinc-100 hover:border-sky-400 hover:bg-sky-50/60 dark:hover:bg-sky-950/25';
+                      let letterStyle =
+                        'border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300';
 
                       if (isAnswered) {
                         if (isThisCorrect) {
                           btnStyle =
-                            'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-100';
+                            'border-emerald-500 border-b-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-50';
+                          letterStyle =
+                            'border-emerald-600 bg-emerald-500 text-white';
                         } else if (isThisSelected) {
                           btnStyle =
-                            'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-100';
+                            'border-rose-500 border-b-rose-600 bg-rose-50 dark:bg-rose-950/50 text-rose-950 dark:text-rose-50';
+                          letterStyle =
+                            'border-rose-600 bg-rose-500 text-white';
                         } else {
                           btnStyle =
                             'border-zinc-200/70 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/40 text-zinc-400 dark:text-zinc-500';
+                          letterStyle =
+                            'border-zinc-200/70 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900 text-zinc-400 dark:text-zinc-600';
                         }
                       }
 
@@ -934,17 +1075,19 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                           type="button"
                           disabled={isAnswered}
                           onClick={() => handleSelectOption(mcq.id, oIdx)}
-                          className={`w-full text-left px-4 py-3 rounded-2xl border-2 border-b-[4px] text-sm font-semibold transition-all flex items-center justify-between gap-3 ${btnStyle} ${
+                          className={`w-full text-left px-3.5 py-3 rounded-2xl border-2 border-b-[4px] text-sm font-bold transition-transform duration-100 flex items-center justify-between gap-3 ${btnStyle} ${
                             isAnswered
                               ? 'cursor-default'
                               : 'cursor-pointer active:translate-y-[2px] active:border-b-2'
                           }`}
                         >
-                          <span>
-                            <span className="font-black mr-2 text-zinc-500 dark:text-zinc-400">
-                              ({OPTION_LETTERS[oIdx]})
+                          <span className="flex items-center gap-3 min-w-0">
+                            <span
+                              className={`w-7 h-7 rounded-xl border-2 text-xs font-black uppercase flex items-center justify-center shrink-0 transition-colors ${letterStyle}`}
+                            >
+                              {OPTION_LETTERS[oIdx]}
                             </span>
-                            {opt}
+                            <span className="leading-snug">{opt}</span>
                           </span>
                           {isAnswered && isThisCorrect && (
                             <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
@@ -959,16 +1102,23 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
 
                   {isAnswered && (
                     <div
-                      className={`p-3.5 rounded-2xl border-2 text-xs sm:text-sm font-semibold leading-relaxed ${
+                      className={`p-3.5 rounded-2xl border-2 border-b-[4px] text-xs sm:text-sm font-semibold leading-relaxed flex items-start gap-2.5 ${
                         isCorrect
-                          ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200'
-                          : 'border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200'
+                          ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200'
+                          : 'border-amber-300 dark:border-amber-800 bg-amber-50/80 dark:bg-amber-950/35 text-amber-900 dark:text-amber-200'
                       }`}
                     >
-                      <span className="font-black uppercase tracking-wider mr-1.5">
-                        {isCorrect ? 'Correct!' : 'NCERT Reference:'}
-                      </span>
-                      {mcq.explanation}
+                      {isCorrect ? (
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                      ) : (
+                        <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                      )}
+                      <div>
+                        <span className="font-black uppercase tracking-wider mr-1.5">
+                          {isCorrect ? 'Correct!' : 'NCERT Reference:'}
+                        </span>
+                        {mcq.explanation}
+                      </div>
                     </div>
                   )}
                 </div>
@@ -984,12 +1134,12 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                   goToPageIndex(activePageIndex + 1);
                   setActiveTab('page');
                 }}
-                className="px-5 py-3 rounded-2xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 text-sm font-black text-white inline-flex items-center gap-2 cursor-pointer"
+                className="px-5 py-3 rounded-2xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 text-sm font-black text-white inline-flex items-center gap-2 cursor-pointer transition-transform duration-100"
               >
                 <span>
                   Next Page (p.{activeChapter.pages[activePageIndex + 1].pageNumber})
                 </span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 stroke-[2.5]" />
               </button>
             </div>
           )}

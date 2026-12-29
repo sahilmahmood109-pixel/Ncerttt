@@ -727,9 +727,9 @@ export function loadTheme(): 'dark' | 'light' {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
   } catch {
-    // Fallback to dark
+    // Fallback to light
   }
-  return 'dark';
+  return 'light';
 }
 
 export function saveTheme(theme: 'dark' | 'light'): void {

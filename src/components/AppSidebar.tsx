@@ -85,10 +85,10 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
           className="h-7 w-auto object-contain shrink-0 transition-transform group-active:scale-95 select-none"
         />
         <div className="leading-tight">
-          <div className="text-[17px] font-black tracking-tight bg-gradient-to-r from-[#1B3A8A] via-[#0B6CD9] to-[#06B6D4] dark:from-[#60A5FA] dark:via-[#38BDF8] dark:to-[#22D3EE] bg-clip-text text-transparent whitespace-nowrap">
+          <div className="text-[17px] font-black tracking-tight bg-gradient-to-r from-[#2E0B5C] via-[#5B21B6] to-[#7C3AED] dark:from-[#E9D5FF] dark:via-[#C4B5FD] dark:to-[#A78BFA] bg-clip-text text-transparent whitespace-nowrap">
             Neo Prep
           </div>
-          <div className="text-[10.5px] font-extrabold text-sky-600 dark:text-sky-400">
+          <div className="text-[10.5px] font-extrabold text-violet-700 dark:text-violet-300">
             NEET PCB · {CATALOG_TOTAL_CHAPTERS} Ch.
           </div>
         </div>

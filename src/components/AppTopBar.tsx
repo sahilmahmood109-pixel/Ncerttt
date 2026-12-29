@@ -96,7 +96,7 @@ export const AppTopBar: React.FC<AppTopBarProps> = ({
             alt="Neo Prep logo"
             className="h-6 sm:h-7 w-auto object-contain shrink-0 select-none"
           />
-          <span className="text-[18px] sm:text-[19px] font-black tracking-tight bg-gradient-to-r from-[#1B3A8A] via-[#0B6CD9] to-[#06B6D4] dark:from-[#60A5FA] dark:via-[#38BDF8] dark:to-[#22D3EE] bg-clip-text text-transparent whitespace-nowrap">
+          <span className="text-[18px] sm:text-[19px] font-black tracking-tight bg-gradient-to-r from-[#2E0B5C] via-[#5B21B6] to-[#7C3AED] dark:from-[#E9D5FF] dark:via-[#C4B5FD] dark:to-[#A78BFA] bg-clip-text text-transparent whitespace-nowrap">
             Neo Prep
           </span>
         </div>
@@ -132,7 +132,7 @@ export const AppTopBar: React.FC<AppTopBarProps> = ({
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={authUser ? 'Open profile menu' : 'Profile & sign in'}
             aria-expanded={menuOpen}
-            className="w-9 h-9 rounded-full overflow-hidden ring-2 ring-zinc-200 dark:ring-zinc-700 hover:ring-sky-400 dark:hover:ring-sky-500 bg-gradient-to-br from-[#1B3A8A] to-[#06B6D4] text-white flex items-center justify-center shadow-sm active:scale-95 transition-all cursor-pointer shrink-0"
+            className="w-9 h-9 rounded-full overflow-hidden ring-2 ring-zinc-200 dark:ring-zinc-700 hover:ring-violet-400 dark:hover:ring-violet-500 bg-gradient-to-br from-[#2E0B5C] to-[#7C3AED] text-white flex items-center justify-center shadow-sm active:scale-95 transition-all cursor-pointer shrink-0"
           >
             {authUser?.photoURL ? (
               <img
@@ -213,7 +213,7 @@ export const AppTopBar: React.FC<AppTopBarProps> = ({
                     onOpenAuthModal();
                     setMenuOpen(false);
                   }}
-                  className="mt-1 w-full px-2.5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-[#1B3A8A] to-[#06B6D4] text-white flex items-center justify-center gap-1.5 cursor-pointer hover:opacity-95 transition-opacity"
+                  className="mt-1 w-full px-2.5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-[#2E0B5C] to-[#7C3AED] text-white flex items-center justify-center gap-1.5 cursor-pointer hover:opacity-95 transition-opacity"
                 >
                   <LogIn className="w-3.5 h-3.5" />
                   <span>Sign In</span>
