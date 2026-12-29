@@ -17,10 +17,11 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
-  CURATED_NCERT_FLASHCARDS,
   FlashcardDeckSubject,
   FlashcardItem,
   buildPersonalFlashcards,
+  getCachedAllFlashcards,
+  loadAllFlashcardsPacks,
 } from '../data/flashcards';
 import { useStudyMedium } from '../context/MediumContext';
 import { getCachedHindiRevisionPack } from '../utils/hindiContent';
@@ -512,12 +513,36 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
     const prefersReduced = useReducedMotion();
     const { isHindi, hindiPackVersion } = useStudyMedium();
 
+    const [packCards, setPackCards] = useState<FlashcardItem[]>(() =>
+      getCachedAllFlashcards()
+    );
+    const [packsLoading, setPacksLoading] = useState(
+      () => getCachedAllFlashcards().length === 0
+    );
+
+    useEffect(() => {
+      let cancelled = false;
+      loadAllFlashcardsPacks()
+        .then((cards) => {
+          if (cancelled) return;
+          setPackCards(cards);
+          setPacksLoading(false);
+        })
+        .catch(() => {
+          if (cancelled) return;
+          setPacksLoading(false);
+        });
+      return () => {
+        cancelled = true;
+      };
+    }, []);
+
     const localizedCuratedCards = useMemo(() => {
       void hindiPackVersion;
-      if (!isHindi) return CURATED_NCERT_FLASHCARDS;
+      if (!isHindi) return packCards;
       const hi = getCachedHindiRevisionPack();
-      if (!hi) return CURATED_NCERT_FLASHCARDS;
-      return CURATED_NCERT_FLASHCARDS.map((c) => {
+      if (!hi) return packCards;
+      return packCards.map((c) => {
         const tr = hi[`fc:${c.id}`];
         if (!tr) return c;
         return {
@@ -527,7 +552,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
           memoryTip: tr.memoryTip || c.memoryTip,
         };
       });
-    }, [isHindi, hindiPackVersion]);
+    }, [isHindi, hindiPackVersion, packCards]);
 
     const { mistakeCards, bookmarkCards } = useMemo(
       () => buildPersonalFlashcards(progress),
@@ -563,6 +588,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
       'all'
     );
     const [deckClass, setDeckClass] = useState<'all' | ClassLevel>('all');
+    const [deckChapter, setDeckChapter] = useState<string>('all');
     const [statusFilter, setStatusFilter] = useState<
       'all' | 'review' | 'mastered'
     >('all');
@@ -580,6 +606,62 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
     const masteredSet = useMemo(() => new Set(masteredCardIds), [masteredCardIds]);
     const reviewSet = useMemo(() => new Set(reviewCardIds), [reviewCardIds]);
 
+    useEffect(() => {
+      setDeckChapter('all');
+    }, [deckSubject]);
+
+    const chapterOptions = useMemo(() => {
+      if (deckSubject === 'mistakes' || deckSubject === 'bookmarks') {
+        return [];
+      }
+      const source =
+        deckSubject === 'all'
+          ? localizedCuratedCards
+          : localizedCuratedCards.filter((c) => c.subject === deckSubject);
+
+      const map = new Map<
+        string,
+        {
+          linkedChapterId: string;
+          chapterCode: string;
+          chapterTitle: string;
+          count: number;
+        }
+      >();
+
+      for (const card of source) {
+        if (deckClass !== 'all' && card.classLevel !== deckClass) continue;
+        const key = card.linkedChapterId || `${card.subject}:${card.chapterCode}`;
+        const existing = map.get(key);
+        if (existing) {
+          existing.count += 1;
+        } else {
+          map.set(key, {
+            linkedChapterId: key,
+            chapterCode: card.chapterCode,
+            chapterTitle: card.chapterTitle,
+            count: 1,
+          });
+        }
+      }
+
+      return Array.from(map.values()).sort((a, b) =>
+        a.chapterCode.localeCompare(b.chapterCode, undefined, {
+          numeric: true,
+          sensitivity: 'base',
+        })
+      );
+    }, [deckSubject, deckClass, localizedCuratedCards]);
+
+    useEffect(() => {
+      if (
+        deckChapter !== 'all' &&
+        !chapterOptions.some((ch) => ch.linkedChapterId === deckChapter)
+      ) {
+        setDeckChapter('all');
+      }
+    }, [deckChapter, chapterOptions]);
+
     const filteredCards = useMemo(() => {
       let base: FlashcardItem[];
       if (deckSubject === 'mistakes') {
@@ -594,6 +676,15 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
 
       const byClassAndStatus = base.filter((card) => {
         if (deckClass !== 'all' && card.classLevel !== deckClass) return false;
+        if (
+          deckChapter !== 'all' &&
+          deckSubject !== 'mistakes' &&
+          deckSubject !== 'bookmarks'
+        ) {
+          const cardChapterKey =
+            card.linkedChapterId || `${card.subject}:${card.chapterCode}`;
+          if (cardChapterKey !== deckChapter) return false;
+        }
         if (statusFilter === 'mastered' && !masteredSet.has(card.id))
           return false;
         if (statusFilter === 'review' && masteredSet.has(card.id)) return false;
@@ -610,10 +701,12 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
     }, [
       deckSubject,
       deckClass,
+      deckChapter,
       statusFilter,
       mistakeCards,
       bookmarkCards,
       allFlashcards,
+      localizedCuratedCards,
       masteredSet,
       shuffleSeed,
     ]);
@@ -628,6 +721,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
         skipNextFilterResetRef.current = true;
         setDeckSubject('all');
         setDeckClass('all');
+        setDeckChapter('all');
         setStatusFilter('all');
         setShuffleSeed(0);
         setCardExitDir(0);
@@ -645,7 +739,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
       setCardExitDir(0);
       setCardIndex(0);
       setIsFlipped(false);
-    }, [deckSubject, deckClass, statusFilter, shuffleSeed]);
+    }, [deckSubject, deckClass, deckChapter, statusFilter, shuffleSeed]);
 
     useEffect(() => {
       if (!swipeFeedback) return;
@@ -772,7 +866,7 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                 Flashcards
               </h1>
               <p className="mt-1 text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums">
-                {allFlashcards.length} cards
+                {packsLoading ? 'Loading NCERT packs…' : `${allFlashcards.length} cards`}
               </p>
             </div>
           </div>
@@ -856,6 +950,29 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
               ))}
             </div>
 
+            {deckSubject !== 'mistakes' &&
+              deckSubject !== 'bookmarks' &&
+              chapterOptions.length > 0 && (
+                <select
+                  aria-label="Filter flashcards by chapter"
+                  value={deckChapter}
+                  onChange={(e) => setDeckChapter(e.target.value)}
+                  className="h-9 max-w-[230px] sm:max-w-[270px] px-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 border-2 border-zinc-200 dark:border-zinc-800 text-xs font-extrabold text-zinc-700 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-400 cursor-pointer truncate"
+                >
+                  <option value="all">
+                    All Chapters ({chapterOptions.length})
+                  </option>
+                  {chapterOptions.map((ch) => (
+                    <option
+                      key={ch.linkedChapterId}
+                      value={ch.linkedChapterId}
+                    >
+                      Ch. {ch.chapterCode} — {ch.chapterTitle} ({ch.count})
+                    </option>
+                  ))}
+                </select>
+              )}
+
             <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border-2 border-zinc-200 dark:border-zinc-800">
               {(
                 [
@@ -890,38 +1007,55 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
             className="space-y-4"
           >
             {!currentCard ? (
-              <div className="p-12 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-center space-y-3.5">
-                <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 border-2 border-b-4 border-indigo-200 dark:border-indigo-500/30 mx-auto flex items-center justify-center">
-                  {deckSubject === 'mistakes' ? (
-                    <PracticeMistakeIcon className="w-6 h-6" active />
-                  ) : deckSubject === 'bookmarks' ? (
-                    <PracticeBookmarkIcon className="w-6 h-6" active />
-                  ) : (
+              packsLoading &&
+              deckSubject !== 'mistakes' &&
+              deckSubject !== 'bookmarks' ? (
+                <div className="p-12 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-center space-y-3.5">
+                  <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 border-2 border-b-4 border-indigo-200 dark:border-indigo-500/30 mx-auto flex items-center justify-center animate-pulse">
                     <Layers className="w-6 h-6 text-indigo-500" />
-                  )}
+                  </div>
+                  <h2 className="text-lg font-black text-zinc-900 dark:text-zinc-100">
+                    Loading NCERT flashcards…
+                  </h2>
+                  <p className="text-xs sm:text-sm font-semibold text-zinc-500 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
+                    Fetching chapter-wise decks for Physics, Chemistry, Botany, and Zoology.
+                  </p>
                 </div>
-                <h2 className="text-lg font-black text-zinc-900 dark:text-zinc-100">
-                  No flashcards in this filter
-                </h2>
-                <p className="text-xs sm:text-sm font-semibold text-zinc-500 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
-                  {deckSubject === 'mistakes'
-                    ? 'Your active Mistake Notebook is currently clear! Practice any chapter to auto-build personal mistake flashcards.'
-                    : deckSubject === 'bookmarks'
-                    ? 'Save any NCERT question during practice to automatically add it to your Saved Flashcards deck.'
-                    : 'Try switching the class or mastery status filter above.'}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDeckSubject('all');
-                    setDeckClass('all');
-                    setStatusFilter('all');
-                  }}
-                  className="px-5 py-2.5 text-xs font-extrabold rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white border-2 border-b-4 border-indigo-600 border-b-indigo-700 active:translate-y-[2px] active:border-b-2 transition-all cursor-pointer"
-                >
-                  Reset Deck Filters
-                </button>
-              </div>
+              ) : (
+                <div className="p-12 rounded-3xl border-2 border-b-[5px] border-zinc-200/90 dark:border-zinc-800 border-b-zinc-300 dark:border-b-zinc-950 bg-white dark:bg-[#14151D] text-center space-y-3.5">
+                  <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 border-2 border-b-4 border-indigo-200 dark:border-indigo-500/30 mx-auto flex items-center justify-center">
+                    {deckSubject === 'mistakes' ? (
+                      <PracticeMistakeIcon className="w-6 h-6" active />
+                    ) : deckSubject === 'bookmarks' ? (
+                      <PracticeBookmarkIcon className="w-6 h-6" active />
+                    ) : (
+                      <Layers className="w-6 h-6 text-indigo-500" />
+                    )}
+                  </div>
+                  <h2 className="text-lg font-black text-zinc-900 dark:text-zinc-100">
+                    No flashcards in this filter
+                  </h2>
+                  <p className="text-xs sm:text-sm font-semibold text-zinc-500 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
+                    {deckSubject === 'mistakes'
+                      ? 'Your active Mistake Notebook is currently clear! Practice any chapter to auto-build personal mistake flashcards.'
+                      : deckSubject === 'bookmarks'
+                      ? 'Save any NCERT question during practice to automatically add it to your Saved Flashcards deck.'
+                      : 'Try switching the class, chapter, or mastery status filter above.'}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDeckSubject('all');
+                      setDeckClass('all');
+                      setDeckChapter('all');
+                      setStatusFilter('all');
+                    }}
+                    className="px-5 py-2.5 text-xs font-extrabold rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white border-2 border-b-4 border-indigo-600 border-b-indigo-700 active:translate-y-[2px] active:border-b-2 transition-all cursor-pointer"
+                  >
+                    Reset Deck Filters
+                  </button>
+                </div>
+              )
             ) : (
               (() => {
                 const cardTheme =
