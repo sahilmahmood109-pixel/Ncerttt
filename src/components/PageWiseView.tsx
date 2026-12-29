@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   BookOpen,
@@ -16,12 +17,14 @@ import {
   Search,
   Sparkles,
   Trophy,
+  X,
   XCircle,
 } from 'lucide-react';
 import { PAGEWISE_CHAPTERS_META } from '../data/pagewiseChaptersMeta';
 import type {
   PageWiseChapter,
   PageWiseChapterMeta,
+  PageWisePageSummary,
   PageWiseProgress,
   PageWisePyqTag,
 } from '../types/pagewise';
@@ -90,10 +93,52 @@ function loadAllPageWiseChapters(): Promise<PageWiseChapter[]> {
   return cachedChaptersPromise;
 }
 
+type SummaryMap = Record<string, PageWisePageSummary>;
+let cachedSummariesEnPromise: Promise<SummaryMap> | null = null;
+let cachedSummariesHiPromise: Promise<SummaryMap> | null = null;
+
+function loadPageWiseSummaries(lang: 'en' | 'hi'): Promise<SummaryMap> {
+  if (lang === 'en') {
+    if (!cachedSummariesEnPromise) {
+      cachedSummariesEnPromise = fetch('/data/pagewise-summaries.json')
+        .then(async (res) => {
+          if (!res.ok) {
+            cachedSummariesEnPromise = null;
+            return {};
+          }
+          return (await res.json()) as SummaryMap;
+        })
+        .catch(() => {
+          cachedSummariesEnPromise = null;
+          return {};
+        });
+    }
+    return cachedSummariesEnPromise;
+  }
+  if (!cachedSummariesHiPromise) {
+    cachedSummariesHiPromise = fetch('/data/hi/pagewise-summaries.json')
+      .then(async (res) => {
+        if (!res.ok) {
+          cachedSummariesHiPromise = null;
+          return {};
+        }
+        return (await res.json()) as SummaryMap;
+      })
+      .catch(() => {
+        cachedSummariesHiPromise = null;
+        return {};
+      });
+  }
+  return cachedSummariesHiPromise;
+}
+
 export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify }) => {
   const [classFilter, setClassFilter] = useState<'all' | 11 | 12>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [chaptersData, setChaptersData] = useState<PageWiseChapter[] | null>(null);
+  const [summariesEn, setSummariesEn] = useState<SummaryMap | null>(null);
+  const [summariesHi, setSummariesHi] = useState<SummaryMap | null>(null);
+  const [showSummaryModal, setShowSummaryModal] = useState(false);
   const [loadingChapters, setLoadingChapters] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -108,6 +153,29 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
   useEffect(() => {
     setProgress(loadPageWiseProgress(userUid));
   }, [userUid]);
+
+  // Preload static page summaries in the background so clicking "Summary" is instant (0ms)
+  useEffect(() => {
+    let cancelled = false;
+    void loadPageWiseSummaries('en').then((data) => {
+      if (!cancelled) setSummariesEn(data);
+    });
+    void loadPageWiseSummaries('hi').then((data) => {
+      if (!cancelled) setSummariesHi(data);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!showSummaryModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowSummaryModal(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showSummaryModal]);
 
   const updateProgress = useCallback(
     (updater: (prev: PageWiseProgress) => PageWiseProgress) => {
@@ -227,6 +295,15 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
   }, [chaptersData, selectedChapterId, isHindi, hindiPackVersion]);
 
   const activePage = activeChapter?.pages[activePageIndex] ?? null;
+
+  const activePageSummary = useMemo<PageWisePageSummary | null>(() => {
+    if (!activeChapter || !activePage) return null;
+    const key = `${activeChapter.id}::p${activePage.pageNumber}`;
+    if (isHindi) {
+      return summariesHi?.[key] ?? summariesEn?.[key] ?? null;
+    }
+    return summariesEn?.[key] ?? null;
+  }, [activeChapter, activePage, isHindi, summariesEn, summariesHi]);
 
   // Mark page as visited & save resume pointer
   useEffect(() => {
@@ -942,23 +1019,32 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
               type="button"
               onClick={() => goToPageIndex(activePageIndex - 1)}
               disabled={activePageIndex === 0}
-              className="px-4 py-2.5 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs sm:text-sm font-black text-zinc-700 dark:text-zinc-200 hover:border-sky-400 active:translate-y-[2px] active:border-b-2 disabled:opacity-40 inline-flex items-center gap-1.5 cursor-pointer transition-transform duration-100"
+              className="px-3 sm:px-4 py-2.5 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs sm:text-sm font-black text-zinc-700 dark:text-zinc-200 hover:border-sky-400 active:translate-y-[2px] active:border-b-2 disabled:opacity-40 inline-flex items-center gap-1 sm:gap-1.5 cursor-pointer transition-transform duration-100 shrink-0"
             >
               <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
-              <span>Previous Page</span>
+              <span>Previous<span className="hidden sm:inline"> Page</span></span>
             </button>
 
-            <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-xs font-black text-zinc-500 dark:text-zinc-400 tabular-nums">
-              p.{activePage.pageNumber}
-            </span>
+            <button
+              type="button"
+              onClick={() => setShowSummaryModal(true)}
+              aria-label="Open page summary and crux"
+              className="px-3.5 sm:px-5 py-2.5 rounded-2xl border-2 border-b-[4px] border-amber-500 border-b-amber-600 bg-amber-400 hover:bg-amber-300 dark:border-amber-600 dark:border-b-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 active:translate-y-[2px] active:border-b-2 text-xs sm:text-sm font-black text-amber-950 inline-flex items-center gap-1.5 cursor-pointer transition-transform duration-100 shadow-sm shrink-0"
+            >
+              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
+              <span>Summary</span>
+              <span className="hidden md:inline-flex items-center px-1.5 py-0.5 rounded-md bg-amber-950/15 text-[10.5px] font-black tabular-nums">
+                p.{activePage.pageNumber}
+              </span>
+            </button>
 
             <button
               type="button"
               onClick={() => goToPageIndex(activePageIndex + 1)}
               disabled={activePageIndex >= activeChapter.pages.length - 1}
-              className="px-4 py-2.5 rounded-2xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 disabled:opacity-40 text-xs sm:text-sm font-black text-white inline-flex items-center gap-1.5 cursor-pointer transition-transform duration-100"
+              className="px-3 sm:px-4 py-2.5 rounded-2xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 active:translate-y-[2px] active:border-b-2 disabled:opacity-40 text-xs sm:text-sm font-black text-white inline-flex items-center gap-1 sm:gap-1.5 cursor-pointer transition-transform duration-100 shrink-0"
             >
-              <span>Next Page</span>
+              <span>Next<span className="hidden sm:inline"> Page</span></span>
               <ChevronRight className="w-4 h-4 stroke-[2.5]" />
             </button>
           </div>
@@ -1145,6 +1231,155 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
           )}
         </motion.div>
       )}
+
+      {/* Instant Preloaded Page Summary / Crux Modal */}
+      <AnimatePresence>
+        {showSummaryModal && activeChapter && activePage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={() => setShowSummaryModal(false)}
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Page ${activePage.pageNumber} Summary and Crux`}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full sm:max-w-xl max-h-[88vh] flex flex-col rounded-t-3xl sm:rounded-3xl border-2 border-b-[5px] border-amber-300/90 dark:border-amber-700/70 bg-white dark:bg-[#14151D] shadow-2xl overflow-hidden"
+            >
+              {/* Modal Header */}
+              <div className="px-5 py-4 border-b-2 border-zinc-100 dark:border-zinc-800 bg-gradient-to-r from-amber-50 via-white to-emerald-50 dark:from-amber-950/30 dark:via-[#14151D] dark:to-emerald-950/20 flex items-start justify-between gap-3 shrink-0">
+                <div className="space-y-1 min-w-0">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/25 text-amber-800 dark:text-amber-300 text-[11px] font-black uppercase tracking-wider">
+                    <Sparkles className="w-3 h-3" />
+                    <span>Page {activePage.pageNumber} · Quick Crux</span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-50 leading-snug">
+                    {activePageSummary?.headline || activePage.topicTitle}
+                  </h3>
+                  <p className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 truncate">
+                    Class {activeChapter.classLevel} · Ch {activeChapter.chapterNumber} · {activeChapter.title}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowSummaryModal(false)}
+                  aria-label="Close summary"
+                  className="p-2 rounded-xl border-2 border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer shrink-0 transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="p-5 overflow-y-auto space-y-4">
+                {activePageSummary ? (
+                  <>
+                    {/* Key Data / Numbers / Examples */}
+                    {activePageSummary.keyData.length > 0 && (
+                      <div className="space-y-2">
+                        <p className="text-[11px] font-black uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                          Key Data · Facts · Examples
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {activePageSummary.keyData.map((chip, idx) => (
+                            <span
+                              key={idx}
+                              className="px-2.5 py-1 rounded-xl border border-sky-300/80 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/40 text-sky-900 dark:text-sky-200 text-xs font-extrabold"
+                            >
+                              {chip}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Main Points */}
+                    <div className="space-y-2">
+                      <p className="text-[11px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                        Main Points (Crux)
+                      </p>
+                      <ul className="space-y-2">
+                        {activePageSummary.points.map((pt, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-2.5 p-2.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#191B26] text-[13.5px] font-semibold text-zinc-800 dark:text-zinc-100 leading-snug"
+                          >
+                            <span className="mt-0.5 w-5 h-5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-black flex items-center justify-center shrink-0">
+                              {idx + 1}
+                            </span>
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* NEET Trap / Exam Alert */}
+                    {activePageSummary.neetTrap && (
+                      <div className="p-3.5 rounded-2xl border-2 border-amber-300 dark:border-amber-700/80 bg-amber-50/80 dark:bg-amber-950/35 flex items-start gap-2.5">
+                        <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                        <div className="space-y-0.5">
+                          <p className="text-[10.5px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                            NEET Exam Alert
+                          </p>
+                          <p className="text-xs sm:text-[13px] font-bold text-amber-950 dark:text-amber-100 leading-snug">
+                            {activePageSummary.neetTrap}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="py-8 text-center space-y-2">
+                    <Loader2 className="w-5 h-5 animate-spin mx-auto text-amber-500" />
+                    <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
+                      Summary load ho rahi hai...
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Modal Footer for Rapid Summary Revision */}
+              <div className="px-5 py-3.5 border-t-2 border-zinc-100 dark:border-zinc-800 bg-zinc-50/80 dark:bg-[#111218] flex items-center justify-between gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => goToPageIndex(activePageIndex - 1)}
+                  disabled={activePageIndex === 0}
+                  className="px-3 py-2 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#191B26] text-xs font-black text-zinc-700 dark:text-zinc-200 disabled:opacity-40 inline-flex items-center gap-1 cursor-pointer active:translate-y-[1px] active:border-b-2 transition-all"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                  <span>Prev</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setShowSummaryModal(false)}
+                  className="px-4 py-2 rounded-xl border-2 border-b-[3px] border-zinc-300 dark:border-zinc-700 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-black cursor-pointer active:translate-y-[1px] active:border-b-2 transition-all"
+                >
+                  Close
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => goToPageIndex(activePageIndex + 1)}
+                  disabled={activePageIndex >= activeChapter.pages.length - 1}
+                  className="px-3 py-2 rounded-xl border-2 border-b-[3px] border-emerald-600 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 text-xs font-black text-white disabled:opacity-40 inline-flex items-center gap-1 cursor-pointer active:translate-y-[1px] active:border-b-2 transition-all"
+                >
+                  <span>Next</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

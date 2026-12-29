@@ -62,3 +62,11 @@ export interface PageWiseProgress {
   lastChapterId?: string;
   lastPageNumber?: number;
 }
+
+export interface PageWisePageSummary {
+  headline: string;
+  points: string[];
+  keyData: string[];
+  neetTrap?: string;
+}
+
