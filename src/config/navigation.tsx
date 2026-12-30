@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import {
   Atom,
   BarChart3,
+  Bell,
   Bookmark,
   BookOpen,
   BookOpenCheck,
@@ -206,6 +207,11 @@ export function getNavGroups({
           id: 'analysis',
           label: 'Performance Analysis',
           icon: <BarChart3 className="w-4 h-4" />,
+        },
+        {
+          id: 'notifications',
+          label: 'Notifications',
+          icon: <Bell className="w-4 h-4 text-indigo-500" />,
         },
       ],
     },

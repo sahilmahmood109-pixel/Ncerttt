@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, Loader2, Search, Sun, Moon, BookOpen, User as UserIcon, LogIn } from 'lucide-react';
+import { Menu, Loader2, Search, Sun, Moon, BookOpen, User as UserIcon, LogIn, Bell } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import type { AppView } from '../types/app';
 import { MOTION_EASE } from './MotionPrimitives';
@@ -26,6 +26,7 @@ export const TOP_BAR_TITLES: Record<AppView, string> = {
   'ai-notes': 'AI Mistake Analysis',
   'my-notes': 'My Notes & Whiteboards',
   bookmarks: 'Bookmarks',
+  notifications: 'Notifications & Alerts',
   'admin-add-questions': 'Admin · Add Questions',
   'admin-users': 'Admin · Registered Users',
   'admin-reports': 'Admin · Question Reports',
@@ -39,6 +40,8 @@ export interface AppTopBarProps {
   syncState: 'connecting' | 'syncing' | 'synced' | 'offline' | 'error' | 'local';
   authUser: User | null;
   theme: 'light' | 'dark';
+  unreadNotificationsCount?: number;
+  onOpenNotifications?: () => void;
   onOpenMobileMenu: () => void;
   onRetrySync: () => void;
   onOpenAuthModal: () => void;
@@ -49,6 +52,8 @@ export interface AppTopBarProps {
 export const AppTopBar: React.FC<AppTopBarProps> = ({
   authUser,
   theme,
+  unreadNotificationsCount = 0,
+  onOpenNotifications,
   onOpenMobileMenu,
   onOpenAuthModal,
   onOpenGlobalSearch,
@@ -102,8 +107,28 @@ export const AppTopBar: React.FC<AppTopBarProps> = ({
         </div>
       </div>
 
-      {/* Right corner: Dark/Light mode toggle + circular profile avatar */}
+      {/* Right corner: Notifications bell + Dark/Light mode toggle + circular profile avatar */}
       <div className="flex items-center gap-2 shrink-0">
+        {onOpenNotifications && (
+          <button
+            type="button"
+            onClick={onOpenNotifications}
+            aria-label={
+              unreadNotificationsCount > 0
+                ? `Notifications (${unreadNotificationsCount} unread)`
+                : 'Notifications & Settings'
+            }
+            title="Notifications & Settings"
+            className="relative w-9 h-9 rounded-full border border-zinc-200/80 dark:border-zinc-700/80 bg-white/80 dark:bg-[#15161F]/80 text-zinc-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-300 hover:border-indigo-300 dark:hover:border-indigo-600 active:scale-95 transition-all flex items-center justify-center shrink-0 cursor-pointer"
+          >
+            <Bell className="w-[17px] h-[17px] stroke-[2.2]" />
+            {unreadNotificationsCount > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[9.5px] font-black flex items-center justify-center leading-none tabular-nums shadow-xs">
+                {unreadNotificationsCount > 9 ? '9+' : unreadNotificationsCount}
+              </span>
+            )}
+          </button>
+        )}
         <button
           type="button"
           onClick={onToggleTheme}

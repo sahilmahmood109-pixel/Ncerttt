@@ -189,6 +189,16 @@ const AdminApiUsageView = lazy(() =>
 const AdminAddQuestionsView = lazy(() =>
   import('./components/AdminAddQuestionsView').then((m) => ({ default: m.AdminAddQuestionsView })),
 );
+const NotificationsView = lazy(() =>
+  import('./components/NotificationsView').then((m) => ({ default: m.NotificationsView })),
+);
+import type { AppNotification, NotificationPreferences } from './types/notifications';
+import {
+  loadNotificationPrefs,
+  saveNotificationPrefs,
+  subscribeToBroadcastNotifications,
+  triggerLocalNotification,
+} from './utils/notifications';
 const AdminQuestionEditorModal = lazy(() =>
   import('./components/AdminQuestionEditorModal').then((m) => ({
     default: m.AdminQuestionEditorModal,
@@ -259,6 +269,7 @@ const VIEW_PATHS: Record<AppView, string> = {
   'ai-notes': '/ai-notes',
   'my-notes': '/my-notes',
   bookmarks: '/bookmarks',
+  notifications: '/notifications',
   analysis: '/analysis',
   'admin-add-questions': '/admin/add-questions',
   'admin-users': '/admin/users',
@@ -466,6 +477,56 @@ export default function App() {
     handleRefreshAuthUser,
     setToastMessage,
   });
+
+  const [notifications, setNotifications] = useState<AppNotification[]>([]);
+  const [notifPrefs, setNotifPrefs] = useState<NotificationPreferences>(() => loadNotificationPrefs());
+  const notifPrefsRef = useRef(notifPrefs);
+  notifPrefsRef.current = notifPrefs;
+  const initialNotifLoadRef = useRef(true);
+  const seenNotifIdsRef = useRef<Set<string>>(new Set());
+
+  const handleUpdateNotifPrefs = useCallback((next: NotificationPreferences) => {
+    setNotifPrefs(next);
+    saveNotificationPrefs(next);
+  }, []);
+
+  const handleMarkAllNotificationsRead = useCallback(() => {
+    const latestMs = notifications.reduce((m, n) => Math.max(m, n.createdAtMs), Date.now());
+    const next: NotificationPreferences = { ...notifPrefsRef.current, lastReadAtMs: latestMs };
+    setNotifPrefs(next);
+    saveNotificationPrefs(next);
+  }, [notifications]);
+
+  useEffect(() => {
+    const unsub = subscribeToBroadcastNotifications((items) => {
+      setNotifications(items);
+      if (initialNotifLoadRef.current) {
+        initialNotifLoadRef.current = false;
+        for (const item of items) seenNotifIdsRef.current.add(item.id);
+        return;
+      }
+      for (const item of items) {
+        if (seenNotifIdsRef.current.has(item.id)) continue;
+        seenNotifIdsRef.current.add(item.id);
+        const p = notifPrefsRef.current;
+        if (p.enabled && item.createdAtMs > p.lastReadAtMs) {
+          setToastMessage(`🔔 ${item.title}`);
+          if (p.systemPopupEnabled) {
+            triggerLocalNotification(item.title, item.message);
+          }
+        }
+      }
+    });
+    return unsub;
+  }, [setToastMessage]);
+
+  const unreadNotificationsCount = useMemo(
+    () =>
+      notifPrefs.enabled
+        ? notifications.filter((n) => n.createdAtMs > notifPrefs.lastReadAtMs).length
+        : 0,
+    [notifications, notifPrefs.enabled, notifPrefs.lastReadAtMs]
+  );
 
   const resumeScopeKey = authUser ? authUser.uid : 'guest';
   const resumeCursors = useMemo(
@@ -1954,6 +2015,8 @@ export default function App() {
             syncState={syncState}
             authUser={authUser}
             theme={theme}
+            unreadNotificationsCount={unreadNotificationsCount}
+            onOpenNotifications={() => navigateTo('notifications')}
             onOpenMobileMenu={() => setMobileMenuOpen(true)}
             onRetrySync={handleRetrySync}
             onOpenAuthModal={() => setShowAuthModal(true)}
@@ -2348,6 +2411,21 @@ export default function App() {
                               ? (q) => setEditingQuestionTarget({ question: q })
                               : undefined
                           }
+                        />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/notifications"
+                    element={
+                      <ViewErrorBoundary viewName="Notifications" resetKey={location.pathname}>
+                        <NotificationsView
+                          authUser={authUser}
+                          notifications={notifications}
+                          prefs={notifPrefs}
+                          onUpdatePrefs={handleUpdateNotifPrefs}
+                          onMarkAllRead={handleMarkAllNotificationsRead}
+                          onNotify={setToastMessage}
                         />
                       </ViewErrorBoundary>
                     }

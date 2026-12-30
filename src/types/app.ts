@@ -18,6 +18,7 @@ export type AppView =
   | 'ai-notes'
   | 'my-notes'
   | 'bookmarks'
+  | 'notifications'
   | 'admin-add-questions'
   | 'admin-users'
   | 'admin-reports'
