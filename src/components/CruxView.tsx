@@ -4,19 +4,19 @@ import {
   ArrowLeft,
   BookOpen,
   Check,
-  CheckCircle2,
+  Eye,
+  EyeOff,
   FlaskConical,
-  HelpCircle,
   Microscope,
   RotateCcw,
   Search,
   Sparkles,
-  XCircle,
 } from 'lucide-react';
 import {
   getCruxCategories,
   type CruxCategory,
   type CruxCategoryId,
+  type CruxNoteItem,
 } from '../utils/cruxBuilder';
 import { useStudyMedium } from '../context/MediumContext';
 import { getCachedHindiCruxPack } from '../utils/hindiContent';
@@ -26,10 +26,9 @@ interface CruxViewProps {
   onNotify?: (msg: string) => void;
 }
 
-const OPTION_LETTERS = ['a', 'b', 'c', 'd'] as const;
-
 interface CruxProgress {
   answers: Record<string, number>;
+  revealed: Record<string, boolean>;
 }
 
 function getCruxStorageKey(userUid: string | null): string {
@@ -39,13 +38,14 @@ function getCruxStorageKey(userUid: string | null): string {
 function loadCruxProgress(userUid: string | null): CruxProgress {
   try {
     const raw = localStorage.getItem(getCruxStorageKey(userUid));
-    if (!raw) return { answers: {} };
+    if (!raw) return { answers: {}, revealed: {} };
     const parsed = JSON.parse(raw) as Partial<CruxProgress>;
     return {
       answers: parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {},
+      revealed: parsed.revealed && typeof parsed.revealed === 'object' ? parsed.revealed : {},
     };
   } catch {
-    return { answers: {} };
+    return { answers: {}, revealed: {} };
   }
 }
 
@@ -55,6 +55,61 @@ function saveCruxProgress(userUid: string | null, prog: CruxProgress): void {
   } catch {
     // ignore storage errors
   }
+}
+
+function renderDetailContent(item: CruxNoteItem) {
+  const segments = item.detail.includes(';')
+    ? item.detail
+        .split(/\s*;\s*/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
+
+  return (
+    <>
+      {segments.length >= 2 ? (
+        <div className="space-y-1.5">
+          {segments.map((seg, sIdx) => {
+            const colonIdx = seg.indexOf(':');
+            const hasLabel = colonIdx > 0 && colonIdx <= 42;
+            const label = hasLabel ? seg.slice(0, colonIdx).trim() : null;
+            const body = hasLabel ? seg.slice(colonIdx + 1).trim() : seg;
+
+            return (
+              <div
+                key={sIdx}
+                className="rounded-xl border border-zinc-200/80 dark:border-zinc-700/70 bg-zinc-50/80 dark:bg-zinc-900/60 px-2.5 py-1.5 text-xs sm:text-[13px] leading-snug"
+              >
+                {label ? (
+                  <>
+                    <span className="font-black text-emerald-700 dark:text-emerald-400 mr-1">
+                      {label}:
+                    </span>
+                    <span className="font-semibold text-zinc-800 dark:text-zinc-100">
+                      {body}
+                    </span>
+                  </>
+                ) : (
+                  <span className="font-semibold text-zinc-800 dark:text-zinc-100">
+                    {seg}
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="text-sm font-semibold text-zinc-800 dark:text-zinc-100 leading-snug">
+          {item.detail}
+        </div>
+      )}
+      {item.extra && (
+        <div className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mt-1.5 rounded-lg bg-zinc-100/80 dark:bg-zinc-900/60 px-2.5 py-1.5 border border-zinc-200/60 dark:border-zinc-800 leading-snug">
+          {item.extra}
+        </div>
+      )}
+    </>
+  );
 }
 
 const ACCENT_STYLES: Record<
@@ -91,7 +146,7 @@ const ACCENT_STYLES: Record<
 export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
   const categories = useMemo(() => getCruxCategories(), []);
   const [selectedId, setSelectedId] = useState<CruxCategoryId | null>(null);
-  const [activeTab, setActiveTab] = useState<'notes' | 'quiz'>('notes');
+  const [activeTab, setActiveTab] = useState<'notes' | 'reveal'>('notes');
   const [searchQuery, setSearchQuery] = useState('');
   const [classFilter, setClassFilter] = useState<'all' | 11 | 12>('all');
   const [progress, setProgress] = useState<CruxProgress>(() => loadCruxProgress(userUid));
@@ -134,38 +189,59 @@ export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
     });
   }, [activeCategory, searchQuery, classFilter]);
 
-  const quizStats = useMemo(() => {
-    if (!activeCategory) return { solved: 0, correct: 0, total: 0 };
-    let solved = 0;
-    let correct = 0;
-    for (const q of activeCategory.quizzes) {
-      const ans = progress.answers[q.id];
-      if (ans !== undefined) {
-        solved++;
-        if (ans === q.correctIndex) correct++;
-      }
+  const revealStats = useMemo(() => {
+    if (!activeCategory) return { revealed: 0, total: 0 };
+    let revealed = 0;
+    for (const n of activeCategory.notes) {
+      if (progress.revealed[n.id]) revealed++;
     }
-    return { solved, correct, total: activeCategory.quizzes.length };
-  }, [activeCategory, progress.answers]);
+    return { revealed, total: activeCategory.notes.length };
+  }, [activeCategory, progress.revealed]);
 
-  const handleSelectOption = (quizId: string, oIdx: number) => {
-    if (progress.answers[quizId] !== undefined) return;
-    updateProgress((prev) => ({
-      ...prev,
-      answers: { ...prev.answers, [quizId]: oIdx },
-    }));
+  const handleToggleReveal = (noteId: string) => {
+    updateProgress((prev) => {
+      const next = { ...prev.revealed };
+      if (next[noteId]) {
+        delete next[noteId];
+      } else {
+        next[noteId] = true;
+      }
+      return { ...prev, revealed: next };
+    });
   };
 
-  const handleResetQuiz = () => {
+  const handleRevealAll = () => {
     if (!activeCategory) return;
     updateProgress((prev) => {
-      const next = { ...prev.answers };
-      for (const q of activeCategory.quizzes) {
-        delete next[q.id];
+      const next = { ...prev.revealed };
+      for (const n of filteredNotes) {
+        next[n.id] = true;
       }
-      return { answers: next };
+      return { ...prev, revealed: next };
     });
-    onNotify?.(`Reset quiz for ${activeCategory.shortTitle}`);
+  };
+
+  const handleHideAll = () => {
+    if (!activeCategory) return;
+    updateProgress((prev) => {
+      const next = { ...prev.revealed };
+      for (const n of filteredNotes) {
+        delete next[n.id];
+      }
+      return { ...prev, revealed: next };
+    });
+  };
+
+  const handleResetRevealed = () => {
+    if (!activeCategory) return;
+    updateProgress((prev) => {
+      const next = { ...prev.revealed };
+      for (const n of activeCategory.notes) {
+        delete next[n.id];
+      }
+      return { ...prev, revealed: next };
+    });
+    onNotify?.(`Reset Tap to Reveal for ${activeCategory.shortTitle}`);
   };
 
   // ============================================================================
@@ -175,13 +251,15 @@ export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
     const bioCats = categories.filter((c) => c.subject === 'biology');
     const chemCats = categories.filter((c) => c.subject === 'chemistry');
     const totalNotes = categories.reduce((s, c) => s + c.notes.length, 0);
-    const totalQuizzes = categories.reduce((s, c) => s + c.quizzes.length, 0);
-    const totalSolved = Object.keys(progress.answers).length;
+    const totalRevealed = categories.reduce(
+      (s, c) => s + c.notes.filter((n) => progress.revealed[n.id]).length,
+      0
+    );
 
     const renderCard = (cat: CruxCategory) => {
       const st = ACCENT_STYLES[cat.accent];
-      const solved = cat.quizzes.filter((q) => progress.answers[q.id] !== undefined).length;
-      const pct = cat.quizzes.length > 0 ? Math.round((solved / cat.quizzes.length) * 100) : 0;
+      const revealed = cat.notes.filter((n) => progress.revealed[n.id]).length;
+      const pct = cat.notes.length > 0 ? Math.round((revealed / cat.notes.length) * 100) : 0;
 
       return (
         <button
@@ -202,7 +280,7 @@ export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
                 {cat.subject === 'biology' ? 'Biology NCERT' : 'Chemistry NCERT'}
               </span>
               <span className="text-[11px] font-extrabold text-zinc-400 dark:text-zinc-500 tabular-nums">
-                {cat.notes.length} Facts · {cat.quizzes.length} Qs
+                {cat.notes.length} Facts · Tap to Reveal
               </span>
             </div>
 
@@ -219,7 +297,7 @@ export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
           <div className="space-y-1.5 pt-1">
             <div className="flex items-center justify-between text-[11px] font-extrabold tabular-nums">
               <span className="text-zinc-500 dark:text-zinc-400">
-                Quiz: {solved}/{cat.quizzes.length}
+                Revealed: {revealed}/{cat.notes.length}
               </span>
               <span className="text-emerald-600 dark:text-emerald-400">{pct}%</span>
             </div>
@@ -242,13 +320,13 @@ export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-600 text-white text-[11px] font-black uppercase tracking-wider shadow-sm">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>NCERT Master Compendium + Quiz</span>
+                <span>NCERT Master Compendium + Tap to Reveal</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50">
                 NCERT Crux
               </h1>
               <p className="text-sm font-medium text-zinc-600 dark:text-zinc-300 max-w-2xl">
-                Poore NCERT Biology & Chemistry ka nichod — Shapes & Sizes, Scientists, Years, Examples, Inorganic Trends & Exceptions, aur Named Organic Reactions, har ek ke alag Detailed Notes + Quiz ke saath.
+                Poore NCERT Biology & Chemistry ka nichod — Shapes & Sizes, Scientists, Years, Examples, Inorganic Trends & Exceptions, aur Named Organic Reactions, har ek ke alag Detailed Notes + Tap to Reveal ke saath.
               </p>
             </div>
 
@@ -263,10 +341,10 @@ export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
               </div>
               <div className="px-3.5 py-2 rounded-2xl border-2 border-b-[4px] border-emerald-200 dark:border-emerald-800 bg-white dark:bg-[#191B26] text-center">
                 <div className="text-lg font-black tabular-nums text-emerald-600 dark:text-emerald-400">
-                  {totalSolved}/{totalQuizzes}
+                  {totalRevealed}/{totalNotes}
                 </div>
                 <div className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">
-                  Quiz Solved
+                  Revealed
                 </div>
               </div>
             </div>
@@ -303,7 +381,7 @@ export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
   }
 
   // ============================================================================
-  // ACTIVE CATEGORY: [ Detailed Notes | Quiz ]
+  // ACTIVE CATEGORY: [ Detailed Notes | Tap to Reveal ]
   // ============================================================================
   const hasClassLevels = activeCategory.notes.some(
     (n) => n.classLevel === 11 || n.classLevel === 12
@@ -334,12 +412,12 @@ export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
           </div>
 
           <span className="px-3 py-1.5 rounded-full border-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-extrabold tabular-nums text-zinc-700 dark:text-zinc-200 shrink-0">
-            {quizStats.solved} / {quizStats.total} solved
+            {revealStats.revealed} / {revealStats.total} revealed
           </span>
         </div>
       </div>
 
-      {/* Two-Tab Switcher: [ Detailed Notes | Quiz ] */}
+      {/* Two-Tab Switcher: [ Detailed Notes | Tap to Reveal ] */}
       <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F]">
         <button
           type="button"
@@ -359,25 +437,25 @@ export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
 
         <button
           type="button"
-          onClick={() => setActiveTab('quiz')}
+          onClick={() => setActiveTab('reveal')}
           className={`py-2.5 px-4 rounded-xl text-sm font-black flex items-center justify-center gap-2 transition-all cursor-pointer border-2 ${
-            activeTab === 'quiz'
+            activeTab === 'reveal'
               ? 'border-emerald-500 border-b-[3px] bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
               : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900'
           }`}
         >
-          <HelpCircle className="w-4 h-4 stroke-[2.4]" />
-          <span>Quiz</span>
+          <Eye className="w-4 h-4 stroke-[2.4]" />
+          <span>Tap to Reveal</span>
           <span
             className={`px-2 py-0.5 rounded-full text-[11px] font-black tabular-nums ${
-              activeTab === 'quiz'
+              activeTab === 'reveal'
                 ? 'bg-emerald-500 text-white'
                 : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
             }`}
           >
-            {activeCategory.quizzes.length}
+            {activeCategory.notes.length}
           </span>
-          {quizStats.total > 0 && quizStats.solved === quizStats.total && (
+          {revealStats.total > 0 && revealStats.revealed === revealStats.total && (
             <Check className="w-3.5 h-3.5 text-emerald-500 stroke-[3]" />
           )}
         </button>
@@ -578,133 +656,232 @@ export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
         </motion.div>
       ) : (
         <motion.div
-          key={`quiz-${activeCategory.id}`}
+          key={`reveal-${activeCategory.id}`}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.16 }}
-          className="space-y-4"
+          className="space-y-3"
         >
-          {/* Quiz Toolbar */}
+          {/* Tap to Reveal Toolbar */}
           <div className="rounded-2xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-xs font-extrabold text-zinc-400 dark:text-zinc-500">
-                {activeCategory.title} · NEET Practice Quiz
+                {activeCategory.title} · Active Recall
               </p>
-              <h2 className="text-base font-black text-zinc-900 dark:text-zinc-50">
-                Score: {quizStats.correct} / {quizStats.total} correct
+              <h2 className="text-base font-black text-zinc-900 dark:text-zinc-50 tabular-nums">
+                Revealed: {revealStats.revealed} / {revealStats.total}
               </h2>
             </div>
 
-            {quizStats.solved > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={handleResetQuiz}
-                className="px-3 py-1.5 rounded-xl border-2 border-zinc-200 dark:border-zinc-700 text-xs font-extrabold text-zinc-600 dark:text-zinc-300 hover:text-rose-600 hover:border-rose-300 inline-flex items-center gap-1.5 cursor-pointer"
+                onClick={handleRevealAll}
+                className="px-3 py-1.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-xs font-extrabold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Reset Quiz</span>
+                <Eye className="w-3.5 h-3.5" />
+                <span>Reveal All</span>
               </button>
-            )}
+              <button
+                type="button"
+                onClick={handleHideAll}
+                className="px-3 py-1.5 rounded-xl border-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-xs font-extrabold text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <EyeOff className="w-3.5 h-3.5" />
+                <span>Hide All</span>
+              </button>
+              {revealStats.revealed > 0 && (
+                <button
+                  type="button"
+                  onClick={handleResetRevealed}
+                  className="px-3 py-1.5 rounded-xl border-2 border-zinc-200 dark:border-zinc-700 text-xs font-extrabold text-zinc-600 dark:text-zinc-300 hover:text-rose-600 hover:border-rose-300 inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+              )}
+            </div>
           </div>
 
-          {activeCategory.quizzes.map((q, qIdx) => {
-            const selected = progress.answers[q.id];
-            const isAnswered = selected !== undefined;
-            const isCorrect = isAnswered && selected === q.correctIndex;
-            const typeBadgeClass =
-              q.questionType === 'Match Column'
-                ? 'bg-violet-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300'
-                : q.questionType === 'Statement I/II'
-                ? 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
-                : q.questionType === 'Trap'
-                ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
-                : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300';
-
-            return (
-              <div
-                key={q.id}
-                className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-4 sm:p-6 space-y-3.5"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-violet-600 dark:text-violet-400 text-xs font-black uppercase tracking-wider">
-                    Question {qIdx + 1}
-                  </span>
-                  <span className={`px-2.5 py-0.5 rounded-lg text-[10.5px] font-black uppercase tracking-wider ${typeBadgeClass}`}>
-                    {q.questionType}
-                  </span>
-                </div>
-
-                <p className="text-[14.5px] sm:text-base font-bold text-zinc-900 dark:text-zinc-50 leading-relaxed whitespace-pre-line">
-                  {q.question}
-                </p>
-
-                <div className="space-y-2.5">
-                  {q.options.map((opt, oIdx) => {
-                    const isThisSelected = selected === oIdx;
-                    const isThisCorrect = oIdx === q.correctIndex;
-
-                    let btnStyle =
-                      'border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#191B26] text-zinc-800 dark:text-zinc-100 hover:border-violet-400 hover:bg-violet-50/40 dark:hover:bg-violet-950/20';
-
-                    if (isAnswered) {
-                      if (isThisCorrect) {
-                        btnStyle =
-                          'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-100';
-                      } else if (isThisSelected) {
-                        btnStyle =
-                          'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-100';
-                      } else {
-                        btnStyle =
-                          'border-zinc-200/70 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/40 text-zinc-400 dark:text-zinc-500';
-                      }
-                    }
-
-                    return (
-                      <button
-                        key={oIdx}
-                        type="button"
-                        disabled={isAnswered}
-                        onClick={() => handleSelectOption(q.id, oIdx)}
-                        className={`w-full text-left px-4 py-3 rounded-2xl border-2 border-b-[4px] text-sm font-semibold transition-all flex items-center justify-between gap-3 ${btnStyle} ${
-                          isAnswered
-                            ? 'cursor-default'
-                            : 'cursor-pointer active:translate-y-[2px] active:border-b-2'
-                        }`}
-                      >
-                        <span>
-                          <span className="font-black mr-2 text-zinc-500 dark:text-zinc-400">
-                            ({OPTION_LETTERS[oIdx]})
-                          </span>
-                          {opt}
-                        </span>
-                        {isAnswered && isThisCorrect && (
-                          <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                        )}
-                        {isAnswered && isThisSelected && !isThisCorrect && (
-                          <XCircle className="w-5 h-5 text-rose-500 shrink-0" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {isAnswered && (
-                  <div
-                    className={`p-3.5 rounded-2xl border-2 text-xs sm:text-sm font-semibold leading-relaxed ${
-                      isCorrect
-                        ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200'
-                        : 'border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200'
+          {/* Search & Class Filter */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            {hasClassLevels && (
+              <div className="inline-flex p-1 rounded-2xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] self-start">
+                {(['all', 11, 12] as const).map((lvl) => (
+                  <button
+                    key={String(lvl)}
+                    type="button"
+                    onClick={() => setClassFilter(lvl)}
+                    className={`px-3 py-1 rounded-xl text-xs font-black cursor-pointer transition-all ${
+                      classFilter === lvl
+                        ? 'bg-emerald-600 text-white'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                     }`}
                   >
-                    <span className="font-black uppercase tracking-wider mr-1.5">
-                      {isCorrect ? 'Correct!' : 'NCERT Fact:'}
-                    </span>
-                    {q.explanation}
-                  </div>
-                )}
+                    {lvl === 'all' ? 'All' : `Class ${lvl}`}
+                  </button>
+                ))}
               </div>
-            );
-          })}
+            )}
+
+            <div className="relative flex-1 sm:max-w-xs ml-auto w-full">
+              <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search cards to recall..."
+                className="w-full pl-9 pr-3 py-2 rounded-2xl border-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] text-xs font-semibold text-zinc-800 dark:text-zinc-100 focus:outline-none focus:border-emerald-500"
+              />
+            </div>
+          </div>
+
+          {activeCategory.displayMode === 'table' ? (
+            <div className="rounded-2xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b-2 border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70">
+                      <th className="px-3 py-2.5 sm:px-4 sm:py-3 text-[11px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 border-r border-zinc-200/70 dark:border-zinc-800/80">
+                        {activeCategory.tableHeaders?.[0] ?? 'Item'}
+                      </th>
+                      <th className="px-3 py-2.5 sm:px-4 sm:py-3 text-[11px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 border-r border-zinc-200/70 dark:border-zinc-800/80">
+                        {activeCategory.tableHeaders?.[1] ?? 'Detail'} (Tap to Reveal)
+                      </th>
+                      <th className="px-3 py-2.5 sm:px-4 sm:py-3 text-[11px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
+                        {activeCategory.tableHeaders?.[2] ?? 'NCERT Ref'}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-zinc-200/80 dark:divide-zinc-800">
+                    {filteredNotes.map((item, idx) => {
+                      const isRevealed = Boolean(progress.revealed[item.id]);
+                      const showSubtitle =
+                        Boolean(item.subtitle) &&
+                        item.subtitle!.trim().toLowerCase() !== item.chapterRef.trim().toLowerCase();
+
+                      return (
+                        <tr
+                          key={item.id}
+                          className={
+                            item.isException
+                              ? 'bg-rose-50/40 dark:bg-rose-950/15'
+                              : idx % 2 === 1
+                              ? 'bg-zinc-50/60 dark:bg-zinc-900/30'
+                              : 'bg-white dark:bg-transparent'
+                          }
+                        >
+                          <td className="px-3 py-2.5 sm:px-4 sm:py-3 align-top min-w-[145px] max-w-[220px] border-r border-zinc-200/60 dark:border-zinc-800/70 break-words">
+                            <div className="text-sm font-black text-zinc-900 dark:text-zinc-50 leading-snug">
+                              {item.title}
+                            </div>
+                            {showSubtitle && (
+                              <div
+                                className={`text-xs font-bold mt-1 leading-snug ${
+                                  item.isException
+                                    ? 'text-rose-600 dark:text-rose-400'
+                                    : 'text-sky-600 dark:text-sky-400'
+                                }`}
+                              >
+                                {item.subtitle}
+                              </div>
+                            )}
+                          </td>
+                          <td className="px-3 py-2.5 sm:px-4 sm:py-3 align-top min-w-[230px] border-r border-zinc-200/60 dark:border-zinc-800/70 break-words">
+                            {isRevealed ? (
+                              <div className="space-y-2">
+                                {renderDetailContent(item)}
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleReveal(item.id)}
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                                >
+                                  <EyeOff className="w-3 h-3" />
+                                  <span>Hide</span>
+                                </button>
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => handleToggleReveal(item.id)}
+                                className="w-full py-3 px-3 rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/60 dark:bg-emerald-950/25 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/45 text-emerald-700 dark:text-emerald-300 text-xs font-black flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                              >
+                                <Eye className="w-3.5 h-3.5" />
+                                <span>Tap to Reveal Answer</span>
+                              </button>
+                            )}
+                          </td>
+                          <td className="px-3 py-2.5 sm:px-4 sm:py-3 align-top">
+                            <span className="inline-block px-2 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[10.5px] font-extrabold text-zinc-500 dark:text-zinc-400 whitespace-normal max-w-[140px] leading-snug">
+                              {item.chapterRef}
+                            </span>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-2.5">
+              {filteredNotes.map((item) => {
+                const isRevealed = Boolean(progress.revealed[item.id]);
+
+                return (
+                  <div
+                    key={item.id}
+                    className={`rounded-2xl border-2 border-b-[4px] p-4 bg-white dark:bg-[#15161F] space-y-2.5 ${
+                      item.isException
+                        ? 'border-rose-200 dark:border-rose-900/70'
+                        : isRevealed
+                        ? 'border-emerald-300 dark:border-emerald-800/80'
+                        : 'border-zinc-200 dark:border-zinc-800'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <h3 className="text-sm sm:text-base font-black text-zinc-900 dark:text-zinc-50">
+                          {item.title}
+                        </h3>
+                        {item.subtitle && (
+                          <p className="text-xs font-bold text-sky-600 dark:text-sky-400 mt-0.5">
+                            {item.subtitle}
+                          </p>
+                        )}
+                      </div>
+                      <span className="px-2.5 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[10.5px] font-extrabold text-zinc-500 dark:text-zinc-400 shrink-0">
+                        {item.chapterRef}
+                      </span>
+                    </div>
+
+                    {isRevealed ? (
+                      <div className="space-y-2 pt-0.5">
+                        {renderDetailContent(item)}
+                        <button
+                          type="button"
+                          onClick={() => handleToggleReveal(item.id)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-extrabold text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
+                        >
+                          <EyeOff className="w-3.5 h-3.5" />
+                          <span>Tap to Hide</span>
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleToggleReveal(item.id)}
+                        className="w-full py-3.5 px-4 rounded-xl border-2 border-dashed border-emerald-300 dark:border-emerald-700/80 bg-emerald-50/60 dark:bg-emerald-950/25 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/45 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-black flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                      >
+                        <Eye className="w-4 h-4" />
+                        <span>Tap to Reveal Answer</span>
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </motion.div>
       )}
     </div>
