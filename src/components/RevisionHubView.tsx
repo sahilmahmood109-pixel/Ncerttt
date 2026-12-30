@@ -47,6 +47,8 @@ import {
 } from './EdTechIllustrations';
 import { AnimatedNumber, ConfettiBurst, MOTION_EASE } from './MotionPrimitives';
 import { TextbookText } from './TextbookText';
+import { FlashcardGraphSvg } from './FlashcardGraphSvg';
+import { formatScienceNotation } from '../utils/scienceNotation';
 
 interface RevisionHubViewProps {
   progress: UserProgressState;
@@ -381,10 +383,10 @@ const FlashcardInteractiveStage: React.FC<FlashcardInteractiveStageProps> = ({
               </div>
 
               {/* Centered Question Body with Floating Custom Subject Vector */}
-              <div className="relative px-5 sm:px-7 py-7 sm:py-9 flex-1 flex flex-col justify-center space-y-4">
+              <div className="relative px-5 sm:px-7 py-6 sm:py-8 flex-1 flex flex-col justify-center space-y-4">
                 <div className="flex items-start justify-between gap-4">
                   <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-relaxed whitespace-pre-line flex-1">
-                    <TextbookText text={card.frontPrompt} />
+                    <TextbookText text={formatScienceNotation(card.frontPrompt)} />
                   </h2>
 
                   <motion.div
@@ -400,6 +402,8 @@ const FlashcardInteractiveStage: React.FC<FlashcardInteractiveStageProps> = ({
                     {renderSubjectArtwork(card.subject, 'w-11 h-11')}
                   </motion.div>
                 </div>
+
+                <FlashcardGraphSvg card={card} showAnnotations={false} />
 
                 <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-300">
                   <span className="w-1.5 h-1.5 rounded-full bg-indigo-500/70" />
@@ -457,16 +461,18 @@ const FlashcardInteractiveStage: React.FC<FlashcardInteractiveStageProps> = ({
               </div>
 
               {/* Centered Answer Body with Smooth Staggered Reveal */}
-              <div className="px-5 sm:px-7 py-6 sm:py-8 flex-1 flex flex-col justify-center space-y-4">
+              <div className="px-5 sm:px-7 py-5 sm:py-7 flex-1 flex flex-col justify-center space-y-3.5">
                 <div className="text-[15px] sm:text-[17px] font-semibold text-zinc-900 dark:text-zinc-50 leading-relaxed whitespace-pre-line">
-                  <TextbookText text={card.backAnswer} />
+                  <TextbookText text={formatScienceNotation(card.backAnswer)} />
                 </div>
+
+                <FlashcardGraphSvg card={card} showAnnotations />
 
                 {card.formulaOrEquation && (
                   <div
-                    className={`p-3.5 rounded-xl border font-mono text-xs sm:text-sm text-[#1E1B5E] dark:text-emerald-100 leading-relaxed shadow-2xs ${cardTheme.formulaBox}`}
+                    className={`p-3.5 rounded-xl border font-sans font-bold text-sm sm:text-[15px] text-[#1E1B5E] dark:text-emerald-100 leading-relaxed shadow-2xs tracking-wide ${cardTheme.formulaBox}`}
                   >
-                    <TextbookText text={card.formulaOrEquation} />
+                    <TextbookText text={formatScienceNotation(card.formulaOrEquation)} />
                   </div>
                 )}
 
@@ -475,7 +481,7 @@ const FlashcardInteractiveStage: React.FC<FlashcardInteractiveStageProps> = ({
                     <Sparkles className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                     <div>
                       <span className="font-bold">Memory Tip: </span>
-                      <TextbookText text={card.memoryTip} inline />
+                      <TextbookText text={formatScienceNotation(card.memoryTip)} inline />
                     </div>
                   </div>
                 )}
@@ -1117,47 +1123,40 @@ export const RevisionHubView: React.FC<RevisionHubViewProps> = React.memo(
                       </div>
                     </div>
 
-                    {/* Stacked 3D Flip + Swipe Card Stage */}
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.div
-                        key={`${currentCard.id}-${shuffleSeed}`}
-                        initial={{
-                          opacity: 0,
-                          x: cardExitDir !== 0 ? cardExitDir * -28 : 0,
-                          y: 12,
-                          scale: 0.96,
-                        }}
-                        animate={{
-                          opacity: 1,
-                          x: 0,
-                          y: 0,
-                          scale: 1,
-                          rotate: 0,
-                        }}
-                        exit={{
-                          opacity: 0,
-                          x: cardExitDir !== 0 ? cardExitDir * 90 : 0,
-                          rotate: cardExitDir !== 0 ? cardExitDir * 7 : 0,
-                          scale: 0.95,
-                        }}
-                        transition={{
-                          duration: 0.14,
-                          ease: MOTION_EASE,
-                        }}
-                      >
-                        <FlashcardInteractiveStage
-                          card={currentCard}
-                          nextCard={nextCard}
-                          cardTheme={cardTheme}
-                          isFlipped={isFlipped}
-                          isMastered={masteredSet.has(currentCard.id)}
-                          needsReview={reviewSet.has(currentCard.id)}
-                          shufflePulse={shufflePulse}
-                          onToggleFlip={handleToggleFlip}
-                          onSwipeMark={handleSwipeMark}
-                        />
-                      </motion.div>
-                    </AnimatePresence>
+                    {/* Stacked 3D Flip + Swipe Card Stage (non-blocking for instant rapid Next/Prev) */}
+                    <motion.div
+                      key={`${currentCard.id}-${shuffleSeed}`}
+                      initial={
+                        prefersReduced
+                          ? false
+                          : {
+                              opacity: 0.35,
+                              x: cardExitDir !== 0 ? cardExitDir * 22 : 0,
+                              scale: 0.985,
+                            }
+                      }
+                      animate={{
+                        opacity: 1,
+                        x: 0,
+                        scale: 1,
+                      }}
+                      transition={{
+                        duration: prefersReduced ? 0.01 : 0.14,
+                        ease: MOTION_EASE,
+                      }}
+                    >
+                      <FlashcardInteractiveStage
+                        card={currentCard}
+                        nextCard={nextCard}
+                        cardTheme={cardTheme}
+                        isFlipped={isFlipped}
+                        isMastered={masteredSet.has(currentCard.id)}
+                        needsReview={reviewSet.has(currentCard.id)}
+                        shufflePulse={shufflePulse}
+                        onToggleFlip={handleToggleFlip}
+                        onSwipeMark={handleSwipeMark}
+                      />
+                    </motion.div>
 
                     {/* Gesture Guidance & Animated Status Toast */}
                     <div className="flex flex-wrap items-center justify-between gap-2 min-h-[20px] text-[11px] text-zinc-500 dark:text-zinc-400">
