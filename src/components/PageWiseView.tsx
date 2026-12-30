@@ -21,6 +21,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { PAGEWISE_CHAPTERS_META } from '../data/pagewiseChaptersMeta';
+import { PAGEWISE_CHEM_CHAPTERS_META } from '../data/pagewiseChemChaptersMeta';
 import type {
   PageWiseChapter,
   PageWiseChapterMeta,
@@ -93,9 +94,42 @@ function loadAllPageWiseChapters(): Promise<PageWiseChapter[]> {
   return cachedChaptersPromise;
 }
 
+let cachedChemChaptersPromise: Promise<PageWiseChapter[]> | null = null;
+function loadAllPageWiseChemChapters(): Promise<PageWiseChapter[]> {
+  if (!cachedChemChaptersPromise) {
+    cachedChemChaptersPromise = fetch('/data/pagewise-chem.json').then(async (res) => {
+      if (!res.ok) {
+        cachedChemChaptersPromise = null;
+        throw new Error(`Failed to load Chemistry PageWise data (${res.status})`);
+      }
+      return (await res.json()) as PageWiseChapter[];
+    });
+  }
+  return cachedChemChaptersPromise;
+}
+
 type SummaryMap = Record<string, PageWisePageSummary>;
 let cachedSummariesEnPromise: Promise<SummaryMap> | null = null;
 let cachedSummariesHiPromise: Promise<SummaryMap> | null = null;
+let cachedChemSummariesPromise: Promise<SummaryMap> | null = null;
+
+function loadPageWiseChemSummaries(): Promise<SummaryMap> {
+  if (!cachedChemSummariesPromise) {
+    cachedChemSummariesPromise = fetch('/data/pagewise-chem-summaries.json')
+      .then(async (res) => {
+        if (!res.ok) {
+          cachedChemSummariesPromise = null;
+          return {};
+        }
+        return (await res.json()) as SummaryMap;
+      })
+      .catch(() => {
+        cachedChemSummariesPromise = null;
+        return {};
+      });
+  }
+  return cachedChemSummariesPromise;
+}
 
 function loadPageWiseSummaries(lang: 'en' | 'hi'): Promise<SummaryMap> {
   if (lang === 'en') {
@@ -133,11 +167,14 @@ function loadPageWiseSummaries(lang: 'en' | 'hi'): Promise<SummaryMap> {
 }
 
 export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify }) => {
+  const [subjectFilter, setSubjectFilter] = useState<'biology' | 'chemistry'>('biology');
   const [classFilter, setClassFilter] = useState<'all' | 11 | 12>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [chaptersData, setChaptersData] = useState<PageWiseChapter[] | null>(null);
+  const [chemChaptersData, setChemChaptersData] = useState<PageWiseChapter[] | null>(null);
   const [summariesEn, setSummariesEn] = useState<SummaryMap | null>(null);
   const [summariesHi, setSummariesHi] = useState<SummaryMap | null>(null);
+  const [summariesChem, setSummariesChem] = useState<SummaryMap | null>(null);
   const [showSummaryModal, setShowSummaryModal] = useState(false);
   const [loadingChapters, setLoadingChapters] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -162,6 +199,9 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
     });
     void loadPageWiseSummaries('hi').then((data) => {
       if (!cancelled) setSummariesHi(data);
+    });
+    void loadPageWiseChemSummaries().then((data) => {
+      if (!cancelled) setSummariesChem(data);
     });
     return () => {
       cancelled = true;
@@ -188,27 +228,50 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
     [userUid]
   );
 
-  const ensureChaptersLoaded = useCallback(async () => {
-    if (chaptersData) return chaptersData;
-    setLoadingChapters(true);
-    setLoadError(null);
-    try {
-      const loaded = await loadAllPageWiseChapters();
-      setChaptersData(loaded);
-      return loaded;
-    } catch (err) {
-      const msg =
-        err instanceof Error ? err.message : 'Could not load NCERT PageWise chapters.';
-      setLoadError(msg);
-      return null;
-    } finally {
-      setLoadingChapters(false);
-    }
-  }, [chaptersData]);
+  const ensureChaptersLoaded = useCallback(
+    async (subject: 'biology' | 'chemistry' = subjectFilter) => {
+      if (subject === 'chemistry') {
+        if (chemChaptersData) return chemChaptersData;
+        setLoadingChapters(true);
+        setLoadError(null);
+        try {
+          const loaded = await loadAllPageWiseChemChapters();
+          setChemChaptersData(loaded);
+          return loaded;
+        } catch (err) {
+          const msg =
+            err instanceof Error ? err.message : 'Could not load NCERT Chemistry PageWise chapters.';
+          setLoadError(msg);
+          return null;
+        } finally {
+          setLoadingChapters(false);
+        }
+      }
+      if (chaptersData) return chaptersData;
+      setLoadingChapters(true);
+      setLoadError(null);
+      try {
+        const loaded = await loadAllPageWiseChapters();
+        setChaptersData(loaded);
+        return loaded;
+      } catch (err) {
+        const msg =
+          err instanceof Error ? err.message : 'Could not load NCERT PageWise chapters.';
+        setLoadError(msg);
+        return null;
+      } finally {
+        setLoadingChapters(false);
+      }
+    },
+    [chaptersData, chemChaptersData, subjectFilter]
+  );
 
   const openChapter = useCallback(
     async (meta: PageWiseChapterMeta) => {
-      const loaded = await ensureChaptersLoaded();
+      const subj: 'biology' | 'chemistry' = meta.id.startsWith('pw-chem-')
+        ? 'chemistry'
+        : 'biology';
+      const loaded = await ensureChaptersLoaded(subj);
       if (!loaded) return;
       const found = loaded.find((c) => c.id === meta.id);
       if (!found) return;
@@ -231,7 +294,11 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
 
   const activeChapter = useMemo(() => {
     void hindiPackVersion;
-    if (!selectedChapterId || !chaptersData) return null;
+    if (!selectedChapterId) return null;
+    if (selectedChapterId.startsWith('pw-chem-')) {
+      return chemChaptersData?.find((c) => c.id === selectedChapterId) ?? null;
+    }
+    if (!chaptersData) return null;
     const ch = chaptersData.find((c) => c.id === selectedChapterId) ?? null;
     if (!ch || !isHindi) return ch;
     const hi = getCachedHindiPageWisePack();
@@ -292,18 +359,22 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
         };
       }),
     };
-  }, [chaptersData, selectedChapterId, isHindi, hindiPackVersion]);
+  }, [chaptersData, chemChaptersData, selectedChapterId, isHindi, hindiPackVersion]);
 
   const activePage = activeChapter?.pages[activePageIndex] ?? null;
 
   const activePageSummary = useMemo<PageWisePageSummary | null>(() => {
     if (!activeChapter || !activePage) return null;
-    const key = `${activeChapter.id}::p${activePage.pageNumber}`;
-    if (isHindi) {
-      return summariesHi?.[key] ?? summariesEn?.[key] ?? null;
+    const keyP = `${activeChapter.id}::p${activePage.pageNumber}`;
+    const keyColon = `${activeChapter.id}:${activePage.pageNumber}`;
+    if (activeChapter.id.startsWith('pw-chem-')) {
+      return summariesChem?.[keyColon] ?? summariesChem?.[keyP] ?? null;
     }
-    return summariesEn?.[key] ?? null;
-  }, [activeChapter, activePage, isHindi, summariesEn, summariesHi]);
+    if (isHindi) {
+      return summariesHi?.[keyP] ?? summariesEn?.[keyP] ?? null;
+    }
+    return summariesEn?.[keyP] ?? null;
+  }, [activeChapter, activePage, isHindi, summariesEn, summariesHi, summariesChem]);
 
   // Mark page as visited & save resume pointer
   useEffect(() => {
@@ -324,9 +395,12 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
     }));
   }, [activeChapter, activePage, progress.lastChapterId, progress.lastPageNumber, progress.readPages, updateProgress]);
 
+  const activeMetaList =
+    subjectFilter === 'chemistry' ? PAGEWISE_CHEM_CHAPTERS_META : PAGEWISE_CHAPTERS_META;
+
   const filteredChapters = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return PAGEWISE_CHAPTERS_META.filter((ch) => {
+    return activeMetaList.filter((ch) => {
       if (classFilter !== 'all' && ch.classLevel !== classFilter) return false;
       if (!q) return true;
       return (
@@ -335,14 +409,14 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
         `ch ${ch.chapterNumber}`.includes(q)
       );
     });
-  }, [classFilter, searchQuery]);
+  }, [activeMetaList, classFilter, searchQuery]);
 
   const totalOverview = useMemo(() => {
-    const totalPages = PAGEWISE_CHAPTERS_META.reduce((s, c) => s + c.pageCount, 0);
-    const totalMcqs = PAGEWISE_CHAPTERS_META.reduce((s, c) => s + c.totalMcqs, 0);
+    const totalPages = activeMetaList.reduce((s, c) => s + c.pageCount, 0);
+    const totalMcqs = activeMetaList.reduce((s, c) => s + c.totalMcqs, 0);
     const solvedTotal = Object.keys(progress.answers).length;
     return { totalPages, totalMcqs, solvedTotal };
-  }, [progress.answers]);
+  }, [activeMetaList, progress.answers]);
 
   // Chapter-level solved count
   const chapterSolvedCount = useMemo(() => {
@@ -491,14 +565,64 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
           </div>
         </div>
 
+        {/* Subject Switcher: Biology | Chemistry */}
+        <div className="inline-flex p-1.5 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] gap-1.5 self-start">
+          {(
+            [
+              {
+                id: 'biology' as const,
+                label: `Biology (${PAGEWISE_CHAPTERS_META.length})`,
+                activeClass: 'bg-emerald-500 border-emerald-600 text-white',
+              },
+              {
+                id: 'chemistry' as const,
+                label: `Chemistry (${PAGEWISE_CHEM_CHAPTERS_META.length})`,
+                activeClass: 'bg-sky-500 border-sky-600 text-white',
+              },
+            ] as const
+          ).map((sub) => {
+            const active = subjectFilter === sub.id;
+            return (
+              <button
+                key={sub.id}
+                type="button"
+                onClick={() => {
+                  setSubjectFilter(sub.id);
+                  setClassFilter('all');
+                  setSearchQuery('');
+                }}
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black border-2 transition-all cursor-pointer active:translate-y-[1px] ${
+                  active
+                    ? `${sub.activeClass} border-b-[3px]`
+                    : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 hover:text-zinc-900 dark:hover:text-zinc-100'
+                }`}
+              >
+                {sub.label}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Filter & Search Toolbar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="inline-flex p-1.5 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] self-start gap-1">
             {(
               [
-                { id: 'all', label: 'All (32)', activeClass: 'bg-emerald-500 border-emerald-600 text-white' },
-                { id: 11, label: 'Class 11 (19)', activeClass: 'bg-sky-500 border-sky-600 text-white' },
-                { id: 12, label: 'Class 12 (13)', activeClass: 'bg-violet-500 border-violet-600 text-white' },
+                {
+                  id: 'all',
+                  label: `All (${activeMetaList.length})`,
+                  activeClass: 'bg-emerald-500 border-emerald-600 text-white',
+                },
+                {
+                  id: 11,
+                  label: `Class 11 (${activeMetaList.filter((c) => c.classLevel === 11).length})`,
+                  activeClass: 'bg-sky-500 border-sky-600 text-white',
+                },
+                {
+                  id: 12,
+                  label: `Class 12 (${activeMetaList.filter((c) => c.classLevel === 12).length})`,
+                  activeClass: 'bg-violet-500 border-violet-600 text-white',
+                },
               ] as const
             ).map((tab) => {
               const active = classFilter === tab.id;
@@ -525,7 +649,7 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Biology chapter or unit..."
+              placeholder={`Search ${subjectFilter === 'chemistry' ? 'Chemistry' : 'Biology'} chapter or unit...`}
               className="w-full pl-10 pr-4 py-2.5 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] text-sm font-bold text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-500 transition-colors"
             />
           </div>
@@ -544,7 +668,9 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
         {loadingChapters && (
           <div className="flex items-center justify-center py-12 gap-2.5 text-sm font-black text-emerald-600 dark:text-emerald-400">
             <Loader2 className="w-5 h-5 animate-spin" />
-            <span>Loading NCERT Biology digital pages...</span>
+            <span>
+              Loading NCERT {subjectFilter === 'chemistry' ? 'Chemistry' : 'Biology'} digital pages...
+            </span>
           </div>
         )}
 
