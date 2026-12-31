@@ -62,13 +62,27 @@ jobs:
         env:
           ANDROID_GOOGLE_SERVICES_JSON: ${{ secrets.ANDROID_GOOGLE_SERVICES_JSON }}
         run: |
-          npm install --legacy-peer-deps --no-audit --no-fund @capacitor/cli@8.6.3 @capacitor/core@8.6.3 @capacitor/android@8.6.3 @capgo/capacitor-social-login@8.7.13 @capacitor/local-notifications@8 @capacitor/push-notifications@8 @capacitor/filesystem@8 @capacitor/share@8
+          CAP_PLUGINS="@capacitor/cli@8.6.3 @capacitor/core@8.6.3 @capacitor/android@8.6.3 @capgo/capacitor-social-login@8.7.13 @capacitor/local-notifications@8 @capacitor/filesystem@8 @capacitor/share@8"
+          if [ -n "${ANDROID_GOOGLE_SERVICES_JSON:-}" ]; then
+            CAP_PLUGINS="$CAP_PLUGINS @capacitor/push-notifications@8"
+          fi
+          npm install --legacy-peer-deps --no-audit --no-fund $CAP_PLUGINS
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           if [ -n "${ANDROID_GOOGLE_SERVICES_JSON:-}" ]; then
             printf '%s' "$ANDROID_GOOGLE_SERVICES_JSON" | base64 --decode > android/app/google-services.json
-            echo "Decoded android/app/google-services.json for FCM push."
+            node -e "
+              const fs = require('fs');
+              const cfg = JSON.parse(fs.readFileSync('capacitor.config.json','utf8'));
+              if (!cfg.android.includePlugins.includes('@capacitor/push-notifications')) {
+                cfg.android.includePlugins.push('@capacitor/push-notifications');
+                fs.writeFileSync('capacitor.config.json', JSON.stringify(cfg, null, 2) + '\n');
+              }
+            "
+            echo "Decoded android/app/google-services.json and enabled FCM push plugin."
+          else
+            echo "No ANDROID_GOOGLE_SERVICES_JSON secret; skipping @capacitor/push-notifications to prevent Firebase startup crash."
           fi
           npx cap sync android
           rm -rf \
