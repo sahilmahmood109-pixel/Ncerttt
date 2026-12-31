@@ -443,7 +443,9 @@ export const SahilAiDoubtBox: React.FC<SahilAiDoubtBoxProps> = ({
       if (looksLikeHtmlResponse(rawText)) {
         const hint = buildHtmlProxyErrorMessage({
           usedUrl: fetched.usedUrl,
-          isSpaFallback: rawText.toLowerCase().includes('know your ncert'),
+          isSpaFallback:
+            rawText.toLowerCase().includes('id="root"') ||
+            rawText.toLowerCase().includes('neo prep'),
         });
         setSessionExpired(hint.sessionExpired);
         throw new Error(hint.message);

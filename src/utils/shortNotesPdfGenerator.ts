@@ -1,96 +1,13 @@
 import { Capacitor } from './capacitorBridge';
 import { loadJsPdf } from './jspdfLoader';
+import {
+  drawRichLines,
+  formatPdfPlainText,
+  getRichLinesTotalHeight,
+  layoutRichLines,
+  parseRichPdfText,
+} from './pdfRichText';
 import { PCB_SUBJECT_LABELS, ShortNoteChapter } from '../data/shortNotes';
-
-const UNICODE_REPLACEMENTS: Array<[RegExp, string]> = [
-  [/₀/g, '0'],
-  [/₁/g, '1'],
-  [/₂/g, '2'],
-  [/₃/g, '3'],
-  [/₄/g, '4'],
-  [/₅/g, '5'],
-  [/₆/g, '6'],
-  [/₇/g, '7'],
-  [/₈/g, '8'],
-  [/₉/g, '9'],
-  [/⁰/g, '0'],
-  [/¹/g, '1'],
-  [/²/g, '2'],
-  [/³/g, '3'],
-  [/⁴/g, '4'],
-  [/⁵/g, '5'],
-  [/⁶/g, '6'],
-  [/⁷/g, '7'],
-  [/⁸/g, '8'],
-  [/⁹/g, '9'],
-  [/⁺/g, '+'],
-  [/⁻/g, '-'],
-  [/⁼/g, '='],
-  [/⁽/g, '('],
-  [/⁾/g, ')'],
-  [/ⁿ/g, 'n'],
-  [/ᵢ/g, 'i'],
-  [/ₚ/g, 'p'],
-  [/ₑ/g, 'e'],
-  [/ₓ/g, 'x'],
-  [/ᵧ/g, 'y'],
-  [/→/g, '->'],
-  [/←/g, '<-'],
-  [/⇌/g, '<=>'],
-  [/↔/g, '<->'],
-  [/↑/g, '(up)'],
-  [/↓/g, '(down)'],
-  [/Δ/g, 'Delta '],
-  [/α/g, 'alpha'],
-  [/β/g, 'beta'],
-  [/γ/g, 'gamma'],
-  [/δ/g, 'delta'],
-  [/ε/g, 'epsilon'],
-  [/ζ/g, 'zeta'],
-  [/η/g, 'eta'],
-  [/θ/g, 'theta'],
-  [/κ/g, 'kappa'],
-  [/λ/g, 'lambda'],
-  [/μ/g, 'u'],
-  [/ν/g, 'v'],
-  [/π/g, 'pi'],
-  [/ρ/g, 'rho'],
-  [/σ/g, 'sigma'],
-  [/τ/g, 'tau'],
-  [/φ/g, 'phi'],
-  [/ψ/g, 'psi'],
-  [/ω/g, 'omega'],
-  [/Ω/g, 'ohm'],
-  [/Λ/g, 'Lambda'],
-  [/∑/g, 'Sum '],
-  [/Σ/g, 'Sum '],
-  [/≤/g, '<='],
-  [/≥/g, '>='],
-  [/≠/g, '!='],
-  [/≈/g, '~'],
-  [/≡/g, '==='],
-  [/∞/g, 'infinity'],
-  [/√/g, 'sqrt'],
-  [/−/g, '-'],
-  [/–/g, '-'],
-  [/—/g, '-'],
-  [/‘|’/g, "'"],
-  [/“|”/g, '"'],
-  [/…/g, '...'],
-  [/•/g, '*'],
-  [/⋯/g, '...'],
-  [/′/g, "'"],
-  [/″/g, '"'],
-  [/\u00A0/g, ' '],
-];
-
-function sanitizePdfText(raw: string): string {
-  let text = raw;
-  for (const [pattern, replacement] of UNICODE_REPLACEMENTS) {
-    text = text.replace(pattern, replacement);
-  }
-  return text.replace(/[^\x0A\x20-\x7E\xA1-\xFF]/g, '');
-}
 
 function slugifyNoteFilename(chapter: ShortNoteChapter): string {
   const base = `${chapter.subject}-ch${chapter.code}-${chapter.title}`
@@ -143,8 +60,8 @@ export async function buildShortNotePdfBlob(
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
   doc.text(
-    sanitizePdfText(
-      `KNOW YOUR NCERT  |  ${PCB_SUBJECT_LABELS[chapter.subject].toUpperCase()} SHORT NOTES  |  ${chapter.classLevel.toUpperCase()}`
+    formatPdfPlainText(
+      `NEO PREP  |  ${PCB_SUBJECT_LABELS[chapter.subject].toUpperCase()} SHORT NOTES  |  ${chapter.classLevel.toUpperCase()}`
     ),
     marginX + 5,
     y + 6.5
@@ -154,16 +71,16 @@ export async function buildShortNotePdfBlob(
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(13.5);
   const titleLines = doc.splitTextToSize(
-    sanitizePdfText(`Ch. ${chapter.code}: ${chapter.title}`),
+    formatPdfPlainText(`Ch. ${chapter.code}: ${chapter.title}`),
     contentWidth - 10
   );
-  doc.text(titleLines[0] || sanitizePdfText(chapter.title), marginX + 5, y + 14.5);
+  doc.text(titleLines[0] || formatPdfPlainText(chapter.title), marginX + 5, y + 14.5);
 
   doc.setTextColor(212, 212, 216);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
   doc.text(
-    sanitizePdfText(`${chapter.branch}  |  ${chapter.neetUnit}  |  New NMC NEET UG Syllabus`),
+    formatPdfPlainText(`${chapter.branch}  |  ${chapter.neetUnit}  |  New NMC NEET UG Syllabus`),
     marginX + 5,
     y + 20.5
   );
@@ -172,41 +89,63 @@ export async function buildShortNotePdfBlob(
 
   // Sections
   chapter.sections.forEach((sec) => {
-    const headingLines = doc.splitTextToSize(sanitizePdfText(sec.heading), contentWidth - 8);
-    ensureSpace(headingLines.length * 5 + 14);
+    const headingLines = layoutRichLines(
+      doc,
+      parseRichPdfText(sec.heading),
+      contentWidth - 8,
+      10,
+      'bold'
+    );
+    const headingHeight = getRichLinesTotalHeight(headingLines, 5);
+    ensureSpace(headingHeight + 14);
 
     // Section Title Bar
     doc.setFillColor(244, 244, 245);
     doc.setDrawColor(228, 228, 231);
-    doc.roundedRect(marginX, y, contentWidth, headingLines.length * 5 + 4, 1.5, 1.5, 'FD');
+    doc.roundedRect(marginX, y, contentWidth, headingHeight + 4, 1.5, 1.5, 'FD');
 
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
-    doc.setTextColor(24, 24, 27);
-    doc.text(headingLines, marginX + 4, y + 5.2);
-    y += headingLines.length * 5 + 7.5;
+    drawRichLines(doc, headingLines, marginX + 4, y + 5.2, {
+      fontSizePt: 10,
+      baseLineHeightMm: 5,
+      style: 'bold',
+      color: [24, 24, 27],
+    });
+    y += headingHeight + 7.5;
 
     // Bullets
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    doc.setTextColor(39, 39, 42);
-
     sec.bullets.forEach((bullet) => {
-      const cleanBullet = sanitizePdfText(bullet);
-      const bLines = doc.splitTextToSize(`*  ${cleanBullet}`, contentWidth - 4);
-      ensureSpace(bLines.length * 4.3 + 2);
-      doc.text(bLines, marginX + 2, y);
-      y += bLines.length * 4.3 + 1.5;
+      const bLines = layoutRichLines(
+        doc,
+        parseRichPdfText(bullet),
+        contentWidth - 7.5,
+        9,
+        'normal'
+      );
+      const bHeight = getRichLinesTotalHeight(bLines, 4.3);
+      ensureSpace(bHeight + 2);
+
+      doc.setFillColor(39, 39, 42);
+      doc.circle(marginX + 3.0, y + (bLines[0]?.ascentExtra ?? 0) - 0.9, 0.55, 'F');
+      drawRichLines(doc, bLines, marginX + 5.5, y, {
+        fontSizePt: 9,
+        baseLineHeightMm: 4.3,
+        style: 'normal',
+        color: [39, 39, 42],
+      });
+      y += bHeight + 1.5;
     });
 
     // Formula Box
     if (sec.formulas && sec.formulas.length > 0) {
       y += 1.5;
-      const formulaWrapped: string[][] = sec.formulas.map((f) =>
-        doc.splitTextToSize(sanitizePdfText(f), contentWidth - 10)
+      const formulaWrapped = sec.formulas.map((f) =>
+        layoutRichLines(doc, parseRichPdfText(f), contentWidth - 10, 8.8, 'bold')
       );
-      const totalFormulaLines = formulaWrapped.reduce((acc, l) => acc + l.length, 0);
-      const boxHeight = totalFormulaLines * 4.4 + sec.formulas.length * 1.1 + 5;
+      const totalFormulaHeight = formulaWrapped.reduce(
+        (acc, l) => acc + getRichLinesTotalHeight(l, 4.6) + 1.2,
+        0
+      );
+      const boxHeight = totalFormulaHeight + 5;
 
       ensureSpace(boxHeight + 3);
 
@@ -215,35 +154,42 @@ export async function buildShortNotePdfBlob(
       doc.roundedRect(marginX + 1, y, contentWidth - 2, boxHeight, 1.5, 1.5, 'FD');
 
       let fy = y + 4.5;
-      doc.setFont('courier', 'bold');
-      doc.setFontSize(8.5);
-      doc.setTextColor(24, 24, 27);
-
       formulaWrapped.forEach((fLines) => {
-        doc.text(fLines, marginX + 5, fy);
-        fy += fLines.length * 4.4 + 1.1;
+        fy =
+          drawRichLines(doc, fLines, marginX + 5, fy, {
+            fontSizePt: 8.8,
+            baseLineHeightMm: 4.6,
+            style: 'bold',
+            color: [24, 24, 27],
+          }) + 1.2;
       });
 
       y += boxHeight + 3;
     }
 
-    // Callout / Cyan Note Shortcut
+    // Callout / Note Shortcut
     if (sec.callout) {
-      const calloutLines = doc.splitTextToSize(
-        sanitizePdfText(sec.callout),
-        contentWidth - 10
+      const calloutLines = layoutRichLines(
+        doc,
+        parseRichPdfText(sec.callout),
+        contentWidth - 10,
+        8.5,
+        'italic'
       );
-      const cHeight = calloutLines.length * 4.2 + 5;
+      const calloutHeight = getRichLinesTotalHeight(calloutLines, 4.2);
+      const cHeight = calloutHeight + 5;
       ensureSpace(cHeight + 3);
 
       doc.setFillColor(254, 252, 232);
       doc.setDrawColor(253, 224, 71);
       doc.roundedRect(marginX + 1, y, contentWidth - 2, cHeight, 1.5, 1.5, 'FD');
 
-      doc.setFont('helvetica', 'bolditalic');
-      doc.setFontSize(8.5);
-      doc.setTextColor(146, 64, 14);
-      doc.text(calloutLines, marginX + 5, y + 4.5);
+      drawRichLines(doc, calloutLines, marginX + 5, y + 4.5, {
+        fontSizePt: 8.5,
+        baseLineHeightMm: 4.2,
+        style: 'italic',
+        color: [146, 64, 14],
+      });
 
       y += cHeight + 3;
     }
@@ -253,8 +199,15 @@ export async function buildShortNotePdfBlob(
 
   // Personal Revision Notes (if user added any)
   if (personalNote && personalNote.trim().length > 0) {
-    const pLines = doc.splitTextToSize(sanitizePdfText(personalNote.trim()), contentWidth - 8);
-    ensureSpace(pLines.length * 4.3 + 16);
+    const pLines = layoutRichLines(
+      doc,
+      parseRichPdfText(personalNote.trim()),
+      contentWidth - 8,
+      9,
+      'normal'
+    );
+    const pHeight = getRichLinesTotalHeight(pLines, 4.3);
+    ensureSpace(pHeight + 16);
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
@@ -262,11 +215,13 @@ export async function buildShortNotePdfBlob(
     doc.text('My Personal Revision Notes', marginX, y + 4);
     y += 7;
 
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    doc.setTextColor(63, 63, 70);
-    doc.text(pLines, marginX + 2, y);
-    y += pLines.length * 4.3 + 4;
+    drawRichLines(doc, pLines, marginX + 2, y, {
+      fontSizePt: 9,
+      baseLineHeightMm: 4.3,
+      style: 'normal',
+      color: [63, 63, 70],
+    });
+    y += pHeight + 4;
   }
 
   // Page Footers
@@ -281,7 +236,7 @@ export async function buildShortNotePdfBlob(
     doc.setFontSize(7.5);
     doc.setTextColor(113, 113, 122);
     doc.text(
-      sanitizePdfText(`Know Your NCERT · ${chapter.title} Short Notes`),
+      formatPdfPlainText(`Neo Prep · ${chapter.title} Short Notes`),
       marginX,
       pageHeight - 6.5
     );

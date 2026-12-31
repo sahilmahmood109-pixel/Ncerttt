@@ -966,7 +966,7 @@ export const AdminApiUsageView: React.FC<AdminApiUsageViewProps> = ({
       {/* Honest Transparency Footnote */}
       <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
         Note: Google&apos;s Gemini API does not expose a live billing balance endpoint. Remaining
-        quota above is tracked from actual Know Your NCERT server calls, real Gemini token usage
+        quota above is tracked from actual Neo Prep server calls, real Gemini token usage
         metadata, and live HTTP 429 rate-limit signals against your selected tier reference. For
         account-wide Google Cloud quota across external projects, check Google AI Studio.
       </p>

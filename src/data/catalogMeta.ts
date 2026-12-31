@@ -11,7 +11,7 @@ export interface ChapterCatalogEntry {
 }
 
 export const CATALOG_TOTAL_CHAPTERS = 82;
-export const CATALOG_TOTAL_QUESTIONS = 20079;
+export const CATALOG_TOTAL_QUESTIONS = 19960;
 export const CATALOG_TOTAL_PYQ_COUNT = 9349;
 
 export const CATALOG_COUNTS = {

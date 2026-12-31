@@ -109,7 +109,7 @@ function formatScopeLabel(scope: AiMistakeSubjectScope): string {
 function buildPlainTextNote(note: AiMistakeNote): string {
   const lines: string[] = [
     note.title,
-    `Know Your NCERT · ${formatScopeLabel(note.subjectScope)} · ${note.mistakeCount} Mistakes Analyzed · ${formatNoteDate(note.generatedAtIso)}`,
+    `Neo Prep · ${formatScopeLabel(note.subjectScope)} · ${note.mistakeCount} Mistakes Analyzed · ${formatNoteDate(note.generatedAtIso)}`,
     '',
     'REVISION FOCUS BRIEF',
     note.executiveSummary,

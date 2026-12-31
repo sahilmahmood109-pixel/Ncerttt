@@ -48,8 +48,9 @@ export const MediumProvider: React.FC<{
   // Reload preference whenever the signed-in user changes
   useEffect(() => {
     if (!userUid) {
-      // Guest users stay in English by default
-      setPref({ medium: 'en', confirmed: true });
+      // Preserve saved guest preference (defaulting to English) while keeping confirmed true so post-login banner stays hidden
+      const guestPref = loadStudyMedium(null);
+      setPref({ ...guestPref, confirmed: true });
       return;
     }
     setPref(loadStudyMedium(userUid));

@@ -92,7 +92,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           whileTap={{ scale: 0.98 }}
           onClick={handleClick}
           className="px-3 py-1.5 text-xs font-extrabold rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 border-b-zinc-300 dark:border-b-zinc-900 bg-white dark:bg-[#14151D] text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-[#1E202B] active:translate-y-[1px] active:border-b-2 transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
-          title="Install Know Your NCERT as an app"
+          title="Install Neo Prep as an app"
         >
           <Download className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Install App</span>
@@ -129,9 +129,11 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-xl bg-emerald-500 border-2 border-b-[3px] border-emerald-600 border-b-emerald-700 text-white flex items-center justify-center text-xs font-mono font-black shrink-0">
-                    KN
-                  </span>
+                  <img
+                    src="/neo-prep-logo.png"
+                    alt="Neo Prep"
+                    className="w-8 h-8 rounded-xl object-cover shrink-0 border border-zinc-200 dark:border-zinc-700"
+                  />
                   <div>
                     <h2 className="text-sm font-black text-zinc-900 dark:text-zinc-100">
                       {isIOS
@@ -195,7 +197,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                       <strong className="text-zinc-900 dark:text-zinc-100">
                         Add
                       </strong>{' '}
-                      to launch Know Your NCERT in full-screen app mode.
+                      to launch Neo Prep in full-screen app mode.
                     </span>
                   </li>
                 </ol>

@@ -124,7 +124,7 @@ export function looksLikeHtmlResponse(raw: unknown): boolean {
 
 function looksLikeSpaIndexHtml(raw: string): boolean {
   const lower = raw.slice(0, 2000).toLowerCase();
-  return lower.includes('id="root"') || lower.includes('know your ncert');
+  return lower.includes('id="root"') || lower.includes('neo prep');
 }
 
 export const NATIVE_AUTH_PROXY_HINT =

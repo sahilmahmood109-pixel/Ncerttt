@@ -36,13 +36,18 @@ function createTimeoutAbort(timeoutMs: number): {
   };
 }
 
-function loadChapterAssetPack(folder: string, slug: string): Promise<LoadedAssetPack> {
+function loadChapterAssetPack(
+  folder: string,
+  slug: string,
+  timeoutMs = PER_IMAGE_TIMEOUT_MS
+): Promise<LoadedAssetPack> {
   const packKey = `${folder}/${slug}`;
   const existing = chapterPackCache.get(packKey);
   if (existing) return existing;
 
   const url = resolvePublicAssetUrl(`/assets/${folder}/${slug}.bin`);
-  const promise = fetch(url)
+  const { signal, clear } = createTimeoutAbort(timeoutMs);
+  const promise = fetch(url, { signal })
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.arrayBuffer();
@@ -61,6 +66,9 @@ function loadChapterAssetPack(folder: string, slug: string): Promise<LoadedAsset
     .catch((err) => {
       chapterPackCache.delete(packKey);
       throw err;
+    })
+    .finally(() => {
+      clear();
     });
 
   chapterPackCache.set(packKey, promise);
@@ -71,12 +79,13 @@ async function fetchImageBlob(url: string, timeoutMs: number): Promise<Blob | nu
   const packedMatch = url.match(PACKED_IMG_URL_RE);
   if (packedMatch) {
     const [, folder, slug, key, ext] = packedMatch;
+    let raceTimer: number | undefined;
     try {
       const pack = await Promise.race([
-        loadChapterAssetPack(folder, slug),
-        new Promise<never>((_, reject) =>
-          window.setTimeout(() => reject(new Error('Pack load timeout')), timeoutMs)
-        ),
+        loadChapterAssetPack(folder, slug, timeoutMs),
+        new Promise<never>((_, reject) => {
+          raceTimer = window.setTimeout(() => reject(new Error('Pack load timeout')), timeoutMs);
+        }),
       ]);
       const entry = pack.index[key];
       if (entry) {
@@ -90,6 +99,8 @@ async function fetchImageBlob(url: string, timeoutMs: number): Promise<Blob | nu
       }
     } catch {
       // Fall through to direct fetch in case the file is served unpacked
+    } finally {
+      if (raceTimer !== undefined) window.clearTimeout(raceTimer);
     }
   }
 

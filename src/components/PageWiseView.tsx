@@ -376,6 +376,17 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
     return summariesEn?.[keyP] ?? null;
   }, [activeChapter, activePage, isHindi, summariesEn, summariesHi, summariesChem]);
 
+  const activeSummaryLoaded = useMemo(() => {
+    if (!activeChapter || !activePage) return false;
+    if (activeChapter.id.startsWith('pw-chem-')) {
+      return summariesChem !== null;
+    }
+    if (isHindi) {
+      return summariesHi !== null && summariesEn !== null;
+    }
+    return summariesEn !== null;
+  }, [activeChapter, activePage, isHindi, summariesEn, summariesHi, summariesChem]);
+
   // Mark page as visited & save resume pointer
   useEffect(() => {
     if (!activeChapter || !activePage) return;
@@ -414,9 +425,31 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
   const totalOverview = useMemo(() => {
     const totalPages = activeMetaList.reduce((s, c) => s + c.pageCount, 0);
     const totalMcqs = activeMetaList.reduce((s, c) => s + c.totalMcqs, 0);
-    const solvedTotal = Object.keys(progress.answers).length;
+    const answerIds = Object.keys(progress.answers);
+    let solvedTotal = 0;
+    const loadedChapters = subjectFilter === 'chemistry' ? chemChaptersData : chaptersData;
+    if (loadedChapters) {
+      const validIds = new Set<string>();
+      for (const ch of loadedChapters) {
+        for (const p of ch.pages) {
+          for (const q of p.mcqs) {
+            validIds.add(q.id);
+          }
+        }
+      }
+      for (const id of answerIds) {
+        if (validIds.has(id)) solvedTotal++;
+      }
+    } else {
+      for (const id of answerIds) {
+        const isChemId = id.startsWith('pw-chem-');
+        if (subjectFilter === 'chemistry' ? isChemId : !isChemId) {
+          solvedTotal++;
+        }
+      }
+    }
     return { totalPages, totalMcqs, solvedTotal };
-  }, [activeMetaList, progress.answers]);
+  }, [activeMetaList, chaptersData, chemChaptersData, progress.answers, subjectFilter]);
 
   // Chapter-level solved count
   const chapterSolvedCount = useMemo(() => {
@@ -509,7 +542,11 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
             <div className="space-y-2.5 flex-1 min-w-0">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500 border-b-[3px] border-emerald-600 text-white text-[11px] font-black uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>NCERT Biology · Class 11 & 12</span>
+                <span>
+                  {subjectFilter === 'chemistry'
+                    ? 'NCERT Chemistry · Class 11 & 12'
+                    : 'NCERT Biology · Class 11 & 12'}
+                </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2.5">
                 <BookOpenText className="w-7 h-7 text-emerald-500 shrink-0" />
@@ -539,7 +576,7 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
             <div className="grid grid-cols-3 sm:flex sm:flex-nowrap items-center gap-2.5 shrink-0">
               <div className="px-3.5 py-2.5 rounded-2xl border-2 border-b-[4px] border-violet-200 dark:border-violet-800 bg-white dark:bg-[#191B26] text-center">
                 <div className="text-lg font-black tabular-nums text-violet-600 dark:text-violet-400">
-                  32
+                  {activeMetaList.length}
                 </div>
                 <div className="text-[10px] font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   Chapters
@@ -1462,6 +1499,13 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                       </div>
                     )}
                   </>
+                ) : activeSummaryLoaded ? (
+                  <div className="py-8 text-center space-y-2">
+                    <BookOpen className="w-6 h-6 mx-auto text-zinc-400 dark:text-zinc-500" />
+                    <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
+                      Summary is not available for this page yet.
+                    </p>
+                  </div>
                 ) : (
                   <div className="py-8 text-center space-y-2">
                     <Loader2 className="w-5 h-5 animate-spin mx-auto text-amber-500" />

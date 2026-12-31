@@ -134,7 +134,7 @@ export const BioLabIntro: React.FC<BioLabIntroProps> = ({ onComplete }) => {
       {/* Top minimal bar with Audio Mute Toggle & Skip Intro button */}
       <div className="relative z-20 flex items-center justify-between px-5 sm:px-8 pt-5 sm:pt-6 gap-3">
         <div className="flex items-center gap-2.5 text-xs font-medium text-slate-400">
-          <span className="font-mono text-emerald-400 tracking-wide">Know Your NCERT</span>
+          <span className="font-mono text-emerald-400 tracking-wide">Neo Prep</span>
           <span aria-hidden="true">·</span>
           <span>Biology Practical</span>
         </div>

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   Check,
@@ -312,6 +313,16 @@ export const StudyPathView: React.FC<StudyPathViewProps> = ({
   useBackButtonLayer(Boolean(overviewUnit), () => setOverviewUnit(null));
   useBackButtonLayer(Boolean(activeRun), () => setActiveRun(null));
   useBackButtonLayer(Boolean(completedResult), () => setCompletedResult(null));
+
+  // Close unit overview modal on Escape key
+  useEffect(() => {
+    if (!overviewUnit) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOverviewUnit(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [overviewUnit]);
 
   const activeNodeRef = useRef<HTMLDivElement | null>(null);
   const subjectMenuRef = useRef<HTMLDivElement | null>(null);
@@ -1003,96 +1014,100 @@ export const StudyPathView: React.FC<StudyPathViewProps> = ({
       )}
 
       {/* Unit Lessons Overview Modal (triggered by right list button on each Unit Banner) */}
-      <AnimatePresence>
-        {overviewUnit && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.16 }}
-            onClick={() => setOverviewUnit(null)}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[1px] flex items-center justify-center p-4"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 6 }}
-              transition={{ duration: 0.18, ease: MOTION_EASE }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg max-h-[82vh] rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] shadow-2xl flex flex-col overflow-hidden"
-            >
-              <div className="px-5 py-4 border-b border-zinc-100 dark:border-zinc-800 flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                    {SUBJECT_LABELS[overviewUnit.subject]} · Unit {overviewUnit.unitNumber} ·{' '}
-                    {overviewUnit.chapter.classLevel}
-                  </p>
-                  <h3 className="text-base font-extrabold text-zinc-900 dark:text-zinc-100 truncate">
-                    {overviewUnit.chapter.title}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setOverviewUnit(null)}
-                  aria-label="Close unit overview"
-                  className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 cursor-pointer"
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {overviewUnit && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.16 }}
+                onClick={() => setOverviewUnit(null)}
+                className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[1px] flex items-center justify-center p-4"
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: 6 }}
+                  transition={{ duration: 0.18, ease: MOTION_EASE }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="w-full max-w-lg max-h-[82vh] rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] shadow-2xl flex flex-col overflow-hidden"
                 >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="p-3 overflow-y-auto space-y-2">
-                {overviewUnit.lessons.map((lesson) => {
-                  const status = lessonStatusMap[lesson.id];
-                  const isCompleted = Boolean(status?.completed);
-                  const isActive = activeLesson?.id === lesson.id;
-                  return (
+                  <div className="px-5 py-4 border-b border-zinc-100 dark:border-zinc-800 flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                        {SUBJECT_LABELS[overviewUnit.subject]} · Unit {overviewUnit.unitNumber} ·{' '}
+                        {overviewUnit.chapter.classLevel}
+                      </p>
+                      <h3 className="text-base font-extrabold text-zinc-900 dark:text-zinc-100 truncate">
+                        {overviewUnit.chapter.title}
+                      </h3>
+                    </div>
                     <button
-                      key={lesson.id}
                       type="button"
-                      onClick={() => handleLaunchLesson(lesson)}
-                      className={`w-full px-3.5 py-3 rounded-xl border text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
-                        isActive
-                          ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-500/15'
-                          : isCompleted
-                          ? 'border-emerald-200/90 dark:border-emerald-500/25 bg-emerald-50/40 dark:bg-emerald-500/5 hover:border-emerald-400'
-                          : 'border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
-                      }`}
+                      onClick={() => setOverviewUnit(null)}
+                      aria-label="Close unit overview"
+                      className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 cursor-pointer"
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span
-                          className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-mono font-bold shrink-0 ${
-                            isCompleted
-                              ? 'bg-emerald-500 text-white'
-                              : isActive
-                              ? 'bg-indigo-600 text-white'
-                              : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400'
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="p-3 overflow-y-auto space-y-2">
+                    {overviewUnit.lessons.map((lesson) => {
+                      const status = lessonStatusMap[lesson.id];
+                      const isCompleted = Boolean(status?.completed);
+                      const isActive = activeLesson?.id === lesson.id;
+                      return (
+                        <button
+                          key={lesson.id}
+                          type="button"
+                          onClick={() => handleLaunchLesson(lesson)}
+                          className={`w-full px-3.5 py-3 rounded-xl border text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                            isActive
+                              ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-500/15'
+                              : isCompleted
+                              ? 'border-emerald-200/90 dark:border-emerald-500/25 bg-emerald-50/40 dark:bg-emerald-500/5 hover:border-emerald-400'
+                              : 'border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'
                           }`}
                         >
-                          {isCompleted ? <Check className="w-4 h-4" /> : lesson.indexInUnit}
-                        </span>
-                        <div className="min-w-0">
-                          <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
-                            {lesson.title}
-                          </p>
-                          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                            {lesson.subtitle}
-                            {isCompleted && status ? ` · Best ${status.accuracy}%` : ''}
-                          </p>
-                        </div>
-                      </div>
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span
+                              className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-mono font-bold shrink-0 ${
+                                isCompleted
+                                  ? 'bg-emerald-500 text-white'
+                                  : isActive
+                                  ? 'bg-indigo-600 text-white'
+                                  : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400'
+                              }`}
+                            >
+                              {isCompleted ? <Check className="w-4 h-4" /> : lesson.indexInUnit}
+                            </span>
+                            <div className="min-w-0">
+                              <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
+                                {lesson.title}
+                              </p>
+                              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                                {lesson.subtitle}
+                                {isCompleted && status ? ` · Best ${status.accuracy}%` : ''}
+                              </p>
+                            </div>
+                          </div>
 
-                      <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 shrink-0">
-                        {isCompleted ? 'Replay' : 'Start'}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </motion.div>
-          </motion.div>
+                          <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 shrink-0">
+                            {isCompleted ? 'Replay' : 'Start'}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </div>
   );
 };

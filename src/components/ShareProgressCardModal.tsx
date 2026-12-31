@@ -38,7 +38,7 @@ export const ShareProgressCardModal: React.FC<ShareProgressCardModalProps> = ({
   const estimateText = hasEnoughForEstimate ? `${projectedScore}/720` : 'Aur practice karein';
 
   const shareSummaryText = [
-    `Know Your NCERT · NEET ${profile.targetYear} Progress`,
+    `Neo Prep · NEET ${profile.targetYear} Progress`,
     `Streak: ${streak} day${streak === 1 ? '' : 's'} | Today: ${todayAttempted}/${dailyGoal} Qs`,
     `Accuracy: ${accuracy}% | Solved: ${totalAttempted}/${totalQuestions} NCERT Qs`,
     `NEET Score Estimate: ${estimateText} (Target: ${profile.targetScore}+)`,
@@ -89,7 +89,7 @@ export const ShareProgressCardModal: React.FC<ShareProgressCardModalProps> = ({
     // Header badge
     ctx.fillStyle = '#10B981';
     ctx.font = '600 26px "IBM Plex Mono", monospace';
-    ctx.fillText(`KNOW YOUR NCERT · NEET ${profile.targetYear}`, 110, 155);
+    ctx.fillText(`NEO PREP · NEET ${profile.targetYear}`, 110, 155);
 
     ctx.fillStyle = '#FAFAFA';
     ctx.font = '700 58px "Plus Jakarta Sans", sans-serif';
@@ -166,7 +166,7 @@ export const ShareProgressCardModal: React.FC<ShareProgressCardModalProps> = ({
     const url = canvas.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = url;
-    a.download = `know-your-ncert-streak-${streak}d.png`;
+    a.download = `neo-prep-streak-${streak}d.png`;
     a.click();
     onNotify('Progress card PNG downloaded!');
   };
@@ -210,7 +210,7 @@ export const ShareProgressCardModal: React.FC<ShareProgressCardModalProps> = ({
             {/* Live Card Preview */}
             <div className="relative overflow-hidden rounded-2xl border-2 border-b-[4px] border-zinc-800 border-b-zinc-950 bg-gradient-to-br from-[#0B0B0F] via-[#111216] to-[#0B1713] p-5 text-zinc-100 space-y-4">
               <div className="flex items-center justify-between text-[11px] font-mono text-emerald-400">
-                <span>KNOW YOUR NCERT · NEET {profile.targetYear}</span>
+                <span>NEO PREP · NEET {profile.targetYear}</span>
                 <span className="inline-flex items-center gap-1 text-amber-400">
                   <Flame className="w-3.5 h-3.5" />
                   {streak}d streak

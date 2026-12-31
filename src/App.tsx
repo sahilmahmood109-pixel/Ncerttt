@@ -108,6 +108,7 @@ import type { CustomMockLaunchPayload } from './components/MockTestBuilderView';
 import type { PracticeSessionConfig } from './components/PracticeSessionView';
 import { ViewErrorBoundary } from './components/ViewErrorBoundary';
 import { getNavGroups, mobileBottomTabs } from './config/navigation';
+import { getDefaultUpcomingNeetYear, getNeetCountdownForYear } from './config/neetExamDates';
 import { useAdminData } from './hooks/useAdminData';
 import { useAuth } from './hooks/useAuth';
 import { useProgressSync } from './hooks/useProgressSync';
@@ -1536,7 +1537,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `know-your-ncert-backup-${getTodayKey()}.json`;
+    a.download = `neo-prep-backup-${getTodayKey()}.json`;
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 10000);
     setToastMessage('Progress backup exported.');
@@ -1601,15 +1602,8 @@ export default function App() {
   };
 
   const neetDaysLeft = useMemo(() => {
-    const now = new Date();
-    const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    let targetYear = now.getFullYear();
-    let targetDate = new Date(targetYear, 4, 2);
-    if (todayMidnight.getTime() > targetDate.getTime()) {
-      targetYear += 1;
-      targetDate = new Date(targetYear, 4, 2);
-    }
-    return Math.round((targetDate.getTime() - todayMidnight.getTime()) / (24 * 60 * 60 * 1000));
+    const targetYear = getDefaultUpcomingNeetYear();
+    return getNeetCountdownForYear(targetYear).daysLeft;
   }, []);
 
   const totalQuestionsCount = useMemo(() => {
@@ -1907,7 +1901,7 @@ export default function App() {
     onSignOut: handleSignOut,
     onOpenAuthModal: handleOpenAuthFromChrome,
     onPwaInstalled: () =>
-      setToastMessage('Know Your NCERT installed! Launch it anytime from your home screen.'),
+      setToastMessage('Neo Prep installed! Launch it anytime from your home screen.'),
     onToggleTheme: handleToggleTheme,
     onExportProgress: handleExportProgress,
     onOpenResetModal: () => setShowResetModal(true),
@@ -2508,7 +2502,7 @@ export default function App() {
                 : 'mb-[calc(4rem+env(safe-area-inset-bottom,0px))] lg:mb-0'
             }`}
           >
-            <span>Know Your NCERT · Zoology, Botany, Chemistry &amp; Physics</span>
+            <span>Neo Prep · Zoology, Botany, Chemistry &amp; Physics</span>
             <span className="font-medium text-zinc-700 dark:text-zinc-300">
               Made by Sahil
             </span>
@@ -2694,7 +2688,7 @@ export default function App() {
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <h2 className="text-[17px] font-black tracking-tight text-zinc-800 dark:text-zinc-50">
-                      {authModalMode === 'signup' ? 'Create cloud sync account' : 'Sign in to Know Your NCERT'}
+                      {authModalMode === 'signup' ? 'Create cloud sync account' : 'Sign in to Neo Prep'}
                     </h2>
                     <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400 mt-0.5">
                       Sync your NEET progress, bookmarks &amp; mistakes across devices

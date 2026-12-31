@@ -1,5 +1,12 @@
 import { Capacitor } from './capacitorBridge';
 import { loadJsPdf } from './jspdfLoader';
+import {
+  drawRichLines,
+  formatPdfPlainText,
+  getRichLinesTotalHeight,
+  layoutRichLines,
+  parseRichPdfText,
+} from './pdfRichText';
 import { AiMistakeFact, AiMistakeNote } from '../types/ncert';
 
 type Rgb = [number, number, number];
@@ -58,96 +65,14 @@ const SUBJECT_THEMES: Record<'Zoology' | 'Botany' | 'Chemistry' | 'Physics', Sub
   },
 };
 
-const UNICODE_REPLACEMENTS: Array<[RegExp, string]> = [
-  [/₀/g, '0'],
-  [/₁/g, '1'],
-  [/₂/g, '2'],
-  [/₃/g, '3'],
-  [/₄/g, '4'],
-  [/₅/g, '5'],
-  [/₆/g, '6'],
-  [/₇/g, '7'],
-  [/₈/g, '8'],
-  [/₉/g, '9'],
-  [/⁰/g, '0'],
-  [/¹/g, '1'],
-  [/²/g, '2'],
-  [/³/g, '3'],
-  [/⁴/g, '4'],
-  [/⁵/g, '5'],
-  [/⁶/g, '6'],
-  [/⁷/g, '7'],
-  [/⁸/g, '8'],
-  [/⁹/g, '9'],
-  [/⁺/g, '+'],
-  [/⁻/g, '-'],
-  [/⁼/g, '='],
-  [/⁽/g, '('],
-  [/⁾/g, ')'],
-  [/ⁿ/g, 'n'],
-  [/→/g, '->'],
-  [/←/g, '<-'],
-  [/⇌/g, '<=>'],
-  [/↔/g, '<->'],
-  [/↑/g, '(up)'],
-  [/↓/g, '(down)'],
-  [/Δ/g, 'Delta '],
-  [/α/g, 'alpha'],
-  [/β/g, 'beta'],
-  [/γ/g, 'gamma'],
-  [/δ/g, 'delta'],
-  [/ε/g, 'epsilon'],
-  [/ζ/g, 'zeta'],
-  [/η/g, 'eta'],
-  [/θ/g, 'theta'],
-  [/κ/g, 'kappa'],
-  [/λ/g, 'lambda'],
-  [/μ/g, 'u'],
-  [/ν/g, 'v'],
-  [/π/g, 'pi'],
-  [/ρ/g, 'rho'],
-  [/σ/g, 'sigma'],
-  [/τ/g, 'tau'],
-  [/φ/g, 'phi'],
-  [/ψ/g, 'psi'],
-  [/ω/g, 'omega'],
-  [/Ω/g, 'ohm'],
-  [/Λ/g, 'Lambda'],
-  [/Σ/g, 'Sum'],
-  [/≤/g, '<='],
-  [/≥/g, '>='],
-  [/≠/g, '!='],
-  [/≈/g, '~'],
-  [/≡/g, '==='],
-  [/∞/g, 'infinity'],
-  [/√/g, 'sqrt'],
-  [/×/g, 'x'],
-  [/÷/g, '/'],
-  [/±/g, '+/-'],
-  [/−/g, '-'],
-  [/–/g, '-'],
-  [/—/g, '-'],
-  [/‘|’/g, "'"],
-  [/“|”/g, '"'],
-  [/…/g, '...'],
-  [/•/g, '*'],
-  [/·/g, '|'],
-  [/⋯/g, '...'],
-  [/′/g, "'"],
-  [/″/g, '"'],
-  [/\u00A0/g, ' '],
-];
-
-function sanitizePdfText(raw: string): string {
-  let text = (raw || '')
+function stripMarkdown(raw: string): string {
+  return (raw || '')
     .replace(/\*\*(.*?)\*\*/g, '$1')
     .replace(/__(.*?)__/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
-    .replace(/^\s*[-*•]\s+/, '');
-  for (const [pattern, replacement] of UNICODE_REPLACEMENTS) {
-    text = text.replace(pattern, replacement);
-  }
-  return text.replace(/[^\x0A\x20-\x7E\xA1-\xFF]/g, '').replace(/\s+/g, ' ').trim();
+    .replace(/^\s*[-*•]\s+/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /**
@@ -254,7 +179,7 @@ export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<strin
   const contentWidth = pageWidth - marginX * 2; // 184mm
   const maxY = pageHeight - marginBottom;
 
-  const safeTitle = sanitizePdfText(note.title || 'NCERT Mistake Revision Sheet');
+  const safeTitle = formatPdfPlainText(stripMarkdown(note.title || 'NCERT Mistake Revision Sheet'));
   const dateStr = new Date(note.generatedAtIso || Date.now()).toLocaleDateString('en-IN', {
     day: '2-digit',
     month: 'short',
@@ -307,7 +232,7 @@ export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<strin
   doc.setTextColor(110, 231, 183); // emerald-300
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7.2);
-  doc.text('KNOW YOUR NCERT   |   CRISP AI MISTAKE REVISION SHEET', marginX + 5, y + 7.5);
+  doc.text('NEO PREP   |   CRISP AI MISTAKE REVISION SHEET', marginX + 5, y + 7.5);
 
   // Main title
   doc.setTextColor(255, 255, 255);
@@ -335,7 +260,7 @@ export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<strin
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7);
   for (const pill of pills) {
-    const safePill = sanitizePdfText(pill.text);
+    const safePill = formatPdfPlainText(pill.text);
     const pw = doc.getTextWidth(safePill) + 5;
     doc.setFillColor(pill.bg[0], pill.bg[1], pill.bg[2]);
     doc.roundedRect(pillX, pillY, pw, 4.8, 1.5, 1.5, 'F');
@@ -350,11 +275,15 @@ export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<strin
   // 2. COLOURFUL REVISION FOCUS BRIEF
   // =========================================================================
   if (note.executiveSummary) {
-    const summaryText = sanitizePdfText(note.executiveSummary);
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.6);
-    const summaryLines = doc.splitTextToSize(summaryText, contentWidth - 11);
-    const boxHeight = summaryLines.length * 4.0 + 9.2;
+    const summaryLines = layoutRichLines(
+      doc,
+      parseRichPdfText(stripMarkdown(note.executiveSummary)),
+      contentWidth - 11,
+      8.6,
+      'normal'
+    );
+    const summaryHeight = getRichLinesTotalHeight(summaryLines, 4.0);
+    const boxHeight = summaryHeight + 9.2;
     ensureSpace(boxHeight + 4);
 
     // Soft indigo card
@@ -375,10 +304,12 @@ export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<strin
     doc.setTextColor(255, 255, 255);
     doc.text('FOCUS SUMMARY', marginX + 6.8, y + 5.3);
 
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.6);
-    doc.setTextColor(30, 27, 75);
-    doc.text(summaryLines, marginX + 5, y + 10.2);
+    drawRichLines(doc, summaryLines, marginX + 5, y + 10.2, {
+      fontSizePt: 8.6,
+      baseLineHeightMm: 4.0,
+      style: 'normal',
+      color: [30, 27, 75],
+    });
 
     y += boxHeight + 5;
   }
@@ -444,12 +375,12 @@ export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<strin
     doc.setFontSize(9.4);
     doc.setTextColor(255, 255, 255);
     const maxChW = contentWidth - 40;
-    const chTitle = sanitizePdfText(sec.chapter);
+    const chTitle = formatPdfPlainText(stripMarkdown(sec.chapter));
     const chFitted = doc.splitTextToSize(chTitle, maxChW)[0] || chTitle;
     doc.text(chFitted, marginX + 12, y + 6.0);
 
     // Subject Badge Pill on right
-    const subjLabel = sanitizePdfText(sec.subject.toUpperCase());
+    const subjLabel = formatPdfPlainText(sec.subject.toUpperCase());
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(6.8);
     const subjW = doc.getTextWidth(subjLabel) + 5.5;
@@ -469,24 +400,30 @@ export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<strin
 
       sec.correctedFacts.forEach((rawFact, fIdx) => {
         const parsed = splitMistakeFactForTable(rawFact);
-        const conceptText = sanitizePdfText(parsed.concept);
-        const factText = sanitizePdfText(parsed.statement);
-        const refText = sanitizePdfText(parsed.ncertRef || 'NCERT');
-
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8.1);
-        const conceptLines = doc.splitTextToSize(conceptText, colConceptW - 4.5);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8.3);
-        const factLines = doc.splitTextToSize(factText, colFactW - 5);
+        const conceptLines = layoutRichLines(
+          doc,
+          parseRichPdfText(stripMarkdown(parsed.concept)),
+          colConceptW - 4.5,
+          8.1,
+          'bold'
+        );
+        const factLines = layoutRichLines(
+          doc,
+          parseRichPdfText(stripMarkdown(parsed.statement)),
+          colFactW - 5,
+          8.3,
+          'normal'
+        );
+        const refText = formatPdfPlainText(stripMarkdown(parsed.ncertRef || 'NCERT'));
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(7.1);
         const refLines = doc.splitTextToSize(refText, colRefW - 4);
 
-        const lineCount = Math.max(conceptLines.length, factLines.length, refLines.length, 1);
-        const rowH = Math.max(7.2, lineCount * 3.85 + 3.2);
+        const conceptH = getRichLinesTotalHeight(conceptLines, 3.85);
+        const factH = getRichLinesTotalHeight(factLines, 3.85);
+        const refH = Math.max(refLines.length, 1) * 3.85;
+        const rowH = Math.max(7.2, Math.max(conceptH, factH, refH) + 3.2);
 
         if (ensureSpace(rowH + 2)) {
           drawFactsTableHeader(theme);
@@ -515,16 +452,20 @@ export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<strin
         doc.text(String(fIdx + 1), colNumX + colNumW / 2, y + 4.8, { align: 'center' });
 
         // Col 2: Key Concept (bold subject colour)
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8.1);
-        doc.setTextColor(theme.conceptText[0], theme.conceptText[1], theme.conceptText[2]);
-        doc.text(conceptLines, colConceptX + 2.3, y + 4.6);
+        drawRichLines(doc, conceptLines, colConceptX + 2.3, y + 4.6, {
+          fontSizePt: 8.1,
+          baseLineHeightMm: 3.85,
+          style: 'bold',
+          color: theme.conceptText,
+        });
 
         // Col 3: Crisp NCERT Fact
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8.3);
-        doc.setTextColor(24, 24, 27);
-        doc.text(factLines, colFactX + 2.5, y + 4.6);
+        drawRichLines(doc, factLines, colFactX + 2.5, y + 4.6, {
+          fontSizePt: 8.3,
+          baseLineHeightMm: 3.85,
+          style: 'normal',
+          color: [24, 24, 27],
+        });
 
         // Col 4: Compact NCERT Ref pill/tag
         doc.setFont('helvetica', 'bold');
@@ -566,19 +507,28 @@ export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<strin
 
       sec.extraNcertPoints.forEach((rawPoint, pIdx) => {
         const { label, detail } = splitKeyValuePoint(rawPoint);
-        const safeLabel = sanitizePdfText(label);
-        const safeDetail = sanitizePdfText(detail);
+        const cleanLabel = stripMarkdown(label);
+        const cleanDetail = stripMarkdown(detail);
 
-        if (safeLabel) {
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(8.0);
-          const kLines = doc.splitTextToSize(safeLabel, extraKeyW - 4.5);
+        if (cleanLabel) {
+          const kLines = layoutRichLines(
+            doc,
+            parseRichPdfText(cleanLabel),
+            extraKeyW - 4.5,
+            8.0,
+            'bold'
+          );
+          const vLines = layoutRichLines(
+            doc,
+            parseRichPdfText(cleanDetail),
+            extraValW - 5,
+            8.1,
+            'normal'
+          );
 
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(8.1);
-          const vLines = doc.splitTextToSize(safeDetail, extraValW - 5);
-
-          const rowH = Math.max(6.6, Math.max(kLines.length, vLines.length) * 3.75 + 2.8);
+          const kH = getRichLinesTotalHeight(kLines, 3.75);
+          const vH = getRichLinesTotalHeight(vLines, 3.75);
+          const rowH = Math.max(6.6, Math.max(kH, vH) + 2.8);
           if (ensureSpace(rowH + 2)) {
             drawExtraHeader();
           }
@@ -594,22 +544,31 @@ export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<strin
           doc.rect(marginX, y, contentWidth, rowH, 'S');
           doc.line(marginX + extraKeyW, y, marginX + extraKeyW, y + rowH);
 
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(8.0);
-          doc.setTextColor(tealKeyText[0], tealKeyText[1], tealKeyText[2]);
-          doc.text(kLines, marginX + 2.5, y + 4.3);
+          drawRichLines(doc, kLines, marginX + 2.5, y + 4.3, {
+            fontSizePt: 8.0,
+            baseLineHeightMm: 3.75,
+            style: 'bold',
+            color: tealKeyText,
+          });
 
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(8.1);
-          doc.setTextColor(39, 39, 42);
-          doc.text(vLines, marginX + extraKeyW + 2.5, y + 4.3);
+          drawRichLines(doc, vLines, marginX + extraKeyW + 2.5, y + 4.3, {
+            fontSizePt: 8.1,
+            baseLineHeightMm: 3.75,
+            style: 'normal',
+            color: [39, 39, 42],
+          });
 
           y += rowH;
         } else {
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(8.1);
-          const vLines = doc.splitTextToSize(safeDetail, contentWidth - 9);
-          const rowH = Math.max(6.4, vLines.length * 3.75 + 2.8);
+          const vLines = layoutRichLines(
+            doc,
+            parseRichPdfText(cleanDetail),
+            contentWidth - 9,
+            8.1,
+            'normal'
+          );
+          const vH = getRichLinesTotalHeight(vLines, 3.75);
+          const rowH = Math.max(6.4, vH + 2.8);
           if (ensureSpace(rowH + 2)) {
             drawExtraHeader();
           }
@@ -627,8 +586,12 @@ export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<strin
           doc.setFillColor(13, 148, 136);
           doc.circle(marginX + 3.2, y + 3.4, 0.85, 'F');
 
-          doc.setTextColor(39, 39, 42);
-          doc.text(vLines, marginX + 6.2, y + 4.3);
+          drawRichLines(doc, vLines, marginX + 6.2, y + 4.3, {
+            fontSizePt: 8.1,
+            baseLineHeightMm: 3.75,
+            style: 'normal',
+            color: [39, 39, 42],
+          });
 
           y += rowH;
         }
@@ -641,11 +604,15 @@ export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<strin
     // 3c. VIBRANT AMBER NEET TRAP ALERT CALLOUT
     // -----------------------------------------------------------------------
     if (sec.trapAlert) {
-      const trapBody = sanitizePdfText(sec.trapAlert);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8.2);
-      const trapLines = doc.splitTextToSize(trapBody, contentWidth - 29);
-      const trapH = Math.max(9.0, trapLines.length * 3.9 + 4.2);
+      const trapLines = layoutRichLines(
+        doc,
+        parseRichPdfText(stripMarkdown(sec.trapAlert)),
+        contentWidth - 29,
+        8.2,
+        'normal'
+      );
+      const trapContentH = getRichLinesTotalHeight(trapLines, 3.9);
+      const trapH = Math.max(9.0, trapContentH + 4.2);
       ensureSpace(trapH + 4);
 
       // Warm amber box
@@ -667,10 +634,12 @@ export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<strin
       doc.text('TRAP ALERT', marginX + 14.15, y + 5.2, { align: 'center' });
 
       // Crisp trap text
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.2);
-      doc.setTextColor(120, 53, 15); // amber-900
-      doc.text(trapLines, marginX + 26, y + 5.2);
+      drawRichLines(doc, trapLines, marginX + 26, y + 5.2, {
+        fontSizePt: 8.2,
+        baseLineHeightMm: 3.9,
+        style: 'normal',
+        color: [120, 53, 15],
+      });
 
       y += trapH + 5.5;
     } else {
@@ -693,11 +662,13 @@ export async function generateMistakeNotePdf(note: AiMistakeNote): Promise<strin
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(7.2);
     doc.setTextColor(79, 70, 229);
-    doc.text('Know Your NCERT', marginX, pageHeight - 6.2);
+    const brandText = 'Neo Prep';
+    doc.text(brandText, marginX, pageHeight - 6.2);
+    const brandWidth = doc.getTextWidth(brandText);
 
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(113, 113, 122);
-    doc.text('  |  Crisp AI Mistake Revision Sheet', marginX + 23.5, pageHeight - 6.2);
+    doc.text('  |  Crisp AI Mistake Revision Sheet', marginX + brandWidth, pageHeight - 6.2);
 
     // Indigo page pill
     const pageLabel = `Page ${p} / ${totalPages}`;

@@ -68,11 +68,12 @@ self.addEventListener('fetch', (event) => {
         if (cached) return cached;
         const fresh = await fetch(req);
         const contentType = (fresh.headers.get('content-type') || '').toLowerCase();
-        const isAudioReq = /\.(?:mp3|wav)$/i.test(url.pathname);
+        const isNavigate = req.mode === 'navigate';
+        const isHtmlFallback = !isNavigate && contentType.includes('text/html');
         const validToCache =
           fresh &&
           (fresh.status === 200 || fresh.type === 'opaque') &&
-          (!isAudioReq || !contentType.includes('text/html'));
+          !isHtmlFallback;
         if (validToCache) {
           cache.put(req, fresh.clone()).catch(() => undefined);
         }

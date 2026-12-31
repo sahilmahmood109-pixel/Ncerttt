@@ -208,7 +208,7 @@ export const ORGANIC_QUESTIONS_P3: Record<number, ChemNode[]> = {
     { kind: 'blank', num: 215 },
   ],
   142: [
-    'Ar{r:N2^{+}}{g:X^{-}}',
+    'Ar{r:N2⁺}{g:X⁻}',
     {
       kind: 'branch',
       branches: [
@@ -219,7 +219,7 @@ export const ORGANIC_QUESTIONS_P3: Record<number, ChemNode[]> = {
     },
   ],
   143: [
-    'Ar{r:N2^{+}}{g:X^{-}}',
+    'Ar{r:N2⁺}{g:X⁻}',
     {
       kind: 'branch',
       branches: [
@@ -229,12 +229,12 @@ export const ORGANIC_QUESTIONS_P3: Record<number, ChemNode[]> = {
     },
   ],
   144: [
-    'Ar{r:N2^{+}}{g:Cl^{-}} + K{g:I}',
+    'Ar{r:N2⁺}{g:Cl⁻} + K{g:I}',
     { kind: 'arrow' },
     { kind: 'blank', num: 221 },
   ],
   145: [
-    'Ar{r:N2^{+}}{g:Cl^{-}} + HBF4',
+    'Ar{r:N2⁺}{g:Cl⁻} + HBF4',
     { kind: 'arrow' },
     { kind: 'blank', num: 222 },
     { kind: 'arrow', top: 'Δ' },
@@ -244,18 +244,18 @@ export const ORGANIC_QUESTIONS_P3: Record<number, ChemNode[]> = {
     {
       kind: 'stack',
       rows: [
-        ['Ar{r:N2^{+}}{g:Cl^{-}} + H3PO2 + H2O', { kind: 'arrow' }, { kind: 'blank', num: 224 }],
-        ['Ar{r:N2^{+}}{g:Cl^{-}} + CH3CH2OH', { kind: 'arrow' }, { kind: 'blank', num: 225 }],
+        ['Ar{r:N2⁺}{g:Cl⁻} + H3PO2 + H2O', { kind: 'arrow' }, { kind: 'blank', num: 224 }],
+        ['Ar{r:N2⁺}{g:Cl⁻} + CH3CH2OH', { kind: 'arrow' }, { kind: 'blank', num: 225 }],
       ],
     },
   ],
   147: [
-    'Ar{r:N2^{+}}{g:Cl^{-}} + H2O',
+    'Ar{r:N2⁺}{g:Cl⁻} + H2O',
     { kind: 'arrow' },
     { kind: 'blank', num: 226 },
   ],
   148: [
-    { kind: 'ring', subs: { t: '{r:N2^{+}}{g:Cl^{-}}' } },
+    { kind: 'ring', subs: { t: '{r:N2⁺}{g:Cl⁻}' } },
     '+',
     { kind: 'labeled', formula: 'HBF4', label: 'Fluoroboric acid' },
     { kind: 'arrow' },
@@ -268,14 +268,14 @@ export const ORGANIC_QUESTIONS_P3: Record<number, ChemNode[]> = {
       kind: 'stack',
       rows: [
         [
-          { kind: 'ring', orientation: 'horizontal', rightGroup: '{r:N≡N^{+}}{g:Cl^{-}}' },
+          { kind: 'ring', orientation: 'horizontal', rightGroup: '{r:N≡N⁺}{g:Cl⁻}' },
           '+',
           { kind: 'ring', orientation: 'horizontal', leftGroup: 'H', rightGroup: '{r:OH}' },
           { kind: 'arrow', top: 'OH^{-}' },
           { kind: 'blank', num: 229 },
         ],
         [
-          { kind: 'ring', orientation: 'horizontal', rightGroup: '{r:N≡N^{+}}{g:Cl^{-}}' },
+          { kind: 'ring', orientation: 'horizontal', rightGroup: '{r:N≡N⁺}{g:Cl⁻}' },
           '+',
           { kind: 'ring', orientation: 'horizontal', leftGroup: 'H', rightGroup: '{r:NH2}' },
           { kind: 'arrow', top: 'H^{+}' },
@@ -351,14 +351,14 @@ export const ORGANIC_QUESTIONS_P3: Record<number, ChemNode[]> = {
     },
   ],
   155: [
-    { kind: 'labeled', formula: 'CH3{r:COO^{-}}Na^{+} + NaOH', label: 'Sodium ethanoate' },
+    { kind: 'labeled', formula: 'CH3{r:COO⁻}Na^{+} + NaOH', label: 'Sodium ethanoate' },
     { kind: 'arrow', top: 'CaO', bottom: 'Δ' },
     { kind: 'blank', num: 240 },
   ],
   156: [
     {
       kind: 'vstep',
-      top: [{ kind: 'labeled', formula: '2CH3{r:COO^{-}}Na^{+} + 2H2O', label: 'Sodium acetate' }],
+      top: [{ kind: 'labeled', formula: '2CH3{r:COO⁻}Na^{+} + 2H2O', label: 'Sodium acetate' }],
       arrowTop: 'Electrolysis',
       bottom: [{ kind: 'blank', num: 241 }],
     },
@@ -413,7 +413,7 @@ export const ORGANIC_QUESTIONS_P3: Record<number, ChemNode[]> = {
 };
 
 export const ORGANIC_ANSWERS_P3: Record<number, ChemNode[]> = {
-  176: [{ kind: 'ring', subs: { tr: '{r:COO^{-}NH4^{+}}', br: '{r:COO^{-}NH4^{+}}' }, label: 'Ammonium phthalate' }],
+  176: [{ kind: 'ring', subs: { tr: '{r:COO⁻NH4⁺}', br: '{r:COO⁻NH4⁺}' }, label: 'Ammonium phthalate' }],
   177: [{ kind: 'ring', subs: { tr: '{r:CONH2}', br: '{r:CONH2}' }, label: 'Phthalamide' }],
   178: [{ kind: 'struct', id: 'phthalimide', label: 'Phthalimide' }],
   179: ['R–{r:CH2OH}'],
@@ -425,8 +425,8 @@ export const ORGANIC_ANSWERS_P3: Record<number, ChemNode[]> = {
   185: [{ kind: 'ring', subs: { tr: '{r:NH2}' }, label: 'Aniline' }],
   186: [{ kind: 'labeled', formula: 'R2{r:NH}', label: '(2° Amine)' }],
   187: [{ kind: 'labeled', formula: 'R3{r:N}', label: '(3° Amine)' }],
-  188: [{ kind: 'labeled', formula: 'R4{r:N^{+}}{g:X^{-}}', label: 'Quaternary ammonium salt' }],
-  189: ['R–{r:NH2} + H2O + Na^{+}{g:X^{-}}'],
+  188: [{ kind: 'labeled', formula: 'R4{r:N⁺}{g:X⁻}', label: 'Quaternary ammonium salt' }],
+  189: ['R–{r:NH2} + H2O + Na^{+}{g:X⁻}'],
   190: ['R–CH2–{r:NH2}'],
   191: ['R–CH2–{r:NH2}'],
   192: [{ kind: 'struct', id: 'k-phthalimide', label: 'Potassium phthalimide' }],
@@ -437,9 +437,9 @@ export const ORGANIC_ANSWERS_P3: Record<number, ChemNode[]> = {
   197: [{ kind: 'labeled', formula: '(C2H5)2{r:N}–{r:CO}–CH3 + H{g:Cl}', label: 'N,N-Diethylethanamide' }],
   198: [{ kind: 'labeled', formula: 'C6H5–{r:NH}–{r:CO}–CH3 + CH3{r:COOH}', label: 'N-Phenylethanamide (Acetanilide)' }],
   199: [{ kind: 'labeled', formula: 'R–{r:NC} + 3KCl + 3H2O', label: 'Alkyl isocyanide (Carbylamine)' }],
-  200: ['[R–{r:N2^{+}}{g:Cl^{-}}]'],
+  200: ['[R–{r:N2⁺}{g:Cl⁻}]'],
   201: ['R{r:OH} + N2 + H{g:Cl}'],
-  202: [{ kind: 'labeled', formula: 'C6H5–{r:N2^{+}}{g:Cl^{-}} + NaCl + 2H2O', label: 'Benzenediazonium chloride' }],
+  202: [{ kind: 'labeled', formula: 'C6H5–{r:N2⁺}{g:Cl⁻} + NaCl + 2H2O', label: 'Benzenediazonium chloride' }],
   203: [{ kind: 'struct', id: 'ethyl-sulphonamide', label: 'N-Ethylbenzenesulphonamide (soluble in alkali)' }],
   204: [{ kind: 'struct', id: 'diethyl-sulphonamide', label: 'N,N-Diethylbenzenesulphonamide (insoluble in alkali)' }],
   205: [
@@ -463,21 +463,21 @@ export const ORGANIC_ANSWERS_P3: Record<number, ChemNode[]> = {
   210: [{ kind: 'ring', subs: { t: '{r:NHCOCH3}' }, label: 'Acetanilide' }],
   211: [{ kind: 'ring', subs: { t: '{r:NHCOCH3}', b: '{r:NO2}' }, label: 'p-Nitroacetanilide' }],
   212: [{ kind: 'ring', subs: { t: '{r:NH2}', b: '{r:NO2}' }, label: 'p-Nitroaniline' }],
-  213: [{ kind: 'ring', subs: { t: '{r:NH3^{+}}HSO4^{-}' }, label: 'Anilinium hydrogensulphate' }],
+  213: [{ kind: 'ring', subs: { t: '{r:NH3⁺}HSO4^{-}' }, label: 'Anilinium hydrogensulphate' }],
   214: [{ kind: 'struct', id: 'sulphanilic-zwitter' }],
-  215: ['C6H5{r:N2^{+}}{g:Cl^{-}} + NaCl + 2H2O'],
+  215: ['C6H5{r:N2⁺}{g:Cl⁻} + NaCl + 2H2O'],
   216: ['Ar{g:Cl} + N2'],
   217: ['Ar{g:Br} + N2'],
   218: ['Ar{r:CN} + N2'],
   219: ['Ar{g:Cl} + N2 + Cu{g:X}'],
   220: ['Ar{g:Br} + N2 + Cu{g:X}'],
   221: ['Ar{g:I} + KCl + N2'],
-  222: ['Ar–{r:N2^{+}}{g:BF4^{-}}'],
+  222: ['Ar–{r:N2⁺}{g:BF4⁻}'],
   223: ['Ar–{g:F} + {r:BF3} + {r:N2}'],
   224: ['ArH + N2 + H3PO3 + H{g:Cl}'],
   225: ['ArH + N2 + CH3{r:CHO} + H{g:Cl}'],
   226: ['Ar{r:OH} + N2 + H{g:Cl}'],
-  227: [{ kind: 'ring', subs: { t: '{r:N2^{+}}BF4^{-}' } }],
+  227: [{ kind: 'ring', subs: { t: '{r:N2⁺}BF4^{-}' } }],
   228: [{ kind: 'ring', subs: { t: '{r:NO2}' }, suffix: '+ N2 + NaBF4', label: 'Nitrobenzene' }],
   229: [{ kind: 'struct', id: 'p-hydroxyazobenzene', label: 'p-Hydroxyazobenzene (orange dye)' }],
   230: [{ kind: 'struct', id: 'p-aminoazobenzene', label: 'p-Aminoazobenzene (yellow dye)' }],
