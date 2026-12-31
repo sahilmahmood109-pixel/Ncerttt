@@ -119,3 +119,13 @@ test('handles NO2, CH≡CH boundary, and Greek duplicate option deduplication', 
   );
 });
 
+test('handles unclosed [[SUB:, [[SUP:, and [[U: markers without hanging', () => {
+  const s1 = formatPdfPlainText('Test [[SUB:2 without close');
+  const s2 = formatPdfPlainText('Test [[SUP:3 without close');
+  const s3 = formatPdfPlainText('Test [[U:underline without close');
+  assert.ok(s1.length > 0);
+  assert.ok(s2.length > 0);
+  assert.ok(s3.length > 0);
+});
+
+

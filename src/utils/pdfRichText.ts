@@ -753,6 +753,11 @@ function parseLatexToTokens(
     ) {
       j++;
     }
+    if (j === i) {
+      appendTextWithFont(out, input[i], script, overline, underline, atomic);
+      i += 1;
+      continue;
+    }
     const plainChunk = input.slice(i, j);
     appendTextWithFont(out, plainChunk, script, overline, underline, atomic);
     i = j;
