@@ -844,6 +844,18 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
       return;
     }
 
+    const skippedCount = baseQuestions.length - attempted;
+    if (
+      !forceBlank &&
+      skippedCount > 0 &&
+      typeof window !== 'undefined' &&
+      !window.confirm(
+        `Submit test now?\n\nYou have ${skippedCount} unanswered question${skippedCount === 1 ? '' : 's'} out of ${baseQuestions.length}.`
+      )
+    ) {
+      return;
+    }
+
     setShowBlankSubmitPrompt(false);
 
     const roundedTimeByQ: Record<string, number> = {};
@@ -1245,7 +1257,9 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
             <div className="mt-4 px-3.5 py-2.5 rounded-xl bg-amber-50/90 dark:bg-amber-950/25 border border-amber-200/70 dark:border-amber-500/25 flex items-center gap-2 text-xs font-medium text-amber-800 dark:text-amber-300">
               <PracticeMistakeIcon className="w-4 h-4 shrink-0" active />
               <span>
-                All {incorrect} incorrect question{incorrect > 1 ? 's have' : ' has'} been saved to your Mistake Notebook for future revision.
+                {incorrect === 1
+                  ? '1 incorrect question has been saved to your Mistake Notebook for future revision.'
+                  : `All ${incorrect} incorrect questions have been saved to your Mistake Notebook for future revision.`}
               </span>
             </div>
           )}
@@ -1622,7 +1636,21 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
               <button
                 type="button"
                 key={m}
-                onClick={() => onSwitchMode(m)}
+                onClick={() => {
+                  if (m === config.mode) return;
+                  if (
+                    config.mode === 'test' &&
+                    !testSubmitted &&
+                    Object.keys(testAnswers).length > 0 &&
+                    typeof window !== 'undefined' &&
+                    !window.confirm(
+                      'Switch to Study Mode?\n\nYour active timed test answers and countdown timer will be reset.'
+                    )
+                  ) {
+                    return;
+                  }
+                  onSwitchMode(m);
+                }}
                 className={`relative px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-full transition-colors whitespace-nowrap cursor-pointer ${
                   config.mode === m
                     ? 'text-white'
@@ -1954,18 +1982,37 @@ const PracticeSessionViewInner: React.FC<PracticeSessionViewProps> = ({
                     <span>Question Navigator ({filteredQuestions.length})</span>
                   </span>
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                      Correct
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
-                      Wrong
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-600" />
-                      Unattempted
-                    </span>
+                    {config.mode === 'test' && !testSubmitted ? (
+                      <>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full bg-indigo-500" />
+                          Answered
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full ring-2 ring-[#1E1B5E] dark:ring-indigo-400 bg-transparent" />
+                          Current
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-600" />
+                          Unattempted
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                          Correct
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+                          Wrong
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-600" />
+                          Unattempted
+                        </span>
+                      </>
+                    )}
                     <button
                       type="button"
                       onClick={() => setShowPalette(false)}

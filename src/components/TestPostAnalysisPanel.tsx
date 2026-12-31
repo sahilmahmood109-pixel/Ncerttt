@@ -595,7 +595,7 @@ export const TestPostAnalysisPanel: React.FC<TestPostAnalysisPanelProps> = React
                 +{analytics.positiveMarks}
               </p>
               <p className="mt-0.5 text-[11px] font-bold font-mono tabular-nums text-emerald-600/80 dark:text-emerald-400/80">
-                {analytics.correct} Qs × +4
+                {analytics.correct} Q{analytics.correct === 1 ? '' : 's'} × +4
               </p>
             </div>
 
@@ -616,7 +616,7 @@ export const TestPostAnalysisPanel: React.FC<TestPostAnalysisPanelProps> = React
                   : '0'}
               </p>
               <p className="mt-0.5 text-[11px] font-bold font-mono tabular-nums text-rose-600/80 dark:text-rose-400/80">
-                {analytics.incorrect} Qs × -1
+                {analytics.incorrect} Q{analytics.incorrect === 1 ? '' : 's'} × -1
               </p>
             </div>
 
@@ -799,7 +799,7 @@ export const TestPostAnalysisPanel: React.FC<TestPostAnalysisPanelProps> = React
                       type="button"
                       onClick={() =>
                         onStartFocusedDrill(
-                          `Recovery Drill · ${analytics.wrongQuestions.length} Wrong Qs`,
+                          `Recovery Drill · ${analytics.wrongQuestions.length} Wrong ${analytics.wrongQuestions.length === 1 ? 'Q' : 'Qs'}`,
                           analytics.wrongQuestions,
                           'study'
                         )
@@ -807,7 +807,7 @@ export const TestPostAnalysisPanel: React.FC<TestPostAnalysisPanelProps> = React
                       className="h-10 px-4 rounded-2xl border-2 border-b-[4px] border-amber-500 border-b-amber-700 bg-amber-500 hover:bg-amber-400 text-white active:translate-y-[2px] active:border-b-2 text-xs font-black uppercase tracking-wide inline-flex items-center gap-1.5 transition-all cursor-pointer"
                     >
                       <Flame className="w-3.5 h-3.5" />
-                      <span>Fix {analytics.wrongQuestions.length} Wrong Qs</span>
+                      <span>Fix {analytics.wrongQuestions.length} Wrong {analytics.wrongQuestions.length === 1 ? 'Q' : 'Qs'}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   )}

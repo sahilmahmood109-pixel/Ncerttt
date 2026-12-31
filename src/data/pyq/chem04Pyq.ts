@@ -1435,7 +1435,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "N[[SUB:2]] > N[[SUB:2]][[SUP:+]]",
       "N[[SUB:2]] = N[[SUB:2]][[SUP:+]]",
-      "N[[SUB:2]][[SUP:+]] > N[[SUP:2]]",
+      "N[[SUB:2]][[SUP:+]] > N[[SUB:2]]",
       "none"
     ],
     1,

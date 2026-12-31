@@ -35845,7 +35845,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       "Typhlops is a genus of non-venomous snakes commonly known as blind snakes or worm snakes. They are fossorial, having reduced eyes covered by scales, and are often mistaken for earthworms."
     ],
     [
-      "is reduced to NADPH in",
+      "NADP⁺ is reduced to NADPH in",
       [
         "PS I",
         "PS II",

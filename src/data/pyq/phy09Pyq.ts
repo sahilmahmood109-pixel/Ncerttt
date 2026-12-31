@@ -164,7 +164,7 @@ const RAW_PYQS: RawPyqTuple[] = [
       "Bernoulli's principle",
       "The principle of parallel axes",
       "The principle of perpendicular axes",
-      "Huygen's principle"
+      "Huygens' principle"
     ],
     1,
     "NEET 2023 · Fluid Flow Bernoullis Principle And Viscosity",

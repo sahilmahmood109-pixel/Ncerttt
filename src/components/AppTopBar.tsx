@@ -81,7 +81,7 @@ export const AppTopBar: React.FC<AppTopBarProps> = ({
   const userInitial = (authUser?.displayName || authUser?.email || 'U').trim().charAt(0).toUpperCase();
 
   return (
-    <header className="kyn-app-chrome sticky top-0 z-20 h-[calc(3.75rem+env(safe-area-inset-top,0px))] pt-safe px-3 sm:px-6 lg:px-8 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-[#F6F7FB]/98 dark:bg-[#0B0C11]/98 lg:bg-[#F6F7FB]/92 lg:dark:bg-[#0B0C11]/92 flex items-center justify-between gap-3">
+    <header className="kyn-app-chrome sticky top-0 z-20 h-[calc(3.75rem+env(safe-area-inset-top,0px))] pt-safe px-3 sm:px-6 lg:px-8 border-b border-zinc-200 dark:border-zinc-800 bg-[#F6F7FB] dark:bg-[#0B0C11] flex items-center justify-between gap-3">
       <div className="flex items-center gap-2.5 min-w-0">
         <button
           type="button"
