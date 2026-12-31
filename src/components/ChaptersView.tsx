@@ -315,7 +315,6 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
 
     const renderChapterCard = (
       item: (typeof chapterData)[number],
-      cardIdx: number
     ) => {
       const {
         chapter,
@@ -324,7 +323,6 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
         mcqCount,
         pyqCount,
         moduleCount,
-        latestPyqYear,
         attempted,
         secAttempted,
         secCorrect,
@@ -335,7 +333,6 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
         resumePreview,
         isLastVisited,
         segmentRatios,
-        avgPerYear,
       } = item;
 
       const defaultLaunchSection: SectionType | 'all' = activeSectionScope;
@@ -800,7 +797,7 @@ export const ChaptersView: React.FC<ChaptersViewProps> = React.memo(
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {chapterData.map((item, idx) => renderChapterCard(item, idx))}
+            {chapterData.map((item) => renderChapterCard(item))}
           </div>
         )}
 

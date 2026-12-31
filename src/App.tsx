@@ -16,7 +16,6 @@ import { AppUpdateBanner } from './components/AppUpdateBanner';
 import { MediumProvider } from './context/MediumContext';
 import { useEditorCloudSync } from './hooks/useEditorCloudSync';
 import {
-  CATALOG_TOTAL_CHAPTERS,
   CATALOG_TOTAL_PYQ_COUNT,
   CATALOG_TOTAL_QUESTIONS,
 } from './data/catalogMeta';
@@ -79,8 +78,6 @@ import {
   upsertAttemptInCloud,
   upsertFlashcardStatusInCloud,
   upsertMistakeInCloud,
-  upsertNoteInCloud,
-  upsertWhiteboardInCloud,
 } from './utils/cloudSync';
 import { hasWhiteboardContent } from './utils/whiteboardPages';
 import { parseValidatedBackupProgress } from './utils/backupValidation';
@@ -97,7 +94,6 @@ import {
   loadResumeCursors,
   makeResumeCursorKey,
   removeResumeCursor,
-  sanitizeWhiteboards,
   saveProgress,
   saveUserBackup,
 } from './utils/storage';
@@ -215,7 +211,6 @@ const ShareProgressCardModal = lazy(() =>
     default: m.ShareProgressCardModal,
   })),
 );
-import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { ResetProgressModal } from './components/ResetProgressModal';
 import {
@@ -227,7 +222,6 @@ import { triggerHaptic } from './utils/haptics';
 import {
   ConfettiBurst,
   MOTION_EASE,
-  SyncCheckIcon,
   ViewLoadingSkeleton,
 } from './components/MotionPrimitives';
 import {

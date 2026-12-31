@@ -1,7 +1,6 @@
 import crypto from 'node:crypto';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import {
-  cacheGet,
   cacheSet,
   extractIdempotencyKey,
   getCircuitBreaker,

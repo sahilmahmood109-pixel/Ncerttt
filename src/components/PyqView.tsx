@@ -341,13 +341,10 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
 
     const renderPyqChapterCard = (
       item: (typeof chapterItems)[number],
-      cardIdx: number
     ) => {
       const {
         chapter,
         pyqCount,
-        latestYear,
-        avgPerYear,
         attempted,
         accuracy,
         completion,
@@ -836,7 +833,7 @@ export const PyqView: React.FC<PyqViewProps> = React.memo(
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {chapterItems.map((item, idx) => renderPyqChapterCard(item, idx))}
+            {chapterItems.map((item) => renderPyqChapterCard(item))}
           </div>
         )}
       </div>

@@ -45,7 +45,7 @@ import {
   PracticeStreakIcon,
   ZoologyDnaIllustration,
 } from './EdTechIllustrations';
-import { AnimatedNumber, ConfettiBurst, MOTION_EASE } from './MotionPrimitives';
+import { ConfettiBurst, MOTION_EASE } from './MotionPrimitives';
 import { TextbookText } from './TextbookText';
 import { FlashcardGraphSvg } from './FlashcardGraphSvg';
 import { formatScienceNotation } from '../utils/scienceNotation';
