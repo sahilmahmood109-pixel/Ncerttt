@@ -55,16 +55,103 @@ export function saveNotificationPrefs(prefs: NotificationPreferences): void {
   }
 }
 
-export function getSystemNotificationPermission(): 'granted' | 'denied' | 'default' | 'unsupported' {
+type NotificationPermissionState = 'granted' | 'denied' | 'default' | 'unsupported';
+
+interface CapLocalNotificationsPlugin {
+  checkPermissions?: () => Promise<{ display?: string }>;
+  requestPermissions?: () => Promise<{ display?: string }>;
+  createChannel?: (opts: {
+    id: string;
+    name: string;
+    description?: string;
+    importance?: number;
+    visibility?: number;
+    vibration?: boolean;
+    lights?: boolean;
+  }) => Promise<void>;
+  schedule?: (opts: {
+    notifications: Array<{
+      id: number;
+      title: string;
+      body: string;
+      channelId?: string;
+      schedule?: { at?: Date };
+    }>;
+  }) => Promise<void>;
+}
+
+const HEADS_UP_CHANNEL_ID = 'kyn_heads_up_alerts';
+let channelCreated = false;
+
+function getNativeLocalNotifications(): CapLocalNotificationsPlugin | null {
+  if (typeof window === 'undefined') return null;
+  const w = window as unknown as {
+    Capacitor?: { Plugins?: { LocalNotifications?: CapLocalNotificationsPlugin } };
+  };
+  return w.Capacitor?.Plugins?.LocalNotifications ?? null;
+}
+
+function mapNativePermission(raw?: string): NotificationPermissionState {
+  if (raw === 'granted') return 'granted';
+  if (raw === 'denied') return 'denied';
+  if (raw === 'prompt' || raw === 'prompt-with-rationale') return 'default';
+  return 'default';
+}
+
+async function ensureHeadsUpChannel(): Promise<void> {
+  if (channelCreated) return;
+  const plugin = getNativeLocalNotifications();
+  if (!plugin?.createChannel) return;
+  try {
+    await plugin.createChannel({
+      id: HEADS_UP_CHANNEL_ID,
+      name: 'Neo Prep Alerts',
+      description: 'Live announcements, exam alerts, and practice reminders',
+      importance: 5, // IMPORTANCE_HIGH => Android heads-up banner from top
+      visibility: 1, // VISIBILITY_PUBLIC
+      vibration: true,
+      lights: true,
+    });
+    channelCreated = true;
+  } catch {
+    // ignore channel creation errors on older webviews
+  }
+}
+
+export function getSystemNotificationPermission(): NotificationPermissionState {
+  if (getNativeLocalNotifications()) {
+    return 'default';
+  }
   if (typeof window === 'undefined' || !('Notification' in window)) {
     return 'unsupported';
   }
   return Notification.permission;
 }
 
-export async function requestSystemNotificationPermission(): Promise<
-  'granted' | 'denied' | 'default' | 'unsupported'
-> {
+export async function getSystemNotificationPermissionAsync(): Promise<NotificationPermissionState> {
+  const native = getNativeLocalNotifications();
+  if (native?.checkPermissions) {
+    try {
+      const res = await native.checkPermissions();
+      return mapNativePermission(res?.display);
+    } catch {
+      return 'default';
+    }
+  }
+  return getSystemNotificationPermission();
+}
+
+export async function requestSystemNotificationPermission(): Promise<NotificationPermissionState> {
+  const native = getNativeLocalNotifications();
+  if (native?.requestPermissions) {
+    try {
+      await ensureHeadsUpChannel();
+      const res = await native.requestPermissions();
+      return mapNativePermission(res?.display);
+    } catch {
+      return 'denied';
+    }
+  }
   if (typeof window === 'undefined' || !('Notification' in window)) {
     return 'unsupported';
   }
@@ -73,6 +160,35 @@ export async function requestSystemNotificationPermission(): Promise<
   } catch {
     return 'denied';
   }
+}
+
+export async function triggerLocalNotificationAsync(
+  title: string,
+  body: string
+): Promise<boolean> {
+  const native = getNativeLocalNotifications();
+  if (native?.schedule) {
+    try {
+      const perm = native.checkPermissions ? await native.checkPermissions() : { display: 'granted' };
+      if (perm?.display !== 'granted') return false;
+      await ensureHeadsUpChannel();
+      await native.schedule({
+        notifications: [
+          {
+            id: Math.floor(Date.now() % 2147483000),
+            title,
+            body,
+            channelId: HEADS_UP_CHANNEL_ID,
+            schedule: { at: new Date(Date.now() + 250) },
+          },
+        ],
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  return triggerLocalNotification(title, body);
 }
 
 export function triggerLocalNotification(title: string, body: string): boolean {

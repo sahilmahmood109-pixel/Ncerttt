@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import type { User } from 'firebase/auth';
 import {
   AlertCircle,
@@ -23,9 +23,10 @@ import {
 import {
   deleteBroadcastNotification,
   getSystemNotificationPermission,
+  getSystemNotificationPermissionAsync,
   requestSystemNotificationPermission,
   sendBroadcastNotification,
-  triggerLocalNotification,
+  triggerLocalNotificationAsync,
 } from '../utils/notifications';
 
 interface NotificationsViewProps {
@@ -35,6 +36,7 @@ interface NotificationsViewProps {
   onUpdatePrefs: (next: NotificationPreferences) => void;
   onMarkAllRead: () => void;
   onNotify?: (msg: string) => void;
+  onPreviewHeadsUp?: (alert: { title: string; message: string; category?: NotificationCategory }) => void;
 }
 
 const CATEGORY_META: Record<
@@ -85,6 +87,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
   onUpdatePrefs,
   onMarkAllRead,
   onNotify,
+  onPreviewHeadsUp,
 }) => {
   const userEmail = authUser?.email?.trim().toLowerCase() ?? '';
   const canBroadcast = useMemo(() => canSendNotifications(userEmail), [userEmail]);
@@ -98,6 +101,16 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void getSystemNotificationPermissionAsync().then((p) => {
+      if (active) setPermState(p);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const unreadCount = useMemo(
     () => notifications.filter((n) => n.createdAtMs > prefs.lastReadAtMs).length,
@@ -113,24 +126,26 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
     setPermState(perm);
     if (perm === 'granted') {
       onUpdatePrefs({ ...prefs, enabled: true, systemPopupEnabled: true });
-      onNotify?.('System notifications enabled!');
+      onNotify?.('Top heads-up notifications enabled!');
     } else if (perm === 'denied') {
-      onNotify?.('Browser/App notification permission blocked. Enable it in phone Settings.');
+      onNotify?.('Notification permission blocked. Enable it in phone Settings.');
     } else {
-      onNotify?.('System pop-up alerts are not supported on this device; in-app alerts stay active.');
+      onNotify?.('Top in-app banner alerts stay active on this device.');
     }
   };
 
-  const handleTestNotification = () => {
-    const fired = triggerLocalNotification(
-      'Neo Prep Test Alert',
-      'Notifications are working cleanly on your device!'
-    );
-    onNotify?.(
-      fired
-        ? 'Test notification sent!'
-        : 'In-app alert working! (Enable System Pop-ups above for OS notifications.)'
-    );
+  const handleTestNotification = async () => {
+    const testTitle = 'Neo Prep Test Alert';
+    const testBody = 'Top heads-up notifications are working cleanly!';
+    onPreviewHeadsUp?.({
+      title: testTitle,
+      message: testBody,
+      category: 'update',
+    });
+    const fired = await triggerLocalNotificationAsync(testTitle, testBody);
+    if (fired) {
+      onNotify?.('OS heads-up notification sent!');
+    }
   };
 
   const handleSendBroadcast = async (e: React.FormEvent) => {

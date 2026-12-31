@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import type { User } from 'firebase/auth';
 import {
+  Bell,
   CloudOff,
   Loader2,
   LogIn,
@@ -179,12 +180,16 @@ const AdminAddQuestionsView = lazy(() =>
 const NotificationsView = lazy(() =>
   import('./components/NotificationsView').then((m) => ({ default: m.NotificationsView })),
 );
-import type { AppNotification, NotificationPreferences } from './types/notifications';
+import type {
+  AppNotification,
+  NotificationCategory,
+  NotificationPreferences,
+} from './types/notifications';
 import {
   loadNotificationPrefs,
   saveNotificationPrefs,
   subscribeToBroadcastNotifications,
-  triggerLocalNotification,
+  triggerLocalNotificationAsync,
 } from './utils/notifications';
 const AdminQuestionEditorModal = lazy(() =>
   import('./components/AdminQuestionEditorModal').then((m) => ({
@@ -461,10 +466,39 @@ export default function App() {
 
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [notifPrefs, setNotifPrefs] = useState<NotificationPreferences>(() => loadNotificationPrefs());
+  const [headsUpAlert, setHeadsUpAlert] = useState<{
+    id: number;
+    title: string;
+    message: string;
+    category?: NotificationCategory;
+  } | null>(null);
+  const headsUpTimerRef = useRef<number | null>(null);
   const notifPrefsRef = useRef(notifPrefs);
   notifPrefsRef.current = notifPrefs;
   const initialNotifLoadRef = useRef(true);
   const seenNotifIdsRef = useRef<Set<string>>(new Set());
+
+  const showHeadsUpAlert = useCallback(
+    (alert: { title: string; message: string; category?: NotificationCategory }) => {
+      if (headsUpTimerRef.current !== null) {
+        window.clearTimeout(headsUpTimerRef.current);
+      }
+      setHeadsUpAlert({ id: Date.now(), ...alert });
+      headsUpTimerRef.current = window.setTimeout(() => {
+        setHeadsUpAlert(null);
+        headsUpTimerRef.current = null;
+      }, 5000);
+    },
+    []
+  );
+
+  useEffect(() => {
+    return () => {
+      if (headsUpTimerRef.current !== null) {
+        window.clearTimeout(headsUpTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleUpdateNotifPrefs = useCallback((next: NotificationPreferences) => {
     setNotifPrefs(next);
@@ -491,15 +525,19 @@ export default function App() {
         seenNotifIdsRef.current.add(item.id);
         const p = notifPrefsRef.current;
         if (p.enabled && item.createdAtMs > p.lastReadAtMs) {
-          setToastMessage(`🔔 ${item.title}`);
+          showHeadsUpAlert({
+            title: item.title,
+            message: item.message,
+            category: item.category,
+          });
           if (p.systemPopupEnabled) {
-            triggerLocalNotification(item.title, item.message);
+            void triggerLocalNotificationAsync(item.title, item.message);
           }
         }
       }
     });
     return unsub;
-  }, [setToastMessage]);
+  }, [showHeadsUpAlert]);
 
   const unreadNotificationsCount = useMemo(
     () =>
@@ -2381,6 +2419,7 @@ export default function App() {
                           onUpdatePrefs={handleUpdateNotifPrefs}
                           onMarkAllRead={handleMarkAllNotificationsRead}
                           onNotify={setToastMessage}
+                          onPreviewHeadsUp={showHeadsUpAlert}
                         />
                       </ViewErrorBoundary>
                     }
@@ -2947,6 +2986,55 @@ export default function App() {
             />
           </Suspense>
         )}
+        {/* Top Heads-Up Notification Banner (slides down from top of screen) */}
+        <AnimatePresence>
+          {headsUpAlert && (
+            <motion.div
+              key={headsUpAlert.id}
+              initial={{ opacity: 0, y: -90, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -90, scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+              className="fixed left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[420px] top-[calc(env(safe-area-inset-top,0px)+12px)] z-[120] rounded-2xl border-2 border-emerald-400/80 dark:border-emerald-500/70 bg-white/95 dark:bg-[#161822]/95 backdrop-blur-md shadow-[0_14px_38px_rgba(0,0,0,0.22)] p-3.5 flex items-start gap-3"
+              role="alert"
+              aria-live="assertive"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setHeadsUpAlert(null);
+                  navigateTo('notifications');
+                }}
+                className="flex items-start gap-3 flex-1 min-w-0 text-left cursor-pointer"
+              >
+                <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <Bell className="w-5 h-5" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                      Neo Prep · Now
+                    </span>
+                  </div>
+                  <p className="text-sm font-black text-zinc-900 dark:text-zinc-50 truncate">
+                    {headsUpAlert.title}
+                  </p>
+                  <p className="text-xs font-medium text-zinc-600 dark:text-zinc-300 line-clamp-2 mt-0.5 leading-snug">
+                    {headsUpAlert.message}
+                  </p>
+                </div>
+              </button>
+              <button
+                type="button"
+                onClick={() => setHeadsUpAlert(null)}
+                aria-label="Dismiss alert"
+                className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
       </MotionConfig>
     </MediumProvider>

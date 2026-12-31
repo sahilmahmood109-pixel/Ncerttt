@@ -271,4 +271,18 @@ public class MainActivity extends BridgeActivity implements ModifiedMainActivity
   fs.writeFileSync(mainActivityPath, mainActivityJava);
 }
 
-console.log('Configured Android launcher icons, dark splash screen, theme colors, SocialLogin hook, WebView audio playback, and step-by-step back navigation successfully.');
+// 9. Ensure Android 13+ POST_NOTIFICATIONS permission for heads-up top notifications
+const manifestPath = path.join(root, 'android', 'app', 'src', 'main', 'AndroidManifest.xml');
+if (fs.existsSync(manifestPath)) {
+  let manifest = fs.readFileSync(manifestPath, 'utf8');
+  if (!manifest.includes('android.permission.POST_NOTIFICATIONS')) {
+    manifest = manifest.replace(
+      '</manifest>',
+      '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n</manifest>',
+    );
+    fs.writeFileSync(manifestPath, manifest);
+    console.log('Added POST_NOTIFICATIONS permission to AndroidManifest.xml');
+  }
+}
+
+console.log('Configured Android launcher icons, dark splash screen, theme colors, SocialLogin hook, WebView audio playback, POST_NOTIFICATIONS permission, and step-by-step back navigation successfully.');

@@ -9,7 +9,8 @@
     "backgroundColor": "#F6F7FB",
     "allowMixedContent": false,
     "includePlugins": [
-      "@capgo/capacitor-social-login"
+      "@capgo/capacitor-social-login",
+      "@capacitor/local-notifications"
     ]
   },
   "plugins": {
