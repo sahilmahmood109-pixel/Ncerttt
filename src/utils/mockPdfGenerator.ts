@@ -1,5 +1,13 @@
 import { savePdfFile } from './savePdfFile';
 import { loadJsPdf } from './jspdfLoader';
+import {
+  drawRichLines,
+  formatPdfPlainText,
+  getRichLinesTotalHeight,
+  layoutRichLines,
+  measureRichSingleLineWidth,
+  parseRichPdfText,
+} from './pdfRichText';
 import { CHAPTER_BY_ID } from '../data';
 import {
   Question,
@@ -17,102 +25,12 @@ export interface MockPdfOptions {
   includeExplanations: boolean;
 }
 
-const UNICODE_REPLACEMENTS: Array<[RegExp, string]> = [
-  [/₀/g, '0'],
-  [/₁/g, '1'],
-  [/₂/g, '2'],
-  [/₃/g, '3'],
-  [/₄/g, '4'],
-  [/₅/g, '5'],
-  [/₆/g, '6'],
-  [/₇/g, '7'],
-  [/₈/g, '8'],
-  [/₉/g, '9'],
-  [/⁰/g, '0'],
-  [/⁴/g, '4'],
-  [/⁵/g, '5'],
-  [/⁶/g, '6'],
-  [/⁷/g, '7'],
-  [/⁸/g, '8'],
-  [/⁹/g, '9'],
-  [/⁺/g, '+'],
-  [/⁻/g, '-'],
-  [/⁼/g, '='],
-  [/⁽/g, '('],
-  [/⁾/g, ')'],
-  [/ⁿ/g, 'n'],
-  [/→/g, '->'],
-  [/←/g, '<-'],
-  [/⇌/g, '<=>'],
-  [/↔/g, '<->'],
-  [/↑/g, '(up)'],
-  [/↓/g, '(down)'],
-  [/Δ/g, 'Delta '],
-  [/α/g, 'alpha'],
-  [/β/g, 'beta'],
-  [/γ/g, 'gamma'],
-  [/δ/g, 'delta'],
-  [/ε/g, 'epsilon'],
-  [/ζ/g, 'zeta'],
-  [/η/g, 'eta'],
-  [/θ/g, 'theta'],
-  [/κ/g, 'kappa'],
-  [/λ/g, 'lambda'],
-  [/μ/g, 'u'],
-  [/ν/g, 'v'],
-  [/π/g, 'pi'],
-  [/ρ/g, 'rho'],
-  [/σ/g, 'sigma'],
-  [/τ/g, 'tau'],
-  [/φ/g, 'phi'],
-  [/ψ/g, 'psi'],
-  [/ω/g, 'omega'],
-  [/Ω/g, 'ohm'],
-  [/Λ/g, 'Lambda'],
-  [/Σ/g, 'Sum'],
-  [/≤/g, '<='],
-  [/≥/g, '>='],
-  [/≠/g, '!='],
-  [/≈/g, '~'],
-  [/≡/g, '==='],
-  [/∞/g, 'infinity'],
-  [/√/g, 'sqrt'],
-  [/−/g, '-'],
-  [/–/g, '-'],
-  [/—/g, '-'],
-  [/‘|’/g, "'"],
-  [/“|”/g, '"'],
-  [/…/g, '...'],
-  [/•/g, '*'],
-  [/⋯/g, '...'],
-  [/′/g, "'"],
-  [/″/g, '"'],
-  [/\u00A0/g, ' '],
-];
-
 /**
- * Converts Unicode chemistry/biology symbols that are outside jsPDF's built-in
- * WinAnsi font encoding into clean, readable ASCII/Latin-1 equivalents so the
- * exported PDF never displays garbled characters.
+ * Formats single-line metadata/title strings cleanly without raw LaTeX or
+ * non-WinAnsi characters.
  */
 function sanitizePdfText(raw: string): string {
-  let text = raw
-    .replace(/\[\[IMG:(?:https?:\/\/|\/)[^\]]+\]\]/g, '[Diagram]')
-    .replace(/\[\[TABLE\]\]([\s\S]*?)\[\[\/TABLE\]\]/g, (_, body: string) =>
-      body
-        .split('\n')
-        .map((r) => r.replace(/^\[\[TH\]\]/, '').replace(/\s*\|\|\s*/g, ' | ').trim())
-        .filter(Boolean)
-        .join('\n')
-    )
-    .replace(/\[\[SUB:([\s\S]*?)\]\]/g, '$1')
-    .replace(/\[\[SUP:([\s\S]*?)\]\]/g, '^$1')
-    .replace(/\[\[U:([\s\S]*?)\]\]/g, '$1');
-  for (const [pattern, replacement] of UNICODE_REPLACEMENTS) {
-    text = text.replace(pattern, replacement);
-  }
-  // Strip any remaining non-WinAnsi characters safely
-  return text.replace(/[^\x0A\x20-\x7E\xA1-\xFF]/g, '');
+  return formatPdfPlainText(raw);
 }
 
 function slugifyFilename(title: string): string {
@@ -122,7 +40,7 @@ function slugifyFilename(title: string): string {
     .replace(/^-+|-+$/g, '')
     .slice(0, 56);
   const dateTag = new Date().toISOString().slice(0, 10);
-  return `${base || 'know-your-ncert-mock'}-${dateTag}.pdf`;
+  return `${base || 'neo-prep-mock'}-${dateTag}.pdf`;
 }
 
 function formatDurationLabel(sec?: number): string {
@@ -188,7 +106,7 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
   doc.setTextColor(161, 161, 170); // zinc-400
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
-  doc.text('KNOW YOUR NCERT  |  CUSTOM NEET MOCK TEST PAPER', marginX + 5, y + 6.5);
+  doc.text('NEO PREP  |  CUSTOM NEET MOCK TEST PAPER', marginX + 5, y + 6.5);
 
   doc.setTextColor(250, 250, 250);
   doc.setFont('helvetica', 'bold');
@@ -528,32 +446,36 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
 
       questions.forEach((q, idx) => {
         const ansNum = q.correctIndex + 1;
-        const ansText = sanitizePdfText(q.options[q.correctIndex] ?? '');
-        const expText = sanitizePdfText(q.explanation || 'Refer to standard NCERT textbook line.');
+        const rawAns = q.options[q.correctIndex] ?? '';
+        const rawExp = q.explanation || 'Refer to standard NCERT textbook line.';
         const refText = q.ncertRef ? ` [${sanitizePdfText(q.ncertRef)}]` : '';
 
-        const headerStr = `Q${idx + 1}. Correct Option: (${ansNum}) ${ansText}${refText}`;
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8.5);
-        const headerLines = doc.splitTextToSize(headerStr, contentWidth);
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8.5);
-        const expLines = doc.splitTextToSize(expText, contentWidth - 4);
-        const blockH = headerLines.length * 4.2 + expLines.length * 4.0 + 4.5;
+        const headerTokens = parseRichPdfText(`Q${idx + 1}. Correct Option: (${ansNum}) ${rawAns}${refText}`);
+        const headerLines = layoutRichLines(doc, headerTokens, contentWidth, 8.5, 'bold');
+        const headerH = getRichLinesTotalHeight(headerLines, 4.3);
 
+        const expTokens = parseRichPdfText(rawExp);
+        const expLines = layoutRichLines(doc, expTokens, contentWidth - 4, 8.5, 'normal');
+        const expH = getRichLinesTotalHeight(expLines, 4.1);
+
+        const blockH = headerH + expH + 4.5;
         ensureSpace(blockH);
 
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8.5);
-        doc.setTextColor(24, 24, 27);
-        doc.text(headerLines, marginX, y);
-        y += headerLines.length * 4.2 + 0.8;
+        y = drawRichLines(doc, headerLines, marginX, y, {
+          fontSizePt: 8.5,
+          baseLineHeightMm: 4.3,
+          style: 'bold',
+          color: [24, 24, 27],
+        });
+        y += 0.8;
 
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8.5);
-        doc.setTextColor(63, 63, 70);
-        doc.text(expLines, marginX + 3, y);
-        y += expLines.length * 4.0 + 3.5;
+        y = drawRichLines(doc, expLines, marginX + 3, y, {
+          fontSizePt: 8.5,
+          baseLineHeightMm: 4.1,
+          style: 'normal',
+          color: [63, 63, 70],
+        });
+        y += 3.2;
       });
     }
   }
@@ -571,7 +493,7 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.5);
     doc.setTextColor(113, 113, 122);
-    doc.text('Know Your NCERT · Custom NEET Mock Paper', marginX, pageHeight - 6.5);
+    doc.text('Neo Prep · Custom NEET Mock Paper', marginX, pageHeight - 6.5);
     doc.text(`Page ${p} of ${totalPages}`, pageWidth - marginX, pageHeight - 6.5, {
       align: 'right',
     });

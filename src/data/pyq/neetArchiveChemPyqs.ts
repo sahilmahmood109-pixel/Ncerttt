@@ -3493,11 +3493,11 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Thermal stability of carbonates increases down the group for alkali and alkaline earth metals. Among the given options, $MgCO_3$ is the least stable because $Mg^{2+}$ has a smaller size and higher polarizing power compared to $Ca^{2+}$, $Na^+$, and $K^+$, causing it to decompose most easily into $MgO$ and $CO_2$."
     ],
     [
-      "The Ksp of Ag2CrO4, AgCl, AgBr and Agl are respectively, 1.1 10 12, 1.8 10 10, 5.0 10 13, 8.3 10 17. Which one of the following salts will precipitate last if AgNO3 solution is added to the solution containing equal moles of NaCl, NaBr, Nal and Na2CrO4?",
+      "The Ksp of Ag2CrO4, AgCl, AgBr and AgI are respectively, $1.1 \\times 10^{-12}$, $1.8 \\times 10^{-10}$, $5.0 \\times 10^{-13}$, $8.3 \\times 10^{-17}$. Which one of the following salts will precipitate last if AgNO3 solution is added to the solution containing equal moles of NaCl, NaBr, NaI and Na2CrO4?",
       [
         "AgBr",
         "Ag2CrO4",
-        "Agl",
+        "AgI",
         "AgCl"
       ],
       2,
@@ -3505,7 +3505,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Precipitation occurs when the ionic product exceeds the solubility product ($K_{sp}$). Since $Ag_2CrO_4$ requires $[Ag^+]^2$, its effective solubility is higher than the others despite having a numerically small $K_{sp}$. Calculating the minimum $[Ag^+]$ required shows that $Ag_2CrO_4$ needs the highest concentration of silver ions to precipitate, so it precipitates last."
     ],
     [
-      "If the value of equilibrium constant for a particular reaction is 1.6 1012, then at equilibrium the system will contain",
+      "If the value of equilibrium constant for a particular reaction is $1.6 \\times 10^{12}$, then at equilibrium the system will contain",
       [
         "mostly products",
         "similar amounts of reactants and products",
