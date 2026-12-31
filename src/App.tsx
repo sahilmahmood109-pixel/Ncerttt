@@ -159,15 +159,6 @@ const CruxView = lazy(() =>
 const OrganicLabView = lazy(() =>
   import('./components/OrganicLabView').then((m) => ({ default: m.OrganicLabView })),
 );
-const BioLabView = lazy(() =>
-  import('./components/BioLabView').then((m) => ({ default: m.BioLabView })),
-);
-const BioVaultView = lazy(() =>
-  import('./components/BioVaultView').then((m) => ({ default: m.BioVaultView })),
-);
-const InorganicVaultView = lazy(() =>
-  import('./components/InorganicVaultView').then((m) => ({ default: m.InorganicVaultView })),
-);
 const StudyPathView = lazy(() =>
   import('./components/StudyPathView').then((m) => ({ default: m.StudyPathView })),
 );
@@ -260,9 +251,6 @@ const VIEW_PATHS: Record<AppView, string> = {
   pagewise: '/pagewise',
   crux: '/crux',
   'organic-lab': '/organic-lab',
-  'bio-lab': '/bio-lab',
-  'bio-vault': '/bio-vault',
-  'inorganic-vault': '/inorganic-vault',
   notes: '/notes',
   revision: '/revision',
   mistakes: '/mistakes',
@@ -315,7 +303,6 @@ export default function App() {
   }, [activeView]);
 
   const [organicLabIntroNonce, setOrganicLabIntroNonce] = useState(1);
-  const [bioLabIntroNonce, setBioLabIntroNonce] = useState(1);
   const [revisionTab, setRevisionTab] = useState<'flashcards' | 'blitz'>('flashcards');
   const [revisionInitialCardId, setRevisionInitialCardId] = useState<string | null>(null);
   const [shortNotesInitialQuery, setShortNotesInitialQuery] = useState<string>('');
@@ -791,8 +778,6 @@ export default function App() {
     (view: Exclude<AppView, 'practice'>) => {
       if (view === 'organic-lab') {
         setOrganicLabIntroNonce((n) => n + 1);
-      } else if (view === 'bio-lab') {
-        setBioLabIntroNonce((n) => n + 1);
       }
       setPreviousView(view);
       setMobileMenuOpen(false);
@@ -2231,33 +2216,9 @@ export default function App() {
                       </ViewErrorBoundary>
                     }
                   />
-                  <Route
-                    path="/bio-lab"
-                    element={
-                      <ViewErrorBoundary viewName="Bio Lab" resetKey={location.pathname}>
-                        <BioLabView
-                          introTriggerNonce={bioLabIntroNonce}
-                          onNotify={(msg) => setToastMessage(msg)}
-                        />
-                      </ViewErrorBoundary>
-                    }
-                  />
-                  <Route
-                    path="/bio-vault"
-                    element={
-                      <ViewErrorBoundary viewName="Bio Master Vault" resetKey={location.pathname}>
-                        <BioVaultView onNotify={(msg) => setToastMessage(msg)} />
-                      </ViewErrorBoundary>
-                    }
-                  />
-                  <Route
-                    path="/inorganic-vault"
-                    element={
-                      <ViewErrorBoundary viewName="Inorganic Master Vault" resetKey={location.pathname}>
-                        <InorganicVaultView onNotify={(msg) => setToastMessage(msg)} />
-                      </ViewErrorBoundary>
-                    }
-                  />
+                  <Route path="/bio-lab" element={<Navigate to="/crux" replace />} />
+                  <Route path="/bio-vault" element={<Navigate to="/crux" replace />} />
+                  <Route path="/inorganic-vault" element={<Navigate to="/crux" replace />} />
                   <Route
                     path="/notes"
                     element={

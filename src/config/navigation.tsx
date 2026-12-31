@@ -1,11 +1,9 @@
 import type { ReactNode } from 'react';
 import {
-  Atom,
   BarChart3,
   Bell,
   Bookmark,
   BookOpen,
-  BookOpenCheck,
   BookOpenText,
   ListChecks,
   FileCheck2,
@@ -14,7 +12,6 @@ import {
   Gauge,
   Layers,
   LayoutDashboard,
-  Microscope,
   NotebookPen,
   PlusCircle,
   ShieldCheck,
@@ -121,24 +118,6 @@ export function getNavGroups({
           label: 'Organic Lab',
           icon: <FlaskConical className="w-4 h-4 text-teal-600 dark:text-teal-400" />,
           count: 328,
-        },
-        {
-          id: 'bio-lab',
-          label: 'Bio Lab',
-          icon: <Microscope className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
-          count: CATALOG_COUNTS.bioLabVisuals,
-        },
-        {
-          id: 'bio-vault',
-          label: 'Bio Vault',
-          icon: <BookOpenCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
-          count: CATALOG_COUNTS.bioVaultEntries,
-        },
-        {
-          id: 'inorganic-vault',
-          label: 'Inorganic Vault',
-          icon: <Atom className="w-4 h-4 text-sky-600 dark:text-sky-400" />,
-          count: CATALOG_COUNTS.inorganicVaultEntries,
         },
         {
           id: 'pagewise',

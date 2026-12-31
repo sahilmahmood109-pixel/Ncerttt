@@ -9,9 +9,7 @@ export type VaultTargetView = Exclude<AppView, 'practice'>;
 
 export const VAULT_MENU_VIEW_IDS: ReadonlySet<AppView> = new Set<AppView>([
   'organic-lab',
-  'bio-lab',
-  'bio-vault',
-  'inorganic-vault',
+  'crux',
   'pagewise',
 ]);
 
@@ -60,110 +58,36 @@ const VaultOrganicIcon: React.FC<{ className?: string }> = ({ className = 'w-9 h
   </svg>
 );
 
-const VaultBioLabIcon: React.FC<{ className?: string }> = ({ className = 'w-9 h-9' }) => (
+const VaultCruxIcon: React.FC<{ className?: string }> = ({ className = 'w-9 h-9' }) => (
   <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
     <defs>
-      <linearGradient id="vr-bio-beam" x1="17" y1="26" x2="17" y2="17" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#10B981" stopOpacity="0.45" />
-        <stop offset="100%" stopColor="#34D399" stopOpacity="0.06" />
+      <linearGradient id="vr-crux-grad" x1="8" y1="8" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#A78BFA" />
+        <stop offset="100%" stopColor="#7C3AED" />
       </linearGradient>
     </defs>
-    {/* Subtle optical glow */}
-    <polygon points="12.5,27 20.5,27 21.8,20.5 11.2,20.5" fill="url(#vr-bio-beam)" />
-    {/* Microscope base */}
-    <path d="M8.5 31h20.5a1.6 1.6 0 0 1 0 3.2H8.5a1.6 1.6 0 0 1 0-3.2Z" fill="#065F46" />
-    {/* Smooth curved arm */}
+    {/* Crisp sparkle diamond */}
     <path
-      d="M23.2 31c4.4-3.6 4.4-11.2-1.2-16"
-      stroke="#059669"
-      strokeWidth="3"
-      strokeLinecap="round"
-    />
-    {/* Stage & glowing slide */}
-    <line x1="10" y1="26.2" x2="23.2" y2="26.2" stroke="#064E3B" strokeWidth="2.4" strokeLinecap="round" />
-    <rect x="12.6" y="23.6" width="8.2" height="2.4" rx="1" fill="#10B981" />
-    {/* Body tube + eyepiece + objective */}
-    <g transform="rotate(-18 18 15)">
-      <rect x="15.4" y="8" width="5.4" height="12.5" rx="1.8" fill="#FFFFFF" stroke="#065F46" strokeWidth="1.9" />
-      <rect x="14.2" y="6.3" width="7.8" height="2.7" rx="1.2" fill="#059669" />
-      <rect x="16.6" y="20.4" width="3" height="3.2" rx="0.9" fill="#10B981" />
-    </g>
-    {/* Focus wheel */}
-    <circle cx="25.6" cy="24.2" r="3" fill="#FFFFFF" stroke="#047857" strokeWidth="1.8" />
-    <circle cx="25.6" cy="24.2" r="1.2" fill="#10B981" />
-  </svg>
-);
-
-const VaultBioVaultIcon: React.FC<{ className?: string }> = ({ className = 'w-9 h-9' }) => (
-  <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
-    <defs>
-      <linearGradient id="vr-bv-frame" x1="8" y1="8" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#10B981" />
-        <stop offset="100%" stopColor="#047857" />
-      </linearGradient>
-      <linearGradient id="vr-bv-gold" x1="14" y1="14" x2="26" y2="26" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#FBBF24" />
-        <stop offset="100%" stopColor="#D97706" />
-      </linearGradient>
-    </defs>
-    {/* Safe feet */}
-    <rect x="11" y="31.5" width="4.2" height="3" rx="1.2" fill="#065F46" />
-    <rect x="24.8" y="31.5" width="4.2" height="3" rx="1.2" fill="#065F46" />
-    {/* Safe outer body */}
-    <rect x="7" y="7" width="26" height="25.5" rx="6.5" fill="url(#vr-bv-frame)" />
-    {/* Crisp cream inner door */}
-    <rect x="10.4" y="10.4" width="19.2" height="18.7" rx="4.2" fill="#FFFBEB" />
-    {/* Hinges */}
-    <rect x="8.8" y="13.5" width="2.8" height="3.8" rx="1" fill="#F59E0B" />
-    <rect x="8.8" y="22.2" width="2.8" height="3.8" rx="1" fill="#F59E0B" />
-    {/* Golden dial ring */}
-    <circle cx="20.4" cy="19.8" r="6.4" fill="url(#vr-bv-gold)" />
-    <circle cx="20.4" cy="19.8" r="4.5" fill="#ECFDF5" />
-    {/* Crisp botanical leaf emblem */}
-    <path
-      d="M23 16.8c-3.4 0-5.4 1.9-5.4 5 0 .3.1.6.1.6s.3.1.7.1c3.1 0 4.6-2.4 4.6-5.7Z"
-      fill="#10B981"
-      stroke="#047857"
-      strokeWidth="1"
-    />
-    <path d="M17.8 22.3l2.9-2.9" stroke="#064E3B" strokeWidth="1.1" strokeLinecap="round" />
-  </svg>
-);
-
-const VaultInorganicIcon: React.FC<{ className?: string }> = ({ className = 'w-9 h-9' }) => (
-  <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
-    <defs>
-      <linearGradient id="vr-in-core" x1="12" y1="12" x2="28" y2="28" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#38BDF8" />
-        <stop offset="100%" stopColor="#0284C7" />
-      </linearGradient>
-    </defs>
-    {/* Crisp crystal hexagon ring */}
-    <polygon
-      points="20,8 30.4,14 30.4,26 20,32 9.6,26 9.6,14"
-      fill="#E0F2FE"
-      fillOpacity="0.85"
-      stroke="#0284C7"
-      strokeWidth="2.1"
+      d="M20 6.5c.8 6.4 3.4 9.1 9.8 10.1-6.4 1-9 3.7-9.8 10.1-.8-6.4-3.4-9.1-9.8-10.1 6.4-1 9-3.7 9.8-10.1Z"
+      fill="url(#vr-crux-grad)"
+      stroke="#5B21B6"
+      strokeWidth="1.5"
       strokeLinejoin="round"
     />
-    {/* Inner coordination bonds */}
+    {/* Small accent stars */}
     <path
-      d="M20 8v5.5M30.4 14l-4.8 2.8M30.4 26l-4.8-2.8M20 32v-5.5M9.6 26l4.8-2.8M9.6 14l4.8 2.8"
-      stroke="#38BDF8"
-      strokeWidth="1.5"
-      strokeLinecap="round"
+      d="M29.8 7.5c.3 2 1.1 2.8 3.1 3.1-2 .3-2.8 1.1-3.1 3.1-.3-2-1.1-2.8-3.1-3.1 2-.3 2.8-1.1 3.1-3.1Z"
+      fill="#F59E0B"
     />
-    {/* Central glowing orbital ring */}
-    <circle cx="20" cy="20" r="6" fill="#FFFFFF" stroke="url(#vr-in-core)" strokeWidth="2.2" />
-    <circle cx="20" cy="20" r="2.2" fill="#0369A1" />
-    {/* Vertex atom spheres */}
-    <circle cx="20" cy="8" r="2.8" fill="#0284C7" stroke="#FFFFFF" strokeWidth="1.3" />
-    <circle cx="30.4" cy="14" r="2.6" fill="#0EA5E9" stroke="#FFFFFF" strokeWidth="1.3" />
-    <circle cx="30.4" cy="26" r="2.6" fill="#0284C7" stroke="#FFFFFF" strokeWidth="1.3" />
-    <circle cx="20" cy="32" r="2.8" fill="#0EA5E9" stroke="#FFFFFF" strokeWidth="1.3" />
-    <circle cx="9.6" cy="26" r="2.6" fill="#0284C7" stroke="#FFFFFF" strokeWidth="1.3" />
-    <circle cx="9.6" cy="14" r="2.6" fill="#0EA5E9" stroke="#FFFFFF" strokeWidth="1.3" />
+    <circle cx="11.2" cy="28.2" r="2.2" fill="#C4B5FD" stroke="#7C3AED" strokeWidth="1.2" />
+    {/* Mini open compendium base */}
+    <path
+      d="M9.5 31.2c3.5-1.1 7-.7 10.5 1.1 3.5-1.8 7-2.2 10.5-1.1"
+      stroke="#6D28D9"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
@@ -236,48 +160,28 @@ const ARC_ITEMS: ArcItem[] = [
     id: 'organic-lab',
     label: 'Organic',
     icon: <VaultOrganicIcon className="w-8 h-8" />,
-    x: -134,
-    y: -44,
+    x: -102,
+    y: -74,
     surfaceClass:
       'bg-gradient-to-b from-white to-teal-50/70 dark:from-[#1E222E] dark:to-[#162326] border-teal-200/90 dark:border-teal-700/70 border-b-teal-300 dark:border-b-teal-900',
     activeRingClass: 'border-teal-500 border-b-teal-700 ring-2 ring-teal-400/50',
   },
   {
-    id: 'bio-lab',
-    label: 'Bio Lab',
-    icon: <VaultBioLabIcon className="w-8 h-8" />,
-    x: -82,
-    y: -134,
-    surfaceClass:
-      'bg-gradient-to-b from-white to-emerald-50/70 dark:from-[#1E222E] dark:to-[#142420] border-emerald-200/90 dark:border-emerald-700/70 border-b-emerald-300 dark:border-b-emerald-900',
-    activeRingClass: 'border-emerald-500 border-b-emerald-700 ring-2 ring-emerald-400/50',
-  },
-  {
-    id: 'bio-vault',
-    label: 'Bio Vault',
-    icon: <VaultBioVaultIcon className="w-8 h-8" />,
+    id: 'crux',
+    label: 'NCERT Crux',
+    icon: <VaultCruxIcon className="w-8 h-8" />,
     x: 0,
-    y: -188,
+    y: -128,
     surfaceClass:
-      'bg-gradient-to-b from-white to-emerald-50/70 dark:from-[#1E222E] dark:to-[#142420] border-emerald-200/90 dark:border-emerald-700/70 border-b-emerald-300 dark:border-b-emerald-900',
-    activeRingClass: 'border-emerald-500 border-b-emerald-700 ring-2 ring-emerald-400/50',
-  },
-  {
-    id: 'inorganic-vault',
-    label: 'Inorganic',
-    icon: <VaultInorganicIcon className="w-8 h-8" />,
-    x: 82,
-    y: -134,
-    surfaceClass:
-      'bg-gradient-to-b from-white to-sky-50/70 dark:from-[#1E222E] dark:to-[#15202A] border-sky-200/90 dark:border-sky-700/70 border-b-sky-300 dark:border-b-sky-900',
-    activeRingClass: 'border-sky-500 border-b-sky-700 ring-2 ring-sky-400/50',
+      'bg-gradient-to-b from-white to-violet-50/70 dark:from-[#1E222E] dark:to-[#1D162B] border-violet-200/90 dark:border-violet-700/70 border-b-violet-300 dark:border-b-violet-900',
+    activeRingClass: 'border-violet-500 border-b-violet-700 ring-2 ring-violet-400/50',
   },
   {
     id: 'pagewise',
     label: 'PageWise',
     icon: <VaultLineWiseIcon className="w-8 h-8" />,
-    x: 134,
-    y: -44,
+    x: 102,
+    y: -74,
     surfaceClass:
       'bg-gradient-to-b from-white to-emerald-50/70 dark:from-[#1E222E] dark:to-[#142420] border-emerald-200/90 dark:border-emerald-700/70 border-b-emerald-300 dark:border-b-emerald-900',
     activeRingClass: 'border-emerald-500 border-b-emerald-700 ring-2 ring-emerald-400/50',
