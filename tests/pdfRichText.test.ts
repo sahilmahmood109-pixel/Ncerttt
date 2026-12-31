@@ -128,4 +128,19 @@ test('handles unclosed [[SUB:, [[SUP:, and [[U: markers without hanging', () => 
   assert.ok(s3.length > 0);
 });
 
+test('never emits unescaped backslash for therefore symbol and skips PWO128 codes', () => {
+  const tokens = parseRichPdfText('$\\therefore$ Bond order = 2.5 (PWO128)');
+  assert.equal(
+    tokens.some((t) => t.kind === 'text' && t.font === 'symbol' && t.text.includes('\\')),
+    false,
+    'Must never emit raw backslash in PDF Symbol font (causes Unterminated string)'
+  );
+  assert.equal(
+    tokens.some((t) => t.kind === 'text' && t.script === 'sub' && t.text === '128'),
+    false,
+    'Must not subscript module code PWO128'
+  );
+});
+
+
 

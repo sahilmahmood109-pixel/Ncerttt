@@ -109,7 +109,6 @@ const SYMBOL_GLYPHS: Record<string, string> = {
   '≡': '\xBA',
   '≈': '\xBB',
   '≥': '\xB3',
-  '∴': '\x5C',
   '⊥': '\x5E',
   '∇': '\xD1',
   '√': '\xD6',
@@ -143,6 +142,7 @@ const FALLBACK_CHAR_MAP: Record<string, string> = {
   '⇄': '<=>',
   '↔': '<->',
   '∵': 'since',
+  '∴': 'Therefore,',
   'Å': 'A',
   '℃': '°C',
   '℉': '°F',
@@ -805,6 +805,8 @@ function applyChemAutoScripts(tokens: RichToken[]): RichToken[] {
       const full = m[0];
       // Must contain at least one digit (skip plain words like "CO", "Na", "Al", "In", "No")
       if (!/\d/.test(full) || NON_CHEM_TOKENS.has(full)) continue;
+      // Avoid transforming module question codes like `PWO128`, `PWO111`, `CBO042`
+      if (/^[A-Z]{3}\d{2,4}$/.test(full)) continue;
       // Avoid transforming question/chapter labels like `Q14`, `Ch12`, `Page2`, `Option3`
       if (/^(?:Q|Ch|Page|Eq|Fig|Ex|Sec|No|Vol|Part|Item|Step|Type|Case|Set|Row|Col|SN|E|M|V|T|R|A|B)\d+$/.test(full)) {
         // Keep real diatomic/polyatomic elements like B2, C2, N2, O2, H2, F2, P4, S8
