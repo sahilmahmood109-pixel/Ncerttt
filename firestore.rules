@@ -70,6 +70,17 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    match /fcm_tokens/{userId} {
+      allow read: if isOwner(userId) || isNotificationBroadcaster();
+      allow create, update: if isOwner(userId)
+        && request.resource.data.token is string
+        && request.resource.data.token.size() >= 10
+        && request.resource.data.token.size() <= 512
+        && request.resource.data.platform is string
+        && request.resource.data.updatedAtMs is int;
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+
     // Entity Validators (aligned verbatim with firebase-blueprint.json)
     function isValidUserProfile(data, userId) {
       return data.keys().hasAll([

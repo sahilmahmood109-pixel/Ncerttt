@@ -10,7 +10,8 @@
     "allowMixedContent": false,
     "includePlugins": [
       "@capgo/capacitor-social-login",
-      "@capacitor/local-notifications"
+      "@capacitor/local-notifications",
+      "@capacitor/push-notifications"
     ]
   },
   "plugins": {

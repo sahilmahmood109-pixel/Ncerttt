@@ -59,10 +59,16 @@ jobs:
         run: npm run build
 
       - name: Add Android platform and sync Capacitor
+        env:
+          ANDROID_GOOGLE_SERVICES_JSON: ${{ secrets.ANDROID_GOOGLE_SERVICES_JSON }}
         run: |
-          npm install --legacy-peer-deps --no-audit --no-fund @capacitor/cli@8.6.3 @capacitor/core@8.6.3 @capacitor/android@8.6.3 @capgo/capacitor-social-login@8.7.13 @capacitor/local-notifications@8
+          npm install --legacy-peer-deps --no-audit --no-fund @capacitor/cli@8.6.3 @capacitor/core@8.6.3 @capacitor/android@8.6.3 @capgo/capacitor-social-login@8.7.13 @capacitor/local-notifications@8 @capacitor/push-notifications@8
           if [ ! -d "android" ]; then
             npx cap add android
+          fi
+          if [ -n "${ANDROID_GOOGLE_SERVICES_JSON:-}" ]; then
+            printf '%s' "$ANDROID_GOOGLE_SERVICES_JSON" | base64 --decode > android/app/google-services.json
+            echo "Decoded android/app/google-services.json for FCM push."
           fi
           npx cap sync android
           rm -rf \

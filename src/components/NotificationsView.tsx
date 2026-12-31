@@ -28,6 +28,8 @@ import {
   sendBroadcastNotification,
   triggerLocalNotificationAsync,
 } from '../utils/notifications';
+import { getSavedFcmToken, isNativeFcmSupported } from '../utils/fcmPush';
+import { OfflineDownloadsCard } from './OfflineDownloadsCard';
 
 interface NotificationsViewProps {
   authUser: User | null;
@@ -408,6 +410,34 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
           </button>
         </div>
 
+        <div className="flex items-center justify-between gap-3 py-2 border-t border-zinc-100 dark:border-zinc-800">
+          <div>
+            <p className="text-sm font-black text-zinc-900 dark:text-zinc-50">
+              Background Push (FCM)
+            </p>
+            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              {isNativeFcmSupported()
+                ? getSavedFcmToken()
+                  ? 'Registered for lockscreen alerts when app is closed.'
+                  : 'Enable System Pop-up Alerts above to register FCM token.'
+                : 'Available inside the Android APK build (requires google-services.json).'}
+            </p>
+          </div>
+          <span
+            className={`px-2.5 py-1 rounded-xl text-[10.5px] font-black uppercase tracking-wider shrink-0 ${
+              isNativeFcmSupported() && getSavedFcmToken()
+                ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400'
+            }`}
+          >
+            {isNativeFcmSupported()
+              ? getSavedFcmToken()
+                ? 'ACTIVE'
+                : 'READY'
+              : 'APK ONLY'}
+          </span>
+        </div>
+
         <div className="pt-1">
           <button
             type="button"
@@ -419,6 +449,9 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Offline Study Packs */}
+      <OfflineDownloadsCard onNotify={onNotify} />
 
       {/* Announcements Feed */}
       <div className="space-y-3">
