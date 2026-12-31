@@ -1,4 +1,4 @@
-import { Capacitor } from './capacitorBridge';
+import { savePdfFile } from './savePdfFile';
 import { loadJsPdf } from './jspdfLoader';
 import { CHAPTER_BY_ID } from '../data';
 import {
@@ -579,37 +579,5 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
 
   const filename = slugifyFilename(title);
   const pdfBlob = doc.output('blob');
-
-  if (Capacitor.isNativePlatform() && typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-    try {
-      const pdfFile = new File([pdfBlob], filename, { type: 'application/pdf' });
-      if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [pdfFile] })) {
-        await navigator.share({
-          title: safeTitle,
-          files: [pdfFile],
-        });
-        return filename;
-      }
-    } catch (err) {
-      if (err instanceof Error && err.name === 'AbortError') {
-        return filename;
-      }
-    }
-  }
-
-  if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-    const blobUrl = URL.createObjectURL(pdfBlob);
-    const link = document.createElement('a');
-    link.href = blobUrl;
-    link.download = filename;
-    link.style.display = 'none';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    window.setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
-    return filename;
-  }
-
-  doc.save(filename);
-  return filename;
+  return await savePdfFile(pdfBlob, filename, safeTitle);
 }

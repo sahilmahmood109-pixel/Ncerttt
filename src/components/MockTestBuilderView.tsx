@@ -82,6 +82,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
   const [pdfIncludeExplanations, setPdfIncludeExplanations] = useState<boolean>(false);
   const [pdfStatus, setPdfStatus] = useState<'idle' | 'generating' | 'done' | 'error'>('idle');
   const [lastPdfName, setLastPdfName] = useState<string>('');
+  const [pdfError, setPdfError] = useState<string>('');
 
   const visibleChapters = useMemo(() => {
     if (chapterListSubject === 'all') return CHAPTERS;
@@ -337,6 +338,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
   const handleCreatePdf = async () => {
     if (effectiveCount === 0 || pdfStatus === 'generating') return;
     setPdfStatus('generating');
+    setPdfError('');
     try {
       const { generateCustomMockPdf } = await import('../utils/mockPdfGenerator');
       const { title, questions } = assembleSelectedPaper();
@@ -353,8 +355,9 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
       setPdfStatus('done');
       window.setTimeout(() => {
         setPdfStatus((curr) => (curr === 'done' ? 'idle' : curr));
-      }, 3500);
-    } catch {
+      }, 6000);
+    } catch (err) {
+      setPdfError(err instanceof Error ? err.message : 'Could not generate PDF. Please try again.');
       setPdfStatus('error');
     }
   };
@@ -1078,13 +1081,13 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
               {pdfStatus === 'done' && (
                 <div className="p-3 rounded-2xl border-2 border-b-[3px] border-emerald-300 border-b-emerald-400 dark:border-emerald-600/60 bg-emerald-50 dark:bg-emerald-950/35 text-xs font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span className="truncate">Downloaded {lastPdfName}</span>
+                  <span className="truncate">Saved: {lastPdfName}</span>
                 </div>
               )}
 
               {pdfStatus === 'error' && (
                 <div className="p-3 rounded-2xl border-2 border-b-[3px] border-red-300 border-b-red-400 dark:border-red-600/60 bg-red-50 dark:bg-red-950/35 text-xs font-bold text-red-700 dark:text-red-300">
-                  Could not generate PDF. Please try again.
+                  {pdfError || 'Could not generate PDF. Please try again.'}
                 </div>
               )}
             </div>

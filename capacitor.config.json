@@ -11,7 +11,9 @@
     "includePlugins": [
       "@capgo/capacitor-social-login",
       "@capacitor/local-notifications",
-      "@capacitor/push-notifications"
+      "@capacitor/push-notifications",
+      "@capacitor/filesystem",
+      "@capacitor/share"
     ]
   },
   "plugins": {
