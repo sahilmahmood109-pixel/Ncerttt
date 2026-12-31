@@ -1,6 +1,7 @@
 import { savePdfFile } from './savePdfFile';
 import { loadJsPdf } from './jspdfLoader';
 import {
+  deduplicateOptionText,
   drawRichLines,
   formatPdfPlainText,
   getRichLinesTotalHeight,
@@ -213,39 +214,48 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
     const rawPrompt =
       q.section === 'ar' && q.assertion && q.reason
         ? `Assertion (A): ${q.assertion}\nReason (R): ${q.reason}`
-        : q.plainPrompt || q.prompt || '';
-    const promptText = sanitizePdfText(rawPrompt);
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9.5);
-    const promptLines = doc.splitTextToSize(promptText, contentWidth);
-
-    const sanitizedOptions = (q.options || []).map((opt) => sanitizePdfText(opt || ''));
-    const canUseTwoColOptions =
-      sanitizedOptions.length >= 2 &&
-      sanitizedOptions.every((opt) => opt.length <= 36 && !opt.includes('\n'));
+        : q.prompt || q.plainPrompt || '';
+    const promptTokens = parseRichPdfText(rawPrompt);
+    const promptLines = layoutRichLines(doc, promptTokens, contentWidth, 9.5, 'normal');
+    const promptHeight = getRichLinesTotalHeight(promptLines, 4.6);
 
     const optionColWidth = (contentWidth - 6) / 2;
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    const optionLinesList = sanitizedOptions.map((opt, optIdx) => {
-      const prefix = `(${optIdx + 1}) `;
+    const optionEntries = (q.options || []).map((opt, optIdx) => {
+      const cleanedOpt = deduplicateOptionText(opt || '');
+      const tokens = parseRichPdfText(`(${optIdx + 1}) ${cleanedOpt}`);
+      return {
+        tokens,
+        singleLineW: measureRichSingleLineWidth(doc, tokens, 9, 'normal'),
+        hasNewline: tokens.some((t) => t.kind === 'newline'),
+      };
+    });
+
+    const canUseTwoColOptions =
+      optionEntries.length >= 2 &&
+      optionEntries.every((entry) => !entry.hasNewline && entry.singleLineW <= optionColWidth - 2.5);
+
+    const optionLinesList = optionEntries.map((entry) => {
       const wrapWidth = canUseTwoColOptions ? optionColWidth - 2 : contentWidth - 4;
-      return doc.splitTextToSize(prefix + opt, wrapWidth);
+      return layoutRichLines(doc, entry.tokens, wrapWidth, 9, 'normal');
     });
 
     let optionsBlockHeight = 0;
     if (canUseTwoColOptions) {
       for (let i = 0; i < optionLinesList.length; i += 2) {
-        const leftLen = optionLinesList[i]?.length ?? 1;
-        const rightLen = optionLinesList[i + 1]?.length ?? 0;
-        optionsBlockHeight += Math.max(leftLen, rightLen) * 4.3 + 1.5;
+        const leftH = getRichLinesTotalHeight(optionLinesList[i] ?? [], 4.4);
+        const rightH = optionLinesList[i + 1]
+          ? getRichLinesTotalHeight(optionLinesList[i + 1], 4.4)
+          : 0;
+        optionsBlockHeight += Math.max(leftH, rightH) + 1.5;
       }
     } else {
-      optionsBlockHeight =
-        optionLinesList.reduce((sum, lines) => sum + lines.length * 4.3 + 1.2, 0);
+      optionsBlockHeight = optionLinesList.reduce(
+        (sum, lines) => sum + getRichLinesTotalHeight(lines, 4.4) + 1.4,
+        0
+      );
     }
 
-    const totalBlockHeight = 5.5 + promptLines.length * 4.5 + 2.5 + optionsBlockHeight + 5;
+    const totalBlockHeight = 5.5 + promptHeight + 2.5 + optionsBlockHeight + 5;
     ensureSpace(totalBlockHeight);
 
     // Question number & right-aligned chapter/section tag on dedicated header row
@@ -260,41 +270,54 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
     doc.text(sanitizePdfText(metaTag), pageWidth - marginX, y, { align: 'right' });
     y += 4.8;
 
-    // Prompt text
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9.5);
-    doc.setTextColor(24, 24, 27);
-    doc.text(promptLines, marginX, y);
-    y += promptLines.length * 4.5 + 1.8;
+    // Rich vector prompt text (LaTeX / subscripts / superscripts / stacked fractions / symbols)
+    y = drawRichLines(doc, promptLines, marginX, y, {
+      fontSizePt: 9.5,
+      baseLineHeightMm: 4.6,
+      style: 'normal',
+      color: [24, 24, 27],
+    });
+    y += 1.6;
 
-    // Options
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    doc.setTextColor(39, 39, 42);
-
+    // Rich vector options
     if (canUseTwoColOptions) {
       for (let i = 0; i < optionLinesList.length; i += 2) {
         const leftLines = optionLinesList[i];
         const rightLines = optionLinesList[i + 1];
-        const rowLines = Math.max(leftLines?.length ?? 1, rightLines?.length ?? 0);
-        if (leftLines) {
-          doc.text(leftLines, marginX + 2, y);
-        }
-        if (rightLines) {
-          doc.text(rightLines, marginX + 2 + optionColWidth + 3, y);
-        }
-        y += rowLines * 4.3 + 1.5;
+        const leftEnd = leftLines
+          ? drawRichLines(doc, leftLines, marginX + 2, y, {
+              fontSizePt: 9,
+              baseLineHeightMm: 4.4,
+              style: 'normal',
+              color: [39, 39, 42],
+            })
+          : y;
+        const rightEnd = rightLines
+          ? drawRichLines(doc, rightLines, marginX + 2 + optionColWidth + 3, y, {
+              fontSizePt: 9,
+              baseLineHeightMm: 4.4,
+              style: 'normal',
+              color: [39, 39, 42],
+            })
+          : y;
+        y = Math.max(leftEnd, rightEnd) + 1.5;
       }
     } else {
       optionLinesList.forEach((lines) => {
-        doc.text(lines, marginX + 2, y);
-        y += lines.length * 4.3 + 1.2;
+        y = drawRichLines(doc, lines, marginX + 2, y, {
+          fontSizePt: 9,
+          baseLineHeightMm: 4.4,
+          style: 'normal',
+          color: [39, 39, 42],
+        });
+        y += 1.4;
       });
     }
 
     // Subtle separator line
     y += 1.8;
     doc.setDrawColor(236, 236, 240);
+    doc.setLineWidth(0.2);
     doc.line(marginX, y, pageWidth - marginX, y);
     y += 4.5;
   });
@@ -446,7 +469,7 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
 
       questions.forEach((q, idx) => {
         const ansNum = q.correctIndex + 1;
-        const rawAns = q.options[q.correctIndex] ?? '';
+        const rawAns = deduplicateOptionText(q.options[q.correctIndex] ?? '');
         const rawExp = q.explanation || 'Refer to standard NCERT textbook line.';
         const refText = q.ncertRef ? ` [${sanitizePdfText(q.ncertRef)}]` : '';
 

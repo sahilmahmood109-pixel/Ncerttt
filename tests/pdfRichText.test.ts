@@ -96,3 +96,26 @@ test('handles acetate overbar and broken exponent syntax cleanly', () => {
     'Expected superscript -4 from broken 10^$-4 syntax'
   );
 });
+
+test('handles NO2, CH≡CH boundary, and Greek duplicate option deduplication', () => {
+  const no2 = parseRichPdfText('NO2');
+  assert.ok(
+    no2.some((t) => t.kind === 'text' && t.script === 'sub' && t.text === '2'),
+    'Expected subscript 2 in NO2'
+  );
+
+  const ethyne = formatPdfPlainText('CH$\\equiv$CH > CH3$-$C$\\equiv$CH > CH2$=$CH2');
+  assert.ok(ethyne.includes('==='), `Expected triple bond === in "${ethyne}"`);
+  assert.ok(ethyne.includes('='), `Expected double bond = in "${ethyne}"`);
+
+  const plainNoLeak = formatPdfPlainText(
+    'Three wires: 2μ₀I²/(πd), λπ/(ε₀a), √2, ω, Λₘ°'
+  );
+  // Strictly WinAnsi-safe (no raw Unicode Greek/math bytes that corrupt jsPDF helvetica)
+  assert.equal(
+    /[^\x20-\x7E\xA1-\xFF]/.test(plainNoLeak),
+    false,
+    `formatPdfPlainText leaked non-WinAnsi chars: "${plainNoLeak}"`
+  );
+});
+

@@ -483,8 +483,13 @@ function preprocessRawText(raw: string): string {
 
   // Convert display/inline math delimiters into simple inner text while preserving math parsing
   s = s.replace(/\$\$([\s\S]*?)\$\$/g, (_, inner: string) => ` ${inner.trim()} `);
-  // Keep inline `$...$` unwrapped cleanly (including multi-word or single-symbol)
-  s = s.replace(/\$([^$\n]+?)\$/g, '$1');
+  // Keep inline `$...$` unwrapped cleanly — add brace boundary if a LaTeX command
+  // touches an adjacent letter (fixes `CH$\equiv$CH` -> `CH{\equiv}CH` instead of `CH\equivCH`)
+  s = s.replace(/\$([^$\n]+?)\$/g, (_, inner: string) => {
+    const trimmed = inner.trim();
+    if (/^\\[a-zA-Z]+$/.test(trimmed)) return `{${trimmed}}`;
+    return `{${trimmed}}`;
+  });
   // Remove any stray unmatched `$`
   s = s.replace(/\$/g, '');
 
@@ -796,7 +801,7 @@ function applyChemAutoScripts(tokens: RichToken[]): RichToken[] {
       // Must contain at least one digit (skip plain words like "CO", "Na", "Al", "In", "No")
       if (!/\d/.test(full) || NON_CHEM_TOKENS.has(full)) continue;
       // Avoid transforming question/chapter labels like `Q14`, `Ch12`, `Page2`, `Option3`
-      if (/^(?:Q|Ch|Page|Eq|Fig|Ex|Sec|No|Vol|Part|Item|Step|Type|Case|Set|Row|Col|SN|E|M|V|T|R|A|B)\d+$/i.test(full)) {
+      if (/^(?:Q|Ch|Page|Eq|Fig|Ex|Sec|No|Vol|Part|Item|Step|Type|Case|Set|Row|Col|SN|E|M|V|T|R|A|B)\d+$/.test(full)) {
         // Keep real diatomic/polyatomic elements like B2, C2, N2, O2, H2, F2, P4, S8
         if (!/^(?:B|C|N|O|H|F|P|S|I|Br|Cl)\d+$/.test(full)) continue;
       }
@@ -856,6 +861,71 @@ function applyChemAutoScripts(tokens: RichToken[]): RichToken[] {
   return result;
 }
 
+const SYMBOL_TO_ASCII: Record<string, string> = {
+  'α': 'alpha', 'β': 'beta', 'χ': 'chi', 'δ': 'delta', 'ε': 'epsilon', 'ϵ': 'epsilon',
+  'φ': 'phi', 'ϕ': 'phi', 'γ': 'gamma', 'η': 'eta', 'ι': 'iota', 'κ': 'kappa',
+  'λ': 'lambda', 'μ': 'mu', 'ν': 'nu', 'ω': 'omega', 'π': 'pi', 'θ': 'theta',
+  'ϑ': 'theta', 'ρ': 'rho', 'σ': 'sigma', 'τ': 'tau', 'υ': 'upsilon', 'ξ': 'xi',
+  'ψ': 'psi', 'ζ': 'zeta',
+  'Δ': 'Delta', 'Φ': 'Phi', 'Γ': 'Gamma', 'Θ': 'Theta', 'Λ': 'Lambda', 'Π': 'Pi',
+  'Σ': 'Sigma', 'Ω': 'ohm', 'Ξ': 'Xi', 'Ψ': 'Psi',
+  '↔': '<->', '←': '<-', '↑': '(up)', '→': '->', '↓': '(down)',
+  '⇔': '<=>', '⇐': '<=', '⇑': '(up)', '⇒': '=>', '⇓': '(down)',
+  '≤': '<=', '∞': 'infinity', '∝': 'prop. to', '∂': 'd', '≠': '!=',
+  '≡': '===', '≈': '~', '≥': '>=', '∴': 'therefore', '⊥': 'perp',
+  '∇': 'del', '√': 'sqrt', '∠': 'angle ', '∈': 'in', '∉': 'notin',
+  '⊂': 'subset', '⊃': 'supset', '∪': 'U', '∩': 'cap',
+  '′': "'", '″': '"', '⊗': '(x)', '⊕': '(+)', '⋅': '*', '×': 'x',
+};
+
+const GLYPH_TO_UNICODE: Record<string, string> = Object.fromEntries(
+  Object.entries(SYMBOL_GLYPHS).map(([uni, glyph]) => [glyph, uni])
+);
+
+/**
+ * Deduplicates options from older archive data where the same value appears twice:
+ * e.g. `2μ₀I² / (πd) $\frac{2\mu_0 I^2}{\pi d}$` -> `$\frac{2\mu_0 I^2}{\pi d}$`
+ * or `25% 25%` -> `25%`, `10 N 10N` -> `10 N`, `-20 kJ -20kJ` -> `-20 kJ`.
+ */
+export function deduplicateOptionText(raw: string): string {
+  const s = (raw || '').trim();
+  if (!s) return s;
+
+  // Case 1: `<unicode/plain preview> $<latex>$` — prefer the clean LaTeX version
+  const mixedMatch = /^([^$]+?)\s+(\$[\s\S]+\$)$/.exec(s);
+  if (mixedMatch) {
+    const prefix = mixedMatch[1].trim();
+    const latex = mixedMatch[2].trim();
+    const norm = (str: string) =>
+      str
+        .toLowerCase()
+        .replace(/\\[a-z]+/g, '')
+        .replace(/[^a-z0-9]/g, '');
+    const np = norm(prefix);
+    const nl = norm(latex);
+    if (np.length >= 1 && nl.length >= 1 && (prefix.includes('/') || prefix.includes('(') || np === nl || Math.abs(np.length - nl.length) <= 6)) {
+      return latex;
+    }
+  }
+
+  // Case 2: Exact repeated half like `25% 25%`, `10 N 10N`, `20 J 20J`, `-20 kJ -20kJ`
+  const dupUnitMatch = /^([+-]?\d+(?:\.\d+)?)\s*(%|N|J|kJ|W|kW|V|mV|A|mA|Hz|kHz|m|cm|mm|kg|g|s|min|hr|K|ohm|mol|L)\s+\1\s*\2$/i.exec(s);
+  if (dupUnitMatch) {
+    return `${dupUnitMatch[1]}${dupUnitMatch[2] === '%' ? '' : ' '}${dupUnitMatch[2]}`;
+  }
+
+  // Case 3: Generic exact duplicate halves separated by whitespace
+  const parts = s.split(/\s+/);
+  if (parts.length >= 2 && parts.length % 2 === 0) {
+    const half = parts.length / 2;
+    const left = parts.slice(0, half).join(' ');
+    const right = parts.slice(half).join(' ');
+    if (left === right) return left;
+  }
+
+  return s;
+}
+
 /**
  * Public API: Parse any raw question/option/explanation string into rich PDF tokens.
  */
@@ -866,8 +936,8 @@ export function parseRichPdfText(raw: string): RichToken[] {
 }
 
 /**
- * Clean single-line plain text fallback for headers, metadata tags, or previews.
- * Never leaves raw `$`, `\mathrm`, `\text`, `\frac`, or `^$` artifacts behind.
+ * Clean single-line WinAnsi-safe plain text fallback for headers, metadata tags, or previews.
+ * Never leaves raw `$`, `\mathrm`, `\text`, `\frac`, `^$`, or non-WinAnsi Unicode bytes behind.
  */
 export function formatPdfPlainText(raw: string): string {
   const flatten = (tokens: RichToken[]): string =>
@@ -877,28 +947,20 @@ export function formatPdfPlainText(raw: string): string {
         if (t.kind === 'frac') return `(${flatten(t.num)})/(${flatten(t.den)})`;
         if (t.kind === 'sqrt') return `sqrt(${flatten(t.inner)})`;
         if (t.font === 'symbol') {
-          const rev = Object.entries(SYMBOL_GLYPHS).find(([, g]) => g === t.text)?.[0];
-          if (rev === '→') return '->';
-          if (rev === '←') return '<-';
-          if (rev === '⇒') return '=>';
-          if (rev === '×') return 'x';
-          if (rev === 'π') return 'pi';
-          if (rev === 'σ') return 'sigma';
-          if (rev === 'α') return 'alpha';
-          if (rev === 'β') return 'beta';
-          if (rev === 'Δ') return 'Delta ';
-          if (rev === 'Ω') return 'ohm';
-          if (rev === '≡') return '===';
-          if (rev === '≤') return '<=';
-          if (rev === '≥') return '>=';
-          if (rev === '≠') return '!=';
-          if (rev === '≈') return '~';
-          return rev ?? '';
+          let res = '';
+          for (const ch of t.text) {
+            const uni = GLYPH_TO_UNICODE[ch];
+            res += (uni && SYMBOL_TO_ASCII[uni]) || '';
+          }
+          return res;
         }
         return t.script === 'sup' ? `^${t.text}` : t.text;
       })
       .join('');
-  return flatten(parseRichPdfText(raw)).replace(/\s+/g, ' ').trim();
+  return flatten(parseRichPdfText(raw))
+    .replace(/[^\x20-\x7E\xA1-\xFF]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 // ============================================================================
@@ -943,7 +1005,7 @@ function measureTokenWidth(
 function getTokenVerticalExtras(tok: RichToken, baseFontSizePt: number): { ascent: number; descent: number } {
   const mm = baseFontSizePt * MM_PER_PT;
   if (tok.kind === 'frac') {
-    return { ascent: mm * 0.78, descent: mm * 0.62 };
+    return { ascent: mm * 0.8, descent: mm * 0.74 };
   }
   if (tok.kind === 'sqrt') {
     return { ascent: mm * 0.35, descent: mm * 0.1 };
@@ -1105,7 +1167,7 @@ function drawTokenSequence(
       drawTokenSequence(doc, tok.num, x + (boxW - nw) / 2, barY - emMm * 0.16, fSize, style);
       doc.setLineWidth(0.18);
       doc.line(x + 0.3, barY, x + boxW - 0.3, barY);
-      drawTokenSequence(doc, tok.den, x + (boxW - dw) / 2, barY + emMm * 0.62, fSize, style);
+      drawTokenSequence(doc, tok.den, x + (boxW - dw) / 2, barY + emMm * 0.74, fSize, style);
 
       x += boxW + 0.2;
       continue;
@@ -1178,5 +1240,7 @@ export function drawRichLines(
     drawTokenSequence(doc, line.tokens, startX, baselineY, fontSizePt, style);
     y += baseLineHeightMm + line.ascentExtra + line.descentExtra;
   }
+  doc.setFont('helvetica', style);
+  doc.setFontSize(fontSizePt);
   return y;
 }
