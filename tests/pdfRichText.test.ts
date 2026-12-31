@@ -142,5 +142,118 @@ test('never emits unescaped backslash for therefore symbol and skips PWO128 code
   );
 });
 
+test('subscripts all common chemical formulas and stoichiometric coefficients safely', () => {
+  const formulas: Array<[string, string[]]> = [
+    ['HNO3', ['3']],
+    ['H2SO4', ['2', '4']],
+    ['CH3CHO', ['3']],
+    ['CH3COOH', ['3']],
+    ['conc. HNO3', ['3']],
+    ['conc.H2SO4', ['2', '4']],
+    ['2.0 M HNO3', ['3']],
+    ['Ca(OH)2', ['2']],
+    ['KMnO4', ['4']],
+    ['Na2CO3', ['2', '3']],
+    ['Al2(SO4)3', ['2', '4', '3']],
+    ['Fe(CO)5', ['5']],
+    ['C6H5OH', ['6', '5']],
+    ['Ag2CrO4', ['2', '4']],
+    ['Na3AlF6', ['3', '6']],
+    ['K2Cr2O7', ['2', '2', '7']],
+    ['CH3CH2OH', ['3', '2']],
+    ['NH4OH', ['4']],
+    ['2H2SO4', ['2', '4']],
+    ['2HNO3', ['3']],
+    ['3H2', ['2']],
+    ['2NH3', ['3']],
+    ['2H2 + O2 -> 2H2O', ['2', '2', '2']],
+  ];
+
+  for (const [input, expectedSubs] of formulas) {
+    const tokens = parseRichPdfText(input);
+    const actualSubs = tokens
+      .filter((t): t is Extract<typeof t, { kind: 'text' }> => t.kind === 'text' && t.script === 'sub')
+      .map((t) => t.text);
+    assert.deepEqual(actualSubs, expectedSubs, `Unexpected subscripts for "${input}"`);
+  }
+
+  // Leading stoichiometric digit stays normal script
+  const twoH2SO4 = parseRichPdfText('2H2SO4');
+  assert.equal(twoH2SO4[0].kind, 'text');
+  if (twoH2SO4[0].kind === 'text') {
+    assert.equal(twoH2SO4[0].text, '2');
+    assert.equal(twoH2SO4[0].script, undefined, 'Leading coefficient 2 must not be subscripted');
+  }
+
+  // Non-chemical labels and units must NOT be subscripted
+  for (const safe of ['Q14', 'Ch.7', 'PWO128', '1273 K', 'SN1', '1273K', '2D', '10A2']) {
+    const tokens = parseRichPdfText(safe);
+    assert.equal(
+      tokens.some((t) => t.kind === 'text' && t.script === 'sub'),
+      false,
+      `Must NOT subscript non-chemical token "${safe}"`
+    );
+  }
+});
+
+test('converts plain ASCII sqrt(...), sqrt (...), and Unicode √ into real vector sqrt tokens', () => {
+  const cases: Array<[string, string]> = [
+    ['sqrt(2):1', '2'],
+    ['sqrt (2):1', '2'],
+    ['√2:1', '2'],
+    ['1/sqrt(2)', '2'],
+    ['sqrt(3)/2', '3'],
+    ['√(3)/2', '3'],
+    ['sqrt((2))', '(2)'],
+  ];
+
+  for (const [input, expectedInner] of cases) {
+    const tokens = parseRichPdfText(input);
+    const sqrtTok = tokens.find((t) => t.kind === 'sqrt');
+    assert.ok(sqrtTok && sqrtTok.kind === 'sqrt', `Expected vector sqrt token for "${input}"`);
+    const innerText = sqrtTok.inner
+      .filter((t): t is Extract<typeof t, { kind: 'text' }> => t.kind === 'text')
+      .map((t) => t.text)
+      .join('');
+    assert.equal(innerText, expectedInner, `Unexpected sqrt inner content for "${input}"`);
+    assert.equal(
+      formatPdfPlainText(input).includes('sqrt ('),
+      false,
+      `Plain text should not keep spaced "sqrt (" for "${input}"`
+    );
+  }
+
+  // Nested expression inside sqrt(...) keeps superscripts
+  const nested = parseRichPdfText('sqrt(a^2 + b^2)');
+  const nestedSqrt = nested.find((t) => t.kind === 'sqrt');
+  assert.ok(nestedSqrt && nestedSqrt.kind === 'sqrt');
+  assert.ok(
+    nestedSqrt.inner.some((t) => t.kind === 'text' && t.script === 'sup' && t.text === '2'),
+    'Expected superscript 2 inside sqrt(a^2 + b^2)'
+  );
+
+  // Should not false-match identifier suffix or hang on unclosed sqrt(
+  const idToks = parseRichPdfText('mysqrt(2)');
+  assert.equal(idToks.some((t) => t.kind === 'sqrt'), false);
+  const unclosed = parseRichPdfText('sqrt(2');
+  assert.equal(unclosed.some((t) => t.kind === 'sqrt'), false);
+});
+
+test('renders alpha symbol consistently for Unicode α, inline $\\alpha$, and bare \\alpha', () => {
+  for (const input of [
+    'two successive α-emissions',
+    'two successive $\\alpha$-emissions',
+    'two successive \\alpha-emissions',
+  ]) {
+    const tokens = parseRichPdfText(input);
+    assert.ok(
+      tokens.some((t) => t.kind === 'text' && t.font === 'symbol' && t.text === 'a'),
+      `Expected PDF Symbol glyph 'a' for α in "${input}"`
+    );
+    const plain = formatPdfPlainText(input);
+    assert.equal(plain, 'two successive alpha-emissions', `Unexpected plain text for "${input}"`);
+  }
+});
+
 
 

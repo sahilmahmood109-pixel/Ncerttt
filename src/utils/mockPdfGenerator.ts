@@ -1,6 +1,11 @@
 import { savePdfFile } from './savePdfFile';
 import { loadJsPdf } from './jspdfLoader';
 import {
+  extractImageUrls,
+  preloadPdfImages,
+  type PdfEmbeddedImage,
+} from './pdfImageLoader';
+import {
   deduplicateOptionText,
   drawRichLines,
   formatPdfPlainText,
@@ -15,6 +20,164 @@ import {
   SECTION_SHORT_LABELS,
   SUBJECT_LABELS,
 } from '../types/ncert';
+
+type RichLines = ReturnType<typeof layoutRichLines>;
+
+type ContentBlock =
+  | { kind: 'text'; text: string }
+  | { kind: 'image'; url: string };
+
+type LaidOutBlock =
+  | { kind: 'text'; lines: RichLines; heightMm: number }
+  | {
+      kind: 'image';
+      url: string;
+      img: PdfEmbeddedImage;
+      drawW: number;
+      drawH: number;
+      heightMm: number;
+    }
+  | { kind: 'missing-image'; url: string; heightMm: number };
+
+const IMG_BLOCK_SPLIT_RE = /\[\[IMG:((?:https?:\/\/|\/)[^\]]+)\]\]/g;
+const PX_TO_MM = 25.4 / 110;
+const IMAGE_GAP_BOTTOM_MM = 2;
+const MISSING_IMAGE_HEIGHT_MM = 5.2;
+
+function splitContentBlocks(raw: string): ContentBlock[] {
+  if (!raw) return [];
+  const blocks: ContentBlock[] = [];
+  IMG_BLOCK_SPLIT_RE.lastIndex = 0;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = IMG_BLOCK_SPLIT_RE.exec(raw)) !== null) {
+    const textSlice = raw.slice(lastIndex, match.index).trim();
+    if (textSlice) {
+      blocks.push({ kind: 'text', text: textSlice });
+    }
+    const imgUrl = match[1]?.trim();
+    if (imgUrl) {
+      blocks.push({ kind: 'image', url: imgUrl });
+    }
+    lastIndex = match.index + match[0].length;
+  }
+
+  const tail = raw.slice(lastIndex).trim();
+  if (tail) {
+    blocks.push({ kind: 'text', text: tail });
+  }
+  return blocks;
+}
+
+function layoutContentBlocks(
+  doc: Parameters<typeof layoutRichLines>[0],
+  raw: string,
+  imageMap: Map<string, PdfEmbeddedImage>,
+  opts: {
+    maxWidthMm: number;
+    maxImageHeightMm: number;
+    fontSizePt: number;
+    baseLineHeightMm: number;
+    style: 'normal' | 'bold';
+  }
+): { blocks: LaidOutBlock[]; totalHeightMm: number } {
+  const rawBlocks = splitContentBlocks(raw);
+  const blocks: LaidOutBlock[] = [];
+  let totalHeightMm = 0;
+
+  for (const block of rawBlocks) {
+    if (block.kind === 'text') {
+      const tokens = parseRichPdfText(block.text);
+      const lines = layoutRichLines(doc, tokens, opts.maxWidthMm, opts.fontSizePt, opts.style);
+      const heightMm = getRichLinesTotalHeight(lines, opts.baseLineHeightMm);
+      blocks.push({ kind: 'text', lines, heightMm });
+      totalHeightMm += heightMm;
+    } else {
+      const img = imageMap.get(block.url);
+      if (!img || img.width <= 0 || img.height <= 0) {
+        blocks.push({ kind: 'missing-image', url: block.url, heightMm: MISSING_IMAGE_HEIGHT_MM });
+        totalHeightMm += MISSING_IMAGE_HEIGHT_MM;
+      } else {
+        const naturalW = img.width * PX_TO_MM;
+        const naturalH = img.height * PX_TO_MM;
+        const scale = Math.min(
+          1,
+          opts.maxWidthMm / naturalW,
+          opts.maxImageHeightMm / naturalH
+        );
+        const drawW = Math.max(8, naturalW * scale);
+        const drawH = Math.max(6, naturalH * scale);
+        const heightMm = drawH + IMAGE_GAP_BOTTOM_MM + 1; // +1mm padding for light border
+        blocks.push({ kind: 'image', url: block.url, img, drawW, drawH, heightMm });
+        totalHeightMm += heightMm;
+      }
+    }
+  }
+
+  return { blocks, totalHeightMm };
+}
+
+function drawContentBlocks(
+  doc: Parameters<typeof drawRichLines>[0],
+  blocks: LaidOutBlock[],
+  x: number,
+  startY: number,
+  ensureSpaceY: (currentY: number, neededMm: number) => number,
+  opts: {
+    fontSizePt: number;
+    baseLineHeightMm: number;
+    style: 'normal' | 'bold';
+    color: [number, number, number];
+    imageIndentMm?: number;
+  }
+): number {
+  let y = startY;
+  const imgX = x + (opts.imageIndentMm ?? 0);
+
+  for (const block of blocks) {
+    if (block.kind === 'text') {
+      y = ensureSpaceY(y, block.heightMm);
+      y = drawRichLines(doc, block.lines, x, y, {
+        fontSizePt: opts.fontSizePt,
+        baseLineHeightMm: opts.baseLineHeightMm,
+        style: opts.style,
+        color: opts.color,
+      });
+    } else if (block.kind === 'image') {
+      y = ensureSpaceY(y, block.heightMm);
+      const drawY = y + 0.5;
+      try {
+        doc.setDrawColor(228, 228, 231);
+        doc.setLineWidth(0.2);
+        doc.rect(imgX - 0.5, drawY - 0.5, block.drawW + 1, block.drawH + 1, 'S');
+        doc.addImage(
+          block.img.dataUrl,
+          block.img.format,
+          imgX,
+          drawY,
+          block.drawW,
+          block.drawH
+        );
+      } catch {
+        doc.setFont('helvetica', 'italic');
+        doc.setFontSize(8);
+        doc.setTextColor(140, 140, 150);
+        doc.text('[Diagram unavailable]', imgX, drawY + 3.2);
+      }
+      y += block.heightMm;
+    } else {
+      y = ensureSpaceY(y, block.heightMm);
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(8);
+      doc.setTextColor(140, 140, 150);
+      doc.text('[Diagram unavailable]', imgX, y + 3.2);
+      y += block.heightMm;
+    }
+  }
+
+  return y;
+}
 
 export interface MockPdfOptions {
   title: string;
@@ -67,6 +230,23 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
   } = options;
 
   const jsPDF = await loadJsPdf();
+  const imageUrls: string[] = [];
+  for (const q of questions) {
+    if (q.prompt) imageUrls.push(...extractImageUrls(q.prompt));
+    if (q.plainPrompt) imageUrls.push(...extractImageUrls(q.plainPrompt));
+    if (q.assertion) imageUrls.push(...extractImageUrls(q.assertion));
+    if (q.reason) imageUrls.push(...extractImageUrls(q.reason));
+    if (Array.isArray(q.options)) {
+      for (const opt of q.options) {
+        if (opt) imageUrls.push(...extractImageUrls(opt));
+      }
+    }
+    if (includeExplanations && q.explanation) {
+      imageUrls.push(...extractImageUrls(q.explanation));
+    }
+  }
+  const pdfImages = await preloadPdfImages(imageUrls);
+
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
@@ -91,11 +271,16 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
 
   let y = marginTop;
 
-  const ensureSpace = (neededMm: number) => {
-    if (y + neededMm > maxY) {
+  const ensureSpaceY = (currentY: number, neededMm: number): number => {
+    if (currentY + neededMm > maxY && currentY > marginTop + 0.5) {
       doc.addPage();
-      y = marginTop;
+      return marginTop;
     }
+    return currentY;
+  };
+
+  const ensureSpace = (neededMm: number) => {
+    y = ensureSpaceY(y, neededMm);
   };
 
   // =========================================================================
@@ -215,15 +400,33 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
       q.section === 'ar' && q.assertion && q.reason
         ? `Assertion (A): ${q.assertion}\nReason (R): ${q.reason}`
         : q.prompt || q.plainPrompt || '';
-    const promptTokens = parseRichPdfText(rawPrompt);
-    const promptLines = layoutRichLines(doc, promptTokens, contentWidth, 9.5, 'normal');
-    const promptHeight = getRichLinesTotalHeight(promptLines, 4.6);
+    const promptLayout = layoutContentBlocks(doc, rawPrompt, pdfImages, {
+      maxWidthMm: contentWidth,
+      maxImageHeightMm: 110,
+      fontSizePt: 9.5,
+      baseLineHeightMm: 4.6,
+      style: 'normal',
+    });
+    const promptHeight = promptLayout.totalHeightMm;
 
     const optionColWidth = (contentWidth - 6) / 2;
-    const optionEntries = (q.options || []).map((opt, optIdx) => {
+    const rawOptions = q.options || [];
+    const hasOptionImage = rawOptions.some((opt) => extractImageUrls(opt || '').length > 0);
+
+    const optionEntries = rawOptions.map((opt, optIdx) => {
       const cleanedOpt = deduplicateOptionText(opt || '');
-      const tokens = parseRichPdfText(`(${optIdx + 1}) ${cleanedOpt}`);
+      const labeledOpt = `(${optIdx + 1}) ${cleanedOpt}`;
+      if (hasOptionImage) {
+        return {
+          labeledOpt,
+          tokens: [] as ReturnType<typeof parseRichPdfText>,
+          singleLineW: Infinity,
+          hasNewline: true,
+        };
+      }
+      const tokens = parseRichPdfText(labeledOpt);
       return {
+        labeledOpt,
         tokens,
         singleLineW: measureRichSingleLineWidth(doc, tokens, 9, 'normal'),
         hasNewline: tokens.some((t) => t.kind === 'newline'),
@@ -231,13 +434,27 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
     });
 
     const canUseTwoColOptions =
+      !hasOptionImage &&
       optionEntries.length >= 2 &&
       optionEntries.every((entry) => !entry.hasNewline && entry.singleLineW <= optionColWidth - 2.5);
 
-    const optionLinesList = optionEntries.map((entry) => {
-      const wrapWidth = canUseTwoColOptions ? optionColWidth - 2 : contentWidth - 4;
-      return layoutRichLines(doc, entry.tokens, wrapWidth, 9, 'normal');
-    });
+    const optionLinesList = canUseTwoColOptions
+      ? optionEntries.map((entry) =>
+          layoutRichLines(doc, entry.tokens, optionColWidth - 2, 9, 'normal')
+        )
+      : [];
+
+    const optionBlockLayouts = !canUseTwoColOptions
+      ? optionEntries.map((entry) =>
+          layoutContentBlocks(doc, entry.labeledOpt, pdfImages, {
+            maxWidthMm: contentWidth - 8,
+            maxImageHeightMm: 62,
+            fontSizePt: 9,
+            baseLineHeightMm: 4.4,
+            style: 'normal',
+          })
+        )
+      : [];
 
     let optionsBlockHeight = 0;
     if (canUseTwoColOptions) {
@@ -249,14 +466,18 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
         optionsBlockHeight += Math.max(leftH, rightH) + 1.5;
       }
     } else {
-      optionsBlockHeight = optionLinesList.reduce(
-        (sum, lines) => sum + getRichLinesTotalHeight(lines, 4.4) + 1.4,
+      optionsBlockHeight = optionBlockLayouts.reduce(
+        (sum, layout) => sum + layout.totalHeightMm + 1.4,
         0
       );
     }
 
     const totalBlockHeight = 5.5 + promptHeight + 2.5 + optionsBlockHeight + 5;
-    ensureSpace(totalBlockHeight);
+    if (totalBlockHeight <= maxY - marginTop) {
+      ensureSpace(totalBlockHeight);
+    } else {
+      ensureSpace(5.5 + Math.min(promptHeight, 40));
+    }
 
     // Question number & right-aligned chapter/section tag on dedicated header row
     doc.setFont('helvetica', 'bold');
@@ -270,16 +491,17 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
     doc.text(sanitizePdfText(metaTag), pageWidth - marginX, y, { align: 'right' });
     y += 4.8;
 
-    // Rich vector prompt text (LaTeX / subscripts / superscripts / stacked fractions / symbols)
-    y = drawRichLines(doc, promptLines, marginX, y, {
+    // Rich vector prompt text + embedded diagrams
+    y = drawContentBlocks(doc, promptLayout.blocks, marginX, y, ensureSpaceY, {
       fontSizePt: 9.5,
       baseLineHeightMm: 4.6,
       style: 'normal',
       color: [24, 24, 27],
+      imageIndentMm: 1,
     });
     y += 1.6;
 
-    // Rich vector options
+    // Rich vector options (+ embedded option diagrams in single-column mode)
     if (canUseTwoColOptions) {
       for (let i = 0; i < optionLinesList.length; i += 2) {
         const leftLines = optionLinesList[i];
@@ -303,12 +525,13 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
         y = Math.max(leftEnd, rightEnd) + 1.5;
       }
     } else {
-      optionLinesList.forEach((lines) => {
-        y = drawRichLines(doc, lines, marginX + 2, y, {
+      optionBlockLayouts.forEach((layout) => {
+        y = drawContentBlocks(doc, layout.blocks, marginX + 2, y, ensureSpaceY, {
           fontSizePt: 9,
           baseLineHeightMm: 4.4,
           style: 'normal',
           color: [39, 39, 42],
+          imageIndentMm: 4,
         });
         y += 1.4;
       });
@@ -316,6 +539,7 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
 
     // Subtle separator line
     y += 1.8;
+    ensureSpace(4);
     doc.setDrawColor(236, 236, 240);
     doc.setLineWidth(0.2);
     doc.line(marginX, y, pageWidth - marginX, y);
@@ -477,12 +701,20 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
         const headerLines = layoutRichLines(doc, headerTokens, contentWidth, 8.5, 'bold');
         const headerH = getRichLinesTotalHeight(headerLines, 4.3);
 
-        const expTokens = parseRichPdfText(rawExp);
-        const expLines = layoutRichLines(doc, expTokens, contentWidth - 4, 8.5, 'normal');
-        const expH = getRichLinesTotalHeight(expLines, 4.1);
+        const expLayout = layoutContentBlocks(doc, rawExp, pdfImages, {
+          maxWidthMm: contentWidth - 4,
+          maxImageHeightMm: 100,
+          fontSizePt: 8.5,
+          baseLineHeightMm: 4.1,
+          style: 'normal',
+        });
 
-        const blockH = headerH + expH + 4.5;
-        ensureSpace(blockH);
+        const blockH = headerH + expLayout.totalHeightMm + 4.5;
+        if (blockH <= maxY - marginTop) {
+          ensureSpace(blockH);
+        } else {
+          ensureSpace(headerH + 12);
+        }
 
         y = drawRichLines(doc, headerLines, marginX, y, {
           fontSizePt: 8.5,
@@ -492,11 +724,12 @@ export async function generateCustomMockPdf(options: MockPdfOptions): Promise<st
         });
         y += 0.8;
 
-        y = drawRichLines(doc, expLines, marginX + 3, y, {
+        y = drawContentBlocks(doc, expLayout.blocks, marginX + 3, y, ensureSpaceY, {
           fontSizePt: 8.5,
           baseLineHeightMm: 4.1,
           style: 'normal',
           color: [63, 63, 70],
+          imageIndentMm: 0,
         });
         y += 3.2;
       });

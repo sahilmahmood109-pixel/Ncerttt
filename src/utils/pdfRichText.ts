@@ -345,6 +345,31 @@ function readBraceGroup(str: string, start: number): { content: string; end: num
 }
 
 /**
+ * Reads a balanced `(...)` group starting at `start` (pointing at `(`).
+ * Returns the inner substring and the index immediately after the closing `)`,
+ * or null if unclosed.
+ */
+function readParenGroup(str: string, start: number): { content: string; end: number } | null {
+  if (str[start] !== '(') return null;
+  let depth = 0;
+  for (let i = start; i < str.length; i++) {
+    const ch = str[i];
+    if (ch === '\\' && i + 1 < str.length) {
+      i++;
+      continue;
+    }
+    if (ch === '(') depth++;
+    else if (ch === ')') {
+      depth--;
+      if (depth === 0) {
+        return { content: str.slice(start + 1, i), end: i + 1 };
+      }
+    }
+  }
+  return null;
+}
+
+/**
  * Reads a LaTeX argument: either a balanced `{...}` group, a `\cmd`, or a single char.
  */
 function readLatexArg(str: string, start: number): { content: string; end: number } {
@@ -738,6 +763,52 @@ function parseLatexToTokens(
       continue;
     }
 
+    // Plain ASCII `sqrt(x)` or `sqrt (x)` -> vector square root token
+    if (
+      (ch === 's' || ch === 'S') &&
+      (i === 0 || !/[A-Za-z]/.test(input[i - 1]))
+    ) {
+      const sqrtMatch = /^sqrt\s*\(/i.exec(input.slice(i));
+      if (sqrtMatch) {
+        const parenIdx = i + sqrtMatch[0].length - 1;
+        const grp = readParenGroup(input, parenIdx);
+        if (grp) {
+          out.push({
+            kind: 'sqrt',
+            inner: parseLatexToTokens(grp.content, 'normal', false, false, true),
+          });
+          i = grp.end;
+          continue;
+        }
+      }
+    }
+
+    // Unicode `√(x)` or `√2` -> vector square root token with overline bar
+    if (ch === '√') {
+      let cursor = i + 1;
+      while (cursor < input.length && input[cursor] === ' ') cursor++;
+      if (input[cursor] === '(') {
+        const grp = readParenGroup(input, cursor);
+        if (grp) {
+          out.push({
+            kind: 'sqrt',
+            inner: parseLatexToTokens(grp.content, 'normal', false, false, true),
+          });
+          i = grp.end;
+          continue;
+        }
+      }
+      const atomMatch = /^(\d+(?:\.\d+)?|[A-Za-z])/.exec(input.slice(cursor));
+      if (atomMatch) {
+        out.push({
+          kind: 'sqrt',
+          inner: parseLatexToTokens(atomMatch[1], 'normal', false, false, true),
+        });
+        i = cursor + atomMatch[1].length;
+        continue;
+      }
+    }
+
     // Plain character run until next special delimiter
     let j = i;
     while (
@@ -747,9 +818,15 @@ function parseLatexToTokens(
       input[j] !== '^' &&
       input[j] !== '{' &&
       input[j] !== '}' &&
+      input[j] !== '√' &&
       !input.startsWith('[[SUB:', j) &&
       !input.startsWith('[[SUP:', j) &&
-      !input.startsWith('[[U:', j)
+      !input.startsWith('[[U:', j) &&
+      !(
+        (input[j] === 's' || input[j] === 'S') &&
+        (j === 0 || !/[A-Za-z]/.test(input[j - 1])) &&
+        /^sqrt\s*\(/i.test(input.slice(j))
+      )
     ) {
       j++;
     }
@@ -772,7 +849,7 @@ function parseLatexToTokens(
  * `Ag2CrO4`, `H3O+`, `Ca^2+` without affecting `Q28`, `Ch.1`, `1273 K`, or `Nylon-6`.
  */
 const CHEM_FORMULA_RE =
-  /(?<![A-Za-z0-9])((?:(?:[A-Z][a-z]?|\([A-Z][a-z]?[A-Za-z0-9]*\))(\d*)){2,}|[A-Z][a-z]?\d+(?:\([A-Z][a-z0-9]*\)\d*)*)(\d?[+-])?(?![A-Za-z0-9])/g;
+  /(?<![A-Za-z0-9])(?:(\d+)(?=[A-Z]))?((?:(?:[A-Z][a-z]?|\([A-Z][a-z]?[A-Za-z0-9]*\))(\d*)){2,}|[A-Z][a-z]?\d+(?:\([A-Z][a-z0-9]*\)\d*)*)(\d?[+-])?(?![A-Za-z0-9])/g;
 
 const NON_CHEM_TOKENS = new Set([
   'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9',
@@ -803,26 +880,32 @@ function applyChemAutoScripts(tokens: RichToken[]): RichToken[] {
 
     while ((m = CHEM_FORMULA_RE.exec(text)) !== null) {
       const full = m[0];
-      // Must contain at least one digit (skip plain words like "CO", "Na", "Al", "In", "No")
-      if (!/\d/.test(full) || NON_CHEM_TOKENS.has(full)) continue;
+      const coeff = m[1] || '';
+      const formulaWithCharge = m[2] + (m[4] || '');
+      const bodyPart = m[2];
+      const chargePart = m[4] || '';
+
+      // Must contain at least one digit inside the formula itself (skip plain words like "CO", "Na", "1273K", "2D")
+      if (!/\d/.test(formulaWithCharge) || NON_CHEM_TOKENS.has(formulaWithCharge)) continue;
       // Avoid transforming module question codes like `PWO128`, `PWO111`, `CBO042`
-      if (/^[A-Z]{3}\d{2,4}$/.test(full)) continue;
+      if (/^[A-Z]{3}\d{2,4}$/.test(formulaWithCharge)) continue;
       // Avoid transforming question/chapter labels like `Q14`, `Ch12`, `Page2`, `Option3`
-      if (/^(?:Q|Ch|Page|Eq|Fig|Ex|Sec|No|Vol|Part|Item|Step|Type|Case|Set|Row|Col|SN|E|M|V|T|R|A|B)\d+$/.test(full)) {
+      if (/^(?:Q|Ch|Page|Eq|Fig|Ex|Sec|No|Vol|Part|Item|Step|Type|Case|Set|Row|Col|SN|E|M|V|T|R|A|B)\d+$/.test(formulaWithCharge)) {
         // Keep real diatomic/polyatomic elements like B2, C2, N2, O2, H2, F2, P4, S8
-        if (!/^(?:B|C|N|O|H|F|P|S|I|Br|Cl)\d+$/.test(full)) continue;
+        if (!/^(?:B|C|N|O|H|F|P|S|I|Br|Cl)\d+$/.test(formulaWithCharge)) continue;
+      }
+      // When preceded by a stoichiometric digit (e.g. `3H2` vs `10A2`), single-element formulas must be real molecules
+      if (coeff && /^[A-Z][a-z]?\d+$/.test(bodyPart) && !/^(?:B|C|N|O|H|F|P|S|I|Br|Cl)\d+$/.test(bodyPart)) {
+        continue;
       }
 
       // Require uppercase letter followed by digit/element pattern so words like `a1` don't convert
-      if (!/[A-Z]/.test(full)) continue;
+      if (!/[A-Z]/.test(bodyPart)) continue;
 
-      // Only convert trailing charge (`+`, `-`, `2+`, `2-`) if present directly on formula
-      const chargePart = m[3] || '';
-      const bodyPart = chargePart ? full.slice(0, full.length - chargePart.length) : full;
-
-      // Emit prefix text
-      if (m.index > lastIdx) {
-        result.push({ ...tok, text: text.slice(lastIdx, m.index) });
+      // Emit prefix text (including any leading stoichiometric coefficient in normal script)
+      const prefixEnd = m.index + coeff.length;
+      if (prefixEnd > lastIdx) {
+        result.push({ ...tok, text: text.slice(lastIdx, prefixEnd) });
       }
 
       // Split bodyPart into letters/parens (normal) and digits (sub)

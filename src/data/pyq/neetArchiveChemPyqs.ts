@@ -1361,7 +1361,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "The radius of a Bohr orbit is given by $r_n = n^2 r_1$. For the first excited state, $n=2$, so the radius is $2^2 \times 0.53$ Å $= 4 \times 0.53$ Å $= 2.12$ Å."
     ],
     [
-      "Number of neutrons in a parent nucleus, which gives nucleus after two successive -emissions would be",
+      "Number of neutrons in a parent nucleus, which gives nucleus after two successive β-emissions would be",
       [
         "9",
         "6",
@@ -1771,7 +1771,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "In $MgSO_4$, the small size of the $Mg^{2+}$ ion leads to a high hydration enthalpy that is greater than its lattice energy, making it highly soluble. For heavier sulfates like $BaSO_4$ and $SrSO_4$, lattice energy dominates."
     ],
     [
-      "A nuclide of an alkaline earth metal undergoes radioactive decay by emission of three -particles in succession. The group of the periodic table to which the resulting daughter element would belong is",
+      "A nuclide of an alkaline earth metal undergoes radioactive decay by emission of three α-particles in succession. The group of the periodic table to which the resulting daughter element would belong is",
       [
         "Gr.13",
         "Gr. 17",
