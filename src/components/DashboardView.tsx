@@ -581,7 +581,7 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                     {last7Days.map((day) => (
                       <div key={day.key} className="flex flex-col items-center gap-1.5">
                         <div
-                          title={`${day.key}: ${day.attempted} Qs`}
+                          title={`${day.key}: ${day.attempted} ${day.attempted === 1 ? 'Q' : 'Qs'}`}
                           className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border-2 border-b-[3px] transition-all ${
                             day.completed
                               ? 'bg-emerald-500 border-emerald-600 border-b-emerald-700 text-white'
@@ -773,7 +773,9 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
                         ? 'card due today'
                         : 'cards due today'
                       : stats.activeMistakes > 0
-                      ? 'mistakes due'
+                      ? stats.activeMistakes === 1
+                        ? 'mistake due'
+                        : 'mistakes due'
                       : 'cards ready'}
                   </span>
                 </div>

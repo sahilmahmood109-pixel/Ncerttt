@@ -1974,7 +1974,7 @@ export default function App() {
                 <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 text-xs font-medium">
                   <div className="flex items-center gap-2 min-w-0">
                     <CloudOff className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
-                    <span>Cloud sync abhi available nahi hai.</span>
+                    <span>Cloud sync is currently unavailable.</span>
                   </div>
                   <button
                     type="button"

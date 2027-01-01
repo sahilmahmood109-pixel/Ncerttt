@@ -118,26 +118,38 @@ async function fetchImageBlob(url: string, timeoutMs: number): Promise<Blob | nu
   }
 }
 
-async function readSvgFallbackDimensions(blob: Blob): Promise<{ width: number; height: number }> {
+const SVG_VB_NUM_PATTERN = '[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?';
+const SVG_VIEWBOX_RE = new RegExp(
+  `viewBox\\s*=\\s*["']\\s*${SVG_VB_NUM_PATTERN}(?:\\s*,\\s*|\\s+)${SVG_VB_NUM_PATTERN}(?:\\s*,\\s*|\\s+)(${SVG_VB_NUM_PATTERN})(?:\\s*,\\s*|\\s+)(${SVG_VB_NUM_PATTERN})\\s*["']`,
+  'i'
+);
+
+async function readSvgDimensions(
+  blob: Blob
+): Promise<{ width: number; height: number; hasExplicitSize: boolean } | null> {
   try {
     const text = await blob.text();
-    const viewBoxMatch = text.match(/viewBox\s*=\s*["']\s*[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+([\d.]+)\s*["']/i);
+    const viewBoxMatch = text.match(SVG_VIEWBOX_RE);
+    const svgOpenTagMatch = text.match(/<svg\b[^>]*>/i);
+    const svgOpenTag = svgOpenTagMatch ? svgOpenTagMatch[0] : '';
+    const wMatch = svgOpenTag.match(/\bwidth\s*=\s*["']\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(?:px)?\s*["']/i);
+    const hMatch = svgOpenTag.match(/\bheight\s*=\s*["']\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(?:px)?\s*["']/i);
+    const hasExplicitSize = Boolean(wMatch && hMatch);
+
     if (viewBoxMatch) {
       const w = parseFloat(viewBoxMatch[1]);
       const h = parseFloat(viewBoxMatch[2]);
-      if (w > 0 && h > 0) return { width: w, height: h };
+      if (w > 0 && h > 0) return { width: w, height: h, hasExplicitSize };
     }
-    const wMatch = text.match(/\bwidth\s*=\s*["']([\d.]+)/i);
-    const hMatch = text.match(/\bheight\s*=\s*["']([\d.]+)/i);
     if (wMatch && hMatch) {
       const w = parseFloat(wMatch[1]);
       const h = parseFloat(hMatch[1]);
-      if (w > 0 && h > 0) return { width: w, height: h };
+      if (w > 0 && h > 0) return { width: w, height: h, hasExplicitSize: true };
     }
   } catch {
     // ignore parsing error
   }
-  return { width: 800, height: 600 };
+  return null;
 }
 
 function loadHtmlImage(objectUrl: string, timeoutMs: number): Promise<HTMLImageElement> {
@@ -182,10 +194,15 @@ async function blobToEmbeddedImage(blob: Blob, sourceUrl: string, timeoutMs: num
     let srcW = img.naturalWidth || img.width || 0;
     let srcH = img.naturalHeight || img.height || 0;
 
-    if ((srcW <= 0 || srcH <= 0) && isSvg) {
-      const fallback = await readSvgFallbackDimensions(blob);
-      srcW = fallback.width;
-      srcH = fallback.height;
+    if (isSvg) {
+      const svgDims = await readSvgDimensions(blob);
+      if (svgDims && (!svgDims.hasExplicitSize || srcW <= 0 || srcH <= 0)) {
+        srcW = svgDims.width;
+        srcH = svgDims.height;
+      } else if (srcW <= 0 || srcH <= 0) {
+        srcW = 800;
+        srcH = 600;
+      }
     }
 
     if (srcW <= 0 || srcH <= 0) return null;

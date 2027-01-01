@@ -644,7 +644,7 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
       <section className="space-y-4">
           {/* Chapter Filter Strip + Search + Status + Jump */}
           <div className="space-y-3">
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 px-0.5 scroll-px-1 no-scrollbar">
               <button
                 type="button"
                 onClick={() => setTopicFilter('all')}
@@ -779,7 +779,7 @@ export const OrganicLabView: React.FC<OrganicLabViewProps> = ({
                     onChange={(e) => setJumpInput(e.target.value)}
                     placeholder="#1–328"
                     aria-label="Jump to reaction blank number"
-                    className="w-20 h-10 px-2.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-xs font-mono font-bold tabular-nums text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-teal-500"
+                    className="w-24 min-w-[6rem] h-10 px-2.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#14151D] text-xs font-mono font-bold tabular-nums text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-teal-500"
                   />
                   <button
                     type="submit"

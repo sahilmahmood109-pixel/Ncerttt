@@ -553,7 +553,7 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                 <span>NCERT PageWise</span>
               </h1>
               <p className="text-sm font-semibold text-zinc-600 dark:text-zinc-300 max-w-2xl leading-relaxed">
-                Har NCERT page ki clean digital copy aur usi page ke NEET MCQs — ek tab par line-by-line padho, doosre tab par turant practice karo.
+                A clean digital copy of every NCERT page paired with page-specific NEET MCQs — read line by line in one tab, and practice immediately in the other.
               </p>
 
               {/* Overall Mastery Progress Bar */}
@@ -1247,7 +1247,7 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
           {activePage.mcqs.length === 0 ? (
             <div className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-8 text-center space-y-3">
               <p className="text-sm font-bold text-zinc-600 dark:text-zinc-300">
-                Is page par koi MCQ-worthy statement nahi mila (e.g. Exercises / blank page).
+                No MCQ-worthy statements found on this page (e.g. Exercises / blank page).
               </p>
               {activePageIndex < activeChapter.pages.length - 1 && (
                 <button
@@ -1510,7 +1510,7 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                   <div className="py-8 text-center space-y-2">
                     <Loader2 className="w-5 h-5 animate-spin mx-auto text-amber-500" />
                     <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
-                      Summary load ho rahi hai...
+                      Loading summary...
                     </p>
                   </div>
                 )}

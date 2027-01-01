@@ -324,7 +324,7 @@ export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
                 NCERT Crux
               </h1>
               <p className="text-sm font-medium text-zinc-600 dark:text-zinc-300 max-w-2xl">
-                Poore NCERT Biology & Chemistry ka nichod — Shapes & Sizes, Scientists, Years, Examples, Inorganic Trends & Exceptions, aur Named Organic Reactions, har ek ke alag Detailed Notes + Tap to Reveal ke saath.
+                The essence of NCERT Biology &amp; Chemistry — Shapes &amp; Sizes, Scientists, Years, Examples, Inorganic Trends &amp; Exceptions, and Named Organic Reactions, each with dedicated Detailed Notes and Tap to Reveal.
               </p>
             </div>
 
@@ -354,7 +354,7 @@ export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
           <div className="flex items-center gap-2 px-1">
             <Microscope className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <h2 className="text-sm font-black uppercase tracking-wider text-zinc-700 dark:text-zinc-200">
-              Biology NCERT Crux (4 Modules)
+              Biology NCERT Crux ({bioCats.length} {bioCats.length === 1 ? 'Module' : 'Modules'})
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -367,7 +367,7 @@ export const CruxView: React.FC<CruxViewProps> = ({ userUid, onNotify }) => {
           <div className="flex items-center gap-2 px-1">
             <FlaskConical className="w-4 h-4 text-sky-600 dark:text-sky-400" />
             <h2 className="text-sm font-black uppercase tracking-wider text-zinc-700 dark:text-zinc-200">
-              Chemistry NCERT Crux (3 Modules)
+              Chemistry NCERT Crux ({chemCats.length} {chemCats.length === 1 ? 'Module' : 'Modules'})
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

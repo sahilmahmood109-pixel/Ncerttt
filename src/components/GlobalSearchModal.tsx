@@ -415,7 +415,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                       Quick Searches
                     </p>
                     <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                      Search across {CHAPTERS.length} chapters, {ALL_QUESTIONS.length.toLocaleString()} questions &amp; PYQs, {personalFlashcards.length} flashcards, and {availableShortNotes.length} short note PDF{availableShortNotes.length === 1 ? '' : 's'}.
+                      Search across {CHAPTERS.length} chapters, {ALL_QUESTIONS.length.toLocaleString()} questions &amp; PYQs, {personalFlashcards.length} flashcard{personalFlashcards.length === 1 ? '' : 's'}, and {availableShortNotes.length} short note PDF{availableShortNotes.length === 1 ? '' : 's'}.
                     </p>
                   </div>
 

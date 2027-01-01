@@ -455,7 +455,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                     triggerHaptic(10);
                     setSelectedChapterIds(ZOOLOGY_CHAPTERS.map((c) => c.id));
                   }}
-                  className="px-3 py-1.5 font-extrabold rounded-xl border-2 border-b-[3px] border-emerald-300 border-b-emerald-400 dark:border-emerald-700 dark:border-b-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
+                  className="px-3 py-1.5 font-extrabold rounded-xl border-2 border-b-[3px] border-rose-300 border-b-rose-400 dark:border-rose-700 dark:border-b-rose-900 bg-rose-50/70 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/50 active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
                 >
                   Zoology ({ZOOLOGY_CHAPTERS.length})
                 </button>
@@ -475,7 +475,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                     triggerHaptic(10);
                     setSelectedChapterIds(CHEMISTRY_CHAPTERS.map((c) => c.id));
                   }}
-                  className="px-3 py-1.5 font-extrabold rounded-xl border-2 border-b-[3px] border-teal-300 border-b-teal-400 dark:border-teal-700 dark:border-b-teal-900 bg-teal-50/70 dark:bg-teal-950/30 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/50 active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
+                  className="px-3 py-1.5 font-extrabold rounded-xl border-2 border-b-[3px] border-sky-300 border-b-sky-400 dark:border-sky-700 dark:border-b-sky-900 bg-sky-50/70 dark:bg-sky-950/30 text-sky-700 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-950/50 active:translate-y-[1px] active:border-b-2 transition-all cursor-pointer"
                 >
                   Chemistry ({CHEMISTRY_CHAPTERS.length})
                 </button>
@@ -665,7 +665,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
               <label className="text-xs font-extrabold text-zinc-600 dark:text-zinc-400 uppercase tracking-wide block">
                 Question Formats
               </label>
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <div className="flex flex-wrap gap-2">
                 {(['liners', 'ar', 'mcq', 'pyq', 'module'] as const).map((sec) => {
                   const active = selectedSections.includes(sec);
                   return (
@@ -676,13 +676,13 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                         triggerHaptic(10);
                         toggleSection(sec);
                       }}
-                      className={`px-3.5 py-2.5 rounded-2xl border-2 border-b-[3px] active:translate-y-[1px] active:border-b-2 text-xs font-extrabold transition-all flex items-center justify-between gap-2 cursor-pointer ${
+                      className={`px-3.5 py-2.5 rounded-2xl border-2 border-b-[3px] active:translate-y-[1px] active:border-b-2 text-xs font-extrabold transition-all flex items-center justify-between gap-2 whitespace-nowrap cursor-pointer ${
                         active
                           ? 'border-emerald-400 border-b-emerald-500 dark:border-emerald-500/80 dark:border-b-emerald-600 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-200'
                           : 'border-zinc-200 border-b-zinc-300 dark:border-zinc-800 dark:border-b-zinc-950 bg-white dark:bg-[#191C25] text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
                       }`}
                     >
-                      <span>{SECTION_SHORT_LABELS[sec]}</span>
+                      <span className="whitespace-nowrap">{SECTION_SHORT_LABELS[sec]}</span>
                       <span className="font-mono tabular-nums text-[11px] opacity-80">
                         {poolSectionBreakdown[sec]}
                       </span>
@@ -785,7 +785,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
                   type="range"
                   min={5}
                   max={Math.min(200, matchingPool.length)}
-                  step={5}
+                  step={1}
                   value={Math.min(Math.max(5, questionCount), Math.min(200, matchingPool.length))}
                   onChange={(e) => setQuestionCount(Number(e.target.value))}
                   aria-label="Custom question count slider"
@@ -1081,7 +1081,7 @@ export const MockTestBuilderView: React.FC<MockTestBuilderViewProps> = ({
               {pdfStatus === 'done' && (
                 <div className="p-3 rounded-2xl border-2 border-b-[3px] border-emerald-300 border-b-emerald-400 dark:border-emerald-600/60 bg-emerald-50 dark:bg-emerald-950/35 text-xs font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span className="truncate">Saved: {lastPdfName}</span>
+                  <span className="truncate" title={lastPdfName}>Saved: {lastPdfName}</span>
                 </div>
               )}
 

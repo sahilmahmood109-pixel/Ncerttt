@@ -201,8 +201,8 @@ function slugifyFilename(title: string): string {
   const base = title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 56);
+    .slice(0, 56)
+    .replace(/^-+|-+$/g, '');
   const dateTag = new Date().toISOString().slice(0, 10);
   return `${base || 'neo-prep-mock'}-${dateTag}.pdf`;
 }

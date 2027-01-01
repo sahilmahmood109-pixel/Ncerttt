@@ -386,7 +386,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
               className="px-4 py-2.5 text-xs sm:text-sm font-extrabold rounded-xl border-2 border-b-[4px] border-amber-500/70 border-b-amber-600 bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-500/25 active:translate-y-[2px] active:border-b-2 transition-all whitespace-nowrap shrink-0 inline-flex items-center gap-2 cursor-pointer"
             >
               <NotebookPen className="w-4 h-4 text-amber-500" />
-              <span>Drill {activeMistakesCount} Active Mistakes</span>
+              <span>Drill {activeMistakesCount} Active {activeMistakesCount === 1 ? 'Mistake' : 'Mistakes'}</span>
             </button>
           )}
         </div>
@@ -497,7 +497,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
                             >
                               {row.avgSec}s/Q
                             </strong>{' '}
-                            <span>(target ≤ {row.targetSec}s · {row.count} Qs)</span>
+                            <span>(target ≤ {row.targetSec}s · {row.count} {row.count === 1 ? 'Q' : 'Qs'})</span>
                           </>
                         ) : (
                           <span>No timing data yet · target ≤ {row.targetSec}s</span>
@@ -655,7 +655,7 @@ export const AnalysisView: React.FC<AnalysisViewProps> = React.memo(
                     {weakestChapter.chapter.shortTitle}
                   </strong>{' '}
                   <span className="font-mono tabular-nums">
-                    ({weakestChapter.accuracy}% · {weakestChapter.attempted} Qs)
+                    ({weakestChapter.accuracy}% · {weakestChapter.attempted} {weakestChapter.attempted === 1 ? 'Q' : 'Qs'})
                   </span>
                 </span>
                 <button
