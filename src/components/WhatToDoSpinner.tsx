@@ -13,8 +13,8 @@ type FilterSubject = 'all' | SubjectId;
 
 const FILTER_OPTIONS: { id: FilterSubject; label: string }[] = [
   { id: 'all', label: 'All' },
-  { id: 'botany', label: 'Botany' },
-  { id: 'zoology', label: 'Zoology' },
+  { id: 'botany', label: 'Bot' },
+  { id: 'zoology', label: 'Zoo' },
   { id: 'chemistry', label: 'Chem' },
   { id: 'physics', label: 'Phy' },
 ];
@@ -93,14 +93,12 @@ export const WhatToDoSpinner: React.FC<WhatToDoSpinnerProps> = ({ onStartChapter
     setPicked(null);
     setSpinning(true);
 
-    // Refresh wheel with 8 fresh random chapters from the selected subject
     const freshSlices = pickWheelSlices(pool, 8);
     setSlices(freshSlices);
 
     const n = freshSlices.length;
     const winIdx = Math.floor(Math.random() * n);
     const sliceAngle = 360 / n;
-    // Land top pointer (0 deg) squarely inside winIdx slice
     const targetMod = (360 - (winIdx * sliceAngle + sliceAngle / 2)) % 360;
     const currentMod = ((rotation % 360) + 360) % 360;
     const delta = ((targetMod - currentMod) + 360) % 360;
@@ -124,188 +122,151 @@ export const WhatToDoSpinner: React.FC<WhatToDoSpinnerProps> = ({ onStartChapter
   const sliceAngle = 360 / n;
 
   return (
-    <section className="relative overflow-hidden rounded-3xl border-2 border-b-[6px] border-violet-300 dark:border-violet-700/80 bg-gradient-to-br from-violet-50/90 via-white to-amber-50/70 dark:from-violet-950/35 dark:via-[#15161F] dark:to-amber-950/20 p-4 sm:p-6">
-      {/* Subtle doodle rings */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-8 -right-8 w-28 h-28 rounded-full border-4 border-dashed border-violet-300/50 dark:border-violet-700/40"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-10 -left-8 w-24 h-24 rounded-full border-4 border-dashed border-amber-300/50 dark:border-amber-700/35"
-      />
-
-      <div className="relative space-y-4">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-          <div>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-600 border-b-[2px] border-violet-800 text-white text-[10.5px] font-black uppercase tracking-wider">
-              <Sparkles className="w-3 h-3" />
-              <span>What to do?</span>
-            </span>
-            <h2 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-zinc-50 mt-1 leading-tight">
-              Confused? Spin &amp; Practice a Chapter!
-            </h2>
-          </div>
-
-          {/* Subject Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {FILTER_OPTIONS.map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                disabled={spinning}
-                onClick={() => handleFilterChange(opt.id)}
-                className={`px-2.5 py-1 rounded-xl border-2 text-[11px] font-black cursor-pointer transition-all disabled:opacity-60 ${
-                  filter === opt.id
-                    ? 'bg-violet-600 border-violet-700 border-b-[3px] text-white'
-                    : 'bg-white dark:bg-[#191B26] border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-violet-400'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Wheel + Result Layout */}
-        <div className="flex flex-col md:flex-row items-center gap-5 pt-1">
-          {/* Interactive Spin Wheel */}
-          <div className="relative w-56 h-56 sm:w-64 sm:h-64 shrink-0 select-none">
-            {/* Top Pointer Triangle */}
+    <section className="rounded-2xl border-2 border-b-[4px] border-violet-200 dark:border-violet-800/80 bg-gradient-to-r from-violet-50/80 via-white to-amber-50/50 dark:from-violet-950/30 dark:via-[#15161F] dark:to-amber-950/15 px-3.5 py-3 sm:px-4 sm:py-3.5">
+      <div className="flex items-center gap-3.5 sm:gap-4">
+        {/* Compact Spin Wheel */}
+        <div className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 select-none">
+          <div
+            aria-hidden="true"
+            className="absolute -top-1.5 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-l-[7px] border-l-transparent border-r-[7px] border-r-transparent border-t-[11px] border-t-zinc-900 dark:border-t-white"
+          />
+          <div className="w-full h-full rounded-full border-2 border-zinc-900/15 dark:border-white/20 bg-white dark:bg-zinc-900 p-1 shadow-sm">
             <div
-              aria-hidden="true"
-              className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[20px] border-t-zinc-900 dark:border-t-white drop-shadow-sm"
-            />
-
-            {/* Outer Tactile Rim */}
-            <div className="w-full h-full rounded-full border-4 border-zinc-900/15 dark:border-white/20 bg-white dark:bg-zinc-900 p-1.5 shadow-lg">
-              <div
-                className="w-full h-full rounded-full will-change-transform"
-                style={{
-                  transform: `rotate(${rotation}deg)`,
-                  transition: spinning && !shouldReduceMotion
+              className="w-full h-full rounded-full will-change-transform"
+              style={{
+                transform: `rotate(${rotation}deg)`,
+                transition:
+                  spinning && !shouldReduceMotion
                     ? 'transform 3.2s cubic-bezier(0.12, 0.85, 0.16, 1)'
                     : 'none',
-                }}
-              >
-                <svg viewBox="0 0 200 200" className="w-full h-full">
-                  {slices.map((ch, idx) => {
-                    const start = idx * sliceAngle;
-                    const end = start + sliceAngle;
-                    const midRad = (((start + end) / 2 - 90) * Math.PI) / 180;
-                    const tx = 100 + 62 * Math.cos(midRad);
-                    const ty = 100 + 62 * Math.sin(midRad);
-                    const label = ch.code || ch.shortTitle.slice(0, 6);
-                    return (
-                      <g key={`${ch.id}-${idx}`}>
-                        <path
-                          d={buildSlicePath(100, 100, 98, start, end)}
-                          fill={SLICE_COLORS[idx % SLICE_COLORS.length]}
-                          stroke="#ffffff"
-                          strokeWidth="2"
-                        />
-                        <text
-                          x={tx}
-                          y={ty}
-                          fill="#ffffff"
-                          fontSize="9.5"
-                          fontWeight="900"
-                          textAnchor="middle"
-                          dominantBaseline="middle"
-                          transform={`rotate(${(start + end) / 2 - 90} ${tx} ${ty})`}
-                        >
-                          {label}
-                        </text>
-                      </g>
-                    );
-                  })}
-                </svg>
-              </div>
-            </div>
-
-            {/* Center SPIN Button */}
-            <button
-              type="button"
-              onClick={handleSpin}
-              disabled={spinning}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-16 h-16 rounded-full border-[3px] border-b-[5px] border-zinc-900 bg-white hover:bg-amber-50 dark:bg-[#191B26] dark:border-white text-zinc-900 dark:text-white text-xs font-black uppercase tracking-wider shadow-md active:scale-95 transition-transform cursor-pointer disabled:cursor-wait flex items-center justify-center"
+              }}
             >
-              {spinning ? '...' : 'SPIN'}
-            </button>
+              <svg viewBox="0 0 200 200" className="w-full h-full">
+                {slices.map((ch, idx) => {
+                  const start = idx * sliceAngle;
+                  const end = start + sliceAngle;
+                  const midRad = (((start + end) / 2 - 90) * Math.PI) / 180;
+                  const tx = 100 + 62 * Math.cos(midRad);
+                  const ty = 100 + 62 * Math.sin(midRad);
+                  const label = ch.code || ch.shortTitle.slice(0, 4);
+                  return (
+                    <g key={`${ch.id}-${idx}`}>
+                      <path
+                        d={buildSlicePath(100, 100, 98, start, end)}
+                        fill={SLICE_COLORS[idx % SLICE_COLORS.length]}
+                        stroke="#ffffff"
+                        strokeWidth="2.5"
+                      />
+                      <text
+                        x={tx}
+                        y={ty}
+                        fill="#ffffff"
+                        fontSize="13"
+                        fontWeight="900"
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                        transform={`rotate(${(start + end) / 2 - 90} ${tx} ${ty})`}
+                      >
+                        {label}
+                      </text>
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={handleSpin}
+            disabled={spinning}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-b-[3px] border-zinc-900 bg-white hover:bg-amber-50 dark:bg-[#191B26] dark:border-white text-zinc-900 dark:text-white text-[9px] font-black uppercase tracking-tight shadow-sm active:scale-95 transition-transform cursor-pointer disabled:cursor-wait flex items-center justify-center"
+          >
+            {spinning ? '...' : 'SPIN'}
+          </button>
+        </div>
+
+        {/* Compact Right Controls & Result */}
+        <div className="flex-1 min-w-0 space-y-2">
+          {/* Header Badge + Single-Line Subject Pills */}
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-violet-600 text-white text-[10px] font-black uppercase tracking-wider shrink-0">
+              <Sparkles className="w-2.5 h-2.5" />
+              <span>What to do?</span>
+            </span>
+
+            <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+              {FILTER_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  disabled={spinning}
+                  onClick={() => handleFilterChange(opt.id)}
+                  className={`px-2 py-0.5 rounded-lg border text-[10.5px] font-black whitespace-nowrap shrink-0 cursor-pointer transition-all disabled:opacity-60 ${
+                    filter === opt.id
+                      ? 'bg-violet-600 border-violet-700 text-white'
+                      : 'bg-white dark:bg-[#191B26] border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-violet-400'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          {/* Right Panel: Prompt or Picked Chapter Result */}
-          <div className="flex-1 w-full min-w-0">
-            {picked ? (
-              <motion.div
-                key={picked.id}
-                initial={{ opacity: 0, scale: 0.94, y: 8 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-2xl border-2 border-b-[5px] border-emerald-400 dark:border-emerald-600 bg-white dark:bg-[#191B26] p-4 sm:p-5 space-y-3"
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className={`px-2.5 py-0.5 rounded-full border text-[10.5px] font-black uppercase tracking-wider ${SUBJECT_BADGE[picked.subject]}`}>
-                    {SUBJECT_LABELS[picked.subject]}
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-[10.5px] font-black text-zinc-600 dark:text-zinc-300">
-                    Class {picked.classLevel} · {picked.questionCount} Qs
-                  </span>
-                </div>
-
-                <div>
-                  <p className="text-[11px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                    Your next chapter is
-                  </p>
-                  <h3 className="text-lg sm:text-xl font-black text-zinc-900 dark:text-zinc-50 leading-snug mt-0.5">
-                    {picked.title}
-                  </h3>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => onStartChapter(picked.id, 'study')}
-                    className="px-4 py-2.5 rounded-2xl border-2 border-b-[4px] border-emerald-600 border-b-emerald-700 bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-black inline-flex items-center gap-1.5 cursor-pointer active:translate-y-[2px] active:border-b-2 transition-transform"
-                  >
-                    <span>Practice Now</span>
-                    <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleSpin}
-                    className="px-3.5 py-2.5 rounded-2xl border-2 border-b-[4px] border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:border-violet-400 text-sm font-black inline-flex items-center gap-1.5 cursor-pointer active:translate-y-[2px] active:border-b-2 transition-transform"
-                  >
-                    <RotateCcw className="w-4 h-4 stroke-[2.5]" />
-                    <span>Spin Again</span>
-                  </button>
-                </div>
-              </motion.div>
-            ) : (
-              <div className="rounded-2xl border-2 border-dashed border-violet-300 dark:border-violet-700/80 bg-white/80 dark:bg-[#191B26]/80 p-4 sm:p-5 space-y-2.5 text-center md:text-left">
-                <p className="text-sm sm:text-base font-black text-zinc-800 dark:text-zinc-100">
-                  {spinning
-                    ? 'Picking your lucky chapter...'
-                    : 'Not sure which chapter to study today?'}
-                </p>
-                <p className="text-xs sm:text-sm font-semibold text-zinc-500 dark:text-zinc-400 leading-snug">
-                  Pick a subject above (or keep <span className="font-black text-violet-600 dark:text-violet-400">All</span>), tap <span className="font-black text-zinc-800 dark:text-zinc-200">SPIN</span>, and jump straight into practicing the chapter it lands on!
-                </p>
-                <div className="pt-1">
-                  <button
-                    type="button"
-                    onClick={handleSpin}
-                    disabled={spinning}
-                    className="px-5 py-2.5 rounded-2xl border-2 border-b-[4px] border-violet-700 border-b-violet-800 bg-violet-600 hover:bg-violet-500 text-white text-sm font-black inline-flex items-center gap-2 cursor-pointer active:translate-y-[2px] active:border-b-2 transition-transform disabled:opacity-60"
-                  >
-                    <Sparkles className="w-4 h-4" />
-                    <span>{spinning ? 'Spinning...' : 'Spin the Wheel'}</span>
-                  </button>
-                </div>
+          {/* Result or Compact Action */}
+          {picked ? (
+            <motion.div
+              key={picked.id}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18 }}
+              className="space-y-1.5"
+            >
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className={`px-2 py-0.5 rounded-full border text-[10px] font-black uppercase ${SUBJECT_BADGE[picked.subject]}`}>
+                  {SUBJECT_LABELS[picked.subject]}
+                </span>
+                <span className="text-[10.5px] font-bold text-zinc-500 dark:text-zinc-400 tabular-nums">
+                  Cl {picked.classLevel} · {picked.questionCount} Qs
+                </span>
               </div>
-            )}
-          </div>
+              <p className="text-sm sm:text-[15px] font-black text-zinc-900 dark:text-zinc-50 leading-tight truncate">
+                {picked.title}
+              </p>
+              <div className="flex items-center gap-2 pt-0.5">
+                <button
+                  type="button"
+                  onClick={() => onStartChapter(picked.id, 'study')}
+                  className="px-3 py-1.5 rounded-xl border-2 border-b-[3px] border-emerald-600 bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-black inline-flex items-center gap-1 cursor-pointer active:translate-y-[1px] active:border-b-2 transition-transform"
+                >
+                  <span>Practice</span>
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSpin}
+                  aria-label="Spin again"
+                  className="p-1.5 rounded-xl border-2 border-b-[3px] border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-violet-400 cursor-pointer active:translate-y-[1px] active:border-b-2 transition-transform"
+                >
+                  <RotateCcw className="w-3.5 h-3.5 stroke-[2.5]" />
+                </button>
+              </div>
+            </motion.div>
+          ) : (
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-sm sm:text-[15px] font-black text-zinc-900 dark:text-zinc-50 leading-tight truncate">
+                {spinning ? 'Picking a chapter...' : 'Spin to pick a chapter'}
+              </p>
+              <button
+                type="button"
+                onClick={handleSpin}
+                disabled={spinning}
+                className="px-3 py-1.5 rounded-xl border-2 border-b-[3px] border-violet-700 bg-violet-600 hover:bg-violet-500 text-white text-xs font-black shrink-0 cursor-pointer active:translate-y-[1px] active:border-b-2 transition-transform disabled:opacity-60"
+              >
+                {spinning ? '...' : 'Spin'}
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>
