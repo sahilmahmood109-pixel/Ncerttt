@@ -259,7 +259,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "contains replaceable H[[SUP:+]] ion",
       "gives up a proton",
-      "accepts OH[[SUP:$-$]] from water releasing proton",
+      "accepts OH[[SUP:-]] from water releasing proton",
       "combines with proton from water molecule."
     ],
     3,
@@ -317,9 +317,9 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The basic structural unit of silicates is",
     [
-      "SiO[[SUB:3]][[SUP:2$-$]]",
+      "SiO[[SUB:3]][[SUP:2-]]",
       "SiO${}_{4}^{2-}$",
-      "SiO[[SUP:$-$]]",
+      "SiO[[SUP:-]]",
       "SiO${}_{4}^{4-}$"
     ],
     4,
@@ -351,7 +351,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "SnO[[SUB:2]]\nreacts with acid as well as base. So\nSnO[[SUB:2]]\nis an amphoteric.\n\nSnO[[SUB:2]]\n+ 4HCl $\\rightarrow$ SnCl[[SUB:2]]\n+ 2H[[SUB:2]]O\n\nSnO[[SUB:2]]\n+ 2NaOH $\\rightarrow$ Na[[SUB:2]]SnO[[SUB:3]]\n+ H[[SUB:2]]O\n\nCaO is basic in nature while SiO[[SUB:2]]\nand CO[[SUB:2]]\nare acidic\nin nature."
   ],
   [
-    "Name the two type of the structure of silicate in which one oxygen atom of [SiO[[SUB:4]]][[SUP:4$-$]] is shared?",
+    "Name the two type of the structure of silicate in which one oxygen atom of [SiO[[SUB:4]]][[SUP:4-]] is shared?",
     [
       "Linear chain silicate",
       "Sheet silicate",

@@ -89,10 +89,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following reactions is a decomposition redox reaction?",
     [
-      "P[[SUB:4]](s) + 3OH[[SUP:$-$]](aq) + 3H[[SUB:2]]O(l) $\\rightarrow$ PH[[SUB:3]](g) + 3H[[SUB:2]]PO${}_{2}^{-}$(aq)",
+      "P[[SUB:4]](s) + 3OH[[SUP:-]](aq) + 3H[[SUB:2]]O(l) $\\rightarrow$ PH[[SUB:3]](g) + 3H[[SUB:2]]PO${}_{2}^{-}$(aq)",
       "2Pb(NO[[SUB:3]])[[SUB:2]](s) $\\rightarrow$ 2PbO(s) + 4NO[[SUB:2]](g) + O[[SUB:2]](g)",
       "N[[SUB:2]](g) + O[[SUB:2]](g) $\\rightarrow$ 2NO(g)",
-      "Cl[[SUB:2]](g) + 2OH[[SUP:$-$]](aq) $\\rightarrow$ ClO[[SUP:$-$]](aq) + Cl[[SUP:$-$]](aq) + 4H[[SUB:2]]O(l)"
+      "Cl[[SUB:2]](g) + 2OH[[SUP:-]](aq) $\\rightarrow$ ClO[[SUP:-]](aq) + Cl[[SUP:-]](aq) + 4H[[SUB:2]]O(l)"
     ],
     2,
     "NEET 2022 Phase 2 · Types Of Redox Reactions",

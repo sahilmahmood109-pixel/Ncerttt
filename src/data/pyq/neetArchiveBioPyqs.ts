@@ -3990,7 +3990,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2023 Manipur · Biomolecules",
-      "Inulin is a storage polysaccharide found in roots of plants like Dahlia and Chicory. It is composed of fructose units linked by $\beta$(2$\rightarrow$1) glycosidic bonds, distinguishing it from starch which is a glucose polymer."
+      "Inulin is a storage polysaccharide found in roots of plants like Dahlia and Chicory. It is composed of fructose units linked by $\\beta$(2$\\rightarrow$1) glycosidic bonds, distinguishing it from starch which is a glucose polymer."
     ],
     [
       "Which of the following is not a secondary metabolite?",
@@ -4494,7 +4494,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2015 · Biomolecules",
-      "Chitin is a linear polymer of N-acetylglucosamine units linked by $\beta$-1,4-glycosidic bonds. This polysaccharide forms the rigid exoskeleton of arthropods and the cell walls of fungi."
+      "Chitin is a linear polymer of N-acetylglucosamine units linked by $\\beta$-1,4-glycosidic bonds. This polysaccharide forms the rigid exoskeleton of arthropods and the cell walls of fungi."
     ],
     [
       "Which of the following biomolecules does have a phosphodiester bond?",
@@ -5286,7 +5286,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2001 · Biomolecules",
-      "Cellulose is a polysaccharide composed of glucose units linked by $\beta$-1,4-glycosidic bonds. It is the primary structural component of plant cell walls, making it the most abundant organic compound on Earth."
+      "Cellulose is a polysaccharide composed of glucose units linked by $\\beta$-1,4-glycosidic bonds. It is the primary structural component of plant cell walls, making it the most abundant organic compound on Earth."
     ],
     [
       "Spoilage of oil can be detected by which fatty acid: -",
@@ -26424,7 +26424,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2004 · Plant Kingdom",
-      "A trihybrid plant heterozygous for three genes ($AaBbCc$) produces $2^3 = 8$ different types of gametes. Upon self-fertilization, the number of possible zygote combinations is $8 \times 8 = 64$."
+      "A trihybrid plant heterozygous for three genes ($AaBbCc$) produces $2^3 = 8$ different types of gametes. Upon self-fertilization, the number of possible zygote combinations is $8 \\times 8 = 64$."
     ],
     [
       "The richest sources of vitamin B12 are",
@@ -32226,7 +32226,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2008 · Cell: Unit of Life",
-      "Glyoxysomes are specialized peroxisomes found in plant cells, particularly in germinating seeds. They contain enzymes for the $\beta$-oxidation of fatty acids and the glyoxylate cycle, converting fats into carbohydrates."
+      "Glyoxysomes are specialized peroxisomes found in plant cells, particularly in germinating seeds. They contain enzymes for the $\\beta$-oxidation of fatty acids and the glyoxylate cycle, converting fats into carbohydrates."
     ],
     [
       "Vacuole in a plant cell:",
@@ -40266,7 +40266,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "NEET 2024 · Inheritance & Variation",
-      "Down's syndrome is trisomy 21, $\beta$-thalassemia is linked to chromosome 11, $\\alpha$-thalassemia to chromosome 16, and Klinefelter's syndrome involves an extra X chromosome. Thus, A-III, B-IV, C-I, D-II is correct."
+      "Down's syndrome is trisomy 21, $\\beta$-thalassemia is linked to chromosome 11, $\\alpha$-thalassemia to chromosome 16, and Klinefelter's syndrome involves an extra X chromosome. Thus, A-III, B-IV, C-I, D-II is correct."
     ],
     [
       "Given below are two statements:\n\nStatement I: When many alleles of a single gene govern a character, it is called polygenic\nStatement II: In Polygenic inheritance, the effect of each allele is additive.\n\nIn the light of the above statements, choose the correct answer from the options given below.",
@@ -42438,7 +42438,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 1993 · Inheritance & Variation",
-      "Linkage experiments typically involve crossing a homozygous dominant parent with a homozygous recessive parent ($AABB \times aabb$) to produce a dihybrid ($F_1$). The $F_1$ is then test-crossed or selfed to observe deviation from independent assortment ratios."
+      "Linkage experiments typically involve crossing a homozygous dominant parent with a homozygous recessive parent ($AABB \\times aabb$) to produce a dihybrid ($F_1$). The $F_1$ is then test-crossed or selfed to observe deviation from independent assortment ratios."
     ],
     [
       "Of a normal couple, half the sons are haemophiliac while half the daughters are carriers. The gene is located on",
@@ -42920,7 +42920,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "NEET 2026 · Molecular Basis",
-      "In the lac operon, the $lacZ$ gene codes for $\beta$-galactosidase, which hydrolyzes lactose into glucose and galactose. Permease is coded by $lacY$ and transacetylase by $lacA$."
+      "In the lac operon, the $lacZ$ gene codes for $\\beta$-galactosidase, which hydrolyzes lactose into glucose and galactose. Permease is coded by $lacY$ and transacetylase by $lacA$."
     ],
     [
       "Which of the following statements are correct with reference to a transcription unit?\n\nA. A transcription unit in DNA is defined primarily by three regions: promoter, structural gene and\nB. The promoter is said to be located towards the 5'-end of the structural gene.\nC. The promoter is a DNA sequence that provides binding site for RNA polymerase.\nD. The promoter defines the template and coding strands.\nE. The terminator is located towards the -end of the coding strand and it defines the end of the process of transcription.\n\nChoose the correct answer from the options given below:",
@@ -42956,7 +42956,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2026 · Molecular Basis",
-      "Sickle-cell anemia results from a mutation in the sixth codon of the $\beta$-globin gene. The normal glutamic acid codon $GAG$ changes to valine codon $GUG$ due to an A-to-T substitution in the template strand."
+      "Sickle-cell anemia results from a mutation in the sixth codon of the $\\beta$-globin gene. The normal glutamic acid codon $GAG$ changes to valine codon $GUG$ due to an A-to-T substitution in the template strand."
     ],
     [
       "Which of the following statements about lac-operon is correct?",
@@ -44276,7 +44276,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2013 · Molecular Basis",
-      "A nonsense mutation in the lacY gene introduces a premature stop codon, preventing the synthesis of lactose permease and transacetylase. However, since the lacZ gene remains intact and functional under normal regulation, $\beta$-galactosidase is still produced."
+      "A nonsense mutation in the lacY gene introduces a premature stop codon, preventing the synthesis of lactose permease and transacetylase. However, since the lacZ gene remains intact and functional under normal regulation, $\\beta$-galactosidase is still produced."
     ],
     [
       "The figure gives an important concept in the genetic implication of DNA (Central Dogma). Fill in the blanks A, B, and C.\n\n[[IMG:/assets/pyq-diagrams/neet-bio-vec/neet-2013-karnataka_q040_1.svg]]",
@@ -44360,7 +44360,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2013 (Karnataka) · Molecular Basis",
-      "Lignin is indigestible and provides zero calories. Sugar ($4 \text{ kcal/g}$) yields $20 \text{ kcal}$, Albumin/Protein ($4 \text{ kcal/g}$) yields $16 \text{ kcal}$, and Ghee/Fats ($9 \text{ kcal/g}$) yield $90 \text{ kcal}$ ($10+2=12\text{g} \times 9$). Total energy = $20 + 16 + 90 = 126 \text{ kcal}$. Wait, checking calculation: $5\times4=20$, $4\times4=16$, $12\times9=108$. Sum = $20+16+108=144$. Option 4 is correct."
+      "Lignin is indigestible and provides zero calories. Sugar ($4 \\text{ kcal/g}$) yields $20 \\text{ kcal}$, Albumin/Protein ($4 \\text{ kcal/g}$) yields $16 \\text{ kcal}$, and Ghee/Fats ($9 \\text{ kcal/g}$) yield $90 \\text{ kcal}$ ($10+2=12\\text{g} \\times 9$). Total energy = $20 + 16 + 90 = 126 \\text{ kcal}$. Wait, checking calculation: $5\times4=20$, $4\times4=16$, $12\times9=108$. Sum = $20+16+108=144$. Option 4 is correct."
     ],
     [
       "Tobacco plants resistant to a nematode have been developed by the introduction of DNA that produced (in the host cells):",
@@ -44588,7 +44588,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2010 Mains · Molecular Basis",
-      "The lac operon consists of one regulatory gene (the $i$ gene) and three structural genes ($z$, $y$, and $a$). The regulatory gene codes for the repressor, while the structural genes code for permease, transacetylase, and $\beta$-galactosidase."
+      "The lac operon consists of one regulatory gene (the $i$ gene) and three structural genes ($z$, $y$, and $a$). The regulatory gene codes for the repressor, while the structural genes code for permease, transacetylase, and $\\beta$-galactosidase."
     ],
     [
       "In eukaryotic cell transcription, RNA splicing and RNA capping take place inside the -",
@@ -44744,7 +44744,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2008 · Molecular Basis",
-      "DNA consists of two polynucleotide chains that run antiparallel to each other, one in the $5' \rightarrow 3'$ direction and the other in the $3' \rightarrow 5'$ direction. According to Chargaff's rules, the amount of purines equals pyrimidines, and A always pairs with T."
+      "DNA consists of two polynucleotide chains that run antiparallel to each other, one in the $5' \\rightarrow 3'$ direction and the other in the $3' \\rightarrow 5'$ direction. According to Chargaff's rules, the amount of purines equals pyrimidines, and A always pairs with T."
     ],
     [
       "Which one of the following pairs of codons is correctly matched with their function or the signal for the particular amino acid?",
@@ -45896,7 +45896,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 1995 · Molecular Basis",
-      "The lac operon is an inducible system because its expression is turned on only when lactose is present. It produces enzymes like $\beta$-galactosidase required for lactose metabolism."
+      "The lac operon is an inducible system because its expression is turned on only when lactose is present. It produces enzymes like $\\beta$-galactosidase required for lactose metabolism."
     ],
     [
       "An environmental agent, which triggers transcription from an operon, is a",
@@ -46064,7 +46064,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 1993 · Molecular Basis",
-      "In B-DNA, the length of one complete helical turn is approximately $34 \text{ \\AA}$, containing about 10 base pairs. Therefore, stating it is $45 \text{ \\AA}$ is incorrect."
+      "In B-DNA, the length of one complete helical turn is approximately $34 \\text{ \\AA}$, containing about 10 base pairs. Therefore, stating it is $45 \\text{ \\AA}$ is incorrect."
     ],
     [
       "Balbiani rings (puffs) are sites of",
@@ -47772,7 +47772,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "NEET 2024 · Organisms & Populations",
-      "In the Verhulst-Pearl logistic growth equation $\frac{dN}{dt} = rN \\left(\frac{K-N}{K}\right)$, the symbol $K$ represents the carrying capacity. It is the maximum population size that the environment can sustain indefinitely."
+      "In the Verhulst-Pearl logistic growth equation $\\frac{dN}{dt} = rN \\left(\\frac{K-N}{K}\\right)$, the symbol $K$ represents the carrying capacity. It is the maximum population size that the environment can sustain indefinitely."
     ],
     [
       "Given below are two statements:\n\nStatement I: Gause's competitive exclusion principle states that two closely related species\nStatement II: According to Gause's principle, during competition, the inferior will be eliminated. This may be true if resources are limiting.\n\nIn the light of the above statements, choose the correct answer from the options given below:",
@@ -49298,7 +49298,7 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2022 Phase 2 · Ecosystem",
-      "Carbon dissolved in oceans is approx 71% of global carbon (or large reservoir). Annual fixation is ~$4 \times 10^{14}$ kg (matches iii roughly in magnitude context of exam). PAR captured is 2-10%. Ocean productivity is lower per unit area but huge total. Matching standard NCERT data: (a) Oceans hold ~71% of world's carbon? No, atmosphere/land/ocean distribution. Let's check specific NEET match. (a) Carbon in oceans -> 71% is often cited for Earth's surface covered by water, but carbon reservoir? Actually, NCERT says Oceans contain 71% of global carbon? No. Let's look at options. Option 4: (a)-(ii) 71%, (b)-(iii) $4 \times 10^{14}$ kg (typo in prompt 4 10 kg likely $4 \times 10^{14}$), (c)-(iv) 2-10%, (d)-(i) 55 billion tons. This matches standard NCERT figures: Global annual primary production ~170 billion tons (dry weight), Oceans ~55 billion tons. PAR captured 2-10%. Total carbon fixation ~$4 \times 10^{14}$ kg. 71% likely refers to ocean coverage or specific carbon stat in context. Given Answer Key is 4, this mapping is accepted."
+      "Carbon dissolved in oceans is approx 71% of global carbon (or large reservoir). Annual fixation is ~$4 \\times 10^{14}$ kg (matches iii roughly in magnitude context of exam). PAR captured is 2-10%. Ocean productivity is lower per unit area but huge total. Matching standard NCERT data: (a) Oceans hold ~71% of world's carbon? No, atmosphere/land/ocean distribution. Let's check specific NEET match. (a) Carbon in oceans -> 71% is often cited for Earth's surface covered by water, but carbon reservoir? Actually, NCERT says Oceans contain 71% of global carbon? No. Let's look at options. Option 4: (a)-(ii) 71%, (b)-(iii) $4 \\times 10^{14}$ kg (typo in prompt 4 10 kg likely $4 \\times 10^{14}$), (c)-(iv) 2-10%, (d)-(i) 55 billion tons. This matches standard NCERT figures: Global annual primary production ~170 billion tons (dry weight), Oceans ~55 billion tons. PAR captured 2-10%. Total carbon fixation ~$4 \\times 10^{14}$ kg. 71% likely refers to ocean coverage or specific carbon stat in context. Given Answer Key is 4, this mapping is accepted."
     ],
     [
       "In the equation GPP - R = NPP",

@@ -305,10 +305,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The motion of a particle along a straight line is described by equation x = 8 + 12t $-$ t[[SUP:3]] where x is in metre and t in second. The retardation of the particle when its velocity becomes zero is",
     [
-      "24 m s[[SUP:$-$2]]",
+      "24 m s[[SUP:-2]]",
       "zero",
-      "6 m s[[SUP:$-$2]]",
-      "12 m s[[SUP:$-$2]]"
+      "6 m s[[SUP:-2]]",
+      "12 m s[[SUP:-2]]"
     ],
     4,
     "AIPMT 2012 Prelims · Non Uniform Motion",
@@ -327,7 +327,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Let total distance = 2S\n\nLet particle take t[[SUB:1]] time to cover first S distance,\n\n$\\therefore$ t[[SUB:1]] = $\\frac{S}{{v}_1}$\n\nLet particle take t[[SUB:2]] time to cover last S distance,\n\n$\\therefore$ t[[SUB:2]] = $\\frac{S}{{v}_2}$\n\n$\\therefore$ Average speed = $\\frac{2S}{\\frac{S}{v1}+\\frac{S}{v2}}$ = $\\frac{2{v}_1{v}_2}{{v}_1+{v}_2}$"
   ],
   [
-    "A boy standing at the top of a tower of 20 m height drops a stone. Assuming g = 10 m s[[SUP:$-$2]], the velocity with which it hits the ground is",
+    "A boy standing at the top of a tower of 20 m height drops a stone. Assuming g = 10 m s[[SUP:-2]], the velocity with which it hits the ground is",
     [
       "10.0 m/s",
       "20.0 m/s",
@@ -339,11 +339,11 @@ const RAW_PYQS: RawPyqTuple[] = [
     "We know, v[[SUP:2]] = u[[SUP:2]] + 2gh\n\nHere u = 0\n\n$\\therefore$ v = $\\sqrt{2gh}$ = $\\sqrt{2\\times 10\\times 20}$ = 20 m/s"
   ],
   [
-    "A particle moves a distance x in time t according to equation x = (t + 5)[[SUP:$-$1]]. The acceleration of particle is proportional to",
+    "A particle moves a distance x in time t according to equation x = (t + 5)[[SUP:-1]]. The acceleration of particle is proportional to",
     [
       "(velocity)[[SUP:3/2]]",
       "(distance)[[SUP:2]]",
-      "(distance)[[SUP:$-$2]]",
+      "(distance)[[SUP:-2]]",
       "(velocity)[[SUP:2/3]]"
     ],
     1,
@@ -375,19 +375,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Given u = 0.\n\nS[[SUB:1]] = $\\frac{1}{2}\\times a\\times{t}_1^2$\n\nand S[[SUB:2]] = $\\frac{1}{2}\\times a\\times{t}_2^2$\n\n$\\frac{{S}_1}{{S}_2}={(\\frac{{t}_1}{{t}_2})}^2$ = ${(\\frac{10}{20})}^2$ = $\\frac{1}{4}$\n\nS[[SUB:2]] = 4S[[SUB:1]]"
   ],
   [
-    "A bus is moving with a speed of 10 ms[[SUP:$-$1]] on a straight road. A scooterist wishes to overtake the bus in 100 s. If the bus is at a distance of 1 km from the scooterist, with what speed should the scooterist chase the bus ?",
+    "A bus is moving with a speed of 10 ms[[SUP:-1]] on a straight road. A scooterist wishes to overtake the bus in 100 s. If the bus is at a distance of 1 km from the scooterist, with what speed should the scooterist chase the bus ?",
     [
-      "40 m s[[SUP:$-$1]]",
-      "25 m s[[SUP:$-$1]]",
-      "10 m s[[SUP:$-$1]]",
-      "20 m s[[SUP:$-$1]]"
+      "40 m s[[SUP:-1]]",
+      "25 m s[[SUP:-1]]",
+      "10 m s[[SUP:-1]]",
+      "20 m s[[SUP:-1]]"
     ],
     4,
     "AIPMT 2009 · Relative Velocity",
     "Relative velocity of the scooter with respect to the bus = (v[[SUB:s]] - 10)\n\n$\\therefore$ $\\frac{1000}{{v}_{s}-10}$ = 100\n\n$\\Rightarrow$ v[[SUB:s]] = 20 m/s"
   ],
   [
-    "A particle moves in a straight line with a constant acceleration. It changes its velocity from 10 ms[[SUP:$-$1]] to 20 ms[[SUP:$-$1]] while passing through a distance 135 m in t second. The value of t is",
+    "A particle moves in a straight line with a constant acceleration. It changes its velocity from 10 ms[[SUP:-1]] to 20 ms[[SUP:-1]] while passing through a distance 135 m in t second. The value of t is",
     [
       "12",
       "9",
@@ -399,7 +399,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "v[[SUP:2]] = u[[SUP:2]] + 2$a$s\n\n$\\Rightarrow$ $a=\\frac{{v}^2-{u}^2}{2s}$\n\n= $\\frac{{(20)}^2-{(10)}^2}{2\\times 135}$\n\n= $\\frac{400-100}{270}$\n\n= $\\frac{300}{270}$\n\n= $\\frac{10}{9}$ m/s[[SUP:2]]\n\n$v=u+at$\n\n$\\Rightarrow$ $t=\\frac{v-u}{a}$\n\n= $\\frac{20-10}{\\frac{10}{9}}$\n\n= $\\frac{10}{\\frac{10}{9}}$ = 9 s"
   ],
   [
-    "The distance travelled by a particle starting from rest and moving with an acceleration $\\frac{4}{3}$m s[[SUP:$-$2]], in the third second is",
+    "The distance travelled by a particle starting from rest and moving with an acceleration $\\frac{4}{3}$m s[[SUP:-2]], in the third second is",
     [
       "$\\frac{10}{3}$ m",
       "$\\frac{19}{3}$ m",
@@ -408,7 +408,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2008 · Non Uniform Motion",
-    "distance travelled in nth seconds\n\nS(n th) = u + $\\frac{a}{2}(2n-1)$\n\nHere u = 0, $a$ = $\\frac{4}{3}$m s[[SUP:$-$2]], n = 3\n\nS(3 rd) = $\\frac{4}{3\\times 2}(2\\times 3-1)$ = $\\frac{10}{3}$ m"
+    "distance travelled in nth seconds\n\nS(n th) = u + $\\frac{a}{2}(2n-1)$\n\nHere u = 0, $a$ = $\\frac{4}{3}$m s[[SUP:-2]], n = 3\n\nS(3 rd) = $\\frac{4}{3\\times 2}(2\\times 3-1)$ = $\\frac{10}{3}$ m"
   ],
   [
     "A particle shows the distance–time curve as given in this figure. The maximum instantaneous velocity of the particle is around the point:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2008_q131_1.svg]]",
@@ -507,7 +507,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "At height $\\frac{h}{2}$, speed is = 10 m/s\n\nand at height h, speed = 0\n\nUsing formula,\n\nv[[SUP:2]] = u[[SUP:2]] - 2gh\n\n0 = (10)[[SUP:2]] - 2(10)$\\frac{h}{2}$\n\n$\\Rightarrow$ h = $\\frac{100}{10}$ = 10 m"
   ],
   [
-    "The displacement x of a particle varies with time t as x = ae[[SUP:$-$$\\alpha$t]] + be[[SUP:$\\beta$t]], where a, b, $\\alpha$ and $\\beta$ are positive constants. The velocity of the particle will",
+    "The displacement x of a particle varies with time t as x = ae[[SUP:-\\alphat]] + be[[SUP:\\betat]], where a, b, $\\alpha$ and $\\beta$ are positive constants. The velocity of the particle will",
     [
       "be independent of $\\beta$",
       "drop to zero when $\\alpha$ = $\\beta$",
@@ -516,7 +516,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2005 · Non Uniform Motion",
-    "x = ae[[SUP:$-$$\\alpha$t]] + be[[SUP:$\\beta$t]]\n\n$\\frac{dx}{dt}$ = - $\\alpha$ae[[SUP:$-$$\\alpha$t]] + b$\\beta$e[[SUP:$\\beta$t]]\n\nv = - $\\alpha$ae[[SUP:$-$$\\alpha$t]] + b$\\beta$e[[SUP:$\\beta$t]]\n\nVelocity will go on increasing with time."
+    "x = ae[[SUP:-\\alphat]] + be[[SUP:\\betat]]\n\n$\\frac{dx}{dt}$ = - $\\alpha$ae[[SUP:-\\alphat]] + b$\\beta$e[[SUP:\\betat]]\n\nv = - $\\alpha$ae[[SUP:-\\alphat]] + b$\\beta$e[[SUP:\\betat]]\n\nVelocity will go on increasing with time."
   ],
   [
     "A man throws balls with the same speed vertically upwards one after the other at an interval of 2 seconds. What should be the speed of the throw so that more than two balls are in the sky at any time ? (Given g = 9.8 m/s[[SUP:2]])",

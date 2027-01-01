@@ -459,12 +459,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "In weakly acidic medium, benzenediazonium chloride couples with aniline at the para-position to yield p-aminoazobenzene (yellow dye, option D)."
   ],
   [
-    "Which of the following will be most stable diazonium salt RN[[SUB:2]][[SUP:+]]X[[SUP:$-$]]?",
+    "Which of the following will be most stable diazonium salt RN[[SUB:2]][[SUP:+]]X[[SUP:-]]?",
     [
-      "CH[[SUB:3]]N[[SUB:2]][[SUP:+]]X[[SUP:$-$]]",
-      "C[[SUB:6]]H[[SUB:5]]N[[SUB:2]][[SUP:+]]X[[SUP:$-$]]",
-      "CH[[SUB:3]]CH[[SUB:2]]N[[SUB:2]][[SUP:+]]X[[SUP:$-$]]",
-      "C[[SUB:6]]H[[SUB:5]]CH[[SUB:2]]N[[SUB:2]][[SUP:+]]X[[SUP:$-$]]"
+      "CH[[SUB:3]]N[[SUB:2]][[SUP:+]]X[[SUP:-]]",
+      "C[[SUB:6]]H[[SUB:5]]N[[SUB:2]][[SUP:+]]X[[SUP:-]]",
+      "CH[[SUB:3]]CH[[SUB:2]]N[[SUB:2]][[SUP:+]]X[[SUP:-]]",
+      "C[[SUB:6]]H[[SUB:5]]CH[[SUB:2]]N[[SUB:2]][[SUP:+]]X[[SUP:-]]"
     ],
     2,
     "AIPMT 2014 · Diazonium Salts And Other Nitrogen Containing Compounds",

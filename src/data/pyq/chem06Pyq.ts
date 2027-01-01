@@ -195,7 +195,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\Delta \\mathrm{H}=\\Delta \\mathrm{U}+\\Delta \\mathrm{n}_{\\mathrm{g}}\\mathrm{R}\\mathrm{T}$"
   ],
   [
-    "One mole of an ideal gas at 300 K is expanded isothermally from 1 L to 10 L volume. $\\Delta$U for this process is :\n(Use R = 8.314 J k[[SUP:$-$1]] mol[[SUP:$-$1]])",
+    "One mole of an ideal gas at 300 K is expanded isothermally from 1 L to 10 L volume. $\\Delta$U for this process is :\n(Use R = 8.314 J k[[SUP:-1]] mol[[SUP:-1]])",
     [
       "0 J",
       "1260 J",
@@ -375,7 +375,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Let bond dissociation energies of X[[SUB:2]]\n, Y[[SUB:2]]\nand\nXY are x kJ mol[[SUP:–1]]\n,\n0.5x kJ mol[[SUP:–1]] and x kJ mol[[SUP:–1]] respectively.\n\n$\\frac{1}{2}$X[[SUB:2]] + $\\frac{1}{2}$Y[[SUB:2]] $\\rightarrow$ XY; $\\Delta$H = -200 kJ mol[[SUP:-1]]\n\n$\\Delta$H = Σ(B.E)[[SUB:Reactant]] - Σ(B.E)[[SUB:Product]]\n\n$\\Rightarrow$ -200 = $[\\frac{1}{2}\\times x+\\frac{1}{2}\\times 0.5x]$ - $[1\\times x]$\n\nOn solving, x = 800 kJ mol[[SUP:–1]]"
   ],
   [
-    "For a given reaction, $\\Delta$H = 35.5 kJ mol[[SUP:$-$1]] and $\\Delta$S = 83.6 J K[[SUP:$-$1]] mol[[SUP:$-$1]]. The reaction is spontaneous at (Assume that $\\Delta$H and $\\Delta$S do not vary with temperature.)",
+    "For a given reaction, $\\Delta$H = 35.5 kJ mol[[SUP:-1]] and $\\Delta$S = 83.6 J K[[SUP:-1]] mol[[SUP:-1]]. The reaction is spontaneous at (Assume that $\\Delta$H and $\\Delta$S do not vary with temperature.)",
     [
       "T > 425 K",
       "all temperatures",
@@ -435,7 +435,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Using Gibb's-Helmholtz equation,\n\n$\\Delta G=\\Delta H-T\\Delta S$\n\nDuring adsorption of a gas, entropy decreases i.e, $\\Delta$S < 0\n\nFor spontaneous adsorption, $\\Delta$G should be negative, which is possible when $\\Delta$H is highly negative."
   ],
   [
-    "For the reaction, $X_{2}O_{4(l)}\\ \\ \\rightarrow \\ \\ 2XO_{2(g)}$\n\n$\\Delta$U = 2.1 kcal, $\\Delta$S = 20 cal K[[SUP:$-$1]] at 300 K\n\nHence, $\\Delta$G is",
+    "For the reaction, $X_{2}O_{4(l)}\\ \\ \\rightarrow \\ \\ 2XO_{2(g)}$\n\n$\\Delta$U = 2.1 kcal, $\\Delta$S = 20 cal K[[SUP:-1]] at 300 K\n\nHence, $\\Delta$G is",
     [
       "2.7 kcal",
       "$-$ 2.7 kcal",
@@ -447,7 +447,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\Delta H=\\Delta U+\\Delta n_{g}RT$\n\nGiven $\\Delta U=2.1\\ kcal,\\ \\Delta n_{g}=2$\n\n$R=2\\times 10^{-3}kcal,T=300K$\n\n$\\therefore$ $\\Delta H=2.1+2\\times 2\\times 10^{-3}\\times 300=3.3\\ kcal$\n\nAgain, $\\Delta G=\\Delta H-T\\Delta S$\n\nGiven $\\Delta$S = 20 $\\times$ 10[[SUP:-3]] kcal K[[SUP:-1]]\n\nOn putting the values of $\\Delta$H and $\\Delta$S in the equation, we get\n\n$\\Delta G=3.3-300\\times 20\\times 10^{-3}$\n\n$\\Rightarrow 3.3-6\\times 10^{3}\\times 10^{-3}=-2.7\\ kcal$"
   ],
   [
-    "When 5 litres of a gas mixture of methane and propane is perfectly combusted at 0[[SUP:o]]C and 1 atmosphere, 16 litres of oxygen at the same temperature and pressure is consumed. The amount of heat released from this combustion in kJ ($\\Delta$H[[SUB:comb.]] (CH[[SUB:4]]) = 890 kJ mol[[SUP:$-$1]], $\\Delta$H[[SUB:comb]]. (C[[SUB:3]]H[[SUB:8]]) = 2220 kJ mol[[SUP:$-$1]]) is",
+    "When 5 litres of a gas mixture of methane and propane is perfectly combusted at 0[[SUP:o]]C and 1 atmosphere, 16 litres of oxygen at the same temperature and pressure is consumed. The amount of heat released from this combustion in kJ ($\\Delta$H[[SUB:comb.]] (CH[[SUB:4]]) = 890 kJ mol[[SUP:-1]], $\\Delta$H[[SUB:comb]]. (C[[SUB:3]]H[[SUB:8]]) = 2220 kJ mol[[SUP:-1]]) is",
     [
       "38",
       "317",
@@ -459,7 +459,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "CH[[SUB:4]] + 2O[[SUB:2]] $\\rightarrow$ CO[[SUB:2]] + 2H[[SUB:2]]O\n\nC[[SUB:3]]H[[SUB:8]] + 5O[[SUB:2]] $\\rightarrow$ 3CO[[SUB:2]] + 4H[[SUB:2]]O\n\nCH[[SUB:4]] + C[[SUB:3]]H[[SUB:8]] = $\\frac{5}{22.4}=0.22$ moles.\n\n$O_{2}=\\frac{16}{22.4}=0.71$ moles\n\n$2x+(0.22-x)5=0.71$\n\nx = 0.13\n\nHeat liberated = 0.13 $\\times$ 890 + 0.09 $\\times$ 2220 = 316 kJ"
   ],
   [
-    "Three thermochemical equations are given below\n\n(i)  C[[SUB:(graphite)]] + O[[SUB:2(g)]] $\\rightarrow$ CO[[SUB:2(g)]]; $\\Delta$[[SUB:r]]H[[SUP:o]] = x kJ mol[[SUP:$-$1]]\n\n(ii)  C[[SUB:(graphite)]] + $\\frac{1}{2}$O[[SUB:2(g)]] $\\rightarrow$ CO[[SUB:(g)]]; $\\Delta$[[SUB:r]]H[[SUP:o]] = y kJ mol[[SUP:$-$1]]\n\n(iii)  CO[[SUB:(g)]] + $\\frac{1}{2}$O[[SUB:2(g)]] $\\rightarrow$ CO[[SUB:2(g)]]; $\\Delta$[[SUB:r]]H[[SUP:o]] = z kJ mol[[SUP:$-$1]]\n\nBased on the above equations, find out which of the relationship given below is correct.",
+    "Three thermochemical equations are given below\n\n(i)  C[[SUB:(graphite)]] + O[[SUB:2(g)]] $\\rightarrow$ CO[[SUB:2(g)]]; $\\Delta$[[SUB:r]]H[[SUP:o]] = x kJ mol[[SUP:-1]]\n\n(ii)  C[[SUB:(graphite)]] + $\\frac{1}{2}$O[[SUB:2(g)]] $\\rightarrow$ CO[[SUB:(g)]]; $\\Delta$[[SUB:r]]H[[SUP:o]] = y kJ mol[[SUP:-1]]\n\n(iii)  CO[[SUB:(g)]] + $\\frac{1}{2}$O[[SUB:2(g)]] $\\rightarrow$ CO[[SUB:2(g)]]; $\\Delta$[[SUB:r]]H[[SUP:o]] = z kJ mol[[SUP:-1]]\n\nBased on the above equations, find out which of the relationship given below is correct.",
     [
       "z = x + y",
       "x = y + z",
@@ -507,7 +507,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "H[[SUB:2]]O(s) → H[[SUB:2]]O($l$)\n\n∆H = 1.435 Kcal/mol\n\nT = 0 + 273K = 273K\n\n$\\Delta S=\\frac{\\Delta H}{T}$\n\n$\\Rightarrow$ $\\Delta S=\\frac{1.435}{273}$ = 5.26 $\\times$ 10[[SUP:-3]] kcal/mol K\n\n$\\Rightarrow$ $\\Delta S$ = 5.260 cal/mol K"
   ],
   [
-    "Standard enthalpy of vaporisation $\\Delta$[[SUB:vap]]H[[SUP:o]] for water at 100[[SUP:o]]C is 40.66 kJ mol[[SUP:$-$1]]. The internal energy of vaporisation of water at 100[[SUP:o]]C (in kJ mol[[SUP:$-$1]]) is",
+    "Standard enthalpy of vaporisation $\\Delta$[[SUB:vap]]H[[SUP:o]] for water at 100[[SUP:o]]C is 40.66 kJ mol[[SUP:-1]]. The internal energy of vaporisation of water at 100[[SUP:o]]C (in kJ mol[[SUP:-1]]) is",
     [
       "+37.56",
       "$-$43.76",
@@ -531,12 +531,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[TABLE]]\n[[TH]] || H (kJ/mol)\n1/2A $\\rightarrow$ B || +150\n3B  $\\rightarrow$ 2C + D || -125\nE + A  $\\rightarrow$ 2D || +350\n[[/TABLE]]\n\n___________________________________\n\n   B + D $\\rightarrow$ E + 2C;\n\n$\\Delta$H = (300 - 125 - 350) = - 175 kJ/mol"
   ],
   [
-    "If the enthalpy change for the transition of liquid water to steam is 30 kJ mol[[SUP:$-$1]] at 27[[SUP:o]]C, the entropy change for the process would be",
+    "If the enthalpy change for the transition of liquid water to steam is 30 kJ mol[[SUP:-1]] at 27[[SUP:o]]C, the entropy change for the process would be",
     [
-      "10 J mol[[SUP:$-$1]] K[[SUP:$-$1]]",
-      "1.0 J mol[[SUP:$-$1]] K[[SUP:$-$1]]",
-      "0.1 J mol[[SUP:$-$1]] K[[SUP:$-$1]]",
-      "100 J mol[[SUP:$-$1]] K[[SUP:$-$1]]"
+      "10 J mol[[SUP:-1]] K[[SUP:-1]]",
+      "1.0 J mol[[SUP:-1]] K[[SUP:-1]]",
+      "0.1 J mol[[SUP:-1]] K[[SUP:-1]]",
+      "100 J mol[[SUP:-1]] K[[SUP:-1]]"
     ],
     4,
     "AIPMT 2011 Prelims · Second Law Of Thermodynamics",
@@ -591,7 +591,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Since the ideal gas expands spontaneously into vacuum,, P[[SUB:ext]] = 0.\n\n$\\therefore$ Work done is also zero."
   ],
   [
-    "For vaporization of water at 1 atmospheric pressure, the values of $\\Delta$H and $\\Delta$S are 40.63 kJ mol[[SUP:$-$1]] and 108.8 J K[[SUP:$-$1]] mol[[SUP:$-$1]], respectively. The temperature when Gibb's energy change ($\\Delta$G) for this transformation will be zero, is",
+    "For vaporization of water at 1 atmospheric pressure, the values of $\\Delta$H and $\\Delta$S are 40.63 kJ mol[[SUP:-1]] and 108.8 J K[[SUP:-1]] mol[[SUP:-1]], respectively. The temperature when Gibb's energy change ($\\Delta$G) for this transformation will be zero, is",
     [
       "273.4 K",
       "393.4 K",
@@ -615,7 +615,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Given\n\nFe[[SUB:2]]O[[SUB:3(s)]] + 3CO[[SUB:(g)]] $\\rightarrow$ 2Fe[[SUB:(s)]] + 3CO[[SUB:2(g)]];\n$\\Delta$H = $-$ 26.8 kJ .....(1)\n\nFeO[[SUB:(s)]] + CO(g) $\\rightarrow$  Fe[[SUB:(s)]] + CO[[SUB:2(g)]]; $\\Delta$H = $-$ 16.5 kJ .....(2)\n\nFe[[SUB:2]]O[[SUB:3(s)]] + CO[[SUB:(g)]] $\\rightarrow$  2FeO[[SUB:(s)]] + CO[[SUB:2(g)]], $\\Delta$H = ? ....(3)\n\nEquation (3) can be calculated as :\n\n(1) - 2(2)\n\n$\\therefore$ $\\Delta$H = –26.8 + 33.0 = +6.2 kJ"
   ],
   [
-    "Standard entropies of X[[SUB:2]], Y[[SUB:2]] and XY[[SUB:3]] are 60, 40 and 50 J K[[SUP:$-$1]] mol[[SUP:$-$1]] respectively. For the reaction\n\n1/2X[[SUB:2]] + 3/2Y[[SUB:2]] $\\rightleftharpoons$ XY[[SUB:3]], $\\Delta$H = $-$ 30 kJ,\n\nto be at equilibrium, the temperature should be",
+    "Standard entropies of X[[SUB:2]], Y[[SUB:2]] and XY[[SUB:3]] are 60, 40 and 50 J K[[SUP:-1]] mol[[SUP:-1]] respectively. For the reaction\n\n1/2X[[SUB:2]] + 3/2Y[[SUB:2]] $\\rightleftharpoons$ XY[[SUB:3]], $\\Delta$H = $-$ 30 kJ,\n\nto be at equilibrium, the temperature should be",
     [
       "750 K",
       "1000 K",
@@ -627,7 +627,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Given reaction is :\n\n$\\frac{1}{2}$X[[SUB:2]] + $\\frac{3}{2}$Y[[SUB:2]] ⇌ XY[[SUB:3]]\n\nWe know,\n\n$\\Delta$S[[SUP:o]] = $\\sum S^{o}_{products}-\\sum S^{o}_{reac\\tan ts}$\n\n= 50 - (30 + 60) = -40 J K[[SUP:-1]] mol[[SUP:-1]]\n\nAt equilibrium $\\Delta$G[[SUP:o]] = 0\n\n$\\Delta$H[[SUP:o]] = T$\\Delta$S[[SUP:o]]\n\n$\\therefore$ $T=\\frac{\\Delta H^{o}}{\\Delta S^{o}}$ = $\\frac{-30\\times 10^{3}}{-40}$ = 750 K"
   ],
   [
-    "The values of $\\Delta$H and $\\Delta$S for the reaction,\n\nC[[SUB:(graphite)]] + CO[[SUB:2]](g) $\\rightarrow$  2CO[[SUB:(g)]]\n\nare 170 kJ and 170 J K[[SUP:$-$1]], respectively. This reaction will be spontaneous at",
+    "The values of $\\Delta$H and $\\Delta$S for the reaction,\n\nC[[SUB:(graphite)]] + CO[[SUB:2]](g) $\\rightarrow$  2CO[[SUB:(g)]]\n\nare 170 kJ and 170 J K[[SUP:-1]], respectively. This reaction will be spontaneous at",
     [
       "910 K",
       "1110 K",
@@ -639,24 +639,24 @@ const RAW_PYQS: RawPyqTuple[] = [
     "We know, $\\Delta$G = $\\Delta$H – T$\\Delta$S\n\nFor reaction to be spontaneous, $\\Delta$G < 0\n\n$\\Rightarrow$ $\\Delta$H – T$\\Delta$S < 0\n\n$\\Rightarrow$ 170 $\\times$ 10[[SUP:3]] - T(170) < 0\n\n$\\Rightarrow$ T > 1000 K\n\nAmong the given temperatures, only 1110 K is\ngreater than 1000 K thus, at this temperate the reaction will be spontaneous."
   ],
   [
-    "From the following bond energies :\n\nH $-$ H bond energy   : 431.37 kJ mol[[SUP:$-$1]]\n\nC $=$ C bond energy   : 606.10 kJ mol[[SUP:$-$1]]\n\nC $-$ C bond energy   : 336.49 kJ mol[[SUP:$-$1]]\n\nC $-$ H bond energy   : 410.50 kJ mol[[SUP:$-$1]]\n\nEnthalpy for the reaction,\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b418b0cfa283.webp]]\n\nwill be",
+    "From the following bond energies :\n\nH $-$ H bond energy   : 431.37 kJ mol[[SUP:-1]]\n\nC $=$ C bond energy   : 606.10 kJ mol[[SUP:-1]]\n\nC $-$ C bond energy   : 336.49 kJ mol[[SUP:-1]]\n\nC $-$ H bond energy   : 410.50 kJ mol[[SUP:-1]]\n\nEnthalpy for the reaction,\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_b418b0cfa283.webp]]\n\nwill be",
     [
-      "$-$ 243.6 kJ mol[[SUP:$-$1]]",
-      "$-$ 120.0 kJ mol[[SUP:$-$1]]",
-      "553.0 kJ mol[[SUP:$-$1]]",
-      "1523.6 kJ mol[[SUP:$-$1]]"
+      "$-$ 243.6 kJ mol[[SUP:-1]]",
+      "$-$ 120.0 kJ mol[[SUP:-1]]",
+      "553.0 kJ mol[[SUP:-1]]",
+      "1523.6 kJ mol[[SUP:-1]]"
     ],
     2,
     "AIPMT 2009 · Reactions Related To Enthalpies And Hesss Law",
     "$\\Delta$H[[SUB:reaction]] = Σ(Bond enthalpy)[[SUB:reactants]]\n\n– Σ(Bond enthalpy)[[SUB:products]]\n\n= [B.E[[SUB:(C=C)]] + B.E[[SUB:(H-H)]] + 4$\\times$B.E[[SUB:(C-H)]]]\n\n- [B.E[[SUB:(C-C)]] + 6$\\times$B.E[[SUB:(C-H)]]]\n\n= [606.10 + 4(410.50) + 431.37]\n\n– [336.49 + 6(410.50)]\n\n= 2679.47 – 2799.49\n\n= – 120.02 kJ mol[[SUP:–1]]"
   ],
   [
-    "Bond dissociation enthalpy of H[[SUB:2]], Cl[[SUB:2]] and HCl are 434, 242 and 431 kJ mol[[SUP:$-$1]] respectively. Enthalpy of formation of HCl is",
+    "Bond dissociation enthalpy of H[[SUB:2]], Cl[[SUB:2]] and HCl are 434, 242 and 431 kJ mol[[SUP:-1]] respectively. Enthalpy of formation of HCl is",
     [
-      "$-$ 93 kJ mol[[SUP:$-$1]]",
-      "245 kJ mol[[SUP:$-$1]]",
-      "93 kJ mol[[SUP:$-$1]]",
-      "$-$ 245 kJ mol[[SUP:$-$1]]"
+      "$-$ 93 kJ mol[[SUP:-1]]",
+      "245 kJ mol[[SUP:-1]]",
+      "93 kJ mol[[SUP:-1]]",
+      "$-$ 245 kJ mol[[SUP:-1]]"
     ],
     1,
     "AIPMT 2008 · Reactions Related To Enthalpies And Hesss Law",
@@ -687,24 +687,24 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Internal energy (ΔU = q + W) and Gibbs energy, (G\n= H –TS) are state functions which depend only on\nthe initial and final states of system.\n\nWhile, heat (q)\nand work done (W) are the path function which\ndepends on the path followed in bringing the\nchange between two states of the system."
   ],
   [
-    "Consider the following reactions :\n\n(i) H[[SUP:+]][[SUB:(aq)]] + OH[[SUP:$-$]][[SUB:(aq)]] = H[[SUB:2]]O[[SUB:(l)]],  $\\Delta$H = $-$ X[[SUB:1]] kJ mol[[SUP:$-$1]]\n\n(ii) H[[SUB:2(g)]] + 1/2O[[SUB:2(g)]] = H[[SUB:2]]O[[SUB:(l)]],   $\\Delta$H = $-$ X[[SUB:2]] kJ mol[[SUP:$-$1]]\n\n(iii) CO[[SUB:2(g)]] + H[[SUB:2(g)]] = CO[[SUB:(g)]] + H[[SUB:2]]O[[SUB:(l)]],  $\\Delta$H = $-$ X[[SUB:3]] kJ mol[[SUP:$-$1]]\n\n(iv) C[[SUB:2]]H[[SUB:2(g)]] + 5/2O[[SUB:2(g)]] = 2CO[[SUB:2(g)]] + H[[SUB:2]]O[[SUB:(l)]],    $\\Delta$H = +X[[SUB:4]] kJ mol[[SUP:$-$1]]\n\nEnthalpy of formation of H[[SUB:2]]O[[SUB:(l)]] is",
+    "Consider the following reactions :\n\n(i) H[[SUP:+]][[SUB:(aq)]] + OH[[SUP:-]][[SUB:(aq)]] = H[[SUB:2]]O[[SUB:(l)]],  $\\Delta$H = $-$ X[[SUB:1]] kJ mol[[SUP:-1]]\n\n(ii) H[[SUB:2(g)]] + 1/2O[[SUB:2(g)]] = H[[SUB:2]]O[[SUB:(l)]],   $\\Delta$H = $-$ X[[SUB:2]] kJ mol[[SUP:-1]]\n\n(iii) CO[[SUB:2(g)]] + H[[SUB:2(g)]] = CO[[SUB:(g)]] + H[[SUB:2]]O[[SUB:(l)]],  $\\Delta$H = $-$ X[[SUB:3]] kJ mol[[SUP:-1]]\n\n(iv) C[[SUB:2]]H[[SUB:2(g)]] + 5/2O[[SUB:2(g)]] = 2CO[[SUB:2(g)]] + H[[SUB:2]]O[[SUB:(l)]],    $\\Delta$H = +X[[SUB:4]] kJ mol[[SUP:-1]]\n\nEnthalpy of formation of H[[SUB:2]]O[[SUB:(l)]] is",
     [
-      "+X[[SUB:3]] kJ mol[[SUP:$-$1]]",
-      "$-$X[[SUB:4]] kJ mol[[SUP:$-$1]]",
-      "+X[[SUB:1]] kJ mol[[SUP:$-$1]]",
-      "$-$X[[SUB:2]] kJ mol[[SUP:$-$1]]"
+      "+X[[SUB:3]] kJ mol[[SUP:-1]]",
+      "$-$X[[SUB:4]] kJ mol[[SUP:-1]]",
+      "+X[[SUB:1]] kJ mol[[SUP:-1]]",
+      "$-$X[[SUB:2]] kJ mol[[SUP:-1]]"
     ],
     4,
     "AIPMT 2007 · Reactions Related To Enthalpies And Hesss Law",
     "Chemical equation for the formation of H[[SUB:2]]O(l)\nis\n\nH[[SUB:2(g)]] + 1/2O[[SUB:2(g)]] = H[[SUB:2]]O[[SUB:(l)]]\n\nBecause enthalpy of formation of a compound is\nthe heat absorbed or released when one mole of this\nsubstance is formed from its constituent elements.\n\nThus, enthalpy of formation of H[[SUB:2]]O is –X[[SUB:2]] kJ mol[[SUP:–1]]\nwhere negative sign shows that the reaction is\nexothermic.\n\nEquation (i) represents nutralisation reaction.\n\nEquation (iii) represents hydrogenation reaction.\n\nEquation (iv) represents combustion reaction."
   ],
   [
-    "Given that bond energies of H $-$ H and Cl $-$ Cl are 430 kJ mol[[SUP:$-$1]] and 240 kJ mol[[SUP:$-$1]] respectively and $\\Delta$H[[SUB:f]] for HCl is $-$ 90 kJ mol[[SUP:$-$1]], bond enthalpy of HCl is",
+    "Given that bond energies of H $-$ H and Cl $-$ Cl are 430 kJ mol[[SUP:-1]] and 240 kJ mol[[SUP:-1]] respectively and $\\Delta$H[[SUB:f]] for HCl is $-$ 90 kJ mol[[SUP:-1]], bond enthalpy of HCl is",
     [
-      "380 kJ mol[[SUP:$-$1]]",
-      "425 kJ mol[[SUP:$-$1]]",
-      "245 kJ mol[[SUP:$-$1]]",
-      "290 kJ mol[[SUP:$-$1]]"
+      "380 kJ mol[[SUP:-1]]",
+      "425 kJ mol[[SUP:-1]]",
+      "245 kJ mol[[SUP:-1]]",
+      "290 kJ mol[[SUP:-1]]"
     ],
     2,
     "AIPMT 2007 · Reactions Related To Enthalpies And Hesss Law",
@@ -735,7 +735,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "We know that\n\n$\\Delta$H = $\\Delta$E + $\\Delta$n[[SUB:g]]RT\n\nIn the reaction, H[[SUB:2]](g) + Br[[SUB:2]](g) $\\rightarrow$ 2HBr(g)\n\n$\\Delta$n[[SUB:g]] = 2 - (1 + 1) = 0\n\nSo, $\\Delta$H = $\\Delta$E for this reaction."
   ],
   [
-    "The enthalpy and entropy change for the reaction:\n\nBr[[SUB:2(l)]] + Cl[[SUB:2(g)]] $\\rightarrow$ 2BrCl[[SUB:(g)]]\n\nare 30 kJ mol[[SUP:$-$1]] and 105 J K[[SUP:$-$1]] mol[[SUP:$-$1]] respectively.\n\nThe temperature at which the reaction will be in equilibrium is",
+    "The enthalpy and entropy change for the reaction:\n\nBr[[SUB:2(l)]] + Cl[[SUB:2(g)]] $\\rightarrow$ 2BrCl[[SUB:(g)]]\n\nare 30 kJ mol[[SUP:-1]] and 105 J K[[SUP:-1]] mol[[SUP:-1]] respectively.\n\nThe temperature at which the reaction will be in equilibrium is",
     [
       "300 K",
       "285.7 K",
@@ -785,17 +785,17 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The absolute enthalpy of neutralisation of the reaction :\n\nMgO[[SUB:(s)]] + 2HCl[[SUB:(aq)]] $\\rightarrow$ MgCl[[SUB:2(aq)]] + H[[SUB:2]]O[[SUB:(l)]] will be",
     [
-      "$-$57.33 kJ mol[[SUP:$-$1]]",
-      "greater than $-$ 57.33 kJ mol[[SUP:$-$1]]",
-      "less than $-$ 57.33 kJ mol[[SUP:$-$1]]",
-      "57.33 kJ mol[[SUP:$-$1]]"
+      "$-$57.33 kJ mol[[SUP:-1]]",
+      "greater than $-$ 57.33 kJ mol[[SUP:-1]]",
+      "less than $-$ 57.33 kJ mol[[SUP:-1]]",
+      "57.33 kJ mol[[SUP:-1]]"
     ],
     3,
     "AIPMT 2005 · Reactions Related To Enthalpies And Hesss Law",
     "We know that enthalpy of neutralization of a strong acid\nand a strong base is –57.33 kJ mol[[SUP:–1]].\n\nHere, MgO\nis the weak base and HCl is a strong acid thus, a\nsmall amount of energy is used in the ionization\nof MgO thus, the heat of neutralization decreases.\nTherefore, enthalpy of neutralization is less than\n– 57.33 kJ mol[[SUP:–1]]"
   ],
   [
-    "If the bond energies of H $-$ H, Br $-$ Br, and H $-$ Br are 433, 192 and 364 kJ mol[[SUP:$-$1]] respectively, the $\\Delta$H[[SUP:o]] for the reaction\n\nH[[SUB:2]][[SUB:(g)]] + Br[[SUB:2(g)]] $\\rightarrow$ 2HBr[[SUB:(g)]] is",
+    "If the bond energies of H $-$ H, Br $-$ Br, and H $-$ Br are 433, 192 and 364 kJ mol[[SUP:-1]] respectively, the $\\Delta$H[[SUP:o]] for the reaction\n\nH[[SUB:2]][[SUB:(g)]] + Br[[SUB:2(g)]] $\\rightarrow$ 2HBr[[SUB:(g)]] is",
     [
       "$-$ 261 kJ",
       "+103 kJ",
@@ -807,12 +807,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "H[[SUB:2]][[SUB:(g)]] + Br[[SUB:2(g)]] $\\rightarrow$ 2HBr[[SUB:(g)]],   $\\Delta$H[[SUP:o]][[SUB:f]] = ?\n\n$\\Delta$H[[SUP:o]][[SUB:f]] = $\\Sigma$(B.E.)[[SUB:reactants]] – $\\Sigma$(B.E.)[[SUB:products]]\n\n= (B.E.)[[SUB:H–H]] + (B.E.)[[SUB:Br–Br]] –2(B.E)[[SUB:H-Br]]\n\n= [433 + 192] – 2(364) kJ mol[[SUP:–1]]\n\n= (625 – 728) kJ mol[[SUP:–1]] = –103 kJ mol[[SUP:–1]]"
   ],
   [
-    "Standard enthalpy and standard entropy changes for the oxidation of ammonia at 298 K are $-$ 382.64 kJ mol[[SUP:$-$1]] and $-$ 145.6 J K[[SUP:$-$1]] mol[[SUP:$-$1]], respectively. Standard Gibb's energy change for the same reaction at 298 K is",
+    "Standard enthalpy and standard entropy changes for the oxidation of ammonia at 298 K are $-$ 382.64 kJ mol[[SUP:-1]] and $-$ 145.6 J K[[SUP:-1]] mol[[SUP:-1]], respectively. Standard Gibb's energy change for the same reaction at 298 K is",
     [
-      "$-$ 221.1 kJ mol[[SUP:$-$1]]",
-      "$-$339.3 kJ mol[[SUP:$-$1]]",
-      "$-$ 439.3 kJ mol[[SUP:$-$1]]",
-      "$-$ 523.2 kJ mol[[SUP:$-$1]]"
+      "$-$ 221.1 kJ mol[[SUP:-1]]",
+      "$-$339.3 kJ mol[[SUP:-1]]",
+      "$-$ 439.3 kJ mol[[SUP:-1]]",
+      "$-$ 523.2 kJ mol[[SUP:-1]]"
     ],
     2,
     "AIPMT 2004 · Entropy Free Energy Change And Spontaneity",
@@ -855,7 +855,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\Delta$H = $\\Delta$E + $\\Delta$n[[SUB:g]] RT\n\n$\\Delta$n[[SUB:g]] = 3 – (1 + 5) = – 3\n\n$\\Rightarrow$ $\\Delta$H = $\\Delta$E + (– 3RT)\n\n$\\Rightarrow$ $\\Delta$H – $\\Delta$E = – 3RT"
   ],
   [
-    "The densities of graphite and diamond at 298 K are 2.25 and 3.31 g cm[[SUP:$-$3]], respectively. If the standard free energy difference $(\\Delta G^{o})$ is equal to 1895 J mol[[SUP:$-$1]], the pressure at which graphite will be transformed into diamond at 298 K is",
+    "The densities of graphite and diamond at 298 K are 2.25 and 3.31 g cm[[SUP:-3]], respectively. If the standard free energy difference $(\\Delta G^{o})$ is equal to 1895 J mol[[SUP:-1]], the pressure at which graphite will be transformed into diamond at 298 K is",
     [
       "11.14 $\\times$ 10[[SUP:8]] Pa",
       "11.14 $\\times$ 10[[SUP:7]] Pa",
@@ -867,7 +867,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "C[[SUB:(graphite)]] $\\rightarrow$ C[[SUB:(diamond)]]\n\nVolume of graphite = $\\frac{12}{2.25}=5.33$ cm[[SUP:3]]\nmol[[SUP:–1]]\n\nVolume of diamond = $\\frac{12}{3.31}=3.63$ cm[[SUP:3]]\nmol[[SUP:–1]]\n\n$\\Delta$V = V[[SUB:graphite]] – V[[SUB:diamond]]\n\n= 1.70 cm[[SUP:3]]\nmol[[SUP:–1]]\n\n= 1.70 × 10[[SUP:–3]] L mol[[SUP:–1]]\n\nSo, $\\Delta$G[[SUP:o]] = P$\\Delta$V\n\n$\\Rightarrow$ 1895 J mol[[SUP:–1]] = P(1.70 × 10[[SUP:–3]] L mol[[SUP:–1]])\n\n$\\Rightarrow$ 1114.70 × 10[[SUP:3]]\nJ/L = P\n\n$\\Rightarrow$ $\\frac{1114.7\\times 10^{3}}{101.33}$ = P\n\n$\\Rightarrow$ P = 11000.69 atm × 1.013 × 10[[SUP:5]]\nPa\n\n= 11143.69 × 10[[SUP:5]]\nPa\n\n= 11.14 × 10[[SUP:8]]\nPa"
   ],
   [
-    "What is the entropy change (in J K[[SUP:$-$1]] mol[[SUP:$-$1]]) when one mole of ice is converted into water at 0[[SUP:o]]C? (The enthalpy change for the conversion of ice to liquid water is 6.0 kJ mol[[SUP:$-$1]] at 0[[SUP:o]]C).",
+    "What is the entropy change (in J K[[SUP:-1]] mol[[SUP:-1]]) when one mole of ice is converted into water at 0[[SUP:o]]C? (The enthalpy change for the conversion of ice to liquid water is 6.0 kJ mol[[SUP:-1]] at 0[[SUP:o]]C).",
     [
       "20.13",
       "2.013",
@@ -903,7 +903,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Heat of formation, $\\Delta$H[[SUP:o]][[SUB:f]]\nof a substance is the\namount of heat absorbed or released when one\nmole of this substance is formed directly from its\nconstituent elements.\n\nIn option (a), one mole of XeF[[SUB:4]] is formed from\nits constituent elements i.e., Xe and F[[SUB:2]] thus, the\nequation has equal value of $\\Delta$H[[SUP:o]][[SUB:r]] and $\\Delta$H[[SUP:o]][[SUB:f]]\n.\n\nIn\noption (b), the constituent atoms should be carbon\nand oxygen only but the reactant used is CO thus,\n\n$\\Delta$H[[SUP:o]][[SUB:r]] $\\neq$ $\\Delta$H[[SUP:o]][[SUB:f]]\n\nIn option (c), the reactant used is O[[SUB:3]] which is again\nnot in its element form thus,\n\n$\\Delta$H[[SUP:o]][[SUB:r]] $\\neq$ $\\Delta$H[[SUP:o]][[SUB:f]]\n\nIn option (d), two products are formed thus\n\n$\\Delta$H[[SUP:o]][[SUB:r]] $\\neq$ $\\Delta$H[[SUP:o]][[SUB:f]]"
   ],
   [
-    "The molar heat capacity of water at constant pressure, C, is 75 J K[[SUP:$-$1]] mol[[SUP:$-$1]]. When 1.0 kJ of heat is supplied to 100 g of water which is free to expand, the increase in temperature of water is",
+    "The molar heat capacity of water at constant pressure, C, is 75 J K[[SUP:-1]] mol[[SUP:-1]]. When 1.0 kJ of heat is supplied to 100 g of water which is free to expand, the increase in temperature of water is",
     [
       "1.2 K",
       "2.4 K",
@@ -917,10 +917,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Unit of entropy is",
     [
-      "J K[[SUP:$-$1]] mol[[SUP:$-$1]]",
-      "J mol[[SUP:$-$1]]",
-      "J[[SUP:$-$1]] K[[SUP:$-$1]] mol[[SUP:$-$1]]",
-      "J K mol[[SUP:$-$1]]"
+      "J K[[SUP:-1]] mol[[SUP:-1]]",
+      "J mol[[SUP:-1]]",
+      "J[[SUP:-1]] K[[SUP:-1]] mol[[SUP:-1]]",
+      "J K mol[[SUP:-1]]"
     ],
     1,
     "AIPMT 2002 · Entropy Free Energy Change And Spontaneity",

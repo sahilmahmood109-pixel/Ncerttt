@@ -171,10 +171,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Weight of impure limestone $=20\\ \\mathrm{g}$\nWeight of pure limestone $(\\mathrm{CaCO}_{3})=20\\%$ of $20\\ \\mathrm{g}$\n$=\\frac{20}{100}\\times 20$\n$=4\\ \\mathrm{g}$\n$\\mathrm{n}_{\\mathrm{CaCO}_{3}}=\\frac{4}{100}=0.04$\nImage\n$\\mathrm{n}_{\\mathrm{CO}_{2}}=0.04$\n$\\mathrm{W}_{\\mathrm{CO}_{2}}=0.04\\times 44$\n$=1.76\\ \\mathrm{g}$"
   ],
   [
-    "The density of the solution is 2.15 g mL[[SUP:$-$1]], then mass of 2.5 mL solution in correct significant figures is :",
+    "The density of the solution is 2.15 g mL[[SUP:-1]], then mass of 2.5 mL solution in correct significant figures is :",
     [
       "53.75 g",
-      "5375 $\\times$ 10[[SUP:$-$3]] g",
+      "5375 $\\times$ 10[[SUP:-3]] g",
       "5.4 g",
       "5.38 g"
     ],
@@ -339,7 +339,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Mass of $\\mathrm{AgNO}_{3}$ in 50 mL of the 16.9% solution and its amount:\n$m=\\frac{16.9}{100}\\times 50=8.45\\ \\text{g},\\ n_{\\mathrm{AgNO}_{3}}=\\frac{8.45}{169.8}=0.0498\\ \\text{mol}$\nMass of $\\mathrm{NaCl}$ in 50 mL of the 5.8% solution and its amount:\n$m=\\frac{5.8}{100}\\times 50=2.9\\ \\text{g},\\ n_{\\mathrm{NaCl}}=\\frac{2.9}{58.5}=0.0496\\ \\text{mol}$\nThe reaction $\\mathrm{AgNO}_{3}\\ +\\ \\mathrm{NaCl}\\ \\ \\mathrm{AgCl}\\ +\\ \\mathrm{NaNO}_{3}$ occurs in a 1 : 1 mole ratio, so $\\mathrm{NaCl}$ is the limiting reagent and 0.0496 mol of $\\mathrm{AgCl}$ precipitates.\nMolar mass of $\\mathrm{AgCl}$ $=107.8+35.5=143.3\\ \\text{g mol}^{-1}$.\n$m_{\\mathrm{AgCl}}=0.0496\\times 143.3=7.1\\ \\text{g}\\approx 7\\ \\text{g}$\nHence, the correct option is (B)."
   ],
   [
-    "If Avogadro number N[[SUB:A]], is changed from 6.022 $\\times$ 10[[SUP:23]] mol[[SUP:$-$1]] to 6.022 $\\times$ 10[[SUP:20]] mol[[SUP:$-$1]], this would change",
+    "If Avogadro number N[[SUB:A]], is changed from 6.022 $\\times$ 10[[SUP:23]] mol[[SUP:-1]] to 6.022 $\\times$ 10[[SUP:20]] mol[[SUP:-1]], this would change",
     [
       "the mass of one mole of carbon",
       "the ratio of chemical species to each other in a balanced equation",
@@ -471,7 +471,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "8 g H[[SUB:2]] has 4 moles while the others has 1 mole each."
   ],
   [
-    "The number of atoms in 0.1 mol of a triatomic gas is (N[[SUB:A]] = 6.02 $\\times$ 10[[SUP:23]] mol[[SUP:$-$1]])",
+    "The number of atoms in 0.1 mol of a triatomic gas is (N[[SUB:A]] = 6.02 $\\times$ 10[[SUP:23]] mol[[SUP:-1]])",
     [
       "6.026 $\\times$ 10[[SUP:22]]",
       "1.806 $\\times$ 10[[SUP:23]]",
@@ -483,7 +483,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "No. of atoms\n\n= N[[SUB:A]] $\\times$ No. of moles $\\times$ 3\n\n= 6.023 $\\times$ 10[[SUP:23]] $\\times$ 0.1 $\\times$ 3\n\n= 1.806 $\\times$ 10[[SUP:23]]"
   ],
   [
-    "25.3 g of sodium carbonate, Na[[SUB:2]]CO[[SUB:3]] is dissolved in enough water to make 250 mL of solution. If sodium carbonate dissociates completely, molar concentration of sodium ion, Na[[SUP:+]] and carbonate ions, CO${}_{3}^{2-}$ are respectively (Molar mass of Na[[SUB:2]]CO[[SUB:3]] = 106 g mol[[SUP:$-$1]])",
+    "25.3 g of sodium carbonate, Na[[SUB:2]]CO[[SUB:3]] is dissolved in enough water to make 250 mL of solution. If sodium carbonate dissociates completely, molar concentration of sodium ion, Na[[SUP:+]] and carbonate ions, CO${}_{3}^{2-}$ are respectively (Molar mass of Na[[SUB:2]]CO[[SUB:3]] = 106 g mol[[SUP:-1]])",
     [
       "0.955 M and 1.910 M",
       "1.910 M and 0.955 M",
@@ -555,7 +555,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Average isotope mass of X\n\n= $\\frac{200\\times 90+199\\times 8+202\\times 2}{90+8+2}$\n\n= $\\frac{18000+1592+404}{100}$\n\n= 199.96 a.m.u $\\approx$ 200 a.m.u"
   ],
   [
-    "Concentrated aqueous sulphuric acid is 98% H[[SUB:2]]SO[[SUB:4]] by mass and has a density of 1.80 g mL[[SUP:$-$1]]. Volume of acid required to make one litre of 0.1 M H[[SUB:2]]SO[[SUB:4]] solution is",
+    "Concentrated aqueous sulphuric acid is 98% H[[SUB:2]]SO[[SUB:4]] by mass and has a density of 1.80 g mL[[SUP:-1]]. Volume of acid required to make one litre of 0.1 M H[[SUB:2]]SO[[SUB:4]] solution is",
     [
       "16.65 mL",
       "22.20 mL",
@@ -651,7 +651,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Molarity = $\\frac{1.17\\times 1000}{36.5\\times 1}=32.05$"
   ],
   [
-    "Specific volume of cylindrical virus particle is 6.02 $\\times$ 10[[SUP:$-$2]] cc/g whose radius and length are 7 $A^{\\circ }$ and 10 $A^{\\circ }$ respectively. If N[[SUB:A]] = 6.02 $\\times$ 10[[SUP:23]], find molecular weight of virus.",
+    "Specific volume of cylindrical virus particle is 6.02 $\\times$ 10[[SUP:-2]] cc/g whose radius and length are 7 $A^{\\circ }$ and 10 $A^{\\circ }$ respectively. If N[[SUB:A]] = 6.02 $\\times$ 10[[SUP:23]], find molecular weight of virus.",
     [
       "15.4 kg/mol",
       "1.54 $\\times$ 10[[SUP:4]] kg/mol",

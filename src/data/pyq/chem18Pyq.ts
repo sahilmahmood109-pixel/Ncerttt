@@ -219,16 +219,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Let the initial concentration is A molar.\nNumber of half lives in 8000 years $=\\frac{8000}{2000}=4$\n$0.02=\\frac{[A]}{(2)^{4}}$\n$[A]=0.02\\times 2^{4}=0.32$ M"
   ],
   [
-    "For a chemical reaction\n4A + 3B $\\rightarrow$ 6C + 9D\nRate of formation of C is 6 $\\times$ 10[[SUP:$-$2]] mol L[[SUP:$-$1]] s[[SUP:$-$1]] and rate of disappearance of A is 4 $\\times$ 10[[SUP:$-$2]] mol L[[SUP:$-$1]] s[[SUP:$-$1]]. The rate of reaction and amount of B consumed in interval of 10 seconds, respectively will be :",
+    "For a chemical reaction\n4A + 3B $\\rightarrow$ 6C + 9D\nRate of formation of C is 6 $\\times$ 10[[SUP:-2]] mol L[[SUP:-1]] s[[SUP:-1]] and rate of disappearance of A is 4 $\\times$ 10[[SUP:-2]] mol L[[SUP:-1]] s[[SUP:-1]]. The rate of reaction and amount of B consumed in interval of 10 seconds, respectively will be :",
     [
-      "10 $\\times$ 10[[SUP:$-$2]] mol L[[SUP:$-$1]] s[[SUP:$-$1]] and 30 $\\times$ 10[[SUP:$-$2]] mol L[[SUP:$-$1]]",
-      "1 $\\times$ 10[[SUP:$-$2]] mol L[[SUP:$-$1]] s[[SUP:$-$1]] and 30 $\\times$ 10[[SUP:$-$2]] mol L[[SUP:$-$1]]",
-      "10 $\\times$ 10[[SUP:$-$2]] mol L[[SUP:$-$1]] s[[SUP:$-$1]] and 10 $\\times$ 10[[SUP:$-$2]] mol L[[SUP:$-$1]]",
-      "1 $\\times$ 10[[SUP:$-$2]] mol L[[SUP:$-$1]] s[[SUP:$-$1]] and 10 $\\times$ 10[[SUP:$-$2]] mol L[[SUP:$-$1]]"
+      "10 $\\times$ 10[[SUP:-2]] mol L[[SUP:-1]] s[[SUP:-1]] and 30 $\\times$ 10[[SUP:-2]] mol L[[SUP:-1]]",
+      "1 $\\times$ 10[[SUP:-2]] mol L[[SUP:-1]] s[[SUP:-1]] and 30 $\\times$ 10[[SUP:-2]] mol L[[SUP:-1]]",
+      "10 $\\times$ 10[[SUP:-2]] mol L[[SUP:-1]] s[[SUP:-1]] and 10 $\\times$ 10[[SUP:-2]] mol L[[SUP:-1]]",
+      "1 $\\times$ 10[[SUP:-2]] mol L[[SUP:-1]] s[[SUP:-1]] and 10 $\\times$ 10[[SUP:-2]] mol L[[SUP:-1]]"
     ],
     2,
     "NEET 2022 Phase 2 · Rate Of Reaction",
-    "4A + 3B $\\rightarrow$ 6C + 9D\nRate of reaction = $\\frac{-d[A]}{dt}\\times \\frac{1}{4}=\\frac{-d[B]}{dt}\\times \\frac{1}{3}=\\frac{+d[C]}{dt}\\times \\frac{1}{6}=\\frac{+d[D]}{dt}\\times \\frac{1}{9}$\nRate of reaction $=\\frac{+d[C]}{dt}\\times \\frac{1}{6}=\\frac{6\\times 10^{-2}}{6}=10^{-2}$ mol L[[SUP:$-$1]] s[[SUP:$-$1]]\nRate of reaction $=\\frac{-1}{3}\\frac{d[B]}{dt}$\n$\\frac{-d[B]}{dt}=3\\times$ rate of reaction $=3\\times 10^{-2}$ mol L[[SUP:$-$1]] s[[SUP:$-$1]]\nAfter interval of 10 sec. $=3\\times 10^{-2}\\times 10$\n$=30\\times 10^{-2}$ mol L[[SUP:$-$1]]"
+    "4A + 3B $\\rightarrow$ 6C + 9D\nRate of reaction = $\\frac{-d[A]}{dt}\\times \\frac{1}{4}=\\frac{-d[B]}{dt}\\times \\frac{1}{3}=\\frac{+d[C]}{dt}\\times \\frac{1}{6}=\\frac{+d[D]}{dt}\\times \\frac{1}{9}$\nRate of reaction $=\\frac{+d[C]}{dt}\\times \\frac{1}{6}=\\frac{6\\times 10^{-2}}{6}=10^{-2}$ mol L[[SUP:-1]] s[[SUP:-1]]\nRate of reaction $=\\frac{-1}{3}\\frac{d[B]}{dt}$\n$\\frac{-d[B]}{dt}=3\\times$ rate of reaction $=3\\times 10^{-2}$ mol L[[SUP:-1]] s[[SUP:-1]]\nAfter interval of 10 sec. $=3\\times 10^{-2}\\times 10$\n$=30\\times 10^{-2}$ mol L[[SUP:-1]]"
   ],
   [
     "The given graph is a representation of kinetics of a reaction (horizontal line at constant T). The y and x axes for zero and first order reactions, respectively, are:\n\n[[IMG:/assets/pyq-diagrams/neet-chem-vec/neet-2022_q097_1.svg]]",
@@ -243,7 +243,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For a zero-order reaction, rate = k (independent of concentration). For a first-order reaction, t₁/₂ = 0.693/k (independent of initial concentration)."
   ],
   [
-    "For a first order reaction A $\\rightarrow$ Products, initial concentration of A is 0.1 M, which becomes 0.001 M after 5 minutes. Rate constant for the reaction in min[[SUP:$-$1]] is",
+    "For a first order reaction A $\\rightarrow$ Products, initial concentration of A is 0.1 M, which becomes 0.001 M after 5 minutes. Rate constant for the reaction in min[[SUP:-1]] is",
     [
       "1.3818",
       "0.9212",
@@ -252,7 +252,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2022 Phase 1 · Rate Laws And Rate Constant",
-    "For first order reaction,\n$K=\\frac{2.303}{t}\\log \\frac{[A_{0}]}{[A]}$; where A[[SUB:0]] is the initial concentration of reactant A.\nA[[SUB:0]] = 0.1 M\nA = 0.001 M\nt = 5 minute\n$K=\\frac{2.303}{5}\\log \\frac{0.1}{0.001}=\\frac{2.303}{5}\\log 10^{2}$\n$=\\frac{2.303}{5}\\times 2$\nK = 0.9212 min[[SUP:$-$1]]"
+    "For first order reaction,\n$K=\\frac{2.303}{t}\\log \\frac{[A_{0}]}{[A]}$; where A[[SUB:0]] is the initial concentration of reactant A.\nA[[SUB:0]] = 0.1 M\nA = 0.001 M\nt = 5 minute\n$K=\\frac{2.303}{5}\\log \\frac{0.1}{0.001}=\\frac{2.303}{5}\\log 10^{2}$\n$=\\frac{2.303}{5}\\times 2$\nK = 0.9212 min[[SUP:-1]]"
   ],
   [
     "For a reaction A → B, enthalpy of reaction is −4.2 kJ mol⁻¹ and enthalpy of activation is 9.6 kJ mol⁻¹. The correct potential energy profile for the reaction is shown in option:",
@@ -267,12 +267,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Since ΔH = −4.2 kJ mol⁻¹ (negative), the reaction is exothermic, meaning product B lies at a lower potential energy than reactant A."
   ],
   [
-    "The slope of Arrhenius plot $(\\ln \\ k\\ v/s\\frac{1}{T})$ of first order reaction is $-$5 $\\times$ 10[[SUP:3]]K. The value of E[[SUB:a]] of the reaction is. Choose the correct option for your answer.\n\n[Given R = 8.314 JK[[SUP:$-$1]]mol[[SUP:$-$1]]]",
+    "The slope of Arrhenius plot $(\\ln \\ k\\ v/s\\frac{1}{T})$ of first order reaction is $-$5 $\\times$ 10[[SUP:3]]K. The value of E[[SUB:a]] of the reaction is. Choose the correct option for your answer.\n\n[Given R = 8.314 JK[[SUP:-1]]mol[[SUP:-1]]]",
     [
-      "$-$83 kJ mol[[SUP:$-$1]]",
-      "41.5 kJ mol[[SUP:$-$1]]",
-      "83.0 kJ mol[[SUP:$-$1]]",
-      "166 kJ mol[[SUP:$-$1]]"
+      "$-$83 kJ mol[[SUP:-1]]",
+      "41.5 kJ mol[[SUP:-1]]",
+      "83.0 kJ mol[[SUP:-1]]",
+      "166 kJ mol[[SUP:-1]]"
     ],
     2,
     "NEET 2021 · Arrhenius Equation",
@@ -411,7 +411,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Slow step is the rate determining step.\n\nRate = k[X][Y[[SUB:2]]] ......(i)\n\nEquilibrium constant for fast step,\n\nK = $\\frac{[X]^{2}}{[X_{2}]}$\n\n$\\Rightarrow$ [X] = $\\sqrt{K[X_{2}]}$\n\nBy substituting [X] in equation (i), we get\n\nRate = k$\\sqrt{K[X_{2}]}$[Y[[SUB:2]]] = k' $[X_{2}]^{\\frac{1}{2}}$[Y[[SUB:2]]]\n\n$\\therefore$ Order of reaction = $\\frac{1}{2}+1$ = 1.5"
   ],
   [
-    "A first order reaction has a specific reaction rate of 10[[SUP:$-$2]] sec[[SUP:$-$1]]. How much time will it take for 20 g of the reactant to reduce to 5 g?",
+    "A first order reaction has a specific reaction rate of 10[[SUP:-2]] sec[[SUP:-1]]. How much time will it take for 20 g of the reactant to reduce to 5 g?",
     [
       "138.6 sec",
       "346.5 sec",
@@ -435,7 +435,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "At low pressure, rate is proportional to the\nsurface coverage and is of first order while at\nhigh pressure it follows zero order kinetic due to\ncomplete coverage of surface area."
   ],
   [
-    "The rate of first-order reaction is 0.04 mol L[[SUP:$-$1]] s[[SUP:$-$1]] at 10 seconds and 0.03 mol L[[SUP:$-$1]] s[[SUP:$-$1]] at 20 seconds after initiation of the reaction. The half-life period of the reaction is",
+    "The rate of first-order reaction is 0.04 mol L[[SUP:-1]] s[[SUP:-1]] at 10 seconds and 0.03 mol L[[SUP:-1]] s[[SUP:-1]] at 20 seconds after initiation of the reaction. The half-life period of the reaction is",
     [
       "44.1 s",
       "54.1 s",
@@ -459,7 +459,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "A catalyst provides an alternate path to the\nreaction which has lower activation energy."
   ],
   [
-    "The rate constant of the reaction A $\\rightarrow$ B is 0.6 $\\times$ 10[[SUP:$-$3]] mol L[[SUP:$-$1]] s[[SUP:$-$1]]. If the concentration of A is 5 M, then concentration of B after 20 minutes is",
+    "The rate constant of the reaction A $\\rightarrow$ B is 0.6 $\\times$ 10[[SUP:-3]] mol L[[SUP:-1]] s[[SUP:-1]]. If the concentration of A is 5 M, then concentration of B after 20 minutes is",
     [
       "3.60 M",
       "0.36 M",
@@ -519,16 +519,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For a first order reaction,\n\nt[[SUB:75%]] = 2 $\\times$ t[[SUB:50%]]"
   ],
   [
-    "What is the activation energy for a reaction if its rate doubles when the temperature is raised from 20[[SUP:o]]C to 35[[SUP:o]]C?\n\n(R = 8.314 J mol[[SUP:$-$1]] K[[SUP:$-$1]])",
+    "What is the activation energy for a reaction if its rate doubles when the temperature is raised from 20[[SUP:o]]C to 35[[SUP:o]]C?\n\n(R = 8.314 J mol[[SUP:-1]] K[[SUP:-1]])",
     [
-      "34.7 kJ mol[[SUP:$-$1]]",
-      "15.1 kJ mol[[SUP:$-$1]]",
-      "342 kJ mol[[SUP:$-$1]]",
-      "269 kJ mol[[SUP:$-$1]]"
+      "34.7 kJ mol[[SUP:-1]]",
+      "15.1 kJ mol[[SUP:-1]]",
+      "342 kJ mol[[SUP:-1]]",
+      "269 kJ mol[[SUP:-1]]"
     ],
     1,
     "NEET 2013 · Arrhenius Equation",
-    "$\\log \\frac{k_{2}}{k_{1}}=\\frac{E_{a}}{2.303R}(\\frac{1}{T_{1}}-\\frac{1}{T_{2}})$\n\nInitial temperature, T[[SUB:1]] = 20 + 273 = 293 K\n\nFinal temperature, T[[SUB:2]] = 35 + 273 = 308 K\n\nR = 8.314 JK[[SUP:–1]] mol[[SUP:–1]]\n\nAs rate becomes double on raising temperature\n\n$\\therefore$ r[[SUB:2]] = 2r[[SUB:1]]\n\nAs rate constant, k $\\infty$ r\n\nk[[SUB:2]]\n= 2k[[SUB:1]]\n\n$\\therefore$ $\\log 2=\\frac{E_{a}}{2.303\\times 8.314}(\\frac{1}{293}-\\frac{1}{308})$\n\n$\\Rightarrow$ $0.301=\\frac{E_{a}}{19.147}\\times \\frac{15}{293\\times 308}$\n\n$\\Rightarrow$ E[[SUB:$a$]]\n= 34673 J mol[[SUP:–1]] = 34.7 kJ mol[[SUP:–1]]"
+    "$\\log \\frac{k_{2}}{k_{1}}=\\frac{E_{a}}{2.303R}(\\frac{1}{T_{1}}-\\frac{1}{T_{2}})$\n\nInitial temperature, T[[SUB:1]] = 20 + 273 = 293 K\n\nFinal temperature, T[[SUB:2]] = 35 + 273 = 308 K\n\nR = 8.314 JK[[SUP:–1]] mol[[SUP:–1]]\n\nAs rate becomes double on raising temperature\n\n$\\therefore$ r[[SUB:2]] = 2r[[SUB:1]]\n\nAs rate constant, k $\\infty$ r\n\nk[[SUB:2]]\n= 2k[[SUB:1]]\n\n$\\therefore$ $\\log 2=\\frac{E_{a}}{2.303\\times 8.314}(\\frac{1}{293}-\\frac{1}{308})$\n\n$\\Rightarrow$ $0.301=\\frac{E_{a}}{19.147}\\times \\frac{15}{293\\times 308}$\n\n$\\Rightarrow$ E[[SUB:a]]\n= 34673 J mol[[SUP:–1]] = 34.7 kJ mol[[SUP:–1]]"
   ],
   [
     "In a reaction, A + B $\\rightarrow$ product, rate is doubled when the concentration of B is doubled, and rate increases by a factor of 8 when the concentration of both the reactants (A and B) are doubled, rate law for the reaction can be written as",
@@ -569,17 +569,17 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The unit of rate constant for a zero order reaction is",
     [
-      "mol L[[SUP:$-$1]] s[[SUP:$-$1]]",
-      "L mol[[SUP:$-$1]] s[[SUP:$-$1]]",
-      "L[[SUP:2]] mol[[SUP:$-$2]] s[[SUP:$-$1]]",
-      "s[[SUP:$-$1]]"
+      "mol L[[SUP:-1]] s[[SUP:-1]]",
+      "L mol[[SUP:-1]] s[[SUP:-1]]",
+      "L[[SUP:2]] mol[[SUP:-2]] s[[SUP:-1]]",
+      "s[[SUP:-1]]"
     ],
     1,
     "AIPMT 2011 Mains · Rate Laws And Rate Constant",
     "Rate = K[A][[SUP:0]]\n\nUnit of k = mol L[[SUP:–1]] sec[[SUP:–1]]"
   ],
   [
-    "The half-life of a substance in a certain enzyme-catalysed reaction is 138 s. The time required for the concentration of the substance to fall from 1.28 mg L[[SUP:$-$1]] to 0.04 mg L[[SUP:$-$1]] is",
+    "The half-life of a substance in a certain enzyme-catalysed reaction is 138 s. The time required for the concentration of the substance to fall from 1.28 mg L[[SUP:-1]] to 0.04 mg L[[SUP:-1]] is",
     [
       "414 s",
       "552 s",
@@ -627,19 +627,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Here,\n\nE[[SUB:a]] = activation energy of forward reaction\n\nE’[[SUB:a]] = activation energy of backward reaction\n\n$\\Delta$H = enthalpy of the reaction\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d96b6602795b.webp]]\n\nFrom the given diagram it is clear that\n\nE[[SUB:a]] = E’[[SUB:a]] + $\\Delta$H\n\n$\\therefore$ E[[SUB:a]] > $\\Delta$H"
   ],
   [
-    "For the reaction N[[SUB:2]]O[[SUB:5(g)]] $\\rightarrow$  2NO[[SUB:2(g)]] + 1/2O[[SUB:2(g)]]\nthe value of rate of disappearance of N[[SUB:2]]O[[SUB:5]] is given as 6.25 $\\times$ 10[[SUP:$-$3]] mol L[[SUP:$-$1]] s[[SUP:$-$1]]. The rate of formation of NO[[SUB:2]] and O[[SUB:2]] is given respectively as",
+    "For the reaction N[[SUB:2]]O[[SUB:5(g)]] $\\rightarrow$  2NO[[SUB:2(g)]] + 1/2O[[SUB:2(g)]]\nthe value of rate of disappearance of N[[SUB:2]]O[[SUB:5]] is given as 6.25 $\\times$ 10[[SUP:-3]] mol L[[SUP:-1]] s[[SUP:-1]]. The rate of formation of NO[[SUB:2]] and O[[SUB:2]] is given respectively as",
     [
-      "6.25 $\\times$ 10[[SUP:$-$3]] mol L[[SUP:$-$1]] s[[SUP:$-$1]] and\n\n6.25 $\\times$ 10[[SUP:$-$3]] mol L[[SUP:$-$1]] s[[SUP:$-$1]]",
-      "1.25 $\\times$ 10[[SUP:$-$2]] mol L[[SUP:$-$1]] s[[SUP:$-$1]] and\n\n3.125 $\\times$ 10[[SUP:$-$3]] mol L[[SUP:$-$1]] s[[SUP:$-$1]]",
-      "6.25 $\\times$ 10[[SUP:$-$3]] mol L[[SUP:$-$1]] s[[SUP:$-$1]] and\n\n3.125 $\\times$ 10[[SUP:$-$3]] mol L[[SUP:$-$1]] s[[SUP:$-$1]]",
-      "1.25 $\\times$ 10[[SUP:$-$2]] mol L[[SUP:$-$1]] s[[SUP:$-$1]] and\n\n6.25 $\\times$ 10[[SUP:$-$3]] mol L[[SUP:$-$1]] s[[SUP:$-$1]]"
+      "6.25 $\\times$ 10[[SUP:-3]] mol L[[SUP:-1]] s[[SUP:-1]] and\n\n6.25 $\\times$ 10[[SUP:-3]] mol L[[SUP:-1]] s[[SUP:-1]]",
+      "1.25 $\\times$ 10[[SUP:-2]] mol L[[SUP:-1]] s[[SUP:-1]] and\n\n3.125 $\\times$ 10[[SUP:-3]] mol L[[SUP:-1]] s[[SUP:-1]]",
+      "6.25 $\\times$ 10[[SUP:-3]] mol L[[SUP:-1]] s[[SUP:-1]] and\n\n3.125 $\\times$ 10[[SUP:-3]] mol L[[SUP:-1]] s[[SUP:-1]]",
+      "1.25 $\\times$ 10[[SUP:-2]] mol L[[SUP:-1]] s[[SUP:-1]] and\n\n6.25 $\\times$ 10[[SUP:-3]] mol L[[SUP:-1]] s[[SUP:-1]]"
     ],
     2,
     "AIPMT 2010 Prelims · Rate Of Reaction",
-    "N[[SUB:2]]O[[SUB:5(g)]] $\\rightarrow$  2NO[[SUB:2(g)]] + 1/2O[[SUB:2(g)]]\n\n$-\\frac{d[N_{2}O_{5}]}{dt}=\\frac{1}{2}\\frac{d[NO_{2}]}{dt}=2\\frac{d[O_{2}]}{dt}$\n\n$\\Rightarrow$ $\\frac{d[NO_{2}]}{dt}=-2\\frac{d[N_{2}O_{5}]}{dt}$\n\n= 2 $\\times$ 6.25 $\\times$ 10 mol l[[SUP:-1]] sec[[SUP:-1]]\n\n= 1.25 $\\times$ 10[[SUP:$-$2]] mol L[[SUP:$-$1]] s[[SUP:$-$1]]\n\n$\\frac{d[O_{2}]}{dt}=-\\frac{1}{2}\\frac{d[N_{2}O_{5}]}{dt}$\n\n= $\\frac{6.25\\times 10^{-3}}{2}$\n\n= 3.125 $\\times$ 10[[SUP:$-$3]] mol L[[SUP:$-$1]] s[[SUP:$-$1]]"
+    "N[[SUB:2]]O[[SUB:5(g)]] $\\rightarrow$  2NO[[SUB:2(g)]] + 1/2O[[SUB:2(g)]]\n\n$-\\frac{d[N_{2}O_{5}]}{dt}=\\frac{1}{2}\\frac{d[NO_{2}]}{dt}=2\\frac{d[O_{2}]}{dt}$\n\n$\\Rightarrow$ $\\frac{d[NO_{2}]}{dt}=-2\\frac{d[N_{2}O_{5}]}{dt}$\n\n= 2 $\\times$ 6.25 $\\times$ 10 mol l[[SUP:-1]] sec[[SUP:-1]]\n\n= 1.25 $\\times$ 10[[SUP:-2]] mol L[[SUP:-1]] s[[SUP:-1]]\n\n$\\frac{d[O_{2}]}{dt}=-\\frac{1}{2}\\frac{d[N_{2}O_{5}]}{dt}$\n\n= $\\frac{6.25\\times 10^{-3}}{2}$\n\n= 3.125 $\\times$ 10[[SUP:-3]] mol L[[SUP:-1]] s[[SUP:-1]]"
   ],
   [
-    "During the kinetic study of the reaction, 2A + B $\\rightarrow$ C + D, following results were obtained\n\n[[TABLE]]\n[[TH]]Run || [A]/mol L[[SUP:$-$1]] || [B]/mol L[[SUP:$-$1]] || Initial rate of formation of D/mol L[[SUP:$-$1]] min[[SUP:$-$1]]\nI. || 0.1 || 0.1 || 6.0$\\times$10[[SUP:$-$3]]\nII. || 0.3 || 0.2 || 7.2$\\times$10[[SUP:$-$2]]\nIII. || 0.3 || 0.4 || 2.88$\\times$10[[SUP:$-$1]]\nIV. || 0.4 || 0.1 || 2.40$\\times$10[[SUP:$-$2]]\n[[/TABLE]]\n\nBased on the above data which one of the following is correct?",
+    "During the kinetic study of the reaction, 2A + B $\\rightarrow$ C + D, following results were obtained\n\n[[TABLE]]\n[[TH]]Run || [A]/mol L[[SUP:-1]] || [B]/mol L[[SUP:-1]] || Initial rate of formation of D/mol L[[SUP:-1]] min[[SUP:-1]]\nI. || 0.1 || 0.1 || 6.0$\\times$10[[SUP:-3]]\nII. || 0.3 || 0.2 || 7.2$\\times$10[[SUP:-2]]\nIII. || 0.3 || 0.4 || 2.88$\\times$10[[SUP:-1]]\nIV. || 0.4 || 0.1 || 2.40$\\times$10[[SUP:-2]]\n[[/TABLE]]\n\nBased on the above data which one of the following is correct?",
     [
       "Rate = k[A][[SUP:2]][B]",
       "Rate = k[A][B]",
@@ -648,19 +648,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2010 Prelims · Different Methods To Determine Order Of Reaction",
-    "Rate = k[A][[SUP:x]] [B][[SUP:y]]\n\nFor the given situations\n\n(I) rate = k(0.1)[[SUP:x]] (0.1)[[SUP:y]] = 6.0$\\times$10[[SUP:$-$3]]\n\n(II) rate = k(0.2)[[SUP:x]] (0.3)[[SUP:y]] = 7.2$\\times$10[[SUP:$-$2]]\n\n(III) rate = k(0.3)[[SUP:x]] (0.4)[[SUP:y]] = 2.88$\\times$10[[SUP:$-$1]]\n\n(IV) rate = k(0.4)[[SUP:x]] (0.1)[[SUP:y]] = 2.40$\\times$10[[SUP:$-$2]]\n\nDividing eq. (I) by eq. (IV) we get\n\n$(\\frac{0.1}{0.4})^{x}(\\frac{0.1}{0.1})^{y}=\\frac{6.0\\times 10^{-3}}{2.4\\times 10^{-2}}$\n\n$\\Rightarrow$ $(\\frac{1}{4})^{x}=(\\frac{1}{4})^{1}$\n\n$\\Rightarrow$ x = 1\n\nOn dividing eq. (II) by eq. (III) we get\n\n$(\\frac{0.3}{0.3})^{x}(\\frac{0.2}{0.4})^{y}=\\frac{7.2\\times 10^{-2}}{2.88\\times 10^{-1}}$\n\n$\\Rightarrow$ $(\\frac{1}{2})^{y}=\\frac{1}{4}$\n\n$\\Rightarrow$ y = 2\n\n$\\therefore$ Rate = k[A][B][[SUP:2]]"
+    "Rate = k[A][[SUP:x]] [B][[SUP:y]]\n\nFor the given situations\n\n(I) rate = k(0.1)[[SUP:x]] (0.1)[[SUP:y]] = 6.0$\\times$10[[SUP:-3]]\n\n(II) rate = k(0.2)[[SUP:x]] (0.3)[[SUP:y]] = 7.2$\\times$10[[SUP:-2]]\n\n(III) rate = k(0.3)[[SUP:x]] (0.4)[[SUP:y]] = 2.88$\\times$10[[SUP:-1]]\n\n(IV) rate = k(0.4)[[SUP:x]] (0.1)[[SUP:y]] = 2.40$\\times$10[[SUP:-2]]\n\nDividing eq. (I) by eq. (IV) we get\n\n$(\\frac{0.1}{0.4})^{x}(\\frac{0.1}{0.1})^{y}=\\frac{6.0\\times 10^{-3}}{2.4\\times 10^{-2}}$\n\n$\\Rightarrow$ $(\\frac{1}{4})^{x}=(\\frac{1}{4})^{1}$\n\n$\\Rightarrow$ x = 1\n\nOn dividing eq. (II) by eq. (III) we get\n\n$(\\frac{0.3}{0.3})^{x}(\\frac{0.2}{0.4})^{y}=\\frac{7.2\\times 10^{-2}}{2.88\\times 10^{-1}}$\n\n$\\Rightarrow$ $(\\frac{1}{2})^{y}=\\frac{1}{4}$\n\n$\\Rightarrow$ y = 2\n\n$\\therefore$ Rate = k[A][B][[SUP:2]]"
   ],
   [
-    "For the reaction, N[[SUB:2]] + 3H[[SUB:2]] $\\rightarrow$ 2NH[[SUB:3]], if\n\n$\\frac{d[NH_{3}]}{dt}$ = 2 $\\times$ 10[[SUP:$-$4]] mol L[[SUP:$-$1]] s[[SUP:$-$1]],\n\nthe value of $\\frac{-d[H_{2}]}{dt}$ would be",
+    "For the reaction, N[[SUB:2]] + 3H[[SUB:2]] $\\rightarrow$ 2NH[[SUB:3]], if\n\n$\\frac{d[NH_{3}]}{dt}$ = 2 $\\times$ 10[[SUP:-4]] mol L[[SUP:-1]] s[[SUP:-1]],\n\nthe value of $\\frac{-d[H_{2}]}{dt}$ would be",
     [
-      "4 $\\times$ 10[[SUP:$-$4]] mol L[[SUP:$-$1]] s[[SUP:$-$1]]",
-      "6 $\\times$ 10[[SUP:$-$4]] mol L[[SUP:$-$1]] s[[SUP:$-$1]]",
-      "1 $\\times$ 10[[SUP:$-$4]] mol L[[SUP:$-$1]] s[[SUP:$-$1]]",
-      "3 $\\times$ 10[[SUP:$-$4]] mol L[[SUP:$-$1]] s[[SUP:$-$1]]"
+      "4 $\\times$ 10[[SUP:-4]] mol L[[SUP:-1]] s[[SUP:-1]]",
+      "6 $\\times$ 10[[SUP:-4]] mol L[[SUP:-1]] s[[SUP:-1]]",
+      "1 $\\times$ 10[[SUP:-4]] mol L[[SUP:-1]] s[[SUP:-1]]",
+      "3 $\\times$ 10[[SUP:-4]] mol L[[SUP:-1]] s[[SUP:-1]]"
     ],
     4,
     "AIPMT 2009 · Rate Of Reaction",
-    "N[[SUB:2]] + 3H[[SUB:2]] $\\rightarrow$ 2NH[[SUB:3]]\n\n$-\\frac{1}{3}\\frac{d[H_{2}]}{dt}=\\frac{1}{2}\\frac{d[NH_{3}]}{dt}$\n\n$\\Rightarrow$ $-\\frac{d[H_{2}]}{dt}=\\frac{3}{2}\\frac{d[NH_{3}]}{dt}$\n\n= $\\frac{3}{2}\\times 2\\times 10^{-4}$\n\n= $3\\times 10^{-4}$ mol L[[SUP:$-$1]] s[[SUP:$-$1]]"
+    "N[[SUB:2]] + 3H[[SUB:2]] $\\rightarrow$ 2NH[[SUB:3]]\n\n$-\\frac{1}{3}\\frac{d[H_{2}]}{dt}=\\frac{1}{2}\\frac{d[NH_{3}]}{dt}$\n\n$\\Rightarrow$ $-\\frac{d[H_{2}]}{dt}=\\frac{3}{2}\\frac{d[NH_{3}]}{dt}$\n\n= $\\frac{3}{2}\\times 2\\times 10^{-4}$\n\n= $3\\times 10^{-4}$ mol L[[SUP:-1]] s[[SUP:-1]]"
   ],
   [
     "In the reaction,\n\nBrO${}_{3(aq)}^{-}$ + 5Br${}_{(aq)}^{-}$ + 6H[[SUP:+]] $\\rightarrow$ 3Br[[SUB:2(l)]] + 3H[[SUB:2]]O[[SUB:(l)]].\n\nThe rate of appearance of bromine (Br[[SUB:2]]) is related to rate of disappearance of bromide ions as",
@@ -677,10 +677,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Half-life period of a first order reaction is 1386 seconds. The specific rate constant of the reaction is",
     [
-      "0.5 $\\times$ 10[[SUP:$-$2]] s[[SUP:$-$1]]",
-      "0.5 $\\times$ 10[[SUP:$-$3]] s[[SUP:$-$1]]",
-      "5.0 $\\times$ 10[[SUP:$-$2]] s[[SUP:$-$1]]",
-      "5.0 $\\times$ 10[[SUP:$-$3]] s[[SUP:$-$1]]."
+      "0.5 $\\times$ 10[[SUP:-2]] s[[SUP:-1]]",
+      "0.5 $\\times$ 10[[SUP:-3]] s[[SUP:-1]]",
+      "5.0 $\\times$ 10[[SUP:-2]] s[[SUP:-1]]",
+      "5.0 $\\times$ 10[[SUP:-3]] s[[SUP:-1]]."
     ],
     2,
     "AIPMT 2009 · Integrated Rate Law Equations",
@@ -699,7 +699,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "R = k[A][[SUP:m]][B][[SUP:n]]\n... (i)\n\n2R = k[2A][[SUP:m]][B][[SUP:n]]\n... (ii)\n\n8R = k[2A][[SUP:m]][2B][[SUP:n]]\n... (iii)\n\nfrom (i), (ii) and (iii), m = 1, n = 2\n\nSo, rate = k[A][B][[SUP:2]]"
   ],
   [
-    "The rate constants k[[SUB:1]] and k[[SUB:2]] for two different reactions are 10[[SUP:16]] $\\cdot$ e[[SUP:$-$2000/T]] and 10[[SUP:15]] $\\cdot$ e[[SUP:$-$1000/T]], respectively.\n\nThe temperature at which k[[SUB:1]] = k[[SUB:2]] is",
+    "The rate constants k[[SUB:1]] and k[[SUB:2]] for two different reactions are 10[[SUP:16]] $\\cdot$ e[[SUP:-2000/T]] and 10[[SUP:15]] $\\cdot$ e[[SUP:-1000/T]], respectively.\n\nThe temperature at which k[[SUB:1]] = k[[SUB:2]] is",
     [
       "2000 K",
       "$\\frac{1000}{2.303}K$",
@@ -711,7 +711,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "k[[SUB:1]] = 10[[SUP:16]] $e^{-\\frac{2000}{T}}$\n\nk[[SUB:2]] = 10[[SUP:15]] $e^{-\\frac{1000}{T}}$\n\nOn taking log of both the equations, we get\n\n$\\log k_{1}=16-\\frac{2000}{2.303T}$\n\n$\\log k_{2}=15-\\frac{1000}{2.303T}$\n\nAs k[[SUB:1]] = k[[SUB:2]]\n\n$16-\\frac{2000}{2.303T}$ = $15-\\frac{1000}{2.303T}$\n\n$\\Rightarrow$ T = $\\frac{1000}{2.303}K$"
   ],
   [
-    "The bromination of acetone that occurs in acid solution is represented by this equation.\n\nCH[[SUB:3]]COCH[[SUB:3(aq)]] + Br[[SUB:2(aq)]]  $\\rightarrow$\n\n     CH[[SUB:3]]COCH[[SUB:2]]Br(aq) + H[[SUP:+]][[SUB:(aq)]] + Br[[SUP:$-$]][[SUB:(aq)]]\n\nThese kinetic data were obtained for given reaction concentrations.\n\n[[TABLE]]\n[[TH]]Initial concentrations, M\n[CH[[SUB:3]]COCH[[SUB:3]]] || || [Br[[SUB:2]]] || || [H[[SUP:+]]]\n0.30 || || 0.05 || || 0.05\n0.30 || || 0.10 || || 0.05\n0.30 || || 0.10 || || 0.10\n0.40 || || 0.05 || || 0.20\n[[/TABLE]]\n\n[[TABLE]]\n[[TH]]Initial rate, disappearance of Br[[SUB:2]], Ms[[SUP:$-$1]]\n|| || || 5.7$\\times$10[[SUP:$-$5]] || || ||\n|| || || 5.7$\\times$10[[SUP:$-$5]] || || ||\n|| || || 1.2$\\times$10[[SUP:$-$4]] || || ||\n|| || || 3.1$\\times$10[[SUP:$-$4]] || || ||\n[[/TABLE]]\n\nBased on these data, the rate equation is",
+    "The bromination of acetone that occurs in acid solution is represented by this equation.\n\nCH[[SUB:3]]COCH[[SUB:3(aq)]] + Br[[SUB:2(aq)]]  $\\rightarrow$\n\n     CH[[SUB:3]]COCH[[SUB:2]]Br(aq) + H[[SUP:+]][[SUB:(aq)]] + Br[[SUP:-]][[SUB:(aq)]]\n\nThese kinetic data were obtained for given reaction concentrations.\n\n[[TABLE]]\n[[TH]]Initial concentrations, M\n[CH[[SUB:3]]COCH[[SUB:3]]] || || [Br[[SUB:2]]] || || [H[[SUP:+]]]\n0.30 || || 0.05 || || 0.05\n0.30 || || 0.10 || || 0.05\n0.30 || || 0.10 || || 0.10\n0.40 || || 0.05 || || 0.20\n[[/TABLE]]\n\n[[TABLE]]\n[[TH]]Initial rate, disappearance of Br[[SUB:2]], Ms[[SUP:-1]]\n|| || || 5.7$\\times$10[[SUP:-5]] || || ||\n|| || || 5.7$\\times$10[[SUP:-5]] || || ||\n|| || || 1.2$\\times$10[[SUP:-4]] || || ||\n|| || || 3.1$\\times$10[[SUP:-4]] || || ||\n[[/TABLE]]\n\nBased on these data, the rate equation is",
     [
       "Rate = k[CH[[SUB:3]]COCH[[SUB:3]]][Br[[SUB:2]]][H[[SUP:+]]][[SUP:2]]",
       "Rate = k[CH[[SUB:3]]COCH[[SUB:3]]][Br[[SUB:2]]][H[[SUP:+]]]",
@@ -795,7 +795,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "A + B $\\rightarrow$ Product\n\nRate $\\propto$ [A][[SUP:x]]\n[B][[SUP:y]] .......(1)\n\nThe rate of the reaction decreases by a factor of 4 if\nthe concentration of reactant B is doubled.\n\n$\\frac{r}{4}$ $\\propto$ [A][[SUP:x]]\n[2B][[SUP:y]] ......(2)\n\nFrom equation (1) and (2), we get\n\n$(\\frac{1}{2})^{y}=4$\n\n$\\Rightarrow$ y = -2\n\n$\\therefore$ Order of this reaction with respect to reactant B is -2."
   ],
   [
-    "For a first order reaction A $\\rightarrow$ B the reaction rate a reactant concentration of 0.01 M is found to be 2.0 $\\times$ 10[[SUP:$-$5]] mol L[[SUP:$-$1]] s[[SUP:$-$1]]. The half-life period of the reaction is",
+    "For a first order reaction A $\\rightarrow$ B the reaction rate a reactant concentration of 0.01 M is found to be 2.0 $\\times$ 10[[SUP:-5]] mol L[[SUP:-1]] s[[SUP:-1]]. The half-life period of the reaction is",
     [
       "30 s",
       "220 s",
@@ -807,7 +807,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Given [A] = 0.01 M\n\nRate = 2.0 × 10[[SUP:–5]] mol L[[SUP:–1]] S[[SUP:–1]]\n\nFor a first order reaction\n\nRate = k[A]\n\nk = $\\frac{2\\times 10^{-5}}{0.01}=2\\times 10^{-3}$\n\n$\\Rightarrow$ $t_{1/2}=\\frac{0.693}{2\\times 10^{-3}}=347\\ \\mathrm{sec}$"
   ],
   [
-    "The rate of a first order reaction is 1.5 $\\times$ 10[[SUP:$-$2]] mol L[[SUP:$-$1]] min[[SUP:$-$1]] at 0.5 M concentration of the reactant. The half-life of the reaction is",
+    "The rate of a first order reaction is 1.5 $\\times$ 10[[SUP:-2]] mol L[[SUP:-1]] min[[SUP:-1]] at 0.5 M concentration of the reactant. The half-life of the reaction is",
     [
       "0.383 min",
       "23.1 min",
@@ -819,7 +819,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For a first order reaction, A $\\rightarrow$ products\n\nRate(r) = k[A]\n\n$\\Rightarrow$ k = $\\frac{r}{[A]}$\n\n$\\Rightarrow$ k = $\\frac{1.5\\times 10^{-2}}{0.5}=3\\times 10^{-2}$\n\nSo, $t_{1/2}=\\frac{0.693}{3\\times 10^{-2}}$ = 23.1 min"
   ],
   [
-    "The temperature dependence of rate constant (k) of a chemical reaction is written in terms of Arrhenius equation, $k=A\\cdot e^{-E^{*}/RT}$. Activation energy (E[[SUP:$*$]]) of the reaction can be calculated by plotting",
+    "The temperature dependence of rate constant (k) of a chemical reaction is written in terms of Arrhenius equation, $k=A\\cdot e^{-E^{*}/RT}$. Activation energy (E[[SUP:*]]) of the reaction can be calculated by plotting",
     [
       "$k\\ \\ vs\\ \\ T$",
       "$k\\ \\ vs\\ \\ \\frac{1}{\\log T}$",
@@ -855,16 +855,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For first order reaction\n\nk = $\\frac{2.303}{t}\\log \\frac{[A]_{0}}{[A]_{t}}$\n\n$\\Rightarrow$ k = $\\frac{2.303}{1}\\log \\frac{0.8}{0.2}$ = 2.303 log 4 ....(1)\n\nLet t[[SUB:1]] hour is required for changing the concentration\nof A from 0.9 mole to 0.675 mole of B.\n\nRemaining mole of A = 0.9 – 0.675 = 0.225\n\n$\\therefore$ k = $\\frac{2.303}{t_{1}}\\log \\frac{0.9}{0.225}$ .....(2)\n\nFrom equation (1) and (2)\n\n$\\frac{2.303}{t_{1}}\\log \\frac{0.9}{0.225}$ = 2.303 log 4\n\n$\\Rightarrow$ $t_{1}$ = 1 hr"
   ],
   [
-    "The activation energy for a simple chemical reaction A $\\rightleftharpoons$ B is E[[SUB:$a$]] in forward direction.\n\nThe activation energy for reverse reaction",
+    "The activation energy for a simple chemical reaction A $\\rightleftharpoons$ B is E[[SUB:a]] in forward direction.\n\nThe activation energy for reverse reaction",
     [
-      "is negative of E[[SUB:$a$]]",
-      "is always less than E[[SUB:$a$]]",
-      "can be less than or more than E[[SUB:$a$]]",
-      "is always double of E[[SUB:$a$]]"
+      "is negative of E[[SUB:a]]",
+      "is always less than E[[SUB:a]]",
+      "can be less than or more than E[[SUB:a]]",
+      "is always double of E[[SUB:a]]"
     ],
     3,
     "AIPMT 2003 · Arrhenius Equation",
-    "The energy of activation of reverse reaction is\nless than or more than energy of activation E[[SUB:$a$]] of\nforward reaction\n\n$\\Delta H=(E_{a})_{F}-(E_{a})_{R}$\n\nBecause it depends upon the nature of reaction.\n\nIf $(E_{a})_{F}>(E_{a})_{R}$, reaction is endothermic.\n\nor $(E_{a})_{F}<(E_{a})_{R}$, reaction is exothermic."
+    "The energy of activation of reverse reaction is\nless than or more than energy of activation E[[SUB:a]] of\nforward reaction\n\n$\\Delta H=(E_{a})_{F}-(E_{a})_{R}$\n\nBecause it depends upon the nature of reaction.\n\nIf $(E_{a})_{F}>(E_{a})_{R}$, reaction is endothermic.\n\nor $(E_{a})_{F}<(E_{a})_{R}$, reaction is exothermic."
   ],
   [
     "2A $\\rightarrow$ B + C\n\nIt would be a zero order reaction when",
@@ -891,11 +891,11 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For $3A\\rightarrow 2B$, the rate of reaction is written by dividing each rate of change by its stoichiometric coefficient:\n$\\text{Rate}=-\\frac{1}{3}\\frac{d[A]}{dt}=+\\frac{1}{2}\\frac{d[B]}{dt}$\n$\\therefore \\ \\frac{d[B]}{dt}=2\\times (-\\frac{1}{3}\\frac{d[A]}{dt})=-\\frac{2}{3}\\frac{d[A]}{dt}$"
   ],
   [
-    "When a bio-chemical reaction is carried out in laboratory, outside the human body in absence of enzyme, then rate of reaction obtained is 10[[SUP:$-$6]] times, the activation energy of reaction in the presence of enzyme is",
+    "When a bio-chemical reaction is carried out in laboratory, outside the human body in absence of enzyme, then rate of reaction obtained is 10[[SUP:-6]] times, the activation energy of reaction in the presence of enzyme is",
     [
       "6/RT",
       "P is required",
-      "different from E[[SUB:$a$]] obtained in laboratory",
+      "different from E[[SUB:a]] obtained in laboratory",
       "can't say anything."
     ],
     3,
@@ -903,11 +903,11 @@ const RAW_PYQS: RawPyqTuple[] = [
     "From Arrhenius equation, k = Ae\n[[SUP:–E[[SUB:a]]/RT]]\n\nThe activation energy of the reaction in the\npresence of enzyme is different from E[[SUB:a]] obtained in\nlaboratory."
   ],
   [
-    "For the reaction;\n\n2N[[SUB:2]]O[[SUB:5]] $\\rightarrow$ 4NO[[SUB:2]] + O[[SUB:2]] rate and rate constant are 1.02 $\\times$ 10[[SUP:$-$4]] and 3.4 $\\times$ 10[[SUP:$-$5]] sec[[SUP:$-$1]] respectively, then concentration of N[[SUB:2]]O[[SUB:5]] at that time will be",
+    "For the reaction;\n\n2N[[SUB:2]]O[[SUB:5]] $\\rightarrow$ 4NO[[SUB:2]] + O[[SUB:2]] rate and rate constant are 1.02 $\\times$ 10[[SUP:-4]] and 3.4 $\\times$ 10[[SUP:-5]] sec[[SUP:-1]] respectively, then concentration of N[[SUB:2]]O[[SUB:5]] at that time will be",
     [
       "1.732",
       "3",
-      "1.02 $\\times$ 10[[SUP:$-$4]]",
+      "1.02 $\\times$ 10[[SUP:-4]]",
       "3.4 $\\times$ 10[[SUP:5]]"
     ],
     2,
@@ -915,7 +915,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For the reaction;\n\n2N[[SUB:2]]O[[SUB:5]] $\\rightarrow$ 4NO[[SUB:2]] + O[[SUB:2]]\n\nThis is a first order reaction.\n\n$\\therefore$ rate = k [N[[SUB:2]]O[[SUB:5]]] ;\n\n[N[[SUB:2]]O[[SUB:5]]] = $\\frac{rate}{k}$\n\n= $\\frac{1.02\\times 10^{-4}}{3.4\\times 10^{-5}}$\n\n= 3"
   ],
   [
-    "For the reaction H[[SUP:+]] + BrO${}_{3}^{-}$ + 3Br[[SUP:$-$]] $\\rightarrow$ 5Br[[SUB:2]] + H[[SUB:2]]O\n\nwhich of the following relation correctly represents the consumption and formation of products.",
+    "For the reaction H[[SUP:+]] + BrO${}_{3}^{-}$ + 3Br[[SUP:-]] $\\rightarrow$ 5Br[[SUB:2]] + H[[SUB:2]]O\n\nwhich of the following relation correctly represents the consumption and formation of products.",
     [
       "$\\frac{d[Br^{-}]}{dt}=-\\frac{3}{5}\\frac{d[Br_{2}]}{dt}$",
       "$\\frac{d[Br^{-}]}{dt}=\\frac{3}{5}\\frac{d[Br_{2}]}{dt}$",
@@ -1011,7 +1011,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Let rate $=k[A]^{x}[B]^{y}$.\nExp. 1 and 3: $[B]_{0}$ is the same, $[A]_{0}$ is doubled and the rate is unchanged (0.10), so $x=0$.\nExp. 1 and 4: $[A]_{0}$ is the same, $[B]_{0}$ is doubled and the rate becomes 8 times ($0.10\\rightarrow 0.80$): $2^{y}=8$, so $y=3$.\nRate $=k[B]^{3}$; Exp. 2 agrees (both doubled, rate × 8)."
   ],
   [
-    "Activation energy (E[[SUB:$a$]]) and rate constants (k[[SUB:1]] and k[[SUB:2]]) of a chemical reaction at two different temperatures (T[[SUB:1]] and T[[SUB:2]]) are related by",
+    "Activation energy (E[[SUB:a]]) and rate constants (k[[SUB:1]] and k[[SUB:2]]) of a chemical reaction at two different temperatures (T[[SUB:1]] and T[[SUB:2]]) are related by",
     [
       "$\\ln \\frac{k_{2}}{k_{1}}=-\\frac{E_{a}}{R}(\\frac{1}{T_{1}}-\\frac{1}{T_{2}})$",
       "$\\ln \\frac{k_{2}}{k_{1}}=-\\frac{E_{a}}{R}(\\frac{1}{T_{2}}-\\frac{1}{T_{1}})$",

@@ -243,7 +243,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Given $g=\\frac{4{\\pi}^2L}{{T}^2}$\n\nFractional error in value of g\n\n$\\frac{\\Delta g}{g}=\\frac{\\Delta L}{L}+2\\frac{\\Delta T}{T}$\n\n$\\Rightarrow\\frac{\\Delta g}{g}\\times 100=\\frac{\\Delta L}{L}\\times 100+2\\frac{\\Delta T}{T}\\times 100$\n\n$\\Rightarrow\\frac{\\Delta g}{g}\\times 100=\\frac{0.1}{10}\\times 100+2\\times\\frac{1}{100}\\times 100=3\\%$\n\nHence, percentage error in measurement of g is 3%"
   ],
   [
-    "The dimensions [MLT[[SUP:$-$2]]A[[SUP:$-$2]]] belong to the",
+    "The dimensions [MLT[[SUP:-2]]A[[SUP:-2]]] belong to the",
     [
       "Magnetic flux",
       "Self inductance",
@@ -252,7 +252,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2022 Phase 1 · Dimensions of Physical Quantities",
-    "Dimensional formula of magnetic permeability is [MLT[[SUP:$-$2]]A[[SUP:$-$2]]]"
+    "Dimensional formula of magnetic permeability is [MLT[[SUP:-2]]A[[SUP:-2]]]"
   ],
   [
     "Plane angle and solid angle have",
@@ -281,14 +281,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "If E and G respectively denote energy and gravitational constant, then $\\frac{E}{G}$ has the dimensions of :",
     [
-      "[M[[SUP:2]]] [L[[SUP:$-$2]]] [T[[SUP:$-$1]]]",
-      "[M[[SUP:2]]] [L[[SUP:$-$1]]] [T[[SUP:0]]]",
-      "[M] [L[[SUP:$-$1]]] [T[[SUP:$-$1]]]",
+      "[M[[SUP:2]]] [L[[SUP:-2]]] [T[[SUP:-1]]]",
+      "[M[[SUP:2]]] [L[[SUP:-1]]] [T[[SUP:0]]]",
+      "[M] [L[[SUP:-1]]] [T[[SUP:-1]]]",
       "[M] [L[[SUP:0]]] [T[[SUP:0]]]"
     ],
     2,
     "NEET 2021 · Dimensions of Physical Quantities",
-    "E = energy = [ML[[SUP:2]]T[[SUP:$-$2]]]\n\nG = Gravitational constant = [M[[SUP:$-$1]]L[[SUP:3]]T[[SUP:$-$2]]]\n\nSo, $\\frac{E}{G}=\\frac{[E]}{[G]}=\\frac{M{L}^2{T}^{-2}}{{M}^{-1}{L}^3{T}^{-2}}=[{M}^2{L}^{-1}{T}^0]$"
+    "E = energy = [ML[[SUP:2]]T[[SUP:-2]]]\n\nG = Gravitational constant = [M[[SUP:-1]]L[[SUP:3]]T[[SUP:-2]]]\n\nSo, $\\frac{E}{G}=\\frac{[E]}{[G]}=\\frac{M{L}^2{T}^{-2}}{{M}^{-1}{L}^3{T}^{-2}}=[{M}^2{L}^{-1}{T}^0]$"
   ],
   [
     "A screw gauge gives the following readings when used to measure the diameter of a wire\n\nMain scale reading : 0 mm\n\nCircular scale reading : 52 divisions\n\nGiven that 1 mm on main scale corresponds to 100 divisions on the circular scale. The diameter of the wire from the above data is :",
@@ -305,14 +305,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "If force [F], acceleration [A] and time [T] are chosen as the fundamental physical quantities. Find the dimensions of energy.",
     [
-      "[F] [A[[SUP:$-$1]]] [T]",
+      "[F] [A[[SUP:-1]]] [T]",
       "[F] [A] [T]",
       "[F] [A] [T[[SUP:2]]]",
-      "[F] [A] [T[[SUP:$-$1]]]"
+      "[F] [A] [T[[SUP:-1]]]"
     ],
     3,
     "NEET 2021 · Dimensions of Physical Quantities",
-    "E $\\propto$ F[[SUP:a]] A[[SUP:b]] T[[SUP:c]]\n\n[M[[SUP:1]]L[[SUP:2]]T[[SUP:$-$2]]] $\\propto$ [M[[SUP:1]]L[[SUP:1]]T[[SUP:$-$2]]][[SUP:a]] [LT[[SUP:$-$2]]][[SUP:b]] [T][[SUP:c]]\n\n[ML[[SUP:2]]T[[SUP:–2]]] $\\propto$ [M[[SUP:a]] L[[SUP:a + b]] T[[SUP:–2a – 2b + c]]]\n\na = 1\n\na + b = 2 $\\Rightarrow$ b = 1\n\n$-$2a $-$ 2b + c = $-$ 2\n\n$\\Rightarrow$ c = 2\n\na = 1, b = 1, c = 2\n\nE $\\propto$ [F] [A] [T[[SUP:2]]]"
+    "E $\\propto$ F[[SUP:a]] A[[SUP:b]] T[[SUP:c]]\n\n[M[[SUP:1]]L[[SUP:2]]T[[SUP:-2]]] $\\propto$ [M[[SUP:1]]L[[SUP:1]]T[[SUP:-2]]][[SUP:a]] [LT[[SUP:-2]]][[SUP:b]] [T][[SUP:c]]\n\n[ML[[SUP:2]]T[[SUP:–2]]] $\\propto$ [M[[SUP:a]] L[[SUP:a + b]] T[[SUP:–2a – 2b + c]]]\n\na = 1\n\na + b = 2 $\\Rightarrow$ b = 1\n\n$-$2a $-$ 2b + c = $-$ 2\n\n$\\Rightarrow$ c = 2\n\na = 1, b = 1, c = 2\n\nE $\\propto$ [F] [A] [T[[SUP:2]]]"
   ],
   [
     "Time intervals measured by a clock give the following readings :\n\n1.25 s, 1.24 s, 1.27 s, 1.21 s and 1.28 s\n\nWhat is the percentage relative error of the observations?",
@@ -468,7 +468,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2015 Cancelled Paper · Dimensions of Physical Quantities",
-    "Let surface tension\n\nS =kE[[SUP:$a$]]V[[SUP:b]]T[[SUP:c]]\n\nwhere k is a dimensionless constant\n\nWriting the dimensions on both sides,\n\n$[\\frac{ML{T}^{-2}}{L}]$ = ${[M{L}^2{T}^{-2}]}^{a}$${[L{T}^{-1}]}^{b}$${[T]}^{c}$\n\n$[M{L}^0{T}^{-2}]$ = $[{M}^{a}{L}^{2a+b}{T}^{-2a-b+c}]$\n\nComparing both sides of the equation we get,\n\n$a$ = 1                   ....(1)\n\n2$a$ + b = 0            ....(2)\n\n-2$a$ - b + c = - 2            ....(3)\n\nSolving equation (1), (2) and (3), we get\n\n$a$ = 1, b = - 2, c = - 2\n\n$\\therefore$ Dimension of surface tension = $[E{V}^{-2}{T}^{-2}]$"
+    "Let surface tension\n\nS =kE[[SUP:a]]V[[SUP:b]]T[[SUP:c]]\n\nwhere k is a dimensionless constant\n\nWriting the dimensions on both sides,\n\n$[\\frac{ML{T}^{-2}}{L}]$ = ${[M{L}^2{T}^{-2}]}^{a}$${[L{T}^{-1}]}^{b}$${[T]}^{c}$\n\n$[M{L}^0{T}^{-2}]$ = $[{M}^{a}{L}^{2a+b}{T}^{-2a-b+c}]$\n\nComparing both sides of the equation we get,\n\n$a$ = 1                   ....(1)\n\n2$a$ + b = 0            ....(2)\n\n-2$a$ - b + c = - 2            ....(3)\n\nSolving equation (1), (2) and (3), we get\n\n$a$ = 1, b = - 2, c = - 2\n\n$\\therefore$ Dimension of surface tension = $[E{V}^{-2}{T}^{-2}]$"
   ],
   [
     "If force (F), velocity (V) and time (T) are taken as fundamental units, then dimensions of mass are",
@@ -480,7 +480,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2014 · Dimensions of Physical Quantities",
-    "Let mass\n\nm =kF[[SUP:$a$]]V[[SUP:b]]T[[SUP:c]]\n\nwhere k is a dimensionless constant\n\nWriting the dimensions on both sides, we get\n\n$[M{L}^0{T}^0]$ = ${[ML{T}^{-2}]}^{a}$${[L{T}^{-1}]}^{b}$${[T]}^{c}$\n\n$[M{L}^0{T}^0]$ = $[{M}^{a}{L}^{a+b}{T}^{-2a-b+c}]$\n\nComparing both sides of the equation we get,\n\n$a$ = 1                   ....(1)\n\n2$a$ + b = 0            ....(2)\n\n-2$a$ - b + c = 0            ....(3)\n\nSolving equation (1), (2) and (3), we get\n\n$a$ = 1, b = - 1, c = 1\n\n$\\therefore$ Dimension of mass = $[F{V}^{-1}T]$"
+    "Let mass\n\nm =kF[[SUP:a]]V[[SUP:b]]T[[SUP:c]]\n\nwhere k is a dimensionless constant\n\nWriting the dimensions on both sides, we get\n\n$[M{L}^0{T}^0]$ = ${[ML{T}^{-2}]}^{a}$${[L{T}^{-1}]}^{b}$${[T]}^{c}$\n\n$[M{L}^0{T}^0]$ = $[{M}^{a}{L}^{a+b}{T}^{-2a-b+c}]$\n\nComparing both sides of the equation we get,\n\n$a$ = 1                   ....(1)\n\n2$a$ + b = 0            ....(2)\n\n-2$a$ - b + c = 0            ....(3)\n\nSolving equation (1), (2) and (3), we get\n\n$a$ = 1, b = - 1, c = 1\n\n$\\therefore$ Dimension of mass = $[F{V}^{-1}T]$"
   ],
   [
     "The pair of quantities having same dimensions is",
@@ -521,9 +521,9 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The damping force on an oscillator is directly proportional to the velocity. The units of the constant of proportionality are",
     [
-      "kg m s[[SUP:$-$1]]",
-      "kg m s[[SUP:$-$2]]",
-      "kg s[[SUP:$-$1]]",
+      "kg m s[[SUP:-1]]",
+      "kg m s[[SUP:-2]]",
+      "kg s[[SUP:-1]]",
       "kg s"
     ],
     3,
@@ -531,7 +531,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "According to the question,\n\nDamping force, F $\\propto$ v\n\n$\\Rightarrow$ F = kv\n\nwhere k is constant of proportionality.\n\n$\\therefore$ k = $\\frac{F}{v}$ = $\\frac{N}{m{s}^{-1}}$ = $\\frac{kgm{s}^{-2}}{m{s}^{-1}}$ = $kg{s}^{-1}$"
   ],
   [
-    "The density of a material in CGS system of units is 4 g cm[[SUP:$-$3]]. In a system of units in which unit of length is 10 cm and unit of mass is 100 g, the value of density of material will be",
+    "The density of a material in CGS system of units is 4 g cm[[SUP:-3]]. In a system of units in which unit of length is 10 cm and unit of mass is 100 g, the value of density of material will be",
     [
       "0.04",
       "0.4",
@@ -569,10 +569,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The dimension of $\\frac{1}{2}{\\varepsilon}_0{E}^2$, where ${\\varepsilon}_0$ is permittivity of free space and E is electric field, is",
     [
-      "ML[[SUP:2]]T[[SUP:$-$2]]",
-      "ML[[SUP:$-$1]]T[[SUP:$-$2]]",
-      "ML[[SUP:2]]T[[SUP:$-$1]]",
-      "MLT[[SUP:$-$1]]"
+      "ML[[SUP:2]]T[[SUP:-2]]",
+      "ML[[SUP:-1]]T[[SUP:-2]]",
+      "ML[[SUP:2]]T[[SUP:-1]]",
+      "MLT[[SUP:-1]]"
     ],
     2,
     "AIPMT 2010 Prelims · Dimensions of Physical Quantities",
@@ -617,10 +617,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Dimensions of resistance in an electrical circuit, in terms of dimension of mass M, of length L, of time T and of current I, would be",
     [
-      "[ML[[SUP:2]]T[[SUP:$-$2]]]",
-      "[ML[[SUP:2]]T[[SUP:$-$1]]I[[SUP:$-$1]]]",
-      "[ML[[SUP:2]]T[[SUP:$-$3]]I[[SUP:$-$2]]]",
-      "[ML[[SUP:2]]T[[SUP:$-$3]]I[[SUP:$-$1]]]"
+      "[ML[[SUP:2]]T[[SUP:-2]]]",
+      "[ML[[SUP:2]]T[[SUP:-1]]I[[SUP:-1]]]",
+      "[ML[[SUP:2]]T[[SUP:-3]]I[[SUP:-2]]]",
+      "[ML[[SUP:2]]T[[SUP:-3]]I[[SUP:-1]]]"
     ],
     3,
     "AIPMT 2007 · Dimensions of Physical Quantities",
@@ -629,10 +629,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The velocity v of a particle at time t is given by v = at + $\\frac{b}{t+c}$, where a, b and c are constants. The dimensions of a, b and c are",
     [
-      "[L], [LT] and [LT[[SUP:$-$2]]]",
-      "[LT[[SUP:$-$2]]], [L] and [T]",
-      "[L[[SUP:2]]], [T] and [LT[[SUP:$-$2]]]",
-      "[LT[[SUP:$-$2]]], and [LT] and [L]"
+      "[L], [LT] and [LT[[SUP:-2]]]",
+      "[LT[[SUP:-2]]], [L] and [T]",
+      "[L[[SUP:2]]], [T] and [LT[[SUP:-2]]]",
+      "[LT[[SUP:-2]]], and [LT] and [L]"
     ],
     2,
     "AIPMT 2006 · Dimensions of Physical Quantities",
@@ -653,10 +653,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The dimensions of universal gravitational constant are",
     [
-      "[M[[SUP:$-$1]]L[[SUP:3]]T[[SUP:$-$2]]]",
-      "[ML[[SUP:2]]T[[SUP:$-$1]]]",
-      "[M[[SUP:$-$2]]L[[SUP:3]]T[[SUP:$-$2]]]",
-      "[M[[SUP:$-$2]]L[[SUP:2]]T[[SUP:$-$1]]]"
+      "[M[[SUP:-1]]L[[SUP:3]]T[[SUP:-2]]]",
+      "[ML[[SUP:2]]T[[SUP:-1]]]",
+      "[M[[SUP:-2]]L[[SUP:3]]T[[SUP:-2]]]",
+      "[M[[SUP:-2]]L[[SUP:2]]T[[SUP:-1]]]"
     ],
     1,
     "AIPMT 2004 · Dimensions of Physical Quantities",

@@ -147,7 +147,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "4NH[[SUB:3]] + 5O[[SUB:2]] (from air) $\\longrightarrow _{500\\mathrm{K},9\\mathrm{bar}}^{\\mathrm{Pt}}$ 4NO + 6H[[SUB:2]]O\n2NO(g) + O[[SUB:2]](g) $\\rightleftharpoons$ 2NO[[SUB:2]](g)\n3NO[[SUB:2]](g) + H[[SUB:2]]O(l) $\\rightarrow$ 2HNO[[SUB:3]](aq) + NO(g)\nThis is industrial method of preparation of nitric acid."
   ],
   [
-    "Fluorine is a stronger oxidising agent than chlorine because :\n(a) F-F bond has a low enthalpy of dissociation.\n(b) Fluoride ion (F[[SUP:$-$]]) has high hydration enthalpy.\n(c) Electron gain enthalpy of fluorine is less negative than chlorine.\n(d) Fluorine has a very small size.\nChoose the most appropriate answer from the options given :",
+    "Fluorine is a stronger oxidising agent than chlorine because :\n(a) F-F bond has a low enthalpy of dissociation.\n(b) Fluoride ion (F[[SUP:-]]) has high hydration enthalpy.\n(c) Electron gain enthalpy of fluorine is less negative than chlorine.\n(d) Fluorine has a very small size.\nChoose the most appropriate answer from the options given :",
     [
       "(b) and (c) only",
       "(a) and (b) only",
@@ -156,7 +156,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "NEET 2022 Phase 2 · Group 17 Elements Halogen Family",
-    "Fluorine is a stronger oxidising agent than chlorine due to\n(i) Low dissociation enthalpy of F-F bond\n(ii) High hydration enthalpy of F[[SUP:$-$]] ion"
+    "Fluorine is a stronger oxidising agent than chlorine due to\n(i) Low dissociation enthalpy of F-F bond\n(ii) High hydration enthalpy of F[[SUP:-]] ion"
   ],
   [
     "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R)\nAssertion (A) : ICl is more reactive than I[[SUB:2]]\nReason (R) : I-Cl bond is weaker than I-I bond.\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
@@ -365,10 +365,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "In which pair of ions both the species contain S $-$ S bond?",
     [
-      "S[[SUB:4]]O[[SUB:6]][[SUP:2$-$]], S[[SUB:2]]O[[SUB:3]][[SUP:2$-$]]",
-      "S[[SUB:2]]O[[SUB:7]][[SUP:2$-$]], S[[SUB:2]]O[[SUB:8]][[SUP:2$-$]]",
-      "S[[SUB:4]]O[[SUB:6]][[SUP:2$-$]], S[[SUB:2]]O[[SUB:7]][[SUP:2$-$]]",
-      "S[[SUB:2]]O[[SUB:7]][[SUP:2$-$]], S[[SUB:2]]O[[SUB:3]][[SUP:2$-$]]"
+      "S[[SUB:4]]O[[SUB:6]][[SUP:2-]], S[[SUB:2]]O[[SUB:3]][[SUP:2-]]",
+      "S[[SUB:2]]O[[SUB:7]][[SUP:2-]], S[[SUB:2]]O[[SUB:8]][[SUP:2-]]",
+      "S[[SUB:4]]O[[SUB:6]][[SUP:2-]], S[[SUB:2]]O[[SUB:7]][[SUP:2-]]",
+      "S[[SUB:2]]O[[SUB:7]][[SUP:2-]], S[[SUB:2]]O[[SUB:3]][[SUP:2-]]"
     ],
     1,
     "NEET 2017 · Group 16 Elements Oxygen Family",
@@ -462,7 +462,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Which of the statements given below is incorrect?",
     [
       "O[[SUB:3]] molecule is bent.",
-      "ONF is isoelectronic with O[[SUB:2]]N[[SUP:$-$]]",
+      "ONF is isoelectronic with O[[SUB:2]]N[[SUP:-]]",
       "OF[[SUB:2]] is an oxide of fluorine.",
       "Cl[[SUB:2]]O[[SUB:7]] is an anhydride of perchloric acid."
     ],
@@ -471,9 +471,9 @@ const RAW_PYQS: RawPyqTuple[] = [
     "OF[[SUB:2]] (oxygen difluoride) is a fluoride of oxygen because fluorine is more electronegative than oxygen."
   ],
   [
-    "The formation of the oxide ion, O[[SUP:2$-$]][[SUB:(g)]] from oxygen atom requires first an exothermic and then an endothermic step as shown below:\n\nO[[SUB:(g)]] + e[[SUP:$-$]] $\\rightarrow$ O[[SUP:$-$]][[SUB:(g)]];  $\\Delta$[[SUB:f]]H[[SUP:o]] = $-$141 kJ mol[[SUP:$-$1]]\n\nO[[SUP:$-$]][[SUB:(g)]] + e[[SUP:$-$]] $\\rightarrow$ O[[SUP:2$-$]][[SUB:(g)]];  $\\Delta$[[SUB:f]]H[[SUP:o]] = +780 kJ mol[[SUP:$-$1]]\n\nThus, process of formation of O[[SUP:2$-$]] in gas phase is unfavourable even though O[[SUP:2$-$]] is isoelectronic with neon. It is due to the fact that,",
+    "The formation of the oxide ion, O[[SUP:2-]][[SUB:(g)]] from oxygen atom requires first an exothermic and then an endothermic step as shown below:\n\nO[[SUB:(g)]] + e[[SUP:-]] $\\rightarrow$ O[[SUP:-]][[SUB:(g)]];  $\\Delta$[[SUB:f]]H[[SUP:o]] = $-$141 kJ mol[[SUP:-1]]\n\nO[[SUP:-]][[SUB:(g)]] + e[[SUP:-]] $\\rightarrow$ O[[SUP:2-]][[SUB:(g)]];  $\\Delta$[[SUB:f]]H[[SUP:o]] = +780 kJ mol[[SUP:-1]]\n\nThus, process of formation of O[[SUP:2-]] in gas phase is unfavourable even though O[[SUP:2-]] is isoelectronic with neon. It is due to the fact that,",
     [
-      "O[[SUP:$-$]] ion has comparatively smaller size than oxygen atom",
+      "O[[SUP:-]] ion has comparatively smaller size than oxygen atom",
       "oxygen is more electronegative",
       "addition of electron in oxygen results in larger size of the ion",
       "electron repulsion outweighs the stability gained by achieving noble gas configuration."

@@ -171,16 +171,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[TABLE]]\n[[TH]]n || l || Subshell notation\n2 || 0 || 2s\n2 || 1 || 2p\n3 || 0 || 3s\n3 || 1 || 3p\n3 || 2 || 3d\n[[/TABLE]]"
   ],
   [
-    "When electromagnetic radiation of wavelength 300 nm falls on the surface of a metal, electrons are emitted with the kinetic energy of 1.68 $\\times$ 10[[SUP:5]] J mol[[SUP:$-$1]]. What is the minimum energy needed to remove an electron from the metal?\n(h = 6.626 $\\times$ 10[[SUP:$-$34]] Js, c = 3 $\\times$ 10[[SUP:8]] ms[[SUP:$-$1]], N[[SUB:A]] = 6.022 $\\times$ 10[[SUP:23]] mol[[SUP:$-$1]])",
+    "When electromagnetic radiation of wavelength 300 nm falls on the surface of a metal, electrons are emitted with the kinetic energy of 1.68 $\\times$ 10[[SUP:5]] J mol[[SUP:-1]]. What is the minimum energy needed to remove an electron from the metal?\n(h = 6.626 $\\times$ 10[[SUP:-34]] Js, c = 3 $\\times$ 10[[SUP:8]] ms[[SUP:-1]], N[[SUB:A]] = 6.022 $\\times$ 10[[SUP:23]] mol[[SUP:-1]])",
     [
-      "2.31 $\\times$ 10[[SUP:5]] J mol[[SUP:$-$1]]",
-      "2.31 $\\times$ 10[[SUP:6]] J mol[[SUP:$-$1]]",
-      "3.84 $\\times$ 10[[SUP:4]] J mol[[SUP:$-$1]]",
-      "3.84 $\\times$ 10[[SUP:$-$19]] J mol[[SUP:$-$1]]"
+      "2.31 $\\times$ 10[[SUP:5]] J mol[[SUP:-1]]",
+      "2.31 $\\times$ 10[[SUP:6]] J mol[[SUP:-1]]",
+      "3.84 $\\times$ 10[[SUP:4]] J mol[[SUP:-1]]",
+      "3.84 $\\times$ 10[[SUP:-19]] J mol[[SUP:-1]]"
     ],
     1,
     "NEET 2022 Phase 2 · Photoelectric Effect",
-    "Energy of one photon $=\\frac{hc}{\\lambda}$ ($\\lambda$ = 300 nm)\nFor one mole photons, $E=\\frac{hc}{\\lambda}\\times N_{A}$\n$E=\\frac{6.626\\times 10^{-34}\\times 3\\times 10^{8}\\times 6.023\\times 10^{23}}{300\\times 10^{-9}}$\n$E=3.99\\times 10^{5}$ J mol[[SUP:$-$1]]\nKinetic energy $=1.68\\times 10^{5}$ J mol[[SUP:$-$1]]\n$W_{0}=E-K.E.$\n$=3.99\\times 10^{5}-1.68\\times 10^{5}$\n$=2.31\\times 10^{5}$ J mol[[SUP:$-$1]]"
+    "Energy of one photon $=\\frac{hc}{\\lambda}$ ($\\lambda$ = 300 nm)\nFor one mole photons, $E=\\frac{hc}{\\lambda}\\times N_{A}$\n$E=\\frac{6.626\\times 10^{-34}\\times 3\\times 10^{8}\\times 6.023\\times 10^{23}}{300\\times 10^{-9}}$\n$E=3.99\\times 10^{5}$ J mol[[SUP:-1]]\nKinetic energy $=1.68\\times 10^{5}$ J mol[[SUP:-1]]\n$W_{0}=E-K.E.$\n$=3.99\\times 10^{5}-1.68\\times 10^{5}$\n$=2.31\\times 10^{5}$ J mol[[SUP:-1]]"
   ],
   [
     "Identify the incorrect statement from the following.",
@@ -188,11 +188,11 @@ const RAW_PYQS: RawPyqTuple[] = [
       "All the five 5d orbitals are different in size when compared to the respective 4d orbitals.",
       "All the five 4d orbitals have shapes similar to the respective 3d orbitals.",
       "In an atom, all the five 3d orbitals are equal in energy in free state.",
-      "The shapes of d[[SUB:xy]], d[[SUB:yz]] and d[[SUB:zx]] orbitals are similar to each other; and d[[SUB:x2 $-$ y2]] and d[[SUB:z2]] are similar to each other."
+      "The shapes of d[[SUB:xy]], d[[SUB:yz]] and d[[SUB:zx]] orbitals are similar to each other; and d[[SUB:x2 - y2]] and d[[SUB:z2]] are similar to each other."
     ],
     4,
     "NEET 2022 Phase 1 · Quantum Numbers And Orbitals",
-    "$\\cdot$ In an atom, all the five 3d orbitals are equal in energy in free state i.e., degenerate.\n$\\cdot$ The shape of d[[SUB:x2 $-$ y2]] is different than shape of d[[SUB:z2]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_e5a64e1c4bb3.webp]]\n\n$\\cdot$ The size of orbital depends on principal quantum number 'n' therefore all the five 3d orbitals are different in size when compared to the respective 4d orbitals.\n$\\cdot$ Shape of orbitals depends on azimuthal quantum number 'l' therefore shapes of 4d orbitals are similar to the respective 3d orbitals."
+    "$\\cdot$ In an atom, all the five 3d orbitals are equal in energy in free state i.e., degenerate.\n$\\cdot$ The shape of d[[SUB:x2 - y2]] is different than shape of d[[SUB:z2]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_e5a64e1c4bb3.webp]]\n\n$\\cdot$ The size of orbital depends on principal quantum number 'n' therefore all the five 3d orbitals are different in size when compared to the respective 4d orbitals.\n$\\cdot$ Shape of orbitals depends on azimuthal quantum number 'l' therefore shapes of 4d orbitals are similar to the respective 3d orbitals."
   ],
   [
     "If radius of second Bohr orbit of the He[[SUP:+]] ion is 105.8 pm, what is the radius of third Bohr orbit of Li[[SUP:2+]] ion?",
@@ -207,7 +207,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$r_{n}\\propto \\frac{n^{2}}{Z}$\n$\\frac{r_{3}(Li^{2+})}{r_{2}(He^{+})}=\\frac{(n_{3})^{2}}{Z(Li^{2+})}\\times \\frac{Z(He^{+})}{(n_{2})^{2}}$\n$\\frac{r_{3}(Li^{2+})}{105.8}=\\frac{(3)^{2}}{3}\\times \\frac{2}{(2)^{2}}$\n$=105.8\\times \\frac{3}{2}$\n$r_{3}(Li^{2+})=158.7$ pm"
   ],
   [
-    "A particular station of All India Radio, New Delhi broadcasts on a frequency of 1,368 kHz (kilohertz). The wavelength of the electromagnetic radiation emitted by the transmitter is : [speed of light c = 3.0 $\\times$ 10[[SUP:8]] ms[[SUP:$-$1]]]",
+    "A particular station of All India Radio, New Delhi broadcasts on a frequency of 1,368 kHz (kilohertz). The wavelength of the electromagnetic radiation emitted by the transmitter is : [speed of light c = 3.0 $\\times$ 10[[SUP:8]] ms[[SUP:-1]]]",
     [
       "21.92 cm",
       "219.3 m",
@@ -222,7 +222,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "From the following pairs of ions which one is not an iso-electronic pair?",
     [
       "Fe[[SUP:2+]], Mn[[SUP:2+]]",
-      "O[[SUP:2$-$]], F[[SUP:$-$]]",
+      "O[[SUP:2-]], F[[SUP:-]]",
       "Na[[SUP:+]], Mg[[SUP:2+]]",
       "Mn[[SUP:2+]], Fe[[SUP:3+]]"
     ],
@@ -399,12 +399,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Only one orbital 3p has following set of quantum numbers, n = 3, l = 1 and m[[SUB:l]] = 0"
   ],
   [
-    "Calculate the energy in joule corresponding to light of wavelength 45 nm. (Planck,s constant, h = 6.63 $\\times$ 10[[SUP:$-$34]] J s, speed of light, c = 3 $\\times$ 10[[SUP:8]] m s[[SUP:$-$1]])",
+    "Calculate the energy in joule corresponding to light of wavelength 45 nm. (Planck,s constant, h = 6.63 $\\times$ 10[[SUP:-34]] J s, speed of light, c = 3 $\\times$ 10[[SUP:8]] m s[[SUP:-1]])",
     [
       "6.67 $\\times$ 10[[SUP:15]]",
       "6.67 $\\times$ 10[[SUP:11]]",
-      "4.42 $\\times$ 10[[SUP:$-$15]]",
-      "4.42 $\\times$ 10[[SUP:$-$18]]"
+      "4.42 $\\times$ 10[[SUP:-15]]",
+      "4.42 $\\times$ 10[[SUP:-18]]"
     ],
     4,
     "AIPMT 2014 · De Broglie Hypothesis",
@@ -423,7 +423,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Be[[SUP:2+]] has 2 electrons and also Li[[SUP:+]] has 2 electrons so Be[[SUP:2+]] and Li[[SUP:+]] are isoelectronic"
   ],
   [
-    "According to law of photochemical equivalence the energy absorbed (in ergs/mole) is given as (h = 6.62 $\\times$ 10[[SUP:$-$27]] ergs, c = 3 $\\times$ 10[[SUP:10]] cm s[[SUP:$-$1]], N[[SUB:A]] = 6.02 $\\times$ 10[[SUP:23]] mol[[SUP:$-$1]])",
+    "According to law of photochemical equivalence the energy absorbed (in ergs/mole) is given as (h = 6.62 $\\times$ 10[[SUP:-27]] ergs, c = 3 $\\times$ 10[[SUP:10]] cm s[[SUP:-1]], N[[SUB:A]] = 6.02 $\\times$ 10[[SUP:23]] mol[[SUP:-1]])",
     [
       "$\\frac{1.196\\times 10^{8}}{\\lambda}$",
       "$\\frac{2.859\\times 10^{5}}{\\lambda}$",
@@ -447,7 +447,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The orbitals associated with n = 3, l = 1 is 3p. One orbital (with m = -1) of 3p-subshell can only accomodate maximum 2 electrons."
   ],
   [
-    "Based on equation E = $-$ 2.178 $\\times$ 10[[SUP:$-$18]] J $(\\frac{Z^{2}}{n^{2}})$, certain conclusions are written. Which of them is not correct ?",
+    "Based on equation E = $-$ 2.178 $\\times$ 10[[SUP:-18]] J $(\\frac{Z^{2}}{n^{2}})$, certain conclusions are written. Which of them is not correct ?",
     [
       "Equation can be used to calculate the change in energy when the electron changes orbit.",
       "For n = 1, the electron has a more negative energy than it does for n = 6 which means that the electron is more loosely bound in the smallest allowed orbit.",
@@ -459,7 +459,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The electron is more tightly bound in the smallest allowed orbit."
   ],
   [
-    "The value of Planck's constant is 6.63 $\\times$ 10[[SUP:$-$34]] J s. The speed of light is 3 $\\times$ 10[[SUP:17]] nm s[[SUP:$-$1]]. Which value is closest to the wavelength in nanometer of a quantum of light with frequency of 6 $\\times$ 10[[SUP:15]] s[[SUP:$-$1]] ?",
+    "The value of Planck's constant is 6.63 $\\times$ 10[[SUP:-34]] J s. The speed of light is 3 $\\times$ 10[[SUP:17]] nm s[[SUP:-1]]. Which value is closest to the wavelength in nanometer of a quantum of light with frequency of 6 $\\times$ 10[[SUP:15]] s[[SUP:-1]] ?",
     [
       "50",
       "75",
@@ -555,12 +555,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "According to the Aufbau principle, orbitals are filled in order of increasing $(n+l)$ value. When two orbitals have the same $(n+l)$ value, the orbital with the lower value of $n$ is filled first.\nFor $n=6$, the orbitals to be filled are:\nFor $6s$ ($ns$): $n+l=6+0=6$\nFor $4f$ ($(n-2)f$): $n+l=4+3=7$\nFor $5d$ ($(n-1)d$): $n+l=5+2=7$\nFor $6p$ ($np$): $n+l=6+1=7$\nAmong the orbitals with $n+l=7$, the energy increases with the principal quantum number $n$:\n$4f<5d<6p$\nThus, the order of filling is:\n$6s\\rightarrow 4f\\rightarrow 5d\\rightarrow 6p$\nwhich corresponds to:\n$ns\\rightarrow (n-2)f\\rightarrow (n-1)d\\rightarrow np$\nHence, the correct option is (A)."
   ],
   [
-    "A 0.66 kg ball is moving with a speed of 100 m/s. The associated wavelength will be\n\n(h = 6.6 $\\times$ 10[[SUP:$-$34]] J s)",
+    "A 0.66 kg ball is moving with a speed of 100 m/s. The associated wavelength will be\n\n(h = 6.6 $\\times$ 10[[SUP:-34]] J s)",
     [
-      "6.6 $\\times$ 10[[SUP:$-$32]] m",
-      "6.6 $\\times$ 10[[SUP:$-$34]] m",
-      "1.0 $\\times$ 10[[SUP:$-$35]] m",
-      "1.0 $\\times$ 10[[SUP:$-$32]] m"
+      "6.6 $\\times$ 10[[SUP:-32]] m",
+      "6.6 $\\times$ 10[[SUP:-34]] m",
+      "1.0 $\\times$ 10[[SUP:-35]] m",
+      "1.0 $\\times$ 10[[SUP:-32]] m"
     ],
     3,
     "AIPMT 2010 Mains · De Broglie Hypothesis",
@@ -603,12 +603,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "According to Heisenberg uncertainty principle\n\n$\\Delta p.\\Delta x\\geq \\frac{h}{4\\pi}$ or m$\\Delta v.\\Delta x\\geq \\frac{h}{4\\pi}$\n\n$\\Rightarrow$ (m$\\Delta v$)[[SUP:2]] $\\geq \\frac{h}{4\\pi}$ ($\\because$ $\\Delta x$ = $\\Delta p$)\n\n$\\Rightarrow$ $\\Delta v\\geq$ $\\frac{1}{2m}\\sqrt{\\frac{h}{\\pi}}$"
   ],
   [
-    "The measurement of the electron position is associated with an uncertainty in momentum, which is equal to 1 $\\times$ 10[[SUP:$-$18]] g cm s[[SUP:$-$1]]. The uncertainty in electron velocity is (mass of an electron is 9 $\\times$ 10[[SUP:$-$28]] g)",
+    "The measurement of the electron position is associated with an uncertainty in momentum, which is equal to 1 $\\times$ 10[[SUP:-18]] g cm s[[SUP:-1]]. The uncertainty in electron velocity is (mass of an electron is 9 $\\times$ 10[[SUP:-28]] g)",
     [
-      "1 $\\times$ 10[[SUP:5]] cm s[[SUP:$-$1]]",
-      "1 $\\times$ 10[[SUP:11]] cm s[[SUP:$-$1]]",
-      "1 $\\times$ 10[[SUP:9]] cm s[[SUP:$-$1]]",
-      "1 $\\times$ 10[[SUP:6]] cm s[[SUP:$-$1]]"
+      "1 $\\times$ 10[[SUP:5]] cm s[[SUP:-1]]",
+      "1 $\\times$ 10[[SUP:11]] cm s[[SUP:-1]]",
+      "1 $\\times$ 10[[SUP:9]] cm s[[SUP:-1]]",
+      "1 $\\times$ 10[[SUP:6]] cm s[[SUP:-1]]"
     ],
     3,
     "AIPMT 2008 · Heisenberg Uncertainty Principle",
@@ -639,46 +639,46 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Magnetic quantum number describes the orientation."
   ],
   [
-    "Given : The mass of electron is 9.11 $\\times$ 10[[SUP:$-$31]] kg, Planck constant is 6.626 $\\times$ 10[[SUP:$-$34]] J s, the uncertainty involved in the measurement of velocity within a distance of 0.1 $A^{\\circ }$ is",
+    "Given : The mass of electron is 9.11 $\\times$ 10[[SUP:-31]] kg, Planck constant is 6.626 $\\times$ 10[[SUP:-34]] J s, the uncertainty involved in the measurement of velocity within a distance of 0.1 $A^{\\circ }$ is",
     [
-      "5.79 $\\times$ 10[[SUP:5]] m s[[SUP:$-$1]]",
-      "5.79 $\\times$ 10[[SUP:6]] m s[[SUP:$-$1]]",
-      "5.79 $\\times$ 10[[SUP:7]] m s[[SUP:$-$1]]",
-      "5.79 $\\times$ 10[[SUP:8]] m s[[SUP:$-$1]]"
+      "5.79 $\\times$ 10[[SUP:5]] m s[[SUP:-1]]",
+      "5.79 $\\times$ 10[[SUP:6]] m s[[SUP:-1]]",
+      "5.79 $\\times$ 10[[SUP:7]] m s[[SUP:-1]]",
+      "5.79 $\\times$ 10[[SUP:8]] m s[[SUP:-1]]"
     ],
     2,
     "AIPMT 2006 · Heisenberg Uncertainty Principle",
     "$\\Delta x.m\\Delta v=h/4\\pi$\n\n0.1 $\\times$ 10[[SUP:-10]] $\\times$ 9.11 $\\times$ 10[[SUP:-31]] $\\times$ $\\Delta v$\n= $\\frac{6.626\\times 10^{-34}}{4\\times 3.143}$\n\n$\\therefore$ $\\Delta v$ = $\\frac{6.626\\times 10^{-34}}{4\\times 3.143\\times 0.1\\times 10^{-10}\\times 9.11\\times 10^{-31}}$\n\n= 5.79 $\\times$ 10[[SUP:6]] m s[[SUP:-1]]"
   ],
   [
-    "The energy of second Bohr orbit of the hydrogen atom is $-$328 kJ mol[[SUP:$-$1]]; hence the energy of fourth Bohr orbit would be",
+    "The energy of second Bohr orbit of the hydrogen atom is $-$328 kJ mol[[SUP:-1]]; hence the energy of fourth Bohr orbit would be",
     [
-      "$-$ 41 kJ mol[[SUP:$-$1]]",
-      "$-$82 kJ mol[[SUP:$-$1]]",
-      "$-$164 kJ mol[[SUP:$-$1]]",
-      "$-$1312 kJ mol[[SUP:$-$1]]"
+      "$-$ 41 kJ mol[[SUP:-1]]",
+      "$-$82 kJ mol[[SUP:-1]]",
+      "$-$164 kJ mol[[SUP:-1]]",
+      "$-$1312 kJ mol[[SUP:-1]]"
     ],
     2,
     "AIPMT 2005 · Bohrs Model For Hydrogen Atom",
     "E[[SUB:n]] = -K$(\\frac{Z}{n})^{2}$\n\nZ = 1; n = 2\n\nE[[SUB:2]] = $\\frac{-K\\times 1}{4}$$\\Rightarrow$ E[[SUB:2]] = -328 kJ mol[[SUP:-1]];\n\nK = 4 $\\times$ 328\n\nE[[SUB:4]] = $\\frac{-K\\times 1}{16}$ $\\Rightarrow$ E[[SUB:4]] = -4 $\\times$ 328 $\\frac{1}{16}$\n\n= -82 kJ mol[[SUP:-1]]"
   ],
   [
-    "The frequency of radiation emitted when the electron falls from n = 4 to n = 1 in hydrogen atom will be (Given ionization energy of H = 2.18 $\\times$ 10[[SUP:$-$18]] J atom[[SUP:$-$1]] and h = 6.625 $\\times$ 10[[SUP:$-$34]] J s)",
+    "The frequency of radiation emitted when the electron falls from n = 4 to n = 1 in hydrogen atom will be (Given ionization energy of H = 2.18 $\\times$ 10[[SUP:-18]] J atom[[SUP:-1]] and h = 6.625 $\\times$ 10[[SUP:-34]] J s)",
     [
-      "1.54 $\\times$ 10[[SUP:15]] s[[SUP:$-$1]]",
-      "1.03 $\\times$ 10[[SUP:15]] s[[SUP:$-$1]]",
-      "3.08 $\\times$ 10[[SUP:15]] s[[SUP:$-$1]]",
-      "2.00 $\\times$ 10[[SUP:15]] s[[SUP:$-$1]]"
+      "1.54 $\\times$ 10[[SUP:15]] s[[SUP:-1]]",
+      "1.03 $\\times$ 10[[SUP:15]] s[[SUP:-1]]",
+      "3.08 $\\times$ 10[[SUP:15]] s[[SUP:-1]]",
+      "2.00 $\\times$ 10[[SUP:15]] s[[SUP:-1]]"
     ],
     3,
     "AIPMT 2004 · Hydrogen Spectrum",
     "E = h$v$ or $v$ = E/h\n\nFor H atom, E = $\\frac{-21.76\\times 10^{-19}}{n^{2}}J\\ atm^{-1}$\n\n$\\Delta E=-21.76\\times 10^{-19}(\\frac{1}{4^{2}}-\\frac{1}{1^{2}})$\n\n= 20.40 $\\times$ 10[[SUP:-19]] J atm[[SUP:-1]]\n\n$v$ = $\\frac{20.40\\times 10^{-19}}{6.626\\times 10^{-34}}$ = 3.079 $\\times$ 10[[SUP:15]] s[[SUP:-1]]"
   ],
   [
-    "The value of Planck's constant is 6.63 $\\times$ 10[[SUP:$-$34]] J s.\n\nThe velocity of light is 3.0 $\\times$ 10[[SUP:8]] m s[[SUP:$-$1]]. Which value is closest to the wavelength in nanometers of a quantum of light with frequency of 8 $\\times$ 10[[SUP:15]] s[[SUP:$-$1]] ?",
+    "The value of Planck's constant is 6.63 $\\times$ 10[[SUP:-34]] J s.\n\nThe velocity of light is 3.0 $\\times$ 10[[SUP:8]] m s[[SUP:-1]]. Which value is closest to the wavelength in nanometers of a quantum of light with frequency of 8 $\\times$ 10[[SUP:15]] s[[SUP:-1]] ?",
     [
-      "2 $\\times$ 10[[SUP:$-$25]]",
-      "5 $\\times$ 10[[SUP:$-$18]]",
+      "2 $\\times$ 10[[SUP:-25]]",
+      "5 $\\times$ 10[[SUP:-18]]",
       "$4\\times 10^{1}$",
       "3 $\\times$ 10[[SUP:7]]"
     ],
@@ -711,7 +711,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "n = 3, l = 2, m = +2\n\nIt shows one of the five d-orbitals(3d)"
   ],
   [
-    "For given energy, E = 3.03 $\\times$ 10[[SUP:$-$19]] Joules corresponding wavelength is (h = 6.626 $\\times$ 10[[SUP:$-$34]] J sec, c = 3 $\\times$ 10[[SUP:8]] m/sec)",
+    "For given energy, E = 3.03 $\\times$ 10[[SUP:-19]] Joules corresponding wavelength is (h = 6.626 $\\times$ 10[[SUP:-34]] J sec, c = 3 $\\times$ 10[[SUP:8]] m/sec)",
     [
       "65.6 nm",
       "6.56 nm",
@@ -725,8 +725,8 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Isoelectronic species are",
     [
-      "CO, CN[[SUP:$-$]], NO[[SUP:+]], C${}_{2}^{2-}$",
-      "CO[[SUP:$-$]], CN, NO,",
+      "CO, CN[[SUP:-]], NO[[SUP:+]], C${}_{2}^{2-}$",
+      "CO[[SUP:-]], CN, NO,",
       "$C^{-}_{2}$",
       "CO, CN, NO, C[[SUB:2]]"
     ],

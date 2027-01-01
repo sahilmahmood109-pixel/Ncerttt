@@ -558,8 +558,8 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Which one of the following pairs of species have the same bond order ?",
     [
       "O[[SUB:2]], NO[[SUP:+]]",
-      "CN[[SUP:$-$]], CO",
-      "N[[SUB:2]], O[[SUB:2]][[SUP:$-$]]",
+      "CN[[SUP:-]], CO",
+      "N[[SUB:2]], O[[SUB:2]][[SUP:-]]",
       "CO, NO"
     ],
     2,
@@ -651,12 +651,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_55fc9ba09d14.webp]]"
   ],
   [
-    "Decreasing order of stability of O[[SUB:2]], O[[SUB:2]][[SUP:$-$]], O[[SUB:2]][[SUP:+]] and O[[SUB:2]][[SUP:2$-$]] is",
+    "Decreasing order of stability of O[[SUB:2]], O[[SUB:2]][[SUP:-]], O[[SUB:2]][[SUP:+]] and O[[SUB:2]][[SUP:2-]] is",
     [
-      "O[[SUB:2]][[SUP:2$-$]]  >  O[[SUB:2]][[SUP:$-$]]  >  O[[SUB:2]]  >  O[[SUB:2]][[SUP:+]]",
-      "O[[SUB:2]]  >  O[[SUB:2]][[SUP:+]]  >  O[[SUB:2]][[SUP:2$-$]]  >  O[[SUB:2]][[SUP:$-$]]",
-      "O[[SUB:2]][[SUP:$-$]]  >  O[[SUB:2]][[SUP:2$-$]]  >  O[[SUB:2]][[SUP:+]]  >  O[[SUB:2]]",
-      "O[[SUB:2]][[SUP:+]]  >  O[[SUB:2]]  >  O[[SUB:2]][[SUP:$-$]]  >  O[[SUB:2]][[SUP:2$-$]]"
+      "O[[SUB:2]][[SUP:2-]]  >  O[[SUB:2]][[SUP:-]]  >  O[[SUB:2]]  >  O[[SUB:2]][[SUP:+]]",
+      "O[[SUB:2]]  >  O[[SUB:2]][[SUP:+]]  >  O[[SUB:2]][[SUP:2-]]  >  O[[SUB:2]][[SUP:-]]",
+      "O[[SUB:2]][[SUP:-]]  >  O[[SUB:2]][[SUP:2-]]  >  O[[SUB:2]][[SUP:+]]  >  O[[SUB:2]]",
+      "O[[SUB:2]][[SUP:+]]  >  O[[SUB:2]]  >  O[[SUB:2]][[SUP:-]]  >  O[[SUB:2]][[SUP:2-]]"
     ],
     4,
     "AIPMT 2015 · Molecular Orbital Theory",
@@ -665,10 +665,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following pairs of ions are isoelectronic and isostructural ?",
     [
-      "SO[[SUB:3]][[SUP:2$-$]],  NO[[SUB:3]][[SUP:$-$]]",
-      "ClO[[SUB:3]][[SUP:$-$]],  SO[[SUB:3]][[SUP:2$-$]]",
-      "CO[[SUB:3]][[SUP:2$-$]], SO[[SUB:3]][[SUP:2$-$]]",
-      "ClO[[SUB:3]][[SUP:$-$]], CO[[SUB:3]][[SUP:2$-$]],"
+      "SO[[SUB:3]][[SUP:2-]],  NO[[SUB:3]][[SUP:-]]",
+      "ClO[[SUB:3]][[SUP:-]],  SO[[SUB:3]][[SUP:2-]]",
+      "CO[[SUB:3]][[SUP:2-]], SO[[SUB:3]][[SUP:2-]]",
+      "ClO[[SUB:3]][[SUP:-]], CO[[SUB:3]][[SUP:2-]],"
     ],
     2,
     "AIPMT 2015 Cancelled Paper · Hybridization And Vsepr Theory",
@@ -677,10 +677,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The correct bond order in the following species is",
     [
-      "O[[SUB:2]][[SUP:+]] < O[[SUB:2]][[SUP:$-$]] < O[[SUB:2]][[SUP:2+]]",
-      "O[[SUB:2]][[SUP:$-$]] < O[[SUB:2]][[SUP:+]] < O[[SUB:2]][[SUP:2+]]",
-      "O[[SUB:2]][[SUP:2+]] < O[[SUB:2]][[SUP:+]] < O[[SUB:2]][[SUP:$-$]]",
-      "O[[SUB:2]][[SUP:2+]] < O[[SUB:2]][[SUP:$-$]] < O[[SUB:2]][[SUP:+]]"
+      "O[[SUB:2]][[SUP:+]] < O[[SUB:2]][[SUP:-]] < O[[SUB:2]][[SUP:2+]]",
+      "O[[SUB:2]][[SUP:-]] < O[[SUB:2]][[SUP:+]] < O[[SUB:2]][[SUP:2+]]",
+      "O[[SUB:2]][[SUP:2+]] < O[[SUB:2]][[SUP:+]] < O[[SUB:2]][[SUP:-]]",
+      "O[[SUB:2]][[SUP:2+]] < O[[SUB:2]][[SUP:-]] < O[[SUB:2]][[SUP:+]]"
     ],
     2,
     "AIPMT 2015 Cancelled Paper · Molecular Orbital Theory",
@@ -689,10 +689,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following options represents the correct bond order ?",
     [
-      "O[[SUB:2]][[SUP:$-$]]  > O[[SUB:2]] < O[[SUB:2]][[SUP:+]]",
-      "O[[SUB:2]][[SUP:$-$]]  <  O[[SUB:2]]  >  O[[SUB:2]][[SUP:+]]",
-      "O[[SUB:2]][[SUP:$-$]]  >  O[[SUB:2]]  >  O[[SUB:2]][[SUP:+]]",
-      "O[[SUB:2]][[SUP:$-$]]  <  O[[SUB:2]]  <  O[[SUB:2]][[SUP:+]]"
+      "O[[SUB:2]][[SUP:-]]  > O[[SUB:2]] < O[[SUB:2]][[SUP:+]]",
+      "O[[SUB:2]][[SUP:-]]  <  O[[SUB:2]]  >  O[[SUB:2]][[SUP:+]]",
+      "O[[SUB:2]][[SUP:-]]  >  O[[SUB:2]]  >  O[[SUB:2]][[SUP:+]]",
+      "O[[SUB:2]][[SUP:-]]  <  O[[SUB:2]]  <  O[[SUB:2]][[SUP:+]]"
     ],
     4,
     "AIPMT 2015 Cancelled Paper · Molecular Orbital Theory",
@@ -702,9 +702,9 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Maximum bond angle at nitrogen is present in which of the following ?",
     [
       "NO[[SUB:2]][[SUP:+]]",
-      "NO[[SUB:3]][[SUP:$-$]]",
+      "NO[[SUB:3]][[SUP:-]]",
       "NO[[SUB:2]]",
-      "NO[[SUB:2]][[SUP:$-$]]"
+      "NO[[SUB:2]][[SUP:-]]"
     ],
     1,
     "AIPMT 2015 Cancelled Paper · Hybridization And Vsepr Theory",
@@ -715,7 +715,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "(CN)[[SUB:2]]",
       "CH[[SUB:2]](CN)[[SUB:2]]",
-      "HCO[[SUB:3]][[SUP:$-$]]",
+      "HCO[[SUB:3]][[SUP:-]]",
       "XeO[[SUB:4]]"
     ],
     4,
@@ -737,9 +737,9 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which one of the following species has plane triangular shape ?",
     [
-      "N[[SUB:3]][[SUP:$-$]]",
-      "NO[[SUB:3]][[SUP:$-$]]",
-      "NO[[SUB:2]][[SUP:$-$]]",
+      "N[[SUB:3]][[SUP:-]]",
+      "NO[[SUB:3]][[SUP:-]]",
+      "NO[[SUB:2]][[SUP:-]]",
       "CO[[SUB:2]]"
     ],
     2,
@@ -750,7 +750,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The pair of species that has the same bond order in the following is",
     [
       "CO, NO[[SUP:+]]",
-      "NO[[SUP:$-$]], CN[[SUP:$-$]]",
+      "NO[[SUP:-]], CN[[SUP:-]]",
       "O[[SUB:2]], N[[SUB:2]]",
       "O[[SUB:2]], B[[SUB:2]]"
     ],
@@ -812,7 +812,7 @@ const RAW_PYQS: RawPyqTuple[] = [
       "SbCl[[SUB:3]]",
       "BaCl[[SUB:2]]",
       "TeF[[SUB:2]]",
-      "ICl[[SUB:2]][[SUP:$-$]]"
+      "ICl[[SUB:2]][[SUP:-]]"
     ],
     4,
     "NEET 2013 · Hybridization And Vsepr Theory",
@@ -833,10 +833,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following is paramagnetic?",
     [
-      "CN[[SUP:$-$]]",
+      "CN[[SUP:-]]",
       "NO[[SUP:+]]",
       "CO",
-      "O[[SUB:2]][[SUP:$-$]]"
+      "O[[SUB:2]][[SUP:-]]"
     ],
     4,
     "NEET 2013 · Molecular Orbital Theory",
@@ -906,8 +906,8 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Bond order of 1.5 is shown by",
     [
       "O[[SUB:2]][[SUP:+]]",
-      "O[[SUB:2]][[SUP:$-$]]",
-      "O[[SUB:2]]2[[SUP:$-$]]",
+      "O[[SUB:2]][[SUP:-]]",
+      "O[[SUB:2]]2[[SUP:-]]",
       "O[[SUB:2]]"
     ],
     2,
@@ -919,7 +919,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "H[[SUB:2]]O",
       "BF[[SUB:3]]",
-      "NH[[SUB:2]][[SUP:$-$]]",
+      "NH[[SUB:2]][[SUP:-]]",
       "PCl[[SUB:3]]"
     ],
     4,
@@ -966,8 +966,8 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Which of the following has the minimum bond length ?",
     [
       "O[[SUB:2]][[SUP:+]]",
-      "O[[SUB:2]][[SUP:$-$]]",
-      "O[[SUB:2]][[SUP:2$-$]]",
+      "O[[SUB:2]][[SUP:-]]",
+      "O[[SUB:2]][[SUP:2-]]",
       "O[[SUB:2]]"
     ],
     1,
@@ -975,11 +975,11 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Electronic configuration\n\nO[[SUB:2]] : $\\sigma 1s^{2}\\sigma ^{*}1s^{2}\\sigma 2s^{2}\\sigma ^{*}2s^{2}\\sigma 2p_{z}^{2}\\pi 2p_{y}^{2}\\pi ^{*}2p_{y}^{1}\\pi ^{*}2p_{z}^{1}$\n\nBond order = $\\frac{1}{2}(8-4)$ = 2\n\nO[[SUB:2]][[SUP:+]] : Bond order = $\\frac{1}{2}(8-3)$ = 2.5\n\nO[[SUB:2]][[SUP:-]] : Bond order = $\\frac{1}{2}(8-5)$ = 1.5\n\nO[[SUB:2]][[SUP:2-]] : Bond order = $\\frac{1}{2}(8-6)$ = 1\n\nAs bond order increases, bond length decreases."
   ],
   [
-    "Which of the two ions from the list given below that have the geometry that is explained by the same hybridization of orbitals, NO${}_{2}^{-}$, NO${}_{3}^{-}$, NH${}_{2}^{-}$, NH${}_{4}^{+}$, SCN[[SUP:$-$]]?",
+    "Which of the two ions from the list given below that have the geometry that is explained by the same hybridization of orbitals, NO${}_{2}^{-}$, NO${}_{3}^{-}$, NH${}_{2}^{-}$, NH${}_{4}^{+}$, SCN[[SUP:-]]?",
     [
       "NO${}_{2}^{-}$ and NO${}_{3}^{-}$",
       "NH${}_{4}^{+}$ and NO${}_{3}^{-}$",
-      "SCN[[SUP:$-$]] and NH${}_{2}^{-}$",
+      "SCN[[SUP:-]] and NH${}_{2}^{-}$",
       "NO${}_{2}^{-}$ and NH${}_{2}^{-}$"
     ],
     1,
@@ -1015,7 +1015,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "CH[[SUB:4]]",
       "SF[[SUB:4]]",
-      "BF[[SUB:4]][[SUP:$-$]]",
+      "BF[[SUB:4]][[SUP:-]]",
       "NH[[SUB:4]][[SUP:+]]"
     ],
     2,
@@ -1062,8 +1062,8 @@ const RAW_PYQS: RawPyqTuple[] = [
     "In which one of the following species the central atom has the type of hybridization which is not the same as that present in the other three ?",
     [
       "SF[[SUB:4]]",
-      "I[[SUB:3]][[SUP:$-$]]",
-      "SbCl[[SUB:5]][[SUP:2$-$]]",
+      "I[[SUB:3]][[SUP:-]]",
+      "SbCl[[SUB:5]][[SUP:2-]]",
       "PCl[[SUB:5]]"
     ],
     3,
@@ -1171,8 +1171,8 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "NH[[SUB:4]][[SUP:+]]",
       "SCl[[SUB:4]]",
-      "SO[[SUB:4]][[SUP:2$-$]]",
-      "PO[[SUB:4]][[SUP:3$-$]]"
+      "SO[[SUB:4]][[SUP:2-]]",
+      "PO[[SUB:4]][[SUP:3-]]"
     ],
     2,
     "AIPMT 2006 · Hybridization And Vsepr Theory",
@@ -1182,7 +1182,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Which of the following species has a linear shape?",
     [
       "O[[SUB:3]]",
-      "NO[[SUB:2]][[SUP:$-$]]",
+      "NO[[SUB:2]][[SUP:-]]",
       "SO[[SUB:2]]",
       "NO[[SUB:2]][[SUP:+]]"
     ],
@@ -1278,9 +1278,9 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Among the following, the pair in which the two species are not isostructural is",
     [
       "SiF[[SUB:4]] and SF[[SUB:4]]",
-      "IO[[SUB:3]][[SUP:$-$]] and XeO[[SUB:3]]",
-      "BH[[SUB:4]][[SUP:$-$]] and NH[[SUB:4]][[SUP:+]]",
-      "PF[[SUB:6]][[SUP:$-$]] and SF[[SUB:6]]"
+      "IO[[SUB:3]][[SUP:-]] and XeO[[SUB:3]]",
+      "BH[[SUB:4]][[SUP:-]] and NH[[SUB:4]][[SUP:+]]",
+      "PF[[SUB:6]][[SUP:-]] and SF[[SUB:6]]"
     ],
     1,
     "AIPMT 2004 · Hybridization And Vsepr Theory",
@@ -1337,17 +1337,17 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following has p$\\pi$ $-$ d$\\pi$ bonding?",
     [
-      "NO[[SUB:3]][[SUP:$-$]]",
-      "SO[[SUB:3]][[SUP:2$-$]]",
-      "BO[[SUB:3]][[SUP:3$-$]]",
-      "CO[[SUB:3]][[SUP:2$-$]]"
+      "NO[[SUB:3]][[SUP:-]]",
+      "SO[[SUB:3]][[SUP:2-]]",
+      "BO[[SUB:3]][[SUP:3-]]",
+      "CO[[SUB:3]][[SUP:2-]]"
     ],
     2,
     "AIPMT 2002 · Covalent And Co Ordinate Bond",
-    "Electronic structure of S atom in excited state\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_597c49ee1a05.webp]]\n\nIn 'S' unhybride d- orbital is present, which will\ninvolved in bond formation with oxygen\natom.\n\nIn oxygen two unpaired p- orbital is present in\nthese one is involved in $\\sigma$ bond formation\nwhile other is used in $\\pi$ bond formation.\n\nSo, in SO[[SUB:3]][[SUP:2$-$]], p$\\pi$ $-$ d$\\pi$ bonding present."
+    "Electronic structure of S atom in excited state\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_597c49ee1a05.webp]]\n\nIn 'S' unhybride d- orbital is present, which will\ninvolved in bond formation with oxygen\natom.\n\nIn oxygen two unpaired p- orbital is present in\nthese one is involved in $\\sigma$ bond formation\nwhile other is used in $\\pi$ bond formation.\n\nSo, in SO[[SUB:3]][[SUP:2-]], p$\\pi$ $-$ d$\\pi$ bonding present."
   ],
   [
-    "In NO[[SUB:3]][[SUP:$-$]] ion number of bond pair and lone pair of electrons on nitrogen atom are",
+    "In NO[[SUB:3]][[SUP:-]] ion number of bond pair and lone pair of electrons on nitrogen atom are",
     [
       "2, 2",
       "3, 1",
@@ -1362,8 +1362,8 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Which of the following is isoelectronic?",
     [
       "CO[[SUB:2]], NO[[SUB:2]]",
-      "NO[[SUB:2]][[SUP:$-$]], CO[[SUB:2]]",
-      "CN[[SUP:$-$]], CO",
+      "NO[[SUB:2]][[SUP:-]], CO[[SUB:2]]",
+      "CN[[SUP:-]], CO",
       "SO[[SUB:2]], CO[[SUB:2]]"
     ],
     3,
@@ -1373,9 +1373,9 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following two are isostructural?",
     [
-      "XeF[[SUB:2]], IF[[SUB:2]][[SUP:$-$]]",
+      "XeF[[SUB:2]], IF[[SUB:2]][[SUP:-]]",
       "NH[[SUB:3]], BF[[SUB:3]]",
-      "CO[[SUB:3]][[SUP:2$-$]], SO[[SUB:3]][[SUP:2$-$]]",
+      "CO[[SUB:3]][[SUP:2-]], SO[[SUB:3]][[SUP:2-]]",
       "PCl[[SUB:5]], ICl[[SUB:5]]"
     ],
     1,
@@ -1421,10 +1421,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "d$\\pi$ $-$ p$\\pi$ bond present in",
     [
-      "CO[[SUB:3]][[SUP:2$-$]]",
+      "CO[[SUB:3]][[SUP:2-]]",
       "PO[[SUB:4]][[SUP:3-]]",
-      "NO[[SUB:3]][[SUP:$-$]]",
-      "NO[[SUB:2]][[SUP:$-$]]"
+      "NO[[SUB:3]][[SUP:-]]",
+      "NO[[SUB:2]][[SUP:-]]"
     ],
     2,
     "AIPMT 2000 · Covalent And Co Ordinate Bond",
@@ -1446,7 +1446,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Which species does not exhibit paramagnetism?",
     [
       "N[[SUB:2]][[SUP:+]]",
-      "O[[SUB:2]][[SUP:$-$]]",
+      "O[[SUB:2]][[SUP:-]]",
       "CO",
       "NO"
     ],
@@ -1974,13 +1974,13 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Which of the following pairs of compounds is isoelectronic and isostructural ?",
     [
       "TeI[[SUB:2]], XeF[[SUB:2]]",
-      "IBr[[SUB:2]][[SUP:$-$]], XeF[[SUB:2]]",
+      "IBr[[SUB:2]][[SUP:-]], XeF[[SUB:2]]",
       "IF[[SUB:3]], XeF[[SUB:2]]",
       "BeCl[[SUB:2]], XeF[[SUB:2]]"
     ],
     2,
     "NEET 2017 · Hybridization And Vsepr Theory",
-    "Isoelectronic here means the same number of valence electrons, and isostructural means the same shape.\n\n[[TABLE]]\n[[TH]]Species || Valence electrons || Structure\nXeF[[SUB:2]] || 22 || Linear\nTeI[[SUB:2]] || 20 || Bent\nIBr[[SUB:2]][[SUP:$-$]] || 22 || Linear\nIF[[SUB:3]] || 28 || T-shaped\nBeCl[[SUB:2]] || 16 || Linear\n[[/TABLE]]\n\nOnly IBr[[SUB:2]][[SUP:$-$]] matches XeF[[SUB:2]] in both: 22 valence electrons and a linear shape. BeCl[[SUB:2]] is also linear, but it has only 16 valence electrons."
+    "Isoelectronic here means the same number of valence electrons, and isostructural means the same shape.\n\n[[TABLE]]\n[[TH]]Species || Valence electrons || Structure\nXeF[[SUB:2]] || 22 || Linear\nTeI[[SUB:2]] || 20 || Bent\nIBr[[SUB:2]][[SUP:-]] || 22 || Linear\nIF[[SUB:3]] || 28 || T-shaped\nBeCl[[SUB:2]] || 16 || Linear\n[[/TABLE]]\n\nOnly IBr[[SUB:2]][[SUP:-]] matches XeF[[SUB:2]] in both: 22 valence electrons and a linear shape. BeCl[[SUB:2]] is also linear, but it has only 16 valence electrons."
   ],
   [
     "Which of the following pairs of ions is isoelectronic and isostructural ?",

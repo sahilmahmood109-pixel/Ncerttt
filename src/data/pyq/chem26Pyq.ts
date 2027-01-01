@@ -341,14 +341,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "RMgX + CO[[SUB:2]] $\\overset{dry}{\\underset{ether}{\\longrightarrow }}$ Y $\\overset{H_{3}O^{+}}{\\longrightarrow }$ RCOOH\nWhat is Y in the above reaction?",
     [
-      "RCOO[[SUP:$-$]]Mg[[SUP:+]]X",
-      "R[[SUB:3]]CO[[SUP:$-$]]Mg[[SUP:+]]X",
-      "RCOO[[SUP:$-$]]X[[SUP:+]]",
+      "RCOO[[SUP:-]]Mg[[SUP:+]]X",
+      "R[[SUB:3]]CO[[SUP:-]]Mg[[SUP:+]]X",
+      "RCOO[[SUP:-]]X[[SUP:+]]",
       "(RCOO)[[SUB:2]]Mg"
     ],
     1,
     "NEET 2022 Phase 1 · Preparation Properties And Uses Of Carboxylic Acids",
-    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_51fa93f5ff07.webp]]\n\nHere Y is RCOO[[SUP:$-$]]Mg[[SUP:+]]X"
+    "[[IMG:/assets/pyq-diagrams/chem-legacy/c_51fa93f5ff07.webp]]\n\nHere Y is RCOO[[SUP:-]]Mg[[SUP:+]]X"
   ],
   [
     "Match List-I with List-II.\n\n[[TABLE]]\n[[TH]] || List - I (Products formed) || || List - II (Reaction of carbonyl compound with)\n(a) || Cyanohydrin || (i) || NH${}_{2}$OH\n(b) || Acetal || (ii) || RNH${}_{2}$\n(c) || Schiff's base || (iii) || Alcohol\n(d) || Oxime || (iv) || HCN\n[[/TABLE]]\n\nChoose the correct answer from the options given below",

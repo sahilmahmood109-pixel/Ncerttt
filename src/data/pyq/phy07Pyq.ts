@@ -341,10 +341,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "A rope is wound around a hollow cylinder of mass 3 kg and radius 40 cm. What is the angular acceleration of the cylinder if the rope is pulled with a force of 30 N?",
     [
-      "0.25 rad s[[SUP:$-$2]]",
-      "25 rad s[[SUP:$-$2]]",
-      "5 m s[[SUP:$-$2]]",
-      "25 m s[[SUP:$-$2]]"
+      "0.25 rad s[[SUP:-2]]",
+      "25 rad s[[SUP:-2]]",
+      "5 m s[[SUP:-2]]",
+      "25 m s[[SUP:-2]]"
     ],
     2,
     "NEET 2017 · Torque",
@@ -423,7 +423,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Moment of inertia of complete disc about\npoint 'O'.\n\n${I}_{Totaldisc}=\\frac{M{R}^2}{2}$\n\nMass of removed disc\n\n${M}_{\\mathrm{Removed}}=\\frac{M}{4}(Mass\\propto area)$\n\nMoment of inertia of removed disc about point\n'O'.\n\nI[[SUB:Removed]] (about same perpendicular axis)\n\n$={I}_{cm}+m{x}^2$\n\n$=\\frac{M}{4}\\frac{{(R/2)}^2}{2}+\\frac{M}{4}{(\\frac{R}{2})}^2=\\frac{3M{R}^2}{32}$\n\nTherefore the moment of inertia of the remaining\npart of the disc about a perpendicular axis\npassing through the centre,\n\nI[[SUB:Remaing disc]] = I[[SUB:Total]] – I[[SUB:Removed]]\n\n$=\\frac{M{R}^2}{2}-\\frac{3}{32}M{R}^2=\\frac{13}{32}M{R}^2$"
   ],
   [
-    "A uniform circular disc of radius 50 cm at rest is free to turn about an axis which is perpendicular to its plane and passes through its centre. It is subjected to a torque which produces a constant angular acceleration of 2.0 rad s[[SUP:$-$2]]. Its net acceleration in m s[[SUP:$-$2]] at the end of 2.0 s is approximately",
+    "A uniform circular disc of radius 50 cm at rest is free to turn about an axis which is perpendicular to its plane and passes through its centre. It is subjected to a torque which produces a constant angular acceleration of 2.0 rad s[[SUP:-2]]. Its net acceleration in m s[[SUP:-2]] at the end of 2.0 s is approximately",
     [
       "6.0",
       "3.0",
@@ -447,12 +447,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$K=\\frac{1}{2}({m}_1{x}^2){\\omega}_0^2+\\frac{1}{2}{m}_2{(L-x)}^2{\\omega}_0^2$\n\n$dK/dx=0$\n\n${m}_1x={m}_2(L-x)$\n\n${m}_1x={m}_2L-{m}_2x$\n\n$\\Rightarrow x=\\frac{{m}_2L}{{m}_1+{m}_2}$"
   ],
   [
-    "An automobile moves on a road with a speed of 54 km h[[SUP:$-$1]]. The radius of its wheels is 0.45 m and the moment of inertia of the wheel about its axis of rotation is 3 kg m[[SUP:2]]. If the vehicle is brought to rest in 15 s, the magnitude of average torque transmitted by its brakes to the wheel is",
+    "An automobile moves on a road with a speed of 54 km h[[SUP:-1]]. The radius of its wheels is 0.45 m and the moment of inertia of the wheel about its axis of rotation is 3 kg m[[SUP:2]]. If the vehicle is brought to rest in 15 s, the magnitude of average torque transmitted by its brakes to the wheel is",
     [
-      "10.86 kg m[[SUP:2]] s[[SUP:$-$2]]",
-      "2.86 kg m[[SUP:2]] s[[SUP:$-$2]]",
-      "6.66 kg m[[SUP:2]] s[[SUP:$-$2]]",
-      "8.58 kg m[[SUP:2]] s[[SUP:$-$2]]"
+      "10.86 kg m[[SUP:2]] s[[SUP:-2]]",
+      "2.86 kg m[[SUP:2]] s[[SUP:-2]]",
+      "6.66 kg m[[SUP:2]] s[[SUP:-2]]",
+      "8.58 kg m[[SUP:2]] s[[SUP:-2]]"
     ],
     3,
     "AIPMT 2015 · Torque",
@@ -507,7 +507,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For top shell (diameter): I₁ = (2/3)mr². For each tangent shell: I₂ = I₃ = (2/3)mr² + mr² = (5/3)mr². Total I = (2 + 5 + 5)/3 mr² = 4mr²."
   ],
   [
-    "A solid cylinder of mass 50 kg and radius 0.5 m is free to rotate about the horizontal axis. A massless string is wound round the cylinder with one end attached to it and other hanging freely. Tension in the string required to produce an angular acceleration of 2 revolutions s[[SUP:$-$2]] is",
+    "A solid cylinder of mass 50 kg and radius 0.5 m is free to rotate about the horizontal axis. A massless string is wound round the cylinder with one end attached to it and other hanging freely. Tension in the string required to produce an angular acceleration of 2 revolutions s[[SUP:-2]] is",
     [
       "25 N",
       "50 N",
@@ -543,7 +543,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\because$ $I=M{K}^2$ $\\therefore$ $K=\\sqrt{\\frac{I}{M}}$\n\nI[[SUB:ring]]= MR[[SUP:2]] and I[[SUB:disc]] = $\\frac{1}{2}$MR[[SUP:2]]\n\n$\\frac{{K}_1}{{K}_2}=\\sqrt{\\frac{{I}_1}{{I}_2}}=\\sqrt{\\frac{M{R}^2}{(\\frac{MR2}{2})}}=\\sqrt{2}:1$"
   ],
   [
-    "Two discs are rotating about their axes, normal to the discs and passing through the centres of the discs. Disc D[[SUB:1]] has 2 kg mass and 0.2 m radius and initial angular velocity of 50 rad s[[SUP:$-$1]]. Disc D[[SUB:2]] has 4 kg mass, 0.1 m radius and initial angular velocity of 200 rad s[[SUP:$-$1]]. The two discs are brought in contact face to face, with their axes of rotation coincident. The final angular velocity (in rad s[[SUP:$-$1]]) of the system is",
+    "Two discs are rotating about their axes, normal to the discs and passing through the centres of the discs. Disc D[[SUB:1]] has 2 kg mass and 0.2 m radius and initial angular velocity of 50 rad s[[SUP:-1]]. Disc D[[SUB:2]] has 4 kg mass, 0.1 m radius and initial angular velocity of 200 rad s[[SUP:-1]]. The two discs are brought in contact face to face, with their axes of rotation coincident. The final angular velocity (in rad s[[SUP:-1]]) of the system is",
     [
       "60",
       "100",
@@ -579,7 +579,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The kinetic energy of the rolling object is\nconverted into potential energy at height\n\n$h=(\\frac{3{v}^2}{4g})$\n\nSo by the law of conservation of\nmechanical energy, we have\n\n$\\frac{1}{2}M{v}^2+\\frac{1}{2}I{\\omega}^2=Mgh$  $(\\because\\omega=\\frac{v}{R})$\n\n$\\frac{1}{2}M{v}^2+\\frac{1}{2}I{(\\frac{v}{R})}^2=Mg(\\frac{3{v}^2}{4g})$\n\n$\\frac{1}{2}I\\frac{{v}^2}{{R}^2}=\\frac{3}{4}M{v}^2-\\frac{1}{2}M{v}^2$\n\n$\\frac{1}{2}I\\frac{{v}^2}{{R}^2}=\\frac{1}{4}M{v}^2$\n\n$\\Rightarrow I=\\frac{1}{2}M{R}^2$\n\nHence, the object is disc."
   ],
   [
-    "A circular platform is mounted on a frictionless vertical axle. Its radius R = 2 m and its moment of inertia about the axle is 200 kg m[[SUP:2]]. It is initially at rest. A 50 kg man stands on the edge of the platform and begins to walk along the edge at the speed of 1 ms[[SUP:$-$1]] relative to the ground. Time taken by the man to complete one revolution is",
+    "A circular platform is mounted on a frictionless vertical axle. Its radius R = 2 m and its moment of inertia about the axle is 200 kg m[[SUP:2]]. It is initially at rest. A 50 kg man stands on the edge of the platform and begins to walk along the edge at the speed of 1 ms[[SUP:-1]] relative to the ground. Time taken by the man to complete one revolution is",
     [
       "$\\pi$ s",
       "$\\frac{3\\pi}{2}$ s",
@@ -603,7 +603,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "By the parallel axis theorem I = I_CM + Md², I is maximum for point B on the rim, which is farthest from the centre A."
   ],
   [
-    "A solid cylinder of mass 3 kg is rolling on a horizontal surface with velocity 4 m s[[SUP:$-$1]]. It collides with a horizontal spring of force constant 200 N m[[SUP:$-$1]]. The maximum compression produced in the spring will be",
+    "A solid cylinder of mass 3 kg is rolling on a horizontal surface with velocity 4 m s[[SUP:-1]]. It collides with a horizontal spring of force constant 200 N m[[SUP:-1]]. The maximum compression produced in the spring will be",
     [
       "0.5 m",
       "0.6 m",

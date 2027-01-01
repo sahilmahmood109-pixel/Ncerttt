@@ -303,7 +303,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Given that\n\nw[[SUB:s]] = 6.5 g, w[[SUB:A]] = 100 g\n\np[[SUB:s]] = 732 mm of Hg\n\nk[[SUB:b]] = 0.52, T[[SUP:o]][[SUB:b]] = 100[[SUP:o]]C\n\np[[SUP:o]] = 760 mm of Hg\n\n$\\frac{p^{o}-p_{s}}{p^{o}}=\\frac{n_{2}}{n_{1}}$\n\n$\\Rightarrow$ $\\frac{760-732}{760}=\\frac{n_{2}}{\\frac{100}{18}}$\n\n$\\Rightarrow$ n[[SUB:2]] = 0.2046 mol\n\n$\\Delta$T[[SUB:b]]\n= K[[SUB:b]]\n× m\n\nT[[SUB:b]] - T[[SUP:o]][[SUB:b]] = $k_{b}\\times \\frac{n_{2}\\times 1000}{w_{A(g)}}$\n\n$\\Rightarrow$ T[[SUB:b]] - 100[[SUP:o]]C = $\\frac{0.52\\times 0.2046\\times 1000}{100}$ = 1.06\n\n$\\Rightarrow$ T[[SUB:b]] = 101.06 [[SUP:o]]C"
   ],
   [
-    "The boiling point of 0.2 mol kg[[SUP:$-$1]] solution of X in water is greater than equimolal solution of Y in water. Which one of the following statements is true in this case?",
+    "The boiling point of 0.2 mol kg[[SUP:-1]] solution of X in water is greater than equimolal solution of Y in water. Which one of the following statements is true in this case?",
     [
       "Molecular mass of X is less than the molecular mass of Y.",
       "Y is undergoing dissociation in water while X undergoes no change.",
@@ -399,19 +399,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "We know that $\\Delta$T[[SUB:f]]\n= i × K[[SUB:f]] × m\n\nHere i is van’t Hoff’s factor.\n\ni for weak acid is 1 + $\\alpha$.\n\nHere $\\alpha$ is degree of dissociation i.e., 30/100 = 0.3\n\n$\\therefore$ i = 1 + $\\alpha$ = 1 + 0.3 = 1.3\n\n$\\therefore$ T[[SUB:f]]\n= i × K[[SUB:f]]\n× m = 1.3 × 1.86 × 0.1 = 0.24\n\n$\\therefore$ Freezing point = – 0.24"
   ],
   [
-    "200 mL of an aqueous solution of a protein contains its 1.26 g. The osmotic pressure of this solution at 300 K is found to be 2.57 $\\times$ 10[[SUP:$-$3]] bar. The molar mass of protein will be (R = 0.083 L bar mol[[SUP:$-$1]] K[[SUP:$-$1]])",
+    "200 mL of an aqueous solution of a protein contains its 1.26 g. The osmotic pressure of this solution at 300 K is found to be 2.57 $\\times$ 10[[SUP:-3]] bar. The molar mass of protein will be (R = 0.083 L bar mol[[SUP:-1]] K[[SUP:-1]])",
     [
-      "51022 g mol[[SUP:$-$1]]",
-      "122044 g mol[[SUP:$-$1]]",
-      "31011 g mol[[SUP:$-$1]]",
-      "61038 g mol[[SUP:$-$1]]"
+      "51022 g mol[[SUP:-1]]",
+      "122044 g mol[[SUP:-1]]",
+      "31011 g mol[[SUP:-1]]",
+      "61038 g mol[[SUP:-1]]"
     ],
     4,
     "AIPMT 2011 Mains · Osmotic Pressure",
     "Osmotic pressure, $\\pi$ = CRT\n\n$\\Rightarrow$ $\\pi$ = $\\frac{n}{V}$RT\n\n$\\Rightarrow$ $\\pi$V = $\\frac{w}{M}$RT\n\nM = $\\frac{wRT}{\\pi V}$\n\n= $\\frac{1.26\\times 0.083\\times 300}{2.57\\times 10^{-3}\\times \\frac{200}{1000}}$\n\n= $\\frac{1.26\\times 0.083\\times 300}{2.57\\times 10^{-3}\\times 0.2}$\n\n= 61038 g mol[[SUP:–1]]"
   ],
   [
-    "The freezing point depression constant for water is $-$1.86[[SUP:o]] C m[[SUP:$-$1]]. If 5.00 g Na[[SUB:2]]SO[[SUB:4]] is dissolved in 45.0 g H[[SUB:2]]O, the freezing point is changed by $-$3.82[[SUP:o]]C. Calculate the van't Hoff factor for Na[[SUB:2]]SO[[SUB:4]].",
+    "The freezing point depression constant for water is $-$1.86[[SUP:o]] C m[[SUP:-1]]. If 5.00 g Na[[SUB:2]]SO[[SUB:4]] is dissolved in 45.0 g H[[SUB:2]]O, the freezing point is changed by $-$3.82[[SUP:o]]C. Calculate the van't Hoff factor for Na[[SUB:2]]SO[[SUB:4]].",
     [
       "2.05",
       "2.63",
@@ -447,7 +447,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Addition of solute decreases the vapour\npressure as some sites of the surface are occupied by\nsolute particles resulting in decreased surface area.\nHowever, addition of solvent, i.e., dilution increases\nthe surface area of the liquid surface, thus results\nin increased vapour pressure. Hence, addition of\nwater to the aqueous solution of (1 molal) KI results\nin increased vapour pressure."
   ],
   [
-    "A solution of sucrose (molar mass = 342 g mol[[SUP:$-$1]]) has been prepared by dissolving 68.5 g of sucrose in 1000 g of water. The freezing point of the solution obtained will be (K[[SUB:f]] for water = 1.86 K kg mol[[SUP:$-$1]])",
+    "A solution of sucrose (molar mass = 342 g mol[[SUP:-1]]) has been prepared by dissolving 68.5 g of sucrose in 1000 g of water. The freezing point of the solution obtained will be (K[[SUB:f]] for water = 1.86 K kg mol[[SUP:-1]])",
     [
       "$-$ 0.372[[SUP:o]]C",
       "$-$ 0.520[[SUP:o]]C",
@@ -471,7 +471,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The number of moles of ions produced\nby 1 mol of ionic compound = i\n\nGiven, m = 0.0020 m\n\n$\\Delta$T[[SUB:f]] = 0[[SUP:o]]C – 0.00732[[SUP:o]]C = – 0.00732[[SUP:o]]C\n\nK[[SUB:f]] = – 1.86 [[SUP:o]]C\n\n$\\Delta$T[[SUB:f]] = ik[[SUB:f]]m\n\n$\\Rightarrow$ i = $\\frac{0.00732}{1.86\\times 0.0020}$ = 2"
   ],
   [
-    "0.5 molal aqueous solution of a weak acid (HX) is 20% ionised. If K[[SUB:f]] for water is 1.86 K kg mol[[SUP:$-$1]], the lowering in freezing point of the solution is",
+    "0.5 molal aqueous solution of a weak acid (HX) is 20% ionised. If K[[SUB:f]] for water is 1.86 K kg mol[[SUP:-1]], the lowering in freezing point of the solution is",
     [
       "0.56 K",
       "1.12 K",
@@ -507,7 +507,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "A solution of acetone in ethanol shows\npositive deviation from Raoult's law. It is because\nethanol molecules are strongly hydrogen\nbonded. When acetone is added, these\nmolecules break the hydrogen bonds and\nethanol becomes more volatile. Therefore its\nvapour pressure is increased."
   ],
   [
-    "1.00 g of a non-electrolyte solute (molar mass 250 g mol[[SUP:$-$1]]) was dissolved in 51.2 g of benzene. If the freezing point depression constant, K[[SUB:f]] of benzene is 5.12 K kg mol[[SUP:$-$1]], the freezing point of benzene will be lowered by",
+    "1.00 g of a non-electrolyte solute (molar mass 250 g mol[[SUP:-1]]) was dissolved in 51.2 g of benzene. If the freezing point depression constant, K[[SUB:f]] of benzene is 5.12 K kg mol[[SUP:-1]], the freezing point of benzene will be lowered by",
     [
       "0.2 K",
       "0.4 K",
@@ -519,12 +519,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Molality of non-electrolyte solute\n\n= $\\frac{1}{250\\times 0.0512}$ = 0.0781 m\n\n$\\Delta$T[[SUB:f]] = k[[SUB:f]]\nm\n\n= 5.12 × 0.0781 = 0.4 K"
   ],
   [
-    "A solution containing 10 g per dm[[SUP:3]] of urea (molecular mass = 60 g mol[[SUP:$-$1]]) is isotonic with a 5% solution of a nonvolatile solute. The molecular mass of this nonvolatile solute is",
+    "A solution containing 10 g per dm[[SUP:3]] of urea (molecular mass = 60 g mol[[SUP:-1]]) is isotonic with a 5% solution of a nonvolatile solute. The molecular mass of this nonvolatile solute is",
     [
-      "200 g mol[[SUP:$-$1]]",
-      "250 g mol[[SUP:$-$1]]",
-      "300 g mol[[SUP:$-$1]]",
-      "350 g mol[[SUP:$-$1]]"
+      "200 g mol[[SUP:-1]]",
+      "250 g mol[[SUP:-1]]",
+      "300 g mol[[SUP:-1]]",
+      "350 g mol[[SUP:-1]]"
     ],
     3,
     "AIPMT 2006 · Osmotic Pressure",
@@ -555,7 +555,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "As the ratio of pentane to hexane = 1 : 4\n\n$\\therefore$ Mole fraction of pentane = 1/5\n\nMole fraction of hexane = 4/5\n\nTotal vapour pressure\n\n= $(\\frac{1}{5}\\times 440+\\frac{4}{5}\\times 120)$\n\n= 184 mm of Hg\n\n$\\therefore$ Vapour pressure of pentane in mixture\n\n= (Vapour pressure\nof mixture $\\times$ Mole fraction of pentane in vapour phase)\n\n$\\Rightarrow$ 88 = 184 × mole fraction of pentane in vapour phase\n\n$\\Rightarrow$ Mole fraction of pentane in vapour phase\n\n= $\\frac{88}{184}$ = 0.478"
   ],
   [
-    "A solution of urea (mol. mass 56 g mol[[SUP:$-$1]]) boils at 100.18[[SUP:o]]C at the atmospheric pressure. If K[[SUB:f]] and K[[SUB:b]] for water are 1.86 and 0.512 K kg mol[[SUP:$-$1]] respectively, the above solution will freeze at",
+    "A solution of urea (mol. mass 56 g mol[[SUP:-1]]) boils at 100.18[[SUP:o]]C at the atmospheric pressure. If K[[SUB:f]] and K[[SUB:b]] for water are 1.86 and 0.512 K kg mol[[SUP:-1]] respectively, the above solution will freeze at",
     [
       "0.654[[SUP:o]]C",
       "$-$ 0.654[[SUP:o]]C",

@@ -255,7 +255,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_37b5b9f2b93d.webp]]\n\n$n=\\frac{1}{2l}\\sqrt{\\frac{T}{m}}$\n\n$\\Rightarrow n\\propto\\frac{1}{l}\\Rightarrow nl=constant,K$\n\n$\\therefore$ ${n}_1{l}_1=K,{n}_2{l}_2=K,{n}_3{l}_3=K$\n\nAlso, $l={l}_1+{l}_2+{l}_3$\n\n$\\Rightarrow\\frac{K}{n}=\\frac{K}{{n}_1}+\\frac{K}{{n}_2}+\\frac{K}{{n}_3}$\n\n$\\Rightarrow\\frac{1}{n}=\\frac{1}{{n}_1}+\\frac{1}{{n}_2}+\\frac{1}{{n}_3}$"
   ],
   [
-    "The number of possible natural oscillations of air column in a pipe closed at one end length 85 cm whose frequencies lie below 1250 Hz are (Velocity of sound = 340 m s[[SUP:$-$1]])",
+    "The number of possible natural oscillations of air column in a pipe closed at one end length 85 cm whose frequencies lie below 1250 Hz are (Velocity of sound = 340 m s[[SUP:-1]])",
     [
       "4",
       "5",
@@ -543,7 +543,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "d[[SUB:1]] = 2 m, d[[SUB:2]] = 3 m\n\n$Intensity\\propto\\frac{1}{{(distance)}^2}$\n\n${I}_1\\propto\\frac{1}{{2}^2}$ and ${I}_2\\propto\\frac{1}{{3}^2}$\n\n$\\therefore\\frac{{I}_1}{{I}_2}=\\frac{9}{4}$"
   ],
   [
-    "The phase difference between two waves. represented by\n\ny[[SUB:1]] = 10[[SUP:$-$6]] sin[100t + (x/50) + 0.5] m\n\ny[[SUB:2]] = 10[[SUP:$-$6]] cos[100t + (x/50)] m,\n\nwhere x is expressed in metres and t is exressed in secondss, is approximately.",
+    "The phase difference between two waves. represented by\n\ny[[SUB:1]] = 10[[SUP:-6]] sin[100t + (x/50) + 0.5] m\n\ny[[SUB:2]] = 10[[SUP:-6]] cos[100t + (x/50)] m,\n\nwhere x is expressed in metres and t is exressed in secondss, is approximately.",
     [
       "1.07 radians",
       "2.07 radians",
@@ -555,7 +555,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "y[[SUB:1]] = 10[[SUP:–6]]sin[100t + (x/50) + 0.5]\n\ny[[SUB:2]] = 10[[SUP:–6]]cos[100t + (x/50)]\n\n[using cosx = sin(x + $\\pi$/2)]\n\n= 10[[SUP:–6]]sin[100t + (x/50) + $\\pi$/2]\n\n= 10[[SUP:–6]]sin[100t + (x/50) + 1.57]\n\nThe phase difference = 1.57 – 0.5 = 1.07\n\n[or using sinx = cos($\\pi$/2 – x). We get the same result.]"
   ],
   [
-    "A wave travelling in positive X-direction with a $=$ 0.2 m, velocity = 360 ms[[SUP:$-$1]] and $\\lambda$ $=$ 60 m, then correct expression for the wave is",
+    "A wave travelling in positive X-direction with a $=$ 0.2 m, velocity = 360 ms[[SUP:-1]] and $\\lambda$ $=$ 60 m, then correct expression for the wave is",
     [
       "$y=0.2\\sin[2\\pi(6t+\\frac{x}{60})]$",
       "$y=0.2\\sin[\\pi(6t+\\frac{x}{60})]$",
@@ -567,7 +567,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "The equation of progressive wave travelling in positive x-direction is given by\n\n$y=a\\sin\\frac{2\\pi}{\\lambda}(vt-x)$\n\nHere a = 0.2 m, v = 360 m/sec, $\\lambda$ = 60 m\n\n$\\therefore y=0.2\\sin\\frac{2\\pi}{60}(360t-x)$\n\n$=0.2sin[2\\pi(6t-\\frac{x}{60})]$"
   ],
   [
-    "The equation of a wave is represented by\n\ny $=$ 10[[SUP:$-$4]] sin(100t $-$ $\\frac{x}{10}$) m. then the velocity of wave will be",
+    "The equation of a wave is represented by\n\ny $=$ 10[[SUP:-4]] sin(100t $-$ $\\frac{x}{10}$) m. then the velocity of wave will be",
     [
       "100 m/s",
       "4 m/s",
@@ -951,7 +951,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Compare with $y=a\\sin(\\omega t-kx+\\phi)$: $a=4\\ \\mathrm{cm}$, $\\omega=\\frac{\\pi}{5}\\ \\mathrm{rad}/\\mathrm{s}$, $k=\\frac{\\pi}{9}\\ {\\mathrm{cm}}^{-1}$\n\n$\\lambda=\\frac{2\\pi}{k}=18\\ \\mathrm{cm}$ and $f=\\frac{\\omega}{2\\pi}=\\frac{1}{10}\\ \\mathrm{Hz}$\n\n$v=\\frac{\\omega}{k}=\\frac{9}{5}=1.8\\ \\mathrm{cm}/\\mathrm{s}$\n\nSo only $\\lambda=18\\ \\mathrm{cm}$ is correct."
   ],
   [
-    "Two cars moving in opposite directions approach each other with speed of 22 m [[SUP:s$-$1]] and 16.5 m s[[SUP:$-$1]] respectively. The driver of the first car blows a horn having a frequency 400 Hz. The frequency heard by the driver of the second car is (velocity of sound is 340 m s[[SUP:$-$1]])",
+    "Two cars moving in opposite directions approach each other with speed of 22 m [[SUP:s-1]] and 16.5 m s[[SUP:-1]] respectively. The driver of the first car blows a horn having a frequency 400 Hz. The frequency heard by the driver of the second car is (velocity of sound is 340 m s[[SUP:-1]])",
     [
       "361 Hz",
       "411 Hz",
@@ -963,7 +963,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "As we known from Doppler's Effect\n\n${f}_{apprent}={f}_0[\\frac{v+{v}_0}{v-{v}_{s}}]=400[\\frac{340+16.5}{340-22}]$\n\n$\\therefore$ f[[SUB:apprent]] = 448 Hz"
   ],
   [
-    "A siren emitting a sound of frequency 800 Hz moves away from an observer towards a cliff at a speed of 15 m s[[SUP:$-$1]]. Then, the frequency of sound that the observer hears in the echo reflected from the cliff is\n\n(Take velocity of sound in air = 330 m s[[SUP:$-$1]])",
+    "A siren emitting a sound of frequency 800 Hz moves away from an observer towards a cliff at a speed of 15 m s[[SUP:-1]]. Then, the frequency of sound that the observer hears in the echo reflected from the cliff is\n\n(Take velocity of sound in air = 330 m s[[SUP:-1]])",
     [
       "838 Hz",
       "885 Hz",
@@ -975,7 +975,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "According to Doppler's effect in sound\n\n[[IMG:/assets/pyq-diagrams/physics/diag_a5887ae2ebc7.webp]]\n\nApparent frequency,\n\n$n'=\\frac{v}{v-{v}_{S}}{n}_0$\n\n$=\\frac{330}{330-15}(800)=\\frac{330\\times 800}{315}=838Hz$\n\nThe frequency of sound observer hears in the echo reflected from the cliff is 838 Hz."
   ],
   [
-    "A source of sound S emitting waves of frequency 100 Hz and an observer O are located at some distance from each other. The source is moving with a speed of 19.4 m s[[SUP:$-$1]] at an angle of 60[[SUP:o]] with the source observer line as shown in the figure. The observer is at rest. The apparent frequency observed by the observer (velocity of sound in air 330 m s[[SUP:$-$1]]), is\n\n[[IMG:/assets/pyq-diagrams/physics/diag_a227a08613b4.webp]]",
+    "A source of sound S emitting waves of frequency 100 Hz and an observer O are located at some distance from each other. The source is moving with a speed of 19.4 m s[[SUP:-1]] at an angle of 60[[SUP:o]] with the source observer line as shown in the figure. The observer is at rest. The apparent frequency observed by the observer (velocity of sound in air 330 m s[[SUP:-1]]), is\n\n[[IMG:/assets/pyq-diagrams/physics/diag_a227a08613b4.webp]]",
     [
       "106 Hz",
       "97 Hz",
@@ -987,7 +987,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Here, original frequency of sound, f[[SUB:0]] = 100 Hz\nSpeed of source V[[SUB:s]] = 19.4 cos 60° = 9.7\n\n[[IMG:/assets/pyq-diagrams/physics/diag_48cf0151daff.webp]]\n\nFrom Doppler's formula\n\n${f}^1={f}_0(\\frac{V-{V}_0}{V-{V}_{S}})$\n\n${f}^1=100(\\frac{V-0}{V-(+9.7)})$\n\n${f}^1=100\\frac{V}{V(1-\\frac{9.7}{V})}=\\frac{100}{(1-\\frac{9.7}{330})}$\n\n= 103Hz\n\nApparent frequency f[[SUP:1]] = 103 Hz"
   ],
   [
-    "A speeding motorcyclist sees traffic jam ahead him. He slows down to 36 km hour[[SUP:$-$1]]. He finds that traffic has eased and a car moving ahead of him at 18 km hour[[SUP:$-$1]] is honking at a frequency of 1392 Hz. If the speed of sound is 343 m s[[SUP:$-$1]], the frequency of the honk as heard by him will be",
+    "A speeding motorcyclist sees traffic jam ahead him. He slows down to 36 km hour[[SUP:-1]]. He finds that traffic has eased and a car moving ahead of him at 18 km hour[[SUP:-1]] is honking at a frequency of 1392 Hz. If the speed of sound is 343 m s[[SUP:-1]], the frequency of the honk as heard by him will be",
     [
       "1332 Hz",
       "1372 Hz",
@@ -999,7 +999,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Here, speed of motorcyclist, v[[SUB:m]] = 36 km hour[[SUP:–1]]\n\n$=36\\times\\frac{5}{18}=10m{s}^{-1}$\n\nSpeed of car,\n\n${v}_{c}=18kmhou{r}^{-1}=18\\times\\frac{5}{18}m{s}^{-1}=5m{s}^{-1}$\n\nFrequency of source, ${\\upsilon}_0$ = 1392 Hz\n\nSpeed of sound, v = 343 m s[[SUP:–1]]\n\nThe frequency of the honk heard by the motorcyclist is\n\n$v'={\\upsilon}_0(\\frac{v+{v}_{m}}{v+{v}_{C}})=1392(\\frac{343+10}{343+5})$\n\n$=\\frac{1392\\times 353}{348}=1412Hz$"
   ],
   [
-    "Two sources P and Q produce notes of frequency 660 Hz. each. A listener moves from P to Q with a speed of 1 ms[[SUP:$-$1]]. If the speed of sound is 330 m/s, then the number of beats heard by the listener per second will be",
+    "Two sources P and Q produce notes of frequency 660 Hz. each. A listener moves from P to Q with a speed of 1 ms[[SUP:-1]]. If the speed of sound is 330 m/s, then the number of beats heard by the listener per second will be",
     [
       "4",
       "8",
@@ -1011,7 +1011,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\frac{\\Delta f}{f}=\\frac{v}{C}$\n\n$\\Rightarrow\\frac{(Beats)/2}{f}=\\frac{v}{C}$\n\n$\\Rightarrow Beats=\\frac{2fv}{C}=4$"
   ],
   [
-    "A train moving at a speed of 220 m s[[SUP:$-$1]] towards a stationary object, emits a sound of frequency 1000 Hz. Some of the sound reaching the object gets reflected back to the train as echo. The frequency of the echo as detected by the driver of the train is\n\n(Speed of sound in air is 330 m s[[SUP:$-$1]])",
+    "A train moving at a speed of 220 m s[[SUP:-1]] towards a stationary object, emits a sound of frequency 1000 Hz. Some of the sound reaching the object gets reflected back to the train as echo. The frequency of the echo as detected by the driver of the train is\n\n(Speed of sound in air is 330 m s[[SUP:-1]])",
     [
       "3500 Hz",
       "4000 Hz",

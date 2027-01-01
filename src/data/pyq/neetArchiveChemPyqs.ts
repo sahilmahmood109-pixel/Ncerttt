@@ -1334,7 +1334,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2000 · Structure of Atom",
-      "Using the formula $\\lambda = \frac{hc}{E}$, substituting $h = 6.626 \times 10^{-34}$ J s, $c = 3 \times 10^8$ m/s, and $E = 3.03 \times 10^{-19}$ J gives $\\lambda \\approx 6.56 \times 10^{-7}$ m. Converting to nanometers yields $656$ nm."
+      "Using the formula $\\lambda = \\frac{hc}{E}$, substituting $h = 6.626 \\times 10^{-34}$ J s, $c = 3 \\times 10^8$ m/s, and $E = 3.03 \\times 10^{-19}$ J gives $\\lambda \\approx 6.56 \\times 10^{-7}$ m. Converting to nanometers yields $656$ nm."
     ],
     [
       "In the following radioactive decay,, how many and particles are ejected from X to Y?",
@@ -1358,7 +1358,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 1998 · Structure of Atom",
-      "The radius of a Bohr orbit is given by $r_n = n^2 r_1$. For the first excited state, $n=2$, so the radius is $2^2 \times 0.53$ Å $= 4 \times 0.53$ Å $= 2.12$ Å."
+      "The radius of a Bohr orbit is given by $r_n = n^2 r_1$. For the first excited state, $n=2$, so the radius is $2^2 \\times 0.53$ Å $= 4 \\times 0.53$ Å $= 2.12$ Å."
     ],
     [
       "Number of neutrons in a parent nucleus, which gives nucleus after two successive β-emissions would be",
@@ -1382,7 +1382,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 1996 · Structure of Atom",
-      "The energy emitted or absorbed during an electron transition in a Bohr model is given by $\\Delta E = 13.6 \\left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right)$ eV. Calculating this for the specific transition mentioned (likely $n=2$ to $n=1$ or similar based on standard questions) and converting to ergs yields the value in option 4."
+      "The energy emitted or absorbed during an electron transition in a Bohr model is given by $\\Delta E = 13.6 \\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)$ eV. Calculating this for the specific transition mentioned (likely $n=2$ to $n=1$ or similar based on standard questions) and converting to ergs yields the value in option 4."
     ],
     [
       "In a radioactive decay, an emitted electron comes from",
@@ -1394,7 +1394,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 1994 · Structure of Atom",
-      "In beta decay ($\beta^-$), the emitted electron originates from the nucleus where a neutron converts into a proton and an electron. It does not come from any of the extra-nuclear electron orbits."
+      "In beta decay ($\\beta^-$), the emitted electron originates from the nucleus where a neutron converts into a proton and an electron. It does not come from any of the extra-nuclear electron orbits."
     ],
     [
       "For azimuthal quantum number, the maximum number of electrons will be",
@@ -1528,7 +1528,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2020 Phase 1 · Periodicity",
-      "For a body-centered cubic (bcc) structure, the relationship between edge length $a$ and atomic radius $r$ is $4r = a\\sqrt{3}$. Substituting $a = 288$ pm gives $r = \frac{288 \times 1.732}{4} \\approx 124.7$ pm, which corresponds to the value in option 4."
+      "For a body-centered cubic (bcc) structure, the relationship between edge length $a$ and atomic radius $r$ is $4r = a\\sqrt{3}$. Substituting $a = 288$ pm gives $r = \\frac{288 \\times 1.732}{4} \\approx 124.7$ pm, which corresponds to the value in option 4."
     ],
     [
       "Match the element in column I with that in column II.\n\n[[TABLE]]\n[[TH]] List I || List II\n(a) Copper || (i) Non-metal\n(b) Fluorine || (ii) Transition metal\n(c) Silicon || (iii) Lanthanoid\n(d) Cerium || (iv) Metalloid Identify the correct match:\n[[/TABLE]]",
@@ -1600,7 +1600,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "NEET 2016 Phase 1 · Periodicity",
-      "The radius ratio $\frac{r_+}{r_-} = \frac{0.98}{1.81} \\approx 0.54$, which lies in the range $0.414 - 0.732$. This ratio corresponds to an octahedral void arrangement with a coordination number of 6."
+      "The radius ratio $\\frac{r_+}{r_-} = \\frac{0.98}{1.81} \\approx 0.54$, which lies in the range $0.414 - 0.732$. This ratio corresponds to an octahedral void arrangement with a coordination number of 6."
     ],
     [
       "The hybridizations of atomic orbitals of nitrogen in NO, NO and NH respectively are",
@@ -1708,7 +1708,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2011 Mains · Periodicity",
-      "For an NaCl structure, the limiting radius ratio $\frac{r_+}{r_-}$ is $0.414$. Given $r_+ = 100$ pm, the anion radius $r_- = \frac{100}{0.414} \\approx 241.5$ pm."
+      "For an NaCl structure, the limiting radius ratio $\\frac{r_+}{r_-}$ is $0.414$. Given $r_+ = 100$ pm, the anion radius $r_- = \\frac{100}{0.414} \\approx 241.5$ pm."
     ],
     [
       "Which of the following alkaline earth metal sulphates has hydration enthalpy higher than the lattice enthalpy?",
@@ -4706,7 +4706,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2012 Mains · p-Block (XI)",
-      "In a ccp lattice of oxide ions ($O^{2-}$), there are 4 ions per unit cell. The number of tetrahedral voids is 8, so $1/4$ occupied by A gives 2 A atoms. Assuming octahedral voids (4 total) are fully occupied by B (standard spinel-like context or typo in question implying B occupies octahedral), we get $A_2B_4O_4$ which simplifies to $AB_2O_2$. Note: Standard spinel is $AB_2O_4$, but given options and 'mixed oxide' context with specific void occupancy, $AB_2O_2$ corresponds to the stoichiometry derived if B occupies all octahedral voids? Wait, let's re-evaluate. CCP has 4 O. Tetrahedral voids = 8. 1/4 occupied by A = 2 A. If the question implies B occupies octahedral voids (4), then formula is $A_2B_4O_4 \rightarrow AB_2O_2$. This matches Option 4."
+      "In a ccp lattice of oxide ions ($O^{2-}$), there are 4 ions per unit cell. The number of tetrahedral voids is 8, so $1/4$ occupied by A gives 2 A atoms. Assuming octahedral voids (4 total) are fully occupied by B (standard spinel-like context or typo in question implying B occupies octahedral), we get $A_2B_4O_4$ which simplifies to $AB_2O_2$. Note: Standard spinel is $AB_2O_4$, but given options and 'mixed oxide' context with specific void occupancy, $AB_2O_2$ corresponds to the stoichiometry derived if B occupies all octahedral voids? Wait, let's re-evaluate. CCP has 4 O. Tetrahedral voids = 8. 1/4 occupied by A = 2 A. If the question implies B occupies octahedral voids (4), then formula is $A_2B_4O_4 \\rightarrow AB_2O_2$. This matches Option 4."
     ],
     [
       "Which one of the alkali metals, forms only, the normal oxide, M2O on heating in air?",
@@ -4850,7 +4850,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2004 · p-Block (XI)",
-      "X atoms at 8 corners contribute $8 \times 1/8 = 1$ atom. Y atoms at 6 face centers contribute $6 \times 1/2 = 3$ atoms. The ratio X:Y is 1:3, giving the formula $XY_3$."
+      "X atoms at 8 corners contribute $8 \\times 1/8 = 1$ atom. Y atoms at 6 face centers contribute $6 \\times 1/2 = 3$ atoms. The ratio X:Y is 1:3, giving the formula $XY_3$."
     ],
     [
       "Which of the following is responsible for depletion of the ozone layer in the upper strata of the atmosphere?",
@@ -6368,7 +6368,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 1999 · Solutions",
-      "Using the formula for elevation in boiling point $\\Delta T_b = K_b \\cdot m$, where $m$ is molality, we can rearrange to find the molecular weight $M = \frac{K_b \\cdot w \\cdot 1000}{\\Delta T_b \\cdot W}$. Substituting standard values implied by the options yields a molecular weight of 100 g/mol."
+      "Using the formula for elevation in boiling point $\\Delta T_b = K_b \\cdot m$, where $m$ is molality, we can rearrange to find the molecular weight $M = \\frac{K_b \\cdot w \\cdot 1000}{\\Delta T_b \\cdot W}$. Substituting standard values implied by the options yields a molecular weight of 100 g/mol."
     ],
     [
       "Which one of the following statements is wrong for gases?",
@@ -6404,7 +6404,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 1998 · Solutions",
-      "Isotonic solutions have the same molar concentration. Using the relation $\frac{w_1}{M_1 V_1} = \frac{w_2}{M_2 V_2}$, and assuming standard concentrations from the original problem (typically 5% cane sugar and 1% substance), the molecular weight calculates to 68.4 g/mol."
+      "Isotonic solutions have the same molar concentration. Using the relation $\\frac{w_1}{M_1 V_1} = \\frac{w_2}{M_2 V_2}$, and assuming standard concentrations from the original problem (typically 5% cane sugar and 1% substance), the molecular weight calculates to 68.4 g/mol."
     ],
     [
       "At the critical micelle concentration (cmc) the surfactant molecules",
@@ -6814,7 +6814,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2017 · Electrochemistry",
-      "According to the Nernst equation $E = E^\\circ - \frac{0.059}{n} \\log Q$, decreasing $CuSO_4$ concentration from standard state increases the reaction quotient $Q$ for the cell reaction. This results in a lower cell potential, so $E_1 > E_2$ when the initial concentration is higher than 0.01 M."
+      "According to the Nernst equation $E = E^\\circ - \\frac{0.059}{n} \\log Q$, decreasing $CuSO_4$ concentration from standard state increases the reaction quotient $Q$ for the cell reaction. This results in a lower cell potential, so $E_1 > E_2$ when the initial concentration is higher than 0.01 M."
     ],
     [
       "The pressure of H2 required to make the potential of H2-electrode zero in pure water at 298 K is",
@@ -6826,7 +6826,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "NEET 2016 Phase 1 · Electrochemistry",
-      "For pure water at 298 K, $[H^+] = 10^{-7}$ M. Using the Nernst equation $E = E^\\circ - \frac{0.059}{2} \\log \frac{P_{H_2}}{[H^+]^2}$ and setting $E=0$, the required hydrogen pressure is calculated as $P_{H_2} = [H^+]^2 = (10^{-7})^2 = 10^{-14}$ atm."
+      "For pure water at 298 K, $[H^+] = 10^{-7}$ M. Using the Nernst equation $E = E^\\circ - \\frac{0.059}{2} \\log \\frac{P_{H_2}}{[H^+]^2}$ and setting $E=0$, the required hydrogen pressure is calculated as $P_{H_2} = [H^+]^2 = (10^{-7})^2 = 10^{-14}$ atm."
     ],
     [
       "The molar conductivity of a 0.5 mol/dm3 solution of AgNO3 with electrolytic conductivity of 5.76 10 3 S cm 1 at 298 K is",
@@ -6838,7 +6838,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2016 Phase 2 · Electrochemistry",
-      "Molar conductivity is calculated using $\\Lambda_m = \frac{\\kappa \times 1000}{C}$. Substituting $\\kappa = 5.76 \times 10^{-3} \text{ S cm}^{-1}$ and $C = 0.5 \text{ mol dm}^{-3}$ yields $\\Lambda_m = \frac{5.76 \times 10^{-3} \times 1000}{0.5} = 11.52 \text{ S cm}^2 \text{mol}^{-1}$."
+      "Molar conductivity is calculated using $\\Lambda_m = \\frac{\\kappa \\times 1000}{C}$. Substituting $\\kappa = 5.76 \\times 10^{-3} \\text{ S cm}^{-1}$ and $C = 0.5 \\text{ mol dm}^{-3}$ yields $\\Lambda_m = \\frac{5.76 \\times 10^{-3} \\times 1000}{0.5} = 11.52 \\text{ S cm}^2 \\text{mol}^{-1}$."
     ],
     [
       "If the Eocell for a given reaction has a negative value, which of the following gives the correct relationships for the values of Go and Keq?",
@@ -6886,7 +6886,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2014 · Electrochemistry",
-      "At STP, 5600 mL of $O_2$ corresponds to 0.25 moles, which requires $0.25 \times 4 = 1$ Faraday of charge based on the half-reaction $2H_2O \to O_2 + 4H^+ + 4e^-$. By Faraday's second law, 1 Faraday deposits 1 equivalent of Ag, which equals its atomic weight of 108.0 g."
+      "At STP, 5600 mL of $O_2$ corresponds to 0.25 moles, which requires $0.25 \\times 4 = 1$ Faraday of charge based on the half-reaction $2H_2O \to O_2 + 4H^+ + 4e^-$. By Faraday's second law, 1 Faraday deposits 1 equivalent of Ag, which equals its atomic weight of 108.0 g."
     ],
     [
       "At 25oC molar conductance of 0.1 molar aqueous solution of ammonium hydroxide is 9.54 ohm 1 cm2 mol 1 and at infinite dilution its molar conductance is 238 ohm 1 cm2 mol 1. The degree of",
@@ -6898,7 +6898,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2013 · Electrochemistry",
-      "The degree of dissociation $\\alpha$ is the ratio of molar conductance at given concentration to that at infinite dilution: $\\alpha = \frac{\\Lambda_m}{\\Lambda_m^\\circ}$. Calculating $\frac{9.54}{238} \\approx 0.04008$ gives a percentage dissociation of 4.008%."
+      "The degree of dissociation $\\alpha$ is the ratio of molar conductance at given concentration to that at infinite dilution: $\\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ}$. Calculating $\\frac{9.54}{238} \\approx 0.04008$ gives a percentage dissociation of 4.008%."
     ],
     [
       "A button cell used in watches function as following. Zn(s) + Ag2O(s) + H2O(l) 2Ag(s) + Zn2+(aq) + 2OH (aq) If half cell potentials are Zn2+(aq) + 2e Zn(s); Eo = 0.76 V Ag2O(s) + H2O(l) + 2e 2Ag(s) + 2OH (aq), Eo = 0.34 V The cell potential will be",
@@ -6922,7 +6922,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2013 (Karnataka) · Electrochemistry",
-      "For the disproportionation $3Mn^{2+} \to Mn + 2Mn^{3+}$, the standard potential is $E^\\circ = E^\\circ(Mn^{2+}/Mn) - E^\\circ(Mn^{3+}/Mn^{2+}) = -1.18 \text{ V} - (+1.51 \text{ V}) = -2.69 \text{ V}$. A negative $E^\\circ$ indicates the forward reaction is not spontaneous under standard conditions."
+      "For the disproportionation $3Mn^{2+} \to Mn + 2Mn^{3+}$, the standard potential is $E^\\circ = E^\\circ(Mn^{2+}/Mn) - E^\\circ(Mn^{3+}/Mn^{2+}) = -1.18 \\text{ V} - (+1.51 \\text{ V}) = -2.69 \\text{ V}$. A negative $E^\\circ$ indicates the forward reaction is not spontaneous under standard conditions."
     ],
     [
       "In Castner-Kellner cell for production of sodium hydroxide",
@@ -6958,7 +6958,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2012 Mains · Electrochemistry",
-      "Using Kohlrausch's law of independent migration of ions: $\\Lambda^\\circ(CH_3COOH) = \\Lambda^\\circ(HCl) + \\Lambda^\\circ(CH_3COONa) - \\Lambda^\\circ(NaCl)$. Substituting the values gives $425.9 + 91.0 - 126.4 = 390.5 \text{ S cm}^2 \text{mol}^{-1}$."
+      "Using Kohlrausch's law of independent migration of ions: $\\Lambda^\\circ(CH_3COOH) = \\Lambda^\\circ(HCl) + \\Lambda^\\circ(CH_3COONa) - \\Lambda^\\circ(NaCl)$. Substituting the values gives $425.9 + 91.0 - 126.4 = 390.5 \\text{ S cm}^2 \\text{mol}^{-1}$."
     ],
     [
       "The Gibb's energy for the decomposition of Al2O3 at 500oC is as follows Al2O3 Al + O2 rG = +960 kJ mol The potential difference needed for the electrolytic reduction of aluminium oxide (Al2O3) at 500oC is at least",
@@ -6970,7 +6970,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2012 Mains · Electrochemistry",
-      "The minimum potential difference required is determined by $\\Delta G = nFE$, where $n=4$ for the reduction of $Al_2O_3$ to $2Al$. Calculating $E = \frac{960 \times 10^3 \text{ J}}{4 \times 96500 \text{ C}} \\approx 2.48 \text{ V}$, which rounds to at least 2.5 V."
+      "The minimum potential difference required is determined by $\\Delta G = nFE$, where $n=4$ for the reduction of $Al_2O_3$ to $2Al$. Calculating $E = \\frac{960 \\times 10^3 \\text{ J}}{4 \\times 96500 \\text{ C}} \\approx 2.48 \\text{ V}$, which rounds to at least 2.5 V."
     ],
     [
       "A metal crystallises with a face-centred cubic lattice. The edge of the unit cell is 408 pm. The diameter of the metal atom is",
@@ -6982,7 +6982,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2012 Prelims · Electrochemistry",
-      "For a face-centred cubic lattice, atoms touch along the face diagonal such that $4r = \\sqrt{2}a$. The diameter $d = 2r = \frac{a}{\\sqrt{2}} = \frac{408}{1.414} \\approx 288 \text{ pm}$."
+      "For a face-centred cubic lattice, atoms touch along the face diagonal such that $4r = \\sqrt{2}a$. The diameter $d = 2r = \\frac{a}{\\sqrt{2}} = \\frac{408}{1.414} \\approx 288 \\text{ pm}$."
     ],
     [
       "Aluminium is extracted from alumina (Al2O3) by electrolysis of a molten mixture of",
@@ -7006,7 +7006,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2011 Prelims · Electrochemistry",
-      "Standard electrode potentials are intensive properties and cannot be directly added; instead, Gibbs free energies are additive. Using $\\Delta G^\\circ_3 = \\Delta G^\\circ_1 + \\Delta G^\\circ_2$, we get $-2FE^\\circ_3 = -1F(0.15) - 1F(0.50)$, yielding $E^\\circ(Cu^{2+}/Cu) = \frac{0.15+0.50}{2} = 0.325 \text{ V}$."
+      "Standard electrode potentials are intensive properties and cannot be directly added; instead, Gibbs free energies are additive. Using $\\Delta G^\\circ_3 = \\Delta G^\\circ_1 + \\Delta G^\\circ_2$, we get $-2FE^\\circ_3 = -1F(0.15) - 1F(0.50)$, yielding $E^\\circ(Cu^{2+}/Cu) = \\frac{0.15+0.50}{2} = 0.325 \\text{ V}$."
     ],
     [
       "Standard electrode potential for Sn4+/Sn2+ couple is + 0.15 V and that for the Cr3+/Cr couple is 0.74 V. These two couples in their standard state are connected to make a cell. The cell potential",
@@ -7018,7 +7018,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2011 Prelims · Electrochemistry",
-      "Since $E^\\circ(Sn^{4+}/Sn^{2+}) = +0.15 \text{ V}$ is greater than $E^\\circ(Cr^{3+}/Cr) = -0.74 \text{ V}$, tin acts as the cathode and chromium as the anode. The standard cell potential is $E^\\circ_{cell} = 0.15 - (-0.74) = +0.89 \text{ V}$."
+      "Since $E^\\circ(Sn^{4+}/Sn^{2+}) = +0.15 \\text{ V}$ is greater than $E^\\circ(Cr^{3+}/Cr) = -0.74 \\text{ V}$, tin acts as the cathode and chromium as the anode. The standard cell potential is $E^\\circ_{cell} = 0.15 - (-0.74) = +0.89 \\text{ V}$."
     ],
     [
       "The following two reactions are known FeO(s) + CO(g) Fe(s) + CO2(g); H= 16.5 kJ The value of H for the following reaction Fe2O3(s) + CO(g) 2FeO(s) + CO2(g) is",
@@ -7054,7 +7054,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2010 Prelims · Electrochemistry",
-      "The standard Gibbs free energy change is calculated using $\\Delta G^\\circ = -nFE^\\circ_{cell}$. For the reaction $Cu + 2Ag^+ \to Cu^{2+} + 2Ag$, $n=2$, so $\\Delta G^\\circ = -2 \times 96500 \times 0.46 = -88780 \text{ J} \\approx -89.0 \text{ kJ}$."
+      "The standard Gibbs free energy change is calculated using $\\Delta G^\\circ = -nFE^\\circ_{cell}$. For the reaction $Cu + 2Ag^+ \to Cu^{2+} + 2Ag$, $n=2$, so $\\Delta G^\\circ = -2 \\times 96500 \\times 0.46 = -88780 \\text{ J} \\approx -89.0 \\text{ kJ}$."
     ],
     [
       "Given: (i) Cu2+ + 2e Cu, Eo = 0.337 V Electrode potential, Eo for the reaction, Cu+ + e Cu, will be",
@@ -7066,7 +7066,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2009 · Electrochemistry",
-      "Using the relation $\\Delta G^\\circ = -nFE^\\circ$, we have $\\Delta G_3^\\circ = \\Delta G_1^\\circ - \\Delta G_2^\\circ$ for the reactions $Cu^{2+} \to Cu$, $Cu^{2+} \to Cu^+$, and $Cu^+ \to Cu$. This yields $E^\\circ_{Cu^+/Cu} = 2(0.337) - 0.153 = 0.521 \text{ V}$."
+      "Using the relation $\\Delta G^\\circ = -nFE^\\circ$, we have $\\Delta G_3^\\circ = \\Delta G_1^\\circ - \\Delta G_2^\\circ$ for the reactions $Cu^{2+} \to Cu$, $Cu^{2+} \to Cu^+$, and $Cu^+ \to Cu$. This yields $E^\\circ_{Cu^+/Cu} = 2(0.337) - 0.153 = 0.521 \\text{ V}$."
     ],
     [
       "Al2O3 is reduced by electrolysis at low potentials and high currents. If 4.0 104 amperes of current is passed through molten Al2O3 for 6 hours, what mass of aluminium is produced? (Assume 100% current efficiency, at. mass of Al = 27 g mol 1).",
@@ -7078,7 +7078,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2009 · Electrochemistry",
-      "Using Faraday's first law, mass $m = \frac{MIt}{nF}$. Here $I = 4 \times 10^4 \text{ A}$, $t = 6 \times 3600 \text{ s}$, $n=3$ for $Al^{3+}$, and $M=27$. Calculating gives $m \\approx 8.1 \times 10^4 \text{ g}$."
+      "Using Faraday's first law, mass $m = \\frac{MIt}{nF}$. Here $I = 4 \\times 10^4 \\text{ A}$, $t = 6 \\times 3600 \\text{ s}$, $n=3$ for $Al^{3+}$, and $M=27$. Calculating gives $m \\approx 8.1 \\times 10^4 \\text{ g}$."
     ],
     [
       "The equivalent conductance of M/32 solution of a weak monobasic acid is 8.0 mho cm2 and at infinite dilution is 400 mho cm2. The dissociation constant of this acid is",
@@ -7090,7 +7090,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2009 · Electrochemistry",
-      "The degree of dissociation $\\alpha = \frac{\\Lambda_m}{\\Lambda_m^\\circ} = \frac{8}{400} = 0.02$. For a weak monobasic acid, $K_a = C\\alpha^2$. With $C = 1/32 \text{ M}$, $K_a = \frac{1}{32}(0.02)^2 = 1.25 \times 10^{-5}$."
+      "The degree of dissociation $\\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ} = \\frac{8}{400} = 0.02$. For a weak monobasic acid, $K_a = C\\alpha^2$. With $C = 1/32 \\text{ M}$, $K_a = \\frac{1}{32}(0.02)^2 = 1.25 \\times 10^{-5}$."
     ],
     [
       "On the basis of the following Eo values, the strongest oxidizing agent is [Fe(CN)6]4 [Fe(CN)6]3 + e; Eo = 0.35 V Fe2+ Fe3+ + e; Eo = 0.77 V",
@@ -7102,7 +7102,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2008 · Electrochemistry",
-      "A stronger oxidizing agent has a higher standard reduction potential. Comparing $E^\\circ$ values, $Fe^{3+}/Fe^{2+}$ ($0.77 \text{ V}$) is greater than $[Fe(CN)_6]^{3-}/[Fe(CN)_6]^{4-}$ ($0.35 \text{ V}$), making $Fe^{3+}$ the strongest oxidizing agent."
+      "A stronger oxidizing agent has a higher standard reduction potential. Comparing $E^\\circ$ values, $Fe^{3+}/Fe^{2+}$ ($0.77 \\text{ V}$) is greater than $[Fe(CN)_6]^{3-}/[Fe(CN)_6]^{4-}$ ($0.35 \\text{ V}$), making $Fe^{3+}$ the strongest oxidizing agent."
     ],
     [
       "Standard free energies of formation (in kJ/mol) at 298 K are 237.2, 394.4 and 8.2 for H2O(l), CO2(g) and pentane (g) respectively. The value of Eocell for the pentane-oxygen fuel cell is",
@@ -7114,7 +7114,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2008 · Electrochemistry",
-      "For the combustion of pentane, $\\Delta G^\\circ_{rxn} = \\sum \\Delta G^\\circ_f(products) - \\sum \\Delta G^\\circ_f(reactants)$. Calculating $\\Delta G^\\circ$ and using $\\Delta G^\\circ = -nFE^\\circ_{cell}$ with $n=32$ electrons transferred yields $E^\\circ_{cell} \\approx 1.0968 \text{ V}$."
+      "For the combustion of pentane, $\\Delta G^\\circ_{rxn} = \\sum \\Delta G^\\circ_f(products) - \\sum \\Delta G^\\circ_f(reactants)$. Calculating $\\Delta G^\\circ$ and using $\\Delta G^\\circ = -nFE^\\circ_{cell}$ with $n=32$ electrons transferred yields $E^\\circ_{cell} \\approx 1.0968 \\text{ V}$."
     ],
     [
       "Percentage of free space in a body centred cubic unit cell is",
@@ -7138,7 +7138,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2007 · Electrochemistry",
-      "Using the Nernst equation at equilibrium, $\\log K_c = \frac{nE^\\circ}{0.0591}$. With $n=2$ and $E^\\circ=0.46 \text{ V}$, $\\log K_c \\approx 15.56$, which gives $K_c \\approx 4.0 \times 10^{15}$."
+      "Using the Nernst equation at equilibrium, $\\log K_c = \\frac{nE^\\circ}{0.0591}$. With $n=2$ and $E^\\circ=0.46 \\text{ V}$, $\\log K_c \\approx 15.56$, which gives $K_c \\approx 4.0 \\times 10^{15}$."
     ],
     [
       "If NaCl is doped with 10 4 mol% of SrCl2, the concentration of cation vacancies will be (NA = 6.02 1023 mol 1)",
@@ -7150,7 +7150,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2007 · Electrochemistry",
-      "Doping NaCl with $SrCl_2$ introduces one cation vacancy for every $Sr^{2+}$ ion. The concentration of $Sr^{2+}$ is $10^{-4} \text{ mol}\\% = 10^{-6} \text{ mol/mol}$. Multiplying by Avogadro's number gives $6.02 \times 10^{17} \text{ vacancies per mole}$."
+      "Doping NaCl with $SrCl_2$ introduces one cation vacancy for every $Sr^{2+}$ ion. The concentration of $Sr^{2+}$ is $10^{-4} \\text{ mol}\\% = 10^{-6} \\text{ mol/mol}$. Multiplying by Avogadro's number gives $6.02 \\times 10^{17} \\text{ vacancies per mole}$."
     ],
     [
       "A hypothetical electrochemical cell is shown below. The emf measured is + 0.20 V. The cell reaction is",
@@ -7174,7 +7174,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2006 · Electrochemistry",
-      "The reaction $Fe + 2Fe^{3+} \to 3Fe^{2+}$ involves the oxidation of Fe ($E^\\circ_{ox} = 0.441 \text{ V}$) and reduction of $Fe^{3+}$ ($E^\\circ_{red} = 0.771 \text{ V}$). The total cell potential is $E^\\circ_{cell} = 0.441 + 0.771 = 1.212 \text{ V}$."
+      "The reaction $Fe + 2Fe^{3+} \to 3Fe^{2+}$ involves the oxidation of Fe ($E^\\circ_{ox} = 0.441 \\text{ V}$) and reduction of $Fe^{3+}$ ($E^\\circ_{red} = 0.771 \\text{ V}$). The total cell potential is $E^\\circ_{cell} = 0.441 + 0.771 = 1.212 \\text{ V}$."
     ],
     [
       "4.5 g of aluminium (at. mass 27 amu) is deposited at cathode from Al3+ solution by a certain quantity of electric charge. The volume of hydrogen produced at STP from H ions in solution by the",
@@ -7186,7 +7186,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2005 · Electrochemistry",
-      "The equivalents of Al deposited equal the equivalents of $H_2$ produced. Equivalents of Al = $\frac{4.5}{27/3} = 0.5$. Volume of $H_2$ at STP = $0.5 \times 11.2 \text{ L} = 5.6 \text{ L}$."
+      "The equivalents of Al deposited equal the equivalents of $H_2$ produced. Equivalents of Al = $\\frac{4.5}{27/3} = 0.5$. Volume of $H_2$ at STP = $0.5 \\times 11.2 \\text{ L} = 5.6 \\text{ L}$."
     ],
     [
       "In a face-centered cubic lattice, a unit cell is shared equally by how many unit cells?",
@@ -7210,7 +7210,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2004 · Electrochemistry",
-      "Using $\\log K_c = \frac{nE^\\circ}{0.0591}$, with $n=2$ and $E^\\circ=0.295 \text{ V}$, we get $\\log K_c = \frac{2 \times 0.295}{0.0591} \\approx 10$. Thus, $K_c = 1.0 \times 10^{10}$."
+      "Using $\\log K_c = \\frac{nE^\\circ}{0.0591}$, with $n=2$ and $E^\\circ=0.295 \\text{ V}$, we get $\\log K_c = \\frac{2 \\times 0.295}{0.0591} \\approx 10$. Thus, $K_c = 1.0 \\times 10^{10}$."
     ],
     [
       "The e.m.f. of the Daniell cell below at 298 K is E₁. When [ZnSO₄] = 1.0 M and [CuSO₄] = 0.01 M, the e.m.f. changes to E₂. What is the relationship between E₁ and E₂?\n\n$$\\text{Zn} \\mid \\text{ZnSO}_4\\ (0.01\\text{ M}) \\parallel \\text{CuSO}_4\\ (1.0\\text{ M}) \\mid \\text{Cu}$$",
@@ -7234,7 +7234,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2003 · Electrochemistry",
-      "The electrolysis of $Al_2O_3$ involves the reduction of $Al^{3+}$ to Al. The minimum EMF required is related to the Gibbs free energy change of the decomposition reaction. Based on standard data and the stoichiometry ($n=6$ for 2 moles of Al), the calculated voltage is approximately $2.14 \text{ V}$."
+      "The electrolysis of $Al_2O_3$ involves the reduction of $Al^{3+}$ to Al. The minimum EMF required is related to the Gibbs free energy change of the decomposition reaction. Based on standard data and the stoichiometry ($n=6$ for 2 moles of Al), the calculated voltage is approximately $2.14 \\text{ V}$."
     ],
     [
       "In electrolysis of NaCl when Pt electrode is taken then H2 is liberated at cathode while with Hg cathode it forms sodium amalgam",
@@ -7294,7 +7294,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2000 · Electrochemistry",
-      "According to Kohlrausch's law, the equivalent conductance of $BaCl_2$ at infinite dilution is given by $\\Lambda_{eq}^{\\circ} = \frac{1}{2}\\lambda_{Ba^{2+}}^{\\circ} + \\lambda_{Cl^-}^{\\circ}$. Substituting the values, $\\Lambda_{eq}^{\\circ} = \frac{1}{2}(127) + 76 = 63.5 + 76 = 139.5 \\, \\Omega^{-1} cm^2 eq^{-1}$. Wait, the provided answer key is Option 3 (203). Let's re-evaluate. The question asks for Equivalent Conductance. $\\Lambda_{eq}^\\circ(BaCl_2) = \frac{1}{n_+}\\lambda_+^\\circ + \frac{1}{n_-}\\lambda_-^\\circ$? No, standard formula is $\\Lambda_m^\\circ = \nu_+ \\lambda_+^\\circ + \nu_- \\lambda_-^\\circ$. For equivalent conductance, $\\Lambda_{eq}^\\circ = \frac{\\Lambda_m^\\circ}{z}$. Here $z=2$ for Ba. $\\lambda_{eq}^\\circ(Ba^{2+}) = 127$, $\\lambda_{eq}^\\circ(Cl^-) = 76$. $\\Lambda_{eq}^\\circ(BaCl_2) = \\lambda_{eq}^\\circ(Ba^{2+}) + \\lambda_{eq}^\\circ(Cl^-) = 127 + 76 = 203$. Yes, equivalent conductances are additive directly."
+      "According to Kohlrausch's law, the equivalent conductance of $BaCl_2$ at infinite dilution is given by $\\Lambda_{eq}^{\\circ} = \\frac{1}{2}\\lambda_{Ba^{2+}}^{\\circ} + \\lambda_{Cl^-}^{\\circ}$. Substituting the values, $\\Lambda_{eq}^{\\circ} = \\frac{1}{2}(127) + 76 = 63.5 + 76 = 139.5 \\, \\Omega^{-1} cm^2 eq^{-1}$. Wait, the provided answer key is Option 3 (203). Let's re-evaluate. The question asks for Equivalent Conductance. $\\Lambda_{eq}^\\circ(BaCl_2) = \\frac{1}{n_+}\\lambda_+^\\circ + \\frac{1}{n_-}\\lambda_-^\\circ$? No, standard formula is $\\Lambda_m^\\circ = \\nu_+ \\lambda_+^\\circ + \\nu_- \\lambda_-^\\circ$. For equivalent conductance, $\\Lambda_{eq}^\\circ = \\frac{\\Lambda_m^\\circ}{z}$. Here $z=2$ for Ba. $\\lambda_{eq}^\\circ(Ba^{2+}) = 127$, $\\lambda_{eq}^\\circ(Cl^-) = 76$. $\\Lambda_{eq}^\\circ(BaCl_2) = \\lambda_{eq}^\\circ(Ba^{2+}) + \\lambda_{eq}^\\circ(Cl^-) = 127 + 76 = 203$. Yes, equivalent conductances are additive directly."
     ],
     [
       "For the disproportionation of copper 2Cu+ Cu2+ + Cu, Eo is Eo for Cu2+/Cu+ is 0.15 V.)",
@@ -7306,7 +7306,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2000 · Electrochemistry",
-      "The disproportionation reaction is $2Cu^+ \rightarrow Cu^{2+} + Cu$. This can be split into oxidation $Cu^+ \rightarrow Cu^{2+} + e^-$ ($E^\\circ_{ox} = -0.15$ V if reduction is 0.15V? No, standard potentials are usually $Cu^{2+}/Cu^+ = 0.15$ V and $Cu^+/Cu = 0.52$ V). $E^\\circ_{cell} = E^\\circ_{cathode} - E^\\circ_{anode} = E^\\circ(Cu^+/Cu) - E^\\circ(Cu^{2+}/Cu^+) = 0.52 - 0.15 = 0.37$ V $\\approx 0.38$ V. The option 3 is 0.38 V."
+      "The disproportionation reaction is $2Cu^+ \\rightarrow Cu^{2+} + Cu$. This can be split into oxidation $Cu^+ \\rightarrow Cu^{2+} + e^-$ ($E^\\circ_{ox} = -0.15$ V if reduction is 0.15V? No, standard potentials are usually $Cu^{2+}/Cu^+ = 0.15$ V and $Cu^+/Cu = 0.52$ V). $E^\\circ_{cell} = E^\\circ_{cathode} - E^\\circ_{anode} = E^\\circ(Cu^+/Cu) - E^\\circ(Cu^{2+}/Cu^+) = 0.52 - 0.15 = 0.37$ V $\\approx 0.38$ V. The option 3 is 0.38 V."
     ],
     [
       "Purification of aluminium, by electrolytic refining, is known as",
@@ -7378,7 +7378,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 1993 · Electrochemistry",
-      "During the electrolysis of $CuSO_4$ solution with inert platinum electrodes, $Cu^{2+}$ ions are reduced at the cathode to form Copper metal ($Cu^{2+} + 2e^- \rightarrow Cu$). At the anode, water is oxidized to release Oxygen gas ($2H_2O \rightarrow O_2 + 4H^+ + 4e^-$) because sulfate ions are not easily oxidized."
+      "During the electrolysis of $CuSO_4$ solution with inert platinum electrodes, $Cu^{2+}$ ions are reduced at the cathode to form Copper metal ($Cu^{2+} + 2e^- \\rightarrow Cu$). At the anode, water is oxidized to release Oxygen gas ($2H_2O \\rightarrow O_2 + 4H^+ + 4e^-$) because sulfate ions are not easily oxidized."
     ],
     [
       "The number of atoms contained in a fcc unit cell of a monoatomic substance is",
@@ -7390,7 +7390,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 1993 · Electrochemistry",
-      "In a face-centered cubic (fcc) unit cell, atoms are present at the 8 corners and the centers of the 6 faces. Contribution from corners is $8 \times \frac{1}{8} = 1$ atom. Contribution from faces is $6 \times \frac{1}{2} = 3$ atoms. Total number of atoms = $1 + 3 = 4$."
+      "In a face-centered cubic (fcc) unit cell, atoms are present at the 8 corners and the centers of the 6 faces. Contribution from corners is $8 \\times \\frac{1}{8} = 1$ atom. Contribution from faces is $6 \\times \\frac{1}{2} = 3$ atoms. Total number of atoms = $1 + 3 = 4$."
     ]
   ],
   "chem-ch18": [
@@ -7404,7 +7404,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2026 · Chemical Kinetics",
-      "The Arrhenius equation is $k = A e^{-E_a/RT}$. Comparing with the given expression, $\frac{E_a}{R} = \text{constant}$. If the term is $\frac{3000}{T}$, then $E_a = 3000 \times R = 3000 \times 8.314 = 24942$ J/mol $\\approx 24.9$ kJ/mol. Option 1 (24.84) is the closest match."
+      "The Arrhenius equation is $k = A e^{-E_a/RT}$. Comparing with the given expression, $\\frac{E_a}{R} = \\text{constant}$. If the term is $\\frac{3000}{T}$, then $E_a = 3000 \\times R = 3000 \\times 8.314 = 24942$ J/mol $\\approx 24.9$ kJ/mol. Option 1 (24.84) is the closest match."
     ],
     [
       "is a zero-order reaction, where. If the initial concentration of is 2 M, then the time taken to complete of the reaction will be",
@@ -7428,7 +7428,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "NEET 2025 · Chemical Kinetics",
-      "For a first-order reaction, $t = \frac{2.303}{k} \\log \frac{[A]_0}{[A]}$. If concentration reduces to half, $t_{1/2} = \frac{0.693}{k}$. Given $k = 10^{-2} s^{-1}$, $t_{1/2} = 69.3$ s. If it reduces to 1/2, time is 69.3 s. Option 3 matches this calculation."
+      "For a first-order reaction, $t = \\frac{2.303}{k} \\log \\frac{[A]_0}{[A]}$. If concentration reduces to half, $t_{1/2} = \\frac{0.693}{k}$. Given $k = 10^{-2} s^{-1}$, $t_{1/2} = 69.3$ s. If it reduces to 1/2, time is 69.3 s. Option 3 matches this calculation."
     ],
     [
       "If the half-life ( ) for a first order reaction is 1 minute, then the time required for completion of the reaction is closest to:",
@@ -7440,7 +7440,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2025 · Chemical Kinetics",
-      "For a first-order reaction, theoretically, completion takes infinite time. However, practically, it is considered complete after 10 half-lives ($99.9\\%$ completion). Given $t_{1/2} = 1$ minute, time required $\\approx 10 \times 1 = 10$ minutes."
+      "For a first-order reaction, theoretically, completion takes infinite time. However, practically, it is considered complete after 10 half-lives ($99.9\\%$ completion). Given $t_{1/2} = 1$ minute, time required $\\approx 10 \\times 1 = 10$ minutes."
     ],
     [
       "Higher yield of NO in can be obtained at of the reaction\n\nA. Higher temperature\nB. Lower temperature\nC. Higher concentration of\nD. Higher concentration of\n\nChoose the correct answer from the options given below:",
@@ -7464,7 +7464,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "NEET 2024 (Re-Examination) · Chemical Kinetics",
-      "Comparing experiments: When [B] is constant and [A] doubles, rate doubles $\rightarrow$ Order w.r.t A is 1. When [A] is constant and [B] doubles, rate quadruples $\rightarrow$ Order w.r.t B is 2. Thus, orders are 1 and 2 respectively."
+      "Comparing experiments: When [B] is constant and [A] doubles, rate doubles $\\rightarrow$ Order w.r.t A is 1. When [A] is constant and [B] doubles, rate quadruples $\\rightarrow$ Order w.r.t B is 2. Thus, orders are 1 and 2 respectively."
     ],
     [
       "Rate constants of a reaction at and are and, respectively; then, activation energy of the reaction is:",
@@ -7476,7 +7476,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "NEET 2024 (Re-Examination) · Chemical Kinetics",
-      "Using the Arrhenius equation $\\ln(\frac{k_2}{k_1}) = \frac{E_a}{R} (\frac{1}{T_1} - \frac{1}{T_2})$. Substituting the given rate constants and temperatures, and solving for $E_a$, we get approximately 18219 J/mol."
+      "Using the Arrhenius equation $\\ln(\\frac{k_2}{k_1}) = \\frac{E_a}{R} (\\frac{1}{T_1} - \\frac{1}{T_2})$. Substituting the given rate constants and temperatures, and solving for $E_a$, we get approximately 18219 J/mol."
     ],
     [
       "For a certain reaction, the rate, when the initial concentration of A is tripled keeping concentration of constant, the initial rate would",
@@ -7512,7 +7512,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2022 Phase 1 · Chemical Kinetics",
-      "For a first-order reaction, $k = \frac{2.303}{t} \\log \frac{[A]_0}{[A]_t}$. Here $t=5$ min, $[A]_0=0.1$, $[A]_t=0.001$. $k = \frac{2.303}{5} \\log(100) = \frac{2.303}{5} \times 2 = 0.9212 \\, min^{-1}$."
+      "For a first-order reaction, $k = \\frac{2.303}{t} \\log \\frac{[A]_0}{[A]_t}$. Here $t=5$ min, $[A]_0=0.1$, $[A]_t=0.001$. $k = \\frac{2.303}{5} \\log(100) = \\frac{2.303}{5} \\times 2 = 0.9212 \\, min^{-1}$."
     ],
     [
       "For a chemical reaction 4A + 3B 6C + 9D Rate of formation of C is 6 10 2 mol L 1 s 1 and rate of disappearance of A is 4 10 2 mol L 1 s 1. The rate of reaction and amount of B consumed in interval of 10 seconds, respectively will be:",
@@ -7524,7 +7524,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2022 Phase 2 · Chemical Kinetics",
-      "Rate of reaction $= \frac{1}{6} \frac{d[C]}{dt} = \frac{1}{6} (6 \times 10^{-2}) = 10^{-2} \\, mol L^{-1} s^{-1}$. Rate of disappearance of B $= 3 \times \text{Rate} = 3 \times 10^{-2}$. Amount consumed in 10s $= 3 \times 10^{-2} \times 10 = 30 \times 10^{-2} \\, mol L^{-1}$."
+      "Rate of reaction $= \\frac{1}{6} \\frac{d[C]}{dt} = \\frac{1}{6} (6 \\times 10^{-2}) = 10^{-2} \\, mol L^{-1} s^{-1}$. Rate of disappearance of B $= 3 \\times \\text{Rate} = 3 \\times 10^{-2}$. Amount consumed in 10s $= 3 \\times 10^{-2} \\times 10 = 30 \\times 10^{-2} \\, mol L^{-1}$."
     ],
     [
       "The slope of Arrhenius plot of first order reaction is 5 103K. The value of Ea of the reaction is. Choose the correct option for your answer. [Given R = 8.314 JK 1mol 1]",
@@ -8402,7 +8402,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 1995 · p-Block (XII)",
-      "Gypsum is $CaSO_4 \\cdot 2H_2O$ and Plaster of Paris is $CaSO_4 \\cdot \frac{1}{2}H_2O$. Since Plaster of Paris has less water of crystallization per mole of calcium sulfate, the percentage of calcium by mass is higher in Plaster of Paris than in Gypsum."
+      "Gypsum is $CaSO_4 \\cdot 2H_2O$ and Plaster of Paris is $CaSO_4 \\cdot \\frac{1}{2}H_2O$. Since Plaster of Paris has less water of crystallization per mole of calcium sulfate, the percentage of calcium by mass is higher in Plaster of Paris than in Gypsum."
     ],
     [
       "is the molecular formula of an acid of phosphorus. Its name and basicity respectively are",
@@ -10576,7 +10576,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2025 · Biomolecules",
-      "D-Fructose is a keto sugar found in honey, exists in $\\alpha$ and $\beta$ anomeric forms, and is laevorotatory (rotates plane-polarized light to the left). These properties uniquely identify it among the given options."
+      "D-Fructose is a keto sugar found in honey, exists in $\\alpha$ and $\\beta$ anomeric forms, and is laevorotatory (rotates plane-polarized light to the left). These properties uniquely identify it among the given options."
     ],
     [
       "Match List-I with List-II. List - I List - II\n\n[[TABLE]]\n[[TH]] List I || List II\nA. Vitamin || I. Cheilosis\nB. Vitamin || II. Convulsions\nC. Vitamin || III. Rickets\nD. Vitamin || IV. Pernicious anaemia\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
@@ -11250,7 +11250,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2010 Prelims · Practical Chemistry",
-      "Given $pH = 12$, $pOH = 2$, so $[OH^-] = 10^{-2} M$. For $Ba(OH)_2 \rightleftharpoons Ba^{2+} + 2OH^-$, $[Ba^{2+}] = 0.5 \times [OH^-] = 5 \times 10^{-3} M$. $K_{sp} = [Ba^{2+}][OH^-]^2 = (5 \times 10^{-3})(10^{-2})^2 = 5 \times 10^{-7}$."
+      "Given $pH = 12$, $pOH = 2$, so $[OH^-] = 10^{-2} M$. For $Ba(OH)_2 \\rightleftharpoons Ba^{2+} + 2OH^-$, $[Ba^{2+}] = 0.5 \\times [OH^-] = 5 \\times 10^{-3} M$. $K_{sp} = [Ba^{2+}][OH^-]^2 = (5 \\times 10^{-3})(10^{-2})^2 = 5 \\times 10^{-7}$."
     ],
     [
       "The sequence of ionic mobility in aqueous solution is",
@@ -11274,7 +11274,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2006 · Practical Chemistry",
-      "For very dilute strong acids ($10^{-8} M$), water's autoionization contributes significantly. Total $[H^+] \\approx 10^{-7} + 10^{-8} = 1.1 \times 10^{-7} M$. More precisely, solving quadratic gives $[H^+] \\approx 1.05 \times 10^{-7} M$."
+      "For very dilute strong acids ($10^{-8} M$), water's autoionization contributes significantly. Total $[H^+] \\approx 10^{-7} + 10^{-8} = 1.1 \\times 10^{-7} M$. More precisely, solving quadratic gives $[H^+] \\approx 1.05 \\times 10^{-7} M$."
     ],
     [
       "The correct order of the mobility of the alkali metal ions in aqueous solution is",

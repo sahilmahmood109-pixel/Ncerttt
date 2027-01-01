@@ -449,17 +449,17 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "A car of mass 1000 kg negotiates a banked curve of radius 90 m on a frictionless road. If the banking angle is 45[[SUP:o]], the speed of the car is",
     [
-      "20 m s[[SUP:$-$1]]",
-      "30 m s[[SUP:$-$1]]",
-      "5 m s[[SUP:$-$1]]",
-      "10 m s[[SUP:$-$1]]"
+      "20 m s[[SUP:-1]]",
+      "30 m s[[SUP:-1]]",
+      "5 m s[[SUP:-1]]",
+      "10 m s[[SUP:-1]]"
     ],
     2,
     "AIPMT 2012 Prelims · Circular Motion And Banking of Road",
     "Here, m = 1000 kg, R = 90 m, $\\theta$ = 45°\n\nFor banking, $\\tan\\theta=\\frac{{v}^2}{Rg}$\n\n$\\Rightarrow v=\\sqrt{Rg\\tan\\theta}=\\sqrt{90\\times 10\\times\\tan{45}^{o}}=30m{s}^{-1}$"
   ],
   [
-    "A conveyor belt is moving at a constant speed of 2 ms[[SUP:$-$1]]. A box is gently dropped on it. The coefficient of friction between them is $\\mu$ = 0.5. The distance that the box will move relativce to belt before coming to rest on it, taking g = 10 m s[[SUP:$-$2,]], is",
+    "A conveyor belt is moving at a constant speed of 2 ms[[SUP:-1]]. A box is gently dropped on it. The coefficient of friction between them is $\\mu$ = 0.5. The distance that the box will move relativce to belt before coming to rest on it, taking g = 10 m s[[SUP:-2,]], is",
     [
       "0.4 m",
       "1.2 m",
@@ -471,7 +471,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Force of friction, f = $\\mu$mg\n\n$\\therefore$ $a=\\frac{f}{m}=\\frac{\\mu mg}{m}=\\mu g$\n\n$=0.5\\times 10=5$ ms[[SUP:-2]]\n\nUsing v[[SUP:2]] – u[[SUP:2]] = 2aS\n\n0[[SUP:2]] – 2[[SUP:2]] = 2(–5) $\\times$ S\n\n$\\Rightarrow$ S = 0.4 m"
   ],
   [
-    "A person of mass 60 kg is inside a lift of mass 940 kg and presses the button on control panel. The lift starts moving upwards with an acceleration 1.0 m/s[[SUP:2]]. If g = 10 ms[[SUP:$-$2]], the tension in the supporting cable is",
+    "A person of mass 60 kg is inside a lift of mass 940 kg and presses the button on control panel. The lift starts moving upwards with an acceleration 1.0 m/s[[SUP:2]]. If g = 10 ms[[SUP:-2]], the tension in the supporting cable is",
     [
       "8600 N",
       "9680 N",
@@ -521,10 +521,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The mass of a lift is 2000 kg. When the tension in the supporting cable is 28000 N, then its acceleration is :",
     [
-      "4 m s[[SUP:$-$2]] upwards",
-      "4 m s[[SUP:$-$2]] downwards",
-      "14 m s[[SUP:$-$2]] upwards",
-      "30 m s[[SUP:$-$2]] downwards"
+      "4 m s[[SUP:-2]] upwards",
+      "4 m s[[SUP:-2]] downwards",
+      "14 m s[[SUP:-2]] upwards",
+      "30 m s[[SUP:-2]] downwards"
     ],
     1,
     "AIPMT 2009 · Newtons Laws of Motion",

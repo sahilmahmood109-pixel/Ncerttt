@@ -375,11 +375,11 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Acidified KMnO[[SUB:4]] is a strong oxidizing agent\nthus, among the given option which readily\nundergoes oxidation with KMnO[[SUB:4]] will decolourise\nit. CO[[SUB:2]], NO[[SUB:2]] and P[[SUB:2]]O[[SUB:5]] are already in their highest\noxidation state while SO[[SUB:2]] can further oxidize with\nKMnO[[SUB:4]] to give sulphate ions.\n\n2MnO[[SUB:4]][[SUP:–]] + 5SO[[SUB:2]] + 2H[[SUB:2]]O $\\rightarrow$ 2Mn[[SUP:2+]] + 5SO[[SUB:4]][[SUP:2–]] + 4H[[SUP:+]]"
   ],
   [
-    "HgCl[[SUB:2]] and I[[SUB:2]] both when dissolved in water containing I[[SUP:$-$]] ions, the pair of species formed is",
+    "HgCl[[SUB:2]] and I[[SUB:2]] both when dissolved in water containing I[[SUP:-]] ions, the pair of species formed is",
     [
-      "HgI[[SUB:2]], I[[SUP:$-$]]",
+      "HgI[[SUB:2]], I[[SUP:-]]",
       "HgI${}_{4}^{2-}$, I${}_{3}^{-}$",
-      "Hg[[SUB:2]]I[[SUB:2]], I[[SUP:$-$]]",
+      "Hg[[SUB:2]]I[[SUB:2]], I[[SUP:-]]",
       "HgI[[SUB:2]], I${}_{3}^{-}$"
     ],
     2,
@@ -799,8 +799,8 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "Cu(CN)[[SUB:2]]",
       "CuCN",
-      "[Cu(CN)[[SUB:4]]][[SUP:3$-$]]",
-      "[Cu(CN)[[SUB:4]]][[SUP:2$-$]]"
+      "[Cu(CN)[[SUB:4]]][[SUP:3-]]",
+      "[Cu(CN)[[SUB:4]]][[SUP:2-]]"
     ],
     3,
     "AIPMT 2006 · Important Compounds Of Transition Elements",

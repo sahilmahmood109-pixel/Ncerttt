@@ -99,22 +99,22 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$2\\mathrm{NO}_{(\\mathrm{g})}\\rightleftharpoons \\mathrm{N}_{2(\\ \\mathrm{g})}+\\mathrm{O}_{2(\\ \\mathrm{g})}$\n$\\mathrm{K}_{c}=\\frac{[\\mathrm{N}_{2}][\\mathrm{O}_{2}]}{[\\mathrm{NO}]^{2}}$\n$\\ =\\frac{3\\times 10^{-3}\\times 4.2\\times 10^{-3}}{2.8\\times 10^{-3}\\times 2.8\\times 10^{-3}}$\n$\\ =1.607$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_70a74f680761.webp]]\n\n$\\mathrm{K}_{\\mathrm{c}}=\\frac{0.05\\alpha \\times 0.05\\alpha}{(0.1-0.1\\alpha )^{2}}$\n\n$\\mathrm{K}_{\\mathrm{c}}=\\frac{0.05\\alpha \\times 0.05\\alpha}{0.01(1-\\alpha )^{2}}$\n$1.607=\\frac{(0.05)^{2}\\alpha ^{2}}{0.01(1-\\alpha )^{2}}$\n$\\frac{\\alpha ^{2}}{(1-\\alpha )^{2}}=\\frac{1.607\\times (0.1)^{2}}{(0.05)^{2}}$\n$\\frac{\\alpha}{1-\\alpha}=\\frac{1.27\\times 0.1}{0.05}$\n$\\frac{\\alpha}{1-\\alpha}=2.54$\n$\\alpha =2.54-2.54\\alpha$\n$3.54\\alpha =2.54$\n$\\alpha =\\frac{2.54}{3.54}=0.717$"
   ],
   [
-    "K[[SUB:p]] for the following reaction is 3.0 at 1000 K.\nCO[[SUB:2]](g) + C(s) $\\rightleftharpoons$ 2CO(g)\nWhat will be the value of K[[SUB:c]] for the reaction at the same temperature?\n(Given : R = 0.083 L bar K[[SUP:$-$1]] mol[[SUP:$-$1]])",
+    "K[[SUB:p]] for the following reaction is 3.0 at 1000 K.\nCO[[SUB:2]](g) + C(s) $\\rightleftharpoons$ 2CO(g)\nWhat will be the value of K[[SUB:c]] for the reaction at the same temperature?\n(Given : R = 0.083 L bar K[[SUP:-1]] mol[[SUP:-1]])",
     [
       "3.6",
       "0.36",
-      "3.6 $\\times$ 10[[SUP:$-$2]]",
-      "3.6 $\\times$ 10[[SUP:$-$3]]"
+      "3.6 $\\times$ 10[[SUP:-2]]",
+      "3.6 $\\times$ 10[[SUP:-3]]"
     ],
     3,
     "NEET 2022 Phase 2 · Chemical Equilibrium Law Of Mass Action And Equilibrium Constant",
-    "CO[[SUB:2]](g) + C(s) $\\rightleftharpoons$ 2CO(g)\n$\\Delta$n[[SUB:g]] = 2 $-$ 1 = 1\nK[[SUB:p]] = K[[SUB:c]](RT)[[SUP:$\\Delta$n[[SUB:g]]]]\nK[[SUB:p]] = K[[SUB:c]](RT)\n[$\\because$ K[[SUB:p]] = 3]\n$\\mathrm{K}_{\\mathrm{c}}=\\frac{\\mathrm{K}_{\\mathrm{p}}}{\\mathrm{RT}}=\\frac{3}{0.083\\times 1000}$\n= 0.036\n= 3.6 $\\times$ 10[[SUP:$-$2]]"
+    "CO[[SUB:2]](g) + C(s) $\\rightleftharpoons$ 2CO(g)\n$\\Delta$n[[SUB:g]] = 2 $-$ 1 = 1\nK[[SUB:p]] = K[[SUB:c]](RT)[[SUP:\\Deltan[[SUB:g]]]]\nK[[SUB:p]] = K[[SUB:c]](RT)\n[$\\because$ K[[SUB:p]] = 3]\n$\\mathrm{K}_{\\mathrm{c}}=\\frac{\\mathrm{K}_{\\mathrm{p}}}{\\mathrm{RT}}=\\frac{3}{0.083\\times 1000}$\n= 0.036\n= 3.6 $\\times$ 10[[SUP:-2]]"
   ],
   [
-    "3O[[SUB:2]](g) $\\rightleftharpoons$ 2O[[SUB:3]](g)\nfor the above reaction at 298 K, K[[SUB:c]] is found to be 3.0 $\\times$ 10[[SUP:$-$59]]. If the concentration of O[[SUB:2]] at equilibrium is 0.040 M then concentration of O[[SUB:3]] in M is",
+    "3O[[SUB:2]](g) $\\rightleftharpoons$ 2O[[SUB:3]](g)\nfor the above reaction at 298 K, K[[SUB:c]] is found to be 3.0 $\\times$ 10[[SUP:-59]]. If the concentration of O[[SUB:2]] at equilibrium is 0.040 M then concentration of O[[SUB:3]] in M is",
     [
-      "4.38 $\\times$ 10[[SUP:$-$32]]",
-      "1.9 $\\times$ 10[[SUP:$-$63]]",
+      "4.38 $\\times$ 10[[SUP:-32]]",
+      "1.9 $\\times$ 10[[SUP:-63]]",
       "2.4 $\\times$ 10[[SUP:31]]",
       "1.2 $\\times$ 10[[SUP:21]]"
     ],
@@ -233,17 +233,17 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Given that the equilibrium constant for the reaction,\n\n2SO[[SUB:2(g)]] + O[[SUB:2(g)]] $\\rightleftharpoons$ 2SO[[SUB:3(g)]]\n\nhas a value of 278 at a particular temperature. What is the value of the equilibrium constant for the following reaction at the same temperature ?\n\nSO[[SUB:3(g)]] $\\rightleftharpoons$ SO[[SUB:2(g)]] + $\\frac{1}{2}$ O[[SUB:2(g)]]",
     [
-      "1.8 $\\times$ 10[[SUP:$-$3]]",
-      "3.6 $\\times$ 10[[SUP:$-$3]]",
-      "6.0 $\\times$ 10[[SUP:$-$2]]",
-      "1.3 $\\times$ 10[[SUP:$-$5]]"
+      "1.8 $\\times$ 10[[SUP:-3]]",
+      "3.6 $\\times$ 10[[SUP:-3]]",
+      "6.0 $\\times$ 10[[SUP:-2]]",
+      "1.3 $\\times$ 10[[SUP:-5]]"
     ],
     3,
     "AIPMT 2012 Mains · Chemical Equilibrium Law Of Mass Action And Equilibrium Constant",
-    "2SO[[SUB:2(g)]] + O[[SUB:2(g)]] $\\rightleftharpoons$ 2SO[[SUB:3(g)]],    K\n\nSO[[SUB:3(g)]] $\\rightleftharpoons$ SO[[SUB:2(g)]] + $\\frac{1}{2}$ O[[SUB:2(g)]],     K' = $\\sqrt{\\frac{1}{K}}$\n\n$\\therefore$ K' = $\\sqrt{\\frac{1}{278}}=$ 6.0 $\\times$ 10[[SUP:$-$2]]"
+    "2SO[[SUB:2(g)]] + O[[SUB:2(g)]] $\\rightleftharpoons$ 2SO[[SUB:3(g)]],    K\n\nSO[[SUB:3(g)]] $\\rightleftharpoons$ SO[[SUB:2(g)]] + $\\frac{1}{2}$ O[[SUB:2(g)]],     K' = $\\sqrt{\\frac{1}{K}}$\n\n$\\therefore$ K' = $\\sqrt{\\frac{1}{278}}=$ 6.0 $\\times$ 10[[SUP:-2]]"
   ],
   [
-    "Given the reaction between 2 gases represented by A[[SUB:2]] and B[[SUB:2]] to give the compound AB[[SUB:(g)]],\n\nA[[SUB:2]](g) + B[[SUB:2(g)]] $\\rightleftharpoons$ 2AB[[SUB:(g)]]\n\nAt equilibrium, the concentration of\n\nA[[SUB:2]] = 3.0 $\\times$ 10[[SUP:$-$3]] M, of B[[SUB:2]] = 4.2 $\\times$ 10[[SUP:$-$3]] M, of AB = 2.8 $\\times$ 10[[SUP:$-$3]] M\n\nIf the reaction takes place in a sealed vessel at 527[[SUP:o]]C, then the value of K[[SUB:c]] will be",
+    "Given the reaction between 2 gases represented by A[[SUB:2]] and B[[SUB:2]] to give the compound AB[[SUB:(g)]],\n\nA[[SUB:2]](g) + B[[SUB:2(g)]] $\\rightleftharpoons$ 2AB[[SUB:(g)]]\n\nAt equilibrium, the concentration of\n\nA[[SUB:2]] = 3.0 $\\times$ 10[[SUP:-3]] M, of B[[SUB:2]] = 4.2 $\\times$ 10[[SUP:-3]] M, of AB = 2.8 $\\times$ 10[[SUP:-3]] M\n\nIf the reaction takes place in a sealed vessel at 527[[SUP:o]]C, then the value of K[[SUB:c]] will be",
     [
       "2.0",
       "1.9",
@@ -300,19 +300,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2010 Prelims · Chemical Equilibrium Law Of Mass Action And Equilibrium Constant",
-    "As we know, K[[SUB:p]] = K[[SUB:c]] × (RT)[[SUP:$\\Delta$n[[SUB:g]]]]\n\nSo, for reaction having same number of gaseous\nmoles on reactants and products side will have\nsame value of Kc and Kp otherwise their values are\ndifferent.\n\nFor reaction, 2NO[[SUB:(g)]] $\\rightleftharpoons$ N[[SUB:2(g)]] + O[[SUB:2(g)]]\n\n$\\Delta$n[[SUB:g]] = 2 – 2 = 0\n\n$\\Rightarrow$ K[[SUB:p]] = K[[SUB:c]] × (RT)[[SUP:0]]\n\n$\\therefore$ K[[SUB:p]] = K[[SUB:c]]\n\nFor reaction, SO[[SUB:2(g)]] + NO[[SUB:2(g)]] $\\rightleftharpoons$ SO[[SUB:3(g)]] + NO[[SUB:(g)]]\n\n$\\Delta$n[[SUB:g]] = 2 – 2 = 0\n\n$\\Rightarrow$ K[[SUB:p]] = K[[SUB:c]] × (RT)[[SUP:0]]\n\n$\\therefore$ K[[SUB:p]] = K[[SUB:c]]\n\nFor reaction, H[[SUB:2(g)]] + I[[SUB:2(g)]] $\\rightleftharpoons$ 2HI[[SUB:(g)]]\n\n$\\Delta$n[[SUB:g]] = 2 – 2 = 0\n\n$\\Rightarrow$ K[[SUB:p]] = K[[SUB:c]] × (RT)[[SUP:0]]\n\n$\\therefore$ K[[SUB:p]] = K[[SUB:c]]\n\nFor reaction, H[[SUB:2(g)]] + I[[SUB:2(g)]] $\\rightleftharpoons$ 2HI[[SUB:(g)]]\n\n$\\Delta$n[[SUB:g]] = 2 – 2 = 0\n\n$\\Rightarrow$ K[[SUB:p]] = K[[SUB:c]] × (RT)[[SUP:0]]\n\n$\\therefore$ K[[SUB:p]] = K[[SUB:c]]\n\nFor reaction, 2C[[SUB:(s)]] + O[[SUB:2(g)]] $\\rightleftharpoons$ 2CO[[SUB:2(g)]]\n\n$\\Delta$n[[SUB:g]] = 2 – 3 = -1\n\n$\\Rightarrow$ K[[SUB:p]] = K[[SUB:c]] × (RT)[[SUP:-1]]\n\n$\\therefore$ K[[SUB:p]] $\\neq$ K[[SUB:c]]"
+    "As we know, K[[SUB:p]] = K[[SUB:c]] × (RT)[[SUP:\\Deltan[[SUB:g]]]]\n\nSo, for reaction having same number of gaseous\nmoles on reactants and products side will have\nsame value of Kc and Kp otherwise their values are\ndifferent.\n\nFor reaction, 2NO[[SUB:(g)]] $\\rightleftharpoons$ N[[SUB:2(g)]] + O[[SUB:2(g)]]\n\n$\\Delta$n[[SUB:g]] = 2 – 2 = 0\n\n$\\Rightarrow$ K[[SUB:p]] = K[[SUB:c]] × (RT)[[SUP:0]]\n\n$\\therefore$ K[[SUB:p]] = K[[SUB:c]]\n\nFor reaction, SO[[SUB:2(g)]] + NO[[SUB:2(g)]] $\\rightleftharpoons$ SO[[SUB:3(g)]] + NO[[SUB:(g)]]\n\n$\\Delta$n[[SUB:g]] = 2 – 2 = 0\n\n$\\Rightarrow$ K[[SUB:p]] = K[[SUB:c]] × (RT)[[SUP:0]]\n\n$\\therefore$ K[[SUB:p]] = K[[SUB:c]]\n\nFor reaction, H[[SUB:2(g)]] + I[[SUB:2(g)]] $\\rightleftharpoons$ 2HI[[SUB:(g)]]\n\n$\\Delta$n[[SUB:g]] = 2 – 2 = 0\n\n$\\Rightarrow$ K[[SUB:p]] = K[[SUB:c]] × (RT)[[SUP:0]]\n\n$\\therefore$ K[[SUB:p]] = K[[SUB:c]]\n\nFor reaction, H[[SUB:2(g)]] + I[[SUB:2(g)]] $\\rightleftharpoons$ 2HI[[SUB:(g)]]\n\n$\\Delta$n[[SUB:g]] = 2 – 2 = 0\n\n$\\Rightarrow$ K[[SUB:p]] = K[[SUB:c]] × (RT)[[SUP:0]]\n\n$\\therefore$ K[[SUB:p]] = K[[SUB:c]]\n\nFor reaction, 2C[[SUB:(s)]] + O[[SUB:2(g)]] $\\rightleftharpoons$ 2CO[[SUB:2(g)]]\n\n$\\Delta$n[[SUB:g]] = 2 – 3 = -1\n\n$\\Rightarrow$ K[[SUB:p]] = K[[SUB:c]] × (RT)[[SUP:-1]]\n\n$\\therefore$ K[[SUB:p]] $\\neq$ K[[SUB:c]]"
   ],
   [
-    "The dissociation constants for acetic acid and HCN at 25[[SUP:o]]C are 1.5 $\\times$ 10[[SUP:$-$5]] and 4.5 $\\times$ 10[[SUP:$-$10]] respectively. The equilibrium constant for the equilibrium\n\nCN[[SUP:$-$]] + CH[[SUB:3]]COOH $\\rightleftharpoons$ HCN + CH[[SUB:3]]COO[[SUP:$-$]] would be",
+    "The dissociation constants for acetic acid and HCN at 25[[SUP:o]]C are 1.5 $\\times$ 10[[SUP:-5]] and 4.5 $\\times$ 10[[SUP:-10]] respectively. The equilibrium constant for the equilibrium\n\nCN[[SUP:-]] + CH[[SUB:3]]COOH $\\rightleftharpoons$ HCN + CH[[SUB:3]]COO[[SUP:-]] would be",
     [
-      "3.0 $\\times$ 10[[SUP:$-$5]]",
-      "3.0 $\\times$ 10[[SUP:$-$4]]",
+      "3.0 $\\times$ 10[[SUP:-5]]",
+      "3.0 $\\times$ 10[[SUP:-4]]",
       "3.0 $\\times$ 10[[SUP:4]]",
       "3.0 $\\times$ 10[[SUP:5]]"
     ],
     3,
     "AIPMT 2009 · Chemical Equilibrium Law Of Mass Action And Equilibrium Constant",
-    "CH[[SUB:3]]COOH $\\rightleftharpoons$ CH[[SUB:3]]COO[[SUP:–]]\n+ H[[SUP:+]],   K[[SUB:1]] = 1.5 $\\times$ 10[[SUP:$-$5]]\n\n$\\Rightarrow$ K[[SUB:1]] = $\\frac{[CH_{3}COO^{-}][H^{+}]}{[CH_{3}COOH]}$ = 1.5 $\\times$ 10[[SUP:$-$5]]\n\nHCN $\\rightleftharpoons$ CN[[SUP:–]]\n+ H[[SUP:+]],     K[[SUB:2]] = 4.5 × 10[[SUP:–10]]\n\nK[[SUB:2]] = $\\frac{[CN^{-}][H^{+}]}{[HCN]}$ = 4.5 × 10[[SUP:–10]]\n\nCN[[SUP:$-$]] + CH[[SUB:3]]COOH $\\rightleftharpoons$ HCN + CH[[SUB:3]]COO[[SUP:$-$]]\n\nK = $\\frac{[HCN][CH_{3}COO^{-}]}{[CN^{-}][CH_{3}COOH]}$\n\n$\\Rightarrow$ K = $\\frac{K_{1}}{K_{2}}$ = $\\frac{1.5\\times 10^{-5}}{4.5\\times 10^{-10}}$\n\n= 3.33 × 10[[SUP:4]]\n\n$\\simeq$ 3.0 × 10[[SUP:4]]"
+    "CH[[SUB:3]]COOH $\\rightleftharpoons$ CH[[SUB:3]]COO[[SUP:–]]\n+ H[[SUP:+]],   K[[SUB:1]] = 1.5 $\\times$ 10[[SUP:-5]]\n\n$\\Rightarrow$ K[[SUB:1]] = $\\frac{[CH_{3}COO^{-}][H^{+}]}{[CH_{3}COOH]}$ = 1.5 $\\times$ 10[[SUP:-5]]\n\nHCN $\\rightleftharpoons$ CN[[SUP:–]]\n+ H[[SUP:+]],     K[[SUB:2]] = 4.5 × 10[[SUP:–10]]\n\nK[[SUB:2]] = $\\frac{[CN^{-}][H^{+}]}{[HCN]}$ = 4.5 × 10[[SUP:–10]]\n\nCN[[SUP:-]] + CH[[SUB:3]]COOH $\\rightleftharpoons$ HCN + CH[[SUB:3]]COO[[SUP:-]]\n\nK = $\\frac{[HCN][CH_{3}COO^{-}]}{[CN^{-}][CH_{3}COOH]}$\n\n$\\Rightarrow$ K = $\\frac{K_{1}}{K_{2}}$ = $\\frac{1.5\\times 10^{-5}}{4.5\\times 10^{-10}}$\n\n= 3.33 × 10[[SUP:4]]\n\n$\\simeq$ 3.0 × 10[[SUP:4]]"
   ],
   [
     "The dissociation equilibrium of a gas AB[[SUB:2]] can be represented as :\n\n2AB[[SUB:2(g)]] $\\rightleftharpoons$ 2AB[[SUB:(g)]] + B[[SUB:2(g)]]\n\nThe degree of dissociation is x and is small compared to 1. The expression relating the degree of dissociation (x) with equilibrium constant K[[SUB:p]] and total pressure P is",
@@ -363,7 +363,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "2NH[[SUB:3]] $\\rightleftharpoons$ N[[SUB:2]] + 3H[[SUB:2]];     $\\frac{1}{K_{1}}$\n\nN[[SUB:2]] + O[[SUB:2]] $\\rightleftharpoons$ 2NO;     K[[SUB:2]]\n\n3H[[SUB:2]] + $\\frac{3}{2}$O[[SUB:2]] $\\rightleftharpoons$\n3H[[SUB:2]]O;     (K[[SUB:3]])[[SUP:3]]\n\nBy adding all equations, we get\n\n2NH[[SUB:3]] + $\\frac{5}{2}$ O[[SUB:2]] $\\rightleftharpoons$ 2NO + 3H[[SUB:2]]O\n\n$\\therefore$ K = $\\frac{K_{2}\\times (K_{3})^{3}}{K_{1}}$"
   ],
   [
-    "For the reaction :\n\nCH4[[SUB:(g)]] + 2O[[SUB:2(g)]] $\\rightleftharpoons$ CO[[SUB:2(g)]] + 2H[[SUB:2]]O[[SUB:(l)]],\n\n$\\Delta$H[[SUB:r]] = $-$ 170.8 kJ mol[[SUP:$-$1]].\n\nWhich of the following statements is not true?",
+    "For the reaction :\n\nCH4[[SUB:(g)]] + 2O[[SUB:2(g)]] $\\rightleftharpoons$ CO[[SUB:2(g)]] + 2H[[SUB:2]]O[[SUB:(l)]],\n\n$\\Delta$H[[SUB:r]] = $-$ 170.8 kJ mol[[SUP:-1]].\n\nWhich of the following statements is not true?",
     [
       "The reaction is exothermic.",
       "At equilibrium, the concentrations of CO[[SUB:2(g)]] and H[[SUB:2]]O[[SUB:(l)]] are not equal.",
@@ -831,19 +831,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Given, Solubility of BaSO[[SUB:4]] = 2.42 × 10[[SUP:–3]] g L[[SUP:–1]]\n\nConvert solubility in mol/lit.\n\ns = $\\frac{2.42\\times 10^{-3}}{233}=1.04\\times 10^{-5}$ mol L[[SUP:-1]]\n\n[[TABLE]]\n[[TH]]BaSO4(s) || ⇌ || Ba[[SUP:2+]](aq) || + || SO[[SUB:4]][[SUP:2-]](aq)\n|| || s || || s\n[[/TABLE]]\n\nK[[SUB:sp]] = [Ba[[SUP:2+]]][SO[[SUB:4]][[SUP:2-]]] = s[[SUP:2]]\n\n= $(1.04\\times 10^{-5})^{2}$\n\n= 1.08 $\\times$ 10[[SUP:-10]] mol[[SUP:2]] L[[SUP:–2]]"
   ],
   [
-    "Concentration of the Ag[[SUP:+]] ions in a saturated solution of Ag[[SUB:2]]C[[SUB:2]]O[[SUB:4]] is 2.2 $\\times$ 10[[SUP:$-$4]] mol L[[SUP:$-$1]]. Solubility product of Ag[[SUB:2]]C[[SUB:2]]O[[SUB:4]] is",
+    "Concentration of the Ag[[SUP:+]] ions in a saturated solution of Ag[[SUB:2]]C[[SUB:2]]O[[SUB:4]] is 2.2 $\\times$ 10[[SUP:-4]] mol L[[SUP:-1]]. Solubility product of Ag[[SUB:2]]C[[SUB:2]]O[[SUB:4]] is",
     [
-      "2.66 $\\times$ 10[[SUP:$-$12]]",
-      "4.5 $\\times$ 10[[SUP:$-$11]]",
-      "5.3 $\\times$ 10[[SUP:$-$12]]",
-      "2.42 $\\times$ 10[[SUP:$-$8]]"
+      "2.66 $\\times$ 10[[SUP:-12]]",
+      "4.5 $\\times$ 10[[SUP:-11]]",
+      "5.3 $\\times$ 10[[SUP:-12]]",
+      "2.42 $\\times$ 10[[SUP:-8]]"
     ],
     3,
     "NEET 2017 · Solubility Product And Common Ion Effect",
     "Ag[[SUB:2]]C[[SUB:2]]O[[SUB:4(s)]]\n$\\rightarrow$ 2Ag+ + C[[SUB:2]]O[[SUB:4]]\n[[SUP:2–]]\n\n      S                  2S           S\n\nK[[SUB:sp]] = [Ag[[SUP:+]]]\n[[SUP:2]]\n[C[[SUB:2]]O[[SUB:4]]\n[[SUP:2–]]] = [2S][[SUP:2]]\n[S]\n\n[Ag+] = 2S = 2.2 × 10[[SUP:–4]]\n\nor S = 1.1 × 10[[SUP:–4]] M\n\n$\\therefore$ K[[SUB:sp]] = [2.2 × 10[[SUP:–4]] ][[SUP:2]]\n[1.1 × 10[[SUP:–4]]] = 5.3 × 10[[SUP:–12]]"
   ],
   [
-    "The percentage of pyridine (C[[SUB:5]]H[[SUB:5]]N) that forms pyridinium ion (C[[SUB:5]]H[[SUB:5]]N[[SUP:+]]H) in a 0.10 M aqueous pyridine solution (K[[SUB:b]] for C[[SUB:5]]H[[SUB:5]]N = 1.7 $\\times$ 10[[SUP:$-$9]]) is",
+    "The percentage of pyridine (C[[SUB:5]]H[[SUB:5]]N) that forms pyridinium ion (C[[SUB:5]]H[[SUB:5]]N[[SUP:+]]H) in a 0.10 M aqueous pyridine solution (K[[SUB:b]] for C[[SUB:5]]H[[SUB:5]]N = 1.7 $\\times$ 10[[SUP:-9]]) is",
     [
       "0.0060%",
       "0.013%",
@@ -855,11 +855,11 @@ const RAW_PYQS: RawPyqTuple[] = [
     "C[[SUB:5]]H[[SUB:5]]N + H[[SUB:2]]O → C[[SUB:5]]H[[SUB:5]]N[[SUP:+]]H + OH[[SUP:–]]\n\nSo, the amount of pyridine that forms pyridinium ion is $\\alpha$.\n\nNow, $\\alpha$ = $\\sqrt{\\frac{K_{b}}{conc.ofpyridine}}$\n\n= $\\sqrt{\\frac{1.7\\times 10^{-9}}{0.10}}$\n\n= 1.30 $\\times$ 10[[SUP:-4]]\n\nSo, percentage of pyridine that forms pyridinium\nion\n\n= 1.30 × 10[[SUP:–4]] × 100\n\n= 1.30 × 10[[SUP:–2]] = 0.013%"
   ],
   [
-    "The solubility of AgCl[[SUB:(s)]] with solubility product 1.6 $\\times$ 10[[SUP:$-$10]] in 0.1 M NaCl solution would be",
+    "The solubility of AgCl[[SUB:(s)]] with solubility product 1.6 $\\times$ 10[[SUP:-10]] in 0.1 M NaCl solution would be",
     [
-      "1.26 $\\times$ 10[[SUP:$-$5]] M",
-      "1.6 $\\times$ 10[[SUP:$-$9]] M",
-      "1.6 $\\times$ 10[[SUP:$-$11]] M",
+      "1.26 $\\times$ 10[[SUP:-5]] M",
+      "1.6 $\\times$ 10[[SUP:-9]] M",
+      "1.6 $\\times$ 10[[SUP:-11]] M",
       "zero"
     ],
     2,
@@ -879,7 +879,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "PF[[SUB:3]] is lewis base because on P atom there is lone pair."
   ],
   [
-    "MY and NY[[SUB:3]], two nearly insoluble salts, have the same K[[SUB:sp]] values of 6.2 $\\times$ 10[[SUP:$-$13]] at room temperature. Which statement would be true in regard to MY and NY[[SUB:3]]?",
+    "MY and NY[[SUB:3]], two nearly insoluble salts, have the same K[[SUB:sp]] values of 6.2 $\\times$ 10[[SUP:-13]] at room temperature. Which statement would be true in regard to MY and NY[[SUB:3]]?",
     [
       "The salts MY and NY[[SUB:3]] are more soluble in 0.5 M KY than in pure water.",
       "The addition of the salt of KY to solution of MY and NY[[SUB:3]] will have no effect on their solubilities.",
@@ -915,7 +915,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "An acidic buffer is a mixture of a weak acid\nand its salt with a strong base. Among CH[[SUB:3]]COOH,\nH[[SUB:2]]CO[[SUB:3]], H[[SUB:3]]PO[[SUB:4]] and HClO[[SUB:4]], the HClO[[SUB:4]] is a strong\nacid while all other are weak acid thus, HClO[[SUB:4]] and\nNaClO[[SUB:4]] does not constitute to form an acidic buffer."
   ],
   [
-    "The K[[SUB:sp]] of Ag[[SUB:2]]CrO[[SUB:4]],  AgCl,  AgBr  and Agl  are respectively, 1.1 $\\times$ 10[[SUP:$-$12]], 1.8 $\\times$ 10[[SUP:$-$10]], 5.0 $\\times$ 10[[SUP:$-$13]], 8.3 $\\times$ 10[[SUP:$-$17]]. Which one of the following salts will precipitate last if AgNO[[SUB:3]] solution is added to the solution containing equal moles of NaCl, NaBr, Nal and Na[[SUB:2]]CrO[[SUB:4]]?",
+    "The K[[SUB:sp]] of Ag[[SUB:2]]CrO[[SUB:4]],  AgCl,  AgBr  and Agl  are respectively, 1.1 $\\times$ 10[[SUP:-12]], 1.8 $\\times$ 10[[SUP:-10]], 5.0 $\\times$ 10[[SUP:-13]], 8.3 $\\times$ 10[[SUP:-17]]. Which one of the following salts will precipitate last if AgNO[[SUB:3]] solution is added to the solution containing equal moles of NaCl, NaBr, Nal and Na[[SUB:2]]CrO[[SUB:4]]?",
     [
       "AgBr",
       "Ag[[SUB:2]]CrO[[SUB:4]]",
@@ -939,12 +939,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Na[[SUB:2]]CO[[SUB:3]] is salt of\nstrong base, NaOH and weak acid, H[[SUB:2]]CO[[SUB:3]] hence\nthe pH value of the solution will be high."
   ],
   [
-    "Using the Gibb's energy change, $\\Delta$G[[SUP:o]] = +63.3 kJ, for the following reaction,\n\nAg[[SUB:2]]CO[[SUB:3(s)]] $\\rightleftharpoons$ 2 Ag[[SUP:+]][[SUB:(aq)]] + CO[[SUB:3]][[SUP:2$-$]] [[SUB:(aq)]]\n\nthe K[[SUB:sp]] of Ag[[SUB:2]]CO[[SUB:3(s)]] in water at 25[[SUP:o]]C is\n\n(R = 8.314 J K[[SUP:$-$1]] mol[[SUP:$-$1]])",
+    "Using the Gibb's energy change, $\\Delta$G[[SUP:o]] = +63.3 kJ, for the following reaction,\n\nAg[[SUB:2]]CO[[SUB:3(s)]] $\\rightleftharpoons$ 2 Ag[[SUP:+]][[SUB:(aq)]] + CO[[SUB:3]][[SUP:2-]] [[SUB:(aq)]]\n\nthe K[[SUB:sp]] of Ag[[SUB:2]]CO[[SUB:3(s)]] in water at 25[[SUP:o]]C is\n\n(R = 8.314 J K[[SUP:-1]] mol[[SUP:-1]])",
     [
-      "3.2 $\\times$ 10[[SUP:$-$26]]",
-      "8.0 $\\times$ 10[[SUP:$-$12]]",
-      "2.9 $\\times$ 10[[SUP:$-$3]]",
-      "7.9 $\\times$ 10[[SUP:$-$2]]"
+      "3.2 $\\times$ 10[[SUP:-26]]",
+      "8.0 $\\times$ 10[[SUP:-12]]",
+      "2.9 $\\times$ 10[[SUP:-3]]",
+      "7.9 $\\times$ 10[[SUP:-2]]"
     ],
     2,
     "AIPMT 2014 · Solubility Product And Common Ion Effect",
@@ -953,14 +953,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Accumulation of lactic acid (HC[[SUB:3]]H[[SUB:5]]O[[SUB:3]]), a monobasic acid in tissues leads to pain and a feeling of fatigue. In a 0.10 M aqueous solution, lactic acid is 3.7% dissociated. The value of dissociation constant, K[[SUB:a]], for this acid will be",
     [
-      "1.4 $\\times$ 10[[SUP:$-$5]]",
-      "1.4 $\\times$ 10[[SUP:$-$4]]",
-      "3.7 $\\times$ 10[[SUP:$-$4]]",
-      "2.8 $\\times$ 10[[SUP:$-$4]]"
+      "1.4 $\\times$ 10[[SUP:-5]]",
+      "1.4 $\\times$ 10[[SUP:-4]]",
+      "3.7 $\\times$ 10[[SUP:-4]]",
+      "2.8 $\\times$ 10[[SUP:-4]]"
     ],
     2,
     "NEET 2013 (Karnataka) · Ostwalds Dilution Law And Concept Of Acid And Base",
-    "$\\alpha =\\sqrt{\\frac{K_{a}}{c}}$\n\n$\\Rightarrow$ 0.037 = $\\sqrt{\\frac{K_{a}}{0.10}}$\n\n$\\Rightarrow$ K[[SUB:a]] = (0.037)[[SUP:2]] $\\times$ 0.10\n\n= 1.37 ×10[[SUP:–4]]\n\n$\\simeq$ 1.4 $\\times$ 10[[SUP:$-$4]]"
+    "$\\alpha =\\sqrt{\\frac{K_{a}}{c}}$\n\n$\\Rightarrow$ 0.037 = $\\sqrt{\\frac{K_{a}}{0.10}}$\n\n$\\Rightarrow$ K[[SUB:a]] = (0.037)[[SUP:2]] $\\times$ 0.10\n\n= 1.37 ×10[[SUP:–4]]\n\n$\\simeq$ 1.4 $\\times$ 10[[SUP:-4]]"
   ],
   [
     "At 100[[SUP:o]]C the K[[SUB:w]] of water is 55 times its value at 25[[SUP:o]]C. What will be the pH of neutral solution? (log 55 = 1.74)",
@@ -975,19 +975,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "K[[SUB:w]] at 25[[SUP:o]]C = 1 × 10[[SUP:–14]]\n\nAt 25ºC\n\nK[[SUB:w]] = [H[[SUP:+]]] [OH[[SUP:–]]] = 10[[SUP:–14]]\n\nAt 100°C (given)\n\nK[[SUB:w]] = [H[[SUP:+]]] [OH[[SUP:–]]] = 55 × 10[[SUP:–14]]\n\nfor a neutral solution\n\n[H[[SUP:+]]] = [OH[[SUP:–]]]\n\n[H[[SUP:+]]][[SUP:2]] = 55 × 10[[SUP:–14]]\n\nor [H[[SUP:+]]] = (55 × 10–14)[[SUP:1/2]]\n\npH = – log [H[[SUP:+]]]\n\nOn taking log on both side\n\n– log [H[[SUP:+]]] = –log (55 × 10[[SUP:–14]])[[SUP:1/2]]\n\n$\\Rightarrow$ pH = $-\\frac{1}{2}\\log 55+7=7-0.87$\n\n$\\Rightarrow$ pH = 6.13"
   ],
   [
-    "The values of K[[SUB:sp]] of CaCO[[SUB:3]] and CaC[[SUB:2]]O[[SUB:4]] are 4.7 $\\times$ 10[[SUP:$-$9]] and 1.3 $\\times$ 10[[SUP:$-$9]] respectively at 25[[SUP:o]]C. If the mixture of these two is washed with water, what is the concentration of Ca[[SUP:2+]] ions in water ?",
+    "The values of K[[SUB:sp]] of CaCO[[SUB:3]] and CaC[[SUB:2]]O[[SUB:4]] are 4.7 $\\times$ 10[[SUP:-9]] and 1.3 $\\times$ 10[[SUP:-9]] respectively at 25[[SUP:o]]C. If the mixture of these two is washed with water, what is the concentration of Ca[[SUP:2+]] ions in water ?",
     [
-      "5.831 $\\times$ 10[[SUP:$-$5]] M",
-      "6.856 $\\times$ 10[[SUP:$-$5]] M",
-      "3.606 $\\times$ 10[[SUP:$-$5]] M",
-      "7.746 $\\times$ 10[[SUP:$-$5]] M"
+      "5.831 $\\times$ 10[[SUP:-5]] M",
+      "6.856 $\\times$ 10[[SUP:-5]] M",
+      "3.606 $\\times$ 10[[SUP:-5]] M",
+      "7.746 $\\times$ 10[[SUP:-5]] M"
     ],
     4,
     "NEET 2013 (Karnataka) · Solubility Product And Common Ion Effect",
     "[[TABLE]]\n[[TH]]CaCO[[SUB:3]] || $\\rightarrow$ || Ca[[SUP:2+]] || + || CO[[SUB:3]][[SUP:2-]]\n|| || x || || x\n[[/TABLE]]\n\n[[TABLE]]\n[[TH]]CaC[[SUB:2]]O[[SUB:4]] || $\\rightarrow$ || Ca[[SUP:2+]] || + || C[[SUB:2]]O[[SUB:4]][[SUP:2-]]\n|| || y || || y\n[[/TABLE]]\n\n[Ca[[SUP:2+]]] = x + y\n\nNow, K[[SUB:sp]] (CaCO[[SUB:3]]) = [Ca[[SUP:2+]]] [CO[[SUB:3]]\n[[SUP:2-]]]\n\nor 4.7 × 10[[SUP:–9]] = (x + y)x .......(1)\n\nsimilarly, K[[SUB:sp]] (CaC[[SUB:2]]O[[SUB:4]]) = [Ca[[SUP:2+]]] [C[[SUB:2]]O[[SUB:4]][[SUP:2–]]]\n\nor 1.3 × 10[[SUP:–9]] = (x + y)y .......(2)\n\nDividing equation (1) and (2), we get\n\n$\\frac{x}{y}=3.6$\n\n$\\therefore$ x = 3.6y\n\nPutting in equation (2) we get\n\ny(3.6y + y) = 1.3 × 10[[SUP:–9]]\n\n$\\Rightarrow$ y = 1.68 $\\times$ 10[[SUP:-5]]\n\nand x = 3.6 $\\times$ 1.68 $\\times$ 10[[SUP:-5]] = 6.048 $\\times$ 10[[SUP:-5]]\n\n$\\therefore$ [Ca[[SUP:2+]]] = (x + y) = (6.048 $\\times$ 10[[SUP:-5]]) + (1.68 $\\times$ 10[[SUP:-5]])\n\n$\\therefore$ [Ca[[SUP:2+]]] = 7.746 × 10[[SUP:–5]] M"
   ],
   [
-    "The dissociation constant of weak acid is 1 $\\times$ 10[[SUP:$-$4]]. In order to prepare a buffer solution with a pH = 5, the [Salt]/[Acid] ratio should be",
+    "The dissociation constant of weak acid is 1 $\\times$ 10[[SUP:-4]]. In order to prepare a buffer solution with a pH = 5, the [Salt]/[Acid] ratio should be",
     [
       "4 : 5",
       "10 : 1",
@@ -999,7 +999,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Given, K[[SUB:a]] = 1 × 10[[SUP:–4]]\n\npK[[SUB:a]] = – log (1× 10[[SUP:–4]]) = 4\n\npH = pK[[SUB:a]] + log $\\frac{[Salt]}{[Acid]}$\n\n$\\Rightarrow$ 5 = 4 + log $\\frac{[Salt]}{[Acid]}$\n\n$\\Rightarrow$ log $\\frac{[Salt]}{[Acid]}$ = 1\n\n$\\Rightarrow$ $\\frac{[Salt]}{[Acid]}$ = 10 = 10 : 1"
   ],
   [
-    "KMnO[[SUB:4]] can be prepared from K[[SUB:2]]MnO[[SUB:4]] as per the reaction,\n\n3MnO[[SUB:4]][[SUP:2$-$]] + 2H[[SUB:2]]O $\\rightleftharpoons$ 2MnO[[SUB:4]][[SUP:$-$]] + MnO[[SUP:2]] + 4OH[[SUP:$-$]]\n\nThe reaction can go to completion by removing OH[[SUP:$-$]] ions by adding",
+    "KMnO[[SUB:4]] can be prepared from K[[SUB:2]]MnO[[SUB:4]] as per the reaction,\n\n3MnO[[SUB:4]][[SUP:2-]] + 2H[[SUB:2]]O $\\rightleftharpoons$ 2MnO[[SUB:4]][[SUP:-]] + MnO[[SUP:2]] + 4OH[[SUP:-]]\n\nThe reaction can go to completion by removing OH[[SUP:-]] ions by adding",
     [
       "CO[[SUB:2]]",
       "SO[[SUB:2]]",
@@ -1016,19 +1016,19 @@ const RAW_PYQS: RawPyqTuple[] = [
       "BF[[SUB:3]]",
       "PF[[SUB:3]]",
       "CO",
-      "F[[SUP:$-$]]"
+      "F[[SUP:-]]"
     ],
     1,
     "NEET 2013 · Ostwalds Dilution Law And Concept Of Acid And Base",
-    "A Lewis base donates an electron pair. F[[SUP:$-$]], PF[[SUB:3]] (lone pair on P) and CO (lone pair on C) all have an electron pair to donate, so they can act as Lewis bases.\n\nBF[[SUB:3]] has no lone pair on boron and an incomplete octet, so it accepts an electron pair and acts as a Lewis acid.\n\nHence BF[[SUB:3]] is the least likely to act as a Lewis base."
+    "A Lewis base donates an electron pair. F[[SUP:-]], PF[[SUB:3]] (lone pair on P) and CO (lone pair on C) all have an electron pair to donate, so they can act as Lewis bases.\n\nBF[[SUB:3]] has no lone pair on boron and an incomplete octet, so it accepts an electron pair and acts as a Lewis acid.\n\nHence BF[[SUB:3]] is the least likely to act as a Lewis base."
   ],
   [
     "pH of a saturated solution of Ba(OH)[[SUB:2]] is 12. The value of solubility product (K[[SUB:sp]]) of Ba(OH)[[SUB:2]] is",
     [
-      "3.3 $\\times$ 10[[SUP:$-$7]]",
-      "5.0 $\\times$ 10[[SUP:$-$7]]",
-      "4.0 $\\times$ 10[[SUP:$-$6]]",
-      "5.0$\\times$ 10[[SUP:$-$6]]"
+      "3.3 $\\times$ 10[[SUP:-7]]",
+      "5.0 $\\times$ 10[[SUP:-7]]",
+      "4.0 $\\times$ 10[[SUP:-6]]",
+      "5.0$\\times$ 10[[SUP:-6]]"
     ],
     2,
     "AIPMT 2012 Prelims · Solubility Product And Common Ion Effect",
@@ -1051,7 +1051,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "these give unionised acid or base on reaction with added acid or alkali",
       "acids and alkalies in these solutions are shielded from attack by other ions",
-      "they have large excess of H[[SUP:+]] or OH[[SUP:$-$]] ions",
+      "they have large excess of H[[SUP:+]] or OH[[SUP:-]] ions",
       "they have fixed value of pH"
     ],
     1,
@@ -1059,19 +1059,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For this example,\n\nCH[[SUB:3]]COOH ⇌ CH[[SUB:3]]COO[[SUP:–]] + H[[SUP:+]] ;\n\nCH[[SUB:3]]COONa ⇌ CH[[SUB:3]]COO[[SUP:–]] + Na[[SUP:+]]\n\nwhen few drops of HCl are added to this buffer,\nthe H[[SUP:+]] of HCl immediatly combine with\nCH[[SUB:3]]COO[[SUP:–]] ions to form undissociated acetic\nacid molecules. Thus there will be no H[[SUP:+]] ions to\ncombine with CH[[SUB:3]]COO[[SUP:–]] ions to form\nundissociated acetic acid molecules. Thus there\nwill be no appreciable change in its pH value.\nLike wise if few drops of NaOH are added, the\nOH[[SUP:–]] ions will combine with H[[SUP:+]] ions to form\nunionised water molecule. Thus pH of solution\nwill remain constant."
   ],
   [
-    "In qualitative analysis, the metals of group I can be separated from other ions by precipitating them as chloride salts. A solution initially contains Ag[[SUP:+]] and pb[[SUP:2+]] at a concentration of 0.10 M. Aqueous HCl is added to this solution until the Cl[[SUP:$-$]] concentration is 0.10 M. What will the concentrations of Ag[[SUP:+]] and Pb[[SUP:2+]] be at equilibrium ?\n\n(K[[SUB:sp]] for AgCl = 1.8 $\\times$ 10[[SUP:$-$10]], K[[SUB:sp]] for PbCl[[SUB:2]] = 1.7 $\\times$ 10[[SUP:$-$5]])",
+    "In qualitative analysis, the metals of group I can be separated from other ions by precipitating them as chloride salts. A solution initially contains Ag[[SUP:+]] and pb[[SUP:2+]] at a concentration of 0.10 M. Aqueous HCl is added to this solution until the Cl[[SUP:-]] concentration is 0.10 M. What will the concentrations of Ag[[SUP:+]] and Pb[[SUP:2+]] be at equilibrium ?\n\n(K[[SUB:sp]] for AgCl = 1.8 $\\times$ 10[[SUP:-10]], K[[SUB:sp]] for PbCl[[SUB:2]] = 1.7 $\\times$ 10[[SUP:-5]])",
     [
-      "[Ag[[SUP:+]]] = 1.8 $\\times$ 10[[SUP:$-$7]] M, [Pb[[SUP:2+]]] = 1.7 $\\times$ 10[[SUP:$-$6]] M",
-      "[Ag[[SUP:+]]] = 1.8 $\\times$ 10[[SUP:$-$11]] M, [Pb[[SUP:2+]]] = 8.5 $\\times$ 10[[SUP:$-$5]] M",
-      "[Ag[[SUP:+]]] = 1.8 $\\times$ 10[[SUP:$-$9]] M, [Pb[[SUP:2+]]] = 1.7 $\\times$ 10[[SUP:$-$3]] M",
-      "[Ag[[SUP:+]]] = 1.8 $\\times$ 10[[SUP:$-$11]] M, [Pb[[SUP:2+]]] = 1.7 $\\times$ 10[[SUP:$-$4]] M"
+      "[Ag[[SUP:+]]] = 1.8 $\\times$ 10[[SUP:-7]] M, [Pb[[SUP:2+]]] = 1.7 $\\times$ 10[[SUP:-6]] M",
+      "[Ag[[SUP:+]]] = 1.8 $\\times$ 10[[SUP:-11]] M, [Pb[[SUP:2+]]] = 8.5 $\\times$ 10[[SUP:-5]] M",
+      "[Ag[[SUP:+]]] = 1.8 $\\times$ 10[[SUP:-9]] M, [Pb[[SUP:2+]]] = 1.7 $\\times$ 10[[SUP:-3]] M",
+      "[Ag[[SUP:+]]] = 1.8 $\\times$ 10[[SUP:-11]] M, [Pb[[SUP:2+]]] = 1.7 $\\times$ 10[[SUP:-4]] M"
     ],
     3,
     "AIPMT 2011 Mains · Solubility Product And Common Ion Effect",
-    "K[[SUB:sp]][AgCl] = [Ag[[SUP:+]]][Cl[[SUP:-]]]\n\n$\\Rightarrow$ [Ag[[SUP:+]]] = $\\frac{1.8\\times 10^{-10}}{10^{-1}}$ = 1.8 $\\times$ 10[[SUP:$-$9]] M\n\nK[[SUB:sp]][PbCl[[SUB:2]]] = [Pb[[SUP:2+]]][Cl[[SUP:-]]][[SUP:2]]\n\n$\\Rightarrow$ [Pb[[SUP:2+]]] = $\\frac{1.7\\times 10^{-5}}{10^{-1}\\times 10^{-1}}$ = 1.7 $\\times$ 10[[SUP:$-$3]] M"
+    "K[[SUB:sp]][AgCl] = [Ag[[SUP:+]]][Cl[[SUP:-]]]\n\n$\\Rightarrow$ [Ag[[SUP:+]]] = $\\frac{1.8\\times 10^{-10}}{10^{-1}}$ = 1.8 $\\times$ 10[[SUP:-9]] M\n\nK[[SUB:sp]][PbCl[[SUB:2]]] = [Pb[[SUP:2+]]][Cl[[SUP:-]]][[SUP:2]]\n\n$\\Rightarrow$ [Pb[[SUP:2+]]] = $\\frac{1.7\\times 10^{-5}}{10^{-1}\\times 10^{-1}}$ = 1.7 $\\times$ 10[[SUP:-3]] M"
   ],
   [
-    "A buffer solution is prepared in which the concentration of NH[[SUB:3]] is 0.30 M and the concentration of NH[[SUP:+]][[SUB:4]] is 0.20 M. If the equilibrium constant, K[[SUB:b]] for NH[[SUB:3]] equals 1.8 $\\times$ 10[[SUP:$-$5]], what is the pH of this solution? (log 2.7 = 0.43)",
+    "A buffer solution is prepared in which the concentration of NH[[SUB:3]] is 0.30 M and the concentration of NH[[SUP:+]][[SUB:4]] is 0.20 M. If the equilibrium constant, K[[SUB:b]] for NH[[SUB:3]] equals 1.8 $\\times$ 10[[SUP:-5]], what is the pH of this solution? (log 2.7 = 0.43)",
     [
       "9.08",
       "9.43",
@@ -1088,7 +1088,7 @@ const RAW_PYQS: RawPyqTuple[] = [
       "H[[SUB:2]]O",
       "NH[[SUB:3]]",
       "BF[[SUB:3]]",
-      "OH[[SUP:$-$]]"
+      "OH[[SUP:-]]"
     ],
     3,
     "AIPMT 2011 Prelims · Ostwalds Dilution Law And Concept Of Acid And Base",
@@ -1097,29 +1097,29 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "If pH of a saturated solution of Ba(OH)[[SUB:2]] is 12, the value of its K[[SUB:sp]] is",
     [
-      "4.00 $\\times$ 10[[SUP:$-$6]] M[[SUP:3]]",
-      "4.00 $\\times$ 10[[SUP:$-$7]] M[[SUP:3]]",
-      "5.00 $\\times$ 10[[SUP:$-$6]] M[[SUP:3]]",
-      "5.00$\\times$ 10[[SUP:$-$7]] M[[SUP:3]]"
+      "4.00 $\\times$ 10[[SUP:-6]] M[[SUP:3]]",
+      "4.00 $\\times$ 10[[SUP:-7]] M[[SUP:3]]",
+      "5.00 $\\times$ 10[[SUP:-6]] M[[SUP:3]]",
+      "5.00$\\times$ 10[[SUP:-7]] M[[SUP:3]]"
     ],
     4,
     "AIPMT 2010 Prelims · Solubility Product And Common Ion Effect",
     "[[TABLE]]\n[[TH]] || Ba(OH)[[SUB:2]] || ⇌ || Ba[[SUP:2+]] || + || 2OH\nAt equilibrium || || || x || || 2x\n[[/TABLE]]\n\npH = – log[H[[SUP:+]]]\n\n12 = – log [H[[SUP:+]]]\n\n$\\Rightarrow$ [H[[SUP:+]]] = 10[[SUP:–12]]\n\nAs, [H[[SUP:+]]][OH[[SUP:–]]\n] = 10[[SUP:–14]]\n\n10[[SUP:–12]] [OH[[SUP:–]]\n] = 10[[SUP:–14]]\n\n$\\Rightarrow$ [OH[[SUP:–]]\n] = 10[[SUP:–2]]\n\nAs [OH[[SUP:–]]\n] = 2x = 10[[SUP:–2]] then x = 5.0 × 10[[SUP:–3]]\n\nNow, K[[SUB:sp]] = [Ba[[SUP:2+]]][OH[[SUP:–]]\n][[SUP:2]]\n\nK[[SUB:sp]] = (5 × 10[[SUP:–3]]) (10[[SUP:–2]])[[SUP:2]]\n= 5.0 × 10[[SUP:–7]]"
   ],
   [
-    "What is [H[[SUP:+]]] in mol/L of a solution that is 0.20 M in CH[[SUB:3]]COONa and 0.10 M in CH[[SUB:3]]COOH? K[[SUB:a]] for CH[[SUB:3]]COOH = 1.8 $\\times$ 10[[SUP:$-$5]]",
+    "What is [H[[SUP:+]]] in mol/L of a solution that is 0.20 M in CH[[SUB:3]]COONa and 0.10 M in CH[[SUB:3]]COOH? K[[SUB:a]] for CH[[SUB:3]]COOH = 1.8 $\\times$ 10[[SUP:-5]]",
     [
-      "3.5 $\\times$ 10[[SUP:$-$4]]",
-      "1.1 $\\times$ 10[[SUP:$-$5]]",
-      "1.8 $\\times$ 10[[SUP:$-$5]]",
-      "9.0 $\\times$ 10[[SUP:$-$6]]"
+      "3.5 $\\times$ 10[[SUP:-4]]",
+      "1.1 $\\times$ 10[[SUP:-5]]",
+      "1.8 $\\times$ 10[[SUP:-5]]",
+      "9.0 $\\times$ 10[[SUP:-6]]"
     ],
     4,
     "AIPMT 2010 Prelims · Ph Buffer And Indicators",
     "CH[[SUB:3]]COOH and CH[[SUB:3]]COONa constitute to\nform an acidic buffer.\n\n$\\Rightarrow$ pH = pKa + log$\\frac{[Salt]}{[Acid]}$\n\npH = –log(1.8 × 10[[SUP:–5]]) + log $\\frac{(0.20)}{(0.10)}$\n\n= 4.74 + log 2\n\n= 4.74 + 0.3010 = 5.041\n\nNow, pH = – log[H[[SUP:+]]]\n\n$\\Rightarrow$ 5.041 = – log[H[[SUP:+]]]\n\n$\\Rightarrow$ [H[[SUP:+]]] = 10[[SUP:–5.041]] = 9.0 × 10[[SUP:–6]]\nmol L[[SUP:–1]]"
   ],
   [
-    "In a buffer solution containing equal concentration of B[[SUP:$-$]] and HB, the K[[SUB:b]] for B[[SUP:$-$]] is 10[[SUP:$-$10]]. The pH of buffer solution is",
+    "In a buffer solution containing equal concentration of B[[SUP:-]] and HB, the K[[SUB:b]] for B[[SUP:-]] is 10[[SUP:-10]]. The pH of buffer solution is",
     [
       "10",
       "7",
@@ -1143,19 +1143,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "CH[[SUB:3]])[[SUB:3]] B – is an electron deficient compound due to inclete octate of B, thus\nbehave as a lewis acid."
   ],
   [
-    "The ionization constant of ammonium hydroxide is 1.77 $\\times$ 10[[SUP:$-$5]] at 298 K. Hydrolysis constant of ammonium chloride is",
+    "The ionization constant of ammonium hydroxide is 1.77 $\\times$ 10[[SUP:-5]] at 298 K. Hydrolysis constant of ammonium chloride is",
     [
-      "6.50 $\\times$ 10[[SUP:$-$12]]",
-      "5.65 $\\times$ 10[[SUP:$-$13]]",
-      "5.65 $\\times$ 10[[SUP:$-$12]]",
-      "5.65 $\\times$ 10[[SUP:$-$10]]"
+      "6.50 $\\times$ 10[[SUP:-12]]",
+      "5.65 $\\times$ 10[[SUP:-13]]",
+      "5.65 $\\times$ 10[[SUP:-12]]",
+      "5.65 $\\times$ 10[[SUP:-10]]"
     ],
     4,
     "AIPMT 2009 · Salt Hydrolysis",
-    "Ammonium chloride is a salt of weak base\nand strong acid. In this case hydrolysis constant\nK[[SUB:h]] can be calculated as\n\nK[[SUB:h]] = $\\frac{K_{w}}{K_{b}}$ = $\\frac{10^{-14}}{1.77\\times 10^{-5}}$ = 5.65 $\\times$ 10[[SUP:$-$10]]"
+    "Ammonium chloride is a salt of weak base\nand strong acid. In this case hydrolysis constant\nK[[SUB:h]] can be calculated as\n\nK[[SUB:h]] = $\\frac{K_{w}}{K_{b}}$ = $\\frac{10^{-14}}{1.77\\times 10^{-5}}$ = 5.65 $\\times$ 10[[SUP:-10]]"
   ],
   [
-    "What is the [OH[[SUP:$-$]]] in the final solution prepared by mixing 20.0 mL of 0.050 M HCl with 30.0 mL of 0.10 M Ba(OH)[[SUB:2]]?",
+    "What is the [OH[[SUP:-]]] in the final solution prepared by mixing 20.0 mL of 0.050 M HCl with 30.0 mL of 0.10 M Ba(OH)[[SUB:2]]?",
     [
       "0.40 M",
       "0.0050 M",
@@ -1167,7 +1167,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Number of equivalents of\nH[[SUP:+]] = 20.0 × 0.050 milliequivalents\n\n= 1.0 milliequivalents\n\nNumber of equivalents of OH[[SUP:–]]\n= 2 × 30.0 × 0.10\n\n= 6.0 milliequivalents\n\n$\\therefore$ Equivalents of OH[[SUP:-]]\nleft after neutralization\n\n= 6 – 1 = 5 milliequivalents\n\nTotal volume after neutralization\n\n= 20.0 + 30.0 mL\n\n= 50 mL\n\n[OH[[SUP:-]]] = $\\frac{5}{50}$ = 0.1 M"
   ],
   [
-    "If the concentration of OH[[SUP:$-$]] ions in the reaction\n\nFe(OH)[[SUB:3(s)]] $\\rightleftharpoons$ Fe[[SUP:3+]][[SUB:(aq)]] + 3OH[[SUP:$-$]][[SUB:(aq)]]\n\nis decreased by 1/4 times, then equilibrium concentration of Fe[[SUP:3+]] will increase by",
+    "If the concentration of OH[[SUP:-]] ions in the reaction\n\nFe(OH)[[SUB:3(s)]] $\\rightleftharpoons$ Fe[[SUP:3+]][[SUB:(aq)]] + 3OH[[SUP:-]][[SUB:(aq)]]\n\nis decreased by 1/4 times, then equilibrium concentration of Fe[[SUP:3+]] will increase by",
     [
       "64 times",
       "4 times",
@@ -1176,22 +1176,22 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2008 · Solubility Product And Common Ion Effect",
-    "Fe(OH)[[SUB:3(s)]] $\\rightleftharpoons$ Fe[[SUP:3+]][[SUB:(aq)]] + 3OH[[SUP:$-$]][[SUB:(aq)]]\n\nEquilibrium constant, K[[SUB:c]] = $\\frac{[Fe^{3+}][OH^{-}]^{3}}{[Fe(OH)_{3}]}$\n\nWe know, equilibrium constant remains same at constant\ntemperature.\n\nNow, let the increase in concentration of Fe[[SUP:3+]] be x\ntimes.\n\n$\\therefore$ K[[SUB:c]] = $\\frac{[x\\times Fe^{3+}][\\frac{1}{4}\\times OH^{-}]^{3}}{[Fe(OH)_{3}]}$\n\n= $\\frac{x}{64}\\frac{[Fe^{3+}][OH^{-}]^{3}}{[Fe(OH)_{3}]}$\n\n$\\Rightarrow$ K[[SUB:c]] = $\\frac{x}{64}$K[[SUB:c]]\n\n$\\Rightarrow$ $\\frac{x}{64}$ = 1\n\n$\\Rightarrow$ x = 64"
+    "Fe(OH)[[SUB:3(s)]] $\\rightleftharpoons$ Fe[[SUP:3+]][[SUB:(aq)]] + 3OH[[SUP:-]][[SUB:(aq)]]\n\nEquilibrium constant, K[[SUB:c]] = $\\frac{[Fe^{3+}][OH^{-}]^{3}}{[Fe(OH)_{3}]}$\n\nWe know, equilibrium constant remains same at constant\ntemperature.\n\nNow, let the increase in concentration of Fe[[SUP:3+]] be x\ntimes.\n\n$\\therefore$ K[[SUB:c]] = $\\frac{[x\\times Fe^{3+}][\\frac{1}{4}\\times OH^{-}]^{3}}{[Fe(OH)_{3}]}$\n\n= $\\frac{x}{64}\\frac{[Fe^{3+}][OH^{-}]^{3}}{[Fe(OH)_{3}]}$\n\n$\\Rightarrow$ K[[SUB:c]] = $\\frac{x}{64}$K[[SUB:c]]\n\n$\\Rightarrow$ $\\frac{x}{64}$ = 1\n\n$\\Rightarrow$ x = 64"
   ],
   [
     "Equal volumes of three acid solutions of pH 3, 4 and 5 are mixed in a vessel. What will be the H[[SUP:+]] ion concentration in the mixture?",
     [
-      "3.7 $\\times$ 10[[SUP:$-$3]] M",
-      "1.11 $\\times$ 10[[SUP:$-$3]] M",
-      "1.11 $\\times$ 10[[SUP:$-$4]] M",
-      "3.7 $\\times$ 10[[SUP:$-$4]] M"
+      "3.7 $\\times$ 10[[SUP:-3]] M",
+      "1.11 $\\times$ 10[[SUP:-3]] M",
+      "1.11 $\\times$ 10[[SUP:-4]] M",
+      "3.7 $\\times$ 10[[SUP:-4]] M"
     ],
     4,
     "AIPMT 2008 · Ph Buffer And Indicators",
-    "We know, pH = – log[H[[SUP:+]]]\n\nFor pH = 3, 3 = – log [H[[SUP:+]]]\n\n$\\Rightarrow$ [H[[SUP:+]]] = 10[[SUP:–3]] M\n\nFor pH = 4 , 4 = – log [H[[SUP:+]]]\n\n$\\Rightarrow$ [H[[SUP:+]]] = 10[[SUP:–4]] M\n\nFor pH = 5, 5 = – log [H[[SUP:+]]]\n\n$\\Rightarrow$ [H[[SUP:+]]] = 10[[SUP:–5]] M\n\nTotal concentration of [H[[SUP:+]]]\n\nM = $\\frac{10^{-3}(1+0.1+0.01)}{3}$\n\nM(V[[SUB:1]] +V[[SUB:2]] + V[[SUB:3]]) = M[[SUB:1]]V[[SUB:1]] + M[[SUB:2]]V[[SUB:2]] + M[[SUB:3]]V[[SUB:3]]\n\nAs V[[SUB:1]] = V[[SUB:2]] = V[[SUB:3]] = V\n\n$\\Rightarrow$M(3V) = (M[[SUB:1]] + M[[SUB:2]] + M[[SUB:3]])V\n\n$\\Rightarrow$ 3M = (10[[SUP:–3]] + 10[[SUP:–4]] + 10[[SUP:–5]])\n\n= $\\frac{1.11\\times 10^{-3}}{3}$\n\n= 3.7 $\\times$ 10[[SUP:$-$4]] M"
+    "We know, pH = – log[H[[SUP:+]]]\n\nFor pH = 3, 3 = – log [H[[SUP:+]]]\n\n$\\Rightarrow$ [H[[SUP:+]]] = 10[[SUP:–3]] M\n\nFor pH = 4 , 4 = – log [H[[SUP:+]]]\n\n$\\Rightarrow$ [H[[SUP:+]]] = 10[[SUP:–4]] M\n\nFor pH = 5, 5 = – log [H[[SUP:+]]]\n\n$\\Rightarrow$ [H[[SUP:+]]] = 10[[SUP:–5]] M\n\nTotal concentration of [H[[SUP:+]]]\n\nM = $\\frac{10^{-3}(1+0.1+0.01)}{3}$\n\nM(V[[SUB:1]] +V[[SUB:2]] + V[[SUB:3]]) = M[[SUB:1]]V[[SUB:1]] + M[[SUB:2]]V[[SUB:2]] + M[[SUB:3]]V[[SUB:3]]\n\nAs V[[SUB:1]] = V[[SUB:2]] = V[[SUB:3]] = V\n\n$\\Rightarrow$M(3V) = (M[[SUB:1]] + M[[SUB:2]] + M[[SUB:3]])V\n\n$\\Rightarrow$ 3M = (10[[SUP:–3]] + 10[[SUP:–4]] + 10[[SUP:–5]])\n\n= $\\frac{1.11\\times 10^{-3}}{3}$\n\n= 3.7 $\\times$ 10[[SUP:-4]] M"
   ],
   [
-    "A weak acid, HA, has a K[[SUB:a]] of 1.00 $\\times$ 10[[SUP:$-$5]]. If 0.100 mol of this acid is dissolved in one litre of water, the percentage of acid dissociated at equilibrium is closest to",
+    "A weak acid, HA, has a K[[SUB:a]] of 1.00 $\\times$ 10[[SUP:-5]]. If 0.100 mol of this acid is dissolved in one litre of water, the percentage of acid dissociated at equilibrium is closest to",
     [
       "1.00%",
       "99.9%",
@@ -1203,7 +1203,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For weak acid degree of dissociation,\n\n$\\alpha$ = $\\sqrt{\\frac{K_{a}}{C}}$\n\n= $\\sqrt{\\frac{1\\times 10^{-5}}{0.1}}=10^{-2}$ = 1.00 %"
   ],
   [
-    "Calculate the pOH of a solution at 25[[SUP:o]]C that contains 1 $\\times$ 10[[SUP:$-$10]] M of hydronium ions, i.e. H[[SUB:3]]O[[SUP:+]].",
+    "Calculate the pOH of a solution at 25[[SUP:o]]C that contains 1 $\\times$ 10[[SUP:-10]] M of hydronium ions, i.e. H[[SUB:3]]O[[SUP:+]].",
     [
       "4.000",
       "9.000",
@@ -1212,7 +1212,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2007 · Ph Buffer And Indicators",
-    "Given, [H[[SUB:3]]O[[SUP:+]].] = 1 $\\times$ 10[[SUP:$-$10]]\n\n$\\Rightarrow$ pH = 10\n\nAlso we know, pH + pOH = 14\n\n$\\Rightarrow$ pOH = 14 - pH = 14 - 10 = 4"
+    "Given, [H[[SUB:3]]O[[SUP:+]].] = 1 $\\times$ 10[[SUP:-10]]\n\n$\\Rightarrow$ pH = 10\n\nAlso we know, pH + pOH = 14\n\n$\\Rightarrow$ pOH = 14 - pH = 14 - 10 = 4"
   ],
   [
     "Which of the following pairs constitutes a buffer?",
@@ -1227,28 +1227,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "HNO[[SUB:2]] is a weak acid and NaNO[[SUB:2]] is its salt\nthus these two constitute to form an acidic buffer."
   ],
   [
-    "The hydrogen ion concentration of a 10[[SUP:$-$8]] M, HCl aqueous solution at 298 K (K[[SUB:w]] = 10[[SUP:$-$14]]) is",
+    "The hydrogen ion concentration of a 10[[SUP:-8]] M, HCl aqueous solution at 298 K (K[[SUB:w]] = 10[[SUP:-14]]) is",
     [
-      "1.0 $\\times$ 10[[SUP:$-$8]] M",
-      "1.0 $\\times$ 10[[SUP:$-$6]] M",
-      "1.0525 $\\times$ 10[[SUP:$-$7]] M",
-      "9.525 $\\times$ 10[[SUP:$-$8]] M"
+      "1.0 $\\times$ 10[[SUP:-8]] M",
+      "1.0 $\\times$ 10[[SUP:-6]] M",
+      "1.0525 $\\times$ 10[[SUP:-7]] M",
+      "9.525 $\\times$ 10[[SUP:-8]] M"
     ],
     3,
     "AIPMT 2006 · Ph Buffer And Indicators",
-    "In HCl solution [H[[SUP:+]]] = 10[[SUP:-8]] M\n\nAlso from water, [H[[SUP:+]]] = 10[[SUP:-7]] M\n\n$\\therefore$ Total [H[[SUP:+]]] = 10[[SUP:-8]] M + 10[[SUP:-7]] M\n\n= 1.1 ×10[[SUP:–7]] M\n\n$\\simeq$ 1.0525 $\\times$ 10[[SUP:$-$7]] M"
+    "In HCl solution [H[[SUP:+]]] = 10[[SUP:-8]] M\n\nAlso from water, [H[[SUP:+]]] = 10[[SUP:-7]] M\n\n$\\therefore$ Total [H[[SUP:+]]] = 10[[SUP:-8]] M + 10[[SUP:-7]] M\n\n= 1.1 ×10[[SUP:–7]] M\n\n$\\simeq$ 1.0525 $\\times$ 10[[SUP:-7]] M"
   ],
   [
-    "At 25[[SUP:o]]C, the dissociation constant of a base, BOH, is 1.0 $\\times$ 10[[SUP:$-$12]]. The concentration of hydroxyl ions in 0.01 M aqueous solution of the base would be",
+    "At 25[[SUP:o]]C, the dissociation constant of a base, BOH, is 1.0 $\\times$ 10[[SUP:-12]]. The concentration of hydroxyl ions in 0.01 M aqueous solution of the base would be",
     [
-      "1.0 $\\times$ 10[[SUP:$-$5]] mol L[[SUP:$-$1]]",
-      "1.0 $\\times$ 10[[SUP:$-$6]] mol L[[SUP:$-$1]]",
-      "2.0 $\\times$ 10[[SUP:$-$6]] mol L[[SUP:$-$1]]",
-      "1.0 $\\times$ 10[[SUP:$-$7]] mol L[[SUP:$-$1]]"
+      "1.0 $\\times$ 10[[SUP:-5]] mol L[[SUP:-1]]",
+      "1.0 $\\times$ 10[[SUP:-6]] mol L[[SUP:-1]]",
+      "2.0 $\\times$ 10[[SUP:-6]] mol L[[SUP:-1]]",
+      "1.0 $\\times$ 10[[SUP:-7]] mol L[[SUP:-1]]"
     ],
     4,
     "AIPMT 2005 · Ostwalds Dilution Law And Concept Of Acid And Base",
-    "[[TABLE]]\n[[TH]] || BOH || ⇌ || B[[SUP:+]] || + || OH[[SUP:-]]\nInitially || C || || 0 || || 0\nAt equilibbrium || C - C$\\alpha$ || || C$\\alpha$ || || C$\\alpha$\n[[/TABLE]]\n\n[OH[[SUP:-]]] = C$\\alpha$\n\n$\\Rightarrow$ [OH[[SUP:-]]] = $\\sqrt{K_{b}C}$\n\n$\\Rightarrow$ [OH[[SUP:-]]] = $\\sqrt{1\\times 10^{-12}\\times 10^{-2}}$\n\n= 1.0 $\\times$ 10[[SUP:$-$7]] mol L[[SUP:$-$1]]"
+    "[[TABLE]]\n[[TH]] || BOH || ⇌ || B[[SUP:+]] || + || OH[[SUP:-]]\nInitially || C || || 0 || || 0\nAt equilibbrium || C - C$\\alpha$ || || C$\\alpha$ || || C$\\alpha$\n[[/TABLE]]\n\n[OH[[SUP:-]]] = C$\\alpha$\n\n$\\Rightarrow$ [OH[[SUP:-]]] = $\\sqrt{K_{b}C}$\n\n$\\Rightarrow$ [OH[[SUP:-]]] = $\\sqrt{1\\times 10^{-12}\\times 10^{-2}}$\n\n= 1.0 $\\times$ 10[[SUP:-7]] mol L[[SUP:-1]]"
   ],
   [
     "H[[SUB:2]]S gas when passed through a solution of cations containing HCl precipitates the cations of second group of qualitative analysis but not those belonging to the fourth group. It is because",
@@ -1263,19 +1263,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "H[[SUB:2]]S ⇌ H[[SUP:+]] + HS[[SUP:–]]\n\nHCl ⇌ H[[SUP:+]] + Cl[[SUP:–]]\n\nIn presence of HCl this ionization of H[[SUB:2]]S is\nsuppressed due to the presence of extra H[[SUP:+]] ions\nfrom HCl and produces\nless amount of sulphide ions due to common\nion effect, thus HCl decreases the solubility\nof H[[SUB:2]]S which is sufficient to precipitate II[[SUP:nd]]\ngroup radicals."
   ],
   [
-    "The solubility product of a sparingly soluble salt AX[[SUB:2]] is 3.2 $\\times$ 10[[SUP:$-$11]]. Its solubility (in moles/L) is",
+    "The solubility product of a sparingly soluble salt AX[[SUB:2]] is 3.2 $\\times$ 10[[SUP:-11]]. Its solubility (in moles/L) is",
     [
-      "5.6 $\\times$ 10[[SUP:$-$6]]",
-      "3.1 $\\times$ 10[[SUP:$-$4]]",
-      "2 $\\times$ 10[[SUP:$-$4]]",
-      "4 $\\times$ 10[[SUP:$-$4]]"
+      "5.6 $\\times$ 10[[SUP:-6]]",
+      "3.1 $\\times$ 10[[SUP:-4]]",
+      "2 $\\times$ 10[[SUP:-4]]",
+      "4 $\\times$ 10[[SUP:-4]]"
     ],
     3,
     "AIPMT 2004 · Solubility Product And Common Ion Effect",
-    "[[TABLE]]\n[[TH]]AX[[SUB:2]] || ⇌ || A[[SUP:2+]] || + || 2X[[SUP:-]]\ns || || s || || 2s\n[[/TABLE]]\n\nK[[SUB:sp]] = = [A[[SUP:2+]]] [X[[SUP:–]]\n][[SUP:2]]\n= s × (2s)[[SUP:2]]\n= 4s[[SUP:3]]\n\n$\\Rightarrow$ 3.2 $\\times$ 10[[SUP:$-$11]] = 4s[[SUP:3]]\n\n$\\Rightarrow$ s[[SUP:3]]\n= 8 × 10[[SUP:–12]]\n\n$\\Rightarrow$ s = 2 × 10[[SUP:–4]] mol L[[SUP:–1]]"
+    "[[TABLE]]\n[[TH]]AX[[SUB:2]] || ⇌ || A[[SUP:2+]] || + || 2X[[SUP:-]]\ns || || s || || 2s\n[[/TABLE]]\n\nK[[SUB:sp]] = = [A[[SUP:2+]]] [X[[SUP:–]]\n][[SUP:2]]\n= s × (2s)[[SUP:2]]\n= 4s[[SUP:3]]\n\n$\\Rightarrow$ 3.2 $\\times$ 10[[SUP:-11]] = 4s[[SUP:3]]\n\n$\\Rightarrow$ s[[SUP:3]]\n= 8 × 10[[SUP:–12]]\n\n$\\Rightarrow$ s = 2 × 10[[SUP:–4]] mol L[[SUP:–1]]"
   ],
   [
-    "The rapid change of pH near the stoichiometric point of an acid-base titration is the basis of indicator detection. pH of the solution is related to ratio of the concentrations of the conjugate acid (HIn) and base (In[[SUP:$-$]]) forms of the indicator by the expression",
+    "The rapid change of pH near the stoichiometric point of an acid-base titration is the basis of indicator detection. pH of the solution is related to ratio of the concentrations of the conjugate acid (HIn) and base (In[[SUP:-]]) forms of the indicator by the expression",
     [
       "$\\log \\frac{[In^{-}]}{[HIn]}=pK_{In}-pH$",
       "$\\log \\frac{[HIn]}{[In^{-}]}=pK_{In}-pH$",
@@ -1287,24 +1287,24 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For an acid-base indicator\n\nH[[SUB:In]] ⇌ H[[SUP:+]] + In[[SUP:-]]\n\nK[[SUB:in]] = $\\frac{[H^{+}][In^{-}]}{[H_{in}]}$\n\n$\\Rightarrow$ $[H^{+}]=\\frac{K_{in}[In^{-}]}{[H_{in}]}$\n\nTake – log on both sides\n\n$-\\log [H^{+}]=-\\log (\\frac{K_{in}[In^{-}]}{[H_{in}]})$\n\n$\\Rightarrow$ pH = –log K[[SUB:In]] + $\\log \\frac{[In^{-}]}{[H_{in}]}$\n\n$\\Rightarrow$ pH = pK[[SUB:In]] + $\\log \\frac{[In^{-}]}{[H_{in}]}$\n\n$\\Rightarrow$ $\\log \\frac{[In^{-}]}{[H_{in}]}$ = pH - pK[[SUB:In]]"
   ],
   [
-    "The solubility product of AgI at 25[[SUP:o]]C is 1.0 $\\times$ 10[[SUP:$-$16]] mol[[SUP:2]] L[[SUP:$-$2]]. The solubility of AgI in 10[[SUP:$-$4]] N solution of KI at 25[[SUP:o]]C is approximately (in mol L[[SUP:$-$1]])",
+    "The solubility product of AgI at 25[[SUP:o]]C is 1.0 $\\times$ 10[[SUP:-16]] mol[[SUP:2]] L[[SUP:-2]]. The solubility of AgI in 10[[SUP:-4]] N solution of KI at 25[[SUP:o]]C is approximately (in mol L[[SUP:-1]])",
     [
-      "1.0 $\\times$ 10[[SUP:$-$16]]",
-      "1.0 $\\times$ 10[[SUP:$-$12]]",
-      "1.0 $\\times$ 10[[SUP:$-$10]]",
-      "1.0 $\\times$ 10[[SUP:$-$8]]"
+      "1.0 $\\times$ 10[[SUP:-16]]",
+      "1.0 $\\times$ 10[[SUP:-12]]",
+      "1.0 $\\times$ 10[[SUP:-10]]",
+      "1.0 $\\times$ 10[[SUP:-8]]"
     ],
     2,
     "AIPMT 2003 · Solubility Product And Common Ion Effect",
     "[[TABLE]]\n[[TH]]AgI || ⇌ || Ag[[SUP:+]] || + || I[[SUP:-]]\ns || || s || || s\n[[/TABLE]]\n\nK[[SUB:sp]] = s[[SUP:2]]\n\n$\\Rightarrow$ 1.0 × 10[[SUP:–16]] = s[[SUP:2]]\n\n$\\Rightarrow$ s = 1.0 × 10[[SUP:–8]] mol L[[SUP:–1]]\n\n$\\therefore$ [Ag[[SUP:+]]] = 1.0 × 10[[SUP:–8]] mol L[[SUP:–1]]\n\nAlso, in 10[[SUP:–4]] N KI solution,\n\n[I[[SUP:–1]]]\n= (10[[SUP:–4]] + 1.0 × 10[[SUP:–8]]) mol L[[SUP:–1]]\n\n$\\Rightarrow$ [I[[SUP:–1]]]\n= (10[[SUP:–4]]) mol L[[SUP:–1]]\n\n[As 1.0 × 10[[SUP:–8]] mol L[[SUP:–1]] << 1.0 × 10[[SUP:–4]] mol L[[SUP:–1]]]\n\n$\\therefore$ K[[SUB:sp]] of AgI = [Ag[[SUP:+]]][I[[SUP:–]]]\n\n= (1.0 × 10[[SUP:–8]])(10[[SUP:–4]])\n\n= 1.0 × 10[[SUP:–12]] mol L[[SUP:–1]]"
   ],
   [
-    "Solubility of MX[[SUB:2]] type electrolytes is 0.5 $\\times$ 10[[SUP:$-$4]] mole/lit., then find out K[[SUB:sp]] of electrolytes.",
+    "Solubility of MX[[SUB:2]] type electrolytes is 0.5 $\\times$ 10[[SUP:-4]] mole/lit., then find out K[[SUB:sp]] of electrolytes.",
     [
-      "5 $\\times$ 10[[SUP:$-$12]]",
-      "25 $\\times$ 10[[SUP:$-$10]]",
-      "1 $\\times$ 10[[SUP:$-$13]]",
-      "5 $\\times$ 10[[SUP:$-$13]]"
+      "5 $\\times$ 10[[SUP:-12]]",
+      "25 $\\times$ 10[[SUP:-10]]",
+      "1 $\\times$ 10[[SUP:-13]]",
+      "5 $\\times$ 10[[SUP:-13]]"
     ],
     4,
     "AIPMT 2002 · Solubility Product And Common Ion Effect",
@@ -1335,36 +1335,36 @@ const RAW_PYQS: RawPyqTuple[] = [
     "NH[[SUB:4]]OH and NH[[SUB:4]]Cl constitute to form a basic\nbuffer.\n\npOH = pK[[SUB:b]] + log $\\frac{[Salt]}{[Base]}$\n\nWe know, pOH+ pH = 14 or pOH = 14 – pH\n\n$\\therefore$ 14 - pH - $\\log \\frac{[Salt]}{[Base]}$ = pK[[SUB:b]]\n\n$\\Rightarrow$ 14 - 9.25 - $\\log \\frac{0.1}{0.1}$ = pK[[SUB:b]]\n\n$\\Rightarrow$ 14 – 9.25 – 0 = pK[[SUB:b]]\n\n$\\Rightarrow$ pK[[SUB:b]] = 4.75"
   ],
   [
-    "In HS[[SUP:$-$]], I[[SUP:$-$]], R $-$ NH[[SUB:2]], NH[[SUB:3]] order of proton accepting tendency will be",
+    "In HS[[SUP:-]], I[[SUP:-]], R $-$ NH[[SUB:2]], NH[[SUB:3]] order of proton accepting tendency will be",
     [
-      "I[[SUP:$-$]] > NH[[SUB:3]] > R $-$ NH[[SUB:2]] > HS[[SUP:$-$]]",
-      "NH[[SUB:3]] > R $-$ NH[[SUB:2]] > HS[[SUP:$-$]] > I[[SUP:$-$]]",
-      "R $-$ NH[[SUB:2]] > NH[[SUB:3]] > HS[[SUP:$-$]] > I[[SUP:$-$]]",
-      "HS[[SUP:$-$]] > R $-$ NH[[SUB:2]] > NH[[SUB:3]] > I[[SUP:$-$]]"
+      "I[[SUP:-]] > NH[[SUB:3]] > R $-$ NH[[SUB:2]] > HS[[SUP:-]]",
+      "NH[[SUB:3]] > R $-$ NH[[SUB:2]] > HS[[SUP:-]] > I[[SUP:-]]",
+      "R $-$ NH[[SUB:2]] > NH[[SUB:3]] > HS[[SUP:-]] > I[[SUP:-]]",
+      "HS[[SUP:-]] > R $-$ NH[[SUB:2]] > NH[[SUB:3]] > I[[SUP:-]]"
     ],
     3,
     "AIPMT 2001 · Ostwalds Dilution Law And Concept Of Acid And Base",
-    "Strong base has higher tendency to accept\nthe proton. Increasing order of base and hence\nthe order of accepting tendency of proton is\n\nR $-$ NH[[SUB:2]] > NH[[SUB:3]] > HS[[SUP:$-$]] > I[[SUP:$-$]]"
+    "Strong base has higher tendency to accept\nthe proton. Increasing order of base and hence\nthe order of accepting tendency of proton is\n\nR $-$ NH[[SUB:2]] > NH[[SUB:3]] > HS[[SUP:-]] > I[[SUP:-]]"
   ],
   [
-    "Ionisation constant of CH[[SUB:3]]COOH is 1.7 $\\times$ 10[[SUP:$-$5]] and concentration of H[[SUP:+]] ions is 3.4 $\\times$ 10[[SUP:$-$4]]. Then find out initial concentration of CH[[SUB:3]]COOH molecules.",
+    "Ionisation constant of CH[[SUB:3]]COOH is 1.7 $\\times$ 10[[SUP:-5]] and concentration of H[[SUP:+]] ions is 3.4 $\\times$ 10[[SUP:-4]]. Then find out initial concentration of CH[[SUB:3]]COOH molecules.",
     [
-      "3.4 $\\times$ 10[[SUP:$-$4]]",
-      "3.4 $\\times$ 10[[SUP:$-$3]]",
-      "6.8 $\\times$ 10[[SUP:$-$4]]",
-      "6.8 $\\times$ 10[[SUP:$-$3]]"
+      "3.4 $\\times$ 10[[SUP:-4]]",
+      "3.4 $\\times$ 10[[SUP:-3]]",
+      "6.8 $\\times$ 10[[SUP:-4]]",
+      "6.8 $\\times$ 10[[SUP:-3]]"
     ],
     4,
     "AIPMT 2001 · Ostwalds Dilution Law And Concept Of Acid And Base",
     "CH[[SUB:3]]COOH ⇌ CH[[SUB:3]]COO[[SUP:–]]\n+ H[[SUP:+]]\n\nK[[SUB:c]] = $\\frac{[CH_{3}COO^{-}][H^{+}]}{[CH_{3}COOH]}$\n\n$\\Rightarrow$ [CH[[SUB:3]]COOH] = $\\frac{3.4\\times 10^{-4}\\times 3.4\\times 10^{-4}}{1.7\\times 10^{-5}}$\n\n= 6.8 × 10[[SUP:–3]]"
   ],
   [
-    "Solubility of M[[SUB:2]]S salt is 3.5 $\\times$ 10[[SUP:$-$6]] then find out solubility product.",
+    "Solubility of M[[SUB:2]]S salt is 3.5 $\\times$ 10[[SUP:-6]] then find out solubility product.",
     [
-      "1.7 $\\times$ 10[[SUP:$-$6]]",
-      "1.7 $\\times$ 10[[SUP:$-$16]]",
-      "1.7 $\\times$ 10[[SUP:$-$18]]",
-      "1.7 $\\times$ 10[[SUP:$-$12]]"
+      "1.7 $\\times$ 10[[SUP:-6]]",
+      "1.7 $\\times$ 10[[SUP:-16]]",
+      "1.7 $\\times$ 10[[SUP:-18]]",
+      "1.7 $\\times$ 10[[SUP:-12]]"
     ],
     2,
     "AIPMT 2001 · Solubility Product And Common Ion Effect",
@@ -1383,11 +1383,11 @@ const RAW_PYQS: RawPyqTuple[] = [
     "In polyprotic acids the loss of second\nproton occurs much less readily than the first.\nUsually the K[[SUB:a]] values for successive loss of\nprotons from these acids differ by at least a factor\nof 10[[SUP:–3]].\n\n$\\therefore$ K[[SUB:a1]] > K[[SUB:a2]]"
   ],
   [
-    "Conjugate acid of NH[[SUB:2]][[SUP:$-$]] is",
+    "Conjugate acid of NH[[SUB:2]][[SUP:-]] is",
     [
       "NH[[SUB:4]]OH",
       "NH[[SUB:4]][[SUP:+]]",
-      "NH[[SUB:2]][[SUP:$-$]]",
+      "NH[[SUB:2]][[SUP:-]]",
       "NH[[SUB:3]]"
     ],
     4,

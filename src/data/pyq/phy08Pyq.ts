@@ -387,7 +387,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Total mechanical energy of satellite is given by\n\nE = – GMm/2r\n\nHere, r = R + h\n\nAnd, GM = g[[SUB:o]]R[[SUP:2]]\n\nSo, E = – mg[[SUB:o]]R[[SUP:2]]/2(R+h)"
   ],
   [
-    "At what height from the surface of earth the gravitation potential and the value of g are $-$5.4 $\\times$ 10[[SUP:7]] J kg[[SUP:$-$1]] and 6.0 m s[[SUP:$-$2]] respectively? Take the radius of earth as 6400 km.",
+    "At what height from the surface of earth the gravitation potential and the value of g are $-$5.4 $\\times$ 10[[SUP:7]] J kg[[SUP:-1]] and 6.0 m s[[SUP:-2]] respectively? Take the radius of earth as 6400 km.",
     [
       "1400 km",
       "2000 km",
@@ -411,12 +411,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "As we know, escape velocity,\n\n${V}_{e}=\\sqrt{\\frac{2GM}{R}}=\\sqrt{\\frac{2G}{R}.(\\frac{4}{3}\\pi{R}^3\\rho)}\\propto R\\sqrt{\\rho}$\n\n$\\therefore$ $\\frac{{V}_{e}}{{V}_{p}}=\\frac{{R}_{e}}{{R}_{p}}\\sqrt{\\frac{{\\rho}_{e}}{{\\rho}_{p}}}$\n\n$\\Rightarrow\\frac{{V}_{e}}{{V}_{p}}=\\frac{{R}_{e}}{2{R}_{e}}\\sqrt{\\frac{{\\rho}_{e}}{2{\\rho}_{e}}}$\n\n$\\therefore$ Ration $\\frac{{V}_{e}}{{V}_{p}}=1:2\\sqrt{2}$"
   ],
   [
-    "A remote-sensing satellite of earth revolves in a circular orbit at a height of 0.25 $\\times$ 10[[SUP:6]] m above the surface of earth. If earth's radius is 6.38 $\\times$ 10[[SUP:6]] m and g = 9.8 ms[[SUP:$-$2]], then the orbital speed of the satellite is",
+    "A remote-sensing satellite of earth revolves in a circular orbit at a height of 0.25 $\\times$ 10[[SUP:6]] m above the surface of earth. If earth's radius is 6.38 $\\times$ 10[[SUP:6]] m and g = 9.8 ms[[SUP:-2]], then the orbital speed of the satellite is",
     [
-      "9.13 km s[[SUP:$-$1]]",
-      "6.67 km s[[SUP:$-$1]]",
-      "7.76 km s[[SUP:$-$1]]",
-      "8.56 km s[[SUP:$-$1]]"
+      "9.13 km s[[SUP:-1]]",
+      "6.67 km s[[SUP:-1]]",
+      "7.76 km s[[SUP:-1]]",
+      "8.56 km s[[SUP:-1]]"
     ],
     3,
     "AIPMT 2015 · Escape Speed And Motion of Satellites",
@@ -449,9 +449,9 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "A black hole is an object whose gravitational field is so strong that even light cannot escape from it. To what approximate radius would earth (mass = 5.98 $\\times$ 10[[SUP:24]] kg) have to be compressed to be a black hole?",
     [
-      "10[[SUP:$-$9]] m",
-      "10[[SUP:$-$6]] m",
-      "10[[SUP:$-$2]] m",
+      "10[[SUP:-9]] m",
+      "10[[SUP:-6]] m",
+      "10[[SUP:-2]] m",
       "100 m"
     ],
     3,

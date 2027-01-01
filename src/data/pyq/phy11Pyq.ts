@@ -483,7 +483,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Simple harmonic motion is defined as follows\n\nAcceleration $\\frac{{d}^2y}{d{t}^2}=-{\\omega}^2x$\n\nThe negative sign is very important in simple harmonic motion. Acceleration is independent of any initial displacement of equilibrium position.\n\nThen acceleration = $-{\\omega}^2x$."
   ],
   [
-    "Two simple harmonic motions of angular frequency 100 and 1000 rad s[[SUP:$-$1]] have the same displacement amplitude. The ratio of their maximum acceleration is",
+    "Two simple harmonic motions of angular frequency 100 and 1000 rad s[[SUP:-1]] have the same displacement amplitude. The ratio of their maximum acceleration is",
     [
       "$1:{10}^3$",
       "$1:{10}^4$",

@@ -183,16 +183,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Since $E^{0}_{OP}$ of Al is more than Co[[SUP:2+]], so at anode Al will oxidise and at cathode Co[[SUP:3+]] will reduce.\n$E^{0}_{Cell}=(E^{0}_{Cathode})_{RP}-(E^{0}_{Anode})_{RP}$\n$=E^{0}_{Co^{3+}/Co^{2+}}-E^{0}_{Al^{3+}/Al}$\n$=(1.81)-(-1.66)$\n$=+3.47\\ V$"
   ],
   [
-    "Standard electrode potential for the cell with cell reaction\nZn(s) + Cu[[SUP:2+]](aq) $\\rightarrow$ Zn[[SUP:2+]](aq) + Cu(s)\nis 1.1 V. Calculate the standard Gibbs energy change for the cell reaction. (Given F = 96487 C mol[[SUP:$-$1]])",
+    "Standard electrode potential for the cell with cell reaction\nZn(s) + Cu[[SUP:2+]](aq) $\\rightarrow$ Zn[[SUP:2+]](aq) + Cu(s)\nis 1.1 V. Calculate the standard Gibbs energy change for the cell reaction. (Given F = 96487 C mol[[SUP:-1]])",
     [
-      "$-$200.27 J mol[[SUP:$-$1]]",
-      "$-$200.27 kJ mol[[SUP:$-$1]]",
-      "$-$212.27 kJ mol[[SUP:$-$1]]",
-      "$-$212.27 J mol[[SUP:$-$1]]"
+      "$-$200.27 J mol[[SUP:-1]]",
+      "$-$200.27 kJ mol[[SUP:-1]]",
+      "$-$212.27 kJ mol[[SUP:-1]]",
+      "$-$212.27 J mol[[SUP:-1]]"
     ],
     3,
     "NEET 2022 Phase 2 · Electrochemical Series Cell And Their Emf",
-    "Zn(s) + Cu[[SUP:2+]](aq) $\\rightarrow$ Zn[[SUP:2+]](aq) + Cu(s)\nE${}_{cell}^{0}$ = 1.1 V\n$\\Delta$G${}^{\\circ }$ = $-$nFE${}_{cell}^{0}$\n$\\therefore$ n = 2\n$\\Delta$G${}^{\\circ }$ = $-$2 $\\times$ 96487 $\\times$ 1.1\n$\\Delta$G${}^{\\circ }$ = $-$212271.4 J mol[[SUP:$-$1]]\n$\\Delta$G${}^{\\circ }$ = $-$212.27 kJ mol[[SUP:$-$1]]"
+    "Zn(s) + Cu[[SUP:2+]](aq) $\\rightarrow$ Zn[[SUP:2+]](aq) + Cu(s)\nE${}_{cell}^{0}$ = 1.1 V\n$\\Delta$G${}^{\\circ }$ = $-$nFE${}_{cell}^{0}$\n$\\therefore$ n = 2\n$\\Delta$G${}^{\\circ }$ = $-$2 $\\times$ 96487 $\\times$ 1.1\n$\\Delta$G${}^{\\circ }$ = $-$212271.4 J mol[[SUP:-1]]\n$\\Delta$G${}^{\\circ }$ = $-$212.27 kJ mol[[SUP:-1]]"
   ],
   [
     "At 298 K, the standard electrode potentials of Cu[[SUP:2+]] / Cu, Zn[[SUP:2+]] / Zn, Fe[[SUP:2+]] / Fe and Ag[[SUP:+]] / Ag are 0.34 V, $-$0.76 V, $-$0.44 V and 0.80 V, respectively.\nOn the basis of standard electrode potential, predict which of the following reaction cannot occur?",
@@ -231,28 +231,28 @@ const RAW_PYQS: RawPyqTuple[] = [
     "To determine the electromotive force (EMF) of the given cell reaction at 298 K:\nReaction: Ni(s) + 2Ag[[SUP:+]] (0.001 M) → Ni[[SUP:2+]] (0.001 M) + 2Ag(s)\nGiven data:\nStandard cell potential, E°[[SUB:cell]] = 10.5 V\nValue at 298 K, $\\frac{2.303RT}{F}$ = 0.059\nUsing the Nernst equation to find the cell potential, E[[SUB:cell]]:\n$E_{cell}=E^{o}_{cell}-\\frac{0.059}{n}\\log \\frac{[\\text{Ni}^{2+}]}{[\\text{Ag}^{+}]^{2}}$\nWhere:\n\n• n = number of moles of electrons transferred = 2\n\n• $[\\text{Ni}^{2+}]=0.001\\ \\text{M}$\n\n• $[\\text{Ag}^{+}]=0.001\\ \\text{M}$\n\nSubstituting the values:\n$E_{cell}=10.5-\\frac{0.059}{2}\\log \\frac{(10^{-3})}{(10^{-3})^{2}}$\n$=10.5-0.0295\\log (10^{3})$\n$=10.5-0.0295\\times 3$\n$=10.5-0.0885$\n$=10.4115\\ \\text{V}$\nTherefore, the EMF of the cell is 10.4115 V."
   ],
   [
-    "The molar conductance of NaCl, HCl and CH[[SUB:3]]COONa at infinite dilution are 126.45, 426.16 and 91.0 S cm[[SUP:2]] mol[[SUP:$-$1]] respectively. The molar conductance of CH[[SUB:3]]COOH at infinite dilution is. Choose the right option for your answer.",
+    "The molar conductance of NaCl, HCl and CH[[SUB:3]]COONa at infinite dilution are 126.45, 426.16 and 91.0 S cm[[SUP:2]] mol[[SUP:-1]] respectively. The molar conductance of CH[[SUB:3]]COOH at infinite dilution is. Choose the right option for your answer.",
     [
-      "540.48 S cm[[SUP:2]] mol[[SUP:$-$1]]",
-      "201.28 S cm[[SUP:2]] mol[[SUP:$-$1]]",
-      "390.71 S cm[[SUP:2]] mol[[SUP:$-$1]]",
-      "698.28 S cm[[SUP:2]] mol[[SUP:$-$1]]"
+      "540.48 S cm[[SUP:2]] mol[[SUP:-1]]",
+      "201.28 S cm[[SUP:2]] mol[[SUP:-1]]",
+      "390.71 S cm[[SUP:2]] mol[[SUP:-1]]",
+      "698.28 S cm[[SUP:2]] mol[[SUP:-1]]"
     ],
     3,
     "NEET 2021 · Conductance And Electrolysis",
-    "According to Kohlrausch law of independent migration of ions.\n\n$\\Lambda _{m}^{o}(CH_{3}COOH)$\n\n$=\\Lambda _{m}^{o}(CH_{3}COONa)+\\Lambda _{m}^{o}(HCl)-\\Lambda _{m}^{o}(NaCl)$\n\n= 91.0 S cm[[SUP:2]] mol[[SUP:$-$1]] + 426.16 S cm[[SUP:2]] mol[[SUP:$-$1]] $-$ 126.45 S cm[[SUP:2]] mol[[SUP:$-$1]]\n\n= 390.71 S cm[[SUP:2]] mol[[SUP:$-$1]]"
+    "According to Kohlrausch law of independent migration of ions.\n\n$\\Lambda _{m}^{o}(CH_{3}COOH)$\n\n$=\\Lambda _{m}^{o}(CH_{3}COONa)+\\Lambda _{m}^{o}(HCl)-\\Lambda _{m}^{o}(NaCl)$\n\n= 91.0 S cm[[SUP:2]] mol[[SUP:-1]] + 426.16 S cm[[SUP:2]] mol[[SUP:-1]] $-$ 126.45 S cm[[SUP:2]] mol[[SUP:-1]]\n\n= 390.71 S cm[[SUP:2]] mol[[SUP:-1]]"
   ],
   [
-    "The molar conductivity of 0.007 M acetic acid is 20 S cm[[SUP:2]] mol[[SUP:$-$1]]. What is the dissociation constant of acetic acid? Choose the correct option.\n\n[$\\Lambda _{H^{+}}^{o}$ = 350 S cm[[SUP:2]] mol[[SUP:$-$1]]\n\n$\\Lambda _{CH_{3}COO^{-}}^{o}$ = 50 S cm[[SUP:2]] mol[[SUP:$-$1]]]",
+    "The molar conductivity of 0.007 M acetic acid is 20 S cm[[SUP:2]] mol[[SUP:-1]]. What is the dissociation constant of acetic acid? Choose the correct option.\n\n[$\\Lambda _{H^{+}}^{o}$ = 350 S cm[[SUP:2]] mol[[SUP:-1]]\n\n$\\Lambda _{CH_{3}COO^{-}}^{o}$ = 50 S cm[[SUP:2]] mol[[SUP:-1]]]",
     [
-      "2.50 $\\times$ 10[[SUP:$-$5]] mol L[[SUP:$-$1]]",
-      "1.75 $\\times$ 10[[SUP:$-$4]] mol L[[SUP:$-$1]]",
-      "2.50 $\\times$ 10[[SUP:$-$4]] mol L[[SUP:$-$1]]",
-      "1.75 $\\times$ 10[[SUP:$-$5]] mol L[[SUP:$-$1]]"
+      "2.50 $\\times$ 10[[SUP:-5]] mol L[[SUP:-1]]",
+      "1.75 $\\times$ 10[[SUP:-4]] mol L[[SUP:-1]]",
+      "2.50 $\\times$ 10[[SUP:-4]] mol L[[SUP:-1]]",
+      "1.75 $\\times$ 10[[SUP:-5]] mol L[[SUP:-1]]"
     ],
     4,
     "NEET 2021 · Conductance And Electrolysis",
-    "$\\Lambda _{m}$ = 20 S cm[[SUP:2]] mol[[SUP:$-$1]]\n\nAccording to Kohlrausch’s law,\n\n$\\Lambda _{mCH_{3}COOH}^{o}=\\Lambda _{CH_{3}COO^{-}}^{o}+\\Lambda _{mH^{+}}^{o}$\n\n= 50 + 350 = 400 S cm[[SUP:2]] mol[[SUP:$-$1]]\n\nDegree of dissociation,\n\n$\\alpha =\\frac{\\Lambda _{m}}{\\Lambda _{m}^{o}}=\\frac{20}{400}=\\frac{1}{20}$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d708073cd217.webp]]\n\n$K_{a}=\\frac{C\\alpha ^{2}}{1-\\alpha}\\simeq C\\alpha ^{2}$\n\nAs $\\alpha$ << 1 so 1 - $\\alpha$ $\\approx$ 1\n\n$=7\\times 10^{-3}\\times (\\frac{1}{20})^{2}$\n\n$=7\\times 10^{-3}\\times \\frac{1}{4}\\times 10^{-2}$\n\n$=1.75\\times 10^{-5}$ mol L[[SUP:-1]]"
+    "$\\Lambda _{m}$ = 20 S cm[[SUP:2]] mol[[SUP:-1]]\n\nAccording to Kohlrausch’s law,\n\n$\\Lambda _{mCH_{3}COOH}^{o}=\\Lambda _{CH_{3}COO^{-}}^{o}+\\Lambda _{mH^{+}}^{o}$\n\n= 50 + 350 = 400 S cm[[SUP:2]] mol[[SUP:-1]]\n\nDegree of dissociation,\n\n$\\alpha =\\frac{\\Lambda _{m}}{\\Lambda _{m}^{o}}=\\frac{20}{400}=\\frac{1}{20}$\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_d708073cd217.webp]]\n\n$K_{a}=\\frac{C\\alpha ^{2}}{1-\\alpha}\\simeq C\\alpha ^{2}$\n\nAs $\\alpha$ << 1 so 1 - $\\alpha$ $\\approx$ 1\n\n$=7\\times 10^{-3}\\times (\\frac{1}{20})^{2}$\n\n$=7\\times 10^{-3}\\times \\frac{1}{4}\\times 10^{-2}$\n\n$=1.75\\times 10^{-5}$ mol L[[SUP:-1]]"
   ],
   [
     "In a typical fuel cell, the reactants (R) and product (P) are",
@@ -300,7 +300,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2020 Phase 1 · Conductance And Electrolysis",
-    "1 equivalent of any substance is deposited by 1F of charge.\nWe have 20g calcium.\nNo. of equivalent = $\\frac{givenmass}{equivalentmass}$\n\nCa[[SUP:2+]] + 2e[[SUP:$-$]] $\\rightarrow$ Ca(s)\nv.f. = 2\nAccording to Faraday's 1st law\nCharge passed in Faraday = g. equivalent of product\n= $\\frac{20}{40}\\times 2$ = 1 F\nSo, 1 F of charge is required."
+    "1 equivalent of any substance is deposited by 1F of charge.\nWe have 20g calcium.\nNo. of equivalent = $\\frac{givenmass}{equivalentmass}$\n\nCa[[SUP:2+]] + 2e[[SUP:-]] $\\rightarrow$ Ca(s)\nv.f. = 2\nAccording to Faraday's 1st law\nCharge passed in Faraday = g. equivalent of product\n= $\\frac{20}{40}\\times 2$ = 1 F\nSo, 1 F of charge is required."
   ],
   [
     "Following limiting molar conductivities are given as\n$\\lambda _{m}^{\\circ }(\\mathrm{H}_{2}\\mathrm{SO}_{4})=x\\ \\mathrm{S}\\ \\mathrm{cm}^{2}\\ \\mathrm{mol}^{-1}$\n$\\lambda _{m}^{\\circ }(\\mathrm{K}_{2}\\mathrm{SO}_{4})=y\\ \\mathrm{S}\\ \\mathrm{cm}^{2}\\ \\mathrm{mol}^{-1}$\n$\\lambda _{m}^{\\circ }(\\mathrm{CH}_{3}\\mathrm{COOK})=z\\ \\mathrm{S}\\ \\mathrm{cm}^{2}\\ \\mathrm{mol}^{-1}$\n$\\lambda _{m}^{\\circ }$ (in $\\mathrm{S}\\ \\mathrm{cm}^{2}\\ \\mathrm{mol}^{-1}$) for $\\mathrm{CH}_{3}\\mathrm{COOH}$ will be",
@@ -375,7 +375,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "E[[SUB:cell]] = E[[SUP:o]] - $\\frac{0.059}{n}\\log \\frac{[Zn^{2+}]}{[Cu^{2+}]}$\n\nE[[SUB:1]] = E[[SUP:o]] - $\\frac{0.059}{2}\\log \\frac{0.01}{1}$\n\n= E[[SUP:o]] - $\\frac{0.059}{2}(-2)\\log 10$\n\nE[[SUB:1]] = E[[SUP:o]] + 0.059\n\nE[[SUB:2]] = E[[SUP:o]] - $\\frac{0.059}{2}\\log \\frac{1}{0.01}$\n\n$\\Rightarrow$ E[[SUB:2]] = E[[SUP:o]] - $\\frac{0.059}{2}\\log 100$\n\n$\\Rightarrow$ E[[SUB:2]] = E[[SUP:o]] - 0.059\n\n$\\therefore$ E[[SUB:1]] > E[[SUB:2]]"
   ],
   [
-    "The molar conductivity of a 0.5 mol/dm[[SUP:3]] solution of AgNO[[SUB:3]] with electrolytic conductivity of 5.76 $\\times$ 10[[SUP:$-$3]] S cm[[SUP:$-$1]] at 298 K is",
+    "The molar conductivity of a 0.5 mol/dm[[SUP:3]] solution of AgNO[[SUB:3]] with electrolytic conductivity of 5.76 $\\times$ 10[[SUP:-3]] S cm[[SUP:-1]] at 298 K is",
     [
       "2.88 S cm[[SUP:2]]/mol",
       "11.52 S cm[[SUP:2]]/mol",
@@ -411,7 +411,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "We know that\n\n$\\Delta$G[[SUP:o]] = –nFE[[SUP:o]][[SUB:cell]]\n\nE[[SUP:o]][[SUB:cell]] = -ve then $\\Delta$G[[SUP:o]] = +ve or $\\Delta$G[[SUP:o]] > 0\n\n$\\Delta$G[[SUP:o]] = -2.303 RT log K[[SUB:eq]]\n\nFor $\\Delta$G[[SUP:o]] = +ve, log K[[SUB:eq]] is negative, so K[[SUB:eq]] < 1."
   ],
   [
-    "The number of electrons delivered at the cathode during electrolysis by a current of 1 ampere in 60 seconds is (charge on electron = 1.60 $\\times$ 10[[SUP:$-$19]]C)",
+    "The number of electrons delivered at the cathode during electrolysis by a current of 1 ampere in 60 seconds is (charge on electron = 1.60 $\\times$ 10[[SUP:-19]]C)",
     [
       "6 $\\times$ 10[[SUP:23]]",
       "6 $\\times$ 10[[SUP:20]]",
@@ -437,10 +437,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The pressure of H[[SUB:2]] required to make the potential of H[[SUB:2]]-electrode zero in pure water at 298 K is",
     [
-      "10[[SUP:$-$10]] atm",
-      "10[[SUP:$-$4]] atm",
-      "10[[SUP:$-$14]] atm",
-      "10[[SUP:$-$12]] atm"
+      "10[[SUP:-10]] atm",
+      "10[[SUP:-4]] atm",
+      "10[[SUP:-14]] atm",
+      "10[[SUP:-12]] atm"
     ],
     3,
     "NEET 2016 Phase 1 · Electrochemical Series Cell And Their Emf",
@@ -495,7 +495,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "We know, from Faraday’s second law\n\n$\\frac{W_{Ag}}{E_{Ag}}=\\frac{W_{O2}}{E_{O2}}$\n\n$\\Rightarrow$ $\\frac{W_{Ag}}{108}=\\frac{\\frac{5600}{22400}\\times 32}{8}$\n\n$\\Rightarrow$ $\\frac{W_{Ag}}{108}=\\frac{8}{8}$\n\n$\\Rightarrow$ $W_{Ag}=108$ g"
   ],
   [
-    "Consider the half-cell reduction reaction\n\nMn[[SUP:2+]] + 2e[[SUP:$-$]] $\\rightarrow$ Mn, E[[SUP:o]] = $-$1.18 V\n\nMn[[SUP:2+]] $\\rightarrow$ Mn[[SUP:3+]] + e[[SUP:$-$]], E[[SUP:o]] = $-$ 1.51 V\n\nThe $E$[[SUP:o]] for the reaction 3 Mn[[SUP:2+]] $\\rightarrow$ Mn[[SUP:o]] + 2Mn[[SUP:3+]], and possibility of the forward reaction are respectively",
+    "Consider the half-cell reduction reaction\n\nMn[[SUP:2+]] + 2e[[SUP:-]] $\\rightarrow$ Mn, E[[SUP:o]] = $-$1.18 V\n\nMn[[SUP:2+]] $\\rightarrow$ Mn[[SUP:3+]] + e[[SUP:-]], E[[SUP:o]] = $-$ 1.51 V\n\nThe $E$[[SUP:o]] for the reaction 3 Mn[[SUP:2+]] $\\rightarrow$ Mn[[SUP:o]] + 2Mn[[SUP:3+]], and possibility of the forward reaction are respectively",
     [
       "$-$ 4.18 V and yes",
       "+ 0.33 V and yes",
@@ -504,7 +504,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2013 (Karnataka) · Electrochemical Series Cell And Their Emf",
-    "Mn[[SUP:2+]] + 2e[[SUP:$-$]] $\\rightarrow$ Mn, E[[SUP:o]] = $-$1.18 V\n\nMn[[SUP:2+]] $\\rightarrow$ Mn[[SUP:3+]] + e[[SUP:$-$]], E[[SUP:o]] = $-$ 1.51 V\n\n3Mn[[SUP:2+]] $\\rightarrow$ Mn[[SUP:o]] + 2Mn[[SUP:3+]], $\\Delta$E[[SUP:o]] = - 1.18 - 1.51 = $-$ 2.69 V\n\nSince $\\Delta$E° is negative,\n\n$\\therefore$ $\\Delta$G = –nFE°, $\\Delta$G will have positive value so,\nforward reaction is not possible."
+    "Mn[[SUP:2+]] + 2e[[SUP:-]] $\\rightarrow$ Mn, E[[SUP:o]] = $-$1.18 V\n\nMn[[SUP:2+]] $\\rightarrow$ Mn[[SUP:3+]] + e[[SUP:-]], E[[SUP:o]] = $-$ 1.51 V\n\n3Mn[[SUP:2+]] $\\rightarrow$ Mn[[SUP:o]] + 2Mn[[SUP:3+]], $\\Delta$E[[SUP:o]] = - 1.18 - 1.51 = $-$ 2.69 V\n\nSince $\\Delta$E° is negative,\n\n$\\therefore$ $\\Delta$G = –nFE°, $\\Delta$G will have positive value so,\nforward reaction is not possible."
   ],
   [
     "How many gram of cobalt metal will be deposited when a solution of cobalt (II) chloride is electrolyzed with a current of 10 amperes for 109 minutes (1 Faraday = 96,500 C; Atomic mass of Co = 59 u)",
@@ -519,7 +519,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "W = $\\frac{IEt}{96500}$\n\n= $\\frac{10\\times 109\\times 60\\times 59}{2\\times 96500}$\n\n= 20"
   ],
   [
-    "At 25[[SUP:o]]C molar conductance of 0.1 molar aqueous solution of ammonium hydroxide is 9.54 ohm[[SUP:$-$1]] cm[[SUP:2]] mol[[SUP:$-$1]] and at infinite dilution its molar conductance is 238 ohm[[SUP:$-$1]] cm[[SUP:2]] mol[[SUP:$-$1]]. The degree of ionisation of ammonium hydroxide at the same concentration and temperature is",
+    "At 25[[SUP:o]]C molar conductance of 0.1 molar aqueous solution of ammonium hydroxide is 9.54 ohm[[SUP:-1]] cm[[SUP:2]] mol[[SUP:-1]] and at infinite dilution its molar conductance is 238 ohm[[SUP:-1]] cm[[SUP:2]] mol[[SUP:-1]]. The degree of ionisation of ammonium hydroxide at the same concentration and temperature is",
     [
       "4.008%",
       "40.800%",
@@ -531,7 +531,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Degree of dissociation($\\alpha$) = $\\frac{9.54}{238}$ = 0.04008 = 4.008%"
   ],
   [
-    "A button cell used in watches function as following.\n\nZn[[SUB:(s)]] + Ag[[SUB:2]]O[[SUB:(s)]] + H[[SUB:2]]O[[SUB:(l)]] $\\rightleftharpoons$ 2Ag[[SUB:(s)]] + Zn[[SUP:2+]][[SUB:(aq)]] + 2OH[[SUP:$-$]][[SUB:(aq)]]\n\nIf half cell potentials are\n\nZn[[SUP:2+]][[SUB:(aq)]] + 2e[[SUP:$-$]] $\\rightarrow$ Zn[[SUB:(s)]];  E[[SUP:o]] = $-$0.76 V\n\nAg[[SUB:2]]O[[SUB:(s)]] + H[[SUB:2]]O[[SUB:(l)]] + 2e[[SUP:$-$]] $\\rightarrow$ 2Ag[[SUB:(s)]] + 2OH[[SUP:$-$]][[SUB:(aq),]] E[[SUP:o]] = 0.34 V\n\nThe cell potential will be",
+    "A button cell used in watches function as following.\n\nZn[[SUB:(s)]] + Ag[[SUB:2]]O[[SUB:(s)]] + H[[SUB:2]]O[[SUB:(l)]] $\\rightleftharpoons$ 2Ag[[SUB:(s)]] + Zn[[SUP:2+]][[SUB:(aq)]] + 2OH[[SUP:-]][[SUB:(aq)]]\n\nIf half cell potentials are\n\nZn[[SUP:2+]][[SUB:(aq)]] + 2e[[SUP:-]] $\\rightarrow$ Zn[[SUB:(s)]];  E[[SUP:o]] = $-$0.76 V\n\nAg[[SUB:2]]O[[SUB:(s)]] + H[[SUB:2]]O[[SUB:(l)]] + 2e[[SUP:-]] $\\rightarrow$ 2Ag[[SUB:(s)]] + 2OH[[SUP:-]][[SUB:(aq),]] E[[SUP:o]] = 0.34 V\n\nThe cell potential will be",
     [
       "0.84 V",
       "1.34 V",
@@ -540,7 +540,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "NEET 2013 · Batteries Fuel Cells And Corrosion",
-    "At anode :Zn[[SUP:2+]][[SUB:(aq)]] + 2e[[SUP:$-$]] $\\rightarrow$ Zn[[SUB:(s)]];  E[[SUP:o]] = $-$0.76 V\n\nAt cathode : Ag[[SUB:2]]O[[SUB:(s)]] + H[[SUB:2]]O[[SUB:(l)]] + 2e[[SUP:$-$]] $\\rightarrow$ 2Ag[[SUB:(s)]] + 2OH[[SUP:$-$]][[SUB:(aq),]] E[[SUP:o]] = 0.34 V\n\nE°[[SUB:cell]] = E°[[SUB:cathode]] – E°[[SUB:anode]]\n\n= 0.34 – (–0.76) = 1.10 V"
+    "At anode :Zn[[SUP:2+]][[SUB:(aq)]] + 2e[[SUP:-]] $\\rightarrow$ Zn[[SUB:(s)]];  E[[SUP:o]] = $-$0.76 V\n\nAt cathode : Ag[[SUB:2]]O[[SUB:(s)]] + H[[SUB:2]]O[[SUB:(l)]] + 2e[[SUP:-]] $\\rightarrow$ 2Ag[[SUB:(s)]] + 2OH[[SUP:-]][[SUB:(aq),]] E[[SUP:o]] = 0.34 V\n\nE°[[SUB:cell]] = E°[[SUB:cathode]] – E°[[SUB:anode]]\n\n= 0.34 – (–0.76) = 1.10 V"
   ],
   [
     "A hydrogen gas electrode is made by dipping platinum wire in a solution of HCl of pH = 10 and by passing hydrogen gas around the platinum wire at one atm pressure. The oxidation potential of electrode would be",
@@ -555,11 +555,11 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Oxidation half reaction is\n\nH[[SUB:2]] $\\rightarrow$ 2H[[SUP:+]] + 2e[[SUP:–]]\n\nIf pH = 10, [H[[SUP:+]]] = 10[[SUP:–10]]\n\nWe know, Nernst Equation\n\nE[[SUB:cell]] = E°[[SUB:cell]] - $\\frac{0.0591}{2}\\log \\frac{[H^{+}]^{2}}{P_{H2}}$\n\nFor hydrogen electrode E°[[SUB:cell]] = 0\n\nE[[SUB:cell]] = - $\\frac{0.0591}{2}\\log \\frac{(10^{-10})^{2}}{1}$\n\n= 0.0591log10[[SUP:10]]\n\nE[[SUB:cell]] = 0.591 V"
   ],
   [
-    "Standard reduction potentials of the half reactions are given below :\n\nF[[SUB:2(g)]] + 2e[[SUP:$-$]] $\\rightarrow$ 2F[[SUP:$-$]][[SUB:(aq)]] ;   E[[SUP:o]] = + 2.85 V\n\nCl[[SUB:2(g)]] + 2e[[SUP:$-$]] $\\rightarrow$ 2Cl[[SUP:$-$]][[SUB:(aq)]] ;   E[[SUP:o]] = + 1.36 V\n\nBr[[SUB:2(l)]] + 2e[[SUP:$-$]] $\\rightarrow$ 2Br[[SUP:$-$]][[SUB:(aq)]] ;   E[[SUP:o]] = + 1.06 V\n\nI[[SUB:2(s)]] + 2e[[SUP:$-$]] $\\rightarrow$ 2I[[SUP:$-$]][[SUB:(aq)]] ;  E[[SUP:o]] = + 0.53 V\n\nThe strongest oxidising and reducing agents respectively are",
+    "Standard reduction potentials of the half reactions are given below :\n\nF[[SUB:2(g)]] + 2e[[SUP:-]] $\\rightarrow$ 2F[[SUP:-]][[SUB:(aq)]] ;   E[[SUP:o]] = + 2.85 V\n\nCl[[SUB:2(g)]] + 2e[[SUP:-]] $\\rightarrow$ 2Cl[[SUP:-]][[SUB:(aq)]] ;   E[[SUP:o]] = + 1.36 V\n\nBr[[SUB:2(l)]] + 2e[[SUP:-]] $\\rightarrow$ 2Br[[SUP:-]][[SUB:(aq)]] ;   E[[SUP:o]] = + 1.06 V\n\nI[[SUB:2(s)]] + 2e[[SUP:-]] $\\rightarrow$ 2I[[SUP:-]][[SUB:(aq)]] ;  E[[SUP:o]] = + 0.53 V\n\nThe strongest oxidising and reducing agents respectively are",
     [
-      "F[[SUB:2]] and I[[SUP:$-$]]",
-      "Br[[SUB:2]] and Cl[[SUP:$-$]]",
-      "Cl[[SUB:2]] and Br[[SUP:$-$]]",
+      "F[[SUB:2]] and I[[SUP:-]]",
+      "Br[[SUB:2]] and Cl[[SUP:-]]",
+      "Cl[[SUB:2]] and Br[[SUP:-]]",
       "Cl[[SUB:2]] and I[[SUB:2]]"
     ],
     1,
@@ -567,19 +567,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Higher the value of reduction potential\nhigher will be the oxidising power whereas the\nlower the value of reduction potential higher will\nbe the reducing power."
   ],
   [
-    "Molar conductivities $(\\Lambda _{m}^{o})$ at infinite dilution of NaCl, Hcl and CH[[SUB:3]]COONa are 126.4, 425.9 and 91.0 S cm[[SUP:2]] mol[[SUP:$-$1]] respectively. $(\\Lambda _{m}^{o})$ for CH[[SUB:3]]COOH will be",
+    "Molar conductivities $(\\Lambda _{m}^{o})$ at infinite dilution of NaCl, Hcl and CH[[SUB:3]]COONa are 126.4, 425.9 and 91.0 S cm[[SUP:2]] mol[[SUP:-1]] respectively. $(\\Lambda _{m}^{o})$ for CH[[SUB:3]]COOH will be",
     [
-      "425.5 S cm[[SUP:2]] mol[[SUP:$-$1]]",
-      "180.5 S cm[[SUP:2]] mol[[SUP:$-$1]]",
-      "290.8 S cm[[SUP:2]] mol[[SUP:$-$1]]",
-      "390.5 S cm[[SUP:2]] mol[[SUP:$-$1]]"
+      "425.5 S cm[[SUP:2]] mol[[SUP:-1]]",
+      "180.5 S cm[[SUP:2]] mol[[SUP:-1]]",
+      "290.8 S cm[[SUP:2]] mol[[SUP:-1]]",
+      "390.5 S cm[[SUP:2]] mol[[SUP:-1]]"
     ],
     4,
     "AIPMT 2012 Mains · Conductance And Electrolysis",
     "$\\Lambda$[[SUP:o]][[SUB:CH3]]COOH = $\\Lambda$[[SUP:o]][[SUB:CH3]]COONa + $\\Lambda$[[SUP:o]][[SUB:HCl]] - $\\Lambda$[[SUP:o]][[SUB:NaCl]]\n\n= = 91 + 425.9 – 126.4 = 390.5"
   ],
   [
-    "The Gibb's energy for the decomposition of Al[[SUB:2]]O[[SUB:3]] at 500[[SUP:o]]C is as follows\n\n$\\frac{2}{3}$ Al[[SUB:2]]O[[SUB:3]] $\\rightarrow$ $\\frac{4}{3}$ Al + O[[SUB:2]]\n\n$\\Delta$[[SUB:r]]G = +960 kJ mol[[SUP:$-$1]]\n\nThe potential difference needed for the electrolytic reduction of aluminium oxide (Al[[SUB:2]]O[[SUB:3]]) at 500[[SUP:o]]C is at least",
+    "The Gibb's energy for the decomposition of Al[[SUB:2]]O[[SUB:3]] at 500[[SUP:o]]C is as follows\n\n$\\frac{2}{3}$ Al[[SUB:2]]O[[SUB:3]] $\\rightarrow$ $\\frac{4}{3}$ Al + O[[SUB:2]]\n\n$\\Delta$[[SUB:r]]G = +960 kJ mol[[SUP:-1]]\n\nThe potential difference needed for the electrolytic reduction of aluminium oxide (Al[[SUB:2]]O[[SUB:3]]) at 500[[SUP:o]]C is at least",
     [
       "4.5 V",
       "3.0 V",
@@ -603,11 +603,11 @@ const RAW_PYQS: RawPyqTuple[] = [
     "According to Kohlrausch’s law, the molar\nconductivity of NH[[SUB:4]]OH\n\n$\\Lambda _{m(NH_{4}OH)}^{0}$ = $\\Lambda _{m(NH_{4}Cl)}^{0}+\\Lambda _{m(NaOH)}^{0}-\\Lambda _{m(NaCl)}^{0}$"
   ],
   [
-    "A solution contains Fe[[SUP:2+]], Fe[[SUP:3+]] and I[[SUP:$-$]] ions. This solution was treated with iodine at 35[[SUP:o]]C. E[[SUP:o]] for Fe[[SUP:3+]]/Fe[[SUP:2+]] is + 0.77 V and E[[SUP:o]] for I[[SUB:2]]/2I[[SUP:$-$]] = 0.536 V.\n\nThe favourable redox reaction is",
+    "A solution contains Fe[[SUP:2+]], Fe[[SUP:3+]] and I[[SUP:-]] ions. This solution was treated with iodine at 35[[SUP:o]]C. E[[SUP:o]] for Fe[[SUP:3+]]/Fe[[SUP:2+]] is + 0.77 V and E[[SUP:o]] for I[[SUB:2]]/2I[[SUP:-]] = 0.536 V.\n\nThe favourable redox reaction is",
     [
-      "I[[SUB:2]] will be reduced to I[[SUP:$-$]]",
+      "I[[SUB:2]] will be reduced to I[[SUP:-]]",
       "there will be no redox reaction",
-      "I[[SUP:$-$]] will be oxidised to I[[SUB:2]]",
+      "I[[SUP:-]] will be oxidised to I[[SUB:2]]",
       "Fe[[SUP:2+]] will be oxidised to Fe[[SUP:3+]]"
     ],
     3,
@@ -627,7 +627,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "As the electrode potential drops, reducing\npower increases.\n\nSo, Z (–3.0 V) > X (–1.2 V) > Y (+ 0.5 V)"
   ],
   [
-    "The electrode potentials for Cu[[SUP:2+]][[SUB:(aq)]] + e[[SUP:$-$]] $\\rightarrow$ Cu[[SUP:+]][[SUB:(aq)]]\nand Cu[[SUP:+]][[SUB:(aq)]] + e[[SUP:$-$]] $\\rightarrow$ Cu[[SUB:(s)]] are + 0.15 V and + 0.50 V respectively.\n\nThe value of E[[SUP:o]][[SUB:cu2+/cu]] will be",
+    "The electrode potentials for Cu[[SUP:2+]][[SUB:(aq)]] + e[[SUP:-]] $\\rightarrow$ Cu[[SUP:+]][[SUB:(aq)]]\nand Cu[[SUP:+]][[SUB:(aq)]] + e[[SUP:-]] $\\rightarrow$ Cu[[SUB:(s)]] are + 0.15 V and + 0.50 V respectively.\n\nThe value of E[[SUP:o]][[SUB:cu2+/cu]] will be",
     [
       "0.500 V",
       "0.325 V",
@@ -636,7 +636,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2011 Prelims · Electrochemical Series Cell And Their Emf",
-    "Cu[[SUP:2+]][[SUB:(aq)]] + e[[SUP:$-$]] $\\rightarrow$ Cu[[SUP:+]][[SUB:(aq)]] ; E[[SUB:1]][[SUP:o]] = 0.15 V\n\nCu[[SUP:+]][[SUB:(aq)]] + e[[SUP:$-$]] $\\rightarrow$ Cu[[SUB:(s)]] ; E[[SUB:2]][[SUP:o]] = 0.50 V\n\nCu[[SUP:2+]] + 2e[[SUP:–]] $\\rightarrow$ Cu ; E[[SUP:o]] = ?\n\n$\\Delta$G[[SUP:o]] = $\\Delta$G[[SUB:1]]° + $\\Delta$G[[SUB:2]]°\n\n$\\Rightarrow$ – nFE° = – n[[SUB:1]]FE[[SUB:1]]° – n[[SUB:2]]FE[[SUB:2]]°\n\n$\\Rightarrow$ E[[SUP:o]] = $\\frac{1\\times 0.15+1\\times 0.50}{2}$ = 0.325 V"
+    "Cu[[SUP:2+]][[SUB:(aq)]] + e[[SUP:-]] $\\rightarrow$ Cu[[SUP:+]][[SUB:(aq)]] ; E[[SUB:1]][[SUP:o]] = 0.15 V\n\nCu[[SUP:+]][[SUB:(aq)]] + e[[SUP:-]] $\\rightarrow$ Cu[[SUB:(s)]] ; E[[SUB:2]][[SUP:o]] = 0.50 V\n\nCu[[SUP:2+]] + 2e[[SUP:–]] $\\rightarrow$ Cu ; E[[SUP:o]] = ?\n\n$\\Delta$G[[SUP:o]] = $\\Delta$G[[SUB:1]]° + $\\Delta$G[[SUB:2]]°\n\n$\\Rightarrow$ – nFE° = – n[[SUB:1]]FE[[SUB:1]]° – n[[SUB:2]]FE[[SUB:2]]°\n\n$\\Rightarrow$ E[[SUP:o]] = $\\frac{1\\times 0.15+1\\times 0.50}{2}$ = 0.325 V"
   ],
   [
     "Standard electrode potential for Sn[[SUP:4+]]/Sn[[SUP:2+]] couple is + 0.15 V and that for the Cr[[SUP:3+]]/Cr couple is $-$ 0.74 V. These two couples in their standard state are connected to make a cell. The cell potential will be",
@@ -651,12 +651,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "E°[[SUB:Sn4+/Sn2+]] = 0.15 V\n\nE°[[SUB:Cr3+/Cr]] = –0.74 V\n\nE°[[SUB:cell]] = E°[[SUB:cathode]] – E°[[SUB:anode]]\n\n= 0.15 – (– 0.74) = 0.15 + 0.74 = 0.89 V"
   ],
   [
-    "Which of the following expressions correctly represents the equivalent conductance at infinite dilution of Al[[SUB:2]](SO[[SUB:4]])[[SUB:3]]. Given that $\\Lambda ^{\\circ }$[[SUB:Al3+]] and $\\Lambda ^{\\circ }$[[SUB:SO${}_{4}^{2-}$]] are the equivalent conductances at infinite dilution of the respective ions?",
+    "Which of the following expressions correctly represents the equivalent conductance at infinite dilution of Al[[SUB:2]](SO[[SUB:4]])[[SUB:3]]. Given that $\\Lambda ^{\\circ }$[[SUB:Al3+]] and $\\Lambda ^{\\circ }$[[SUB:SO{}_{4}^{2-}]] are the equivalent conductances at infinite dilution of the respective ions?",
     [
-      "$2\\Lambda ^{\\circ }$[[SUB:Al3+]]   +   $3\\Lambda ^{\\circ }$[[SUB:SO${}_{4}^{2-}$]]",
-      "$\\Lambda ^{\\circ }$[[SUB:Al3+]]   +   $\\Lambda ^{\\circ }$[[SUB:SO${}_{4}^{2-}$]]",
-      "($\\Lambda ^{\\circ }$[[SUB:Al3+]]   +   $\\Lambda ^{\\circ }$[[SUB:SO${}_{4}^{2-}$]]) $\\times$ 6",
-      "$\\frac{1}{3}$$\\Lambda ^{\\circ }$[[SUB:Al3+]]   +   $\\frac{1}{2}$$\\Lambda ^{\\circ }$[[SUB:SO${}_{4}^{2-}$]]"
+      "$2\\Lambda ^{\\circ }$[[SUB:Al3+]]   +   $3\\Lambda ^{\\circ }$[[SUB:SO{}_{4}^{2-}]]",
+      "$\\Lambda ^{\\circ }$[[SUB:Al3+]]   +   $\\Lambda ^{\\circ }$[[SUB:SO{}_{4}^{2-}]]",
+      "($\\Lambda ^{\\circ }$[[SUB:Al3+]]   +   $\\Lambda ^{\\circ }$[[SUB:SO{}_{4}^{2-}]]) $\\times$ 6",
+      "$\\frac{1}{3}$$\\Lambda ^{\\circ }$[[SUB:Al3+]]   +   $\\frac{1}{2}$$\\Lambda ^{\\circ }$[[SUB:SO{}_{4}^{2-}]]"
     ],
     2,
     "AIPMT 2010 Mains · Conductance And Electrolysis",
@@ -675,7 +675,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "EMF of a cell = Reduction potential of cathode\n– Reduction potential of anode\n\n= Reduction potential of cathode +\nOxidation potential of anode\n\n= Oxidation potential of anode –\nOxidation potential of cathode."
   ],
   [
-    "For the reduction of silver ions with copper metal, the standard cell potential was found to be + 0.46 V at 25[[SUP:o]]C. The value of standard Gibb's energy, $\\Delta$G[[SUP:o]] will be\n\n(F = 96500 C mol[[SUP:$-$1]])",
+    "For the reduction of silver ions with copper metal, the standard cell potential was found to be + 0.46 V at 25[[SUP:o]]C. The value of standard Gibb's energy, $\\Delta$G[[SUP:o]] will be\n\n(F = 96500 C mol[[SUP:-1]])",
     [
       "$-$ 89.0 kJ",
       "$-$ 89.0 J",
@@ -699,7 +699,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Dilution of strong electrolytes increases\nionisation, hence ionic mobility of ions\nincreases which in turn increases equivalent\nconductance of the solution."
   ],
   [
-    "Given :\n\n(i)   Cu[[SUP:2+]] + 2e[[SUP:$-$]] $\\rightarrow$ Cu,  E[[SUP:o]] = 0.337 V\n\n(ii)  Cu[[SUP:2+]] + e[[SUP:$-$]] $\\rightarrow$ Cu[[SUP:+]],  E[[SUP:o]] = 0.153 V\n\nElectrode potential, E[[SUP:o]] for the reaction,\n\nCu[[SUP:+]] + e[[SUP:$-$]] $\\rightarrow$ Cu,  will be",
+    "Given :\n\n(i)   Cu[[SUP:2+]] + 2e[[SUP:-]] $\\rightarrow$ Cu,  E[[SUP:o]] = 0.337 V\n\n(ii)  Cu[[SUP:2+]] + e[[SUP:-]] $\\rightarrow$ Cu[[SUP:+]],  E[[SUP:o]] = 0.153 V\n\nElectrode potential, E[[SUP:o]] for the reaction,\n\nCu[[SUP:+]] + e[[SUP:-]] $\\rightarrow$ Cu,  will be",
     [
       "0.90 V",
       "0.30 V",
@@ -708,10 +708,10 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "AIPMT 2009 · Electrochemical Series Cell And Their Emf",
-    "For the reaction,\n\nCu[[SUP:2+]] + 2e[[SUP:$-$]] $\\rightarrow$ Cu,  E[[SUP:o]] = 0.337 V\n\n$\\Delta$G[[SUP:o]] = - nFE[[SUP:o]]\n\n= – 2 × F × 0.337\n\n= – 0.674 F ......(i)\n\nFor the reaction,\n\nCu[[SUP:2+]] + e[[SUP:$-$]] $\\rightarrow$ Cu[[SUP:+]],  E[[SUP:o]] = 0.153 V\n\n$\\Delta$G[[SUP:o]] = - nFE[[SUP:o]]\n\n= – 1 × F × – 0.153\n\n= 0.153 F\n\nOn adding eqn (i) & (ii)\n\nCu[[SUP:+]] + e[[SUP:$-$]] $\\rightarrow$ Cu\n\n$\\Delta$G[[SUP:o]] = –0.521 F = –nFE°\n\n$\\Rightarrow$ E° = 0.52 V"
+    "For the reaction,\n\nCu[[SUP:2+]] + 2e[[SUP:-]] $\\rightarrow$ Cu,  E[[SUP:o]] = 0.337 V\n\n$\\Delta$G[[SUP:o]] = - nFE[[SUP:o]]\n\n= – 2 × F × 0.337\n\n= – 0.674 F ......(i)\n\nFor the reaction,\n\nCu[[SUP:2+]] + e[[SUP:-]] $\\rightarrow$ Cu[[SUP:+]],  E[[SUP:o]] = 0.153 V\n\n$\\Delta$G[[SUP:o]] = - nFE[[SUP:o]]\n\n= – 1 × F × – 0.153\n\n= 0.153 F\n\nOn adding eqn (i) & (ii)\n\nCu[[SUP:+]] + e[[SUP:-]] $\\rightarrow$ Cu\n\n$\\Delta$G[[SUP:o]] = –0.521 F = –nFE°\n\n$\\Rightarrow$ E° = 0.52 V"
   ],
   [
-    "Al[[SUB:2]]O[[SUB:3]] is reduced by electrolysis at low potentials and high currents. If 4.0 $\\times$ 10[[SUP:4]] amperes of current is passed through molten Al[[SUB:2]]O[[SUB:3]] for 6 hours, what mass of aluminium is produced? (Assume 100% current efficiency, at. mass of Al = 27 g mol[[SUP:$-$1]]).",
+    "Al[[SUB:2]]O[[SUB:3]] is reduced by electrolysis at low potentials and high currents. If 4.0 $\\times$ 10[[SUP:4]] amperes of current is passed through molten Al[[SUB:2]]O[[SUB:3]] for 6 hours, what mass of aluminium is produced? (Assume 100% current efficiency, at. mass of Al = 27 g mol[[SUP:-1]]).",
     [
       "8.1 $\\times$ 10[[SUP:4]] g",
       "2.4 $\\times$ 10[[SUP:5]] g",
@@ -725,26 +725,26 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The equivalent conductance of M/32 solution of a weak monobasic acid is 8.0 mho cm[[SUP:2]] and at infinite dilution is 400 mho cm[[SUP:2]]. The dissociation constant of this acid is",
     [
-      "1.25 $\\times$ 10[[SUP:$-$6]]",
-      "6.25 $\\times$ 10[[SUP:$-$4]]",
-      "1.25 $\\times$ 10[[SUP:$-$4]]",
-      "1.25 $\\times$ 10[[SUP:$-$5]]"
+      "1.25 $\\times$ 10[[SUP:-6]]",
+      "6.25 $\\times$ 10[[SUP:-4]]",
+      "1.25 $\\times$ 10[[SUP:-4]]",
+      "1.25 $\\times$ 10[[SUP:-5]]"
     ],
     4,
     "AIPMT 2009 · Conductance And Electrolysis",
     "The degree of dissociation ($\\alpha$)\n\n$\\alpha$ = $\\frac{8}{400}$ = 2 $\\times$ 10[[SUP:-2]]\n\nFrom Ostwald’s dilution law for weak monobasic\nacid, we have\n\nk[[SUB:c]] = C$\\alpha$[[SUP:2]]\n\n= $\\frac{1}{32}\\times (2\\times 10^{-2})^{2}$\n\n= 1.25 $\\times$ 10[[SUP:-5]]"
   ],
   [
-    "On the basis of the following E[[SUP:o]] values, the strongest oxidizing agent is\n\n[Fe(CN)[[SUB:6]]][[SUP:4$-$]] $\\rightarrow$ [Fe(CN)[[SUB:6]]][[SUP:3$-$]] + e[[SUP:$-$]];  E[[SUP:o]] = $-$0.35 V\n\nFe[[SUP:2+]] $\\rightarrow$ Fe[[SUP:3+]] + e[[SUP:$-$]];  E[[SUP:o]] = $-$0.77 V",
+    "On the basis of the following E[[SUP:o]] values, the strongest oxidizing agent is\n\n[Fe(CN)[[SUB:6]]][[SUP:4-]] $\\rightarrow$ [Fe(CN)[[SUB:6]]][[SUP:3-]] + e[[SUP:-]];  E[[SUP:o]] = $-$0.35 V\n\nFe[[SUP:2+]] $\\rightarrow$ Fe[[SUP:3+]] + e[[SUP:-]];  E[[SUP:o]] = $-$0.77 V",
     [
       "Fe[[SUP:3+]]",
-      "[Fe(CN)[[SUB:6]]][[SUP:3$-$]]",
-      "[Fe(CN)[[SUB:6]]][[SUP:4$-$]]",
+      "[Fe(CN)[[SUB:6]]][[SUP:3-]]",
+      "[Fe(CN)[[SUB:6]]][[SUP:4-]]",
       "Fe[[SUP:2+]]"
     ],
     1,
     "AIPMT 2008 · Electrochemical Series Cell And Their Emf",
-    "Substances which have higher reduction\npotential are stronger oxidizing agent.\n\n[Fe(CN)[[SUB:6]]][[SUP:4$-$]] $\\rightarrow$ [Fe(CN)[[SUB:6]]][[SUP:3$-$]] + e[[SUP:$-$]];  E[[SUP:o]] = $-$0.35 V\n\nFe[[SUP:2+]] $\\rightarrow$ Fe[[SUP:3+]] + e[[SUP:$-$]];  E[[SUP:o]] = $-$0.77 V\n\nHigher the +ve reduction potential, stronger will\nbe the oxidising agent. Oxidising agent oxidises\nother compounds and gets itself reduced easily."
+    "Substances which have higher reduction\npotential are stronger oxidizing agent.\n\n[Fe(CN)[[SUB:6]]][[SUP:4-]] $\\rightarrow$ [Fe(CN)[[SUB:6]]][[SUP:3-]] + e[[SUP:-]];  E[[SUP:o]] = $-$0.35 V\n\nFe[[SUP:2+]] $\\rightarrow$ Fe[[SUP:3+]] + e[[SUP:-]];  E[[SUP:o]] = $-$0.77 V\n\nHigher the +ve reduction potential, stronger will\nbe the oxidising agent. Oxidising agent oxidises\nother compounds and gets itself reduced easily."
   ],
   [
     "Kohlrausch's law states that at",
@@ -756,7 +756,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2008 · Conductance And Electrolysis",
-    "Kohlrausch’s law states that the equivalent\nconductance of an electrolyte at infinite dilution is\nequal to the sum of the equivalent conductance of\nthe component ions.\n\n$\\lambda$[[SUB:$\\infty$]] = $\\lambda$[[SUB:a]] + $\\lambda$[[SUB:c]]\n\nwhere, $\\lambda$[[SUB:a]] = equivalent conductance of the anion\n\n$\\lambda$[[SUB:c]] = equivalent conductance of the cation.\n\nSo each ion makes a definite contribution to the equivalent conductance, whatever the other ion is, which is option (B). Plain conductance (option A) also depends on the cell and the concentration, so it is not a fixed contribution of the ion."
+    "Kohlrausch’s law states that the equivalent\nconductance of an electrolyte at infinite dilution is\nequal to the sum of the equivalent conductance of\nthe component ions.\n\n$\\lambda$[[SUB:\\infty]] = $\\lambda$[[SUB:a]] + $\\lambda$[[SUB:c]]\n\nwhere, $\\lambda$[[SUB:a]] = equivalent conductance of the anion\n\n$\\lambda$[[SUB:c]] = equivalent conductance of the cation.\n\nSo each ion makes a definite contribution to the equivalent conductance, whatever the other ion is, which is option (B). Plain conductance (option A) also depends on the cell and the concentration, so it is not a fixed contribution of the ion."
   ],
   [
     "Standard free energies of formation (in kJ/mol) at 298 K are $-$237.2, $-$ 394.4 and $-$8.2 for H[[SUB:2]]O[[SUB:(l)]], CO[[SUB:2(g)]] and pentane [[SUB:(g)]] respectively. The value of E[[SUP:o]][[SUB:cell]] for the pentane-oxygen fuel cell is",
@@ -799,7 +799,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "A + B[[SUP:+]] $\\rightarrow$ A[[SUP:+]] + B",
       "A[[SUP:+]] + B $\\rightarrow$ A + B[[SUP:+]]",
-      "A[[SUP:+]] + e[[SUP:$-$]] $\\rightarrow$ A;  B[[SUP:+]] + e[[SUP:$-$]] $\\rightarrow$ B",
+      "A[[SUP:+]] + e[[SUP:-]] $\\rightarrow$ A;  B[[SUP:+]] + e[[SUP:-]] $\\rightarrow$ B",
       "the cell reaction cannot be predicted."
     ],
     1,
@@ -867,7 +867,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Cell reaction is,\n\nZn + Cu[[SUP:2+]] $\\rightarrow$ Zn[[SUP:2+]] + Cu\n\nE[[SUB:cell]] = E[[SUP:o]][[SUB:cell]] - $\\frac{RT}{nF}\\ln \\frac{[Zn^{2+}]}{[Cu^{2+}]}$\n\nGreater the factor $\\frac{[Zn^{2+}]}{[Cu^{2+}]}$, less is the EMF.\n\nHence E[[SUB:1]] > E[[SUB:2]]"
   ],
   [
-    "On the basis of the information available from the reaction,\n\n4/3Al + O[[SUB:2]] $\\rightarrow$ 2/3Al[[SUB:2]]O[[SUB:3]],   $\\Delta$G = $-$ 827 kJ mol[[SUP:$-$1]] of O[[SUB:2]],\n\nthe minimum e.m.f. required to carry out an electrolysis of Al[[SUB:2]]O[[SUB:3]] is\n\n(F = 96500 C mol[[SUP:$-$1]])",
+    "On the basis of the information available from the reaction,\n\n4/3Al + O[[SUB:2]] $\\rightarrow$ 2/3Al[[SUB:2]]O[[SUB:3]],   $\\Delta$G = $-$ 827 kJ mol[[SUP:-1]] of O[[SUB:2]],\n\nthe minimum e.m.f. required to carry out an electrolysis of Al[[SUB:2]]O[[SUB:3]] is\n\n(F = 96500 C mol[[SUP:-1]])",
     [
       "2.14 V",
       "4.28 V",
@@ -876,7 +876,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2003 · Electrochemical Series Cell And Their Emf",
-    "4/3Al + O[[SUB:2]] $\\rightarrow$ 2/3Al[[SUB:2]]O[[SUB:3]],   $\\Delta$G = $-$ 827 kJ mol[[SUP:$-$1]]\n\nFor 1 mol of Al, n = 3\n\n$\\therefore$ For $\\frac{4}{3}$\nmol of Al, n = $3\\times \\frac{4}{3}=4$\n\nAs $\\Delta$G = - nFE[[SUP:o]]\n\n$\\Rightarrow$ – 827 × 10[[SUP:3]] J = – 4 × E° × 96500\n\n$\\Rightarrow$ E[[SUP:o]] = $\\frac{827\\times 10^{3}}{4\\times 96500}$ = 2.14 V"
+    "4/3Al + O[[SUB:2]] $\\rightarrow$ 2/3Al[[SUB:2]]O[[SUB:3]],   $\\Delta$G = $-$ 827 kJ mol[[SUP:-1]]\n\nFor 1 mol of Al, n = 3\n\n$\\therefore$ For $\\frac{4}{3}$\nmol of Al, n = $3\\times \\frac{4}{3}=4$\n\nAs $\\Delta$G = - nFE[[SUP:o]]\n\n$\\Rightarrow$ – 827 × 10[[SUP:3]] J = – 4 × E° × 96500\n\n$\\Rightarrow$ E[[SUP:o]] = $\\frac{827\\times 10^{3}}{4\\times 96500}$ = 2.14 V"
   ],
   [
     "Which reaction is not feasible?",
@@ -927,7 +927,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For spontaneous reaction $\\Delta$G[[SUP:o]] = – ve and\n\nE[[SUP:o]][[SUB:cell]] = + ve\n\nas $\\Delta$G[[SUP:o]] = – nFE[[SUP:o]][[SUB:cell]]\n\nwhere, n = number of electrons taking part\n\nE[[SUP:o]] = emf of cell\n\nF = Faraday constant"
   ],
   [
-    "Equivalent conductances of Ba[[SUP:2+]] and Cl[[SUP:$-$]] ions are 127 and 76 ohm[[SUP:$-$1]] cm[[SUP:$-$1]] eq[[SUP:$-$1]] respectively. Equivalent conductance of BaCl[[SUB:2]] at infinite dilution is",
+    "Equivalent conductances of Ba[[SUP:2+]] and Cl[[SUP:-]] ions are 127 and 76 ohm[[SUP:-1]] cm[[SUP:-1]] eq[[SUP:-1]] respectively. Equivalent conductance of BaCl[[SUB:2]] at infinite dilution is",
     [
       "139.5",
       "101.5",
@@ -936,7 +936,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "AIPMT 2000 · Conductance And Electrolysis",
-    "According to Kohlrausch’s law, the equivalent\nconductance of BaCl[[SUB:2]] at infinite dilution,\n\n$\\lambda$[[SUB:$\\infty$]] of BaCl[[SUB:2]] = $\\frac{1}{2}$$\\lambda$[[SUB:$\\infty$]] of Ba[[SUP:2+]] + $\\lambda$[[SUB:$\\infty$]] of Cl[[SUP:-]]\n\n$\\Rightarrow$ $\\lambda$[[SUB:$\\infty$]] of BaCl[[SUB:2]] = $\\frac{1}{2}\\times 127+76$ = 139.5\n\nThe 127 is halved because it has to be taken as the molar conductance of Ba[[SUP:2+]]: its actual equivalent conductance is about 63.5."
+    "According to Kohlrausch’s law, the equivalent\nconductance of BaCl[[SUB:2]] at infinite dilution,\n\n$\\lambda$[[SUB:\\infty]] of BaCl[[SUB:2]] = $\\frac{1}{2}$$\\lambda$[[SUB:\\infty]] of Ba[[SUP:2+]] + $\\lambda$[[SUB:\\infty]] of Cl[[SUP:-]]\n\n$\\Rightarrow$ $\\lambda$[[SUB:\\infty]] of BaCl[[SUB:2]] = $\\frac{1}{2}\\times 127+76$ = 139.5\n\nThe 127 is halved because it has to be taken as the molar conductance of Ba[[SUP:2+]]: its actual equivalent conductance is about 63.5."
   ],
   [
     "For the disproportionation of copper\n\n2Cu[[SUP:+]]  $\\rightarrow$ Cu[[SUP:2+]] + Cu, E[[SUP:o]] is\n\n(Given E[[SUP:o]] for Cu[[SUP:2+]]/Cu is 0.34 V and\n\nE[[SUP:o]] for Cu[[SUP:2+]]/Cu[[SUP:+]] is 0.15 V.)",

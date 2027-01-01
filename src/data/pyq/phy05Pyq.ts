@@ -111,7 +111,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "By Hooke's law F_x = −kx, a straight line passing through the origin with negative slope."
   ],
   [
-    "An electric lift with a maximum load of 2000 kg (lift + passengers) is moving up with a constant speed of 1.5 ms[[SUP:$-$1]]. The frictional force opposing the motion is 3000 N. The minimum power delivered by the motor to the lift in watts is : (g = 10 ms[[SUP:$-$2]])",
+    "An electric lift with a maximum load of 2000 kg (lift + passengers) is moving up with a constant speed of 1.5 ms[[SUP:-1]]. The frictional force opposing the motion is 3000 N. The minimum power delivered by the motor to the lift in watts is : (g = 10 ms[[SUP:-2]])",
     [
       "23000",
       "20000",
@@ -183,7 +183,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Work done under the given variable force is :\n\nW = ${\\int}_{{y}_1}^{{y}_2}Fdy$\n\nHere, y[[SUB:1]] = 0, y[[SUB:2]] = 1 m\n\n$\\therefore$ W = ${\\int}_0^1(20+10y)dy$\n\n= ${[20y+\\frac{10{y}^2}{2}]}_0^1$ = 25 J"
   ],
   [
-    "Consider a drop of rain water having mass 1 g falling from a height of 1 km. It hits the ground with a speed of 50 m s[[SUP:$-$1]]. Take 'g' constant with a value 10 m s[[SUP:$-$2]]. The work done by the (i) gravitational force and the (ii) resistive force of air is",
+    "Consider a drop of rain water having mass 1 g falling from a height of 1 km. It hits the ground with a speed of 50 m s[[SUP:-1]]. Take 'g' constant with a value 10 m s[[SUP:-2]]. The work done by the (i) gravitational force and the (ii) resistive force of air is",
     [
       "(i) 1.25 j   (ii) $-$8.25 J",
       "(i) 100 j (ii) 8.75 J",
@@ -207,7 +207,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Here $\\overrightarrow{{r}_1}=(-2\\hat{i}+5\\hat{j})m$\n\n$\\overrightarrow{{r}_2}=(4\\hat{j}+3\\hat{k})m$\n\n$\\overrightarrow{F}=(4\\hat{i}+3\\hat{j})N$\n\nWork done by force F in moving from $\\overrightarrow{{r}_1}$ and $\\overrightarrow{{r}_2}$\n\n$W=\\overrightarrow{F}(\\overrightarrow{{r}_2}-\\overrightarrow{{r}_1})$\n\n$\\Rightarrow W=(4\\hat{i}+3\\hat{j})(4\\hat{j}+3\\hat{k}+2\\hat{i}-5\\hat{j})$\n\n$\\Rightarrow W=(4\\hat{i}+3\\hat{j}).(2\\hat{i}-\\hat{j}+3\\hat{k})$\n\n$\\Rightarrow W=8+(-3)=5J$"
   ],
   [
-    "A particle of mass 10 g moves along a circle of radius 6.4 cm with a constant tangential acceleration. What is the magnitude of this acceleration if the kinetic energy of the particle becomes equal to 8 $\\times$ 10[[SUP:$-$4]] J by the end of the second revolution after the beginning of the motion ?",
+    "A particle of mass 10 g moves along a circle of radius 6.4 cm with a constant tangential acceleration. What is the magnitude of this acceleration if the kinetic energy of the particle becomes equal to 8 $\\times$ 10[[SUP:-4]] J by the end of the second revolution after the beginning of the motion ?",
     [
       "0.18 m/s[[SUP:2]]",
       "0.2 m/s[[SUP:2]]",
@@ -255,12 +255,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Here, Volume of blood pumped by man’s\nheart,\n\nV = 5 litres = 5 × 10[[SUP:–3]] m[[SUP:3]]\n($\\because$ 1 litre = 10–3 m[[SUP:3]])\n\nTime in which this volume of blood pumps,\nt = 1 min = 60 s\n\nPressure at which the blood pumps,\n\nP = 150 mm of Hg = 0.15 m of Hg\n\n= (0.15 m)(13.6 × 10[[SUP:3]] kg/m[[SUP:3]])(10 m/s[[SUP:2]]) ($\\because$ $P=h\\rho g$)\n\n= 20.4 × 103 N/m[[SUP:2]]\n\n$\\therefore$ Power of the heart = $\\frac{PV}{t}$\n\n$=\\frac{(20.4\\times{10}^3N/{m}^2)(5\\times{10}^{-3}{m}^3)}{60s}=1.70W$"
   ],
   [
-    "A ball is thrown vertically downwards from a height of 20 m with an initial velocity v[[SUB:0]]. It collides with the ground, losses 50 percent of its energy in collision and rebounds to the same height. The initial velocity v[[SUB:0]] is\n\n(Take g = 10 m s[[SUP:$-$2]])",
+    "A ball is thrown vertically downwards from a height of 20 m with an initial velocity v[[SUB:0]]. It collides with the ground, losses 50 percent of its energy in collision and rebounds to the same height. The initial velocity v[[SUB:0]] is\n\n(Take g = 10 m s[[SUP:-2]])",
     [
-      "28 m s[[SUP:$-$1]]",
-      "10 m s[[SUP:$-$1]]",
-      "14 m s[[SUP:$-$1]]",
-      "20 m s[[SUP:$-$1]]"
+      "28 m s[[SUP:-1]]",
+      "10 m s[[SUP:-1]]",
+      "14 m s[[SUP:-1]]",
+      "20 m s[[SUP:-1]]"
     ],
     4,
     "AIPMT 2015 · Energy",
@@ -279,7 +279,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "As we know power P = $\\frac{dw}{dt}$\n\n$\\Rightarrow w=Pt=\\frac{1}{2}m{V}^2$\n\nSo, $v=\\sqrt{\\frac{2Pt}{m}}$\n\nHence, acceleration $a=\\frac{dV}{dt}=\\sqrt{\\frac{2P}{m}}.\\frac{1}{2\\sqrt{t}}$\n\nTherefore, force on the particle at time ‘t’\n\n$=ma=\\sqrt{\\frac{2K{m}^2}{m}}.\\frac{1}{2\\sqrt{t}}=\\sqrt{\\frac{Km}{2t}}=\\sqrt{\\frac{mK}{2}}{t}^{-1/2}$"
   ],
   [
-    "A block of mass 10 kg, moving in x direction with a constant speed of 10 m s[[SUP:$-$1]], is subjected to a retarding force F = 0.1x J/m during its travel from x = 20 m to 30 m. Its final KE will be",
+    "A block of mass 10 kg, moving in x direction with a constant speed of 10 m s[[SUP:-1]], is subjected to a retarding force F = 0.1x J/m during its travel from x = 20 m to 30 m. Its final KE will be",
     [
       "275 J",
       "250 J",
@@ -343,7 +343,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "t[[SUP:2]]P[[SUB:0]]",
       "t[[SUP:1/2]]",
-      "t[[SUP:$-$1/2]]",
+      "t[[SUP:-1/2]]",
       "$\\frac{t}{\\sqrt{m}}$"
     ],
     2,
@@ -639,7 +639,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "P = $\\overrightarrow{F}.\\overrightarrow{v}=(60\\hat{i}+15\\hat{j}-3\\hat{k}).(2\\hat{i}-4\\hat{j}+5\\hat{k})$\n\n= 120 – 60 – 15 = 45 watts."
   ],
   [
-    "A mass of 1 kg is thrown up with a velocity of 100 m/s. After 5 seconds, it explodes into two parts. One part of mass 400 g comes down with a velocity 25 m/s. The velocity of other part is (Take g = 10 ms[[SUP:$-$2]])",
+    "A mass of 1 kg is thrown up with a velocity of 100 m/s. After 5 seconds, it explodes into two parts. One part of mass 400 g comes down with a velocity 25 m/s. The velocity of other part is (Take g = 10 ms[[SUP:-2]])",
     [
       "40 m/s",
       "50 m/s",

@@ -339,7 +339,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "In nucleophilic substitution, a nucleophile\nprovides an electron pair to the substrate and\nthe leaving group departs with an electron pair."
   ],
   [
-    "In a S[[SUB:N]]2 substitution reaction of the type\n\nR $-$ Br + Cl[[SUP:$-$]] $\\overset{DMF}{\\longrightarrow }$ R$-$Cl + Br[[SUP:$-$]]\n\nwhich one of the following has the highest relative rate?",
+    "In a S[[SUB:N]]2 substitution reaction of the type\n\nR $-$ Br + Cl[[SUP:-]] $\\overset{DMF}{\\longrightarrow }$ R$-$Cl + Br[[SUP:-]]\n\nwhich one of the following has the highest relative rate?",
     [
       "[[IMG:/assets/pyq-diagrams/chem-legacy/c_cfb83727957e.webp]]",
       "CH[[SUB:3]]CH[[SUB:2]]Br",

@@ -243,24 +243,24 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_17968b994f6f.webp]]\n\nGiven, p[[SUB:i]] = p[[SUB:f]] = mV\n\nChange in momentum of the ball\n\n$={\\overrightarrow{p}}_{f}-{\\overrightarrow{p}}_{i}$\n\n$=(-{p}_{fx}\\hat{i}-{p}_{fy}\\hat{j})-(-{p}_{ix}\\hat{i}-{p}_{iy}\\hat{j})$\n\n$=-\\hat{i}({p}_{fx}+{p}_{ix})-\\hat{j}({p}_{fy}+{p}_{iy})$\n\n$=-2{p}_{ix}\\hat{i}=-mV\\hat{i}[\\because{p}_{fy}-{p}_{iy}=0]$\n\nHere, p[[SUB:ix]] = p[[SUB:fx]] = p[[SUB:i]]cos 60° = $\\frac{mV}{2}$\n\n$\\because$ Impulse imparted by the wall = change in the\nmomentum of the ball = mV."
   ],
   [
-    "A bullet of mass 10 g moving horizontally with a velocity of 400 m s[[SUP:$-$1]] strikes a wood block of mass 2 kg which is suspended by light inextensible string of length 5 m. As a result, the centre of gravity of the block is found to rise a vertical distance of 10 cm. The speed of the bullet after it emerges out horizontally from the block will be",
+    "A bullet of mass 10 g moving horizontally with a velocity of 400 m s[[SUP:-1]] strikes a wood block of mass 2 kg which is suspended by light inextensible string of length 5 m. As a result, the centre of gravity of the block is found to rise a vertical distance of 10 cm. The speed of the bullet after it emerges out horizontally from the block will be",
     [
-      "100 m s[[SUP:$-$1]]",
-      "80 m s[[SUP:$-$1]]",
-      "120 m s[[SUP:$-$1]]",
-      "160 m s[[SUP:$-$1]]"
+      "100 m s[[SUP:-1]]",
+      "80 m s[[SUP:-1]]",
+      "120 m s[[SUP:-1]]",
+      "160 m s[[SUP:-1]]"
     ],
     3,
     "NEET 2016 Phase 2 · Collision",
     "Mass of bullet, m = 10 g = 0.01 kg\n\nInitial speed of bullet, u = 400 m s[[SUP:–1]]\n\nMass of block, M = 2 kg\n\nLength of string, l = 5 m\n\nSpeed of the block after collision = v1\n\nSpeed of the bullet on emerging from block, v = ?\n\n[[IMG:/assets/pyq-diagrams/physics/diag_709b8b464e42.webp]]\n\nUsing energy conservation principle for the block,\n\n(KE + PE)[[SUB:Reference]] = (KE + PE)[[SUB:h]]\n\n$\\Rightarrow\\frac{1}{2}M{v}_1^2=Mghor,{v}_1=\\sqrt{2gh}$\n\n${v}_1=\\sqrt{2\\times 10\\times 0.1}=\\sqrt{2}m{s}^{-1}$\n\nUsing momentum conservation principle for block\nand bullet system,\n\n(M × 0 + mu)[[SUB:Before collision]] = (M × v[[SUB:1]] + mv)[[SUB:After collision]]\n\n$\\Rightarrow 0.01\\times 400=2\\sqrt{2}+0.01\\times v$\n\n$\\Rightarrow v=\\frac{4-2\\sqrt{2}}{0.01}=117.15m{s}^{-1}\\approx 120m{s}^{-1}$"
   ],
   [
-    "Two identical balls A and B having velocities of 0.5 m s[[SUP:$-$1]] and $-$0.3 m s[[SUP:$-$1]] respectively collide elastically in one dimension. The velocities of B and A after the collision respectively will be :",
+    "Two identical balls A and B having velocities of 0.5 m s[[SUP:-1]] and $-$0.3 m s[[SUP:-1]] respectively collide elastically in one dimension. The velocities of B and A after the collision respectively will be :",
     [
-      "$-$0.5 m s[[SUP:$-$1]] and 0.3 m s[[SUP:$-$1]]",
-      "0.5 m s[[SUP:$-$1]] and $-$0.3 m s[[SUP:$-$1]]",
-      "$-$0.3 m s[[SUP:$-$1]] and 0.5 m s[[SUP:$-$1]]",
-      "0.3 m s[[SUP:$-$1]] and 0.5 m s[[SUP:$-$1]]"
+      "$-$0.5 m s[[SUP:-1]] and 0.3 m s[[SUP:-1]]",
+      "0.5 m s[[SUP:-1]] and $-$0.3 m s[[SUP:-1]]",
+      "$-$0.3 m s[[SUP:-1]] and 0.5 m s[[SUP:-1]]",
+      "0.3 m s[[SUP:-1]] and 0.5 m s[[SUP:-1]]"
     ],
     2,
     "NEET 2016 Phase 2 · Collision",
@@ -327,19 +327,19 @@ const RAW_PYQS: RawPyqTuple[] = [
     "By conservation of linear momentum\n\n$2m{v}_1=\\sqrt{2}mv\\Rightarrow{v}_1=\\frac{v}{\\sqrt{2}}$\n\n[[IMG:/assets/pyq-diagrams/physics/diag_ff990ad4e435.webp]]\n\nAs two masses of each of mass m move\nperpendicular to each other.\n\nTotal KE generated\n\n$=\\frac{1}{2}m{v}^2+\\frac{1}{2}m{v}^2+\\frac{1}{2}(2m){v}_1^2$\n\n$=m{v}^2+\\frac{m{v}^2}{2}=\\frac{3}{2}m{v}^2$"
   ],
   [
-    "A person holding a rifle (mass of person and rifle together is 100 kg) stands on a smooth surface and fires 10 shots horizontally, in 5 s. Each bullet has a mass of 10 g with a muzzle velocity of 800 m s[[SUP:$-$1]]. The final velocity acquired by the person and the average force exerted on the person are :",
+    "A person holding a rifle (mass of person and rifle together is 100 kg) stands on a smooth surface and fires 10 shots horizontally, in 5 s. Each bullet has a mass of 10 g with a muzzle velocity of 800 m s[[SUP:-1]]. The final velocity acquired by the person and the average force exerted on the person are :",
     [
-      "$-$0.08 ms[[SUP:$-$1]], 16 N",
-      "$-$0.8 ms[[SUP:$-$1]], 8 N",
-      "$-$1.6 ms[[SUP:$-$1]], 16 N",
-      "$-$1.6 ms[[SUP:$-$1]], 8 N"
+      "$-$0.08 ms[[SUP:-1]], 16 N",
+      "$-$0.8 ms[[SUP:-1]], 8 N",
+      "$-$1.6 ms[[SUP:-1]], 16 N",
+      "$-$1.6 ms[[SUP:-1]], 8 N"
     ],
     2,
     "NEET 2013 (Karnataka) · Impulse Momentum Theorem",
     "By conservation of momentum, MV + nmv = 0, so $V=\\frac{-nmv}{M}=\\frac{-10\\times 0.01\\times 800}{100}=-0.8$ m/s.\nThe average force is the rate of change of momentum: $F=\\frac{nmv}{t}=\\frac{10\\times 0.01\\times 800}{5}=16$ N.\nSo the force works out to 16 N, and the 8 N printed in option B looks like an error in the paper. Option B is the keyed answer because its velocity is correct."
   ],
   [
-    "An explosion breaks a rock into three parts in a horizontal plane. Two of them go off at right angles to each other. The first part of mass 1 kg moves with a speed of 12 m s[[SUP:$-$1]] and the second part of mass 2 kg moves with 8 m s[[SUP:$-$1]] speed. If the third part flies off with 4 m s[[SUP:$-$1]] speed, then its mass is :",
+    "An explosion breaks a rock into three parts in a horizontal plane. Two of them go off at right angles to each other. The first part of mass 1 kg moves with a speed of 12 m s[[SUP:-1]] and the second part of mass 2 kg moves with 8 m s[[SUP:-1]] speed. If the third part flies off with 4 m s[[SUP:-1]] speed, then its mass is :",
     [
       "7 kg",
       "17 kg",
@@ -367,8 +367,8 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "same as that of B",
       "opposite to that of B",
-      "$\\theta$ = tan[[SUP:$-$1]] $(\\frac{1}{2})$ to the x-axis",
-      "$\\theta$ = tan[[SUP:$-$1]]$(-\\frac{1}{2})$ to the x-axis"
+      "$\\theta$ = tan[[SUP:-1]] $(\\frac{1}{2})$ to the x-axis",
+      "$\\theta$ = tan[[SUP:-1]]$(-\\frac{1}{2})$ to the x-axis"
     ],
     4,
     "AIPMT 2012 Prelims · Collision",
@@ -435,7 +435,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Since the man is in gravity free space, force on man + stone system is zero.\n\nTherefore centre of mass of the system remains at rest. Let the man goes x m above when the stone reaches the floor, then\n\nM[[SUB:man]] × x = M[[SUB:stone]] × 10\n\n$x=\\frac{0.5}{50}\\times 10$\n\nx = 0.1 m\n\nTherefore final height of man above floor = 10 + x = 10 + 0.1 = 10.1 m"
   ],
   [
-    "An explosion blows a rock into three parts. Two parts go off at right angles to each other. These two are, 1 kg first part moving with a velocity of 12 m s[[SUP:$-$1]] and 2 kg second part moving with a velocity 8 m s[[SUP:$-$1]]. If the third part flies off with a velocity of 4 m s[[SUP:$-$1]], its mass would be :",
+    "An explosion blows a rock into three parts. Two parts go off at right angles to each other. These two are, 1 kg first part moving with a velocity of 12 m s[[SUP:-1]] and 2 kg second part moving with a velocity 8 m s[[SUP:-1]]. If the third part flies off with a velocity of 4 m s[[SUP:-1]], its mass would be :",
     [
       "7 kg",
       "17 kg",
@@ -473,10 +473,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "A shell of mass 200 gm is ejected from a gun of mass 4 kg by an explosion that generates 1.05 kJ of energy. The initial velocity of the shell is :",
     [
-      "40 ms[[SUP:$-$1]]",
-      "120 ms[[SUP:$-$1]]",
-      "100 ms[[SUP:$-$1]]",
-      "80 ms[[SUP:$-$1]]"
+      "40 ms[[SUP:-1]]",
+      "120 ms[[SUP:-1]]",
+      "100 ms[[SUP:-1]]",
+      "80 ms[[SUP:-1]]"
     ],
     3,
     "AIPMT 2008 · Impulse Momentum Theorem",
@@ -495,7 +495,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_e189f7964306.webp]]\n\nResolving the velocities in vertical and\nhorizontal directions, resolved parts of first\nvelocity\n\n[[IMG:/assets/pyq-diagrams/physics/diag_5355b696af78.webp]]\n\nv cos$\\theta$ perpendicular to the wall and v sinq\nparallel to the wall. In the second case, they are\n–v sin$\\theta$ & v cos$\\theta$ respectively. Here, –ve sign is\nbecause direction is opposite to the earlier ones.\nSo we see a net change in velocity perpendicular\nto way\n= v sin$\\theta$ – (–v sin$\\theta$) = 2v sin$\\theta$\n\nThis change has occured in 0.25 sec, so, rate of\n\nchange of velocity = $\\frac{2v\\sin\\theta}{0.25}$\n\n$=\\frac{2\\times 12\\times\\sin{30}^{\\circ}}{0.25}\\Rightarrow\\frac{24\\times 1}{2\\times 0.25}=48$\n\nThus, acceleration a = 48 m/sec[[SUP:2]]\n\nForce applied = m $\\times$ a = 0.5 × 48 = 24 N"
   ],
   [
-    "A bomb of mass 30 kg at rest explodes into two pieces of masses 18 kg and 12 kg. The velocity of 18 kg mass is 6 m s[[SUP:$-$1]]. The kinetic energy of the other mass is :",
+    "A bomb of mass 30 kg at rest explodes into two pieces of masses 18 kg and 12 kg. The velocity of 18 kg mass is 6 m s[[SUP:-1]]. The kinetic energy of the other mass is :",
     [
       "324 J",
       "486 J",

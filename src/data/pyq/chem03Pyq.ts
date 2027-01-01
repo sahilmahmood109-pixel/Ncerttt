@@ -171,7 +171,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "$\\cdot$ Generally, on moving left to right in a period. First ionization enthalpy of elements increases due to increase in effective nuclear charge.\n$\\cdot$ Due to more stable half-filled outer electronic configuration (2s[[SUP:2]]2p[[SUP:3]]) of N, its first ionization enthalpy is more than O.\nSo, correct order of IP is : C < O < N < F"
   ],
   [
-    "If first ionization enthalpies of elements X and Y are 419 kJ mol[[SUP:$-$1]] and 590 kJ mol[[SUP:$-$1]], respectively and second ionization enthalpies of X and Y are 3069 kJ mol[[SUP:$-$1]] and 1145 kJ mol[[SUP:$-$1]], respectively. Then correct statement is :",
+    "If first ionization enthalpies of elements X and Y are 419 kJ mol[[SUP:-1]] and 590 kJ mol[[SUP:-1]], respectively and second ionization enthalpies of X and Y are 3069 kJ mol[[SUP:-1]] and 1145 kJ mol[[SUP:-1]], respectively. Then correct statement is :",
     [
       "Both X and Y are alkaline earth metals",
       "X is an alkali metal and Y is an alkaline earth metal",
@@ -317,10 +317,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following orders of ionic radii is correctly represented ?",
     [
-      "H[[SUP:$-$]] > H${}^{\\cdot }$ > H[[SUP:+]]",
-      "Na[[SUP:+]] > F[[SUP:$-$]] > O[[SUP:2$-$]]",
-      "F[[SUP:$-$]] > O[[SUP:2$-$]] > Na[[SUP:+]]",
-      "A$l$[[SUP:3+]] > Mg[[SUP:2+]] > N[[SUP:3$-$]]"
+      "H[[SUP:-]] > H${}^{\\cdot }$ > H[[SUP:+]]",
+      "Na[[SUP:+]] > F[[SUP:-]] > O[[SUP:2-]]",
+      "F[[SUP:-]] > O[[SUP:2-]] > Na[[SUP:+]]",
+      "A$l$[[SUP:3+]] > Mg[[SUP:2+]] > N[[SUP:3-]]"
     ],
     1,
     "AIPMT 2014 · Atomic And Ionic Radius",
@@ -389,10 +389,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The correct order of the decreasing ionic radii among the following isoelectronic species is",
     [
-      "Ca[[SUP:2+]] > K[[SUP:+]] > S[[SUP:2$-$]] > C$l$[[SUP:$-$]]",
-      "C$l$[[SUP:$-$]] > S[[SUP:2$-$]] > Ca[[SUP:2+]] > K[[SUP:+]]",
-      "S[[SUP:2$-$]] > Cl[[SUP:$-$]] > K[[SUP:+]] > Ca[[SUP:2+]]",
-      "K[[SUP:+]] > Ca[[SUP:2+]] > Cl[[SUP:$-$]] > S[[SUP:2$-$]]"
+      "Ca[[SUP:2+]] > K[[SUP:+]] > S[[SUP:2-]] > C$l$[[SUP:-]]",
+      "C$l$[[SUP:-]] > S[[SUP:2-]] > Ca[[SUP:2+]] > K[[SUP:+]]",
+      "S[[SUP:2-]] > Cl[[SUP:-]] > K[[SUP:+]] > Ca[[SUP:2+]]",
+      "K[[SUP:+]] > Ca[[SUP:2+]] > Cl[[SUP:-]] > S[[SUP:2-]]"
     ],
     3,
     "AIPMT 2010 Prelims · Atomic And Ionic Radius",
@@ -425,10 +425,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Identify the correct order of the size of the following :",
     [
-      "Ca[[SUP:2+]] < K[[SUP:+]] < Ar < Cl[[SUP:$-$]] < S[[SUP:2$-$]]",
-      "Ar < Ca[[SUP:2+]] < K[[SUP:+]] < Cl[[SUP:$-$]] < S[[SUP:2$-$]]",
-      "Ca[[SUP:2+]] < Ar < K[[SUP:+]] < Cl[[SUP:$-$]] < S[[SUP:2$-$]]",
-      "Ca[[SUP:2+]] < K[[SUP:+]] < Ar < S[[SUP:2$-$]] < Cl[[SUP:$-$]]"
+      "Ca[[SUP:2+]] < K[[SUP:+]] < Ar < Cl[[SUP:-]] < S[[SUP:2-]]",
+      "Ar < Ca[[SUP:2+]] < K[[SUP:+]] < Cl[[SUP:-]] < S[[SUP:2-]]",
+      "Ca[[SUP:2+]] < Ar < K[[SUP:+]] < Cl[[SUP:-]] < S[[SUP:2-]]",
+      "Ca[[SUP:2+]] < K[[SUP:+]] < Ar < S[[SUP:2-]] < Cl[[SUP:-]]"
     ],
     1,
     "AIPMT 2007 · Atomic And Ionic Radius",
@@ -450,9 +450,9 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Which one of the following ionic species has the greatest proton affinity to form stable compound ?",
     [
       "NH${}_{2}^{-}$",
-      "F[[SUP:$-$]]",
-      "I[[SUP:$-$]]",
-      "HS[[SUP:$-$]]"
+      "F[[SUP:-]]",
+      "I[[SUP:-]]",
+      "HS[[SUP:-]]"
     ],
     1,
     "AIPMT 2007 · Electron Gain Enthalpy",
@@ -495,12 +495,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Ionic radius in the n[[SUP:th]] orbit is given by\n\nr[[SUB:n]] = $\\frac{n^{2}a_{0}}{Z^{*}}$ or, $r_{n}\\propto \\frac{1}{Z^{*}}$\n\nwhere n is the principal quantum number, a[[SUB:0]] the Bohr's radius of H-atom and Z[[SUP:*]], the effective nuclear charge."
   ],
   [
-    "The ions O[[SUP:2$-$]], F[[SUP:$-$]], Na[[SUP:+]], Mg[[SUP:2+]] and Al[[SUP:3+]] are isoelectronic. Their ionic radii show",
+    "The ions O[[SUP:2-]], F[[SUP:-]], Na[[SUP:+]], Mg[[SUP:2+]] and Al[[SUP:3+]] are isoelectronic. Their ionic radii show",
     [
-      "a significant increase from O[[SUP:2$-$]] to Al[[SUP:3+]]",
-      "a significant decrease from O[[SUP:2$-$]] to Al[[SUP:3+]]",
-      "an increase from O[[SUP:2$-$]] to F[[SUP:$-$]] and then decrease from Na[[SUP:+]] to Al[[SUP:3+]]",
-      "a decrease from O[[SUP:2$-$]] to F[[SUP:$-$]] and then increase from Na[[SUP:+]] to Al[[SUP:3+]]."
+      "a significant increase from O[[SUP:2-]] to Al[[SUP:3+]]",
+      "a significant decrease from O[[SUP:2-]] to Al[[SUP:3+]]",
+      "an increase from O[[SUP:2-]] to F[[SUP:-]] and then decrease from Na[[SUP:+]] to Al[[SUP:3+]]",
+      "a decrease from O[[SUP:2-]] to F[[SUP:-]] and then increase from Na[[SUP:+]] to Al[[SUP:3+]]."
     ],
     2,
     "AIPMT 2003 · Atomic And Ionic Radius",
@@ -823,7 +823,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "I < Br < Cl < F (increasing electron gain enthalpy)",
       "Li < Na < K < Rb (increasing metallic radius)",
-      "Al[[SUP:3+]] < Mg[[SUP:2+]] < Na[[SUP:+]] < F[[SUP:$-$]] (increasing ionic size)",
+      "Al[[SUP:3+]] < Mg[[SUP:2+]] < Na[[SUP:+]] < F[[SUP:-]] (increasing ionic size)",
       "B < C < N < O (increasing first ionisation enthalpy)"
     ],
     1,

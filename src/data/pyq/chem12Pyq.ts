@@ -594,7 +594,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Which of the following statements is not correct for a nucleophile?",
     [
       "Ammonia is a nucleophile.",
-      "Nucleophiles attack low e[[SUP:$-$]] density sites.",
+      "Nucleophiles attack low e[[SUP:-]] density sites.",
       "Nucleophiles are not electron seeking.",
       "Nucleophile is a Lewis acid."
     ],
@@ -1023,12 +1023,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_7c3efa15f2b6.webp]]\n\nBoth geometrical isomerism (cis-trans form) and\noptical isomerism is possible in the given compound.\n\nNo. of optical isomer = 2[[SUP:n]]\n= 2[[SUP:1]]\n= 2\n\n(where n = no. of asymmetric carbon)\n\nHence total no. of stereoisomers = 2 + 2 = 4"
   ],
   [
-    "For (i) I[[SUP:$-$]], (ii) Cl[[SUP:$-$]], (iii) Br[[SUP:$-$]], the increasing order of nucleophilicity would be",
+    "For (i) I[[SUP:-]], (ii) Cl[[SUP:-]], (iii) Br[[SUP:-]], the increasing order of nucleophilicity would be",
     [
-      "Cl[[SUP:$-$]] < Br[[SUP:$-$]] < I[[SUP:$-$]]",
-      "I[[SUP:$-$]] < Cl[[SUP:$-$]] < Br[[SUP:$-$]]",
-      "Br[[SUP:$-$]] < Cl[[SUP:$-$]] < I[[SUP:$-$]]",
-      "I[[SUP:$-$]] < Br[[SUP:$-$]] < Cl[[SUP:$-$]]"
+      "Cl[[SUP:-]] < Br[[SUP:-]] < I[[SUP:-]]",
+      "I[[SUP:-]] < Cl[[SUP:-]] < Br[[SUP:-]]",
+      "Br[[SUP:-]] < Cl[[SUP:-]] < I[[SUP:-]]",
+      "I[[SUP:-]] < Br[[SUP:-]] < Cl[[SUP:-]]"
     ],
     1,
     "AIPMT 2007 · Attacking Reagents",

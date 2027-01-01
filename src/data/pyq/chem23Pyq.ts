@@ -348,7 +348,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     1,
     "NEET 2020 Phase 1 · Crystal Field Theory Cft",
-    "Electronic configuration of $Cr:[Ar]3d^{5}4s^{1}$\n\nElectronic configuration of $Cr^{2+}$:[Ar]3d[[SUP:4]]\n\nNo. of unpaired electrons = 4\n\nSpin only magnetic moment = $\\sqrt{n(n+2)}$\n\nn = number of unpaired e[[SUP:$-$]]\n\nSpin only magnetic moment = $\\sqrt{4(4+2)}$\n\n= $\\sqrt{24}$\nBM\n\n= 4.9 BM"
+    "Electronic configuration of $Cr:[Ar]3d^{5}4s^{1}$\n\nElectronic configuration of $Cr^{2+}$:[Ar]3d[[SUP:4]]\n\nNo. of unpaired electrons = 4\n\nSpin only magnetic moment = $\\sqrt{n(n+2)}$\n\nn = number of unpaired e[[SUP:-]]\n\nSpin only magnetic moment = $\\sqrt{4(4+2)}$\n\n= $\\sqrt{24}$\nBM\n\n= 4.9 BM"
   ],
   [
     "Urea reacts with water to form A which will decompose to form B. B when passed through Cu[[SUP:2+]] (aq), deep blue colour solution C is formed. What is the formula of C from the following?",
@@ -365,10 +365,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following is the correct order of increasing field strength of ligands to form coordination compounds?",
     [
-      "SCN[[SUP:$-$]] < F[[SUP:$-$]] < CN[[SUP:$-$]] < C[[SUB:2]]O[[SUB:4]][[SUP:2-]]",
-      "F[[SUP:$-$]] < SCN[[SUP:$-$]] < C[[SUB:2]]O[[SUB:4]][[SUP:2-]] < CN[[SUP:$-$]]",
-      "CN[[SUP:$-$]] < C[[SUB:2]]O[[SUB:4]][[SUP:2-]] < SCN[[SUP:$-$]] < F[[SUP:$-$]]",
-      "SCN[[SUP:$-$]] < F[[SUP:$-$]] < C[[SUB:2]]O[[SUB:4]][[SUP:2-]] < CN[[SUP:$-$]]"
+      "SCN[[SUP:-]] < F[[SUP:-]] < CN[[SUP:-]] < C[[SUB:2]]O[[SUB:4]][[SUP:2-]]",
+      "F[[SUP:-]] < SCN[[SUP:-]] < C[[SUB:2]]O[[SUB:4]][[SUP:2-]] < CN[[SUP:-]]",
+      "CN[[SUP:-]] < C[[SUB:2]]O[[SUB:4]][[SUP:2-]] < SCN[[SUP:-]] < F[[SUP:-]]",
+      "SCN[[SUP:-]] < F[[SUP:-]] < C[[SUB:2]]O[[SUB:4]][[SUP:2-]] < CN[[SUP:-]]"
     ],
     4,
     "NEET 2020 Phase 1 · Crystal Field Theory Cft",
@@ -471,7 +471,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Increasing order of wavelength of absorption is\n\n$\\Delta$[[SUB:0]] = en > NH[[SUB:3]] > H[[SUB:2]]O\n\n$\\Delta$[[SUB:0]] = E = $\\frac{hc}{\\lambda}$\n\nThus, increasing order of wavelength of absorption is:\n\n[Co(en)[[SUB:3]]][[SUP:3+]] $<$ [Co(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]] $<$ [Co(H[[SUB:2]]O)[[SUB:6]]][[SUP:3+]]"
   ],
   [
-    "Pick out the correct statement with respect to [Mn(CN)[[SUB:6]]][[SUP:3$-$]].",
+    "Pick out the correct statement with respect to [Mn(CN)[[SUB:6]]][[SUP:3-]].",
     [
       "It is sp[[SUP:3]]d[[SUP:2]] hybridised and tetrahedral.",
       "It is d[[SUP:2]]sp[[SUP:3]] hybridised and octahedral.",
@@ -485,14 +485,14 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The correct increasing order of trans-effect of the following species is",
     [
-      "NH[[SUB:3]] > CN[[SUP:$-$]] > Br[[SUP:$-$]] > C[[SUB:6]]H[[SUB:5]][[SUP:$-$]]",
-      "CN[[SUP:$-$]] > C[[SUB:6]]H[[SUB:5]][[SUP:$-$]] > Br[[SUP:$-$]] > NH[[SUB:3]]",
-      "Br[[SUP:$-$]] > CN[[SUP:$-$]] > NH[[SUB:3]] > C[[SUB:6]]H[[SUB:5]][[SUP:$-$]]",
-      "CN[[SUP:$-$]] > Br[[SUP:$-$]] > C[[SUB:6]]H[[SUB:5]][[SUP:$-$]] > NH[[SUB:3]]"
+      "NH[[SUB:3]] > CN[[SUP:-]] > Br[[SUP:-]] > C[[SUB:6]]H[[SUB:5]][[SUP:-]]",
+      "CN[[SUP:-]] > C[[SUB:6]]H[[SUB:5]][[SUP:-]] > Br[[SUP:-]] > NH[[SUB:3]]",
+      "Br[[SUP:-]] > CN[[SUP:-]] > NH[[SUB:3]] > C[[SUB:6]]H[[SUB:5]][[SUP:-]]",
+      "CN[[SUP:-]] > Br[[SUP:-]] > C[[SUB:6]]H[[SUB:5]][[SUP:-]] > NH[[SUB:3]]"
     ],
     2,
     "NEET 2016 Phase 2 · Application Of Coordination Compound And Organometallic Compounds",
-    "The intensity of the trans-effect as measured by the increase in rate of substitution of the trans ligand) follows the sequence :\n\nCN[[SUP:$-$]] > C[[SUB:6]]H[[SUB:5]][[SUP:$-$]] > Br[[SUP:$-$]] > NH[[SUB:3]]"
+    "The intensity of the trans-effect as measured by the increase in rate of substitution of the trans ligand) follows the sequence :\n\nCN[[SUP:-]] > C[[SUB:6]]H[[SUB:5]][[SUP:-]] > Br[[SUP:-]] > NH[[SUB:3]]"
   ],
   [
     "Jahn-Teller effect is not observed in high spin complexes of",
@@ -509,17 +509,17 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following has longest C$-$O bond length? (Free C$-$O bond length in CO is 1.128 $A^{o}$.)",
     [
-      "[Fe(CO)[[SUB:4]]][[SUP:2$-$]]",
+      "[Fe(CO)[[SUB:4]]][[SUP:2-]]",
       "[Mn(CO)[[SUB:6]]][[SUP:+]]",
       "Ni(CO)[[SUB:4]]",
-      "[Co(CO)[[SUB:4]]][[SUP:$-$]]"
+      "[Co(CO)[[SUB:4]]][[SUP:-]]"
     ],
     1,
     "NEET 2016 Phase 1 · Crystal Field Theory Cft",
-    "[Fe(CO)[[SUB:4]]][[SUP:2$-$]] has the lowest C—O bond order means the longest bond length.\n\nSince metal atom is carrying maximum –ve charge therefore it would show maximum synergic bonding as a resultant C—O bond length would be maximum."
+    "[Fe(CO)[[SUB:4]]][[SUP:2-]] has the lowest C—O bond order means the longest bond length.\n\nSince metal atom is carrying maximum –ve charge therefore it would show maximum synergic bonding as a resultant C—O bond length would be maximum."
   ],
   [
-    "The hybridization involved in complex [Ni(CN)[[SUB:4]]][[SUP:$2-$]] is (At. No. Ni = 28)",
+    "The hybridization involved in complex [Ni(CN)[[SUB:4]]][[SUP:2-]] is (At. No. Ni = 28)",
     [
       "sp[[SUP:3]]",
       "d[[SUP:2]]sp[[SUP:2]]",
@@ -531,7 +531,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Electronic configuration of Ni[[SUP:2+]] : 3d[[SUP:8]]4s[[SUP:0]]\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_18bb3e764f5b.webp]]\n\nPairing of electrons in d-orbital takes place due to the presence of strong field ligand (CN [[SUP:-]])."
   ],
   [
-    "The name of complex ion, [Fe(CN)[[SUB:6]]][[SUP:3$-$]] is",
+    "The name of complex ion, [Fe(CN)[[SUB:6]]][[SUP:3-]] is",
     [
       "hexacyanitoferrate (III) ion",
       "tricyanoferrate (III) ion",
@@ -579,16 +579,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "As For octahedral complexes, coordination number is 6.\n\nCoCl[[SUB:3]] . 3NH[[SUB:3]] or [Co(NH[[SUB:3]])[[SUB:3]]Cl[[SUB:3]]] will not give test for chloride ions with silver nitrate due to absence of ionisable chloride atoms."
   ],
   [
-    "Which of these statements about [Co(CN)[[SUB:6]]][[SUP:3$-$]] is true?",
+    "Which of these statements about [Co(CN)[[SUB:6]]][[SUP:3-]] is true?",
     [
-      "[Co(CN)[[SUB:6]]][[SUP:3$-$]] has four unpaired electrons and will be in a high-spin configuration.",
-      "[Co(CN)[[SUB:6]]][[SUP:3$-$]] has no unpaired electrons and will be in a high-spin configuration.",
-      "[Co(CN)[[SUB:6]]][[SUP:3$-$]] has no unpaired electrons and will be in a low-spin configuration.",
-      "[Co(CN)[[SUB:6]]][[SUP:3$-$]] has four unpaired electrons and will be in a low-spin configuration."
+      "[Co(CN)[[SUB:6]]][[SUP:3-]] has four unpaired electrons and will be in a high-spin configuration.",
+      "[Co(CN)[[SUB:6]]][[SUP:3-]] has no unpaired electrons and will be in a high-spin configuration.",
+      "[Co(CN)[[SUB:6]]][[SUP:3-]] has no unpaired electrons and will be in a low-spin configuration.",
+      "[Co(CN)[[SUB:6]]][[SUP:3-]] has four unpaired electrons and will be in a low-spin configuration."
     ],
     3,
     "AIPMT 2015 Cancelled Paper · Crystal Field Theory Cft",
-    "[Co(CN)[[SUB:6]]][[SUP:3$-$]]\n\noxidation no. of Co = +3\n\nCo[[SUP:+3]] = [Ar] 3d[[SUP:6]] 4s[[SUP:0]]\n\nCN[[SUP:–]] is a strong field ligand and as it approaches the metal ion the electrons must pair up.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_fe5cf714d2ac.webp]]\n\n$\\therefore$ [Co(CN)6][[SUP:3–]] has no unpaired electrons and will be in a low spin configuration."
+    "[Co(CN)[[SUB:6]]][[SUP:3-]]\n\noxidation no. of Co = +3\n\nCo[[SUP:+3]] = [Ar] 3d[[SUP:6]] 4s[[SUP:0]]\n\nCN[[SUP:–]] is a strong field ligand and as it approaches the metal ion the electrons must pair up.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_fe5cf714d2ac.webp]]\n\n$\\therefore$ [Co(CN)6][[SUP:3–]] has no unpaired electrons and will be in a low spin configuration."
   ],
   [
     "Among the following complexes the one which shows zero crystal field stabilization energy (CFSE) is",
@@ -689,10 +689,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which is diamagnetic?",
     [
-      "[Co(F)[[SUB:6]]][[SUP:3$-$]]",
-      "[Ni(CN)[[SUB:4]]][[SUP:2$-$]]",
-      "[NiCl[[SUB:4]]][[SUP:2$-$]]",
-      "[Fe(CN)[[SUB:6]]][[SUP:3$-$]]"
+      "[Co(F)[[SUB:6]]][[SUP:3-]]",
+      "[Ni(CN)[[SUB:4]]][[SUP:2-]]",
+      "[NiCl[[SUB:4]]][[SUP:2-]]",
+      "[Fe(CN)[[SUB:6]]][[SUP:3-]]"
     ],
     2,
     "NEET 2013 (Karnataka) · Crystal Field Theory Cft",
@@ -702,9 +702,9 @@ const RAW_PYQS: RawPyqTuple[] = [
     "A magnetic moment at 1.73 BM will be shown by one among of the following",
     [
       "TiCl[[SUB:4]]",
-      "[CoCl[[SUB:6]]][[SUP:4$-$]]",
+      "[CoCl[[SUB:6]]][[SUP:4-]]",
       "[Cu(NH[[SUB:3]])[[SUB:4]]][[SUP:2+]]",
-      "[Ni(CN)[[SUB:4]]]2[[SUP:$-$]]"
+      "[Ni(CN)[[SUB:4]]]2[[SUP:-]]"
     ],
     3,
     "NEET 2013 · Crystal Field Theory Cft",
@@ -785,10 +785,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Of the following complex ions, which is diamagnetic in nature?",
     [
-      "[NiCl[[SUB:4]]][[SUP:2$-$]]",
-      "[Ni(CN)[[SUB:4]]][[SUP:2$-$]]",
-      "[CuCl[[SUB:4]]][[SUP:2$-$]]",
-      "[CoF[[SUB:6]]][[SUP:3$-$]]"
+      "[NiCl[[SUB:4]]][[SUP:2-]]",
+      "[Ni(CN)[[SUB:4]]][[SUP:2-]]",
+      "[CuCl[[SUB:4]]][[SUP:2-]]",
+      "[CoF[[SUB:6]]][[SUP:3-]]"
     ],
     2,
     "AIPMT 2011 Prelims · Crystal Field Theory Cft",
@@ -835,7 +835,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "Mn(CO)[[SUB:6]][[SUP:+]]",
       "Cr(CO)[[SUB:6]]",
-      "V(CO)[[SUB:6]][[SUP:$-$]]",
+      "V(CO)[[SUB:6]][[SUP:-]]",
       "Fe(CO)[[SUB:5]]"
     ],
     1,
@@ -869,7 +869,7 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following complex ions is not expected to absorb visible light?",
     [
-      "[Ni(CN)[[SUB:4]]][[SUP:2$-$]]",
+      "[Ni(CN)[[SUB:4]]][[SUP:2-]]",
       "[Cr(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]]",
       "[Fe(H[[SUB:2]]O)[[SUB:6]]][[SUP:2+]]",
       "[Ni(H[[SUB:2]]O)[[SUB:6]]][[SUP:2+]]"
@@ -903,12 +903,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_3b1a1763e1e0.webp]]"
   ],
   [
-    "Out of TiF[[SUB:6]][[SUP:2$-$]], CoF[[SUB:6]][[SUP:3$-$]], Cu[[SUB:2]]Cl[[SUB:2]] and NiCl[[SUB:4]][[SUP:2$-$]] (Z of Ti = 22, Co = 27, Cu = 29, Ni = 28) the colourless species are",
+    "Out of TiF[[SUB:6]][[SUP:2-]], CoF[[SUB:6]][[SUP:3-]], Cu[[SUB:2]]Cl[[SUB:2]] and NiCl[[SUB:4]][[SUP:2-]] (Z of Ti = 22, Co = 27, Cu = 29, Ni = 28) the colourless species are",
     [
-      "Cu[[SUB:2]]Cl[[SUB:2]] and NiCl[[SUB:4]][[SUP:2$-$]]",
-      "TiF[[SUB:6]][[SUP:2$-$]] and Cu[[SUB:2]]Cl[[SUB:2]]",
-      "CoF[[SUB:6]][[SUP:3$-$]] and NiCl[[SUB:4]][[SUP:2$-$]]",
-      "TiF[[SUB:6]][[SUP:2$-$]] and CoF[[SUB:6]][[SUP:3$-$]]"
+      "Cu[[SUB:2]]Cl[[SUB:2]] and NiCl[[SUB:4]][[SUP:2-]]",
+      "TiF[[SUB:6]][[SUP:2-]] and Cu[[SUB:2]]Cl[[SUB:2]]",
+      "CoF[[SUB:6]][[SUP:3-]] and NiCl[[SUB:4]][[SUP:2-]]",
+      "TiF[[SUB:6]][[SUP:2-]] and CoF[[SUB:6]][[SUP:3-]]"
     ],
     2,
     "AIPMT 2009 · Crystal Field Theory Cft",
@@ -941,20 +941,20 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following complexes exhibits the highest paramagnetic behaviour?\n\nwhere gly = glycine, en = ethylenediamine and bpy = bipyridyl moities.\n\n(At. nos. Ti = 22, V = 23, Fe = 26, Co = 27)",
     [
-      "[Co(ox)[[SUB:2]](OH)[[SUB:2]]][[SUP:$-$]]",
+      "[Co(ox)[[SUB:2]](OH)[[SUB:2]]][[SUP:-]]",
       "[Ti(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]]",
       "[V(gly)[[SUB:2]](OH)[[SUB:2]](NH[[SUB:3]])[[SUB:2]]][[SUP:+]]",
       "[Fe(en)(bpy)(NH[[SUB:3]])[[SUB:2]]][[SUP:2+]]"
     ],
     1,
     "AIPMT 2008 · Crystal Field Theory Cft",
-    "In [Co(ox)[[SUB:2]](OH)[[SUB:2]]][[SUP:$-$]]\n\nCo[[SUP:+5]] = [Ar] 3d[[SUP:4]] (4 unpaired electrons)\n\nOX and OH are weak field ligands.\n\nIn [Ti(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]]\n\nTi[[SUP:+3]] = [Ar] 3d[[SUP:1]] (one unpaired electron)\n\nIn [V(gly)[[SUB:2]](OH)[[SUB:2]](NH[[SUB:3]])[[SUB:2]]][[SUP:+]]\n\nV[[SUP:+5]] = [Ar] 4r[[SUP:0]]3d[[SUP:0]] (no unpaired electron)\n\nIn [Fe(en)(bpy)(NH[[SUB:3]])[[SUB:2]]][[SUP:2+]]\n\nFe[[SUP:+2]] = [Ar] 3d[[SUP:6]] (4 unpaired electrons)\n\nBut due to presence of strong field ligand like NH[[SUB:3]], bpy and en thus Fe[[SUP:+2]] contains no unpaired electron.\n\n$\\therefore$ Complex [Co(ox)[[SUB:2]](OH)[[SUB:2]]][[SUP:$-$]] has maximum number of unpaired electrons, thus show maximum paramagnetism."
+    "In [Co(ox)[[SUB:2]](OH)[[SUB:2]]][[SUP:-]]\n\nCo[[SUP:+5]] = [Ar] 3d[[SUP:4]] (4 unpaired electrons)\n\nOX and OH are weak field ligands.\n\nIn [Ti(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]]\n\nTi[[SUP:+3]] = [Ar] 3d[[SUP:1]] (one unpaired electron)\n\nIn [V(gly)[[SUB:2]](OH)[[SUB:2]](NH[[SUB:3]])[[SUB:2]]][[SUP:+]]\n\nV[[SUP:+5]] = [Ar] 4r[[SUP:0]]3d[[SUP:0]] (no unpaired electron)\n\nIn [Fe(en)(bpy)(NH[[SUB:3]])[[SUB:2]]][[SUP:2+]]\n\nFe[[SUP:+2]] = [Ar] 3d[[SUP:6]] (4 unpaired electrons)\n\nBut due to presence of strong field ligand like NH[[SUB:3]], bpy and en thus Fe[[SUP:+2]] contains no unpaired electron.\n\n$\\therefore$ Complex [Co(ox)[[SUB:2]](OH)[[SUB:2]]][[SUP:-]] has maximum number of unpaired electrons, thus show maximum paramagnetism."
   ],
   [
     "In which of the following coordination entities the magnitude of $\\Delta$[[SUB:o]] (CFSE in octahedral field) will be maximum?\n\n(At. No. Co = 27)",
     [
-      "[Co(CN)[[SUB:6]]][[SUP:3$-$]]",
-      "[Co(C[[SUB:2]]O[[SUB:4]])[[SUB:3]]]3[[SUP:$-$]]",
+      "[Co(CN)[[SUB:6]]][[SUP:3-]]",
+      "[Co(C[[SUB:2]]O[[SUB:4]])[[SUB:3]]]3[[SUP:-]]",
       "[Co(H[[SUB:2]]O)[[SUB:6]]][[SUP:3+]]",
       "[Co(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]]"
     ],
@@ -1047,7 +1047,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "tris-(Ethylenediamine) cobalt (III) bromide [Co(en)3]Br[[SUB:3]] exhibits optical isomerism.\n\n[[IMG:/assets/pyq-diagrams/chem-legacy/c_8d2b4490cd24.webp]]"
   ],
   [
-    "Among [Ni(CO)[[SUB:4]]], [Ni(CN)[[SUB:4]]][[SUP:2$-$]], [NiCl[[SUB:4]]][[SUP:2$-$]] species, the hybridisation states at the Ni atom are, respectively\n\n[Atomic number of Ni = 28]",
+    "Among [Ni(CO)[[SUB:4]]], [Ni(CN)[[SUB:4]]][[SUP:2-]], [NiCl[[SUB:4]]][[SUP:2-]] species, the hybridisation states at the Ni atom are, respectively\n\n[Atomic number of Ni = 28]",
     [
       "sp[[SUP:3]], dsp[[SUP:2]], dsp[[SUP:2]]",
       "sp[[SUP:3]], dsp[[SUP:2]], sp[[SUP:3]]",
@@ -1059,7 +1059,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/chem-legacy/c_321ff9c40fe4.webp]]"
   ],
   [
-    "CN[[SUP:$-$]] is a strong field ligand. This is due to the fact that",
+    "CN[[SUP:-]] is a strong field ligand. This is due to the fact that",
     [
       "it carries negative charge",
       "it is a pseudohalide",
@@ -1097,8 +1097,8 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "In an octahedral structure, the pair of $d$ orbitals involved in d[[SUP:2]]sp[[SUP:3]] hybridisation is",
     [
-      "d [[SUB:x2$-$y2]], d [[SUB:z2]]",
-      "d [[SUB:xz]], d [[SUB:x2$-$y2]]",
+      "d [[SUB:x2-y2]], d [[SUB:z2]]",
+      "d [[SUB:xz]], d [[SUB:x2-y2]]",
       "d [[SUB:z2]], d [[SUB:xz]]",
       "d [[SUB:xy]], d [[SUB:yz]]"
     ],
@@ -1119,7 +1119,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Cisplatin, cis-[Pt(NH₃)₂Cl₂] (option C), is a widely used anticancer drug; its trans isomer\n(D) is biologically inactive."
   ],
   [
-    "The number of unpaired electrons in the complex ion [CoF[[SUB:6]]][[SUP:3$-$]] is\n\n(Atomic no. : Co = 27)",
+    "The number of unpaired electrons in the complex ion [CoF[[SUB:6]]][[SUP:3-]] is\n\n(Atomic no. : Co = 27)",
     [
       "2",
       "3",
@@ -1171,7 +1171,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "[Cr(CO)[[SUB:6]]]",
       "[Fe(CO)[[SUB:5]]]",
-      "[Fe(CN)[[SUB:6]]][[SUP:4$-$]]",
+      "[Fe(CN)[[SUB:6]]][[SUP:4-]]",
       "[Cr(NH[[SUB:3]])[[SUB:6]]][[SUP:3+]]"
     ],
     4,
@@ -1196,7 +1196,7 @@ const RAW_PYQS: RawPyqTuple[] = [
       "a thin layer of Ag is formed on Cu",
       "more voltage is required",
       "Ag[[SUP:+]] ions are completely removed from solution",
-      "less availability of Ag[[SUP:+]] ions, as Cu can not displace Ag from [Ag(CN)[[SUB:2]]][[SUP:$-$]] ion."
+      "less availability of Ag[[SUP:+]] ions, as Cu can not displace Ag from [Ag(CN)[[SUB:2]]][[SUP:-]] ion."
     ],
     4,
     "AIPMT 2002 · Application Of Coordination Compound And Organometallic Compounds",
@@ -1219,7 +1219,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "[Co(NH[[SUB:3]])[[SUB:4]]Cl[[SUB:2]]]",
       "[Ni(en)(NH[[SUB:3]])[[SUB:4]]][[SUP:2+]]",
-      "[Ni(C[[SUB:2]]O[[SUB:4]])(en)[[SUB:2]]][[SUP:2$-$]]",
+      "[Ni(C[[SUB:2]]O[[SUB:4]])(en)[[SUB:2]]][[SUP:2-]]",
       "[Cr(SCN)[[SUB:2]](NH[[SUB:3]])[[SUB:4]]][[SUP:+]]"
     ],
     4,
@@ -1227,7 +1227,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "In [Cr(SCN)[[SUB:2]](NH[[SUB:3]])[[SUB:4]]][[SUP:+]], SCN[[SUP:-]] is an ambidentate ligand, so it shows linkage isomerism (Cr-SCN or Cr-NCS, for each of the two ligands), and the cis and trans arrangements give geometrical isomerism. Together these give the largest number of isomers among the options. (The cis form has a plane of symmetry, so it is not optically active.)"
   ],
   [
-    "Coordination number of Ni in [Ni(C[[SUB:2]]O[[SUB:4]])[[SUB:3]]][[SUP:4$-$]] is",
+    "Coordination number of Ni in [Ni(C[[SUB:2]]O[[SUB:4]])[[SUB:3]]][[SUP:4-]] is",
     [
       "3",
       "6",
@@ -1236,7 +1236,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     2,
     "AIPMT 2001 · Coordination Number",
-    "Coordination number of nickel in [Ni(C[[SUB:2]]O[[SUB:4]])[[SUB:3]]][[SUP:4$-$]] is 6 because C[[SUB:2]]O[[SUB:4]][[SUP:2–]] is a bidentate ligand."
+    "Coordination number of nickel in [Ni(C[[SUB:2]]O[[SUB:4]])[[SUB:3]]][[SUP:4-]] is 6 because C[[SUB:2]]O[[SUB:4]][[SUP:2–]] is a bidentate ligand."
   ],
   [
     "Which of the following organometallic compounds is $\\sigma$ and $\\pi$ bonded?",

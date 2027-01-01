@@ -195,16 +195,16 @@ const RAW_PYQS: RawPyqTuple[] = [
     "In hydrostatic condition,\n\n$P={P}_0+\\rho gh$\n\nHere, P : absolute pressure at depth h, P[[SUB:0]] is atmospheric pressure\n\nSince, height of liquid in both vessel is same therefore pressure on the base of both vessel will be same."
   ],
   [
-    "The terminal velocity of a copper ball of radius 5 mm falling through a tank of oil at room temperature is 10 cm s[[SUP:$-$1]]. If the viscosity of oil at room temperature is 0.9 kg m[[SUP:$-$1]] s[[SUP:$-$1]], the viscous drag force is :",
+    "The terminal velocity of a copper ball of radius 5 mm falling through a tank of oil at room temperature is 10 cm s[[SUP:-1]]. If the viscosity of oil at room temperature is 0.9 kg m[[SUP:-1]] s[[SUP:-1]], the viscous drag force is :",
     [
-      "4.23 $\\times$ 10[[SUP:$-$6]] N",
-      "8.48 $\\times$ 10[[SUP:$-$3]] N",
-      "8.48 $\\times$ 10[[SUP:$-$5]] N",
-      "4.23 $\\times$ 10[[SUP:$-$3]] N"
+      "4.23 $\\times$ 10[[SUP:-6]] N",
+      "8.48 $\\times$ 10[[SUP:-3]] N",
+      "8.48 $\\times$ 10[[SUP:-5]] N",
+      "4.23 $\\times$ 10[[SUP:-3]] N"
     ],
     2,
     "NEET 2022 Phase 2 · Fluid Flow Bernoullis Principle And Viscosity",
-    "F[[SUB:viscous]] = $-$6$\\pi$$\\eta$av\n\nF[[SUB:viscous]] = 6 $\\times$ 3.14 $\\times$ 0.9 $\\times$ 5 $\\times$ 10[[SUP:$-$3]] $\\times$ 10 $\\times$ 10[[SUP:$-$2]]\n\n= 84.78 $\\times$ 10[[SUP:$-$4]]\n\n= 8.478 $\\times$ 10[[SUP:$-$3]] N"
+    "F[[SUB:viscous]] = $-$6$\\pi$$\\eta$av\n\nF[[SUB:viscous]] = 6 $\\times$ 3.14 $\\times$ 0.9 $\\times$ 5 $\\times$ 10[[SUP:-3]] $\\times$ 10 $\\times$ 10[[SUP:-2]]\n\n= 84.78 $\\times$ 10[[SUP:-4]]\n\n= 8.478 $\\times$ 10[[SUP:-3]] N"
   ],
   [
     "A spherical ball is dropped into a long column of a highly viscous liquid. Which curve represents its speed v as a function of time t?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2022_q128_1.svg]]",
@@ -437,26 +437,26 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "A U tube with both ends open to the atmosphere, is partially filled with water. Oil, which is immiscible with water, is poured into one side until it stands at a distance of 10 mm above the water level on the other side. Meanwhile the water rises by 65 mm from its original level (see diagram). The density of the oil is\n\n[[IMG:/assets/pyq-diagrams/physics/diag_a36b15336e3a.webp]]",
     [
-      "425 kg m[[SUP:$-$3]]",
-      "800 kg m[[SUP:$-$3]]",
-      "928 kg m[[SUP:$-$3]]",
-      "650 kg m[[SUP:$-$3]]"
+      "425 kg m[[SUP:-3]]",
+      "800 kg m[[SUP:-3]]",
+      "928 kg m[[SUP:-3]]",
+      "650 kg m[[SUP:-3]]"
     ],
     3,
     "NEET 2017 · Pressure Density Pascals Law And Archimedes Principle",
     "Here, ${h}_{oil}\\times{\\rho}_{oil}\\times g={h}_{water}\\times{\\rho}_{water}\\times g$\n\n${\\rho}_0g\\times 140\\times{10}^{-3}={\\rho}_{w}g\\times 130\\times{10}^{-3}$\n\n${\\rho}_{oil}=\\frac{130}{140}\\times{10}^3\\approx 928kg/{m}^3$\n\n$[\\because{\\rho}_{w}={10}^3kg{m}^{-3}]$"
   ],
   [
-    "A rectangular film of liquid is extended from (4 cm $\\times$ 2 cm) to (5 cm $\\times$ 4 cm). If the work done is 3 $\\times$ 10[[SUP:$-$4]] J, the value of the surface tension of the liquid is",
+    "A rectangular film of liquid is extended from (4 cm $\\times$ 2 cm) to (5 cm $\\times$ 4 cm). If the work done is 3 $\\times$ 10[[SUP:-4]] J, the value of the surface tension of the liquid is",
     [
-      "0.250 N m[[SUP:$-$1]]",
-      "0.125 N m[[SUP:$-$1]]",
-      "0.2 N m[[SUP:$-$1]]",
-      "8.0 N m[[SUP:$-$1]]"
+      "0.250 N m[[SUP:-1]]",
+      "0.125 N m[[SUP:-1]]",
+      "0.2 N m[[SUP:-1]]",
+      "8.0 N m[[SUP:-1]]"
     ],
     2,
     "NEET 2016 Phase 2 · Surface Tension Excess Pressure And Capillarity",
-    "Initial area = 4 cm × 2 cm = 8 cm[[SUP:2]], final area = 5 cm × 4 cm = 20 cm[[SUP:2]]\n\nIncrease in area, $\\Delta A$ = 12 cm[[SUP:2]] = 12 × 10[[SUP:$-$4]] m[[SUP:2]]\n\nA liquid film has two free surfaces, so work done $W=T\\times 2\\Delta A$\n\n$3\\times{10}^{-4}=T\\times 2\\times 12\\times{10}^{-4}$\n\n$\\therefore T=\\frac{3\\times{10}^{-4}}{24\\times{10}^{-4}}=0.125$ N m[[SUP:$-$1]]"
+    "Initial area = 4 cm × 2 cm = 8 cm[[SUP:2]], final area = 5 cm × 4 cm = 20 cm[[SUP:2]]\n\nIncrease in area, $\\Delta A$ = 12 cm[[SUP:2]] = 12 × 10[[SUP:-4]] m[[SUP:2]]\n\nA liquid film has two free surfaces, so work done $W=T\\times 2\\Delta A$\n\n$3\\times{10}^{-4}=T\\times 2\\times 12\\times{10}^{-4}$\n\n$\\therefore T=\\frac{3\\times{10}^{-4}}{24\\times{10}^{-4}}=0.125$ N m[[SUP:-1]]"
   ],
   [
     "Three liquids of densities $\\rho$[[SUB:1]], $\\rho$[[SUB:2]]  and $\\rho$[[SUB:3]] (with $\\rho$[[SUB:1]] > $\\rho$[[SUB:2]] > $\\rho$[[SUB:3]]), having the same value of surface tension T, rise to the same height in three identical capillaries. The angles of contact $\\theta$[[SUB:1]], $\\theta$[[SUB:2]] and $\\theta$[[SUB:3]] obey",
@@ -543,12 +543,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Using Bernoulli's theorem and assuming density constant,\n\nP[[SUB:1]]+1/2ρv[[SUB:1]][[SUP:2]] = P[[SUB:2]]+1/2ρv[[SUB:2]][[SUP:2]]\n\nwhere:\nP[[SUB:2]] = pressure outside house\nP[[SUB:1]] = pressure inside house\nv[[SUB:1]] = speed of air inside house\nv[[SUB:2]] = speed of air outside house\n\nPressure difference,\n\nP[[SUB:1]] – P[[SUB:2]] = 1/2ρ [v[[SUB:2]][[SUP:2]] – v[[SUB:1]][[SUP:2]]]\n\nNow, P[[SUB:1]] – P[[SUB:2]] = 1/2 × 1.2 [40[[SUP:2]] – 0[[SUP:2]]]\n\nP[[SUB:1]] – P[[SUB:2]] = 960 N/m[[SUP:2]]\n\nSince Pressure P = Force/Area, so force acting on roof will be :\n\nF = P × A\n\nF = 960 × 250\n\nF = 960 × 1000/4\n\nF = 24×10[[SUP:4]] or 2.4×10[[SUP:5]] N\n\nwhich is acting upward."
   ],
   [
-    "The approximate depth of an ocean is 2700 m. The compressiblity of water is 45.4 $\\times$ 10[[SUP:$-$11]] Pa[[SUP:$-$1]] and density of water is 10[[SUP:3]] kg/m[[SUP:3]]. What fractional compression of water will be obtained at the bottom of the ocean?",
+    "The approximate depth of an ocean is 2700 m. The compressiblity of water is 45.4 $\\times$ 10[[SUP:-11]] Pa[[SUP:-1]] and density of water is 10[[SUP:3]] kg/m[[SUP:3]]. What fractional compression of water will be obtained at the bottom of the ocean?",
     [
-      "1.2 $\\times$ 10[[SUP:$-$2]]",
-      "1.4 $\\times$ 10[[SUP:$-$2]]",
-      "0.8 $\\times$ 10[[SUP:$-$2]]",
-      "1.0 $\\times$ 10[[SUP:$-$2]]"
+      "1.2 $\\times$ 10[[SUP:-2]]",
+      "1.4 $\\times$ 10[[SUP:-2]]",
+      "0.8 $\\times$ 10[[SUP:-2]]",
+      "1.0 $\\times$ 10[[SUP:-2]]"
     ],
     1,
     "AIPMT 2015 Cancelled Paper · Pressure Density Pascals Law And Archimedes Principle",
@@ -579,7 +579,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "As surface area decreases so energy is released.\n\nEnergy released = $4\\pi{R}^2T[{n}^{1/3}-1]$\n\nwhere R = n[[SUP:1/3]]r\n\n$=4\\pi{R}^3T[\\frac{1}{r}-\\frac{1}{R}]=3VT[\\frac{1}{r}-\\frac{1}{R}]$"
   ],
   [
-    "Steam at 100[[SUP:o]]C is passed into 20 g of water at 10[[SUP:o]]C. When water acquires a temperature of 80[[SUP:o]]C, the mass of water present will be\n\n[Take specific heat of water = 1 cal g[[SUP:$-$1]] [[SUP:o]]C[[SUP:$-$1]] and latent heat of steam = 540 cal g[[SUP:$-$1]]]",
+    "Steam at 100[[SUP:o]]C is passed into 20 g of water at 10[[SUP:o]]C. When water acquires a temperature of 80[[SUP:o]]C, the mass of water present will be\n\n[Take specific heat of water = 1 cal g[[SUP:-1]] [[SUP:o]]C[[SUP:-1]] and latent heat of steam = 540 cal g[[SUP:-1]]]",
     [
       "24 g",
       "31.5 g",
@@ -629,10 +629,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The density of water at 20[[SUP:o]]C is 998 kg/m[[SUP:3]] and at 40[[SUP:o]]C is 992 kg/m[[SUP:3]]. The coefficient of volume expansion of water is",
     [
-      "3 $\\times$ 10[[SUP:$-$4]]/[[SUP:o]]C",
-      "2 $\\times$ 10[[SUP:$-$4]]/[[SUP:o]]C",
-      "6 $\\times$ 10[[SUP:$-$4]]/[[SUP:o]]C",
-      "10 $\\times$ 10[[SUP:$-$4]]/[[SUP:o]]C"
+      "3 $\\times$ 10[[SUP:-4]]/[[SUP:o]]C",
+      "2 $\\times$ 10[[SUP:-4]]/[[SUP:o]]C",
+      "6 $\\times$ 10[[SUP:-4]]/[[SUP:o]]C",
+      "10 $\\times$ 10[[SUP:-4]]/[[SUP:o]]C"
     ],
     1,
     "NEET 2013 (Karnataka) · Pressure Density Pascals Law And Archimedes Principle",

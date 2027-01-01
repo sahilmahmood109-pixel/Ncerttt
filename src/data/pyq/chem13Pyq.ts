@@ -411,7 +411,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "H[[SUB:2]]SO[[SUB:4]] + HNO[[SUB:3]] $\\rightarrow$ $NO_{2}^{+}$ + $HSO_{4}^{-}$ + $H_{3}O^{+}$\n\nKHSO[[SUB:4]] $\\rightarrow$ K[[SUP:+]] + $HSO_{4}^{-}$\n\nDue to common ion effect backward reaction will take place so the formation $NO_{2}^{+}$\ndecrease so nitration\nprocess will become slower."
   ],
   [
-    "The pair of electrons in the given carbanion, CH[[SUB:3]]C $\\equiv$ C[[SUP:$-$]], is present in which of the following orbitals?",
+    "The pair of electrons in the given carbanion, CH[[SUB:3]]C $\\equiv$ C[[SUP:-]], is present in which of the following orbitals?",
     [
       "sp[[SUP:2]]",
       "sp",
@@ -834,7 +834,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "Which reagent converts propene to 1-propanol ?",
     [
       "H[[SUB:2]]O, H[[SUB:2]]SO[[SUB:4]]",
-      "B[[SUB:2]]H[[SUB:6]], H[[SUB:2]]O[[SUB:2]], OH[[SUP:$-$]]",
+      "B[[SUB:2]]H[[SUB:6]], H[[SUB:2]]O[[SUB:2]], OH[[SUP:-]]",
       "Hg(OAc)[[SUB:2]], NaBH[[SUB:4]]/H[[SUB:2]]O",
       "Aq. KOH"
     ],

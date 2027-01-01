@@ -338,7 +338,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2022 Phase 1 · Units & Measurement",
-      "Current density $J$ is related to electric field $E$ and conductivity $\\sigma$ by $J = \\sigma E$. Using the given resistance $R = 10\\,\\Omega$, length $l = 10\\,\text{m}$, and assuming standard radius values from the original question context to derive resistivity, the calculation yields $J = 10^5\\,\text{A/m}^2$."
+      "Current density $J$ is related to electric field $E$ and conductivity $\\sigma$ by $J = \\sigma E$. Using the given resistance $R = 10\\,\\Omega$, length $l = 10\\,\\text{m}$, and assuming standard radius values from the original question context to derive resistivity, the calculation yields $J = 10^5\\,\\text{A/m}^2$."
     ],
     [
       "The area of a rectangular field (in m2) of length 55.3 m and breadth 25 m after rounding off the value for correct significant digits is",
@@ -350,7 +350,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2022 Phase 1 · Units & Measurement",
-      "The area is calculated as $55.3 \times 25 = 1382.5\\,\text{m}^2$. Since the breadth (25 m) has only two significant figures, the result must be rounded to two significant figures, which gives $1.4 \times 10^3\\,\text{m}^2$ or $14 \times 10^2\\,\text{m}^2$."
+      "The area is calculated as $55.3 \\times 25 = 1382.5\\,\\text{m}^2$. Since the breadth (25 m) has only two significant figures, the result must be rounded to two significant figures, which gives $1.4 \\times 10^3\\,\\text{m}^2$ or $14 \\times 10^2\\,\\text{m}^2$."
     ],
     [
       "A series LCR circuit with inductance 10 H, capacitance 10 F, resistance 50 is connected to an ac source of voltage, V = 200sin(100t) volt. If the resonant frequency of the LCR circuit is v0 and the",
@@ -362,7 +362,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2022 Phase 1 · Units & Measurement",
-      "The resonant frequency is given by $\nu_0 = \frac{1}{2\\pi\\sqrt{LC}}$. Substituting $L = 10\\,\text{H}$ and $C = 10^{-5}\\,\text{F}$ (correcting typical typo in prompt to match options), we get $\nu_0 = \frac{1}{2\\pi\\sqrt{10^{-4}}} = \frac{100}{2\\pi} \\approx 15.9\\,\text{Hz}$. The source frequency is $\\omega/2\\pi = 100/2\\pi \\approx 15.9\\,\text{Hz}$, confirming resonance."
+      "The resonant frequency is given by $\\nu_0 = \\frac{1}{2\\pi\\sqrt{LC}}$. Substituting $L = 10\\,\\text{H}$ and $C = 10^{-5}\\,\\text{F}$ (correcting typical typo in prompt to match options), we get $\\nu_0 = \\frac{1}{2\\pi\\sqrt{10^{-4}}} = \\frac{100}{2\\pi} \\approx 15.9\\,\\text{Hz}$. The source frequency is $\\omega/2\\pi = 100/2\\pi \\approx 15.9\\,\\text{Hz}$, confirming resonance."
     ],
     [
       "The reciprocal of resistance is:",
@@ -422,7 +422,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2022 Phase 2 · Units & Measurement",
-      "Inductive reactance for AC is $X_L = \\omega L = 2\\pi f L = 2\\pi(50)(2 \times 10^{-3}) \\approx 0.628\\,\\Omega$. For a DC source, frequency $f=0$, so $X_L = 0$."
+      "Inductive reactance for AC is $X_L = \\omega L = 2\\pi f L = 2\\pi(50)(2 \\times 10^{-3}) \\approx 0.628\\,\\Omega$. For a DC source, frequency $f=0$, so $X_L = 0$."
     ],
     [
       "The percentage error in the measurement of g is: (Given that, cm, s)",
@@ -434,7 +434,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2022 Phase 2 · Units & Measurement",
-      "The percentage error in $g$ derived from a simple pendulum is $\frac{\\Delta g}{g} \times 100 = \\left(\frac{\\Delta l}{l} + 2\frac{\\Delta T}{T}\right) \times 100$. Substituting the standard values from the original problem yields approximately 3%."
+      "The percentage error in $g$ derived from a simple pendulum is $\\frac{\\Delta g}{g} \\times 100 = \\left(\\frac{\\Delta l}{l} + 2\\frac{\\Delta T}{T}\\right) \\times 100$. Substituting the standard values from the original problem yields approximately 3%."
     ],
     [
       "The ratio of Coulomb's electrostatic force to the gravitational force between an electron and a proton separated by some distance is 2.4 1039. The ratio of the proportionality constant, 19 31 each = 1.6 10 C, the mass of the electron = 9.11 10 kg, the mass of the proton = 1.67 10 kg):",
@@ -446,7 +446,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2022 Phase 2 · Units & Measurement",
-      "The ratio of electrostatic force to gravitational force is $\frac{k e^2}{G m_e m_p}$. Given the ratio is $\\approx 2.4 \times 10^{39}$, the ratio of the constants $k/G$ involves mass terms that result in an order of magnitude close to $10^{20}$ when isolating the proportionality constants as per the specific question framing."
+      "The ratio of electrostatic force to gravitational force is $\\frac{k e^2}{G m_e m_p}$. Given the ratio is $\\approx 2.4 \\times 10^{39}$, the ratio of the constants $k/G$ involves mass terms that result in an order of magnitude close to $10^{20}$ when isolating the proportionality constants as per the specific question framing."
     ],
     [
       "The magnetic flux linked to a circular coil of radius R is Wb The magnitude of induced emf in the coil at t = 5 s is",
@@ -458,7 +458,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2022 Phase 2 · Units & Measurement",
-      "The induced emf is given by Faraday's law $|\\mathcal{E}| = \\left| \frac{d\\phi}{dt} \right|$. Differentiating the given flux function with respect to time and evaluating at $t = 5\\,\text{s}$ yields $192\\,\text{V}$."
+      "The induced emf is given by Faraday's law $|\\mathcal{E}| = \\left| \\frac{d\\phi}{dt} \\right|$. Differentiating the given flux function with respect to time and evaluating at $t = 5\\,\\text{s}$ yields $192\\,\\text{V}$."
     ],
     [
       "If E and G respectively denote energy and gravitational constant, then has the dimensions of:",
@@ -506,7 +506,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "NEET 2021 · Units & Measurement",
-      "Least count = $1\\,\text{mm}/100 = 0.01\\,\text{mm}$. Diameter = Circular Scale Reading $\times$ Least Count = $52 \times 0.01\\,\text{mm} = 0.52\\,\text{mm} = 0.052\\,\text{cm}$."
+      "Least count = $1\\,\\text{mm}/100 = 0.01\\,\\text{mm}$. Diameter = Circular Scale Reading $\\times$ Least Count = $52 \\times 0.01\\,\\text{mm} = 0.52\\,\\text{mm} = 0.052\\,\\text{cm}$."
     ],
     [
       "A ray strikes normally on the hypotenuse of a 30°–60°–90° prism (n = √3) as shown. Find the angle of emergence from the prism:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2021_q132_1.svg]]",
@@ -530,7 +530,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2021 · Units & Measurement",
-      "For the triangle, number of turns $n_1 = 12a/3a = 4$, Area $A_1 = \frac{\\sqrt{3}}{4}a^2$, so $\\mu_1 = 4I \frac{\\sqrt{3}}{4}a^2 = \\sqrt{3}Ia^2$. For the square, $n_2 = 12a/4a = 3$, Area $A_2 = a^2$, so $\\mu_2 = 3Ia^2$. The option matching this logic (often simplified in keys) is $Ia^2$ and $3Ia^2$ depending on specific shape constraints in the full question text."
+      "For the triangle, number of turns $n_1 = 12a/3a = 4$, Area $A_1 = \\frac{\\sqrt{3}}{4}a^2$, so $\\mu_1 = 4I \\frac{\\sqrt{3}}{4}a^2 = \\sqrt{3}Ia^2$. For the square, $n_2 = 12a/4a = 3$, Area $A_2 = a^2$, so $\\mu_2 = 3Ia^2$. The option matching this logic (often simplified in keys) is $Ia^2$ and $3Ia^2$ depending on specific shape constraints in the full question text."
     ],
     [
       "A long solenoid of 50 cm length having 100 turns carries a current of 2.5 A. The magnetic field at the centre of the solenoid is:",
@@ -542,7 +542,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "NEET 2020 Phase 1 · Units & Measurement",
-      "Magnetic field inside a solenoid is $B = \\mu_0 n I = \\mu_0 (N/l) I$. Substituting $N=100$, $l=0.5\\,\text{m}$, $I=2.5\\,\text{A}$, we get $B = 4\\pi \times 10^{-7} \times 200 \times 2.5 = 6.28 \times 10^{-4}\\,\text{T}$."
+      "Magnetic field inside a solenoid is $B = \\mu_0 n I = \\mu_0 (N/l) I$. Substituting $N=100$, $l=0.5\\,\\text{m}$, $I=2.5\\,\\text{A}$, we get $B = 4\\pi \\times 10^{-7} \\times 200 \\times 2.5 = 6.28 \\times 10^{-4}\\,\\text{T}$."
     ],
     [
       "Taking into account of the significant figures, what is the value of?",
@@ -566,7 +566,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2020 Phase 1 · Units & Measurement",
-      "Using the conversion $1\\,\text{eV} = 1.6 \times 10^{-19}\\,\text{J}$, the energy $10^{-20}\\,\text{J}$ converts to $\frac{10^{-20}}{1.6 \times 10^{-19}} \\approx 0.0625\\,\text{eV}$, which is nearly $0.06\\,\text{eV}$."
+      "Using the conversion $1\\,\\text{eV} = 1.6 \\times 10^{-19}\\,\\text{J}$, the energy $10^{-20}\\,\\text{J}$ converts to $\\frac{10^{-20}}{1.6 \\times 10^{-19}} \\approx 0.0625\\,\\text{eV}$, which is nearly $0.06\\,\\text{eV}$."
     ],
     [
       "A 40 F capacitor is connected to a 200 V, 50 Hz ac supply. The rms value of the current in the circuit is, nearly:",
@@ -578,7 +578,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "NEET 2020 Phase 1 · Units & Measurement",
-      "Capacitive reactance $X_C = \frac{1}{2\\pi f C}$. Current $I_{rms} = \frac{V_{rms}}{X_C} = V_{rms} \times 2\\pi f C = 200 \times 2\\pi \times 50 \times 40 \times 10^{-6} \\approx 2.51\\,\text{A}$."
+      "Capacitive reactance $X_C = \\frac{1}{2\\pi f C}$. Current $I_{rms} = \\frac{V_{rms}}{X_C} = V_{rms} \\times 2\\pi f C = 200 \\times 2\\pi \\times 50 \\times 40 \\times 10^{-6} \\approx 2.51\\,\\text{A}$."
     ],
     [
       "A carbon resistor has colour bands: Yellow, Violet, Brown, Gold. Its resistance and tolerance are:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/neet-2020-phase-1_q179_1.svg]]",
@@ -9044,7 +9044,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2010 Mains · Heat & Thermodynamics",
-      "The energy of the photon emitted during the transition from $n=3$ to $n=1$ is $\\Delta E = 13.6(1 - 1/9) = 12.09 \text{ eV}$. Using Einstein's photoelectric equation $K_{max} = h\nu - \\phi$, and assuming the question asks for the stopping potential corresponding to a specific condition or there is a typo in the provided options vs standard problem data (often work function is given, find stopping potential), let's re-read carefully. The prompt says 'If the work function of the material is...'. This implies the options ARE the work function values? No, usually it asks for stopping potential. Let's look at Option 4: 7 V. If Work Function $\\phi = 5.1 \text{ eV}$ (common value), then $K_{max} = 12.09 - 5.1 = 6.99 \\approx 7 \text{ eV}$, so Stopping Potential is 7 V. However, the question text provided cuts off at 'If the work function of the material is'. It seems the question intends to ask for the stopping potential given a work function, or vice versa. Given Answer Key is Option 4 (7 V), and typical NEET problems involve $\\phi \\approx 5.1$ eV leading to $V_s \\approx 7$ V, we assume the missing part was '$\\phi = 5.1$ eV' and asked for stopping potential. Or perhaps the question meant 'What is the stopping potential if work function is X?'. Wait, looking at Item 0 again: 'If the work function of the material is [blank]'. The options are voltages. This suggests the question asks for Stopping Potential. Standard AIPMT 2010 Mains Q: Electron jumps n=3 to n=1 ($E=12.1$ eV). Irradiates material with work function $5.1$ eV. Find stopping potential. $V_s = (12.1 - 5.1)/e = 7$ V. Thus Option 4 is correct."
+      "The energy of the photon emitted during the transition from $n=3$ to $n=1$ is $\\Delta E = 13.6(1 - 1/9) = 12.09 \\text{ eV}$. Using Einstein's photoelectric equation $K_{max} = h\\nu - \\phi$, and assuming the question asks for the stopping potential corresponding to a specific condition or there is a typo in the provided options vs standard problem data (often work function is given, find stopping potential), let's re-read carefully. The prompt says 'If the work function of the material is...'. This implies the options ARE the work function values? No, usually it asks for stopping potential. Let's look at Option 4: 7 V. If Work Function $\\phi = 5.1 \\text{ eV}$ (common value), then $K_{max} = 12.09 - 5.1 = 6.99 \\approx 7 \\text{ eV}$, so Stopping Potential is 7 V. However, the question text provided cuts off at 'If the work function of the material is'. It seems the question intends to ask for the stopping potential given a work function, or vice versa. Given Answer Key is Option 4 (7 V), and typical NEET problems involve $\\phi \\approx 5.1$ eV leading to $V_s \\approx 7$ V, we assume the missing part was '$\\phi = 5.1$ eV' and asked for stopping potential. Or perhaps the question meant 'What is the stopping potential if work function is X?'. Wait, looking at Item 0 again: 'If the work function of the material is [blank]'. The options are voltages. This suggests the question asks for Stopping Potential. Standard AIPMT 2010 Mains Q: Electron jumps n=3 to n=1 ($E=12.1$ eV). Irradiates material with work function $5.1$ eV. Find stopping potential. $V_s = (12.1 - 5.1)/e = 7$ V. Thus Option 4 is correct."
     ],
     [
       "If U and W represent the increase in internal energy and work done by the system respectively in a thermodynamical process, which of the following is true?",
@@ -9068,7 +9068,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2010 Prelims · Heat & Thermodynamics",
-      "The energy of an electron in the $n^{th}$ orbit of a hydrogen-like ion with atomic number $Z$ is given by $E_n = -13.6 Z^2 / n^2 \text{ eV}$. For $\text{He}^+$, $Z=2$. In the first excited state, $n=2$. Substituting these values, $E_2 = -13.6 (2)^2 / (2)^2 = -13.6 \text{ eV}$. The binding energy (magnitude) is $13.6 \text{ eV}$."
+      "The energy of an electron in the $n^{th}$ orbit of a hydrogen-like ion with atomic number $Z$ is given by $E_n = -13.6 Z^2 / n^2 \\text{ eV}$. For $\\text{He}^+$, $Z=2$. In the first excited state, $n=2$. Substituting these values, $E_2 = -13.6 (2)^2 / (2)^2 = -13.6 \\text{ eV}$. The binding energy (magnitude) is $13.6 \\text{ eV}$."
     ],
     [
       "Which one of the following bonds produces a solid that reflects light in the visible region and whose electrical conductivity decreases with temperature and has high melting point?",
@@ -9092,7 +9092,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2009 · Heat & Thermodynamics",
-      "Six wavelengths imply transitions from $n=4$ because $\frac{n(n-1)}{2} = 6 \\Rightarrow n=4$. The maximum wavelength corresponds to the minimum energy difference among possible transitions. The smallest energy gap is between adjacent highest levels, specifically $n=4$ to $n=3$."
+      "Six wavelengths imply transitions from $n=4$ because $\\frac{n(n-1)}{2} = 6 \\Rightarrow n=4$. The maximum wavelength corresponds to the minimum energy difference among possible transitions. The smallest energy gap is between adjacent highest levels, specifically $n=4$ to $n=3$."
     ],
     [
       "On a new scale of temperature (which is linear) and called the W scale, the freezing and boiling points of water are 39oW and 239oW respectively. What will be the temperature on the new scale,",
@@ -9104,7 +9104,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2008 · Heat & Thermodynamics",
-      "The relationship between Celsius ($C$) and W scale is linear. Freezing point: $0^\\circ\text{C} = 39^\\circ\text{W}$; Boiling point: $100^\\circ\text{C} = 239^\\circ\text{W}$. The slope is $(239-39)/(100-0) = 2$. The equation is $T_W = 2 T_C + 39$. Assuming the question asks for the equivalent of $50^\\circ\text{C}$ (standard midpoint question) or similar. Let's check options. If $T_C = 50$, $T_W = 100+39=139$. If $T_C=39$, $T_W=117$. The prompt cuts off 'What will be the temperature on the new scale,'. Usually this question specifies $50^\\circ\text{C}$ or asks for a specific conversion. Looking at Answer Key Option 4 (117 W). $117 = 2 T_C + 39 \\Rightarrow 78 = 2 T_C \\Rightarrow T_C = 39^\\circ\text{C}$. Alternatively, maybe the input was $39^\\circ\text{C}$? Or perhaps the question asked for the temp corresponding to a specific reading. Without the full input temp, we rely on the key. If the input was $39^\\circ\text{C}$, output is $117^\\circ\text{W}$. Another common variant: Input $50^\\circ\text{C} \rightarrow 139^\\circ\text{W}$ (Option 2). Since Key is 4, the input temperature in the original question was likely $39^\\circ\text{C}$ or derived such that result is 117."
+      "The relationship between Celsius ($C$) and W scale is linear. Freezing point: $0^\\circ\\text{C} = 39^\\circ\\text{W}$; Boiling point: $100^\\circ\\text{C} = 239^\\circ\\text{W}$. The slope is $(239-39)/(100-0) = 2$. The equation is $T_W = 2 T_C + 39$. Assuming the question asks for the equivalent of $50^\\circ\\text{C}$ (standard midpoint question) or similar. Let's check options. If $T_C = 50$, $T_W = 100+39=139$. If $T_C=39$, $T_W=117$. The prompt cuts off 'What will be the temperature on the new scale,'. Usually this question specifies $50^\\circ\\text{C}$ or asks for a specific conversion. Looking at Answer Key Option 4 (117 W). $117 = 2 T_C + 39 \\Rightarrow 78 = 2 T_C \\Rightarrow T_C = 39^\\circ\\text{C}$. Alternatively, maybe the input was $39^\\circ\\text{C}$? Or perhaps the question asked for the temp corresponding to a specific reading. Without the full input temp, we rely on the key. If the input was $39^\\circ\\text{C}$, output is $117^\\circ\\text{W}$. Another common variant: Input $50^\\circ\\text{C} \\rightarrow 139^\\circ\\text{W}$ (Option 2). Since Key is 4, the input temperature in the original question was likely $39^\\circ\\text{C}$ or derived such that result is 117."
     ],
     [
       "In the phenomenon of electric discharge through gases at low pressure, the coloured glow in the tube appears as a result of",
@@ -9140,7 +9140,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2007 · Heat & Thermodynamics",
-      "Efficiency $\\eta = 1 - T_L/T_H$. Initially $\\eta = 1/6$, so $T_L/T_H = 5/6$. When sink temperature reduces by $62^\\circ\text{C}$ (or K), efficiency doubles to $1/3$. So $1 - (T_L - 62)/T_H = 1/3 \\Rightarrow (T_L - 62)/T_H = 2/3$. We have $T_L = \frac{5}{6}T_H$. Substituting: $\frac{\frac{5}{6}T_H - 62}{T_H} = \frac{2}{3} \\Rightarrow \frac{5}{6} - \frac{62}{T_H} = \frac{4}{6} \\Rightarrow \frac{1}{6} = \frac{62}{T_H} \\Rightarrow T_H = 372 \text{ K}$. Converting to Celsius: $372 - 273 = 99^\\circ\text{C}$."
+      "Efficiency $\\eta = 1 - T_L/T_H$. Initially $\\eta = 1/6$, so $T_L/T_H = 5/6$. When sink temperature reduces by $62^\\circ\\text{C}$ (or K), efficiency doubles to $1/3$. So $1 - (T_L - 62)/T_H = 1/3 \\Rightarrow (T_L - 62)/T_H = 2/3$. We have $T_L = \\frac{5}{6}T_H$. Substituting: $\\frac{\\frac{5}{6}T_H - 62}{T_H} = \\frac{2}{3} \\Rightarrow \\frac{5}{6} - \\frac{62}{T_H} = \\frac{4}{6} \\Rightarrow \\frac{1}{6} = \\frac{62}{T_H} \\Rightarrow T_H = 372 \\text{ K}$. Converting to Celsius: $372 - 273 = 99^\\circ\\text{C}$."
     ],
     [
       "In a radioactive decay process, the negatively charged emitted -particles are",
@@ -9152,7 +9152,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2007 · Heat & Thermodynamics",
-      "Beta-minus particles ($\beta^-$) are high-energy electrons emitted from the nucleus. They originate from the decay of a neutron into a proton, an electron, and an antineutrino ($n \to p + e^- + \bar{\nu}_e$). Electrons do not pre-exist inside the nucleus nor come from orbital shells."
+      "Beta-minus particles ($\\beta^-$) are high-energy electrons emitted from the nucleus. They originate from the decay of a neutron into a proton, an electron, and an antineutrino ($n \to p + e^- + \\bar{\\nu}_e$). Electrons do not pre-exist inside the nucleus nor come from orbital shells."
     ],
     [
       "A black body at 1227oC emits radiations with maximum intensity at a wavelength of 5000. If the o temperature of the body is increased by 1000 C, the maximum intensity will be observed at",
@@ -9164,7 +9164,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2006 · Heat & Thermodynamics",
-      "According to Wien's displacement law, $\\lambda_m T = b$. Initial $T_1 = 1227 + 273 = 1500 \text{ K}$, $\\lambda_1 = 5000 \text{ \\AA}$. New $T_2 = 1500 + 1000 = 2500 \text{ K}$. $\\lambda_2 = \\lambda_1 T_1 / T_2 = 5000 \times 1500 / 2500 = 3000 \text{ \\AA}$."
+      "According to Wien's displacement law, $\\lambda_m T = b$. Initial $T_1 = 1227 + 273 = 1500 \\text{ K}$, $\\lambda_1 = 5000 \\text{ \\AA}$. New $T_2 = 1500 + 1000 = 2500 \\text{ K}$. $\\lambda_2 = \\lambda_1 T_1 / T_2 = 5000 \\times 1500 / 2500 = 3000 \\text{ \\AA}$."
     ],
     [
       "Kirchhoff's first and second laws of electrical circuits are consequences of",
@@ -9212,7 +9212,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2006 · Heat & Thermodynamics",
-      "Energy absorbed $12.1 \text{ eV}$ raises H atom from $n=1$ ($E=-13.6$) to $E = -13.6 + 12.1 = -1.5 \text{ eV}$. This matches the energy of level $n=3$ ($E_3 = -13.6/9 = -1.51 \text{ eV}$). From $n=3$, possible transitions are $3 \to 2$, $3 \to 1$, and $2 \to 1$ (via cascade). Total spectral lines = $\frac{3(3-1)}{2} = 3$."
+      "Energy absorbed $12.1 \\text{ eV}$ raises H atom from $n=1$ ($E=-13.6$) to $E = -13.6 + 12.1 = -1.5 \\text{ eV}$. This matches the energy of level $n=3$ ($E_3 = -13.6/9 = -1.51 \\text{ eV}$). From $n=3$, possible transitions are $3 \to 2$, $3 \to 1$, and $2 \to 1$ (via cascade). Total spectral lines = $\\frac{3(3-1)}{2} = 3$."
     ],
     [
       "Which of the following rods, (given radius r and length ) each made of the same material and whose ends are maintained at the same temperature will conduct most heat?",
@@ -9224,7 +9224,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2005 · Heat & Thermodynamics",
-      "Rate of heat conduction $H = \frac{kA\\Delta T}{L}$. Area $A = \\pi r^2$. So $H \\propto r^2/L$. Comparing rods: (1) $r_0^2/l_0$, (2) $(2r_0)^2/l_0 = 4 r_0^2/l_0$, (3) $r_0^2/(2l_0) = 0.5 r_0^2/l_0$, (4) $(2r_0)^2/(2l_0) = 2 r_0^2/l_0$. Rod (2) conducts the most heat."
+      "Rate of heat conduction $H = \\frac{kA\\Delta T}{L}$. Area $A = \\pi r^2$. So $H \\propto r^2/L$. Comparing rods: (1) $r_0^2/l_0$, (2) $(2r_0)^2/l_0 = 4 r_0^2/l_0$, (3) $r_0^2/(2l_0) = 0.5 r_0^2/l_0$, (4) $(2r_0)^2/(2l_0) = 2 r_0^2/l_0$. Rod (2) conducts the most heat."
     ],
     [
       "The work functions for metals A, B and C are respectively 1.92 eV, 2.0 eV and 5 eV. According to Einstein's equation the metals which will emit photoelectrons for a radiation of wavelength 4100",
@@ -9236,7 +9236,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2005 · Heat & Thermodynamics",
-      "Photon energy $E = hc/\\lambda = 1240 \text{ eV nm} / 410 \text{ nm} \\approx 3.02 \text{ eV}$. Photoemission occurs if $E > \\phi$. Metal A ($\\phi=1.92$): $3.02 > 1.92$ (Yes). Metal B ($\\phi=2.0$): $3.02 > 2.0$ (Yes). Metal C ($\\phi=5.0$): $3.02 < 5.0$ (No). Thus, A and B only."
+      "Photon energy $E = hc/\\lambda = 1240 \\text{ eV nm} / 410 \\text{ nm} \\approx 3.02 \\text{ eV}$. Photoemission occurs if $E > \\phi$. Metal A ($\\phi=1.92$): $3.02 > 1.92$ (Yes). Metal B ($\\phi=2.0$): $3.02 > 2.0$ (Yes). Metal C ($\\phi=5.0$): $3.02 < 5.0$ (No). Thus, A and B only."
     ],
     [
       "The total energy of an electron in the first excited state of hydrogen atom is about 3.4 eV. Its kinetic energy in this state is",
@@ -9248,7 +9248,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2005 · Heat & Thermodynamics",
-      "For a hydrogen atom, Total Energy $E = -KE$. Also $PE = 2E$. In the first excited state ($n=2$), $E = -3.4 \text{ eV}$. Therefore, Kinetic Energy $KE = -E = 3.4 \text{ eV}$."
+      "For a hydrogen atom, Total Energy $E = -KE$. Also $PE = 2E$. In the first excited state ($n=2$), $E = -3.4 \\text{ eV}$. Therefore, Kinetic Energy $KE = -E = 3.4 \\text{ eV}$."
     ],
     [
       "In any fission process the ratio (mass of fission products)/(mass of parent nucleus) is",
@@ -9284,7 +9284,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2005 · Heat & Thermodynamics",
-      "Convert temperatures to Kelvin: $T_1 = 227 + 273 = 500$ K and $T_2 = 127 + 273 = 400$ K. The efficiency of the Carnot engine is $\\eta = 1 - \frac{T_2}{T_1} = 1 - \frac{400}{500} = 0.2$. The work done is $W = \\eta Q_1 = 0.2 \times 6 \times 10^4 = 1.2 \times 10^4$ cal."
+      "Convert temperatures to Kelvin: $T_1 = 227 + 273 = 500$ K and $T_2 = 127 + 273 = 400$ K. The efficiency of the Carnot engine is $\\eta = 1 - \\frac{T_2}{T_1} = 1 - \\frac{400}{500} = 0.2$. The work done is $W = \\eta Q_1 = 0.2 \\times 6 \\times 10^4 = 1.2 \\times 10^4$ cal."
     ],
     [
       "The equation of state for 5 g of oxygen at a pressure P and temperature T, when occupying a volume V, will be",
@@ -9296,7 +9296,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2004 · Heat & Thermodynamics",
-      "The ideal gas equation is $PV = nRT$, where $n$ is the number of moles. For 5 g of oxygen ($O_2$), the molar mass is 32 g/mol, so $n = \frac{5}{32}$. Substituting this into the equation gives $PV = \frac{5}{32}RT$."
+      "The ideal gas equation is $PV = nRT$, where $n$ is the number of moles. For 5 g of oxygen ($O_2$), the molar mass is 32 g/mol, so $n = \\frac{5}{32}$. Substituting this into the equation gives $PV = \\frac{5}{32}RT$."
     ],
     [
       "The electric resistance of a certain wire of iron is R. If its length and radius are both doubled, then",
@@ -9308,7 +9308,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2004 · Heat & Thermodynamics",
-      "Resistance is given by $R = \rho \frac{L}{A} = \rho \frac{L}{\\pi r^2}$. If length $L$ and radius $r$ are doubled, the new resistance is $R' = \rho \frac{2L}{\\pi (2r)^2} = \frac{1}{2} R$, so it is halved. Specific resistance $\rho$ is a material property and remains unchanged."
+      "Resistance is given by $R = \\rho \\frac{L}{A} = \\rho \\frac{L}{\\pi r^2}$. If length $L$ and radius $r$ are doubled, the new resistance is $R' = \\rho \\frac{2L}{\\pi (2r)^2} = \\frac{1}{2} R$, so it is halved. Specific resistance $\\rho$ is a material property and remains unchanged."
     ],
     [
       "Resistance n, each of r ohm, when connected in parallel give an equivalent resistance of R ohm. If these resistances were connected in series, the combination would have a resistance in ohms,",
@@ -9320,7 +9320,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2004 · Heat & Thermodynamics",
-      "For $n$ resistors in parallel, equivalent resistance $R = \frac{r}{n}$, which implies $r = nR$. When connected in series, the equivalent resistance is $R_s = nr$. Substituting $r$, we get $R_s = n(nR) = n^2 R$."
+      "For $n$ resistors in parallel, equivalent resistance $R = \\frac{r}{n}$, which implies $r = nR$. When connected in series, the equivalent resistance is $R_s = nr$. Substituting $r$, we get $R_s = n(nR) = n^2 R$."
     ],
     [
       "To convert a galvanometer into a voltmeter one should connect a",
@@ -9368,7 +9368,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2003 · Heat & Thermodynamics",
-      "The radius of an atom is approximately $10^{-10}$ m, while the radius of the nucleus is approximately $10^{-15}$ m. The ratio of their volumes is proportional to the cube of the ratio of their radii: $(\frac{10^{-10}}{10^{-15}})^3 = (10^5)^3 = 10^{15}$."
+      "The radius of an atom is approximately $10^{-10}$ m, while the radius of the nucleus is approximately $10^{-15}$ m. The ratio of their volumes is proportional to the cube of the ratio of their radii: $(\\frac{10^{-10}}{10^{-15}})^3 = (10^5)^3 = 10^{15}$."
     ],
     [
       "In which of the following systems will the radius of the first orbit (n = 1) be minimum?",
@@ -9380,7 +9380,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2003 · Heat & Thermodynamics",
-      "The radius of the first orbit in a hydrogen-like atom is given by $r \\propto \frac{1}{Z}$, where $Z$ is the atomic number. Doubly ionized lithium has $Z=3$, singly ionized helium has $Z=2$, deuterium has $Z=1$, and hydrogen has $Z=1$. Since lithium has the highest $Z$, it has the minimum radius."
+      "The radius of the first orbit in a hydrogen-like atom is given by $r \\propto \\frac{1}{Z}$, where $Z$ is the atomic number. Doubly ionized lithium has $Z=3$, singly ionized helium has $Z=2$, deuterium has $Z=1$, and hydrogen has $Z=1$. Since lithium has the highest $Z$, it has the minimum radius."
     ],
     [
       "Barrier potential of a p-n junction diode does not depened on",
@@ -9404,7 +9404,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2003 · Heat & Thermodynamics",
-      "Temperatures are $T_1 = 500$ K and $T_2 = 400$ K. Efficiency $\\eta = 1 - \frac{400}{500} = 0.2$. Work done $W = \\eta Q_1 = 0.2 \times 6 \text{ kcal} = 1.2 \text{ kcal}$."
+      "Temperatures are $T_1 = 500$ K and $T_2 = 400$ K. Efficiency $\\eta = 1 - \\frac{400}{500} = 0.2$. Work done $W = \\eta Q_1 = 0.2 \\times 6 \\text{ kcal} = 1.2 \\text{ kcal}$."
     ],
     [
       "Which of the following are suitable for the fusion process?",
@@ -9428,7 +9428,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 2002 · Heat & Thermodynamics",
-      "Number of half-lives $n = \frac{30}{10} = 3$. The remaining active nuclei are $N = N_0 (\frac{1}{2})^3 = \frac{4 \times 10^{16}}{8} = 0.5 \times 10^{16}$. The number of decayed nuclei is $N_0 - N = 4 \times 10^{16} - 0.5 \times 10^{16} = 3.5 \times 10^{16}$."
+      "Number of half-lives $n = \\frac{30}{10} = 3$. The remaining active nuclei are $N = N_0 (\\frac{1}{2})^3 = \\frac{4 \\times 10^{16}}{8} = 0.5 \\times 10^{16}$. The number of decayed nuclei is $N_0 - N = 4 \\times 10^{16} - 0.5 \\times 10^{16} = 3.5 \\times 10^{16}$."
     ],
     [
       "Copper and silicon is cooled from 300 K to 60 K, the specific resistance",
@@ -9452,7 +9452,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2001 · Heat & Thermodynamics",
-      "The maximum possible efficiency (Carnot efficiency) is $\\eta_{max} = 1 - \frac{T_2}{T_1} = 1 - \frac{300}{400} = 0.25$ or 25%. Since the claimed efficiency of 26% exceeds the theoretical maximum, it is impossible."
+      "The maximum possible efficiency (Carnot efficiency) is $\\eta_{max} = 1 - \\frac{T_2}{T_1} = 1 - \\frac{300}{400} = 0.25$ or 25%. Since the claimed efficiency of 26% exceeds the theoretical maximum, it is impossible."
     ],
     [
       "Which rays contain (positive) charged particles?",
@@ -9488,7 +9488,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2000 · Heat & Thermodynamics",
-      "Initial efficiency $\frac{1}{6} = 1 - \frac{T_2}{T_1}$. New efficiency $\frac{1}{3} = 1 - \frac{T_2 - 62}{T_1}$. Solving these equations yields $T_2 = 310$ K ($37^\\circ$C) and $T_1 = 372$ K ($99^\\circ$C)."
+      "Initial efficiency $\\frac{1}{6} = 1 - \\frac{T_2}{T_1}$. New efficiency $\\frac{1}{3} = 1 - \\frac{T_2 - 62}{T_1}$. Solving these equations yields $T_2 = 310$ K ($37^\\circ$C) and $T_1 = 372$ K ($99^\\circ$C)."
     ],
     [
       "Ozone layer blocks the radiations of wave length",
@@ -9500,7 +9500,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 1999 · Heat & Thermodynamics",
-      "The ozone layer absorbs harmful ultraviolet (UV) radiation from the sun. Specifically, it blocks UV radiation with wavelengths less than approximately $3 \times 10^{-7}$ m (or 300 nm), preventing them from reaching the Earth's surface."
+      "The ozone layer absorbs harmful ultraviolet (UV) radiation from the sun. Specifically, it blocks UV radiation with wavelengths less than approximately $3 \\times 10^{-7}$ m (or 300 nm), preventing them from reaching the Earth's surface."
     ],
     [
       "When intensity of incident light increases",
@@ -9668,7 +9668,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 1995 · Heat & Thermodynamics",
-      "This question typically refers to the decay of Uranium-238 to Lead-206. The change in mass number is $238 - 206 = 32$, which corresponds to $32/4 = 8$ alpha particles. The change in atomic number due to alphas is $8 \times 2 = 16$. The actual change in Z is $92 - 82 = 10$. To compensate, $16 - 10 = 6$ beta particles must be emitted to increase Z by 6."
+      "This question typically refers to the decay of Uranium-238 to Lead-206. The change in mass number is $238 - 206 = 32$, which corresponds to $32/4 = 8$ alpha particles. The change in atomic number due to alphas is $8 \\times 2 = 16$. The actual change in Z is $92 - 82 = 10$. To compensate, $16 - 10 = 6$ beta particles must be emitted to increase Z by 6."
     ],
     [
       "The figure represents the observed intensity of X-rays emitted by an X-ray tube as a function of wavelength. The sharp peaks A and B denote:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-1995_q185_1.svg]]",
@@ -9716,7 +9716,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 1993 · Heat & Thermodynamics",
-      "The number of spectral lines emitted when an electron drops from level $n$ to the ground state is given by $N = \frac{n(n-1)}{2}$. For $n=4$, $N = \frac{4(3)}{2} = 6$ distinct spectral lines."
+      "The number of spectral lines emitted when an electron drops from level $n$ to the ground state is given by $N = \\frac{n(n-1)}{2}$. For $n=4$, $N = \\frac{4(3)}{2} = 6$ distinct spectral lines."
     ],
     [
       "To convert a galvanometer into a ammeter, one needs to connect a",
@@ -9740,7 +9740,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 1992 · Heat & Thermodynamics",
-      "Fringe width $\beta$ is directly proportional to wavelength $\\lambda$ ($\beta = \frac{D\\lambda}{d}$). Blue light has a shorter wavelength than yellow light ($\\lambda_b < \\lambda_y$), so replacing yellow with blue decreases the fringe width."
+      "Fringe width $\\beta$ is directly proportional to wavelength $\\lambda$ ($\\beta = \\frac{D\\lambda}{d}$). Blue light has a shorter wavelength than yellow light ($\\lambda_b < \\lambda_y$), so replacing yellow with blue decreases the fringe width."
     ],
     [
       "Which one of the following is the weakest kind of the bonding in solids?",
@@ -9776,7 +9776,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       3,
       "AIPMT 1990 · Heat & Thermodynamics",
-      "The question text is incomplete regarding target resistance and current, but standard AIPMT 1990 problem involves making a 5 ohm resistor capable of carrying 4A using 10 ohm, 1A resistors. To get 5 ohms, two 10 ohm resistors in parallel give 5 ohms but handle only 2A total. To handle 4A, we need 4 such parallel pairs in series? No. We need 4A total. Each resistor takes 1A. So we need 4 parallel branches. Each branch must have resistance such that total is 5 ohms. If we use 2 resistors in series per branch (20 ohms), 4 branches in parallel gives 5 ohms. Total resistors = $4 \times 2 = 8$."
+      "The question text is incomplete regarding target resistance and current, but standard AIPMT 1990 problem involves making a 5 ohm resistor capable of carrying 4A using 10 ohm, 1A resistors. To get 5 ohms, two 10 ohm resistors in parallel give 5 ohms but handle only 2A total. To handle 4A, we need 4 such parallel pairs in series? No. We need 4A total. Each resistor takes 1A. So we need 4 parallel branches. Each branch must have resistance such that total is 5 ohms. If we use 2 resistors in series per branch (20 ohms), 4 branches in parallel gives 5 ohms. Total resistors = $4 \\times 2 = 8$."
     ],
     [
       "The nuclei and can be described as",
@@ -11220,7 +11220,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2011 Prelims · Waves",
-      "According to Einstein's photoelectric equation, photoelectric emission occurs only if the energy of the incident photon ($h\nu$) is greater than the work function ($\\phi_0$) of the metal. This implies that the incident light must have a frequency greater than a certain minimum threshold frequency."
+      "According to Einstein's photoelectric equation, photoelectric emission occurs only if the energy of the incident photon ($h\\nu$) is greater than the work function ($\\phi_0$) of the metal. This implies that the incident light must have a frequency greater than a certain minimum threshold frequency."
     ],
     [
       "Light of two different frequencies whose photons have energies 1 eV and 2.5 eV respectively illuminate a metallic surface whose work function is 0.5 eV successively. Ratio of maximum speeds",
@@ -11232,7 +11232,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2011 Prelims · Waves",
-      "The maximum kinetic energy is $K_{max} = E - \\phi$. For the first case, $K_1 = 1 - 0.5 = 0.5$ eV. For the second case, $K_2 = 2.5 - 0.5 = 2.0$ eV. Since $K = \frac{1}{2}mv^2$, the ratio of speeds is $\\sqrt{K_1/K_2} = \\sqrt{0.5/2.0} = \\sqrt{1/4} = 1/2$."
+      "The maximum kinetic energy is $K_{max} = E - \\phi$. For the first case, $K_1 = 1 - 0.5 = 0.5$ eV. For the second case, $K_2 = 2.5 - 0.5 = 2.0$ eV. Since $K = \\frac{1}{2}mv^2$, the ratio of speeds is $\\sqrt{K_1/K_2} = \\sqrt{0.5/2.0} = \\sqrt{1/4} = 1/2$."
     ],
     [
       "The electric field of an electromagnetic wave in free space is given by where t and x are in seconds and metres respectively. It can be inferred that (2) the wave number k is 0.33 rad/m. (3) the wave amplitude is 10 V/m. (4) the wave is propagating along +x direction. Which one of the following pairs of statements is correct?",
@@ -11268,7 +11268,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       1,
       "AIPMT 2010 Prelims · Waves",
-      "Power $P = n \frac{hc}{\\lambda}$. The ratio $\frac{P_2}{P_1} = \frac{n_2}{n_1} \times \frac{\\lambda_1}{\\lambda_2}$. Substituting values: $\frac{1.02 \times 10^{15}}{10^{15}} \times \frac{5000}{5100} = 1.02 \times \frac{50}{51} = 1.02 \times \frac{1}{1.02} = 1.00$."
+      "Power $P = n \\frac{hc}{\\lambda}$. The ratio $\\frac{P_2}{P_1} = \\frac{n_2}{n_1} \\times \\frac{\\lambda_1}{\\lambda_2}$. Substituting values: $\\frac{1.02 \\times 10^{15}}{10^{15}} \\times \\frac{5000}{5100} = 1.02 \\times \\frac{50}{51} = 1.02 \\times \\frac{1}{1.02} = 1.00$."
     ],
     [
       "The electric field part of an electromagnetic wave in a medium is represented by Ex = 0; Ez = 0. The wave is",
@@ -11280,7 +11280,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2009 · Waves",
-      "The electric field component is along y (implied by $E_x=0, E_z=0$). The argument of the sine/cosine function determines direction and parameters. Standard problem indicates propagation along +x. Frequency $f = \\omega/2\\pi$ and wavelength $\\lambda = 2\\pi/k$. With typical values $\\omega = 2\\pi \times 10^6$ and $k = \\pi/100$, $f=10^6$ Hz and $\\lambda = 200$ m."
+      "The electric field component is along y (implied by $E_x=0, E_z=0$). The argument of the sine/cosine function determines direction and parameters. Standard problem indicates propagation along +x. Frequency $f = \\omega/2\\pi$ and wavelength $\\lambda = 2\\pi/k$. With typical values $\\omega = 2\\pi \\times 10^6$ and $k = \\pi/100$, $f=10^6$ Hz and $\\lambda = 200$ m."
     ],
     [
       "The figure shows a plot of photocurrent versus anode potential for a photosensitive surface for three different radiations. Which one of the following is a correct statement?\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2009_q168_1.svg]]",
@@ -11328,7 +11328,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2007 · Waves",
-      "Speed of light in medium $v = f \\lambda = 2 \times 10^{14} \times 5000 \times 10^{-10} = 10^8$ m/s (assuming wavelength in Angstroms). Refractive index $n = c/v = 3 \times 10^8 / 10^8 = 3.00$."
+      "Speed of light in medium $v = f \\lambda = 2 \\times 10^{14} \\times 5000 \\times 10^{-10} = 10^8$ m/s (assuming wavelength in Angstroms). Refractive index $n = c/v = 3 \\times 10^8 / 10^8 = 3.00$."
     ],
     [
       "Monochromatic light of frequency 6.0 1014 Hz is produced by a laser. The power emitted is 2 10 3 W. The number of photons emitted, on the average, by the source per second is",
@@ -11340,7 +11340,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2007 · Waves",
-      "Energy of one photon $E = h\nu$. Number of photons per second $n = P/E = P/(h\nu)$. $n = \frac{2 \times 10^{-3}}{6.63 \times 10^{-34} \times 6 \times 10^{14}} \\approx 5 \times 10^{15}$. The option likely represents $5 \times 10^{15}$."
+      "Energy of one photon $E = h\\nu$. Number of photons per second $n = P/E = P/(h\\nu)$. $n = \\frac{2 \\times 10^{-3}}{6.63 \\times 10^{-34} \\times 6 \\times 10^{14}} \\approx 5 \\times 10^{15}$. The option likely represents $5 \\times 10^{15}$."
     ],
     [
       "A 5 watt source emits monochromatic light of wavelength 5000. When placed 0.5 m away, it liberates photoelectrons from a photosensitive metallic surface. When the source is moved to a",
@@ -11388,7 +11388,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2005 · Waves",
-      "Beat frequency is $|f_1 - f_2|$. From equations $y_1 = ... \\sin(200\\pi t)$ and $y_2 = ... \\sin(206\\pi t)$, frequencies are 100 Hz and 103 Hz. Beat frequency = 3 Hz. Beats per minute = $3 \times 60 = 180$."
+      "Beat frequency is $|f_1 - f_2|$. From equations $y_1 = ... \\sin(200\\pi t)$ and $y_2 = ... \\sin(206\\pi t)$, frequencies are 100 Hz and 103 Hz. Beat frequency = 3 Hz. Beats per minute = $3 \\times 60 = 180$."
     ],
     [
       "The angular resolution of a 10 cm diameter telescope at a wavelength of 5000 is of the order of",
@@ -11400,7 +11400,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       4,
       "AIPMT 2005 · Waves",
-      "Angular resolution $\theta = 1.22 \\lambda / D$. $\\lambda = 5000 \text{ \\AA} = 5 \times 10^{-7}$ m, $D = 0.1$ m. $\theta = 1.22 \times 5 \times 10^{-7} / 0.1 = 6.1 \times 10^{-6}$ rad, which is of the order of $10^{-6}$ rad."
+      "Angular resolution $\\theta = 1.22 \\lambda / D$. $\\lambda = 5000 \\text{ \\AA} = 5 \\times 10^{-7}$ m, $D = 0.1$ m. $\\theta = 1.22 \\times 5 \\times 10^{-7} / 0.1 = 6.1 \\times 10^{-6}$ rad, which is of the order of $10^{-6}$ rad."
     ],
     [
       "Fission of nuclei is possible because the binding energy per nucleon in them",

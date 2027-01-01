@@ -243,7 +243,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "We know,\n\n$PV=nRT$\n\nGiven, $P{V}^2=$ constant\n\n$\\Rightarrow$ If ${P}_1>{P}_2\\Rightarrow{V}_1{P}_2\\Rightarrow{T}_1>{T}_2$\n\nAlso, $(\\frac{nRT}{V}){V}^2=$ constant\n\n$TV=$ constant\n\n$\\Rightarrow$ If ${V}_2>{V}_1$ then ${T}_2<{T}_1$"
   ],
   [
-    "Two rods one made of copper and other made of steel of same length and same cross sectional area are joined together. The thermal conductivity of copper and steel are 385 J s[[SUP:$-$1]] K[[SUP:$-$1]] m[[SUP:$-$1]] and 50 J s[[SUP:$-$1]] K[[SUP:$-$1]] m[[SUP:$-$1]] respectively. The free ends of copper and steel are held at 100${}^{\\circ}$C and 0${}^{\\circ}$C respectively. The temperature at the junction is, nearly :",
+    "Two rods one made of copper and other made of steel of same length and same cross sectional area are joined together. The thermal conductivity of copper and steel are 385 J s[[SUP:-1]] K[[SUP:-1]] m[[SUP:-1]] and 50 J s[[SUP:-1]] K[[SUP:-1]] m[[SUP:-1]] respectively. The free ends of copper and steel are held at 100${}^{\\circ}$C and 0${}^{\\circ}$C respectively. The temperature at the junction is, nearly :",
     [
       "${88.5}^{\\circ}C$",
       "${12}^{\\circ}C$",
@@ -283,7 +283,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "5.6 $\\times$ 10[[SUP:6]] m[[SUP:3]]",
       "5.6 $\\times$ 10[[SUP:3]] m[[SUP:3]]",
-      "5.6 $\\times$ 10[[SUP:$-$3]] m[[SUP:3]]",
+      "5.6 $\\times$ 10[[SUP:-3]] m[[SUP:3]]",
       "5.6 m[[SUP:3]]"
     ],
     4,
@@ -624,7 +624,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     4,
     "NEET 2016 Phase 2 · Thermodynamics Process",
-    "Process described by the equation,\n\nPV[[SUP:3]] = constant\n\nFor a polytropic process, PV[[SUP:$\\alpha$]] = constant\n\n$C={C}_{V}+\\frac{R}{1-\\alpha}=\\frac{3}{2}R+\\frac{R}{1-3}=R$"
+    "Process described by the equation,\n\nPV[[SUP:3]] = constant\n\nFor a polytropic process, PV[[SUP:\\alpha]] = constant\n\n$C={C}_{V}+\\frac{R}{1-\\alpha}=\\frac{3}{2}R+\\frac{R}{1-3}=R$"
   ],
   [
     "A given sample of an ideal gas occupies a volume V at a pressure P and absolute temperature T. The mass of each molecule of the gas is m. Which of the following gives the density of the gas ?",
@@ -687,7 +687,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_1269b8fec5d4.webp]]\n\nV[[SUB:1]] = V, V[[SUB:2]] = V/2\n\nOn P-V diagram, Area under adiabatic curve > Area under isothermal curve.\n\nSo compressing the gas through adiabatic process will require more work to be done."
   ],
   [
-    "The molecules of a given mass of a gas have r.m.s. velocity of 200 m s[[SUP:$-$1]] at 27[[SUP:o]]C and 1.0 $\\times$ 10[[SUP:5]] N m[[SUP:$-$2]] pressure. When the temperature and pressure of the gas are respectively, 127[[SUP:o]]C and 0.05 $\\times$ 10[[SUP:5]][[SUP:]] N m[[SUP:$-$2]], the r.m.s. velocity of its molecules in m s[[SUP:$-$1]] is",
+    "The molecules of a given mass of a gas have r.m.s. velocity of 200 m s[[SUP:-1]] at 27[[SUP:o]]C and 1.0 $\\times$ 10[[SUP:5]] N m[[SUP:-2]] pressure. When the temperature and pressure of the gas are respectively, 127[[SUP:o]]C and 0.05 $\\times$ 10[[SUP:5]][[SUP:]] N m[[SUP:-2]], the r.m.s. velocity of its molecules in m s[[SUP:-1]] is",
     [
       "$\\frac{100\\sqrt{2}}{3}$",
       "$\\frac{100}{3}$",
@@ -699,7 +699,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "It is observed that the rms velocity of molecule is directly proportional to the square root of temperature, so\n\n${v}_{rms}\\propto\\sqrt{T}$\n\n$\\Rightarrow{v}_{rms}^{'}={v}_{rms}\\sqrt{\\frac{T'}{T}}$\n\nHence, ${v}_{rms}^{'}=200\\times\\sqrt{\\frac{400}{300}}=400/\\sqrt{3}$"
   ],
   [
-    "The value of coefficient of volume expansion of glycerin is 5 $\\times$ 10[[SUP:$-$4]] K[[SUP:$-$1]]. The fractional change in the density of glycerin for a rise of 40[[SUP:o]]C in its temperature, is",
+    "The value of coefficient of volume expansion of glycerin is 5 $\\times$ 10[[SUP:-4]] K[[SUP:-1]]. The fractional change in the density of glycerin for a rise of 40[[SUP:o]]C in its temperature, is",
     [
       "0.025",
       "0.010",
@@ -735,12 +735,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "From PV = nRT = (m/M)RT, so P = $\\frac{\\rho RT}{M}$\n\n${P}_{A}=\\frac{{\\rho}_{A}RT}{{M}_{A}}$ and ${P}_{B}=\\frac{{\\rho}_{B}RT}{{M}_{B}}$\n\nFrom question, $\\frac{{P}_{A}}{{P}_{B}}=2$ and $\\frac{{\\rho}_{A}}{{\\rho}_{B}}=1.5$\n\n$\\frac{{P}_{A}}{{P}_{B}}=\\frac{{\\rho}_{A}}{{\\rho}_{B}}\\times\\frac{{M}_{B}}{{M}_{A}}$ $\\Rightarrow$ $2=1.5\\times\\frac{{M}_{B}}{{M}_{A}}$\n\n$\\therefore$ $\\frac{{M}_{A}}{{M}_{B}}=\\frac{1.5}{2}=\\frac{3}{4}$"
   ],
   [
-    "4.0 g of a gas occupies 22.4 litres at NTP. The specific heat capacity of the gas at constant volume is 5.0 J K[[SUP:$-$1]] mol[[SUP:$-$1]]. If the speed of sound in this gas at NTP is 952 m s[[SUP:$-$1]], then the heat capacity at constant pressure is\n\n(Take gas constant R $=$ 8.3 J K[[SUP:$-$1]] mol[[SUP:$-$1]])",
+    "4.0 g of a gas occupies 22.4 litres at NTP. The specific heat capacity of the gas at constant volume is 5.0 J K[[SUP:-1]] mol[[SUP:-1]]. If the speed of sound in this gas at NTP is 952 m s[[SUP:-1]], then the heat capacity at constant pressure is\n\n(Take gas constant R $=$ 8.3 J K[[SUP:-1]] mol[[SUP:-1]])",
     [
-      "7.0 J K[[SUP:$-$1]] mol[[SUP:$-$1]]",
-      "8.5 J K[[SUP:$-$1]] mol[[SUP:$-$1]]",
-      "8.0 J K[[SUP:$-$1]] mol[[SUP:$-$1]]",
-      "7.5 J K[[SUP:$-$1]] mol[[SUP:$-$1]]"
+      "7.0 J K[[SUP:-1]] mol[[SUP:-1]]",
+      "8.5 J K[[SUP:-1]] mol[[SUP:-1]]",
+      "8.0 J K[[SUP:-1]] mol[[SUP:-1]]",
+      "7.5 J K[[SUP:-1]] mol[[SUP:-1]]"
     ],
     3,
     "AIPMT 2015 · Kinetic Theory of Gases And Gas Laws",
@@ -804,7 +804,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     ],
     3,
     "AIPMT 2014 · Thermodynamics Process",
-    "First, isothermal expansion\n\n$PV=P'(2V);P'=\\frac{P}{2}$\n\nThen, adiabatic expansion\n\n$P'{(2V)}^{\\gamma}={P}_{f}{(16V)}^{\\gamma}$\n\n(For adiabatic process, PV[[SUP:$\\gamma$]] = constant)\n\n$\\frac{P}{2}(2V)={P}_{f}{(16V)}^{5/3}$\n\n${P}_{f}=\\frac{P}{2}{(\\frac{2V}{16V})}^{5/3}=\\frac{P}{2}{(\\frac{1}{8})}^{5/3}$\n\n$=\\frac{P}{2}{(\\frac{1}{{2}^3})}^{5/3}=\\frac{P}{2}(\\frac{1}{{2}^5})=\\frac{P}{64}$"
+    "First, isothermal expansion\n\n$PV=P'(2V);P'=\\frac{P}{2}$\n\nThen, adiabatic expansion\n\n$P'{(2V)}^{\\gamma}={P}_{f}{(16V)}^{\\gamma}$\n\n(For adiabatic process, PV[[SUP:\\gamma]] = constant)\n\n$\\frac{P}{2}(2V)={P}_{f}{(16V)}^{5/3}$\n\n${P}_{f}=\\frac{P}{2}{(\\frac{2V}{16V})}^{5/3}=\\frac{P}{2}{(\\frac{1}{8})}^{5/3}$\n\n$=\\frac{P}{2}{(\\frac{1}{{2}^3})}^{5/3}=\\frac{P}{2}(\\frac{1}{{2}^5})=\\frac{P}{64}$"
   ],
   [
     "A thermodynamic system undergoes the cyclic process ABCDA as shown (two equal triangles traced in opposite senses). The work done by the system in the cycle is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2014_q137_1.svg]]",
@@ -857,10 +857,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "Which of the following relations does not give the equation of an adiabatic process, where terms have their usual meaning?",
     [
-      "P[[SUP:1$-$$\\gamma$]] T[[SUP:$\\gamma$]]  =  constant",
-      "PV[[SUP:$\\gamma$]]   =  constant",
-      "TV[[SUP:$\\gamma$$-$1]]  =  constant",
-      "P[[SUP:$\\gamma$]]  T[[SUP:1$-$$\\gamma$]]  =  constant"
+      "P[[SUP:1-\\gamma]] T[[SUP:\\gamma]]  =  constant",
+      "PV[[SUP:\\gamma]]   =  constant",
+      "TV[[SUP:\\gamma-1]]  =  constant",
+      "P[[SUP:\\gamma]]  T[[SUP:1-\\gamma]]  =  constant"
     ],
     4,
     "NEET 2013 (Karnataka) · Thermodynamics Process",
@@ -951,7 +951,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "From first law of thermodynamics\n\n$\\Delta Q=\\Delta U+\\Delta W=\\frac{3}{2}.\\frac{1}{4}R({T}_2-{T}_1)+0$\n\n$=\\frac{3}{8}{N}_{a}{K}_{B}({T}_2-{T}_1)$    $[\\because K=\\frac{R}{N}]$"
   ],
   [
-    "A slab of stone of area 0.36 m[[SUP:2]] and thickness 0.1 m is exposed on the lower surface to steam at 100[[SUP:o]]C. A block of ice at 0[[SUP:o]]C rests on the upper surface of the slab. In one hour 4.8 kg of ice is melted. The thermal conductivity of slab is\n\n(Given latent heat of fusion of ice = 3.36 $\\times$ 10[[SUP:5]] J kg[[SUP:$-$1]])",
+    "A slab of stone of area 0.36 m[[SUP:2]] and thickness 0.1 m is exposed on the lower surface to steam at 100[[SUP:o]]C. A block of ice at 0[[SUP:o]]C rests on the upper surface of the slab. In one hour 4.8 kg of ice is melted. The thermal conductivity of slab is\n\n(Given latent heat of fusion of ice = 3.36 $\\times$ 10[[SUP:5]] J kg[[SUP:-1]])",
     [
       "1.24 J/m/s/[[SUP:o]]C",
       "1.29 J/m/s/[[SUP:o]]C",
@@ -1111,7 +1111,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "In an isochoric process pressure remains constant.",
       "In an isothermal process the temperature remains constant.",
-      "In an adiabatic process PV[[SUP:$\\gamma$]] = constant.",
+      "In an adiabatic process PV[[SUP:\\gamma]] = constant.",
       "In an adiabatic process the system is insulated from the surroundings."
     ],
     1,

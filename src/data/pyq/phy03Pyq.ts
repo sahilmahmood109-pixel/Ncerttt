@@ -87,12 +87,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "[[IMG:/assets/pyq-diagrams/physics/diag_cde78fa7e67f.webp]]\n\nMaximum height reached by the ball\n\n$H=\\frac{{v}^2{\\sin}^2\\theta}{2g}$\n\n$=\\frac{{(20)}^2{\\sin}^2{30}^{\\circ}}{2g}$\n\n$H=5m$"
   ],
   [
-    "A ball is projected with a velocity, 10 ms[[SUP:$-$1]], at an angle of 60${}^{\\circ}$ with the vertical direction. Its speed at the highest point of its trajectory will be",
+    "A ball is projected with a velocity, 10 ms[[SUP:-1]], at an angle of 60${}^{\\circ}$ with the vertical direction. Its speed at the highest point of its trajectory will be",
     [
       "Zero",
-      "5$\\sqrt{3}$ ms[[SUP:$-$1]]",
-      "5 ms[[SUP:$-$1]]",
-      "10 ms[[SUP:$-$1]]"
+      "5$\\sqrt{3}$ ms[[SUP:-1]]",
+      "5 ms[[SUP:-1]]",
+      "10 ms[[SUP:-1]]"
     ],
     2,
     "NEET 2022 Phase 1 · Projectile Motion",
@@ -185,9 +185,9 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The x and y coordinates of the particle at any time are x = 5t $-$ 2t[[SUP:2]] and y = 10t respectively, where x and y are in metres and t in seconds. The acceleration of the particle at t = 2 s is",
     [
-      "5 m s[[SUP:$-$2]]",
-      "$-$4 m s[[SUP:$-$2]]",
-      "$-$8 m s[[SUP:$-$2]]",
+      "5 m s[[SUP:-2]]",
+      "$-$4 m s[[SUP:-2]]",
+      "$-$8 m s[[SUP:-2]]",
       "0"
     ],
     2,
@@ -195,12 +195,12 @@ const RAW_PYQS: RawPyqTuple[] = [
     "x = 5t $-$ 2t[[SUP:2]] and y = 10t\n\n$\\frac{dx}{dt}$ = 5 - 4t, $\\frac{dy}{dt}$ = 10\n\n$\\therefore$ v[[SUB:x]] = 5 - 4t, v[[SUB:y]] = 10\n\n$\\frac{d{v}_{x}}{dt}$ = - 4, $\\frac{d{v}_{y}}{dt}$ = 0\n\n$\\therefore$ ${a}_{x}$ = - 4, ${a}_{y}$ = 0\n\n$\\overrightarrow{a}={a}_{x}\\hat{i}+{a}_{y}\\hat{j}$ = $-4\\hat{i}$ m/s[[SUP:2]]\n\n$\\therefore$ Acceleration of the particle at t = 2 s is - 4 m/s[[SUP:2]]"
   ],
   [
-    "In the given figure, a = 15 m s[[SUP:$-$2]] represents the total acceleration of particle moving in the clockwise direction in a circle of radius R = 2.5 m at a given instant of time. The speed of the particle is\n\n[[IMG:/assets/pyq-diagrams/physics/diag_08fa61df06c1.webp]]",
+    "In the given figure, a = 15 m s[[SUP:-2]] represents the total acceleration of particle moving in the clockwise direction in a circle of radius R = 2.5 m at a given instant of time. The speed of the particle is\n\n[[IMG:/assets/pyq-diagrams/physics/diag_08fa61df06c1.webp]]",
     [
-      "4.5 m s[[SUP:$-$1]]",
-      "5.0 m s[[SUP:$-$1]]",
-      "5.7 m s[[SUP:$-$1]]",
-      "6.2 m s[[SUP:$-$1]]"
+      "4.5 m s[[SUP:-1]]",
+      "5.0 m s[[SUP:-1]]",
+      "5.7 m s[[SUP:-1]]",
+      "6.2 m s[[SUP:-1]]"
     ],
     3,
     "NEET 2016 Phase 2 · Uniform Circular Motion",
@@ -267,7 +267,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "For collision ${\\overrightarrow{V}}_{B/A}$ should be along\n\n$B\\rightarrow A-({\\overrightarrow{r}}_{A/B})$\n\nSo, $\\frac{\\overrightarrow{{V}_2}-\\overrightarrow{{V}_1}}{|\\overrightarrow{{V}_2}-\\overrightarrow{{V}_1}|}=\\frac{\\overrightarrow{{r}_1}-\\overrightarrow{{r}_2}}{|\\overrightarrow{{r}_1}-\\overrightarrow{{r}_2}|}$\n\n[[IMG:/assets/pyq-diagrams/physics/diag_b2748a44f919.webp]]"
   ],
   [
-    "A ship A is moving Westwards with a speed of 10 km h[[SUP:$-$1]] and a ship B 100 km South of A, is moving Northwards with a speed of 10 km h[[SUP:$-$1]]. The time after which the distance between them becomes shortest, is",
+    "A ship A is moving Westwards with a speed of 10 km h[[SUP:-1]] and a ship B 100 km South of A, is moving Northwards with a speed of 10 km h[[SUP:-1]]. The time after which the distance between them becomes shortest, is",
     [
       "$5\\sqrt{2}$ h",
       "$10\\sqrt{2}$ h",
@@ -279,7 +279,7 @@ const RAW_PYQS: RawPyqTuple[] = [
     "${\\overrightarrow{V}}_{A}=10(-\\hat{i})$\n\n${\\overrightarrow{V}}_{B}=10(\\hat{j})$\n\n${\\overrightarrow{V}}_{BA}=10\\hat{\\mathrm{j}}+10\\hat{i}=10\\sqrt{2}\\mathrm{km}/\\mathrm{h}$\n\nDistance OB = 100 cos 45° = 50$\\sqrt{2}$ km\n\n[[IMG:/assets/pyq-diagrams/physics/diag_d34a93978cb6.webp]]\n\nTime taken to reach the shortest distance between\n\nA and B = $\\frac{OB}{{V}_{BA}\\rightarrow\\leftarrow}=\\frac{50\\sqrt{2}}{10\\sqrt{2}}=5h$"
   ],
   [
-    "A projectile is fired from the surface of the earth with a velocity of 5 m s[[SUP:$-$1]] and angle $\\theta$\nwith the horizontal. Another projectile fired from another planet with a velocity of 3 m s[[SUP:$-$1]] at the same angle follows a trajectory which is identical with the trajectory of the projectile fired from the earth. The value of the acceleration due to gravity on the planet is (in m s[[SUP:$-$2]]) is\n\n(Given g = 9.8 m s[[SUP:$-$2]])",
+    "A projectile is fired from the surface of the earth with a velocity of 5 m s[[SUP:-1]] and angle $\\theta$\nwith the horizontal. Another projectile fired from another planet with a velocity of 3 m s[[SUP:-1]] at the same angle follows a trajectory which is identical with the trajectory of the projectile fired from the earth. The value of the acceleration due to gravity on the planet is (in m s[[SUP:-2]]) is\n\n(Given g = 9.8 m s[[SUP:-2]])",
     [
       "3.5",
       "5.9",
@@ -329,9 +329,9 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "The horizontal range and the maximum height of a projectile are equal. The angle of projection of the projectile is",
     [
-      "$\\theta$ = tan[[SUP:$-$1]]$(\\frac{1}{4})$",
-      "$\\theta$ = tan[[SUP:$-$1]](4)",
-      "$\\theta$ = tan[[SUP:$-$1]](2)",
+      "$\\theta$ = tan[[SUP:-1]]$(\\frac{1}{4})$",
+      "$\\theta$ = tan[[SUP:-1]](4)",
+      "$\\theta$ = tan[[SUP:-1]](2)",
       "$\\theta$ = 45[[SUP:o]]"
     ],
     2,
@@ -355,8 +355,8 @@ const RAW_PYQS: RawPyqTuple[] = [
     [
       "45[[SUP:o]]",
       "60[[SUP:o]]",
-      "tan[[SUP:$-$1]] $(\\frac{1}{2})$",
-      "tan[[SUP:$-$1]] $(\\frac{\\sqrt{3}}{2})$"
+      "tan[[SUP:-1]] $(\\frac{1}{2})$",
+      "tan[[SUP:-1]] $(\\frac{\\sqrt{3}}{2})$"
     ],
     3,
     "AIPMT 2011 Mains · Projectile Motion",
@@ -893,10 +893,10 @@ const RAW_PYQS: RawPyqTuple[] = [
   [
     "A stone tied to the end of a string of 1 m long is whirled in a horizontal circle with a constant speed. If the stone makes 22 revolutions in 44 seconds, what is the magnitude and direction of acceleration of the stone ?",
     [
-      "${\\pi}^2$ m s[[SUP:$-$2]] and direction along the radius towards the centre",
-      "${\\pi}^2$ m s[[SUP:$-$2]] and direction along the radius away from the centre",
-      "${\\pi}^2$ m s[[SUP:$-$2]] and direction along the tangent to the circle",
-      "${\\pi}^2$/4 ms[[SUP:$-$2]] and direction along the radius towards the centre."
+      "${\\pi}^2$ m s[[SUP:-2]] and direction along the radius towards the centre",
+      "${\\pi}^2$ m s[[SUP:-2]] and direction along the radius away from the centre",
+      "${\\pi}^2$ m s[[SUP:-2]] and direction along the tangent to the circle",
+      "${\\pi}^2$/4 ms[[SUP:-2]] and direction along the radius towards the centre."
     ],
     1,
     "AIPMT 2005 · Uniform Circular Motion",
