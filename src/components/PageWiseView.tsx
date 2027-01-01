@@ -51,6 +51,74 @@ function getStorageKey(userUid: string | null): string {
   return `kyn-pagewise-progress-v1:${userUid || 'guest'}`;
 }
 
+interface FormattedLine {
+  text: string;
+  indent?: boolean;
+}
+
+/**
+ * Splits run-on inline NCERT pointers like "• A • B", "(i) ... (ii) ...",
+ * or "(a) ... (b) ..." onto separate readable lines without modifying source data.
+ */
+function splitInlinePointers(raw: string): FormattedLine[] {
+  if (!raw || raw.length < 28) return [{ text: raw }];
+
+  // 1. Bullet markers (•)
+  if (raw.includes('•')) {
+    const parts = raw.split(/\s*(?=•\s*)/).map((s) => s.trim()).filter(Boolean);
+    if (parts.length >= 2) {
+      return parts.map((text) => ({ text, indent: text.startsWith('•') }));
+    }
+  }
+
+  // 2. Roman numeral list: (i) ... (ii) ...
+  const hasRoman = /\(i\)/.test(raw) && /\(ii\)/.test(raw);
+  if (hasRoman) {
+    const parts = raw
+      .split(/\s+(?=\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\)\s+)/i)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (parts.length >= 2) {
+      return parts.map((text) => ({
+        text,
+        indent: /^\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\)\s+/i.test(text),
+      }));
+    }
+  }
+
+  // 3. Lettered list: (a) ... (b) ...
+  const hasAlpha = /\(a\)\s+\S/.test(raw) && /\(b\)\s+\S/.test(raw);
+  if (hasAlpha) {
+    const parts = raw
+      .split(/\s+(?=\([a-f]\)\s+)/i)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (parts.length >= 2) {
+      return parts.map((text) => ({
+        text,
+        indent: /^\([a-f]\)\s+/i.test(text),
+      }));
+    }
+  }
+
+  // 4. Numbered items: 1. ... 2. ... (avoid matching decimals like 1.5 or Problem 2.1)
+  const hasNum = /(?:^|[\s:])1\.\s+[A-Z]/.test(raw) && /\s2\.\s+[A-Z]/.test(raw);
+  if (hasNum) {
+    const parts = raw
+      .split(/\s+(?=\d{1,2}\.\s+[A-Z])/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (parts.length >= 2) {
+      return parts.map((text) => ({
+        text,
+        indent: /^\d{1,2}\.\s+[A-Z]/.test(text),
+      }));
+    }
+  }
+
+  return [{ text: raw }];
+}
+
 function loadPageWiseProgress(userUid: string | null): PageWiseProgress {
   try {
     const raw = localStorage.getItem(getStorageKey(userUid));
@@ -1125,36 +1193,36 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
           transition={{ duration: 0.16 }}
           onTouchStart={handleSwipeTouchStart}
           onTouchEnd={handleSwipeTouchEnd}
-          className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-4 sm:p-6 space-y-4 touch-pan-y"
+          className="rounded-3xl border-2 border-b-[5px] border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#15161F] p-3 sm:p-4 space-y-2.5 touch-pan-y"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3.5 border-b-2 border-zinc-100 dark:border-zinc-800">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-zinc-100 dark:border-zinc-800">
             <div>
               <p className="text-[11px] font-black uppercase tracking-wider text-sky-600 dark:text-sky-400">
                 NCERT Page {activePage.pageNumber} · {activePage.pdfPage} / {activeChapter.pageCount}
               </p>
-              <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-50 mt-0.5">
+              <h2 className="text-[15px] sm:text-base font-black text-zinc-900 dark:text-zinc-50 leading-tight mt-0.5">
                 {activePage.topicTitle}
               </h2>
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border-2 border-sky-200 dark:border-sky-800/70 text-[11px] font-black text-sky-700 dark:text-sky-300 sm:hidden">
-                <span>⇄ Swipe to change page</span>
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70 text-[10.5px] font-black text-sky-700 dark:text-sky-300 sm:hidden">
+                <span>⇄ Swipe</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-amber-100/90 dark:bg-amber-900/35 border-2 border-amber-300 dark:border-amber-700/70 text-[11px] font-black text-amber-900 dark:text-amber-200">
-                <Highlighter className="w-3.5 h-3.5 text-amber-600 dark:text-amber-300 shrink-0" />
-                <span>Tap paragraph to highlight yellow</span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-100/90 dark:bg-amber-900/35 border border-amber-300 dark:border-amber-700/70 text-[10.5px] font-black text-amber-900 dark:text-amber-200">
+                <Highlighter className="w-3 h-3 text-amber-600 dark:text-amber-300 shrink-0" />
+                <span>Tap to highlight</span>
               </span>
             </div>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="space-y-1">
             {activePage.blocks.map((block, bIdx) => {
               if (block.type === 'chapter-heading') {
                 return (
                   <div
                     key={bIdx}
-                    className="text-sm sm:text-base font-black tracking-wide text-violet-600 dark:text-violet-400 uppercase"
+                    className="text-xs sm:text-sm font-black tracking-wide text-violet-600 dark:text-violet-400 uppercase pt-0.5"
                   >
                     <TextbookText text={block.text} inline />
                   </div>
@@ -1164,7 +1232,7 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                 return (
                   <h3
                     key={bIdx}
-                    className="text-sm sm:text-base font-black text-zinc-900 dark:text-zinc-50 pt-3 mt-1.5 border-t-2 border-zinc-100 dark:border-zinc-800/80"
+                    className="text-[13.5px] sm:text-[15px] font-black text-zinc-900 dark:text-zinc-50 pt-2 mt-1 border-t border-zinc-100 dark:border-zinc-800/80 leading-snug"
                   >
                     <TextbookText text={block.text} inline />
                   </h3>
@@ -1172,17 +1240,40 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
               }
               if (block.type === 'figure-badge' || block.type === 'table-badge') {
                 return (
-                  <div key={bIdx} className="py-1">
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl border-2 border-b-[3px] border-emerald-400 dark:border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-black">
-                      <BookOpen className="w-3.5 h-3.5 stroke-[2.5]" />
+                  <div key={bIdx} className="py-0.5">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-emerald-400 dark:border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-[11px] font-black">
+                      <BookOpen className="w-3 h-3 stroke-[2.5]" />
                       <TextbookText text={block.text} inline />
                     </span>
                   </div>
                 );
               }
 
+              const renderFormattedLines = (rawText: string) => {
+                const lines = splitInlinePointers(rawText);
+                if (lines.length === 1) {
+                  return <TextbookText text={lines[0].text} inline />;
+                }
+                return (
+                  <span className="block space-y-1">
+                    {lines.map((ln, lIdx) => (
+                      <span
+                        key={lIdx}
+                        className={`block ${
+                          ln.indent
+                            ? 'pl-3 border-l-2 border-zinc-200 dark:border-zinc-700/80'
+                            : ''
+                        }`}
+                      >
+                        <TextbookText text={ln.text} inline />
+                      </span>
+                    ))}
+                  </span>
+                );
+              };
+
               const pyqTags: PageWisePyqTag[] = block.pyqTags ?? [];
-              let renderedContent: React.ReactNode = <TextbookText text={block.text} inline />;
+              let renderedContent: React.ReactNode = renderFormattedLines(block.text);
               if (pyqTags.length > 0) {
                 const segments: { text: string; years?: string[] }[] = [];
                 let cursor = 0;
@@ -1213,10 +1304,10 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
                           <TextbookText text={seg.text} inline />
                         </mark>
                       ) : (
-                        <TextbookText text={seg.text} inline />
+                        renderFormattedLines(seg.text)
                       )}
                       {seg.years && seg.years.length > 0 && (
-                        <span className="inline-flex items-center ml-1.5 px-2 py-0.5 rounded-full bg-emerald-600 dark:bg-emerald-700 border border-emerald-700 dark:border-emerald-500 text-white text-[10px] font-black tracking-wide align-baseline whitespace-nowrap">
+                        <span className="inline-flex items-center ml-1 px-1.5 py-0.5 rounded-full bg-emerald-600 dark:bg-emerald-700 border border-emerald-700 dark:border-emerald-500 text-white text-[9.5px] font-black tracking-wide align-baseline whitespace-nowrap">
                           PYQ {seg.years.join(', ')}
                         </span>
                       )}
@@ -1229,18 +1320,18 @@ export const PageWiseView: React.FC<PageWiseViewProps> = ({ userUid, onNotify })
               const isUserHighlighted = Boolean(progress.highlightedParagraphs?.[paraKey]);
 
               return (
-                <p
+                <div
                   key={bIdx}
                   onClick={() => toggleParagraphHighlight(bIdx)}
                   style={{ fontSize: `${fontSizePx}px` }}
-                  className={`leading-snug sm:leading-relaxed rounded-2xl px-3.5 py-2 -mx-2 transition-colors cursor-pointer ${
+                  className={`leading-[1.42] rounded-xl px-2.5 py-1 -mx-1 transition-colors cursor-pointer ${
                     isUserHighlighted
                       ? 'bg-yellow-200/90 dark:bg-yellow-500/25 border-l-4 border-amber-400 text-zinc-950 dark:text-yellow-50 font-medium'
                       : 'text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-900/60'
                   }`}
                 >
                   {renderedContent}
-                </p>
+                </div>
               );
             })}
           </div>
