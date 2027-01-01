@@ -44,6 +44,7 @@ import { loadTodayDailyChallengeResult } from '../utils/dailyChallengeStorage';
 import { NeetGoalProfile } from '../utils/onboardingStorage';
 import { AnimatedNumber, MOTION_EASE } from './MotionPrimitives';
 import { triggerHaptic } from '../utils/haptics';
+import { WhatToDoSpinner } from './WhatToDoSpinner';
 
 const NEET_YEARS: (2026 | 2027 | 2028)[] = [2026, 2027, 2028];
 
@@ -1175,6 +1176,11 @@ export const DashboardView: React.FC<DashboardViewProps> = React.memo<DashboardV
             </div>
           </div>
         </motion.section>
+
+        {/* Bottom "What to do?" Random Chapter Spin Wheel */}
+        <WhatToDoSpinner
+          onStartChapter={(chapterId, mode) => onStartChapter(chapterId, mode)}
+        />
       </div>
     );
   }

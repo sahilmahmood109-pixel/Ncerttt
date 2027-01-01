@@ -163,7 +163,7 @@ const RAW_EXAMPLES: RawExample[] = [
   {
     classLevel: 11,
     chapterRef: 'XI-Ch2: Biological Classification',
-    topic: 'Cyanobacteria (N2-fixing heterocysts)',
+    topic: 'Cyanobacteria (N₂-fixing heterocysts)',
     examples: 'Nostoc, Anabaena',
   },
   {
@@ -286,7 +286,7 @@ const RAW_EXAMPLES: RawExample[] = [
     chapterRef: 'XI-Ch3: Plant Kingdom',
     topic: 'Gymnosperms',
     examples:
-      'Sequoia (giant redwood), Pinus (mycorrhiza, monoecious), Cycas (coralloid roots with N2-fixing cyanobacteria, pinnate leaves, dioecious), Cedrus, Ginkgo',
+      'Sequoia (giant redwood), Pinus (mycorrhiza, monoecious), Cycas (coralloid roots with N₂-fixing cyanobacteria, pinnate leaves, dioecious), Cedrus, Ginkgo',
   },
   {
     classLevel: 11,
@@ -531,14 +531,14 @@ const RAW_EXAMPLES: RawExample[] = [
     chapterRef: 'XI-Ch11: Photosynthesis in Higher Plants',
     topic: 'Photosynthesis (Ch 11)',
     examples:
-      "C4 plants: Maize, sorghum, sugarcane; Purple & green sulphur bacteria (H2S donor); Cladophora (Engelmann's experiment)",
+      "C4 plants: Maize, sorghum, sugarcane; Purple & green sulphur bacteria (H₂S donor); Cladophora (Engelmann's experiment)",
   },
   {
     classLevel: 11,
     chapterRef: 'XI-Ch12: Respiration in Plants',
     topic: 'Respiration (Ch 12)',
     examples:
-      'RQ values: Carbohydrates = 1.0, Tripalmitin (fat) = 0.7, Proteins = 0.9; Fermentation: Yeast (ethanol + CO2), Muscle cells (lactic acid)',
+      'RQ values: Carbohydrates = 1.0, Tripalmitin (fat) = 0.7, Proteins = 0.9; Fermentation: Yeast (ethanol + CO₂), Muscle cells (lactic acid)',
   },
   {
     classLevel: 11,
@@ -637,7 +637,7 @@ const RAW_EXAMPLES: RawExample[] = [
     chapterRef: 'XII-Ch5: Molecular Basis of Inheritance',
     topic: 'Genetic Material & Genome Sizes',
     examples:
-      'RNA viruses: TMV, QB bacteriophage; DNA phages/organisms: phi x 174 (5386 nucleotides), Bacteriophage lambda (48502 bp), E. coli (4.6 x 10^6 bp), Haploid human DNA (3.3 x 10^9 bp)',
+      'RNA viruses: TMV, Qβ bacteriophage; DNA phages/organisms: φ×174 (5386 nucleotides), Bacteriophage lambda (48502 bp), E. coli (4.6 x 10^6 bp), Haploid human DNA (3.3 x 10^9 bp)',
   },
   {
     classLevel: 12,
@@ -757,7 +757,7 @@ const RAW_EXAMPLES: RawExample[] = [
     chapterRef: 'XI-Ch2: Biological Classification',
     topic: 'Bacteria — Shapes & Roles',
     examples:
-      'Shapes: Coccus (spherical), Bacillus (rod), Vibrium (comma), Spirillum (spiral); Chemosynthetic autotrophs: oxidise nitrates, nitrites, ammonia (recycle N, P, Fe, S); Heterotrophic uses: curd from milk, antibiotics, N2 fixation in legume roots',
+      'Shapes: Coccus (spherical), Bacillus (rod), Vibrium (comma), Spirillum (spiral); Chemosynthetic autotrophs: oxidise nitrates, nitrites, ammonia (recycle N, P, Fe, S); Heterotrophic uses: curd from milk, antibiotics, N₂ fixation in legume roots',
   },
   {
     classLevel: 11,
@@ -869,7 +869,7 @@ const RAW_EXAMPLES: RawExample[] = [
     chapterRef: 'XI-Ch11: Photosynthesis in Higher Plants',
     topic: 'Accessory Pigments, C4 Acids & Greenhouse Crops',
     examples:
-      'Accessory pigments: chlorophyll b, xanthophylls, carotenoids; 4C acids in C4 mesophyll: malic acid, aspartic acid; C3 greenhouse crops (higher CO2 yield): tomatoes, bell pepper',
+      'Accessory pigments: chlorophyll b, xanthophylls, carotenoids; 4C acids in C4 mesophyll: malic acid, aspartic acid; C3 greenhouse crops (higher CO₂ yield): tomatoes, bell pepper',
   },
   {
     classLevel: 11,
@@ -1073,7 +1073,7 @@ const RAW_EXAMPLES: RawExample[] = [
     chapterRef: 'XII-Ch8: Microbes in Human Welfare',
     topic: 'Fermented Beverages, Foods & Antibiotic-Treated Diseases',
     examples:
-      "Undistilled beverages: wine, beer; Distilled: whisky, brandy, rum (brewer's yeast: Saccharomyces cerevisiae); Fermented dough: dosa, idli; Biogas mixture: methane, H2S, CO2; Deadly diseases treated by antibiotics: plague, whooping cough (kali khansi), diphtheria (gal ghotu), leprosy (kusht rog)",
+      "Undistilled beverages: wine, beer; Distilled: whisky, brandy, rum (brewer's yeast: Saccharomyces cerevisiae); Fermented dough: dosa, idli; Biogas mixture: methane, H₂S, CO₂; Deadly diseases treated by antibiotics: plague, whooping cough (kali khansi), diphtheria (gal ghotu), leprosy (kusht rog)",
   },
   {
     classLevel: 12,
@@ -1704,7 +1704,7 @@ const RAW_SCIENTISTS: RawScientist[] = [
     scientist: 'Cornelius van Niel',
     chapterRef: 'XI-Ch11',
     contribution:
-      'Studied purple and green bacteria; proved O2 evolved by green plants comes from H2O, not CO2.',
+      'Studied purple and green bacteria; proved O₂ evolved by green plants comes from H₂O, not CO₂.',
   },
   {
     scientist: 'Hatch & Slack',
@@ -1815,7 +1815,7 @@ const RAW_SCIENTISTS: RawScientist[] = [
     scientist: 'George Gamow',
     chapterRef: 'XII-Ch5',
     contribution:
-      'Physicist who argued the genetic code must be a triplet of nucleotides (4^3 = 64 codons) to code for 20 amino acids.',
+      'Physicist who argued the genetic code must be a triplet of nucleotides (4³ = 64 codons) to code for 20 amino acids.',
   },
   {
     scientist: 'Har Gobind Khorana',
@@ -2197,7 +2197,7 @@ const RAW_SHAPES_SIZES: RawShapeSize[] = [
     subpart: 'sizes',
     structure: 'Mammalian DNA vs Nucleus Size',
     chapterRef: 'XII-Ch5',
-    detail: 'Diploid DNA length: ~2.2 metres (6.6 x 10^9 bp); Typical nucleus dimension: ~10^-6 m',
+    detail: 'Diploid DNA length: ~2.2 metres (6.6 × 10⁹ bp); Typical nucleus dimension: ~10⁻⁶ m',
   },
   {
     subpart: 'sizes',
