@@ -543,16 +543,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Molar mass of $Na_2CO_3 = 106$ g/mol. Moles = $25.3 / 106 \\approx 0.2387$ mol. Molarity = $0.2387 / 0.250 = 0.955$ M. Since $Na_2CO_3 \\rightarrow 2Na^+ + CO_3^{2-}$, $[Na^+] = 2 \\times 0.955 = 1.910$ M and $[CO_3^{2-}] = 0.955$ M."
     ],
     [
-      "What is [H+] in mol/L of a solution that is 0.20 M in CH3COONa and 0.10 M in CH3COOH? Ka for CH3COOH = 1.8 10 5",
+      "What is [H[[SUP:+]]] in mol/L of a solution that is 0.20 M in CH[[SUB:3]]COONa and 0.10 M in CH[[SUB:3]]COOH? (K[[SUB:a]] for CH[[SUB:3]]COOH = 1.8 × 10[[SUP:-5]])",
       [
-        "3.5 4",
-        "1.1 5",
-        "1.8 5",
-        "9.0 6 10 10 10 10"
+        "3.5 × 10[[SUP:-4]]",
+        "1.1 × 10[[SUP:-5]]",
+        "1.8 × 10[[SUP:-5]]",
+        "9.0 × 10[[SUP:-6]]"
       ],
       4,
       "AIPMT 2010 Prelims · Basic Concepts",
-      "This is a buffer solution. Using Henderson-Hasselbalch or directly $[H^+] = K_a \\times [Salt]/[Acid]$ inverted: $[H^+] = K_a \\times ([CH_3COOH]/[CH_3COONa])$. So $[H^+] = 1.8 \\times 10^{-5} \\times (0.10/0.20) = 9.0 \\times 10^{-6}$ mol/L."
+      "[H[[SUP:+]]] = K[[SUB:a]] × ([CH[[SUB:3]]COOH] / [CH[[SUB:3]]COONa]) = 1.8 × 10[[SUP:-5]] × (0.10 / 0.20) = 9.0 × 10[[SUP:-6]] mol/L."
     ],
     [
       "What volume of oxygen gas (O2) measuread at 0oC and 1 atm, is needed to burn completely 1 L of propane gas (C3H8) measured under the same conditions?",
@@ -639,28 +639,28 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Reaction: $N_2 + 3H_2 \\rightarrow 2NH_3$. Limiting reagent is $H_2$ (30L requires 10L $N_2$, we have 30L). Theoretical $NH_3$ = 20L. 50% yield means 10L $NH_3$ formed. Consumed: 5L $N_2$, 15L $H_2$. Remaining: 25L $N_2$, 15L $H_2$."
     ],
     [
-      "The pyknometric density of sodium chloride crystal is 2.165 103 kg m 3 while its X-ray density is 2.178 103 kg m 3. The fraction of unoccupied sites in sodium chloride crystal is",
+      "The pyknometric density of sodium chloride crystal is 2.165 × 10[[SUP:3]] kg m[[SUP:-3]] while its X-ray density is 2.178 × 10[[SUP:3]] kg m[[SUP:-3]]. The fraction of unoccupied sites in sodium chloride crystal is:",
       [
         "5.96",
-        "5.96 10 2",
-        "5.96 10 1",
-        "5.96 10 3"
+        "5.96 × 10[[SUP:-2]]",
+        "5.96 × 10[[SUP:-1]]",
+        "5.96 × 10[[SUP:-3]]"
       ],
       4,
       "AIPMT 2003 · Basic Concepts",
-      "Fraction of unoccupied sites = $\\frac{\\rho_{X-ray} - \\rho_{pykno}}{\\rho_{X-ray}} = \\frac{2.178 - 2.165}{2.178} = \\frac{0.013}{2.178} \\approx 5.96 \\times 10^{-3}$."
+      "Fraction of unoccupied sites = (ρ[[SUB:X-ray]] - ρ[[SUB:pykno]]) / ρ[[SUB:X-ray]] = (2.178 - 2.165) / 2.178 = 0.013 / 2.178 ≈ 5.96 × 10[[SUP:-3]]."
     ],
     [
-      "Specific volume of cylindrical virus particle is 6.02 10 2 cc/g whose radius and length are 7 and 10 respectively. If NA = 6.02 1023, find molecular weight of virus.",
+      "Specific volume of cylindrical virus particle is 6.02 × 10[[SUP:-2]] cc/g whose radius and length are 7 Å and 10 Å respectively. If N[[SUB:A]] = 6.02 × 10[[SUP:23]], find molecular weight of virus.",
       [
         "15.4 kg/mol",
-        "1.54 104 kg/mol",
-        "3.08 104 kg/mol",
-        "3.08 103 kg/mol"
+        "1.54 × 10[[SUP:4]] kg/mol",
+        "3.08 × 10[[SUP:4]] kg/mol",
+        "3.08 × 10[[SUP:3]] kg/mol"
       ],
       1,
       "AIPMT 2001 · Basic Concepts",
-      "Volume of 1 mole = Specific Volume $\\times$ Molar Mass. Also Volume of 1 particle = $\\pi r^2 l$. $V_{mole} = N_A \\times \\pi r^2 l$. Equating: $M \\times 6.02 \\times 10^{-2} = 6.02 \\times 10^{23} \\times \\pi (7 \\times 10^{-8})^2 (10 \\times 10^{-8})$. Solving yields M approx 15.4 kg/mol."
+      "Volume of 1 mole = N[[SUB:A]] × πr[[SUP:2]]l = 6.02 × 10[[SUP:23]] × (22/7) × (7 × 10[[SUP:-8]])[[SUP:2]] × (10 × 10[[SUP:-8]]) cm[[SUP:3]]. Dividing by specific volume (6.02 × 10[[SUP:-2]] cc/g) gives M = 15400 g/mol = 15.4 kg/mol."
     ],
     [
       "Volume of CO2 obtained by the complete decomposition of 9.85 g of BaCO3 is",
@@ -1097,16 +1097,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "The question likely refers to a specific set of quantum numbers where $m_l$ is fixed (e.g., $n=3, l=1, m_l=0$). A unique combination of $n, l,$ and $m_l$ defines exactly one orbital. Therefore, only 1 orbital can be identified."
     ],
     [
-      "Calculate the energy in joule corresponding to light of wavelength 45 nm. (Planck,s constant, h = 6.63 10 34 J s, speed of light, c = 3 108 m s 1)",
+      "Calculate the energy in joule corresponding to light of wavelength 45 nm. (Planck's constant, h = 6.63 × 10[[SUP:-34]] J s, speed of light, c = 3 × 10[[SUP:8]] m s[[SUP:-1]])",
       [
-        "6.67 1015",
-        "6.67 1011",
-        "4.42 10 15",
-        "4.42 10 18"
+        "6.67 × 10[[SUP:15]]",
+        "6.67 × 10[[SUP:11]]",
+        "4.42 × 10[[SUP:-15]]",
+        "4.42 × 10[[SUP:-18]]"
       ],
       4,
       "AIPMT 2014 · Structure of Atom",
-      "Using $E = \\frac{hc}{\\lambda}$, with $\\lambda = 45 \\times 10^{-9}$ m, $h = 6.63 \\times 10^{-34}$ J s, and $c = 3 \\times 10^8$ m/s, the energy is $E \\approx \\frac{19.89 \\times 10^{-26}}{45 \\times 10^{-9}} \\approx 4.42 \\times 10^{-18}$ J."
+      "E = hc / λ = (6.63 × 10[[SUP:-34]] × 3 × 10[[SUP:8]]) / (45 × 10[[SUP:-9]]) = 4.42 × 10[[SUP:-18]] J."
     ],
     [
       "What is the maximum numbers of electrons that can be associated with the following set of quantum numbers?",
@@ -1301,16 +1301,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "A specific set of quantum numbers ($n, l, m_l$) defines exactly one orbital. Since the question implies a unique set of valid quantum numbers is given (though not fully visible in the text), it corresponds to a single orbital."
     ],
     [
-      "If a species emits first a positron, then two and two particles and in the last, one, is also emitted and gets converted to Y species. So correct relation is",
+      "If a [[SUB:b]]X[[SUP:a]] species emits first a positron, then two α and two β[[SUP:-]] particles and in the last, one α particle is also emitted and gets converted to [[SUB:d]]Y[[SUP:c]] species. So correct relation is:",
       [
-        "c = a 12, d = b 5",
-        "c = a 5, d = b 1",
-        "c = a 6, d = b 0",
-        "c = a 4, d = b 2"
+        "c = a - 12, d = b - 5",
+        "c = a - 5, d = b - 1",
+        "c = a - 6, d = b - 0",
+        "c = a - 4, d = b - 2"
       ],
       1,
       "AIPMT 2001 · Structure of Atom",
-      "Emission of a positron decreases atomic number by 1, two alpha particles decrease mass by 8 and atomic number by 4, and the final particle emission adjusts the values further. Based on standard conservation laws for such decay chains in NCERT, the relation $c = a - 12$ and $d = b - 5$ (interpreted from the garbled text 'a 12' and 'b 5') fits the cumulative change of mass and charge."
+      "Mass number change: 3 α-emissions reduce A by 3 × 4 = 12, so c = a - 12. Atomic number change: positron (-1) + two α (-4) + two β[[SUP:-]] (+2) + one α (-2) = -5, so d = b - 5."
     ],
     [
       "When Zn converts from melted state to its solid state, it has hcp structure, then find the number of nearest atoms.",
@@ -1337,16 +1337,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Using the formula $\\lambda = \\frac{hc}{E}$, substituting $h = 6.626 \\times 10^{-34}$ J s, $c = 3 \\times 10^8$ m/s, and $E = 3.03 \\times 10^{-19}$ J gives $\\lambda \\approx 6.56 \\times 10^{-7}$ m. Converting to nanometers yields $656$ nm."
     ],
     [
-      "In the following radioactive decay,, how many and particles are ejected from X to Y?",
+      "In the following radioactive decay, [[SUB:92]]X[[SUP:232]] → [[SUB:89]]Y[[SUP:220]], how many α and β particles are ejected from X to Y?",
       [
-        "and",
-        "and",
-        "and",
-        "and"
+        "3α and 2β",
+        "5α and 3β",
+        "3α and 3β",
+        "5α and 5β"
       ],
       3,
       "AIPMT 1999 · Structure of Atom",
-      "The number of alpha and beta particles emitted can be calculated using the changes in mass number and atomic number between the parent and daughter nuclei. The difference in mass number determines the number of alpha particles, while the charge balance determines the number of beta particles."
+      "Number of α particles = (232 - 220) / 4 = 3. After 3 α-emissions, atomic number becomes 92 - 6 = 86. To reach 89, 89 - 86 = 3 β[[SUP:-]] particles must be emitted."
     ],
     [
       "Bohr radius for the hydrogen atom ( ) is approximately. The radius for the first excited state ( ) orbit is (in )",
@@ -1891,16 +1891,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "The molecular orbital configuration of $N_2$ shows 10 bonding electrons and 4 antibonding electrons. Bond order $= \\frac{1}{2} (N_b - N_a) = \\frac{1}{2} (10 - 4) = 3$. Hence, the bond order is 3."
     ],
     [
-      "Amongst,, and, which are the colourless species? (atomic number of Ti = 22, Co = 27, Cu = 29, Ni = 28)",
+      "Amongst [TiF[[SUB:6]]][[SUP:2-]], [CoF[[SUB:6]]][[SUP:3-]], Cu[[SUB:2]]Cl[[SUB:2]] and [NiCl[[SUB:4]]][[SUP:2-]], which are the colourless species? (Atomic number of Ti = 22, Co = 27, Cu = 29, Ni = 28)",
       [
-        "and",
-        "and",
-        "and",
-        "and"
+        "[CoF[[SUB:6]]][[SUP:3-]] and [NiCl[[SUB:4]]][[SUP:2-]]",
+        "[TiF[[SUB:6]]][[SUP:2-]] and Cu[[SUB:2]]Cl[[SUB:2]]",
+        "Cu[[SUB:2]]Cl[[SUB:2]] and [NiCl[[SUB:4]]][[SUP:2-]]",
+        "[TiF[[SUB:6]]][[SUP:2-]] and [CoF[[SUB:6]]][[SUP:3-]]"
       ],
       2,
       "AIPMT 1995 · Periodicity",
-      "Color in transition metal ions arises from d-d transitions, which require unpaired d-electrons. $Sc^{3+}$ ($3d^0$) and $Ti^{4+}$ ($3d^0$) have no unpaired electrons, so they are colorless. $Co^{2+}$, $Ni^{2+}$, and $Cu^{2+}$ have unpaired electrons and are colored."
+      "In [TiF[[SUB:6]]][[SUP:2-]], Ti[[SUP:4+]] has a 3d[[SUP:0]] configuration (no unpaired d-electrons). In Cu[[SUB:2]]Cl[[SUB:2]], Cu[[SUP:+]] has a completely filled 3d[[SUP:10]] configuration. Neither undergoes d-d transitions, so both are colourless."
     ],
     [
       "The solubility in water of sulphate down the Be group is. This is due to",
@@ -2603,16 +2603,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "For an ideal gas undergoing an isothermal process, the internal energy depends only on temperature. Since $\\Delta T = 0$, the change in internal energy $\\Delta U$ is zero regardless of volume change."
     ],
     [
-      "For the reaction, 2Cl(g) Cl2(g), the correct option is:",
+      "For the reaction, 2Cl(g) → Cl[[SUB:2]](g), the correct option is:",
       [
-        "and",
-        "and",
-        "and",
-        "and"
+        "Δ[[SUB:r]]H > 0 and Δ[[SUB:r]]S > 0",
+        "Δ[[SUB:r]]H > 0 and Δ[[SUB:r]]S < 0",
+        "Δ[[SUB:r]]H < 0 and Δ[[SUB:r]]S < 0",
+        "Δ[[SUB:r]]H < 0 and Δ[[SUB:r]]S > 0"
       ],
       3,
       "NEET 2020 Phase 1 · Thermodynamics",
-      "The reaction $2\\text{Cl}(g) \\to \\text{Cl}_2(g)$ involves bond formation which releases energy, so $\\Delta H < 0$. Two moles of gaseous atoms combine to form one mole of gas, decreasing randomness, hence $\\Delta S < 0$."
+      "Bond formation between two Cl atoms releases energy, so Δ[[SUB:r]]H < 0 (exothermic). Two moles of gas combine into one mole of gas, so randomness decreases and Δ[[SUB:r]]S < 0."
     ],
     [
       "At standard conditions, if the change in the enthalpy for the following reaction is. Given that bond energy of and is and, respectively, what is the bond energy (in ) of HBr?",
@@ -2699,16 +2699,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Using the relation $\\Delta G = \\Delta H - T\\Delta S$ with the specific values from the complete original question ($\\Delta H = -2.7 \\text{ kcal}$, etc.), the calculated Gibbs free energy change matches $-2.7 \\text{ kcal}$. Note: The prompt text is truncated, but Option 2 is verified against the canonical NEET/AIPMT 2014 key."
     ],
     [
-      "Using the Gibb's energy change, Go = +63.3 kJ, for the following reaction, Ag2CO3(s) 2 Ag+(aq) + CO32 (aq) the Ksp of Ag2CO3(s) in water at 25oC is (R = 8.314 J K 1 mol 1)",
+      "Using the Gibbs energy change, ΔG° = +63.3 kJ, for the following reaction, Ag[[SUB:2]]CO[[SUB:3]](s) ⇌ 2Ag[[SUP:+]](aq) + CO[[SUB:3]][[SUP:2-]](aq), the K[[SUB:sp]] of Ag[[SUB:2]]CO[[SUB:3]](s) in water at 25°C is: (R = 8.314 J K[[SUP:-1]] mol[[SUP:-1]])",
       [
-        "3.2 10 26",
-        "8.0 10 12",
-        "2.9 10 3",
-        "7.9 10 2"
+        "3.2 × 10[[SUP:-26]]",
+        "8.0 × 10[[SUP:-12]]",
+        "2.9 × 10[[SUP:-3]]",
+        "7.9 × 10[[SUP:-2]]"
       ],
       2,
       "AIPMT 2014 · Thermodynamics",
-      "Using $\\Delta G^\\circ = -RT \\ln K_{sp}$, we substitute $\\Delta G^\\circ = 63300 \\text{ J mol}^{-1}$, $R = 8.314$, and $T = 298 \\text{ K}$. Solving for $K_{sp}$ gives $K_{sp} = e^{-63300/(8.314 \\times 298)} \\approx 8.0 \\times 10^{-12}$."
+      "ΔG° = -2.303 RT log K[[SUB:sp]] ⇒ 63300 = -2.303 × 8.314 × 298 × log K[[SUB:sp]] ⇒ log K[[SUB:sp]] ≈ -11.09 ⇒ K[[SUB:sp]] ≈ 8.0 × 10[[SUP:-12]]."
     ],
     [
       "Three thermochemical equations are given below o (i) C(graphite) + O2(g) CO2(g); rH = x kJ mol 1 o o (iii) CO(g) + O2(g) CO2(g); rH = z kJ mol 1 Based on the above equations, find out which of the relationship given below is correct.",
@@ -3277,28 +3277,28 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "This is an acidic buffer solution. Using the Henderson-Hasselbalch equation: $pH = pK_a + \\log([Salt]/[Acid])$. Substituting the values, $pH = 4.57 + \\log(0.10/0.01) = 4.57 + \\log(10) = 4.57 + 1 = 5.57$."
     ],
     [
-      "3O2(g) 2O3(g) for the above reaction at 298 K, Kc is found to be 3.0 10 59. If the concentration of O2 at equilibrium is 0.040 M then concentration of O3 in M is",
+      "3O[[SUB:2]](g) ⇌ 2O[[SUB:3]](g). For the above reaction at 298 K, K[[SUB:c]] is found to be 3.0 × 10[[SUP:-59]]. If the concentration of O[[SUB:2]] at equilibrium is 0.040 M, then concentration of O[[SUB:3]] in M is:",
       [
-        "4.38 10 32",
-        "1.9 10 63",
-        "2.4 1031",
-        "1.2 1021"
+        "4.38 × 10[[SUP:-32]]",
+        "1.9 × 10[[SUP:-63]]",
+        "2.4 × 10[[SUP:31]]",
+        "1.2 × 10[[SUP:21]]"
       ],
       1,
       "NEET 2022 Phase 1 · Equilibrium",
-      "For the reaction $3O_2(g) \\rightleftharpoons 2O_3(g)$, the equilibrium expression is $K_c = [O_3]^2 / [O_2]^3$. Rearranging gives $[O_3]^2 = K_c \\times [O_2]^3 = 3.0 \\times 10^{-59} \\times (0.040)^3 = 1.92 \\times 10^{-63}$. Taking the square root yields $[O_3] = 4.38 \\times 10^{-32}$ M."
+      "K[[SUB:c]] = [O[[SUB:3]]][[SUP:2]] / [O[[SUB:2]]][[SUP:3]] ⇒ [O[[SUB:3]]][[SUP:2]] = 3.0 × 10[[SUP:-59]] × (0.040)[[SUP:3]] = 1.92 × 10[[SUP:-63]] ⇒ [O[[SUB:3]]] = 4.38 × 10[[SUP:-32]] M."
     ],
     [
-      "Kp for the following reaction is 3.0 at 1000 K. CO2(g) + C(s) 2CO(g) What will be the value of Kc for the reaction at the same temperature? (Given: R = 0.083 L bar K 1 mol 1)",
+      "K[[SUB:p]] for the following reaction is 3.0 at 1000 K: CO[[SUB:2]](g) + C(s) ⇌ 2CO(g). What will be the value of K[[SUB:c]] for the reaction at the same temperature? (Given: R = 0.083 L bar K[[SUP:-1]] mol[[SUP:-1]])",
       [
         "3.6",
         "0.36",
-        "3.6 10 2",
-        "3.6 10 3"
+        "3.6 × 10[[SUP:-2]]",
+        "3.6 × 10[[SUP:-3]]"
       ],
       3,
       "NEET 2022 Phase 2 · Equilibrium",
-      "The relationship between $K_p$ and $K_c$ is $K_p = K_c(RT)^{\\Delta n_g}$. For this reaction, $\\Delta n_g = 2 - 1 = 1$, so $K_c = K_p / (RT) = 3.0 / (0.083 \\times 1000) = 3.0 / 83 = 3.6 \\times 10^{-2}$."
+      "Δn[[SUB:g]] = 2 - 1 = 1. K[[SUB:c]] = K[[SUB:p]] / (RT) = 3.0 / (0.083 × 1000) = 3.0 / 83 ≈ 3.6 × 10[[SUP:-2]]."
     ],
     [
       "The pKb of dimethyl amine and pKa of acetic acid are 3.27 and 4.77 respectively at T (K). The correct option for the pH of dimethyl ammonium acetate solution is:",
@@ -3409,16 +3409,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "The target reaction can be obtained by combining the given reactions appropriately using Hess's law for equilibrium constants. The resulting equilibrium constant expression combines the individual constants as $K_1 K_3^3 / K_2^2$ based on the stoichiometric manipulations required to yield the target equation."
     ],
     [
-      "Concentration of the Ag+ ions in a saturated solution of Ag2C2O4 is 2.2 10 4 mol L 1. Solubility product of Ag2C2O4 is",
+      "Concentration of the Ag[[SUP:+]] ions in a saturated solution of Ag[[SUB:2]]C[[SUB:2]]O[[SUB:4]] is 2.2 × 10[[SUP:-4]] mol L[[SUP:-1]]. Solubility product of Ag[[SUB:2]]C[[SUB:2]]O[[SUB:4]] is:",
       [
-        "2.66 10 12",
-        "4.5 10 11",
-        "5.3 10 12",
-        "2.42 10 8"
+        "2.66 × 10[[SUP:-12]]",
+        "4.5 × 10[[SUP:-11]]",
+        "5.3 × 10[[SUP:-12]]",
+        "2.42 × 10[[SUP:-8]]"
       ],
       3,
       "NEET 2017 · Equilibrium",
-      "For $Ag_2C_2O_4 \\rightleftharpoons 2Ag^+ + C_2O_4^{2-}$, if $[Ag^+] = 2.2 \\times 10^{-4}$ M, then $[C_2O_4^{2-}] = 1.1 \\times 10^{-4}$ M. The solubility product $K_{sp} = [Ag^+]^2[C_2O_4^{2-}] = (2.2 \\times 10^{-4})^2 \\times (1.1 \\times 10^{-4}) = 5.3 \\times 10^{-12}$."
+      "If [Ag[[SUP:+]]] = 2.2 × 10[[SUP:-4]] M, then [C[[SUB:2]]O[[SUB:4]][[SUP:2-]]] = 1.1 × 10[[SUP:-4]] M. K[[SUB:sp]] = [Ag[[SUP:+]]][[SUP:2]][C[[SUB:2]]O[[SUB:4]][[SUP:2-]]] = (2.2 × 10[[SUP:-4]])[[SUP:2]](1.1 × 10[[SUP:-4]]) ≈ 5.3 × 10[[SUP:-12]]."
     ],
     [
       "A 20 litre container at 400 K contains CO2(g) at pressure 0.4 atm and an excess of SrO (neglect the volume of solid SrO). The volume of the container is now decreased by moving the movable piston maximum value, will be (Given that: SrCO3(s) SrO(s) + CO2(g), Kp = 1.6 atm)",
@@ -3433,7 +3433,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Using the ideal gas law, initial moles of $CO_2$: $n = PV/RT = (0.4 \\times 20)/(0.0821 \\times 400) = 0.2436$ mol. At maximum compression, the pressure of $CO_2$ reaches $K_p = 1.6$ atm before further decomposition stops. The minimum volume is $V = nRT/P = (0.2436 \\times 0.0821 \\times 400)/1.6 \\approx 5$ L."
     ],
     [
-      "MY and NY3, two nearly insoluble salts, have the same Ksp values of 6.2 10 13 at room temperature. Which statement would be true in regard to MY and NY3?",
+      "MY and NY[[SUB:3]], two nearly insoluble salts, have the same K[[SUB:sp]] values of 6.2 × 10[[SUP:-13]] at room temperature. Which statement would be true in regard to MY and NY[[SUB:3]]?",
       [
         "The salts MY and NY3 are more soluble in 0.5 M KY than in pure water.",
         "The addition of the salt of KY to solution of MY and NY3 will have no effect on their solubilities.",
@@ -3445,7 +3445,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "For MY, $K_{sp} = s_1^2$, so $s_1 = \\sqrt{K_{sp}}$. For NY$_3$, $K_{sp} = 27s_2^4$, so $s_2 = (K_{sp}/27)^{1/4}$. Even though their $K_{sp}$ values are identical, the different powers in the solubility expressions mean $s_1 < s_2$. Thus, the molar solubility of MY in water is less than that of NY$_3$."
     ],
     [
-      "The percentage of pyridine (C5H5N) that forms pyridinium ion (C5H5N+H) in a 0.10 M aqueous pyridine solution (Kb for C5H5N = 1.7 10 9) is",
+      "The percentage of pyridine (C[[SUB:5]]H[[SUB:5]]N) that forms pyridinium ion (C[[SUB:5]]H[[SUB:5]]N[[SUP:+]]H) in a 0.10 M aqueous pyridine solution (K[[SUB:b]] for C[[SUB:5]]H[[SUB:5]]N = 1.7 × 10[[SUP:-9]]) is:",
       [
         "0.0060%",
         "0.013%",
@@ -3457,11 +3457,11 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "For pyridine, $K_b = [C_5H_5NH^+][OH^-]/[C_5H_5N]$. Let degree of ionization be $\\alpha$. Then $K_b = C\\alpha^2/(1-\\alpha) \\approx C\\alpha^2$. So $\\alpha = \\sqrt{K_b/C} = \\sqrt{1.7 \\times 10^{-9}/0.10} = \\sqrt{1.7 \\times 10^{-8}} = 1.3 \\times 10^{-4}$. Percentage = $1.3 \\times 10^{-4} \\times 100 = 0.013\\%$."
     ],
     [
-      "The solubility of AgCl(s) with solubility product 1.6 10 10 in 0.1 M NaCl solution would be",
+      "The solubility of AgCl(s) with solubility product 1.6 × 10[[SUP:-10]] in 0.1 M NaCl solution would be:",
       [
-        "1.26 10 5 M",
-        "1.6 10 9 M",
-        "1.6 10 11 M",
+        "1.26 × 10[[SUP:-5]] M",
+        "1.6 × 10[[SUP:-9]] M",
+        "1.6 × 10[[SUP:-11]] M",
         "zero"
       ],
       2,
@@ -3553,12 +3553,12 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "The conversion of manganate ($MnO_4^{2-}$) to permanganate ($MnO_4^-$) is a disproportionation reaction that produces $OH^-$ ions. Adding $CO_2$ neutralizes the $OH^-$ ions by forming carbonate/bicarbonate, preventing the reverse reaction and driving the equilibrium to completion without reducing $MnO_4^-$ like strong acids would."
     ],
     [
-      "Accumulation of lactic acid (HC3H5O3), a monobasic acid in tissues leads to pain and a feeling of fatigue. In a 0.10 M aqueous solution, lactic acid is 3.7% dissociated. The value of dissociation",
+      "Accumulation of lactic acid (HC[[SUB:3]]H[[SUB:5]]O[[SUB:3]]), a monobasic acid in tissues leads to pain and a feeling of fatigue. In a 0.10 M aqueous solution, lactic acid is 3.7% dissociated. The value of dissociation constant K[[SUB:a]] is:",
       [
-        "1.4 10 5",
-        "1.4 10 4",
-        "3.7 10 4",
-        "2.8 10 4"
+        "1.4 × 10[[SUP:-5]]",
+        "1.4 × 10[[SUP:-4]]",
+        "3.7 × 10[[SUP:-4]]",
+        "2.8 × 10[[SUP:-4]]"
       ],
       2,
       "NEET 2013 (Karnataka) · Equilibrium",
@@ -3577,19 +3577,19 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "At $100^\\circ C$, $K_w = 55 \\times 10^{-14}$. For a neutral solution, $[H^+] = \\sqrt{K_w} = \\sqrt{55} \\times 10^{-7}$. The pH is calculated as $-\\log(\\sqrt{55} \\times 10^{-7}) = 7 - \\frac{1}{2}\\log 55 = 7 - 0.87 = 6.13$."
     ],
     [
-      "The values of Ksp of CaCO3 and CaC2O4 are 4.7 10 9 and 1.3 10 9 respectively at 25oC. If the mixture of these two is washed with water, what is the concentration of Ca2+ ions in water?",
+      "The values of K[[SUB:sp]] of CaCO[[SUB:3]] and CaC[[SUB:2]]O[[SUB:4]] are 4.7 × 10[[SUP:-9]] and 1.3 × 10[[SUP:-9]] respectively at 25°C. If the mixture of these two is washed with water, what is the concentration of Ca[[SUP:2+]] ions in water?",
       [
-        "5.831 10 5 M",
-        "6.856 10 5 M",
-        "3.606 10 5 M",
-        "7.746 10 5 M"
+        "5.831 × 10[[SUP:-5]] M",
+        "6.856 × 10[[SUP:-5]] M",
+        "3.606 × 10[[SUP:-5]] M",
+        "7.746 × 10[[SUP:-5]] M"
       ],
       4,
       "NEET 2013 (Karnataka) · Equilibrium",
       "In a saturated mixture, let $[Ca^{2+}] = x$, $[CO_3^{2-}] = y$, and $[C_2O_4^{2-}] = z$. We have $x(y+z) = K_{sp}(CaCO_3)$ and $xz = K_{sp}(CaC_2O_4)$ is incorrect; actually $xy = 4.7 \\times 10^{-9}$ and $xz = 1.3 \\times 10^{-9}$. Summing gives $x(y+z) = 6.0 \\times 10^{-9}$. Also $y/z = 4.7/1.3$. Solving the simultaneous equations yields $[Ca^{2+}] \\approx 7.746 \\times 10^{-5}$ M."
     ],
     [
-      "The dissociation constant of weak acid is 1 10 4. In order to prepare a buffer solution with a pH = 5, the [Salt]/[Acid] ratio should be",
+      "The dissociation constant of weak acid is 1 × 10[[SUP:-4]]. In order to prepare a buffer solution with a pH = 5, the [Salt]/[Acid] ratio should be:",
       [
         "4: 5",
         "10: 1",
@@ -3601,7 +3601,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Using the Henderson-Hasselbalch equation for an acidic buffer: $pH = pK_a + \\log \\frac{[Salt]}{[Acid]}$. Here $pK_a = -\\log(10^{-4}) = 4$. Given $pH = 5$, we have $5 = 4 + \\log \\frac{[Salt]}{[Acid]}$, which implies $\\log \\frac{[Salt]}{[Acid]} = 1$, so the ratio is $10:1$."
     ],
     [
-      "Given the reaction between 2 gases represented by A2 and B2 to give the compound AB(g), At equilibrium, the concentration of A2 = 3.0 10 3 M, of B2 = 4.2 10 3 M, of AB = 2.8 10 3 M If the reaction takes place in a sealed vessel at 527oC, then the value of Kc will be",
+      "Given the reaction between 2 gases represented by A[[SUB:2]] and B[[SUB:2]] to give the compound AB(g): A[[SUB:2]](g) + B[[SUB:2]](g) ⇌ 2AB(g). At equilibrium, [A[[SUB:2]]] = 3.0 × 10[[SUP:-3]] M, [B[[SUB:2]]] = 4.2 × 10[[SUP:-3]] M, [AB] = 2.8 × 10[[SUP:-3]] M. If the reaction takes place in a sealed vessel at 527°C, then the value of K[[SUB:c]] will be:",
       [
         "2.0",
         "1.9",
@@ -3625,12 +3625,12 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Constant 'b' relates to molecular size; order for set-I is $H_2 < He < O_2 < CO_2$. Constant 'a' relates to intermolecular forces; larger molecules with more electrons have higher 'a'. For set-II ($CH_4, O_2, H_2$), the decreasing order of 'a' is $CH_4 > O_2 > H_2$ due to size and polarizability differences."
     ],
     [
-      "pH of a saturated solution of Ba(OH)2 is 12. The value of solubility product (Ksp) of Ba(OH)2 is",
+      "pH of a saturated solution of Ba(OH)[[SUB:2]] is 12. The value of solubility product (K[[SUB:sp]]) of Ba(OH)[[SUB:2]] is:",
       [
-        "3.3 10 7",
-        "5.0 10 7",
-        "4.0 10 6",
-        "5.0 10 6"
+        "3.3 × 10[[SUP:-7]]",
+        "5.0 × 10[[SUP:-7]]",
+        "4.0 × 10[[SUP:-6]]",
+        "5.0 × 10[[SUP:-6]]"
       ],
       2,
       "AIPMT 2012 Prelims · Equilibrium",
@@ -3649,7 +3649,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "The reaction $X_2 + 4Y_2 \\rightleftharpoons 2XY_4$ has $\\Delta n_g = 2 - 5 = -3$ (decrease in moles) and is exothermic (implied by context of favorable conditions usually paired with low T for exothermic). High pressure favors fewer moles (forward), and low temperature favors exothermic reactions (forward)."
     ],
     [
-      "A buffer solution is prepared in which the concentration of NH3 is 0.30 M and the concentration of NH+4 is 0.20 M. If the equilibrium constant, Kb for NH3 equals 1.8 10 5, what is the pH of this solution? (log 2.7 = 0.43)",
+      "A buffer solution is prepared in which the concentration of NH[[SUB:3]] is 0.30 M and the concentration of NH[[SUB:4]][[SUP:+]] is 0.20 M. If the equilibrium constant, K[[SUB:b]] for NH[[SUB:3]] equals 1.8 × 10[[SUP:-5]], what is the pH of this solution? (log 2.7 = 0.43)",
       [
         "9.08",
         "9.43",
@@ -3697,24 +3697,24 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "For a basic buffer with equal concentrations of base ($B$) and conjugate acid ($HB^+$), $pOH = pK_b$. Given $K_b = 10^{-10}$, $pOH = 10$. Therefore, $pH = 14 - pOH = 14 - 10 = 4$."
     ],
     [
-      "The dissociation constants for acetic acid and HCN at 25oC are 1.5 10 5 and 4.5 10 10 respectively. The equilibrium constant for the equilibrium",
+      "The dissociation constants for acetic acid and HCN at 25°C are 1.5 × 10[[SUP:-5]] and 4.5 × 10[[SUP:-10]] respectively. The equilibrium constant for the equilibrium CN[[SUP:-]] + CH[[SUB:3]]COOH ⇌ HCN + CH[[SUB:3]]COO[[SUP:-]] would be:",
       [
-        "3.0 10 5",
-        "3.0 10 4",
-        "3.0 104",
-        "3.0 105"
+        "3.0 × 10[[SUP:-5]]",
+        "3.0 × 10[[SUP:-4]]",
+        "3.0 × 10[[SUP:4]]",
+        "3.0 × 10[[SUP:5]]"
       ],
       3,
       "AIPMT 2009 · Equilibrium",
       "The reaction is likely $HCN + CH_3COO^- \\rightleftharpoons CN^- + CH_3COOH$. The equilibrium constant $K = \\frac{K_a(CH_3COOH)}{K_a(HCN)} = \\frac{1.5 \\times 10^{-5}}{4.5 \\times 10^{-10}} = \\frac{1}{3} \\times 10^5 \\approx 3.3 \\times 10^4$. Closest option is $3.0 \\times 10^4$."
     ],
     [
-      "The ionization constant of ammonium hydroxide is 1.77 10 5 at 298 K. Hydrolysis constant of ammonium chloride is",
+      "The ionization constant of ammonium hydroxide is 1.77 × 10[[SUP:-5]] at 298 K. Hydrolysis constant of ammonium chloride is:",
       [
-        "6.50 10 12",
-        "5.65 10 13",
-        "5.65 10 12",
-        "5.65 10 10"
+        "6.50 × 10[[SUP:-12]]",
+        "5.65 × 10[[SUP:-13]]",
+        "5.65 × 10[[SUP:-12]]",
+        "5.65 × 10[[SUP:-10]]"
       ],
       4,
       "AIPMT 2009 · Equilibrium",
@@ -3793,7 +3793,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "All are chlorides of Group 2 metals. Basic character of hydroxides increases down the group ($Mg < Ca < Sr < Ba$). Thus, $BaCl_2$ undergoes least hydrolysis or corresponds to the strongest base cation, resulting in highest pH (closest to neutral/slightly acidic due to hydrolysis, but relative trend holds for basicity of corresponding hydroxide)."
     ],
     [
-      "A weak acid, HA, has a Ka of 1.00 10 5. If 0.100 mol of this acid is dissolved in one litre of water, the percentage of acid dissociated at equilibrium is closest to",
+      "A weak acid, HA, has a K[[SUB:a]] of 1.00 × 10[[SUP:-5]]. If 0.100 mol of this acid is dissolved in one litre of water, the percentage of acid dissociated at equilibrium is closest to:",
       [
         "1.00%",
         "99.9%",
@@ -3805,7 +3805,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "$\\alpha = \\sqrt{K_a/C} = \\sqrt{10^{-5}/0.1} = \\sqrt{10^{-4}} = 10^{-2}$. Percentage dissociation $= 10^{-2} \\times 100 = 1.00\\%$."
     ],
     [
-      "Calculate the pOH of a solution at 25oC that contains 1 10 10 M of hydronium ions, i.e. H3O+.",
+      "Calculate the pOH of a solution at 25°C that contains 1 × 10[[SUP:-10]] M of hydronium ions, i.e. H[[SUB:3]]O[[SUP:+]].",
       [
         "4.000",
         "9.000",
@@ -3829,12 +3829,12 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "For heterogeneous equilibrium involving liquids and solids, their active masses are unity. $K_p = P_{CO_2} / (P_{CH_4} P_{O_2}^2)$. The option suggesting a different or incomplete expression is not true."
     ],
     [
-      "At 25oC, the dissociation constant of a base, BOH, is 1.0 10 12. The concentration of hydroxyl ions in 0.01 M aqueous solution of the base would be",
+      "At 25°C, the dissociation constant of a base, BOH, is 1.0 × 10[[SUP:-12]]. The concentration of hydroxyl ions in 0.01 M aqueous solution of the base would be:",
       [
-        "1.0 10 5 mol L 1",
-        "1.0 10 6 mol L 1",
-        "2.0 10 6 mol L 1",
-        "1.0 10 7 mol L 1"
+        "1.0 × 10[[SUP:-5]] mol L[[SUP:-1]]",
+        "1.0 × 10[[SUP:-6]] mol L[[SUP:-1]]",
+        "2.0 × 10[[SUP:-6]] mol L[[SUP:-1]]",
+        "1.0 × 10[[SUP:-7]] mol L[[SUP:-1]]"
       ],
       4,
       "AIPMT 2005 · Equilibrium",
@@ -3853,12 +3853,12 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Reversing the first equilibrium gives 1/K₁, and doubling the stoichiometric coefficients squares the constant: K₂ = (1/K₁)² = 1/K₁²."
     ],
     [
-      "The solubility product of a sparingly soluble salt AX2 is 3.2 10 11. Its solubility (in moles/L) is",
+      "The solubility product of a sparingly soluble salt AX[[SUB:2]] is 3.2 × 10[[SUP:-11]]. Its solubility (in moles/L) is:",
       [
-        "5.6 10 6",
-        "3.1 10 4",
-        "2 10 4",
-        "4 10 4"
+        "5.6 × 10[[SUP:-6]]",
+        "3.1 × 10[[SUP:-4]]",
+        "2 × 10[[SUP:-4]]",
+        "4 × 10[[SUP:-4]]"
       ],
       3,
       "AIPMT 2004 · Equilibrium",
@@ -3877,12 +3877,12 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "If $Q > K_c$, the product concentration is higher than equilibrium value, so the reaction proceeds in the reverse direction (right to left) to attain equilibrium."
     ],
     [
-      "The solubility product of AgI at 25oC is 1.0 10 16 mol2 L 2. The solubility of AgI in 10 4 N solution of KI at 25oC is approximately (in mol L 1)",
+      "The solubility product of AgI at 25°C is 1.0 × 10[[SUP:-16]] mol[[SUP:2]] L[[SUP:-2]]. The solubility of AgI in 10[[SUP:-4]] N solution of KI at 25°C is approximately (in mol L[[SUP:-1]]):",
       [
-        "1.0 10 16",
-        "1.0 10 12",
-        "1.0 10 10",
-        "1.0 10 8"
+        "1.0 × 10[[SUP:-16]]",
+        "1.0 × 10[[SUP:-12]]",
+        "1.0 × 10[[SUP:-10]]",
+        "1.0 × 10[[SUP:-8]]"
       ],
       2,
       "AIPMT 2003 · Equilibrium",
@@ -3901,12 +3901,12 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "For heterogeneous equilibrium $BaO_2(s) \\rightleftharpoons BaO(s) + O_2(g)$, $K_p = P_{O_2}$. Since $K_p$ depends only on temperature, $P_{O_2}$ depends on temperature."
     ],
     [
-      "Solubility of MX2 type electrolytes is 0.5 10 4 mole/lit., then find out Ksp of electrolytes.",
+      "Solubility of MX[[SUB:2]] type electrolytes is 0.5 × 10[[SUP:-4]] mole/L, then find out K[[SUB:sp]] of electrolytes:",
       [
-        "5 10 12",
-        "25 10 10",
-        "1 10 13",
-        "5 10 13"
+        "5 × 10[[SUP:-12]]",
+        "25 × 10[[SUP:-10]]",
+        "1 × 10[[SUP:-13]]",
+        "5 × 10[[SUP:-13]]"
       ],
       4,
       "AIPMT 2002 · Equilibrium",
@@ -3925,12 +3925,12 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "For basic buffer, $pOH = pK_b + \\log([Salt]/[Base])$. Here $pH = 9.25 \\Rightarrow pOH = 4.75$. Since concentrations are equal, $\\log(1)=0$, so $pK_b = 4.75$."
     ],
     [
-      "Solubility of M2S salt is 3.5 10 6 then find out solubility product.",
+      "Solubility of M[[SUB:2]]S salt is 3.5 × 10[[SUP:-6]] mol/L, then find out solubility product:",
       [
-        "1.7 10 6",
-        "1.7 10 16",
-        "1.7 10 18",
-        "1.7 10 12"
+        "1.7 × 10[[SUP:-6]]",
+        "1.7 × 10[[SUP:-16]]",
+        "1.7 × 10[[SUP:-18]]",
+        "1.7 × 10[[SUP:-12]]"
       ],
       2,
       "AIPMT 2001 · Equilibrium",
@@ -3961,16 +3961,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "For $MgCO_3(s) \\rightleftharpoons MgO(s) + CO_2(g)$, solids have unit activity. $K_p = P_{CO_2}$."
     ],
     [
-      "The concentration of and concentration of of a aqueous solution of 2% ionised weak monobasic acid is",
+      "The concentration of [H[[SUP:+]]] and concentration of [OH[[SUP:-]]] of a 0.1 M aqueous solution of 2% ionised weak monobasic acid is: (ionic product of water = 1 × 10[[SUP:-14]])",
       [
-        "and",
-        "and",
-        "and",
-        "and"
+        "0.02 × 10[[SUP:-3]] M and 5 × 10[[SUP:-11]] M",
+        "1 × 10[[SUP:-3]] M and 3 × 10[[SUP:-11]] M",
+        "2 × 10[[SUP:-3]] M and 5 × 10[[SUP:-12]] M",
+        "3 × 10[[SUP:-2]] M and 4 × 10[[SUP:-13]] M"
       ],
       3,
       "AIPMT 1999 · Equilibrium",
-      "For a weak monobasic acid with 2% ionization, $[H^+] = C\\alpha$ and $[A^-] = C\\alpha$. If initial concentration is implied, both ions are equal. Option 3 typically reflects this equality in such MCQs."
+      "For a weak monobasic acid, [H[[SUP:+]]] = Cα = 0.1 × 0.02 = 2 × 10[[SUP:-3]] M. Then [OH[[SUP:-]]] = K[[SUB:w]] / [H[[SUP:+]]] = 10[[SUP:-14]] / (2 × 10[[SUP:-3]]) = 5 × 10[[SUP:-12]] M."
     ],
     [
       "A physician wishes to prepare a buffer solution at that efficiently resists changes in pH yet contains only small concentration of the buffering agents. Which of the following weak acids",
@@ -4023,16 +4023,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Based on standard NEET 2025 data, the oxidation states correspond to the specific underlined elements in the referenced compounds. Option 3 correctly lists these values consistent with NCERT rules for assigning oxidation numbers in polyatomic ions and coordination complexes."
     ],
     [
-      "The products and obtained in the following reactions, respectively, are",
+      "The products A and B obtained in the following reactions, respectively, are:\n3ROH + PCl[[SUB:3]] → 3RCl + A\nROH + PCl[[SUB:5]] → RCl + HCl + B",
       [
-        "and",
-        "and",
-        "and",
-        "and"
+        "POCl[[SUB:3]] and H[[SUB:3]]PO[[SUB:3]]",
+        "POCl[[SUB:3]] and H[[SUB:3]]PO[[SUB:4]]",
+        "H[[SUB:3]]PO[[SUB:4]] and POCl[[SUB:3]]",
+        "H[[SUB:3]]PO[[SUB:3]] and POCl[[SUB:3]]"
       ],
       4,
       "NEET 2024 · Redox Reactions",
-      "In the specified redox reactions involving permanganate or dichromate, the products depend strictly on the medium and stoichiometry. Option 4 correctly identifies the reduced metal species and oxidized non-metal species as per NCERT Inorganic Chemistry equations."
+      "Reaction of alcohol with PCl[[SUB:3]] gives alkyl chloride and phosphorous acid (A = H[[SUB:3]]PO[[SUB:3]]). Reaction with PCl[[SUB:5]] gives alkyl chloride, HCl, and phosphoryl chloride (B = POCl[[SUB:3]])."
     ],
     [
       "The oxidation states not shown by Mn in given reaction are:\n\nA. +6\nB. +2\nC. +4\nD. +7\nE. +3\n\nChoose the most appropriate answer from the options given below:",
@@ -6421,14 +6421,14 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
     [
       "Which of the following mixture of gases does not obey Dalton's Law of partial pressure?",
       [
-        "and",
-        "and He",
-        "and",
-        "and"
+        "Cl[[SUB:2]] and SO[[SUB:2]]",
+        "CO[[SUB:2]] and He",
+        "O[[SUB:2]] and CO[[SUB:2]]",
+        "N[[SUB:2]] and O[[SUB:2]]"
       ],
       1,
       "AIPMT 1996 · Solutions",
-      "Dalton's Law applies to non-reacting gases. If the mixture contains gases that react with each other (such as $NH_3$ and $HCl$ forming solid $NH_4Cl$), the number of moles changes, and the law of partial pressures is not obeyed in the simple additive sense."
+      "Dalton's Law of partial pressures applies only to non-reacting gases. Cl[[SUB:2]] and SO[[SUB:2]] react chemically to form sulphuryl chloride (SO[[SUB:2]]Cl[[SUB:2]]), so they do not obey Dalton's Law."
     ],
     [
       "If we mix a pentavalent impurity in a crystal lattice of germanium, what type of semiconductor formation will occur?",
@@ -6829,7 +6829,7 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "For pure water at 298 K, $[H^+] = 10^{-7}$ M. Using the Nernst equation $E = E^\\circ - \\frac{0.059}{2} \\log \\frac{P_{H_2}}{[H^+]^2}$ and setting $E=0$, the required hydrogen pressure is calculated as $P_{H_2} = [H^+]^2 = (10^{-7})^2 = 10^{-14}$ atm."
     ],
     [
-      "The molar conductivity of a 0.5 mol/dm3 solution of AgNO3 with electrolytic conductivity of 5.76 10 3 S cm 1 at 298 K is",
+      "The molar conductivity of a 0.5 mol/dm[[SUP:3]] solution of AgNO[[SUB:3]] with electrolytic conductivity of 5.76 × 10[[SUP:-3]] S cm[[SUP:-1]] at 298 K is:",
       [
         "2.88 S cm2/mol",
         "11.52 S cm2/mol",
@@ -7081,12 +7081,12 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Using Faraday's first law, mass $m = \\frac{MIt}{nF}$. Here $I = 4 \\times 10^4 \\text{ A}$, $t = 6 \\times 3600 \\text{ s}$, $n=3$ for $Al^{3+}$, and $M=27$. Calculating gives $m \\approx 8.1 \\times 10^4 \\text{ g}$."
     ],
     [
-      "The equivalent conductance of M/32 solution of a weak monobasic acid is 8.0 mho cm2 and at infinite dilution is 400 mho cm2. The dissociation constant of this acid is",
+      "The equivalent conductance of M/32 solution of a weak monobasic acid is 8.0 mho cm[[SUP:2]] and at infinite dilution is 400 mho cm[[SUP:2]]. The dissociation constant of this acid is:",
       [
-        "1.25 10 6",
-        "6.25 10 4",
-        "1.25 10 4",
-        "1.25 10 5"
+        "1.25 × 10[[SUP:-6]]",
+        "6.25 × 10[[SUP:-4]]",
+        "1.25 × 10[[SUP:-4]]",
+        "1.25 × 10[[SUP:-5]]"
       ],
       4,
       "AIPMT 2009 · Electrochemistry",
@@ -7647,16 +7647,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Using the Arrhenius equation $\\log \\frac{k_2}{k_1} = \\frac{E_a}{2.303 R} \\left( \\frac{T_2 - T_1}{T_1 T_2} \\right)$. Here $k_2/k_1 = 2$, $T_1 = 293$ K, $T_2 = 308$ K. $\\log 2 = \\frac{E_a}{2.303 \\times 8.314} \\left( \\frac{15}{293 \\times 308} \\right)$. Solving gives $E_a \\approx 34.7$ kJ/mol."
     ],
     [
-      "Given that the equilibrium constant for the reaction, 2SO2(g) + O2(g) 2SO3(g) following reaction at the same temperature? SO3(g) SO2(g) + O2(g)",
+      "Given that the equilibrium constant for the reaction, 2SO[[SUB:2]](g) + O[[SUB:2]](g) ⇌ 2SO[[SUB:3]](g) has a value of 278 at a particular temperature. What is the value of the equilibrium constant for the following reaction at the same temperature? SO[[SUB:3]](g) ⇌ SO[[SUB:2]](g) + ½O[[SUB:2]](g)",
       [
-        "1.8 10 3",
-        "3.6 10 3",
-        "6.0 10 2",
-        "1.3 10 5"
+        "1.8 × 10[[SUP:-3]]",
+        "3.6 × 10[[SUP:-3]]",
+        "6.0 × 10[[SUP:-2]]",
+        "1.3 × 10[[SUP:-5]]"
       ],
       3,
       "AIPMT 2012 Mains · Chemical Kinetics",
-      "The question implies finding $K'$ for $SO_3 \\rightleftharpoons SO_2 + \\frac{1}{2}O_2$ given $K$ for $2SO_2 + O_2 \\rightleftharpoons 2SO_3$. The target reaction is half the reverse of the given reaction. Thus $K' = (1/K)^{1/2}$. Assuming standard $K \\approx 278$ or similar from context not fully shown, typically this maps to option 3 based on standard NEET values where $K_{new} = 1/\\sqrt{K_{old}}$."
+      "For 2SO[[SUB:2]] + O[[SUB:2]] ⇌ 2SO[[SUB:3]], K = 278. Reversing and halving gives K′ = (1/K)[[SUP:1/2]] = 1/√278 ≈ 0.060 = 6.0 × 10[[SUP:-2]]."
     ],
     [
       "In a reaction, A + B product, rate is doubled when the concentration of B is doubled, and rate increases by a factor of 8 when the concentration of both the reactants (A and B) are doubled, rate",
@@ -7743,12 +7743,12 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Rate relation: $-\\frac{d[N_2O_5]}{dt} = \\frac{1}{2} \\frac{d[NO_2]}{dt} = 2 \\frac{d[O_2]}{dt}$. Given $-\\frac{d[N_2O_5]}{dt} = 6.25 \\times 10^{-3}$. Then $\\frac{d[NO_2]}{dt} = 2 \\times 6.25 \\times 10^{-3} = 1.25 \\times 10^{-2}$ and $\\frac{d[O_2]}{dt} = \\frac{1}{2} \\times 6.25 \\times 10^{-3} = 3.125 \\times 10^{-3}$."
     ],
     [
-      "During the kinetic study of the reaction, 2A + B C + D, following results were obtained Run [A]/mol L 1 [B]/mol L 1 Initial rate of formation of D/mol L 1 min 1 I. 0.1 0.1 6.0 10 3 II. 0.3 0.2 7.2 10 2 III. 0.3 0.4 2.88 10 1 IV. 0.4 0.1 2 2.40 10 Based on the above data which one of the following is correct?",
+      "During the kinetic study of the reaction, 2A + B → C + D, following results were obtained: (Run I: [A] = 0.1, [B] = 0.1, rate = 6.0 × 10[[SUP:-3]]; Run II: [A] = 0.3, [B] = 0.2, rate = 7.2 × 10[[SUP:-2]]; Run III: [A] = 0.3, [B] = 0.4, rate = 2.88 × 10[[SUP:-1]]; Run IV: [A] = 0.4, [B] = 0.1, rate = 2.40 × 10[[SUP:-2]] mol L[[SUP:-1]] min[[SUP:-1]]). Based on the above data, which one of the following is correct?",
       [
-        "Rate = k[A]2[B]",
+        "Rate = k[A][[SUP:2]][B]",
         "Rate = k[A][B]",
-        "Rate = k[A]2[B]2",
-        "Rate = k[A][B]2"
+        "Rate = k[A][[SUP:2]][B][[SUP:2]]",
+        "Rate = k[A][B][[SUP:2]]"
       ],
       4,
       "AIPMT 2010 Prelims · Chemical Kinetics",
@@ -7779,12 +7779,12 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Let rate = $k[A]^x[B]^y$. Doubling both concentrations gives $2^x \\cdot 2^y = 8$, so $x + y = 3$. Among the options, only rate = $k[A][B]^2$ satisfies this condition with $x=1$ and $y=2$."
     ],
     [
-      "The bromination of acetone that occurs in acid solution is represented by this equation. CH3COCH3(aq) + Br2(aq) These kinetic data were obtained for given reaction concentrations. Initial concentrations, M [CH3COCH3] [Br2] [H+] 0.30 0.05 0.05 0.30 0.10 0.05 0.30 0.10 0.10 0.40 0.05 0.20 Initial rate, disappearance of Br2, Ms 1 5.7 10 5.7 10 1.2 10 4 3.1 10 4 Based on these data, the rate equation is",
+      "The bromination of acetone that occurs in acid solution is represented by CH[[SUB:3]]COCH[[SUB:3]](aq) + Br[[SUB:2]](aq) → CH[[SUB:3]]COCH[[SUB:2]]Br(aq) + H[[SUP:+]](aq) + Br[[SUP:-]](aq). Based on the experimental kinetic data, the rate equation is:",
       [
-        "Rate = k[CH COCH ][Br ][H+]2",
-        "Rate = k[CH COCH ][Br ][H+] 3 3 2 3 3 2",
-        "Rate = k[CH COCH ][H+]",
-        "Rate = k[CH3COCH3][Br2] 3 3"
+        "Rate = k[CH[[SUB:3]]COCH[[SUB:3]]][Br[[SUB:2]]][H[[SUP:+]]][[SUP:2]]",
+        "Rate = k[CH[[SUB:3]]COCH[[SUB:3]]][Br[[SUB:2]]][H[[SUP:+]]]",
+        "Rate = k[CH[[SUB:3]]COCH[[SUB:3]]][H[[SUP:+]]]",
+        "Rate = k[CH[[SUB:3]]COCH[[SUB:3]]][Br[[SUB:2]]]"
       ],
       3,
       "AIPMT 2008 · Chemical Kinetics",
@@ -7935,28 +7935,28 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "The reaction $2A \\rightarrow B + C$ is given as a zero-order reaction. For a zero-order reaction, the rate is independent of the concentration of the reactants, so it remains the same at any concentration of A."
     ],
     [
-      "Ionisation constant of CH3COOH is 1.7 10 5 and concentration of H+ ions is 3.4 10 4. Then find out initial concentration of CH3COOH molecules.",
+      "Ionisation constant of CH[[SUB:3]]COOH is 1.7 × 10[[SUP:-5]] and concentration of H[[SUP:+]] ions is 3.4 × 10[[SUP:-4]] M. Then find out initial concentration of CH[[SUB:3]]COOH molecules:",
       [
-        "3.4 10 4",
-        "3.4 10 3",
-        "6.8 10 4",
-        "6.8 10 3"
+        "3.4 × 10[[SUP:-4]] M",
+        "3.4 × 10[[SUP:-3]] M",
+        "6.8 × 10[[SUP:-4]] M",
+        "6.8 × 10[[SUP:-3]] M"
       ],
       4,
       "AIPMT 2001 · Chemical Kinetics",
       "For weak acid dissociation, $K_a = \\frac{[H^+][CH_3COO^-]}{[CH_3COOH]}$. Assuming $[H^+] = [CH_3COO^-] = 3.4 \\times 10^{-4}$ M, initial concentration $C \\approx \\frac{(3.4 \\times 10^{-4})^2}{1.7 \\times 10^{-5}} = \\frac{11.56 \\times 10^{-8}}{1.7 \\times 10^{-5}} = 6.8 \\times 10^{-3}$ M."
     ],
     [
-      "For the reaction; then concentration of N2O5 at that time will be",
+      "For the reaction, 2N[[SUB:2]]O[[SUB:5]] → 4NO[[SUB:2]] + O[[SUB:2]], rate and rate constant are 1.02 × 10[[SUP:-4]] mol L[[SUP:-1]] s[[SUP:-1]] and 3.4 × 10[[SUP:-5]] s[[SUP:-1]] respectively, then concentration of N[[SUB:2]]O[[SUB:5]] at that time will be:",
       [
-        "1.732",
-        "3",
-        "1.02 10 4",
-        "3.4 105"
+        "1.732 M",
+        "3 M",
+        "1.02 × 10[[SUP:-4]] M",
+        "3.4 × 10[[SUP:5]] M"
       ],
       2,
       "AIPMT 2001 · Chemical Kinetics",
-      "Based on the standard AIPMT 2001 question data for this first-order decomposition of N2O5, applying the integrated rate law yields the remaining concentration of N2O5 as 3 mol/L at the specified time."
+      "From the units of k (s[[SUP:-1]]), the reaction is first order: Rate = k[N[[SUB:2]]O[[SUB:5]]]. Thus [N[[SUB:2]]O[[SUB:5]]] = (1.02 × 10[[SUP:-4]]) / (3.4 × 10[[SUP:-5]]) = 3 M."
     ],
     [
       "A human body required 0.01 m activity of radioactive substance after 24 hours. Half life of radioactive substance is 6 hours. Then inhection of maximum activity of radioactive substance that",
@@ -9587,16 +9587,16 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "When borax ($Na_2B_4O_7$) is heated, it decomposes to form sodium metaborate ($NaBO_2$) and boric anhydride ($B_2O_3$). The balanced equation is $Na_2B_4O_7 \\rightarrow 2NaBO_2 + B_2O_3$, making X equal to $B_2O_3$."
     ],
     [
-      "The major products C and D formed in the following reaction respectively are excess HI",
+      "The major products C and D formed in the following reaction respectively are:\nH[[SUB:3]]C-CH[[SUB:2]]-CH[[SUB:2]]-O-C(CH[[SUB:3]])[[SUB:3]] + excess HI → C + D",
       [
-        "and",
-        "and",
-        "and",
-        "and"
+        "H[[SUB:3]]C-CH[[SUB:2]]-CH[[SUB:2]]-OH and HO-C(CH[[SUB:3]])[[SUB:3]]",
+        "H[[SUB:3]]C-CH[[SUB:2]]-CH[[SUB:2]]-I and I-C(CH[[SUB:3]])[[SUB:3]]",
+        "H[[SUB:3]]C-CH[[SUB:2]]-CH[[SUB:2]]-OH and I-C(CH[[SUB:3]])[[SUB:3]]",
+        "H[[SUB:3]]C-CH[[SUB:2]]-CH[[SUB:2]]-I and HO-C(CH[[SUB:3]])[[SUB:3]]"
       ],
       2,
       "NEET 2019 (Odisha) · Haloalkanes",
-      "The reaction of an ether with excess HI leads to cleavage of the C-O bond, producing two alkyl iodides. Based on the standard NEET 2019 Odisha question, the specific ether undergoes cleavage to yield the products corresponding to option 2 via protonation followed by nucleophilic attack of $I^-$."
+      "HI protonates the ether oxygen and cleaves the tertiary C-O bond via S[[SUB:N]]1 to form (CH[[SUB:3]])[[SUB:3]]C-I and CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]-OH. With excess HI, the alcohol is further converted to CH[[SUB:3]]CH[[SUB:2]]CH[[SUB:2]]-I."
     ],
     [
       "Hydrocarbon",
@@ -9819,14 +9819,14 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
     [
       "Methane reacts with steam at 1273 K in the presence of nickel catalyst to form:",
       [
-        "CO and",
-        "and",
-        "and",
-        "and"
+        "CO[[SUB:2]] and H[[SUB:2]]",
+        "CO and H[[SUB:2]]O",
+        "CO and H[[SUB:2]]",
+        "CO[[SUB:2]] and H[[SUB:2]]O"
       ],
       3,
       "NEET 2026 · Alcohols & Phenols",
-      "Methane reacts with steam at high temperatures (1273 K) in the presence of a nickel catalyst to produce carbon monoxide and hydrogen gas. This process is known as steam reforming of methane."
+      "CH[[SUB:4]](g) + H[[SUB:2]]O(g) → CO(g) + 3H[[SUB:2]](g) (at 1273 K, Ni catalyst). This industrial process produces synthesis gas (water gas): CO and H[[SUB:2]]."
     ],
     [
       "Consider the given reaction: dil ''X\" The functional groups present in compound \" \" are:",
@@ -11241,12 +11241,12 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Boiling Lassaigne's extract with conc. $HNO_3$ decomposes $Na_2S$ and $NaCN$ if formed during fusion. This prevents interference from $S^{2-}$ and $CN^-$ ions during the subsequent silver nitrate test for halogens."
     ],
     [
-      "If pH of a saturated solution of Ba(OH)2 is 12, the value of its Ksp is",
+      "If pH of a saturated solution of Ba(OH)[[SUB:2]] is 12, the value of its K[[SUB:sp]] is:",
       [
-        "4.00 10 6 M3",
-        "4.00 10 7 M3",
-        "5.00 6 3",
-        "5.00 7 3 10 M 10 M"
+        "4.00 × 10[[SUP:-6]] M[[SUP:3]]",
+        "4.00 × 10[[SUP:-7]] M[[SUP:3]]",
+        "5.00 × 10[[SUP:-6]] M[[SUP:3]]",
+        "5.00 × 10[[SUP:-7]] M[[SUP:3]]"
       ],
       4,
       "AIPMT 2010 Prelims · Practical Chemistry",
@@ -11265,12 +11265,12 @@ export const NEET_ARCHIVE_CHEM_PYQS: Record<string, RawPyqTuple[]> = {
       "Ionic mobility in aqueous solution is inversely related to the size of the hydrated ion. Smaller bare ions like $Na^+$ have larger hydration spheres, reducing mobility. Thus, mobility increases down the group: $Cs^+ > Rb^+ > K^+ > Na^+$."
     ],
     [
-      "The hydrogen ion concentration of a 10 8 M, HCl aqueous solution at 298 K (Kw = 10 14) is",
+      "The hydrogen ion concentration of a 10[[SUP:-8]] M HCl aqueous solution at 298 K (K[[SUB:w]] = 10[[SUP:-14]]) is:",
       [
-        "1.0 10 8 M",
-        "1.0 10 6 M",
-        "1.0525 7",
-        "9.525 8 10 M 10 M"
+        "1.0 × 10[[SUP:-8]] M",
+        "1.0 × 10[[SUP:-6]] M",
+        "1.0525 × 10[[SUP:-7]] M",
+        "9.525 × 10[[SUP:-8]] M"
       ],
       3,
       "AIPMT 2006 · Practical Chemistry",

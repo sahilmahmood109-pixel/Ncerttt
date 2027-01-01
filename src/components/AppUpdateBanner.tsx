@@ -49,7 +49,13 @@ export const AppUpdateBanner: React.FC = () => {
     if (currentBuild <= 0 || !isNativeAndroidApp()) return;
 
     let cancelled = false;
-    const timer = window.setTimeout(async () => {
+    let lastCheckedMs = 0;
+    const CHECK_COOLDOWN_MS = 30 * 60 * 1000;
+
+    const checkLatestRelease = async () => {
+      const now = Date.now();
+      if (now - lastCheckedMs < CHECK_COOLDOWN_MS || !navigator.onLine) return;
+      lastCheckedMs = now;
       try {
         const res = await fetch(REPO_LATEST_RELEASE_API, {
           headers: { Accept: 'application/vnd.github+json' },
@@ -89,11 +95,23 @@ export const AppUpdateBanner: React.FC = () => {
       } catch {
         // Silent failure when offline or rate-limited
       }
+    };
+
+    const timer = window.setTimeout(() => {
+      void checkLatestRelease();
     }, 1800);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void checkLatestRelease();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
 
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, []);
 

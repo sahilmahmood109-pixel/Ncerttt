@@ -24,7 +24,48 @@ if (Capacitor.isNativePlatform()) {
   }
 } else if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => undefined);
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let pendingSilentReload = false;
+    let reloaded = false;
+
+    const triggerSafeReload = () => {
+      if (reloaded) return;
+      // Avoid interrupting an active timed test / practice session
+      if (window.location.pathname.startsWith('/practice')) {
+        pendingSilentReload = true;
+        return;
+      }
+      reloaded = true;
+      window.location.reload();
+    };
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController) return;
+      triggerSafeReload();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (pendingSilentReload && document.visibilityState === 'visible') {
+        triggerSafeReload();
+      }
+    });
+
+    navigator.serviceWorker
+      .register('/sw.js', { scope: '/', updateViaCache: 'none' })
+      .then((reg) => {
+        const checkUpdate = () => {
+          if (navigator.onLine) {
+            reg.update().catch(() => undefined);
+          }
+        };
+        // Check silently whenever user returns to the app & every 15 minutes
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') checkUpdate();
+        });
+        window.addEventListener('online', checkUpdate);
+        window.setInterval(checkUpdate, 15 * 60 * 1000);
+      })
+      .catch(() => undefined);
   });
 }
 

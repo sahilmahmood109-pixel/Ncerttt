@@ -269,12 +269,12 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "Electric field lines represent the direction of the force on a positive charge, while equipotential surfaces are regions of constant potential. No work is done moving a charge along an equipotential surface, implying the force (and thus field lines) must be perpendicular to the displacement, making the angle 90 degrees."
     ],
     [
-      "A long solenoid of radius 1 mm has 100 turns per mm. If 1 A current flows in the solenoid, the magnetic field strength at the centre of the solenoid is",
+      "A long solenoid of radius 1 mm has 100 turns per mm. If 1 A current flows in the solenoid, the magnetic field strength at the centre of the solenoid is:",
       [
-        "6.28 10 2 T",
-        "12.56 10 2 T",
-        "12.56 10 4 T",
-        "6.28 10 4 T"
+        "6.28 × 10[[SUP:-2]] T",
+        "12.56 × 10[[SUP:-2]] T",
+        "12.56 × 10[[SUP:-4]] T",
+        "6.28 × 10[[SUP:-4]] T"
       ],
       2,
       "NEET 2022 Phase 1 · Units & Measurement",
@@ -677,12 +677,12 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "Angular magnification $M = f_o/f_e$ requires a large objective focal length $f_o$. Angular resolution is proportional to $D/\\lambda$, requiring a large objective diameter $D$ to minimize diffraction limits. Thus, both large focal length and large diameter are needed."
     ],
     [
-      "In an electromagnetic wave in free space that root mean square value of the electric field is Erms = 6 V m 1. The peak value of the magnetic field is",
+      "In an electromagnetic wave in free space, the root mean square value of the electric field is E[[SUB:rms]] = 6 V m[[SUP:-1]]. The peak value of the magnetic field is:",
       [
-        "2.83 10 8 T",
-        "0.70 10 8 T",
-        "4.23 10 8 T",
-        "1.41 10 8 T"
+        "2.83 × 10[[SUP:-8]] T",
+        "0.70 × 10[[SUP:-8]] T",
+        "4.23 × 10[[SUP:-8]] T",
+        "1.41 × 10[[SUP:-8]] T"
       ],
       1,
       "NEET 2017 · Units & Measurement",
@@ -917,16 +917,16 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "The total converging power of the eye is $P = 40 + 20 = 60\\,\\text{D}$. The focal length corresponds to the distance to the retina, calculated as $f = \\frac{1}{P} = \\frac{1}{60}\\,\\text{m} \\approx 1.67\\,\\text{cm}$."
     ],
     [
-      "A long straight wire carries a certain current and produces a magnetic field 2 10 4 Wb m 2 at a perpendicular distance of 5 cm from the wire. An electron situated at 5 cm from the wire moves electron will be (charge on electron 1.6 10 19 C)",
+      "A long straight wire carries a certain current and produces a magnetic field 2 × 10[[SUP:-4]] Wb m[[SUP:-2]] at a perpendicular distance of 5 cm from the wire. An electron situated at 5 cm from the wire moves with a velocity 10[[SUP:7]] m/s towards the wire along perpendicular to it. The force experienced by the electron will be: (charge on electron = 1.6 × 10[[SUP:-19]] C)",
       [
         "3.2 N",
-        "3.2 10 16 N",
-        "1.6 10 16 N",
+        "3.2 × 10[[SUP:-16]] N",
+        "1.6 × 10[[SUP:-16]] N",
         "zero"
       ],
       2,
       "NEET 2013 (Karnataka) · Units & Measurement",
-      "The question implies the electron moves with a velocity such that the magnetic force is calculated; assuming standard problem context where velocity is perpendicular and typically $v \\approx 10^8$ m/s or similar to yield this option, the force is $F = qvB$. Given the options, $3.2 \\times 10^{-16}\\,\\text{N}$ corresponds to specific velocity values often used in such problems ($v = 10^7$ m/s yields $3.2 \\times 10^{-17}$, but standard key suggests option 2 based on typical exam data)."
+      "The magnetic field circles around the wire, perpendicular to the electron velocity. F = evB = 1.6 × 10[[SUP:-19]] × 10[[SUP:7]] × 2 × 10[[SUP:-4]] = 3.2 × 10[[SUP:-16]] N."
     ],
     [
       "A bar magnet of magnetic moment M is placed at right angles to a magnetic induction B. If a force F is experienced by each pole of the magnet, the length of the magnet will be",
@@ -965,12 +965,12 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "The magnetic flux linked with a coil is given by $\\phi = LI$. Substituting the values, $\\phi = 5\\,\\text{H} \\times 2.5\\,\\text{A} = 12.5\\,\\text{Wb}$."
     ],
     [
-      "Two metallic spheres of radii 1 cm and 3 cm are given charges of 1 10 2 C and 5 10 2 C, respectively. If these are connected by a conducting wire, the final charge on the bigger sphere is",
+      "Two metallic spheres of radii 1 cm and 3 cm are given charges of -1 × 10[[SUP:-2]] C and 5 × 10[[SUP:-2]] C, respectively. If these are connected by a conducting wire, the final charge on the bigger sphere is:",
       [
-        "2 10 2 C",
-        "3 10 2 C",
-        "4 10 2 C",
-        "1 10 2 C"
+        "2 × 10[[SUP:-2]] C",
+        "3 × 10[[SUP:-2]] C",
+        "4 × 10[[SUP:-2]] C",
+        "1 × 10[[SUP:-2]] C"
       ],
       2,
       "AIPMT 2012 Mains · Units & Measurement",
@@ -1457,16 +1457,16 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "From Coulomb's law $F = \\frac{1}{4\\pi\\epsilon_0} \\frac{q_1 q_2}{r^2}$, the unit of permittivity $\\epsilon_0$ is derived as $C^2 N^{-1} m^{-2}$."
     ],
     [
-      "A galvanometer of 50 ohm resistance has 25 divisions. A current of 4 10 4 ampere gives a deflection of one division. To convert this galvanometer into a voltmeter having a range of 25 volts,",
+      "A galvanometer of 50 ohm resistance has 25 divisions. A current of 4 × 10[[SUP:-4]] ampere gives a deflection of one division. To convert this galvanometer into a voltmeter having a range of 25 volts, it should be connected with a resistance of:",
       [
-        "as a shunt",
-        "2450 as a shunt",
-        "2550 in series",
-        "2450 in series"
+        "245 Ω as a shunt",
+        "2450 Ω as a shunt",
+        "2550 Ω in series",
+        "2450 Ω in series"
       ],
       4,
       "AIPMT 2004 · Units & Measurement",
-      "To convert a galvanometer to a voltmeter, a high resistance is connected in series. The required resistance is calculated using $R = \\frac{V}{I_g} - G$, yielding $2450 \\Omega$ when substituting $V=25$, $I_g=4 \\times 10^{-4}$, and $G=50$."
+      "Full-scale deflection current I[[SUB:g]] = 25 × 4 × 10[[SUP:-4]] = 0.01 A. Required series resistance R = V/I[[SUB:g]] - G = 25/0.01 - 50 = 2450 Ω in series."
     ],
     [
       "The refractive index of the material of a prism is and its refracting angle is 30o. One of the refracting surfaces of the prism is made a mirror inwards. A beam of monochromatic light entering angle of incidence on the prism is",
@@ -4851,7 +4851,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "The current gain $\\beta$ is defined as the ratio of change in collector current to change in base current: $\\beta = \\frac{\\Delta I_C}{\\Delta I_B}$. Here, $\\Delta I_C = 20 - 10 = 10 \\text{ mA}$ and $\\Delta I_B = 300 - 100 = 200 \\mu\\text{A} = 0.2 \\text{ mA}$. Thus, $\\beta = \\frac{10}{0.2} = 50$."
     ],
     [
-      "A particle having a mass of 10 2 kg carries a charge of 5 10 8 C. The particle is given an initial horizontal velocity of 105 m s 1 in the presence of electric field and magnetic field. To keep the particle moving in a horizontal direction, it is necessary that (1) should be perpendicular to the direction of velocity and should be along the direction of velocity (2) Both and should be along the direction of velocity (3) Both and are mutually perpendicular and perpendicular to the direction of velocity. (4) should be along the direction of velocity and should be perpendicular to the direction of velocity Which one of the following pairs of statements is possible?",
+      "A particle having a mass of 10[[SUP:-2]] kg carries a charge of 5 × 10[[SUP:-8]] C. The particle is given an initial horizontal velocity of 10[[SUP:5]] m s[[SUP:-1]] in the presence of electric field E⃗ and magnetic field B⃗. To keep the particle moving in a horizontal direction, it is necessary that:\n(1) B⃗ should be perpendicular to the direction of velocity and E⃗ should be along the direction of velocity.\n(2) Both B⃗ and E⃗ should be along the direction of velocity.\n(3) Both B⃗ and E⃗ are mutually perpendicular and perpendicular to the direction of velocity.\n(4) B⃗ should be along the direction of velocity and E⃗ should be perpendicular to the direction of velocity.\nWhich one of the following pairs of statements is possible?",
       [
         "(1) and (3)",
         "(3) and (4)",
@@ -4875,16 +4875,16 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "Magnetic force is F⃗ = q(v⃗ × B⃗). Because the charge is stationary (v = 0), the magnetic force on it is zero."
     ],
     [
-      "If is the force acting on a particle having position vector and be the torque of this force about the origin, then",
+      "If F⃗ is the force acting on a particle having position vector r⃗ and τ⃗ be the torque of this force about the origin, then:",
       [
-        "and",
-        "and",
-        "and",
-        "and"
+        "r⃗ · τ⃗ > 0 and F⃗ · τ⃗ < 0",
+        "r⃗ · τ⃗ = 0 and F⃗ · τ⃗ = 0",
+        "r⃗ · τ⃗ = 0 and F⃗ · τ⃗ ≠ 0",
+        "r⃗ · τ⃗ ≠ 0 and F⃗ · τ⃗ = 0"
       ],
       2,
       "AIPMT 2009 · COM & Collision",
-      "Torque is defined as the cross product of position vector and force, $\\vec{\\tau} = \\vec{r} \\times \\vec{F}$. By the property of the cross product, the torque vector is perpendicular to both the position vector $\\vec{r}$ and the force vector $\\vec{F}$, meaning $\\vec{\\tau} \\cdot \\vec{r} = 0$ and $\\vec{\\tau} \\cdot \\vec{F} = 0$."
+      "Torque τ⃗ = r⃗ × F⃗ is perpendicular to the plane containing both r⃗ and F⃗. Therefore, its dot product with each vector is zero: r⃗ · τ⃗ = 0 and F⃗ · τ⃗ = 0."
     ],
     [
       "In a Rutherford scattering experiment when a projectile of charge z1 and mass M1 approaches a target nucleus of charge z2 and mass M2, the distance of closest approach is r0. The energy of the",
@@ -4923,12 +4923,12 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "The change in momentum occurs only in the direction perpendicular to the wall. $\\Delta p = 2mv \\cos(30^\\circ)$ is incorrect; the angle is with the wall, so the normal component is $v \\sin(30^\\circ)$. Actually, if angle is with the wall, incident angle with normal is $60^\\circ$. Let's re-evaluate: Angle with wall is $30^\\circ$, so angle with normal is $60^\\circ$. Change in momentum $\\Delta p = 2mv \\cos(60^\\circ) = 2 \\times 0.5 \\times 12 \\times 0.5 = 6 \\text{ kg m/s}$. Force $F = \\Delta p / \\Delta t = 6 / 0.25 = 24 \\text{ N}$."
     ],
     [
-      "The momentum of a photon of energy 1 MeV in kg m/s will be",
+      "The momentum of a photon of energy 1 MeV in kg m/s will be:",
       [
-        "5 10 22",
-        "0.33 106",
-        "7 10 24",
-        "10 22"
+        "5 × 10[[SUP:-22]]",
+        "0.33 × 10[[SUP:6]]",
+        "7 × 10[[SUP:-24]]",
+        "10[[SUP:-22]]"
       ],
       1,
       "AIPMT 2006 · COM & Collision",
@@ -5019,16 +5019,16 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "For three identical masses placed at the vertices of an equilateral triangle, the center of mass coincides with the geometric centroid of the triangle. The centroid is located at the point of intersection of the medians."
     ],
     [
-      "Two equal masses and moving along the same straight line with velocities and respectively collide elastically. Their velocities after the collision will be respectively",
+      "Two equal masses m[[SUB:1]] and m[[SUB:2]] moving along the same straight line with velocities +3 m/s and -5 m/s respectively collide elastically. Their velocities after the collision will be respectively:",
       [
-        "for both",
-        "and",
-        "and",
-        "and"
+        "+4 m/s for both",
+        "-3 m/s and +5 m/s",
+        "-4 m/s and +4 m/s",
+        "-5 m/s and +3 m/s"
       ],
       4,
       "AIPMT 1998 · COM & Collision",
-      "In an elastic collision between two bodies of equal mass, they exchange their velocities. If the initial velocities are $u_1$ and $u_2$, the final velocities become $v_1 = u_2$ and $v_2 = u_1$."
+      "In a one-dimensional elastic collision between two bodies of equal mass, the velocities are simply exchanged. So after collision, their velocities become -5 m/s and +3 m/s."
     ],
     [
       "Kirchhoff's first law, i.e. at a junction, deals with the conservation of",
@@ -5067,16 +5067,16 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "An $\\alpha$-particle consists of 2 protons and 2 neutrons. Due to nuclear binding energy, the mass of the nucleus is always less than the sum of the masses of its constituent nucleons (mass defect)."
     ],
     [
-      "Two identical balls and having velocities of and respectively collide elastically in one dimension. The velocities of and after the collision respectively will be",
+      "Two identical balls A and B having velocities of 0.5 m/s and -0.3 m/s respectively collide elastically in one dimension. The velocities of B and A after the collision respectively will be:",
       [
-        "and",
-        "and",
-        "and",
-        "and"
+        "-0.5 m/s and 0.3 m/s",
+        "0.5 m/s and -0.3 m/s",
+        "-0.3 m/s and 0.5 m/s",
+        "0.3 m/s and 0.5 m/s"
       ],
       2,
       "AIPMT 1991 · COM & Collision",
-      "For an elastic head-on collision between two identical masses, the velocities are interchanged. Thus, if ball A has velocity $u_1$ and ball B has $u_2$, after collision A has $u_2$ and B has $u_1$."
+      "For an elastic head-on collision between identical balls, velocities are interchanged: v[[SUB:A]] = -0.3 m/s and v[[SUB:B]] = 0.5 m/s. Asked in order of B and A: 0.5 m/s and -0.3 m/s."
     ],
     [
       "Bob B of mass m at rest is hanging vertically from the ceiling via a massless string of length 10 m, as shown in the figure. Point mass A of mass m travelling horizontally with speed v hits bob B and sticks to it. For the bob to just reach horizontal height, the value of √(v²/g) or related speed parameter is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/re-neet-2026_q156_1.svg]]",
@@ -5585,7 +5585,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "Soft iron is used for electromagnets because it has low retentivity (loses magnetism quickly when current stops) and low coercive force (easy to demagnetize), allowing for rapid switching of the magnetic field."
     ],
     [
-      "A bar magnet having a magnetic moment of 2 104 J T 1 is free to rotate in a horizontal plane. A horizontal magnetic field B = 6 10 4 T exists in the space. The work done in taking the magnet",
+      "A bar magnet having a magnetic moment of 2 × 10[[SUP:4]] J T[[SUP:-1]] is free to rotate in a horizontal plane. A horizontal magnetic field B = 6 × 10[[SUP:-4]] T exists in the space. The work done in taking the magnet slowly from a direction parallel to the field to a direction 60° from the field is:",
       [
         "12 J",
         "6 J",
@@ -5594,7 +5594,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       ],
       2,
       "AIPMT 2009 · Rotational Motion",
-      "Work done $W = MB(\\cos \\theta_1 - \\cos \\theta_2)$. Rotating from parallel ($0^\\circ$) to perpendicular ($90^\\circ$): $W = 2 \\times 10^4 \\times 6 \\times 10^{-4} (1 - 0) = 12$ J. Wait, key is Option 2 (6 J). This implies rotation to $60^\\circ$ or different values. If rotated to $60^\\circ$, $W = 12(1 - 0.5) = 6$ J. Assuming standard question intent for 6J."
+      "W = MB(cos 0° - cos 60°) = (2 × 10[[SUP:4]])(6 × 10[[SUP:-4]])(1 - 0.5) = 12 × 0.5 = 6 J."
     ],
     [
       "A thin conducting ring of radius R is given a charge +Q. The electric field at the centre O due to the charge on part AKB is E. The electric field at O due to the charge on the remaining part ACDB of the ring is:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2008_q146_1.svg]]",
@@ -5693,16 +5693,16 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "I is proportional to the square of the altitude to each side. Because altitude to BC (4) > altitude to AB (3), I₂ > I₁."
     ],
     [
-      "A point lies on the perpendicular bisector of an electrical dipole of dipole moment. If the distance of from the dipole is (much larger than the size of the dipole) then electric field at is",
+      "A point Q lies on the perpendicular bisector of an electric dipole of dipole moment p. If the distance of Q from the dipole is r (much larger than the size of the dipole), then the electric field at Q is proportional to:",
       [
-        "and",
-        "and",
-        "and",
-        "and"
+        "p[[SUP:2]] and r[[SUP:-3]]",
+        "p and r[[SUP:-2]]",
+        "p[[SUP:-1]] and r[[SUP:-2]]",
+        "p and r[[SUP:-3]]"
       ],
       4,
       "AIPMT 1998 · Rotational Motion",
-      "On the perpendicular bisector (equatorial line) of an electric dipole, the electric field is directed opposite to the dipole moment $\\vec{p}$. For a distance $r$ much larger than the dipole size, the magnitude of the electric field is given by $E = \\frac{1}{4\\pi\\epsilon_0} \\frac{p}{r^3}$."
+      "On the equatorial line (perpendicular bisector) of a short electric dipole, E = kp / r[[SUP:3]]. Hence E is proportional to p and r[[SUP:-3]]."
     ],
     [
       "For protecting a sensitive equipment from the external magnetic field, it should be",
@@ -5887,7 +5887,7 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "The angular momentum $L = n\\hbar$ implies the principal quantum number $n$. If $L$ corresponds to $n=2$ (often implied in such specific NEET questions where $L = \\frac{h}{\\pi}$), the energy is $E_n = -\\frac{13.6}{n^2}\\,\\text{eV}$. For $n=2$, the energy is $-3.4\\,\\text{eV}$."
     ],
     [
-      "A big circular coil of 1000 turns and average radius 10 m is rotating about its horizontal diameter at 2 rad s 1. If the vertical component of earth's magnetic field at that place is 2 10 5 T and",
+      "A big circular coil of 1000 turns and average radius 10 m is rotating about its horizontal diameter at 2 rad s[[SUP:-1]]. If the vertical component of earth's magnetic field at that place is 2 × 10[[SUP:-5]] T and electrical resistance of the coil is 12.56 Ω, then the maximum induced current in the coil will be:",
       [
         "0.25 A",
         "1.5 A",
@@ -6115,16 +6115,16 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "Orbital speed $v_o = \\sqrt{\\frac{GM}{r}} = \\sqrt{\\frac{gR^2}{R+h}}$. Substituting values, $v_o = \\sqrt{\\frac{9.8 \\times (6.38 \\times 10^6)^2}{6.38 \\times 10^6 + 0.25 \\times 10^6}} \\approx 7.76$ km/s."
     ],
     [
-      "A conducting sphere of radius R is given a charge Q. The electric potential and the electric field at the centre of the sphere rrespectively are",
+      "A conducting sphere of radius R is given a charge Q. The electric potential and the electric field at the centre of the sphere respectively are:",
       [
-        "zero and",
-        "and zero",
-        "and",
+        "zero and Q/(4πε[[SUB:0]]R[[SUP:2]])",
+        "Q/(4πε[[SUB:0]]R) and zero",
+        "Q/(4πε[[SUB:0]]R) and Q/(4πε[[SUB:0]]R[[SUP:2]])",
         "both are zero"
       ],
       2,
       "AIPMT 2014 · Gravitation",
-      "Inside a charged conducting sphere, the electric field is zero everywhere due to electrostatic shielding. The electric potential is constant throughout the volume and equal to the potential at the surface, which is $\\frac{kQ}{R}$."
+      "Inside a charged conducting sphere, the electric field is zero everywhere. The electric potential is constant throughout the interior and equals the surface potential: V = Q/(4πε[[SUB:0]]R)."
     ],
     [
       "In a region, the potential is represented by V(x, y, z) = 6x 8xy 8y + 6yz, where is in volts and x, y, z are in metres. The electric force experienced by a charge of 2 coulomb situated at point (1, 1, 1)",
@@ -6223,16 +6223,16 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "By conservation of angular momentum, $m v_1 r_1 = m v_2 r_2$. Therefore, the ratio of velocities is $v_1/v_2 = r_2/r_1$."
     ],
     [
-      "A lens having focal length f and aperture of diameter d forms an image of intensity I. Aperture of diameter in central region of lens is covered by a black paper. Focal length of lens and intensity of",
+      "A lens having focal length f and aperture of diameter d forms an image of intensity I. Aperture of diameter d/2 in central region of lens is covered by a black paper. Focal length of lens and intensity of image now will be respectively:",
       [
-        "and",
-        "and",
-        "and",
-        "and"
+        "f and I/4",
+        "3f/4 and I/2",
+        "f and 3I/4",
+        "f/2 and I/2"
       ],
       3,
       "AIPMT 2010 Prelims · Gravitation",
-      "Covering the central part of the lens does not change the focal length, as it depends on the curvature of the surfaces. However, the intensity is proportional to the area of the aperture; reducing the effective area reduces the intensity."
+      "Covering part of the lens does not change the focal length f (it depends only on refractive index and radii of curvature). Covered area = π(d/2)[[SUP:2]]/4 = (1/4) of total area, so remaining intensity = I - I/4 = 3I/4."
     ],
     [
       "The figure shows the elliptical orbit of a planet m about the Sun S. The shaded area SCD is twice the shaded area SAB. If t₁ is the time for the planet to move from C to D and t₂ is the time to move from A to B, then:\n\n[[IMG:/assets/pyq-diagrams/neet-phy-vec/aipmt-2009_q142_1.svg]]",
@@ -6403,16 +6403,16 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "Solar energy is generated by thermonuclear fusion reactions occurring in the core of the Sun. Hydrogen nuclei fuse together to form helium, releasing vast amounts of energy as described by $E = mc^2$."
     ],
     [
-      "Of the following pairs of species which one will have the same electronic configuration for both members?",
+      "Of the following pairs of species, which one will have the same electronic configuration for both members?",
       [
-        "and",
-        "He and",
+        "Li[[SUP:+]] and Na[[SUP:+]]",
+        "He and Ne[[SUP:+]]",
         "H and Li",
-        "C and"
+        "C and N[[SUP:+]]"
       ],
       4,
       "AIPMT 1992 · Gravitation",
-      "Carbon (C) has 6 electrons and the species with the same electronic configuration would be an isoelectronic partner. Among the given options, C and its isoelectronic counterpart share identical electron arrangements, making option 4 correct per NCERT principles of isoelectronic species."
+      "Carbon (C, Z = 6) has 6 electrons (1s[[SUP:2]] 2s[[SUP:2]] 2p[[SUP:2]]) and N[[SUP:+]] (Z = 7, charge +1) also has 6 electrons (1s[[SUP:2]] 2s[[SUP:2]] 2p[[SUP:2]]). Thus both are isoelectronic and share the same electronic configuration."
     ],
     [
       "A planet is moving in an elliptical orbit around the sun. If,, and stand respectively for its kinetic energy, gravitational potential energy, total energy and magnitude of angular momentum",
@@ -6549,16 +6549,16 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "For a compound microscope, magnification $M = (L/f_o)(D/f_e)$, where $L$ is tube length, $f_o$ is objective focal length, $f_e$ is eyepiece focal length, and $D$ is least distance of distinct vision. Substituting values: $M = (40/2)(25/4) = 20 \\times 6.25 = 125$."
     ],
     [
-      "In a certain camera, a combination of four similar thin convex lenses are arranged axially in contact. Then the power of the combination and the total magnification in comparison to the power ( ) and",
+      "In a certain camera, a combination of four similar thin convex lenses are arranged axially in contact. Then the power of the combination and the total magnification in comparison to the power (p) and magnification (m) for each lens will be, respectively:",
       [
-        "and",
-        "and",
-        "and",
-        "and"
+        "4p and m[[SUP:4]]",
+        "4p and 4m",
+        "p[[SUP:4]] and 4m",
+        "p[[SUP:4]] and m[[SUP:4]]"
       ],
       1,
       "NEET 2025 · Properties of Matter",
-      "For four identical thin convex lenses of power $P_1$ in contact, total power $P = 4P_1$. Magnification of thin lenses in contact multiplies, so if each lens has magnification $m_1$, total magnification is $m_1^4$. Per the standard result for this combination, power becomes $4P_1$ and magnification follows accordingly as stated in option 1."
+      "For thin lenses in contact, powers add: P = p + p + p + p = 4p. Magnifications multiply: M = m × m × m × m = m[[SUP:4]]."
     ],
     [
       "Match List I with List II:\n\n[[TABLE]]\n[[TH]] List I || List II\nA. to || I. 410.2\nB. to || II. 434.1\nC. to || III. 656.3\nD. to || IV. 486.1\n[[/TABLE]]\n\nChoose the correct answer from the options given below:",
@@ -7149,12 +7149,12 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "By Bernoulli's principle, pressure difference $\\Delta P = \\frac{1}{2}\\rho v^2$. Force $F = \\Delta P \\cdot A = \\frac{1}{2}(1.2)(40)^2(250) = 2.4 \\times 10^5$ N. The lower pressure outside creates an upward force."
     ],
     [
-      "The approximate depth of an ocean is 2700 m. The compressiblity of water is 45.4 10 11 Pa 1 and density of water is 103 kg/m3. What fractional compression of water will be obtained at the",
+      "The approximate depth of an ocean is 2700 m. The compressibility of water is 45.4 × 10[[SUP:-11]] Pa[[SUP:-1]] and density of water is 10[[SUP:3]] kg/m[[SUP:3]]. What fractional compression of water will be obtained at the bottom of the ocean?",
       [
-        "1.2 10 2",
-        "1.4 10 2",
-        "0.8 10 2",
-        "1.0 10 2"
+        "1.2 × 10[[SUP:-2]]",
+        "1.4 × 10[[SUP:-2]]",
+        "0.8 × 10[[SUP:-2]]",
+        "1.0 × 10[[SUP:-2]]"
       ],
       1,
       "AIPMT 2015 Cancelled Paper · Properties of Matter",
@@ -7281,12 +7281,12 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "Bright fringes coincide when $n_1 \\lambda_1 = n_2 \\lambda_2$. Ratio $\\lambda_1/\\lambda_2 = 12/10 = 6/5$. Minimum integers are $n_1=5, n_2=6$. Distance $y = \\frac{n_1 \\lambda_1 D}{d} = \\frac{5 \\times 12000 \\times 10^{-10} \\times D}{2 \\times 10^{-3}}$. Assuming standard D=1m or similar context leading to 6mm."
     ],
     [
-      "The density of water at 20oC is 998 kg/m3 and at 40oC is 992 kg/m3. The coefficient of volume expansion of water is",
+      "The density of water at 20°C is 998 kg/m[[SUP:3]] and at 40°C is 992 kg/m[[SUP:3]]. The coefficient of volume expansion of water is:",
       [
-        "3 10 4/oC",
-        "2 10 4/oC",
-        "6 10 4/oC",
-        "10 10 4/oC"
+        "3 × 10[[SUP:-4]] /°C",
+        "2 × 10[[SUP:-4]] /°C",
+        "6 × 10[[SUP:-4]] /°C",
+        "10 × 10[[SUP:-4]] /°C"
       ],
       1,
       "NEET 2013 (Karnataka) · Properties of Matter",
@@ -9599,16 +9599,16 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "The energy of an electron in the nth orbit of a hydrogen atom is given by $E_n = -13.6/n^2$ eV. The ground state is $n=1$ ($E_1 = -13.6$ eV). The first excited state is $n=2$, so $E_2 = -13.6/2^2 = -13.6/4 = -3.4$ eV."
     ],
     [
-      "If and are the focal lengths of a convex lens for violet and red light respectively and and are the focal lengths of a concave lens for violet and red light respectively, then we must have",
+      "If f[[SUB:V]] and f[[SUB:R]] are the focal lengths of a convex lens for violet and red light respectively and F[[SUB:V]] and F[[SUB:R]] are the focal lengths of a concave lens for violet and red light respectively, then we must have:",
       [
-        "and",
-        "and",
-        "and",
-        "and"
+        "f[[SUB:V]] < f[[SUB:R]] and F[[SUB:V]] < F[[SUB:R]]",
+        "f[[SUB:V]] < f[[SUB:R]] and F[[SUB:V]] > F[[SUB:R]]",
+        "f[[SUB:V]] > f[[SUB:R]] and F[[SUB:V]] > F[[SUB:R]]",
+        "f[[SUB:V]] > f[[SUB:R]] and F[[SUB:V]] < F[[SUB:R]]"
       ],
       2,
       "AIPMT 1996 · Heat & Thermodynamics",
-      "Refractive index for violet light ($\\mu_v$) is greater than for red light ($\\mu_r$). Since focal length $f$ is inversely proportional to $(\\mu - 1)$, the focal length for violet is less than for red. Thus, $f_v < f_r$ for both convex and concave lenses. Considering magnitudes, $|f_v| < |f_r|$."
+      "Since refractive index μ[[SUB:V]] > μ[[SUB:R]], |f[[SUB:V]]| < |f[[SUB:R]]|. For a convex lens (positive f), f[[SUB:V]] < f[[SUB:R]]. For a concave lens (negative F), smaller magnitude means a greater value: F[[SUB:V]] > F[[SUB:R]]."
     ],
     [
       "The energy of a hydrogen atom in its ground state is eV. The energy of the level corresponding to the quantum number in the hydrogen atom is",
@@ -10297,16 +10297,16 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "When similar poles are together, the effective magnetic moment is $M_{eff} = M + 2M = 3M$. When opposite poles are together (implied for $T_2$), $M_{eff} = 2M - M = M$. Since $T \\propto 1/\\sqrt{M_{eff}}$, the period $T_1$ (with higher moment) is less than $T_2$."
     ],
     [
-      "Two masses A and B are hung from two strings of length A and B respectively. They are executing SHM with frequency relation A = 2 B, then relation",
+      "Two masses M[[SUB:A]] and M[[SUB:B]] are hung from two strings of length l[[SUB:A]] and l[[SUB:B]] respectively. They are executing SHM with frequency relation f[[SUB:A]] = 2f[[SUB:B]], then relation:",
       [
-        "does not depend on mass",
-        ", does not depend on mass",
-        "and",
-        "and."
+        "l[[SUB:A]] = l[[SUB:B]]/4, does not depend on mass",
+        "l[[SUB:A]] = 4l[[SUB:B]], does not depend on mass",
+        "l[[SUB:A]] = 2l[[SUB:B]] and M[[SUB:A]] = 2M[[SUB:B]]",
+        "l[[SUB:A]] = l[[SUB:B]]/2 and M[[SUB:A]] = M[[SUB:B]]/2"
       ],
       1,
       "AIPMT 2000 · Oscillations",
-      "The frequency of a simple pendulum is $f = \\frac{1}{2\\pi}\\sqrt{g/L}$, which is independent of the mass of the bob. Therefore, the relation between their frequencies depends only on their lengths, not on their masses."
+      "For a simple pendulum, f = (1/2π)√(g/l), which is independent of mass. Since f[[SUB:A]] = 2f[[SUB:B]], 1/√l[[SUB:A]] = 2/√l[[SUB:B]] ⇒ l[[SUB:A]] = l[[SUB:B]]/4."
     ],
     [
       "In bringing an electron towards another electron, the electrostatic potential energy of the system",
@@ -10779,12 +10779,12 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "The fundamental frequency of an organ pipe is proportional to the speed of sound, which varies as $v \\propto \\sqrt{T}$ where $T$ is absolute temperature. Using $f_2/f_1 = \\sqrt{T_2/T_1} = \\sqrt{363/300} = 1.1$, we get $f_2 = 400 \\times 1.1 = 440$ Hz."
     ],
     [
-      "The number of photons per second on an average emitted by the source of monochromatic light of wavelength 600nm, when it delivers the power of 3.3 10 3 watt will be: (h = 6.6 10 34 Js)",
+      "The number of photons per second on an average emitted by the source of monochromatic light of wavelength 600 nm, when it delivers the power of 3.3 × 10[[SUP:-3]] watt will be: (h = 6.6 × 10[[SUP:-34]] J s)",
       [
-        "1015",
-        "1018",
-        "1017",
-        "1016"
+        "10[[SUP:15]]",
+        "10[[SUP:18]]",
+        "10[[SUP:17]]",
+        "10[[SUP:16]]"
       ],
       4,
       "NEET 2021 · Waves",
@@ -11715,16 +11715,16 @@ export const NEET_ARCHIVE_PHY_PYQS: Record<string, RawPyqTuple[]> = {
       "Comparing the given equation with the standard wave equation $y = A \\sin(\\omega t - kx)$, the wave number $k$ is identified. The wavelength is calculated using $\\lambda = 2\\pi/k$, yielding the specific unit value."
     ],
     [
-      "The length of a sonometer wire is. Where should the two bridges be placed from to divide the wire in 3 segments whose fundamental frequencies are in the ratio of?",
+      "The length of a sonometer wire AB is 110 cm. Where should the two bridges be placed from A to divide the wire into 3 segments whose fundamental frequencies are in the ratio of 1 : 2 : 3?",
       [
-        "and",
-        "and",
-        "and",
-        "and"
+        "60 cm and 90 cm",
+        "40 cm and 80 cm",
+        "30 cm and 60 cm",
+        "30 cm and 90 cm"
       ],
       1,
       "AIPMT 1995 · Waves",
-      "For a sonometer wire, fundamental frequency is inversely proportional to length ($f \\propto 1/L$). To achieve frequencies in the ratio $1:2:3$, the lengths must be in the ratio $6:3:2$, leading to bridge positions at $L/2$ and $5L/6$ or similar divisions summing to total length."
+      "Since f ∝ 1/l, lengths are in ratio 1 : 1/2 : 1/3 = 6 : 3 : 2. Sum = 11 parts = 110 cm ⇒ segments are 60 cm, 30 cm, and 20 cm. Bridges from A are at 60 cm and 60 + 30 = 90 cm."
     ],
     [
       "The blue colour of the sky is due to the phenomenon of",

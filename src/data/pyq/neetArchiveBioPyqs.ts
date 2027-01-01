@@ -6638,13 +6638,13 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       "Acid rain is due to increase in atmospheric concentration of",
       [
         "ozone and dust",
-        "and CO",
-        "and CO",
-        "and"
+        "CO[[SUB:2]] and CO",
+        "SO[[SUB:2]] and CO",
+        "SO[[SUB:2]] and NO[[SUB:2]]"
       ],
       4,
       "AIPMT 1991 · Breathing & Gases",
-      "Acid rain results from the atmospheric dissolution of sulfur dioxide ($SO_2$) and nitrogen oxides ($NO_x$) into nitric acid and sulfuric acid. These pollutants originate mainly from industrial emissions and vehicular exhaust containing fossil fuel combustion products."
+      "Acid rain is caused primarily by elevated atmospheric concentrations of sulphur dioxide (SO[[SUB:2]]) and nitrogen dioxide (NO[[SUB:2]]), which dissolve and oxidize in water vapour to form sulphuric acid (H[[SUB:2]]SO[[SUB:4]]) and nitric acid (HNO[[SUB:3]])."
     ],
     [
       "Greenhouse effect is warming due to",
@@ -22125,16 +22125,16 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       "The first clinical gene therapy was administered in 1990 to a four-year-old girl suffering from adenosine deaminase (ADA) deficiency. ADA deficiency leads to severe combined immunodeficiency (SCID)."
     ],
     [
-      "Consider the following statements (A-D) about organic farming:",
+      "Consider the following statements (A-D) about organic farming:\n(A) Utilizes genetically modified crops like Bt cotton\n(B) Uses only naturally produced inputs like compost\n(C) Does not use pesticides and urea\n(D) Produces vegetables rich in vitamins and minerals\nWhich of the above statements are correct?",
       [
-        "Utilizes genetically modified crops like Bt cotton",
-        "and",
-        "Does not use pesticides and urea",
-        "Produces vegetables rich in vitamins and minerals Which of the above statements are correct?"
+        "(B) and (C) only",
+        "(A) and (B) only",
+        "(B), (C) and (D)",
+        "(C) and (D) only"
       ],
       1,
       "AIPMT 2011 Mains · Biotech Applications",
-      "Organic farming relies on natural methods and does not use genetically modified crops like Bt cotton or synthetic chemicals such as urea and pesticides. Therefore, statements indicating the absence of these inputs are correct."
+      "Organic farming relies on naturally produced inputs such as compost (B) and avoids synthetic chemical fertilizers like urea and pesticides (C). It does not utilize genetically modified crops like Bt cotton (A) and does not specifically guarantee higher vitamin/mineral content (D)."
     ],
     [
       "Bacillus thuringiensis forms protein crystals which contain insecticidal protein. This protein:",
@@ -22161,16 +22161,16 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       "RNA interference (RNAi) based silencing of mRNA has been used to develop transgenic tobacco plants resistant to the nematode Meloidogyne incognita. The nematode-specific genes were introduced so that both sense and antisense RNA formed dsRNA, silencing the essential mRNA of the parasite."
     ],
     [
-      "Read the following four statements (A-D) about certain mistakes in two of them:",
+      "Read the following four statements (A-D) about certain mistakes in two of them:\n(A) The first transgenic buffalo, Rosie produced milk which was human alpha-lactalbumin enriched.\n(B) Restriction enzymes are used in the isolation of DNA from other macro-molecules.\n(C) Downstream processing is one of the steps of R-DNA technology.\n(D) Disarmed pathogen vectors are also used in transfer of R-DNA into the host.\nWhich are the two statements having mistakes?",
       [
-        "The first transgenic buffalo, Rosie produced milk which was human alpha-lactalbumin enriched.",
-        "and",
-        "Downstream processing is one of the steps of R-DNA technology",
-        "Disarmed pathogen vectors are also used in transfer of R-DNA into the host Which are the two statements having mistakes?"
+        "Statements (B) and (C)",
+        "Statements (C) and (D)",
+        "Statements (A) and (B)",
+        "Statements (A) and (D)"
       ],
       3,
       "AIPMT 2011 Mains · Biotech Applications",
-      "Statement A contains a mistake because Rosie was the first transgenic cow, not buffalo, and she produced human alpha-lactalbumin enriched milk. Downstream processing and disarmed pathogen vectors are indeed valid steps and tools in recombinant DNA technology."
+      "Statement (A) is incorrect because Rosie was the first transgenic cow, not a buffalo. Statement (B) is incorrect because isolation of DNA uses enzymes like lysozyme, cellulase, or chitinase (not restriction enzymes, which cut DNA at specific sites). Statements (C) and (D) are correct."
     ],
     [
       "Maximum number of existing transgenic animals is of:",
@@ -36627,16 +36627,16 @@ export const NEET_ARCHIVE_BIO_PYQS: Record<string, RawPyqTuple[]> = {
       "In the Krebs cycle, succinic acid is oxidized to fumaric acid. During this conversion, electrons are transferred to $FAD$, reducing it to $FADH_2$. This is the only step in the cycle where $FAD$ acts as the electron acceptor."
     ],
     [
-      "The end product of fermentation are",
+      "The end products of fermentation are",
       [
-        "and",
-        "and acetaldehyde",
-        "and",
-        "and"
+        "O[[SUB:2]] and C[[SUB:2]]H[[SUB:5]]OH",
+        "CO[[SUB:2]] and acetaldehyde",
+        "CO[[SUB:2]] and O[[SUB:2]]",
+        "CO[[SUB:2]] and C[[SUB:2]]H[[SUB:5]]OH"
       ],
       4,
       "AIPMT 1997 · Respiration in Plants",
-      "Note: The options are garbled in the prompt. In alcoholic fermentation, the end products are ethanol and $CO_2$. In lactic acid fermentation, the end product is lactic acid. Based on typical AIPMT 1997 questions and Option 4 being the key, it likely listed Ethanol and $CO_2$."
+      "In alcoholic fermentation (by yeast), glucose is converted anaerobically into ethanol (C[[SUB:2]]H[[SUB:5]]OH) and carbon dioxide (CO[[SUB:2]]). Oxygen (O[[SUB:2]]) is not consumed or produced during fermentation."
     ],
     [
       "A pigment which absorbs red and far-red light is",
