@@ -89,7 +89,7 @@ export const WhatToDoSpinner: React.FC<WhatToDoSpinnerProps> = ({ onStartChapter
 
   const handleSpin = () => {
     if (spinning || pool.length === 0) return;
-    triggerHaptic('medium');
+    triggerHaptic(18);
     setPicked(null);
     setSpinning(true);
 
@@ -114,7 +114,7 @@ export const WhatToDoSpinner: React.FC<WhatToDoSpinnerProps> = ({ onStartChapter
       () => {
         setSpinning(false);
         setPicked(freshSlices[winIdx]);
-        triggerHaptic('success');
+        triggerHaptic([18, 40, 28]);
       },
       shouldReduceMotion ? 80 : 3250
     );
