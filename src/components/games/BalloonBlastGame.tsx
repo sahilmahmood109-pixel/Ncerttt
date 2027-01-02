@@ -6,7 +6,11 @@ import {
   SUBJECT_TIMER_SECONDS,
   type FactSubject,
 } from '../../data/neoGamesData';
+import { SCALED_BALLOON_QUESTIONS } from '../../data/neoGamesScaledData';
 import { triggerHaptic } from '../../utils/haptics';
+
+const FULL_BALLOON_POOL = [...BALLOON_QUESTIONS, ...SCALED_BALLOON_QUESTIONS];
+const SESSION_LENGTH = 15;
 
 function shuffle<T>(arr: T[]): T[] {
   const copy = [...arr];
@@ -52,9 +56,9 @@ export const BalloonBlastGame: React.FC<BalloonBlastGameProps> = ({ onBack, onFi
   const deck = useMemo(() => {
     const base =
       filter === 'All'
-        ? BALLOON_QUESTIONS
-        : BALLOON_QUESTIONS.filter((q) => q.subject === filter);
-    return shuffle(base);
+        ? FULL_BALLOON_POOL
+        : FULL_BALLOON_POOL.filter((q) => q.subject === filter);
+    return shuffle(base).slice(0, SESSION_LENGTH);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filter, seed]);
 

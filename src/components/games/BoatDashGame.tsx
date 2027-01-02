@@ -2,7 +2,11 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, RotateCcw, Trophy } from 'lucide-react';
 import { BOAT_QUESTIONS, type FactSubject } from '../../data/neoGamesData';
+import { SCALED_BOAT_QUESTIONS } from '../../data/neoGamesScaledData';
 import { triggerHaptic } from '../../utils/haptics';
+
+const FULL_BOAT_POOL = [...BOAT_QUESTIONS, ...SCALED_BOAT_QUESTIONS];
+const BOAT_SESSION_LENGTH = 15;
 
 function shuffle<T>(arr: T[]): T[] {
   const copy = [...arr];
@@ -29,7 +33,7 @@ interface BoatDashGameProps {
 
 export const BoatDashGame: React.FC<BoatDashGameProps> = ({ onBack, onFinish }) => {
   const [seed, setSeed] = useState(0);
-  const deck = useMemo(() => shuffle(BOAT_QUESTIONS), [seed]);
+  const deck = useMemo(() => shuffle(FULL_BOAT_POOL).slice(0, BOAT_SESSION_LENGTH), [seed]);
 
   const [idx, setIdx] = useState(0);
   const [lane, setLane] = useState<'left' | 'right'>('left');

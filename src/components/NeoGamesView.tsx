@@ -21,9 +21,18 @@ import {
   type CellPhase,
   type GateType,
 } from '../data/neoGamesData';
+import {
+  SCALED_BALLOON_QUESTIONS,
+  SCALED_BOAT_QUESTIONS,
+  SCALED_MATCH_SETS,
+  SCALED_REAGENT_ROUNDS,
+} from '../data/neoGamesScaledData';
 import { triggerHaptic } from '../utils/haptics';
 import { BalloonBlastGame } from './games/BalloonBlastGame';
 import { BoatDashGame } from './games/BoatDashGame';
+
+const FULL_REAGENT_POOL = [...REAGENT_ROUNDS, ...SCALED_REAGENT_ROUNDS];
+const FULL_MATCH_POOL = [...MATCH_SETS, ...SCALED_MATCH_SETS];
 
 type GameId = 'balloon' | 'boat' | 'reagent' | 'trend' | 'phase' | 'match' | 'logic';
 
@@ -83,9 +92,9 @@ const GAMES: GameMeta[] = [
   {
     id: 'balloon',
     title: 'Balloon Shooter 🎯',
-    subtitle: 'Shoot the right floating balloon! Bio 30s · Chem 45s · Phy 60s · Sizes, years, graphs & formulas.',
+    subtitle: 'Shoot the right floating balloon! Bio 30s · Chem 45s · Phy 60s · NCERT Crux & PYQs.',
     subject: 'PCB · Motion',
-    roundsLabel: '18 Facts',
+    roundsLabel: `${18 + SCALED_BALLOON_QUESTIONS.length} Facts · 15/run`,
     cardClass: 'border-sky-300 dark:border-sky-700/80 hover:border-sky-500 from-sky-100/80 via-white to-white dark:from-sky-950/35 dark:via-[#15161F] dark:to-[#15161F]',
     badgeClass: 'bg-sky-500 text-white',
     iconBg: 'bg-sky-100 text-sky-700 border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-700',
@@ -99,9 +108,9 @@ const GAMES: GameMeta[] = [
   {
     id: 'boat',
     title: 'River Boat Dash ⛵',
-    subtitle: 'Steer your moving boat toward the safe NCERT answer channel before the wave hits!',
+    subtitle: 'Steer your moving boat toward the safe NCERT/PYQ channel before the wave hits!',
     subject: 'PCB · Motion',
-    roundsLabel: '16 Waves',
+    roundsLabel: `${16 + SCALED_BOAT_QUESTIONS.length} Waves · 15/run`,
     cardClass: 'border-cyan-300 dark:border-cyan-700/80 hover:border-cyan-500 from-cyan-100/80 via-white to-white dark:from-cyan-950/35 dark:via-[#15161F] dark:to-[#15161F]',
     badgeClass: 'bg-cyan-600 text-white',
     iconBg: 'bg-cyan-100 text-cyan-700 border-cyan-300 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-700',
@@ -116,9 +125,9 @@ const GAMES: GameMeta[] = [
   {
     id: 'reagent',
     title: 'Reagent Builder',
-    subtitle: 'Snap the right reagent into 10 NCERT named reactions.',
+    subtitle: 'Snap the right reagent into NCERT Crux named reactions.',
     subject: 'Organic Chem',
-    roundsLabel: '10 Reactions',
+    roundsLabel: `${FULL_REAGENT_POOL.length} Reactions · 12/run`,
     cardClass: 'border-teal-200 dark:border-teal-800/80 hover:border-teal-400 from-teal-50/70 via-white to-white dark:from-teal-950/25 dark:via-[#15161F] dark:to-[#15161F]',
     badgeClass: 'bg-teal-600 text-white',
     iconBg: 'bg-teal-100 text-teal-700 border-teal-300 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-700',
@@ -129,7 +138,7 @@ const GAMES: GameMeta[] = [
     title: 'Trend & Exception Battle',
     subtitle: 'Pick the higher element or molecule — watch out for traps!',
     subject: 'Inorganic Chem',
-    roundsLabel: '10 Battles',
+    roundsLabel: `${TREND_BATTLES.length} Battles`,
     cardClass: 'border-amber-200 dark:border-amber-800/80 hover:border-amber-400 from-amber-50/80 via-white to-white dark:from-amber-950/25 dark:via-[#15161F] dark:to-[#15161F]',
     badgeClass: 'bg-amber-500 text-amber-950',
     iconBg: 'bg-amber-100 text-amber-700 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700',
@@ -140,7 +149,7 @@ const GAMES: GameMeta[] = [
     title: 'Phase Sorter',
     subtitle: 'Sort mitosis & meiosis events into the right cell phase.',
     subject: 'Biology',
-    roundsLabel: '8 Events',
+    roundsLabel: `${PHASE_SORTER_ROUNDS.length} Events`,
     cardClass: 'border-emerald-200 dark:border-emerald-800/80 hover:border-emerald-400 from-emerald-50/70 via-white to-white dark:from-emerald-950/25 dark:via-[#15161F] dark:to-[#15161F]',
     badgeClass: 'bg-emerald-600 text-white',
     iconBg: 'bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700',
@@ -149,9 +158,9 @@ const GAMES: GameMeta[] = [
   {
     id: 'match',
     title: 'Match-Pair Speed Grid',
-    subtitle: 'Match NCERT roots, enzymes & catalysts in seconds.',
+    subtitle: 'Match NCERT years, sizes & named reaction reagents fast.',
     subject: 'Bio + Chem',
-    roundsLabel: '3 Sets · 12 Pairs',
+    roundsLabel: `${FULL_MATCH_POOL.length} Sets · ${FULL_MATCH_POOL.length * 4} Pairs`,
     cardClass: 'border-rose-200 dark:border-rose-800/80 hover:border-rose-400 from-rose-50/70 via-white to-white dark:from-rose-950/25 dark:via-[#15161F] dark:to-[#15161F]',
     badgeClass: 'bg-rose-500 text-white',
     iconBg: 'bg-rose-100 text-rose-700 border-rose-300 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-700',
@@ -279,6 +288,8 @@ const ReagentBuilderGame: React.FC<{
   onBack: () => void;
   onFinish: (score: number, total: number, xp: number) => void;
 }> = ({ onBack, onFinish }) => {
+  const [seed, setSeed] = useState(0);
+  const deck = useMemo(() => shuffle(FULL_REAGENT_POOL).slice(0, 12), [seed]);
   const [idx, setIdx] = useState(0);
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
@@ -286,7 +297,7 @@ const ReagentBuilderGame: React.FC<{
   const [selected, setSelected] = useState<string | null>(null);
   const [done, setDone] = useState(false);
 
-  const q = REAGENT_ROUNDS[idx];
+  const q = deck[idx] ?? deck[0];
   const answered = selected !== null;
   const isCorrect = selected === q.answer;
 
@@ -305,9 +316,9 @@ const ReagentBuilderGame: React.FC<{
   };
 
   const next = () => {
-    if (idx >= REAGENT_ROUNDS.length - 1 || hearts === 0) {
+    if (idx >= deck.length - 1 || hearts === 0) {
       setDone(true);
-      onFinish(score, REAGENT_ROUNDS.length, score * 20);
+      onFinish(score, deck.length, score * 20);
     } else {
       setIdx((i) => i + 1);
       setSelected(null);
@@ -315,6 +326,7 @@ const ReagentBuilderGame: React.FC<{
   };
 
   const restart = () => {
+    setSeed((s) => s + 1);
     setIdx(0);
     setScore(0);
     setStreak(0);
@@ -328,7 +340,7 @@ const ReagentBuilderGame: React.FC<{
       <RoundSummary
         title="Reagent Builder"
         score={score}
-        total={REAGENT_ROUNDS.length}
+        total={deck.length}
         xpEarned={score * 20}
         onReplay={restart}
         onHub={onBack}
@@ -341,7 +353,7 @@ const ReagentBuilderGame: React.FC<{
       <GameHud
         title="Reagent Builder"
         current={idx + (answered ? 1 : 0)}
-        total={REAGENT_ROUNDS.length}
+        total={deck.length}
         streak={streak}
         hearts={hearts}
         onBack={onBack}
@@ -349,7 +361,7 @@ const ReagentBuilderGame: React.FC<{
 
       <div className="rounded-3xl border-2 border-b-[5px] border-teal-200 dark:border-teal-800/80 bg-white dark:bg-[#15161F] p-5 space-y-3 text-center">
         <p className="text-[11px] font-black uppercase tracking-wider text-teal-600 dark:text-teal-400">
-          Complete the Reaction ({idx + 1}/{REAGENT_ROUNDS.length})
+          Complete the Reaction ({idx + 1}/{deck.length})
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2 text-sm sm:text-base font-black">
           <span className="px-3.5 py-2 rounded-2xl border-2 border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900">
@@ -425,7 +437,7 @@ const ReagentBuilderGame: React.FC<{
             onClick={next}
             className="shrink-0 px-4 py-2 rounded-xl border-2 border-b-[3px] border-emerald-700 bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-black cursor-pointer active:translate-y-[1px]"
           >
-            {idx === REAGENT_ROUNDS.length - 1 || hearts === 0 ? 'Finish' : 'Next →'}
+            {idx === deck.length - 1 || hearts === 0 ? 'Finish' : 'Next →'}
           </button>
         </motion.div>
       )}
@@ -769,6 +781,8 @@ const MatchPairGame: React.FC<{
   onBack: () => void;
   onFinish: (score: number, total: number, xp: number) => void;
 }> = ({ onBack, onFinish }) => {
+  const [seed, setSeed] = useState(0);
+  const sets = useMemo(() => shuffle(FULL_MATCH_POOL).slice(0, 3), [seed]);
   const [setIdx, setSetIdx] = useState(0);
   const [matchedIds, setMatchedIds] = useState<string[]>([]);
   const [selLeft, setSelLeft] = useState<string | null>(null);
@@ -787,7 +801,7 @@ const MatchPairGame: React.FC<{
     };
   }, []);
 
-  const activeSet = MATCH_SETS[setIdx];
+  const activeSet = sets[setIdx] ?? sets[0];
   const leftItems = useMemo(() => shuffle(activeSet.pairs), [activeSet]);
   const rightItems = useMemo(() => shuffle(activeSet.pairs), [activeSet]);
 
@@ -805,12 +819,12 @@ const MatchPairGame: React.FC<{
           if (timerRef.current !== null) window.clearTimeout(timerRef.current);
           timerRef.current = window.setTimeout(() => {
             timerRef.current = null;
-            if (setIdx < MATCH_SETS.length - 1) {
+            if (setIdx < sets.length - 1) {
               setSetIdx((i) => i + 1);
               setMatchedIds([]);
             } else {
               setDone(true);
-              const totalPairsCount = MATCH_SETS.reduce((s, x) => s + x.pairs.length, 0);
+              const totalPairsCount = sets.reduce((s, x) => s + x.pairs.length, 0);
               onFinish(
                 Math.max(1, totalPairsCount - mistakesRef.current),
                 totalPairsCount,
@@ -833,10 +847,10 @@ const MatchPairGame: React.FC<{
         }, 380);
       }
     },
-    [activeSet.pairs.length, matchedIds, onFinish, setIdx]
+    [activeSet.pairs.length, matchedIds, onFinish, setIdx, sets]
   );
 
-  const totalPairs = MATCH_SETS.reduce((s, x) => s + x.pairs.length, 0);
+  const totalPairs = sets.reduce((s, x) => s + x.pairs.length, 0);
   const donePairs = setIdx * 4 + matchedIds.length;
 
   const restart = () => {
@@ -845,6 +859,7 @@ const MatchPairGame: React.FC<{
       timerRef.current = null;
     }
     mistakesRef.current = 0;
+    setSeed((s) => s + 1);
     setSetIdx(0);
     setMatchedIds([]);
     setSelLeft(null);
@@ -879,7 +894,7 @@ const MatchPairGame: React.FC<{
       <div className="rounded-3xl border-2 border-b-[5px] border-rose-200 dark:border-rose-800/80 bg-white dark:bg-[#15161F] p-4 flex items-center justify-between gap-2">
         <div>
           <p className="text-[10.5px] font-black uppercase tracking-wider text-rose-600 dark:text-rose-400">
-            Set {setIdx + 1}/{MATCH_SETS.length} · {activeSet.subject}
+            Set {setIdx + 1}/{sets.length} · {activeSet.subject}
           </p>
           <h2 className="text-base font-black text-zinc-900 dark:text-zinc-50">
             {activeSet.title}
