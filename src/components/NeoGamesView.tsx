@@ -22,8 +22,10 @@ import {
   type GateType,
 } from '../data/neoGamesData';
 import { triggerHaptic } from '../utils/haptics';
+import { BalloonBlastGame } from './games/BalloonBlastGame';
+import { BoatDashGame } from './games/BoatDashGame';
 
-type GameId = 'reagent' | 'trend' | 'phase' | 'match' | 'logic';
+type GameId = 'balloon' | 'boat' | 'reagent' | 'trend' | 'phase' | 'match' | 'logic';
 
 interface NeoGamesProgress {
   xp: number;
@@ -78,6 +80,39 @@ interface GameMeta {
 }
 
 const GAMES: GameMeta[] = [
+  {
+    id: 'balloon',
+    title: 'Balloon Shooter 🎯',
+    subtitle: 'Shoot the right floating balloon! Bio 30s · Chem 45s · Phy 60s · Sizes, years, graphs & formulas.',
+    subject: 'PCB · Motion',
+    roundsLabel: '18 Facts',
+    cardClass: 'border-sky-300 dark:border-sky-700/80 hover:border-sky-500 from-sky-100/80 via-white to-white dark:from-sky-950/35 dark:via-[#15161F] dark:to-[#15161F]',
+    badgeClass: 'bg-sky-500 text-white',
+    iconBg: 'bg-sky-100 text-sky-700 border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-700',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+        <path d="M12 2a6 6 0 0 0-6 6c0 4 4 8 6 9 2-1 6-5 6-9a6 6 0 0 0-6-6Z" />
+        <path d="M12 17c-1 2 1 3 0 5" />
+      </svg>
+    ),
+  },
+  {
+    id: 'boat',
+    title: 'River Boat Dash ⛵',
+    subtitle: 'Steer your moving boat toward the safe NCERT answer channel before the wave hits!',
+    subject: 'PCB · Motion',
+    roundsLabel: '16 Waves',
+    cardClass: 'border-cyan-300 dark:border-cyan-700/80 hover:border-cyan-500 from-cyan-100/80 via-white to-white dark:from-cyan-950/35 dark:via-[#15161F] dark:to-[#15161F]',
+    badgeClass: 'bg-cyan-600 text-white',
+    iconBg: 'bg-cyan-100 text-cyan-700 border-cyan-300 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-700',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+        <path d="M2 19c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0" />
+        <path d="M4 15l2 3h12l2-3H4Z" />
+        <path d="M12 4v11M12 4l6 7h-6" />
+      </svg>
+    ),
+  },
   {
     id: 'reagent',
     title: 'Reagent Builder',
@@ -1139,6 +1174,12 @@ export const NeoGamesView: React.FC<NeoGamesViewProps> = ({ onNotify }) => {
     [onNotify]
   );
 
+  if (activeGame === 'balloon') {
+    return <BalloonBlastGame onBack={() => setActiveGame(null)} onFinish={(s, t, xp) => handleFinish('balloon', s, t, xp)} />;
+  }
+  if (activeGame === 'boat') {
+    return <BoatDashGame onBack={() => setActiveGame(null)} onFinish={(s, t, xp) => handleFinish('boat', s, t, xp)} />;
+  }
   if (activeGame === 'reagent') {
     return <ReagentBuilderGame onBack={() => setActiveGame(null)} onFinish={(s, t, xp) => handleFinish('reagent', s, t, xp)} />;
   }
@@ -1173,7 +1214,7 @@ export const NeoGamesView: React.FC<NeoGamesViewProps> = ({ onNotify }) => {
               Play &amp; Master NCERT
             </h1>
             <p className="text-xs sm:text-sm font-semibold text-zinc-600 dark:text-zinc-300 max-w-xl leading-snug">
-              5 ultra-fast, lag-free topic mini-games built for NEET — Organic reactions, Inorganic exceptions, Cell Cycle, NCERT matches &amp; Logic Gates.
+              7 ultra-fast, motion-animated topic mini-games built for NEET — Balloon Shooter, River Boat Dash, Organic reactions, Inorganic exceptions, Cell Cycle, NCERT matches &amp; Logic Gates.
             </p>
           </div>
 

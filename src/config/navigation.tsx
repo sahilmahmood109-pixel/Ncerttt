@@ -136,7 +136,7 @@ export function getNavGroups({
           id: 'neo-games',
           label: 'Neo Games',
           icon: <Zap className="w-4 h-4 text-amber-500 dark:text-amber-400" />,
-          count: 5,
+          count: 7,
         },
         {
           id: 'revision',

@@ -407,3 +407,374 @@ export function evalLogicGate(gate: GateType, a: 0 | 1, b: 0 | 1): 0 | 1 {
       return (a ^ b) as 0 | 1;
   }
 }
+
+/* ============================================================================
+ * GAME 6: NCERT BALLOON SHOOTER (Sizes, Examples, Years, Graphs & Formulas)
+ * Subject timers: Biology 30s · Chemistry 45s · Physics 60s
+ * ============================================================================ */
+export type FactSubject = 'Biology' | 'Chemistry' | 'Physics';
+export type FactCategory = 'Size' | 'Example' | 'Year' | 'Graph' | 'Formula';
+
+export interface BalloonQuestion {
+  id: string;
+  subject: FactSubject;
+  category: FactCategory;
+  question: string;
+  options: [string, string, string, string];
+  answer: string;
+  explanation: string;
+}
+
+export const SUBJECT_TIMER_SECONDS: Record<FactSubject, number> = {
+  Biology: 30,
+  Chemistry: 45,
+  Physics: 60,
+};
+
+export const BALLOON_QUESTIONS: BalloonQuestion[] = [
+  // Biology (30s)
+  {
+    id: 'bl-bio-1',
+    subject: 'Biology',
+    category: 'Size',
+    question: 'What is the approximate length of Mycoplasma (smallest living cell)?',
+    options: ['0.3 μm', '3.0 μm', '10 μm', '7.0 μm'],
+    answer: '0.3 μm',
+    explanation: 'NCERT Class 11 Cell: Mycoplasma is only about 0.3 μm in length and lacks a cell wall.',
+  },
+  {
+    id: 'bl-bio-2',
+    subject: 'Biology',
+    category: 'Size',
+    question: 'Diameter of a normal human Red Blood Cell (RBC) is about:',
+    options: ['7.0 μm', '2.0 μm', '15.0 μm', '0.5 μm'],
+    answer: '7.0 μm',
+    explanation: 'NCERT Class 11 Cell: Human RBCs are about 7.0 μm in diameter (biconcave, disc-like).',
+  },
+  {
+    id: 'bl-bio-3',
+    subject: 'Biology',
+    category: 'Year',
+    question: 'In which year did Watson & Crick propose the double helix model of DNA?',
+    options: ['1953', '1928', '1961', '1944'],
+    answer: '1953',
+    explanation: 'Based on Wilkins & Franklin’s X-ray diffraction data, Watson & Crick proposed the double helix in 1953.',
+  },
+  {
+    id: 'bl-bio-4',
+    subject: 'Biology',
+    category: 'Year',
+    question: 'Mendel carried out hybridisation experiments on garden peas during:',
+    options: ['1856–1863', '1865–1872', '1842–1849', '1900–1907'],
+    answer: '1856–1863',
+    explanation: 'NCERT Class 12 Genetics: Mendel worked for 7 years (1856–1863) on Pisum sativum.',
+  },
+  {
+    id: 'bl-bio-5',
+    subject: 'Biology',
+    category: 'Example',
+    question: 'Free-central placentation is classically found in:',
+    options: ['Dianthus & Primrose', 'Mustard & Argemone', 'Pea & Bean', 'Sunflower & Marigold'],
+    answer: 'Dianthus & Primrose',
+    explanation: 'In free-central placentation (Dianthus, Primrose), ovules are borne on a central axis with no septa.',
+  },
+  {
+    id: 'bl-bio-6',
+    subject: 'Biology',
+    category: 'Graph',
+    question: 'What is the shape of the Verhulst–Pearl logistic population growth curve?',
+    options: ['Sigmoid (S-shaped)', 'J-shaped', 'Straight line', 'Inverted parabola'],
+    answer: 'Sigmoid (S-shaped)',
+    explanation: 'Under limited resources, dN/dt = rN((K−N)/K) gives a classic S-shaped (sigmoid) curve.',
+  },
+
+  // Chemistry (45s)
+  {
+    id: 'bl-chem-1',
+    subject: 'Chemistry',
+    category: 'Formula',
+    question: 'Which is the correct Arrhenius equation for rate constant k?',
+    options: ['k = A·e^(−Ea/RT)', 'k = A·e^(+Ea/RT)', 'k = Ea/(A·RT)', 'k = R·T/Ea'],
+    answer: 'k = A·e^(−Ea/RT)',
+    explanation: 'Rate constant increases exponentially with temperature: k = A·exp(−Ea/RT).',
+  },
+  {
+    id: 'bl-chem-2',
+    subject: 'Chemistry',
+    category: 'Formula',
+    question: 'Nernst equation for cell EMF at 298 K is:',
+    options: ['E° − (0.059/n) log Q', 'E° + (0.059/n) log Q', 'E° − (0.59/n) ln Q', 'nF·E° / RT'],
+    answer: 'E° − (0.059/n) log Q',
+    explanation: 'At 298 K, 2.303RT/F ≈ 0.059 V, so Ecell = E°cell − (0.059/n) log Q.',
+  },
+  {
+    id: 'bl-chem-3',
+    subject: 'Chemistry',
+    category: 'Graph',
+    question: 'For a 1st-order reaction, plot of log([R]₀/[R]) vs time t is:',
+    options: ['Line through origin', 'Curve decreasing', 'Horizontal line', 'Parabola upward'],
+    answer: 'Line through origin',
+    explanation: 'log([R]₀/[R]) = (k/2.303)t passes through origin with slope k/2.303.',
+  },
+  {
+    id: 'bl-chem-4',
+    subject: 'Chemistry',
+    category: 'Size',
+    question: 'Which isoelectronic ion has the LARGEST ionic radius?',
+    options: ['N³⁻', 'O²⁻', 'F⁻', 'Na⁺'],
+    answer: 'N³⁻',
+    explanation: 'All have 10 e⁻; N³⁻ has the lowest nuclear charge (+7), so its electron cloud is largest.',
+  },
+  {
+    id: 'bl-chem-5',
+    subject: 'Chemistry',
+    category: 'Example',
+    question: 'Which liquid pair shows POSITIVE deviation from Raoult’s law?',
+    options: ['Ethanol + Acetone', 'Chloroform + Acetone', 'HNO₃ + Water', 'Phenol + Aniline'],
+    answer: 'Ethanol + Acetone',
+    explanation: 'Acetone breaks ethanol H-bonds, weakening A–B interactions → higher vapour pressure (+ve deviation).',
+  },
+  {
+    id: 'bl-chem-6',
+    subject: 'Chemistry',
+    category: 'Year',
+    question: 'In which year did Mendeleev publish his famous Periodic Law?',
+    options: ['1869', '1829', '1865', '1913'],
+    answer: '1869',
+    explanation: 'Mendeleev published the Periodic Table in 1869; Moseley gave the Modern Periodic Law in 1913.',
+  },
+
+  // Physics (60s)
+  {
+    id: 'bl-phy-1',
+    subject: 'Physics',
+    category: 'Formula',
+    question: 'Escape velocity vₑ from the surface of a planet of radius R is:',
+    options: ['√(2gR)', '√(gR)', '2√(gR)', '√(gR/2)'],
+    answer: '√(2gR)',
+    explanation: 'vₑ = √(2GM/R) = √(2gR). For Earth, vₑ ≈ 11.2 km/s.',
+  },
+  {
+    id: 'bl-phy-2',
+    subject: 'Physics',
+    category: 'Formula',
+    question: 'Einstein’s photoelectric equation for stopping potential V₀ is:',
+    options: ['eV₀ = hν − φ₀', 'eV₀ = hν + φ₀', 'eV₀ = φ₀ / hν', 'V₀ = hν · φ₀'],
+    answer: 'eV₀ = hν − φ₀',
+    explanation: 'Max KE = eV₀ = hν − φ₀ (where φ₀ is the metal’s work function).',
+  },
+  {
+    id: 'bl-phy-3',
+    subject: 'Physics',
+    category: 'Graph',
+    question: 'For an ideal gas at constant T, graph of P vs 1/V is a:',
+    options: ['Line through origin', 'Rectangular hyperbola', 'Exponential decay', 'Circle'],
+    answer: 'Line through origin',
+    explanation: 'Boyle’s law: P = (nRT)·(1/V), so P vs 1/V is a straight line passing through the origin.',
+  },
+  {
+    id: 'bl-phy-4',
+    subject: 'Physics',
+    category: 'Size',
+    question: 'What is the Bohr radius (ground state n = 1) of a Hydrogen atom?',
+    options: ['0.529 Å', '1.529 Å', '0.105 Å', '5.29 Å'],
+    answer: '0.529 Å',
+    explanation: 'r₁ = 0.529 Å (52.9 pm); for any orbit, rₙ = 0.529 × (n²/Z) Å.',
+  },
+  {
+    id: 'bl-phy-5',
+    subject: 'Physics',
+    category: 'Size',
+    question: 'Binding energy per nucleon peaks near ⁵⁶Fe at approximately:',
+    options: ['8.75 MeV', '2.2 MeV', '14.6 MeV', '5.3 MeV'],
+    answer: '8.75 MeV',
+    explanation: 'NCERT Class 12 Nuclei: ⁵⁶Fe is the most stable nucleus with BE/A ≈ 8.75 MeV.',
+  },
+  {
+    id: 'bl-phy-6',
+    subject: 'Physics',
+    category: 'Formula',
+    question: 'The de Broglie wavelength λ of a particle with momentum p is:',
+    options: ['h / p', 'p / h', 'h · p', 'h / p²'],
+    answer: 'h / p',
+    explanation: 'Wave-particle duality gives λ = h / p = h / (mv).',
+  },
+];
+
+/* ============================================================================
+ * GAME 7: RIVER BOAT DASH (Animated 2-Lane Steering Quiz)
+ * ============================================================================ */
+export interface BoatQuestion {
+  id: string;
+  subject: FactSubject;
+  category: FactCategory;
+  question: string;
+  left: string;
+  right: string;
+  safeSide: 'left' | 'right';
+  note: string;
+}
+
+export const BOAT_QUESTIONS: BoatQuestion[] = [
+  {
+    id: 'bt-1',
+    subject: 'Biology',
+    category: 'Size',
+    question: 'Size of a typical bacterial cell?',
+    left: '1–2 μm',
+    right: '20–30 μm',
+    safeSide: 'left',
+    note: 'NCERT: Typical bacteria are 1–2 μm; eukaryotic cells are 10–20 μm.',
+  },
+  {
+    id: 'bt-2',
+    subject: 'Biology',
+    category: 'Year',
+    question: 'Discovery of cell by Robert Hooke?',
+    left: '1838',
+    right: '1665',
+    safeSide: 'right',
+    note: 'Robert Hooke observed cork cells in 1665; Schleiden (1838) proposed cell theory.',
+  },
+  {
+    id: 'bt-3',
+    subject: 'Chemistry',
+    category: 'Formula',
+    question: 'Unit of 1st-order rate constant k?',
+    left: 's⁻¹',
+    right: 'mol L⁻¹ s⁻¹',
+    safeSide: 'left',
+    note: '1st order = s⁻¹; Zero order = mol L⁻¹ s⁻¹.',
+  },
+  {
+    id: 'bt-4',
+    subject: 'Physics',
+    category: 'Formula',
+    question: 'Time period of a simple pendulum?',
+    left: '2π√(g/l)',
+    right: '2π√(l/g)',
+    safeSide: 'right',
+    note: 'T = 2π√(l/g): independent of bob mass.',
+  },
+  {
+    id: 'bt-5',
+    subject: 'Biology',
+    category: 'Example',
+    question: 'Example of Radial symmetry?',
+    left: 'Echinoderms (adult)',
+    right: 'Platyhelminthes',
+    safeSide: 'left',
+    note: 'Adult Echinoderms, Cnidarians & Ctenophores show radial symmetry.',
+  },
+  {
+    id: 'bt-6',
+    subject: 'Chemistry',
+    category: 'Example',
+    question: 'Which has a ZERO dipole moment?',
+    left: 'NH₃',
+    right: 'CO₂',
+    safeSide: 'right',
+    note: 'Linear CO₂ cancels its bond dipoles (μ = 0).',
+  },
+  {
+    id: 'bt-7',
+    subject: 'Physics',
+    category: 'Graph',
+    question: 'Graph of Hooke’s law (F vs x)?',
+    left: 'Straight line',
+    right: 'Hyperbola',
+    safeSide: 'left',
+    note: 'F = −kx gives a straight line within the elastic limit.',
+  },
+  {
+    id: 'bt-8',
+    subject: 'Biology',
+    category: 'Graph',
+    question: 'O₂–Hb dissociation curve shape?',
+    left: 'J-shaped',
+    right: 'Sigmoid',
+    safeSide: 'right',
+    note: 'Cooperative binding makes the O₂–Hb curve sigmoid (S-shaped).',
+  },
+  {
+    id: 'bt-9',
+    subject: 'Chemistry',
+    category: 'Year',
+    question: 'Modern Periodic Law (Moseley)?',
+    left: '1913',
+    right: '1869',
+    safeSide: 'left',
+    note: 'Moseley (1913) used X-ray spectra; Mendeleev published in 1869.',
+  },
+  {
+    id: 'bt-10',
+    subject: 'Physics',
+    category: 'Size',
+    question: 'Value of universal constant h?',
+    left: '9.1 × 10⁻³¹',
+    right: '6.63 × 10⁻³⁴ J·s',
+    safeSide: 'right',
+    note: 'Planck’s constant h ≈ 6.626 × 10⁻³⁴ J·s (9.1 × 10⁻³¹ kg is electron mass).',
+  },
+  {
+    id: 'bt-11',
+    subject: 'Biology',
+    category: 'Example',
+    question: 'Which is an example of Apocarpous gynoecium?',
+    left: 'Lotus & Rose',
+    right: 'Mustard & Tomato',
+    safeSide: 'left',
+    note: 'Free carpels = apocarpous (Lotus, Rose); fused = syncarpous (Mustard, Tomato).',
+  },
+  {
+    id: 'bt-12',
+    subject: 'Chemistry',
+    category: 'Formula',
+    question: 'Relationship between Kp and Kc?',
+    left: 'Kc(RT)^−Δn',
+    right: 'Kc(RT)^Δn',
+    safeSide: 'right',
+    note: 'Kp = Kc(RT)^Δn_g where Δn_g = gaseous moles (products − reactants).',
+  },
+  {
+    id: 'bt-13',
+    subject: 'Physics',
+    category: 'Formula',
+    question: 'SI unit of Magnetic Flux (Φ)?',
+    left: 'Weber (Wb)',
+    right: 'Tesla (T)',
+    safeSide: 'left',
+    note: 'Flux = Weber (Wb = T·m²); Field B = Tesla (T).',
+  },
+  {
+    id: 'bt-14',
+    subject: 'Chemistry',
+    category: 'Size',
+    question: 'Bond angle in water (H₂O)?',
+    left: '107°',
+    right: '104.5°',
+    safeSide: 'right',
+    note: '2 lone pairs push H–O–H down to 104.5° (NH₃ is 107°).',
+  },
+  {
+    id: 'bt-15',
+    subject: 'Biology',
+    category: 'Year',
+    question: 'Project Tiger launched in India?',
+    left: '1973',
+    right: '1992',
+    safeSide: 'left',
+    note: 'Project Tiger started in 1973; Earth Summit (Rio) was in 1992.',
+  },
+  {
+    id: 'bt-16',
+    subject: 'Physics',
+    category: 'Graph',
+    question: 'Zero-resistance superconductor at T < Tc?',
+    left: 'High slope',
+    right: 'Drops to zero',
+    safeSide: 'right',
+    note: 'Below critical temperature Tc, resistivity abruptly drops to 0.',
+  },
+];
+
