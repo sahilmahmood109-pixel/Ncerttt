@@ -6,6 +6,7 @@ export type AppView =
   | 'pagewise'
   | 'crux'
   | 'organic-lab'
+  | 'neo-games'
   | 'notes'
   | 'revision'
   | 'pyq'

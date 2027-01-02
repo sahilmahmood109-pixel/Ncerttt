@@ -14,6 +14,7 @@ export const TOP_BAR_TITLES: Record<AppView, string> = {
   pagewise: 'NCERT PageWise',
   crux: 'NCERT Crux',
   'organic-lab': 'Organic Lab',
+  'neo-games': 'Neo Games',
   notes: 'Short Notes (PCB)',
   revision: 'Flashcards',
   pyq: 'NEET PYQs (37 Years)',

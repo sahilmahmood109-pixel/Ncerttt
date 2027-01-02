@@ -1,0 +1,409 @@
+export interface ReagentRound {
+  id: string;
+  reactant: string;
+  product: string;
+  answer: string;
+  options: [string, string, string, string];
+  name: string;
+  tip: string;
+}
+
+export interface TrendBattleRound {
+  id: string;
+  metric: string;
+  left: string;
+  right: string;
+  winner: 'left' | 'right';
+  isTrap: boolean;
+  reason: string;
+}
+
+export type CellPhase = 'Prophase' | 'Metaphase' | 'Anaphase' | 'Telophase';
+
+export interface PhaseRound {
+  id: string;
+  event: string;
+  phase: CellPhase;
+  division: 'Mitosis' | 'Meiosis I';
+  hint: string;
+}
+
+export interface MatchPair {
+  id: string;
+  left: string;
+  right: string;
+}
+
+export interface MatchSet {
+  id: string;
+  title: string;
+  subject: 'Biology' | 'Chemistry';
+  pairs: MatchPair[];
+}
+
+export type GateType = 'AND' | 'OR' | 'NOT' | 'NAND' | 'NOR' | 'XOR';
+
+export interface LogicGateLevel {
+  id: string;
+  gate: GateType;
+  target: 0 | 1;
+  initialA: 0 | 1;
+  initialB: 0 | 1;
+  prompt: string;
+  rule: string;
+}
+
+export const REAGENT_ROUNDS: ReagentRound[] = [
+  {
+    id: 'rg-1',
+    reactant: 'Phenol',
+    product: 'Salicylaldehyde',
+    answer: 'CHCl₃ + aq. NaOH',
+    options: ['CHCl₃ + aq. NaOH', 'CO₂ + NaOH, H⁺', 'Zn dust, Δ', 'Br₂ / CS₂'],
+    name: 'Reimer–Tiemann Reaction',
+    tip: 'Introduces –CHO at the ortho position via dichlorocarbene (:CCl₂) intermediate.',
+  },
+  {
+    id: 'rg-2',
+    reactant: 'R–CONH₂',
+    product: 'R–NH₂ (1° Amine)',
+    answer: 'Br₂ + NaOH',
+    options: ['LiAlH₄ / ether', 'Br₂ + NaOH', 'SOCl₂ / pyridine', 'NaNO₂ + HCl'],
+    name: 'Hoffmann Bromamide Degradation',
+    tip: 'Step-down reaction: the amine product has 1 carbon less than the amide.',
+  },
+  {
+    id: 'rg-3',
+    reactant: 'Phenol',
+    product: 'Salicylic acid',
+    answer: 'NaOH, then CO₂ / H⁺',
+    options: ['NaOH, then CO₂ / H⁺', 'CHCl₃ + KOH', 'conc. HNO₃', 'Ac₂O / H₂SO₄'],
+    name: 'Kolbe’s Reaction',
+    tip: 'Phenoxide ion reacts with weak electrophile CO₂ to form ortho-hydroxybenzoic acid.',
+  },
+  {
+    id: 'rg-4',
+    reactant: 'C₆H₅N₂⁺Cl⁻',
+    product: 'Chlorobenzene',
+    answer: 'Cu₂Cl₂ / HCl',
+    options: ['H₃PO₂ + H₂O', 'Cu₂Cl₂ / HCl', 'KI, warm', 'H₂O, warm'],
+    name: 'Sandmeyer Reaction',
+    tip: 'Replaces the diazonium group with –Cl, –Br, or –CN using Cu(I) salts.',
+  },
+  {
+    id: 'rg-5',
+    reactant: 'R₂C=O (Ketone)',
+    product: 'R₂CH₂ (Alkane)',
+    answer: 'NH₂NH₂, KOH / glycol',
+    options: ['Zn–Hg / conc. HCl', 'NH₂NH₂, KOH / glycol', 'NaBH₄ / MeOH', 'PCC / CH₂Cl₂'],
+    name: 'Wolff–Kishner Reduction',
+    tip: 'Runs in basic medium — ideal for acid-sensitive carbonyl compounds.',
+  },
+  {
+    id: 'rg-6',
+    reactant: 'R–COCl',
+    product: 'R–CHO (Aldehyde)',
+    answer: 'H₂ / Pd–BaSO₄',
+    options: ['H₂ / Pd–BaSO₄', 'LiAlH₄ / ether', 'KMnO₄ / H⁺', 'Na / C₂H₅OH'],
+    name: 'Rosenmund Reduction',
+    tip: 'Poisoned Pd catalyst prevents further reduction of the aldehyde to alcohol.',
+  },
+  {
+    id: 'rg-7',
+    reactant: '2 HCHO (no α-H)',
+    product: 'CH₃OH + HCOONa',
+    answer: 'conc. NaOH (50%)',
+    options: ['dil. NaOH', 'conc. NaOH (50%)', 'conc. H₂SO₄', 'NaBH₄'],
+    name: 'Cannizzaro Reaction',
+    tip: 'Disproportionation of aldehydes lacking α-hydrogen in concentrated alkali.',
+  },
+  {
+    id: 'rg-8',
+    reactant: '2 R–X (Alkyl halide)',
+    product: 'R–R (Sym. Alkane)',
+    answer: '2 Na / dry ether',
+    options: ['2 Na / dry ether', 'Zn / HCl', 'alc. KOH', 'aq. KOH'],
+    name: 'Wurtz Reaction',
+    tip: 'Couples two alkyl halides in dry ether to give higher symmetrical alkanes.',
+  },
+  {
+    id: 'rg-9',
+    reactant: 'R–NH₂ (1° Amine)',
+    product: 'R–NC (Isocyanide)',
+    answer: 'CHCl₃ + alc. KOH, Δ',
+    options: ['NaNO₂ + HCl', 'CHCl₃ + alc. KOH, Δ', 'Br₂ + NaOH', 'CH₃COCl'],
+    name: 'Carbylamine Test',
+    tip: 'Foul-smelling isocyanide test given exclusively by 1° aliphatic & aromatic amines.',
+  },
+  {
+    id: 'rg-10',
+    reactant: 'Toluene (C₆H₅CH₃)',
+    product: 'Benzaldehyde',
+    answer: 'CrO₂Cl₂ / CS₂, H₃O⁺',
+    options: ['alk. KMnO₄, Δ', 'CrO₂Cl₂ / CS₂, H₃O⁺', 'Cl₂ / FeCl₃', 'O₃ / Zn'],
+    name: 'Etard Reaction',
+    tip: 'Chromyl chloride oxidizes the methyl group selectively to an aldehyde.',
+  },
+];
+
+export const TREND_BATTLES: TrendBattleRound[] = [
+  {
+    id: 'tb-1',
+    metric: 'Higher 1st Ionisation Enthalpy (ΔᵢH₁)',
+    left: 'Be (Z=4)',
+    right: 'B (Z=5)',
+    winner: 'left',
+    isTrap: true,
+    reason: 'Be has a fully filled 2s² subshell, harder to remove an electron than B (2p¹).',
+  },
+  {
+    id: 'tb-2',
+    metric: 'Higher 1st Ionisation Enthalpy (ΔᵢH₁)',
+    left: 'N (Z=7)',
+    right: 'O (Z=8)',
+    winner: 'left',
+    isTrap: true,
+    reason: 'Nitrogen has a half-filled stable 2p³ configuration, higher ΔᵢH₁ than oxygen (2p⁴).',
+  },
+  {
+    id: 'tb-3',
+    metric: 'More Negative Electron Gain Enthalpy',
+    left: 'F',
+    right: 'Cl',
+    winner: 'right',
+    isTrap: true,
+    reason: 'Tiny 2p orbital of F causes strong inter-electronic repulsion; Cl accepts e⁻ more easily.',
+  },
+  {
+    id: 'tb-4',
+    metric: 'Greater Dipole Moment (μ)',
+    left: 'NH₃',
+    right: 'NF₃',
+    winner: 'left',
+    isTrap: true,
+    reason: 'In NH₃, lone-pair and N–H bond dipoles add up; in NF₃ they oppose each other.',
+  },
+  {
+    id: 'tb-5',
+    metric: 'Higher Boiling Point',
+    left: 'H₂O',
+    right: 'H₂S',
+    winner: 'left',
+    isTrap: false,
+    reason: 'Strong intermolecular H-bonding in H₂O raises its boiling point to 373 K.',
+  },
+  {
+    id: 'tb-6',
+    metric: 'Larger Atomic Radius',
+    left: 'B (Z=5)',
+    right: 'Al (Z=13)',
+    winner: 'right',
+    isTrap: false,
+    reason: 'Moving down Group 13 adds a new electron shell, increasing atomic radius.',
+  },
+  {
+    id: 'tb-7',
+    metric: 'More Negative Electron Gain Enthalpy',
+    left: 'O',
+    right: 'S',
+    winner: 'right',
+    isTrap: true,
+    reason: 'Small 2p shell of O repels incoming electrons strongly, just like F vs Cl.',
+  },
+  {
+    id: 'tb-8',
+    metric: 'Larger Dipole Moment (μ)',
+    left: 'CO₂',
+    right: 'SO₂',
+    winner: 'right',
+    isTrap: false,
+    reason: 'CO₂ is linear (bond dipoles cancel, μ = 0); SO₂ is bent so μ ≠ 0.',
+  },
+  {
+    id: 'tb-9',
+    metric: 'More Unpaired Electrons (Ground State)',
+    left: 'Cr (Z=24)',
+    right: 'Mn (Z=25)',
+    winner: 'left',
+    isTrap: true,
+    reason: 'Cr is [Ar] 3d⁵ 4s¹ (6 unpaired e⁻), whereas Mn is [Ar] 3d⁵ 4s² (5 unpaired e⁻).',
+  },
+  {
+    id: 'tb-10',
+    metric: 'Higher Bond Order',
+    left: 'N₂',
+    right: 'O₂',
+    winner: 'left',
+    isTrap: false,
+    reason: 'N₂ has triple bond (bond order = 3); O₂ has double bond (bond order = 2).',
+  },
+];
+
+export const PHASE_SORTER_ROUNDS: PhaseRound[] = [
+  {
+    id: 'ps-1',
+    event: 'Chromosomes align at the equatorial (metaphase) plate.',
+    phase: 'Metaphase',
+    division: 'Mitosis',
+    hint: 'Best stage to study chromosome morphology.',
+  },
+  {
+    id: 'ps-2',
+    event: 'Crossing over occurs between non-sister chromatids (recombinase).',
+    phase: 'Prophase',
+    division: 'Meiosis I',
+    hint: 'Happens in Pachytene substage of Prophase I.',
+  },
+  {
+    id: 'ps-3',
+    event: 'Centromeres split and sister chromatids move to opposite poles.',
+    phase: 'Anaphase',
+    division: 'Mitosis',
+    hint: 'Remember A for Away (poles apart).',
+  },
+  {
+    id: 'ps-4',
+    event: 'Nuclear envelope reassembles around each daughter chromosome cluster.',
+    phase: 'Telophase',
+    division: 'Mitosis',
+    hint: 'Final stage of karyokinesis before cytokinesis.',
+  },
+  {
+    id: 'ps-5',
+    event: 'Homologous chromosomes separate, while sister chromatids stay attached.',
+    phase: 'Anaphase',
+    division: 'Meiosis I',
+    hint: 'Reduction in chromosome number happens right here (Anaphase I).',
+  },
+  {
+    id: 'ps-6',
+    event: 'Synaptonemal complex dissolves and chiasmata become visible (Diplotene).',
+    phase: 'Prophase',
+    division: 'Meiosis I',
+    hint: 'X-shaped chiasmata are a hallmark of Prophase I.',
+  },
+  {
+    id: 'ps-7',
+    event: 'Bivalent chromosomes arrange on the equatorial plate in two parallel rows.',
+    phase: 'Metaphase',
+    division: 'Meiosis I',
+    hint: 'Double metaphase plate is unique to Meiosis I.',
+  },
+  {
+    id: 'ps-8',
+    event: 'Chromosomes decondense and lose individuality; nucleolus, Golgi & ER reform.',
+    phase: 'Telophase',
+    division: 'Mitosis',
+    hint: 'Exact reverse of Prophase events.',
+  },
+];
+
+export const MATCH_SETS: MatchSet[] = [
+  {
+    id: 'ms-1',
+    title: 'Root Modifications (NCERT)',
+    subject: 'Biology',
+    pairs: [
+      { id: 'p1', left: 'Banyan', right: 'Prop roots' },
+      { id: 'p2', left: 'Rhizophora', right: 'Pneumatophores' },
+      { id: 'p3', left: 'Maize / Sugarcane', right: 'Stilt roots' },
+      { id: 'p4', left: 'Carrot / Turnip', right: 'Storage tap root' },
+    ],
+  },
+  {
+    id: 'ms-2',
+    title: 'Enzymes & Substrates',
+    subject: 'Biology',
+    pairs: [
+      { id: 'p5', left: 'Amylase', right: 'Starch → Maltose' },
+      { id: 'p6', left: 'Lipase', right: 'Fats → Fatty acids' },
+      { id: 'p7', left: 'Lysozyme', right: 'Bacterial cell wall' },
+      { id: 'p8', left: 'DNA Ligase', right: 'Joins Okazaki fragments' },
+    ],
+  },
+  {
+    id: 'ms-3',
+    title: 'Catalysts & Processes',
+    subject: 'Chemistry',
+    pairs: [
+      { id: 'p9', left: 'V₂O₅', right: 'Contact process (SO₃)' },
+      { id: 'p10', left: 'Fe (with Mo)', right: 'Haber process (NH₃)' },
+      { id: 'p11', left: 'Pt / Rh gauze', right: 'Ostwald process (HNO₃)' },
+      { id: 'p12', left: 'TiCl₄ + Al(CH₃)₃', right: 'Ziegler–Natta (polythene)' },
+    ],
+  },
+];
+
+export const LOGIC_GATE_LEVELS: LogicGateLevel[] = [
+  {
+    id: 'lg-1',
+    gate: 'AND',
+    target: 1,
+    initialA: 0,
+    initialB: 1,
+    prompt: 'Turn the bulb ON (Output = 1)',
+    rule: 'AND outputs 1 ONLY when both A = 1 and B = 1.',
+  },
+  {
+    id: 'lg-2',
+    gate: 'OR',
+    target: 0,
+    initialA: 1,
+    initialB: 1,
+    prompt: 'Turn the bulb OFF (Output = 0)',
+    rule: 'OR outputs 0 ONLY when both A = 0 and B = 0.',
+  },
+  {
+    id: 'lg-3',
+    gate: 'NOT',
+    target: 1,
+    initialA: 1,
+    initialB: 0,
+    prompt: 'Turn the bulb ON (Output = 1)',
+    rule: 'NOT inverts input A: when A = 0, Output = 1.',
+  },
+  {
+    id: 'lg-4',
+    gate: 'NAND',
+    target: 0,
+    initialA: 0,
+    initialB: 1,
+    prompt: 'Turn the bulb OFF (Output = 0)',
+    rule: 'NAND is NOT(AND): outputs 0 ONLY when A = 1 and B = 1.',
+  },
+  {
+    id: 'lg-5',
+    gate: 'NOR',
+    target: 1,
+    initialA: 1,
+    initialB: 0,
+    prompt: 'Turn the bulb ON (Output = 1)',
+    rule: 'NOR is NOT(OR): outputs 1 ONLY when A = 0 and B = 0.',
+  },
+  {
+    id: 'lg-6',
+    gate: 'XOR',
+    target: 1,
+    initialA: 1,
+    initialB: 1,
+    prompt: 'Turn the bulb ON (Output = 1)',
+    rule: 'XOR outputs 1 when inputs A and B are DIFFERENT.',
+  },
+];
+
+export function evalLogicGate(gate: GateType, a: 0 | 1, b: 0 | 1): 0 | 1 {
+  switch (gate) {
+    case 'AND':
+      return (a & b) as 0 | 1;
+    case 'OR':
+      return (a | b) as 0 | 1;
+    case 'NOT':
+      return (a === 1 ? 0 : 1);
+    case 'NAND':
+      return (a & b) === 1 ? 0 : 1;
+    case 'NOR':
+      return (a | b) === 1 ? 0 : 1;
+    case 'XOR':
+      return (a ^ b) as 0 | 1;
+  }
+}

@@ -156,6 +156,9 @@ const CruxView = lazy(() =>
 const OrganicLabView = lazy(() =>
   import('./components/OrganicLabView').then((m) => ({ default: m.OrganicLabView })),
 );
+const NeoGamesView = lazy(() =>
+  import('./components/NeoGamesView').then((m) => ({ default: m.NeoGamesView })),
+);
 const StudyPathView = lazy(() =>
   import('./components/StudyPathView').then((m) => ({ default: m.StudyPathView })),
 );
@@ -241,6 +244,7 @@ const VIEW_PATHS: Record<AppView, string> = {
   pagewise: '/pagewise',
   crux: '/crux',
   'organic-lab': '/organic-lab',
+  'neo-games': '/neo-games',
   notes: '/notes',
   revision: '/revision',
   mistakes: '/mistakes',
@@ -2164,6 +2168,14 @@ export default function App() {
                           introTriggerNonce={organicLabIntroNonce}
                           onNotify={(msg) => setToastMessage(msg)}
                         />
+                      </ViewErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/neo-games"
+                    element={
+                      <ViewErrorBoundary viewName="Neo Games" resetKey={location.pathname}>
+                        <NeoGamesView onNotify={(msg) => setToastMessage(msg)} />
                       </ViewErrorBoundary>
                     }
                   />

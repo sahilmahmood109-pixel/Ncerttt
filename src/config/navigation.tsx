@@ -20,6 +20,7 @@ import {
   StickyNote,
   Trophy,
   Users,
+  Zap,
 } from 'lucide-react';
 import { CATALOG_COUNTS, CATALOG_TOTAL_CHAPTERS } from '../data/catalogMeta';
 import type { AppView } from '../types/app';
@@ -130,6 +131,12 @@ export function getNavGroups({
           label: 'NCERT Crux',
           icon: <Sparkles className="w-4 h-4 text-violet-600 dark:text-violet-400" />,
           count: 7,
+        },
+        {
+          id: 'neo-games',
+          label: 'Neo Games',
+          icon: <Zap className="w-4 h-4 text-amber-500 dark:text-amber-400" />,
+          count: 5,
         },
         {
           id: 'revision',

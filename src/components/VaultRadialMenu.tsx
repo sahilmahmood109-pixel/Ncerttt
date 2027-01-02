@@ -10,6 +10,7 @@ export type VaultTargetView = Exclude<AppView, 'practice'>;
 export const VAULT_MENU_VIEW_IDS: ReadonlySet<AppView> = new Set<AppView>([
   'organic-lab',
   'crux',
+  'neo-games',
   'pagewise',
 ]);
 
@@ -128,6 +129,35 @@ const VaultLineWiseIcon: React.FC<{ className?: string }> = ({ className = 'w-9 
   </svg>
 );
 
+const VaultGamesIcon: React.FC<{ className?: string }> = ({ className = 'w-9 h-9' }) => (
+  <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+    <defs>
+      <linearGradient id="vr-gm-body" x1="8" y1="12" x2="32" y2="30" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FBBF24" />
+        <stop offset="100%" stopColor="#F59E0B" />
+      </linearGradient>
+    </defs>
+    {/* Controller body */}
+    <path
+      d="M12.5 13.5h15a6.5 6.5 0 0 1 6.3 5l1.1 5.1a4.2 4.2 0 0 1-7.4 3.4l-2.6-3.1H15.1l-2.6 3.1a4.2 4.2 0 0 1-7.4-3.4l1.1-5.1a6.5 6.5 0 0 1 6.3-5Z"
+      fill="url(#vr-gm-body)"
+      stroke="#B45309"
+      strokeWidth="1.9"
+      strokeLinejoin="round"
+    />
+    {/* Crisp D-pad */}
+    <path d="M13.5 17.5v5.5M10.75 20.25h5.5" stroke="#78350F" strokeWidth="2.1" strokeLinecap="round" />
+    {/* Action buttons */}
+    <circle cx="25.6" cy="18.6" r="1.5" fill="#FEF3C7" stroke="#92400E" strokeWidth="0.8" />
+    <circle cx="28.6" cy="21.4" r="1.5" fill="#ECFDF5" stroke="#047857" strokeWidth="0.8" />
+    {/* Tiny sparkle above controller */}
+    <path
+      d="M20 6.5c.3 1.7 1 2.4 2.7 2.7-1.7.3-2.4 1-2.7 2.7-.3-1.7-1-2.4-2.7-2.7 1.7-.3 2.4-1 2.7-2.7Z"
+      fill="#F97316"
+    />
+  </svg>
+);
+
 export const VaultSafeIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-6' }) => (
   <svg
     viewBox="0 0 24 24"
@@ -160,8 +190,8 @@ const ARC_ITEMS: ArcItem[] = [
     id: 'organic-lab',
     label: 'Organic',
     icon: <VaultOrganicIcon className="w-8 h-8" />,
-    x: -102,
-    y: -74,
+    x: -118,
+    y: -62,
     surfaceClass:
       'bg-gradient-to-b from-white to-teal-50/70 dark:from-[#1E222E] dark:to-[#162326] border-teal-200/90 dark:border-teal-700/70 border-b-teal-300 dark:border-b-teal-900',
     activeRingClass: 'border-teal-500 border-b-teal-700 ring-2 ring-teal-400/50',
@@ -170,18 +200,28 @@ const ARC_ITEMS: ArcItem[] = [
     id: 'crux',
     label: 'NCERT Crux',
     icon: <VaultCruxIcon className="w-8 h-8" />,
-    x: 0,
-    y: -128,
+    x: -44,
+    y: -126,
     surfaceClass:
       'bg-gradient-to-b from-white to-violet-50/70 dark:from-[#1E222E] dark:to-[#1D162B] border-violet-200/90 dark:border-violet-700/70 border-b-violet-300 dark:border-b-violet-900',
     activeRingClass: 'border-violet-500 border-b-violet-700 ring-2 ring-violet-400/50',
   },
   {
+    id: 'neo-games',
+    label: 'Neo Games',
+    icon: <VaultGamesIcon className="w-8 h-8" />,
+    x: 44,
+    y: -126,
+    surfaceClass:
+      'bg-gradient-to-b from-white to-amber-50/80 dark:from-[#1E222E] dark:to-[#292014] border-amber-200/90 dark:border-amber-700/70 border-b-amber-300 dark:border-b-amber-900',
+    activeRingClass: 'border-amber-500 border-b-amber-700 ring-2 ring-amber-400/50',
+  },
+  {
     id: 'pagewise',
     label: 'PageWise',
     icon: <VaultLineWiseIcon className="w-8 h-8" />,
-    x: 102,
-    y: -74,
+    x: 118,
+    y: -62,
     surfaceClass:
       'bg-gradient-to-b from-white to-emerald-50/70 dark:from-[#1E222E] dark:to-[#142420] border-emerald-200/90 dark:border-emerald-700/70 border-b-emerald-300 dark:border-b-emerald-900',
     activeRingClass: 'border-emerald-500 border-b-emerald-700 ring-2 ring-emerald-400/50',
